@@ -178,6 +178,14 @@
     }
     r.tc = track(d.tc, d.rows); r.wc = track(d.wc, d.rows); r.ta = track(d.ta, d.rows_recorded); r.pa = track(d.pa, d.rows_recorded);
     r.tcTicks = ticks(d.tc, d.rows, 0.022); r.wcTicks = ticks(d.wc, d.rows, 0.03); r.taTicks = ticks(d.ta, d.rows_recorded, 0.022);
+    r.wkTicks = (function () {                     // the wrist's own axes at every keypoint (a run with wrist_axes: S2's wrist keypoints)
+      var o = [], cols = [[0.9, 0.15, 0.15], [0.1, 0.65, 0.15], [0.15, 0.35, 0.95]];
+      d.keypoints.forEach(function (k) {
+        var P = pose(d.wc, k.row);
+        for (var a = 0; a < 3; a++) o.push(P.p[0], P.p[1], P.p[2], cols[a][0], cols[a][1], cols[a][2], P.p[0] + P.R[0][a] * 0.06, P.p[1] + P.R[1][a] * 0.06, P.p[2] + P.R[2][a] * 0.06, cols[a][0], cols[a][1], cols[a][2]);
+      });
+      return self.lines(o);
+    })();
     var g = [], t = d.table;
     if (t) {
       var z = t.c[2] + t.h[2] + 0.0006, c = C.grid, step = 0.05;
@@ -192,7 +200,7 @@
     this.labels.innerHTML = ''; this.labelEls = [];
     if (!withLabels) return;
     var d = loaded[id], self = this;
-    d.keypoints.forEach(function (k) {
+    d.keypoints.concat(d.wrist_keypoints || []).forEach(function (k) {
       var el = document.createElement('span'); el.className = 'vlabel'; el.textContent = k.short || (k.label + ' (row ' + k.row + ')');   // short: a numbered marker (s0_skill_traj.py)
       if (k.short) el.title = k.label + ' (row ' + k.row + ')';
       self.labels.appendChild(el); self.labelEls.push({ el: el, p: k.p });
@@ -243,6 +251,7 @@
     } else {
       ln(res.tc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.tc, gl.LINE_STRIP, 0, rr + 1, 3, 1);
       if (!d.no_wrist) { ln(res.wc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.wc, gl.LINE_STRIP, 0, rr + 1, 3, 1); if (!d.wrist_sphere) ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); }
+      if (d.wrist_axes && !d.no_wrist) { ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); ln(res.wkTicks, gl.LINES, 0, res.wkTicks.count, 4, 1); }
       ln(res.tcTicks, gl.LINES, 0, res.tcTicks.count, 2, 0.95);
       if (overlay) {
         if (!this.ov || this.ov.stamp !== overlay.stamp) {
