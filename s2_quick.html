@@ -1,26 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>S2_QUICK.md — the capability reference S2 reads</title>
-<style>
-body{margin:0;background:#0f1115;color:#d7dae0;font-family:system-ui,sans-serif}
-.wrap{max-width:1060px;margin:0 auto;padding:24px 20px 60px}
-h1{font-size:20px;margin:0 0 4px}
-p.meta{color:#8a919e;font-size:13px;margin:0 0 18px}
+<title>S2_QUICK.md — the rules S2 reads (distilled from the atlas)</title>
+<style>body{margin:0;background:#0f1115;color:#d7dae0;font-family:system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}h1{font-size:20px;margin:0 0 4px}
+p.meta{color:#8a919e;font-size:13px;margin:0 0 14px}
 pre{background:#161a21;border:1px solid #2a2f3a;border-radius:10px;padding:18px 20px;overflow-x:auto;
-font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
-a{color:#7db3ff}
-</style></head><body><div class="wrap">
-<h1>S2_QUICK.md — the one capability reference S2 reads</h1>
-<p class="meta">247 lines, as it stands on 2026-11-29 17:36 · the only general document in S2's context each pass;
-beside it S2 gets only the task's own look folder (hand card, grasp card) and its pass's feedback ·
-<a href="index.html">report home</a></p>
+font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+a{color:#7db3ff}</style></head><body><div class="wrap">
+<h1>S2_QUICK.md — the rules S2 reads (distilled from the atlas)</h1>
+<p class="meta">261 lines, as it stands on 2026-11-29 17:41 · the only general instruction document in S2's context each pass; its atlas section points S2 at S0_CARD.md for the measured cases · <a href="index.html">report home</a></p>
+<p class="meta">sections: <a href="#s0">THE WRIST (the owner, 2026-11-28)</a> · <a href="#s1">What you get for a task (already taken for you; nothing moves, no session to run)</a> · <a href="#s2">What you write: `loop/&lt;task&gt;/keypoints.json`</a> · <a href="#s3">The three skills and what S0 was measured to do with them</a> · <a href="#s4">What does not work yet (do not plan it; if the job needs it, plan the nearest thing and say so in &quot;assumed&quot;)</a> · <a href="#s5">The capability atlas: `atlas/S0_CARD.md` (same folder up one level, then `atlas/`)</a> · <a href="#s6">How to work (aim: 3 to 4 minutes a task)</a> · <a href="#s7">After a run: the second look (when you are given `feedback_&lt;case&gt;.txt`)</a></p>
 <pre># S2 quick look (2026-11-28): one page, a few minutes per task, do not overthink
 
 You are S2, the looking agent. A robot arm with a five-finger hand stands at a table. You say WHERE things go and WHERE THE
 WRIST goes with them; a program below you makes one motion from it and a learned policy (S0) moves the fingers. You never say
 how fast or which fingers.
 
-## THE WRIST (the owner, 2026-11-28)
+<span id="s0" style="color:#9ecbff;font-weight:700">## THE WRIST (the owner, 2026-11-28)</span>
 1. YOU WRITE THE WRIST&#x27;S WAY. Every keypoint of a transport carries `&quot;wrist&quot;: [x, y, z, qw, qx, qy, qz]`: where the wrist is
    and how it is turned when the thing&#x27;s middle is at that keypoint. The program takes the wrist&#x27;s attitude through your
    wrist keypoints the short way; S0&#x27;s fingers do the rest.
@@ -48,7 +44,7 @@ how fast or which fingers.
    If the job seems to need the hand in another place on the thing at the end than at the grasp, it needs another GRASP
    (one that suits both ends), not a wrist that moves on the thing.
 
-## What you get for a task (already taken for you; nothing moves, no session to run)
+<span id="s1" style="color:#9ecbff;font-weight:700">## What you get for a task (already taken for you; nothing moves, no session to run)</span>
 `loop/&lt;task&gt;/look_fast/`: `look.json` (the instruction, the tick budget, `objects`: every thing the head camera located, numbered,
 with `center` [x, y, z] in metres, `size` [x, y, z], `top_z`, `table_z`), `head_marked.jpg` (the same things outlined and
 numbered), `head_rgb.jpg`, `head_depth.jpg`, and `grid.json`: rows `[u, v, x_mm, y_mm, z_mm]`, the 3D point seen at every 12th
@@ -95,7 +91,7 @@ above the thing&#x27;s middle, attitude `[0.7071, 0, 0.7071, 0]` (palm down, fin
 the vertical if the hand has to come from another side. Write the wrist at K1 ONLY and run the checker with `--fix`: it
 writes every later wrist as K1&#x27;s, fixed against the thing (rule 5: moved with the middle, turned with the thing about it).
 
-## What you write: `loop/&lt;task&gt;/keypoints.json`
+<span id="s2" style="color:#9ecbff;font-weight:700">## What you write: `loop/&lt;task&gt;/keypoints.json`</span>
 ```json
 {&quot;instruction&quot;: &quot;...&quot;, &quot;why&quot;: &quot;one or two sentences&quot;,
  &quot;calls&quot;: [
@@ -120,7 +116,7 @@ A PRESS is a push whose `direction` is `[0, 0, -1]` (P1 = the point pressed, `tr
 A push or a press has no wrist keypoints: its points are the hand&#x27;s own, and the program keeps the wrist&#x27;s attitude through
 the stroke (the rule holds there by itself).
 
-## The three skills and what S0 was measured to do with them
+<span id="s3" style="color:#9ecbff;font-weight:700">## The three skills and what S0 was measured to do with them</span>
 - TRANSPORT: one grasp, one carry along your keypoints, one set-down or let-go. K1 = the thing&#x27;s middle as measured (the
   middle of its numbered box). The last keypoint = its middle at rest: `support_z` + half its height as it will stand. Lift
   at least 6 cm clear of whatever stands between; bring it straight down over the place with the last two keypoints. 5 or 6
@@ -218,19 +214,33 @@ the stroke (the rule holds there by itself).
   around (6 to 10 cm short of the place), then add a push call: P1 = the middle of the thing&#x27;s face on the far side from the
   place as it stands after the set-down, P3 = that point when the thing is in place, a level line at its mid-height.
 
-## What does not work yet (do not plan it; if the job needs it, plan the nearest thing and say so in &quot;assumed&quot;)
+<span id="s4" style="color:#9ecbff;font-weight:700">## What does not work yet (do not plan it; if the job needs it, plan the nearest thing and say so in &quot;assumed&quot;)</span>
 - Sliding a held thing along a surface and letting it go there (wiping): the stroke works, the let-go does not.
 - Two grasps (re-grasping, a tool put down and taken again); a hinged door by ONE push that follows it round (a stroke is one straight line; strokes across its arc, see PUSH, are new and not measured yet); reaching where the camera cannot see.
 - A thin flat thing (under about 15 mm) laid down within a centimetre; a narrow can; a blow or a hard squeeze (over 15 N).
-- See `S0_TRACKING_FAILURES.md` (same folder up one level) only if you need more: it lists what S0 lost and why.
+- THE CAPABILITY ATLAS carries the measured cases behind every rule above: see the next section.
 
-## How to work (aim: 3 to 4 minutes a task)
+<span id="s5" style="color:#9ecbff;font-weight:700">## The capability atlas: `atlas/S0_CARD.md` (same folder up one level, then `atlas/`)</span>
+Every line of it is ONE MEASURED RESULT of S0, the arm or the planner — CAN / CANNOT / MIXED, the recorded counts
+(`kept x of y`), the mode, n, and the entry&#x27;s id in the store — regenerated from the probe store after every round
+(479 entries now). The rules above are distilled from it; the atlas is where you check a case the rules do not settle,
+with the numbers. It is large (149 KB): READ SECTIONS, NEVER THE WHOLE FILE. The sections and when to read them:
+- `## attach` (29 KB): taking a thing — read for every transport (what grasps hold, raised approaches, supports).
+- `## detach` (9 KB): the set-down and let-go — read for every transport.
+- `## carry` (49 KB): the way between — read when your carry tips, turns or slides the thing, or goes low or far.
+- `## inhand` (4 KB): turns in the fingers — read when you ask a `turn`.
+- `## touch` (5 KB): pushes and presses — read for every push or press call.
+- `## planner` (38 KB): what the arm&#x27;s planner refused and why — read on a second look after a refusal.
+- `## not measured`: what no probe has measured yet — a plan that needs one of these says so in &quot;assumed&quot;.
+One way to read a section (fast): `sed -n &#x27;/^## attach/,/^## [a-z]/p&#x27; &lt;path&gt;` or your file reader on the line range.
+
+<span id="s6" style="color:#9ecbff;font-weight:700">## How to work (aim: 3 to 4 minutes a task)</span>
 1. Read `look.json` and look at `head_marked.jpg` (and `head_rgb.jpg` if needed). Decide the physical job.
 2. Take coordinates from `objects`; for a height or a point not in a box, read it from `grid.json` (one short python call).
 3. Write the file, the wrist at every transport keypoint. Run `python3 loop/wrist_check.py &lt;your file&gt;` (it must say OK:
    every keypoint has its wrist). Do not polish. Your final message: one line per task: the task, the calls you wrote, what you assumed.
 
-## After a run: the second look (when you are given `feedback_&lt;case&gt;.txt`)
+<span id="s7" style="color:#9ecbff;font-weight:700">## After a run: the second look (when you are given `feedback_&lt;case&gt;.txt`)</span>
 Read your first plan and the feedback, change ONLY what the feedback calls for, and write `keypoints_r2.json` (same format).
 - &quot;arm planner ... in the carry: the held object / the wrist flange / a finger is N mm from the scene&quot;: the way is too low or
   too close to something. Lift higher (10 to 15 cm above the tallest thing on the way) and keep 5 cm and more from things.
@@ -261,5 +271,4 @@ Read your first plan and the feedback, change ONLY what the feedback calls for, 
   If the thing did not turn as far as asked in a fingers&#x27; turn, or left the hand, that is S0&#x27;s: say so, do not change the
   place for it; if the job needs the end pushed in while it turns, the fingers&#x27; turn cannot do it: take the wrist&#x27;s.
 If nothing in the feedback can be met, do not write a file; say why in one line.
-</pre>
-</div></body></html>
+</pre></div></body></html>
