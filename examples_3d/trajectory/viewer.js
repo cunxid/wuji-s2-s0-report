@@ -15,7 +15,7 @@
     if (loaded[id]) { cb(); return; }
     if (waiting[id]) { waiting[id].push(cb); return; }
     waiting[id] = [cb];
-    var s = document.createElement('script'); s.src = 'trajectory/r_' + id + '.js';
+    var s = document.createElement('script'); s.src = 'trajectory/r_' + id + '.js' + (T.stamp ? '?v=' + T.stamp : '');   // the build's stamp: a rebuilt run is never read from the browser's cache
     s.onerror = function () { failAll('The rows of this call (trajectory/r_' + id + '.js) did not load.'); };
     document.body.appendChild(s);
   }
@@ -80,6 +80,7 @@
   var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var C = dark ? { bg: [0.105, 0.105, 0.1], table: [0.33, 0.3, 0.27], grid: [0.5, 0.48, 0.45], hand: [0.62, 0.62, 0.6], mark: [0.95, 0.95, 0.93], box: [0.42, 0.41, 0.4] }
                : { bg: [0.955, 0.953, 0.945], table: [0.86, 0.81, 0.74], grid: [0.62, 0.58, 0.52], hand: [0.2, 0.2, 0.22], mark: [0.08, 0.08, 0.08], box: [0.74, 0.73, 0.71] };
+  var WRIST = [0.93, 0.45, 0.08], WRIST_NOW = [0.75, 0.28, 0.02];   // a run with wrist_axes: the wrist keypoints, and the wrist at the row shown
   var BLOCK = [0.37, 0.77, 0.81];
   function prepareData(d) {
     d.phaseOf = new Array(d.rows); d.segOf = new Uint16Array(d.rows);
@@ -186,6 +187,11 @@
       });
       return self.lines(o);
     })();
+    r.wkLinks = (function () {                     // each wrist keypoint joined to the thing's keypoint it belongs to
+      var o = [];
+      (d.wrist_keypoints || []).forEach(function (w, i) { var k = d.keypoints[i]; if (k) o.push(w.p[0], w.p[1], w.p[2], WRIST[0], WRIST[1], WRIST[2], k.p[0], k.p[1], k.p[2], WRIST[0], WRIST[1], WRIST[2]); });
+      return self.lines(o);
+    })();
     var g = [], t = d.table;
     if (t) {
       var z = t.c[2] + t.h[2] + 0.0006, c = C.grid, step = 0.05;
@@ -237,10 +243,11 @@
     if (d.table) tri(this.cube, matOf(I3, d.table.c, d.table.h), C.table);
     if (thing) tri(res.mesh, matOf(thing.R, thing.p), BLOCK);
     if (wrist && !d.no_wrist) {                                          // the reference holds a wrist pose only: no fingers are drawn for it
-      if (d.wrist_sphere && !act) tri(self.sphere, matOf(I3, wrist.p, [0.02, 0.02, 0.02]), C.hand);   // a run may ask for the reference's wrist as a sphere
+      if (d.wrist_sphere && !act) tri(self.sphere, matOf(I3, wrist.p, [0.02, 0.02, 0.02]), d.wrist_axes ? WRIST_NOW : C.hand);   // a run may ask for the reference's wrist as a sphere
       else hand(wrist, q, C.hand, undefined, !act);
     }
     d.keypoints.forEach(function (k) { tri(self.sphere, matOf(I3, k.p, [0.005, 0.005, 0.005]), C.mark); });
+    if (d.wrist_axes && !act) (d.wrist_keypoints || []).forEach(function (k) { tri(self.sphere, matOf(I3, k.p, [0.016, 0.016, 0.016]), WRIST); });   // the wrist keypoints: solid, their own colour
     useLine(); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     ln(res.grid, gl.LINES, 0, res.grid.count, 1, 0.35);
     if (act) {
@@ -251,7 +258,7 @@
     } else {
       ln(res.tc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.tc, gl.LINE_STRIP, 0, rr + 1, 3, 1);
       if (!d.no_wrist) { ln(res.wc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.wc, gl.LINE_STRIP, 0, rr + 1, 3, 1); if (!d.wrist_sphere) ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); }
-      if (d.wrist_axes && !d.no_wrist) { ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); ln(res.wkTicks, gl.LINES, 0, res.wkTicks.count, 4, 1); }
+      if (d.wrist_axes && !d.no_wrist) { ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); ln(res.wkTicks, gl.LINES, 0, res.wkTicks.count, 4, 1); ln(res.wkLinks, gl.LINES, 0, res.wkLinks.count, 1, 0.55); }
       ln(res.tcTicks, gl.LINES, 0, res.tcTicks.count, 2, 0.95);
       if (overlay) {
         if (!this.ov || this.ov.stamp !== overlay.stamp) {
@@ -265,7 +272,7 @@
       d.keypoints.forEach(function (k) {
         var a = pose(d.tc, k.row), b = pose(d.wc, k.row);
         tri(res.mesh, matOf(a.R, a.p), BLOCK, 0.22);
-        if (!d.no_wrist) { if (d.wrist_sphere) tri(self.sphere, matOf(I3, b.p, [0.02, 0.02, 0.02]), C.hand, 0.22); else hand(b, d.qf, C.hand, 0.18, true); }
+        if (!d.no_wrist && !d.wrist_axes) { if (d.wrist_sphere) tri(self.sphere, matOf(I3, b.p, [0.02, 0.02, 0.02]), C.hand, 0.22); else hand(b, d.qf, C.hand, 0.18, true); }
       });
       gl.depthMask(true);
       if (overlay) overlay.keys.forEach(function (k) { tri(self.sphere, matOf(I3, k.p, [0.0075, 0.0075, 0.0075]), C.mark); });
