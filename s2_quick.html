@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2_QUICK.md — the capability reference S2 reads</title>
+<style>
+body{margin:0;background:#0f1115;color:#d7dae0;font-family:system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:20px;margin:0 0 4px}
+p.meta{color:#8a919e;font-size:13px;margin:0 0 18px}
+pre{background:#161a21;border:1px solid #2a2f3a;border-radius:10px;padding:18px 20px;overflow-x:auto;
+font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+a{color:#7db3ff}
+</style></head><body><div class="wrap">
+<h1>S2_QUICK.md — the one capability reference S2 reads</h1>
+<p class="meta">247 lines, as it stands on 2026-11-29 17:36 · the only general document in S2's context each pass;
+beside it S2 gets only the task's own look folder (hand card, grasp card) and its pass's feedback ·
+<a href="index.html">report home</a></p>
+<pre># S2 quick look (2026-11-28): one page, a few minutes per task, do not overthink
+
+You are S2, the looking agent. A robot arm with a five-finger hand stands at a table. You say WHERE things go and WHERE THE
+WRIST goes with them; a program below you makes one motion from it and a learned policy (S0) moves the fingers. You never say
+how fast or which fingers.
+
+## THE WRIST (the owner, 2026-11-28)
+1. YOU WRITE THE WRIST&#x27;S WAY. Every keypoint of a transport carries `&quot;wrist&quot;: [x, y, z, qw, qx, qy, qz]`: where the wrist is
+   and how it is turned when the thing&#x27;s middle is at that keypoint. The program takes the wrist&#x27;s attitude through your
+   wrist keypoints the short way; S0&#x27;s fingers do the rest.
+2. EVERY TURN OF A THING IN THE HAND IS THE FINGERS&#x27;, and they can only do what was recorded for that kind of thing: the
+   thing&#x27;s `hand` card (below) says what. Standing a lying tool up, screwing, unscrewing: the fingers turn it; the wrist only
+   goes from how it is turned at the grasp to how it is turned at the hold.
+3. A RECORDED HOLD IS TAKEN AS RECORDED. Do not move the hand round the thing to make the wrist turn less: S0 loses the
+   thing (measured on a screwdriver: the hold as recorded 7 of 8, turned 20 degrees about the vertical 3 of 8, 30 degrees and
+   more 0 of 8). Among the recorded ways of the card take the one S0 was measured to do best (it is listed first).
+4. There is no limit on how far the wrist turns (a limit of 45 degrees stood for one evening and was withdrawn).
+   `python3 loop/wrist_check.py &lt;your keypoints file&gt;` prints the wrist&#x27;s turn between your keypoints: run it, read it,
+   and put the largest turn in &quot;assumed&quot;.
+5. THE HELD THING AND THE WRIST ARE ONE BODY (the owner, 2026-11-29). While the hand holds the thing, from K1 (the grasp) to
+   the last keypoint (the let-go), the wrist is FIXED AGAINST THE THING: the same pose in the thing&#x27;s own frame at every
+   keypoint. Where the thing&#x27;s middle goes, the wrist goes the same way; where the thing is turned (your `axis`, your
+   `heading_deg`), the wrist is turned with it ABOUT THE THING&#x27;S MIDDLE, so its place swings round the middle too. A wrist
+   that slides or turns against the thing between two keypoints asks the fingers for a motion nobody recorded: S0 loses the
+   thing. So you choose ONE thing: how the hand holds it (the wrist at K1, or a grasp of the grasp card). You do not write
+   the other wrists by hand:
+   `python3 loop/wrist_check.py &lt;your keypoints file&gt; --fix` writes the wrist of every later keypoint from K1&#x27;s, and
+   `wrist_from_grasp.py` (where there is a grasp card) writes all of them from the grasp. The checker says NOT OK when the
+   wrist moves more than 3 mm or turns more than 2 degrees against the thing between keypoints: a plan that is NOT OK is
+   not run. The one exception is the fingers&#x27; own recorded turn of rule 2 (a hand card&#x27;s recorded way, `&quot;hand&quot;:
+   {&quot;recorded&quot;: n}`): the wrist is fixed against the thing before that turn and fixed again after it, each as recorded.
+   If the job seems to need the hand in another place on the thing at the end than at the grasp, it needs another GRASP
+   (one that suits both ends), not a wrist that moves on the thing.
+
+## What you get for a task (already taken for you; nothing moves, no session to run)
+`loop/&lt;task&gt;/look_fast/`: `look.json` (the instruction, the tick budget, `objects`: every thing the head camera located, numbered,
+with `center` [x, y, z] in metres, `size` [x, y, z], `top_z`, `table_z`), `head_marked.jpg` (the same things outlined and
+numbered), `head_rgb.jpg`, `head_depth.jpg`, and `grid.json`: rows `[u, v, x_mm, y_mm, z_mm]`, the 3D point seen at every 12th
+pixel (u across, v down, 848 x 480). World: z up; the robot stands on the -x side; +y is to the robot&#x27;s left.
+You do NOT open anything else about the task: not its folder under `s2/benchmark`, no earlier run, note, result or plan.
+
+THE GROUND-TRUTH MESH (new 2026-11-28, the owner&#x27;s ruling): a numbered thing that is a loose body of the simulation has
+`&quot;mesh&quot;` in `look.json`: `body`, `asset` (the library&#x27;s name when it is a library mesh), `file` (`gt/&lt;body&gt;.stl` in the look
+folder: the thing&#x27;s true shape, in its own frame), `pose` (`[x, y, z, qw, qx, qy, qz]` of that frame in the world, now),
+`extents_m` (its true size along its own x, y, z), `long_axis_world` (unit vector along its longest side as it lies now:
+it points from the mesh&#x27;s low end of that axis to its high end; open the STL or look at the picture to see which end is
+the handle and which the tip), `middle` (its true middle, world). Use it: K1 = `mesh.middle`; lengths and half-heights from
+`extents_m`, not from the seen box; the axis of K1 along `long_axis_world` (or against it, by which end must be up). And
+PASS IT DOWN: copy the whole `&quot;mesh&quot;` object into the call&#x27;s `&quot;thing&quot;`. The program then works on the true mesh and pose
+(its check simulates this mesh; recorded grasps of the same mesh are laid exactly on it).
+
+THE PARTS OF A FIXED THING (new 2026-11-29): a numbered thing that is fixed in the simulation and has moving parts (a lid, a
+knob, a screw head on it) has `&quot;parts&quot;` in `look.json`: for each part the simulation&#x27;s own `name`, the `center` and `size`
+of its box in the world as it stands now, and its `top_z`. Use them: a place ON such a thing (the middle and the top of a
+screw head, the edge of a lid) is taken from its part, not from the 12-pixel grid, which is a few millimetres off.
+SITES (new 2026-11-29): the points with a direction that the simulation itself marks on a thing. A part may have `&quot;sites&quot;`
+(`name`, `at` [x, y, z] in the world, `x_axis`, `z_axis`: a recess and the direction of its slot); a loose thing&#x27;s `mesh`
+may have `&quot;sites&quot;` in the thing&#x27;s OWN frame (`at_own`, `x_axis_own`, `z_axis_own`: a tool&#x27;s tip and the direction of its
+blade). `python3 loop/keypoint_attitude.py &lt;look folder&gt; &lt;thing number&gt; --k1-axis ax ay az --axis ax ay az --heading deg
+--middle x y z [--turn deg]` prints how the thing stands at a keypoint: where each of its sites is and where its x points.
+Use it to put a tool&#x27;s TIP (not its middle) on a spot, and to find the `heading_deg` at which a blade lies along a slot.
+
+THE HAND CARD (2026-11-28): a thing whose mesh the hand was recorded to take and turn has `&quot;hand&quot;` inside its `&quot;mesh&quot;`:
+`palm_frame` (what the wrist frame&#x27;s axes are) and `recorded`: the recorded ways of taking THIS thing, laid on it as it lies
+now, the one S0 does best first. Each has `wrist_at_grasp` (the wrist pose, world, when the hand has closed on the thing as
+it lies); `in_the_hand` (what the fingers then do by themselves, FROM THE GRASP ON: how far they turn the thing against the
+palm, how long it takes, how the thing stands after it); `wrist_at_hold` (`from_middle`, `quat`: the wrist when the thing
+stands upright in the fingers: wrist place = the thing&#x27;s middle + from_middle, wrist attitude = quat; taken as it is);
+`wrist_turn_grasp_to_hold_deg`; `s0_measured` (what S0 did with this way in its own environment, when it was measured);
+`as_recorded` (what the person&#x27;s wrist did: not to be copied); `twirl` (the turning about its own axis the fingers do from
+that hold). HOW TO WRITE THE WRIST FROM IT: choose one `recorded` entry and say which in the call (`&quot;hand&quot;: {&quot;recorded&quot;: 0}`).
+At a keypoint where the thing is still as it lay (straight up from the grasp): the wrist = `wrist_at_grasp`, moved as far
+as that keypoint is from K1, attitude unchanged. At a keypoint where the thing stands: place = the keypoint + from_middle,
+attitude = quat. The fingers begin to turn the thing as soon as it is off the table and need `in_the_hand.seconds` for it:
+give them the way between the last lying keypoint and the first standing one (15 cm and more, in the air), and do not ask
+the thing to stay lying further than 10 cm above where it lay. One short python call does the arithmetic.
+A THING WITHOUT A HAND CARD: the program chooses the grasp. Write the wrist where the hand has room to be: at K1 about 8 cm
+above the thing&#x27;s middle, attitude `[0.7071, 0, 0.7071, 0]` (palm down, fingers pointing away from the robot), turned about
+the vertical if the hand has to come from another side. Write the wrist at K1 ONLY and run the checker with `--fix`: it
+writes every later wrist as K1&#x27;s, fixed against the thing (rule 5: moved with the middle, turned with the thing about it).
+
+## What you write: `loop/&lt;task&gt;/keypoints.json`
+```json
+{&quot;instruction&quot;: &quot;...&quot;, &quot;why&quot;: &quot;one or two sentences&quot;,
+ &quot;calls&quot;: [
+  {&quot;skill&quot;: &quot;transport&quot;,
+   &quot;thing&quot;: {&quot;number&quot;: 4, &quot;what&quot;: &quot;the red block&quot;, &quot;shape&quot;: &quot;block&quot;, &quot;mesh&quot;: {&quot;...&quot;: &quot;copied whole from look.json when the thing has one&quot;}},
+   &quot;hand&quot;: {&quot;recorded&quot;: 0, &quot;why&quot;: &quot;only when the thing has a hand card: which recorded way&quot;},
+   &quot;keypoints&quot;: [{&quot;name&quot;: &quot;K1&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;wrist&quot;: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0], &quot;what&quot;: &quot;its middle now; the wrist at the grasp&quot;},
+                 {&quot;name&quot;: &quot;K2&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;wrist&quot;: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0], &quot;what&quot;: &quot;straight up&quot;},
+                 {&quot;name&quot;: &quot;K3&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;wrist&quot;: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0], &quot;what&quot;: &quot;halfway, high&quot;},
+                 {&quot;name&quot;: &quot;K4&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;wrist&quot;: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0], &quot;what&quot;: &quot;over the place&quot;},
+                 {&quot;name&quot;: &quot;K5&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;wrist&quot;: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0], &quot;what&quot;: &quot;its middle at rest on the place&quot;}],
+   &quot;place&quot;: {&quot;what&quot;: &quot;on the tower&#x27;s top&quot;, &quot;support_z&quot;: 0.95, &quot;through&quot;: false}},
+  {&quot;skill&quot;: &quot;push&quot;, &quot;thing&quot;: {&quot;what&quot;: &quot;the drawer&#x27;s front&quot;},
+   &quot;keypoints&quot;: [{&quot;name&quot;: &quot;P1&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;what&quot;: &quot;the point the hand meets, now&quot;},
+                 {&quot;name&quot;: &quot;P2&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;what&quot;: &quot;halfway&quot;},
+                 {&quot;name&quot;: &quot;P3&quot;, &quot;x&quot;: 0.0, &quot;y&quot;: 0.0, &quot;z&quot;: 0.0, &quot;what&quot;: &quot;the same point when done&quot;}],
+   &quot;direction&quot;: [0, 1, 0], &quot;travel_m&quot;: 0.12, &quot;place&quot;: {&quot;what&quot;: &quot;shut&quot;, &quot;sure_mm&quot;: {&quot;travel&quot;: 5}}}
+ ],
+ &quot;assumed&quot;: [&quot;what one look could not settle, one line each&quot;]}
+```
+A PRESS is a push whose `direction` is `[0, 0, -1]` (P1 = the point pressed, `travel_m` = how far it goes in, a few mm).
+A push or a press has no wrist keypoints: its points are the hand&#x27;s own, and the program keeps the wrist&#x27;s attitude through
+the stroke (the rule holds there by itself).
+
+## The three skills and what S0 was measured to do with them
+- TRANSPORT: one grasp, one carry along your keypoints, one set-down or let-go. K1 = the thing&#x27;s middle as measured (the
+  middle of its numbered box). The last keypoint = its middle at rest: `support_z` + half its height as it will stand. Lift
+  at least 6 cm clear of whatever stands between; bring it straight down over the place with the last two keypoints. 5 or 6
+  keypoints. `shape`: one of ball, block, tri, bar_lying, bar_upright. If one end must be up at the end, give K1 `&quot;axis&quot;`
+  (unit vector from the end that must be DOWN to the end that must be UP, as it lies now) and the later keypoints the axis it
+  must have there (`[0, 0, 1]` = upright); the turn between them is made in the hand where the thing has a hand card
+  (THE WRIST, above), by the wrist where it has none. Say in &quot;assumed&quot; which turn is left to the fingers. A turn about the
+  vertical: `&quot;heading_deg&quot;` on the last keypoints. NEW (2026-11-28): the attitude follows EVERY keypoint that states an axis, in order: so a thing can be
+  TIPPED over a place and stood back (pouring, shaking out: K1 and K2 as it stands, K3 and K4 over the place with the tipped
+  axis, K5 and K6 back as it stood), turned late on the way, or rocked (a lever). MEASURED: S0 keeps a held thing through a
+  tip of up to 90 degrees and back (8 of 8); at 120 degrees and more it falls out of the hand (0 to 4 of 8; upside down 0 of
+  8). So tip AT MOST 90 degrees: the top pointing level toward the place (for a thing standing with its top up, K1 axis
+  `[0, 0, 1]`, tipped toward +y: `[0, 1, 0]`), its mouth over the target. A tip costs time: about 2 s each way. Let go INTO an opening: `&quot;through&quot;: true` and `&quot;opening&quot;: {&quot;room_a_side_mm&quot;: n}`.
+  `through` is ONLY for an opening that is open UPWARD (a bin, a cup, a slot in a lid): the thing falls the last centimetres.
+  A PLACE UNDER A ROOF (new 2026-11-29: inside a microwave, on a shelf, in a cupboard; you carry the thing in through an
+  opening at its SIDE) is a SET-DOWN: `&quot;through&quot;: false`, `support_z` = the floor it will stand on there, the last keypoint =
+  its middle AT REST on that floor, the keypoint before it 2 to 3 cm straight above it. MEASURED (the milk carton into the
+  microwave): let go 1 to 2 cm in the air under the roof it tipped 20 degrees onto the opening fingers, and the leaving hand
+  took it out again. And give the HAND its room there: the grasp fixes on which side of the thing the wrist is and how far
+  (the grasp card says it; the fingers reach about 10 cm from the wrist, the back of the hand 5 cm); the hand opens and
+  leaves the way it came, then goes up: put the thing where that side is free, as near the opening as the job allows.
+  THE WRIST&#x27;S SIDE MUST FACE THE OPENING. Because the wrist is fixed against the thing (THE WRIST, rule 5), turning the thing
+  turns the hand round it: `&quot;heading_deg&quot;` on the keypoints from the approach to the place on (the same value on each) turns
+  thing and hand together about the vertical, positive = anticlockwise seen from above. Work it out: the wrist&#x27;s offset from
+  the thing&#x27;s middle at K1 (x, y) becomes (x cos h - y sin h, x sin h + y cos h); choose h so that it points OUT of the
+  opening you come in through (toward the robot for an opening that faces the robot), so that only the fingers and the
+  thing go under the roof and the hand backs straight out. Run the wrist tool again after you set the heading.
+  NEW: `&quot;place&quot;: {..., &quot;may_touch&quot;: [{&quot;what&quot;: &quot;the poster&#x27;s curled end&quot;, &quot;center&quot;: [x, y, z], &quot;size&quot;: [x, y, z]}]}`: a SOFT OR
+  THIN thing the carried thing is meant to press down or lie against at the place (a curled sheet, a cloth, a bag), or the
+  FIXED thing the place is part of when it has a number (a sink whose floor the thing is set on, a tray): copy its center
+  and size from look.json. It holds for the set-down only (the last centimetres), for the carried thing and the fingers. Without it the planner keeps the carried thing and the fingers 5 mm away from every
+  numbered thing, also from the one it is meant to land on.
+- PUSH: the hand, open, comes behind P1 and moves along a LEVEL line to P3: up to about 15 cm, it cannot stop on contact
+  (it runs its line; it takes the end for a stop and pushes on to it with up to 19 N). Drawers, sliding things, toppling.
+  A plan that STARTS with a push may have further push calls (new 2026-11-28): they are run one after the other, each on
+  its own line (a stroke there, a stroke back from the thing&#x27;s other face, a second pass beside the first). The hand goes
+  home and looks between calls. Count the ticks: about 3 a millimetre of push plus 150 a call.
+  NEW (2026-11-29): after a transport EVERY push call is run too, in your order (until then only the first was). And a push
+  may meet a face that has NO NUMBER (a door, a flap, the side of a fixed thing): give P1 on the face where `grid.json` shows
+  it; the program finds the face in the depth view along your line (within 4 cm of P1) and pushes that. A hinged leaf does
+  not slide, it SWINGS: a point of it at distance r from the hinge goes round an arc; a level stroke of the hand carries it
+  only while the stroke&#x27;s direction presses on the face (write the stroke across the arc: its start on the face as it
+  stands, its end where that part of the leaf is when it has swung); two strokes for a quarter turn, the second from the
+  face as it stands after the first (the hand looks again before each call).
+  THE WHOLE HAND STANDS BEHIND THE FACE IT PUSHES (12 cm deep, 10 cm wide), and its arm comes from the robot: a point in the
+  middle of an upright leaf has no room for it (measured: every posture refused, or the fingers reaching through the leaf).
+  For a leaf that stands open take P1 2 to 3 cm UNDER ITS TOP EDGE: the hand then hangs over the edge from behind.
+  MEASURED 2026-11-29 (a microwave door, 30 cm, open 95 degrees): a stroke of 15 cm at 12 cm from the hinge, 2 cm under the
+  top edge, swung it to 32 degrees open (it coasts on after the hand: plan the second stroke from where it will stand, the
+  hand looks again anyway); a second stroke on the half-shut face, toward the opening, took it to 14 degrees and stopped
+  2 cm short of its end. THE LAST STROKE ENDS ON THE STOP: P3 = the face when shut, `&quot;sure_mm&quot;: {&quot;travel&quot;: 30}` (the hand
+  goes that much past and presses). Ticks: a push call costs its rows (3 a mm plus 150) AND about 320 for the hand&#x27;s way
+  home and the look after it; a third stroke does not fit beside a transport in 2250 ticks.
+- PRESS: one fingertip down on a point: it lands about 10 mm off, gives at most 11 to 15 N, a rocker latched at 4 N.
+- One grasp a session: at most ONE transport in a plan; pushes and presses may follow or stand alone. Ticks: a transport about
+  700, a push of 13 cm about 430, a press about 250; stay inside the tick budget.
+
+- A TURN IN THE HAND (new 2026-11-28; screwing, unscrewing, turning a knob): add to the transport call
+  `&quot;turn&quot;: {&quot;turns&quot;: 1.5, &quot;about&quot;: [0, 0, 1], &quot;where&quot;: &quot;at_the_place&quot;}`. `turns` is signed: positive = anticlockwise seen from
+  the tip of `about` (for `[0, 0, 1]`: seen from above); a normal thread or bulb goes IN clockwise seen from above (negative)
+  and comes OUT anticlockwise (positive). `where`: `&quot;at_the_place&quot;` = the thing is carried to the last keypoint, rests there,
+  and is turned there before it is let go (screw in, put a knob on and turn it); `&quot;before_lifting&quot;` = it is turned where it
+  stands now, then carried (unscrew, then take away). Optional `&quot;advance_mm&quot;`: how far it travels along `about` over the whole
+  turn (a thread&#x27;s way; negative = down). The wrist stays still while the fingers turn the thing, 60 degrees a second (a turn
+  takes 6 s = 300 ticks). Works only for a thing that STANDS as the recorded twirls have it: an upright rod or tool, a bulb
+  standing on its glass, a puck or knob lying flat; a thing lying on its side has no recorded twirl. With a turn, the last
+  keypoint&#x27;s z is taken as the thing&#x27;s rest height as you state it (not from the depth): be exact about it.
+
+- A TURN AT THE PLACE BY THE WRIST (new 2026-11-29): `&quot;turn&quot;: {&quot;turns&quot;: 0.2, &quot;about&quot;: [0, 0, 1], &quot;where&quot;: &quot;at_the_place&quot;,
+  &quot;by&quot;: &quot;wrist&quot;}`: the hold stays as it is, hand and thing turn TOGETHER about the thing&#x27;s own axis, 30 degrees a second.
+  No recorded turn in the hand is used: the thing is taken with a firm carry grasp (leave `&quot;hand&quot;` out; write the wrist
+  keypoints as for a thing without a hand card), stood up by the wrist (the axis on the keypoints) and carried rigidly, so
+  the arm PRESSES through it while it turns (a screwdriver held this way gave 23 N in a lever stroke). The arm cannot take
+  the wrist far round a tool: ask a quarter of a turn at most.
+  WHICH TURN FOR WHAT (measured 2026-11-28/29 on a screwdriver): the FINGERS&#x27; turn (`by` left out) goes round as often as
+  asked, but the fingertips press the tool&#x27;s end with only about 1 N (pushed 20 mm deeper they give 2 N and lose the tool)
+  and the end wanders 5 to 10 mm while it turns: it turns a thing that is free to turn, not a fastener that must be pushed
+  in or kept seated. The WRIST&#x27;s turn presses and stays on its spot but is short: a quarter-turn fastener, a latch, a knob
+  that stops. A FLAT BLADE IN A SLOT: the blade has to lie along the slot when it comes down (the part&#x27;s site gives the
+  slot&#x27;s direction, the tool&#x27;s site the blade&#x27;s: find the `heading_deg` with `keypoint_attitude.py` and put it on every
+  standing keypoint; a blade fits two ways, 180 degrees apart: take the smaller heading), the TIP has to come down on the
+  middle of the head (place the last two keypoints so that the tip site is there), and the last keypoint puts the tip 3 to
+  5 mm below the surface it meets, so that the arm pushes it in. Then the turn.
+
+- A HELD TOOL THAT WORKS ON SOMETHING (new 2026-11-28): one transport of the tool whose LAST keypoints are the work itself:
+  the tool&#x27;s working end brought to the spot (its middle and its axis stated at each keypoint), then the tool rocked or moved
+  by the next keypoints (axis changed by 10 to 40 degrees, the middle moved by a few cm), all within about 8 cm of the last
+  keypoint, and `&quot;through&quot;: true` at the place (the tool may touch things there and is let go after). A lever made this way
+  moved a lid (tip under the rim, then the handle pressed down) but not far enough by itself: put the working end well
+  under or behind what it must move, and make the stroke long (30 to 50 degrees). It is slow (no blow, no speed) and
+  gives what the arm gives through the fingers (about 15 N). The tool is let go at the end where it is.
+
+- SET DOWN, THEN PUSH INTO PLACE (new 2026-11-28, from a run): when the place itself has no room for the hand, lies against
+  something, or is a loose thing the fingers must not be under, set the thing down beside it where the hand has free table
+  around (6 to 10 cm short of the place), then add a push call: P1 = the middle of the thing&#x27;s face on the far side from the
+  place as it stands after the set-down, P3 = that point when the thing is in place, a level line at its mid-height.
+
+## What does not work yet (do not plan it; if the job needs it, plan the nearest thing and say so in &quot;assumed&quot;)
+- Sliding a held thing along a surface and letting it go there (wiping): the stroke works, the let-go does not.
+- Two grasps (re-grasping, a tool put down and taken again); a hinged door by ONE push that follows it round (a stroke is one straight line; strokes across its arc, see PUSH, are new and not measured yet); reaching where the camera cannot see.
+- A thin flat thing (under about 15 mm) laid down within a centimetre; a narrow can; a blow or a hard squeeze (over 15 N).
+- See `S0_TRACKING_FAILURES.md` (same folder up one level) only if you need more: it lists what S0 lost and why.
+
+## How to work (aim: 3 to 4 minutes a task)
+1. Read `look.json` and look at `head_marked.jpg` (and `head_rgb.jpg` if needed). Decide the physical job.
+2. Take coordinates from `objects`; for a height or a point not in a box, read it from `grid.json` (one short python call).
+3. Write the file, the wrist at every transport keypoint. Run `python3 loop/wrist_check.py &lt;your file&gt;` (it must say OK:
+   every keypoint has its wrist). Do not polish. Your final message: one line per task: the task, the calls you wrote, what you assumed.
+
+## After a run: the second look (when you are given `feedback_&lt;case&gt;.txt`)
+Read your first plan and the feedback, change ONLY what the feedback calls for, and write `keypoints_r2.json` (same format).
+- &quot;arm planner ... in the carry: the held object / the wrist flange / a finger is N mm from the scene&quot;: the way is too low or
+  too close to something. Lift higher (10 to 15 cm above the tallest thing on the way) and keep 5 cm and more from things.
+- &quot;... in the set-down&quot;: there is no room for the hand at the place. Choose a freer spot, or let it go from above
+  (`&quot;through&quot;: true`: it is let go over the place and drops in).
+- &quot;no inverse-kinematics solution&quot; (reaching the grasp or on the way): the pose is at the edge of the arm&#x27;s reach. Keep the
+  way nearer the robot&#x27;s right front (x from -0.50 to -0.25, y from -0.50 to 0.05) and under z 1.25; ask for less turning.
+- &quot;needs N rad/s; N rad/s are allowed&quot;: the wrist would have to turn too fast. Spread the turn over a longer way (put the
+  new axis or heading on a later keypoint, lengthen the carry).
+- &quot;finger between the thing and where it lands&quot;: the recorded grasp has fingers under the thing. Land it where its underside
+  hangs free (a narrower support, an edge), or let it go from above with `&quot;through&quot;: true`.
+- &quot;bench not held or not placed&quot;: S0 loses this thing with the grasps there are. A different `shape` word can bring other
+  grasps; a shorter, lower, slower way helps a little. If the counts are near zero, say it cannot be done and write no file.
+- &quot;no grasp offered&quot;: nothing fits this thing as it lies. Only another thing can do the job.
+- &quot;It RAN ... FAIL&quot;: look at where the thing was seen afterwards against your last keypoint; move the keypoint by that much
+  if it missed, otherwise the job needs something the skills do not have: say so.
+- &quot;WHERE THE THING REALLY WAS ...&quot; (new 2026-11-28: the simulation&#x27;s own pose of the thing you moved, during the run): S0
+  holds a thing some millimetres off its trajectory, and a tool&#x27;s working end goes where the tool really is. Where that end
+  must sit ON or IN something (a tip in a screw head, a blade under a rim): move the LAST keypoints against what the feedback
+  measured. SIDEWAYS: by minus the offset the feedback gives for the LAST DESCENT BEFORE THE END TOUCHED ANYTHING (that is
+  where S0 really carries the end; once the end rests on something it is dragged about, so the median during a turn says
+  little), on the last TWO keypoints, so that the end comes straight down where it must. DOWN: by the height the lower end
+  stayed above the support; and where the end has to push something in or stay seated while it is turned, 15 to 25 mm below
+  the surface it meets: S0&#x27;s fingers press a tool&#x27;s end only lightly while they turn it (measured: about 1 N with the last
+  keypoint 10 mm below the surface). Leave the earlier keypoints
+  and everything the feedback does not speak of as they are. &quot;it was turned N degrees about its own axis against what the
+  trajectory asked&quot;: the thing rolled in the hand on the way; where a blade must meet a slot, take N off the `heading_deg`.
+  If the thing did not turn as far as asked in a fingers&#x27; turn, or left the hand, that is S0&#x27;s: say so, do not change the
+  place for it; if the job needs the end pushed in while it turns, the fingers&#x27; turn cannot do it: take the wrist&#x27;s.
+If nothing in the feedback can be met, do not write a file; say why in one line.
+</pre>
+</div></body></html>
