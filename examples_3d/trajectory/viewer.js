@@ -228,7 +228,10 @@
     useLit();
     if (d.table) tri(this.cube, matOf(I3, d.table.c, d.table.h), C.table);
     if (thing) tri(res.mesh, matOf(thing.R, thing.p), BLOCK);
-    if (wrist && !d.no_wrist) hand(wrist, q, C.hand, undefined, !act);   // the reference holds a wrist pose only: no fingers are drawn for it
+    if (wrist && !d.no_wrist) {                                          // the reference holds a wrist pose only: no fingers are drawn for it
+      if (d.wrist_sphere && !act) tri(self.sphere, matOf(I3, wrist.p, [0.02, 0.02, 0.02]), C.hand);   // a run may ask for the reference's wrist as a sphere
+      else hand(wrist, q, C.hand, undefined, !act);
+    }
     d.keypoints.forEach(function (k) { tri(self.sphere, matOf(I3, k.p, [0.005, 0.005, 0.005]), C.mark); });
     useLine(); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     ln(res.grid, gl.LINES, 0, res.grid.count, 1, 0.35);
@@ -239,7 +242,7 @@
       ln(res.taTicks, gl.LINES, 0, res.taTicks.count, 1, 0.9);
     } else {
       ln(res.tc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.tc, gl.LINE_STRIP, 0, rr + 1, 3, 1);
-      if (!d.no_wrist) { ln(res.wc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.wc, gl.LINE_STRIP, 0, rr + 1, 3, 1); ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); }
+      if (!d.no_wrist) { ln(res.wc, gl.LINE_STRIP, 0, d.rows, 1, 0.8); ln(res.wc, gl.LINE_STRIP, 0, rr + 1, 3, 1); if (!d.wrist_sphere) ln(res.wcTicks, gl.LINES, 0, res.wcTicks.count, 1, 0.9); }
       ln(res.tcTicks, gl.LINES, 0, res.tcTicks.count, 2, 0.95);
       if (overlay) {
         if (!this.ov || this.ov.stamp !== overlay.stamp) {
@@ -252,7 +255,8 @@
       useLit(); gl.depthMask(false);                                     // onion skins: the thing and the hand at the keypoints
       d.keypoints.forEach(function (k) {
         var a = pose(d.tc, k.row), b = pose(d.wc, k.row);
-        tri(res.mesh, matOf(a.R, a.p), BLOCK, 0.22); if (!d.no_wrist) hand(b, d.qf, C.hand, 0.18, true);
+        tri(res.mesh, matOf(a.R, a.p), BLOCK, 0.22);
+        if (!d.no_wrist) { if (d.wrist_sphere) tri(self.sphere, matOf(I3, b.p, [0.02, 0.02, 0.02]), C.hand, 0.22); else hand(b, d.qf, C.hand, 0.18, true); }
       });
       gl.depthMask(true);
       if (overlay) overlay.keys.forEach(function (k) { tri(self.sphere, matOf(I3, k.p, [0.0075, 0.0075, 0.0075]), C.mark); });
