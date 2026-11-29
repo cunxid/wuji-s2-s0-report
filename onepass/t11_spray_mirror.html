@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>t11_spray_mirror: the harness's passes, step by step</title><style>
+body{font:15px/1.55 system-ui,sans-serif;max-width:1320px;margin:24px auto;padding:0 16px;color:var(--text-primary);background:var(--page)}
+.viz-root{color-scheme:light;--page:#fafafa;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--line:#dddddd;--series-1:#257de0;--box:#eef3fb}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--page:#121212;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#333333;--series-1:#338ced;--box:#1d2633}}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:20px;margin:30px 0 6px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:18px;margin:0 0 6px}h4{font-size:14px;margin:14px 0 2px}
+a{color:var(--series-1)}.na{color:var(--text-secondary);font-size:13px}.one{font-size:16px;margin:2px 0 8px}code{font-size:12.5px}
+.box{background:var(--box);border-left:4px solid var(--series-1);padding:10px 14px;border-radius:6px;margin:10px 0}
+.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border:1px solid var(--line);border-radius:12px;background:var(--surface-1);margin:0 4px 3px 0}
+.chip.ok{border-color:#1a7f37;color:#1a7f37}.chip.bad{border-color:#b42318;color:#b42318}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:900px){.pics{grid-template-columns:1fr}}
+.pics img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}figure{margin:0}figcaption{font-size:13px;color:var(--text-secondary);margin:4px 0 0}
+.step{background:var(--surface-1);border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:12px 16px;margin:14px 0}
+.step .when{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+details.more{margin:10px 0 2px;border-top:1px solid var(--line);padding-top:8px}details.more>summary{color:var(--series-1)}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--text-secondary)}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}table.t td,table.t th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:12px;color:var(--text-secondary);font-weight:600}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{margin:2px 0 6px;padding-left:20px}li{margin:2px 0}details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+pre.rep{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}.tabs button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--series-1);border-color:var(--series-1);color:#fff}
+iframe.traj{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;display:block;background:var(--surface-1)}
+iframe.wide{height:700px}
+.cap{font-size:13px;color:var(--text-secondary);margin:4px 0 0;min-height:36px}
+</style></head><body class='viz-root'>
+<p class='na'><a href='../onepass.html'>all environments of the overnight run</a> · <a href='../examples.html'>the unit test on t07</a> · <a href='../daily50_task/t11_spray_mirror.html'>this task's page among the 50</a> · <a href='../index.html'>dashboard</a> · built 2026-11-29 02:44 EST</p>
+<h1>t11_spray_mirror: the harness's passes, step by step</h1>
+<p class='one'>The instruction the session gives: <b>“Spray glass cleaner on the mirror.”</b> <span class='chip'>tick budget 2250</span></p>
+<div class='box'><b>What this page is.</b> The passes of the harness on this environment in the overnight run of 2026-11-29, each shown as the pipeline it runs: <b>S2 writes the keypoints of the thing and of the wrist on the ground-truth mesh → the skill generates one S0 trajectory → S0 tracks it in its own environment → S0 tracks it in the task's scene on the arm</b>. From the second pass on S2 also reads what a script measured in the pass before. Every pass that fails is kept as a measurement of S0 (the table at the end). Each step shows its result with a short description; open <i>Details</i> for the rest.</div>
+<p><span class='chip bad'>pass 1: refused: nothing to declare on the line</span></p>
+<h2>The agent's observation</h2><div class='pics'><figure><img src='media/t11_spray_mirror_head_rgb.jpg' alt='the head camera, colour' loading='lazy'><figcaption>the head camera, colour</figcaption></figure><figure><img src='media/t11_spray_mirror_head_marked.jpg' alt='the things the session located, numbered' loading='lazy'><figcaption>the things the session located, numbered</figcaption></figure></div>
+<h2>Pass 1, step by step</h2>
+<div class='step' id='step1' style='border-left-color:#666666'><h3>Step 1 — S2 generates the keypoints and the wrist&#x27;s way, on the ground-truth mesh</h3><p><span class='chip'>83 s</span><span class='chip'>54,778 tokens</span><span class='chip'>1 call: push</span></p><p><b>S2's plan:</b> The bottle stands 20 cm in front of the mirror with its nozzle already pointing at it; the only thing left is to squeeze the trigger, so one level push on the trigger&#x27;s face toward the bottle&#x27;s back, the bottle left where it stands.</p><img src='media/t11_spray_mirror_head_marked.jpg' style='max-width:848px;width:100%;border-radius:8px;border:1px solid var(--line)' alt='the things numbered'><p class='cap'>This plan carries nothing: it is a push or a press of the hand, so there are no keypoints of a thing and no wrist keypoints (the program keeps the wrist's attitude through a stroke).</p><details class='more'><summary>Details</summary><p><b>push:</b> the spray bottle&#x27;s trigger; P1 (-0.345, -0.408, 1.091); P2 (-0.346, -0.415, 1.091); P3 (-0.348, -0.423, 1.091); direction [-0.1392, -0.9903, 0.0], 15 mm</p><h4>What S2 says it assumed</h4><ul><li>no transport, so no wrist keypoints; largest wrist turn 0 degrees</li><li>the face of the mirror seen from the robot is taken to be its back (brown, with a strut); the glass is taken to face -y, toward the bottle</li><li>the nozzle points 44 degrees off the mirror&#x27;s normal; its line still meets the mirror near (-0.30, -0.11, 1.11), so the bottle is not turned</li><li>the bottle is free standing: a push on the trigger 20 cm above the table may slide or topple it before the trigger gives; a squeeze of a held trigger is not among the skills</li><li>the hand has 20 cm between nozzle and mirror to come in front of the trigger</li></ul><details><summary>S2's own account (word for word)</summary><pre class='rep'>t11_spray_mirror: one push call (the spray bottle&#x27;s trigger, 15 mm toward the bottle&#x27;s back, P1 -0.3455 -0.4078 1.0915); assumed: the glass faces the bottle, the nozzle&#x27;s line (44 degrees off the normal) still meets the mirror, the free-standing bottle may slide or topple before the trigger gives, no transport so wrist turn 0.
+
+RESULT: OK
+
+## How I reasoned
+- I saw a framed mirror (#0) standing near the robot, a spray bottle (#2) upright to its right (-y), and a plant, a dark thing and a cloth far off that have no part in the job.
+- The physical job is to squeeze the bottle&#x27;s trigger while the nozzle points at the glass.
+- The bottle&#x27;s ground-truth pose (yaw 82 degrees) and its nozzle site put the nozzle at about (-0.342, -0.385, 1.11) pointing along (0.14, 0.99, 0), toward the mirror.
+- A plane fitted to the grid points on the mirror is vertical with normal (-0.58, 0.81, 0); the nozzle is 20 cm from it and its line meets it near (-0.30, -0.11, 1.11), inside the mirror&#x27;s box.
+- So I did not carry or turn the bottle: a transport would only cost the one grasp and the hand would let go again before the trigger could be worked.
+- Skill: one push. P1 is the bottle&#x27;s trigger_face site laid into the world with the mesh pose; the direction is against the site&#x27;s outward axis (the bottle&#x27;s own -x); travel 15 mm of the 20 mm between the trigger&#x27;s face and back sites.
+- P3, the last keypoint, is P1 moved 15 mm along that direction; z stays at the site&#x27;s height 1.0915.
+- From the ground truth I took the mesh pose and the sites (nozzle, trigger face, trigger back); the bottle has no hand card; the mirror has no parts listed. The mesh is passed down in the call&#x27;s thing.
+- The wrist does not turn: there is no transport, the push keeps the wrist&#x27;s attitude (the checker said OK).
+- Not settled: whether the face seen from the robot is the mirror&#x27;s back (it looks brown with a strut) and the glass faces the bottle; whether the bottle slides or topples under a push 20 cm above the table before the trigger gives; whether an open hand fits in the 20 cm between nozzle and mirror. Squeezing a held trigger is not among the skills.
+</pre></details><p class='na'>One fresh looking agent, low effort, the one page <code>loop/S2_QUICK.md</code>; it opened nothing else about the task and not the failure record. Checked by a script: ok.</p></details></div><div class='step' id='step2' style='border-left-color:#666666'><div class='when'><b style='color:#666666'>not applicable</b></div><h3>Step 2 — the skill generates the trajectory (the S0 reference) from the keypoints</h3><p class='na'>Nothing is carried in this plan (a push or a press of the hand): the program makes the hand's stroke when it runs; there is no trajectory of a thing to generate.</p></div><div class='step' id='step3' style='border-left-color:#666666'><div class='when'><b style='color:#666666'>not applicable</b></div><h3>Step 3 — S0 tracks the trajectory in its own physics environment</h3><p class='na'>Nothing is carried in this plan: there is no trajectory of a thing for S0 to track in its own environment.</p></div><div class='step' id='step4' style='border-left-color:#c62828'><div class='when'><b style='color:#c62828'>fail</b></div><h3>Step 4 — in the task&#x27;s own scene, on the arm</h3><p><span class='chip bad'>refused before anything moved</span></p><p><b>The program refused before anything moved:</b> nothing to declare on the line.</p><details class='more'><summary>Details</summary><h4>How this run was made</h4><ul><li>A trial: a row the arm cannot reach takes the nearest posture and is counted (build root r9), and the trajectory is sent although the program's own check of S0 may not reach its count. A judged PASS here is not a counted pass until it is run without those switches and read by a verifier.</li><li><b>grasp taken:</b> _mocap/session_004__pickplace_cube__20260730T142419Z__f0-567</li><li><b>refused:</b> nothing_to_declare_on_the_line</li><li><b>seconds of the run:</b> 398</li></ul></details></div>
+<script>
+document.querySelectorAll('.tabs').forEach(function (tabs) {
+  var frame = document.getElementById(tabs.dataset.frame), cap = document.getElementById(tabs.dataset.cap);
+  tabs.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      frame.src = b.dataset.src; cap.textContent = b.dataset.cap;
+    });
+  });
+});
+</script></body></html>
