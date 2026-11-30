@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="system-ui,sans-serif" role="img" aria-label="how S2 uses the trackability model">
+  <style>
+    .box{fill:#ffffff;stroke:#c2c2c2;stroke-width:1.5;rx:8}
+    .model{fill:#eaf6ec;stroke:#008a17;stroke-width:2}
+    .real{fill:#eef5fd;stroke:#257de0;stroke-width:2}
+    .h{font-size:13px;font-weight:700;fill:#191919}
+    .b{font-size:11px;fill:#191919}
+    .s{font-size:10px;fill:#666666}
+    .flow{stroke:#191919;stroke-width:2;fill:none;marker-end:url(#a)}
+    .loop{stroke:#008a17;stroke-width:2;fill:none;marker-end:url(#ag);stroke-dasharray:6 4}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#008a17"/></marker>
+  </defs>
+
+  <rect class="box" x="10" y="40" width="150" height="86" rx="8"/>
+  <text class="h" x="22" y="62">1. THE LOOK</text>
+  <text class="b" x="22" y="80">depth + masks,</text>
+  <text class="b" x="22" y="95">the thing's own mesh,</text>
+  <text class="b" x="22" y="110">movable parts (joints)</text>
+
+  <rect class="box" x="200" y="40" width="170" height="86" rx="8"/>
+  <text class="h" x="212" y="62">2. S2 WRITES</text>
+  <text class="b" x="212" y="80">plan.json (keypoints,</text>
+  <text class="b" x="212" y="95">place, actions) and its</text>
+  <text class="b" x="212" y="110">own search script</text>
+
+  <rect class="model" x="410" y="20" width="230" height="126" rx="8"/>
+  <text class="h" x="422" y="42">3. SCORE, NO SIMULATION</text>
+  <text class="b" x="422" y="60">every candidate: E = C x I x F</text>
+  <text class="b" x="422" y="76">C clear of the scene + flange</text>
+  <text class="b" x="422" y="91">I the arm can follow</text>
+  <text class="b" x="422" y="106">F THE MODEL: hold + set-down,</text>
+  <text class="s" x="422" y="121">spread u, untested flag, weakest rows</text>
+  <text class="s" x="422" y="138">~1 s a candidate; median 128 scored in 44 s</text>
+
+  <rect class="box" x="680" y="40" width="130" height="86" rx="8"/>
+  <text class="h" x="692" y="62">4. TOP 3</text>
+  <text class="b" x="692" y="80">best by E, different</text>
+  <text class="b" x="692" y="95">grasps; let-go</text>
+  <text class="b" x="692" y="110">rewritten (deep sink)</text>
+
+  <rect class="real" x="680" y="190" width="220" height="100" rx="8"/>
+  <text class="h" x="692" y="212">5. REHEARSAL ON THE REAL S0</text>
+  <text class="b" x="692" y="230">flat ground, 5 runs a bundle;</text>
+  <text class="b" x="692" y="245">set-down corrected once from</text>
+  <text class="b" x="692" y="260">the measured miss</text>
+  <text class="s" x="692" y="278">the model ranks; the policy decides</text>
+
+  <rect class="box" x="410" y="200" width="200" height="86" rx="8"/>
+  <text class="h" x="422" y="222">6. THE CHOICE</text>
+  <text class="b" x="422" y="240">measured counts first</text>
+  <text class="b" x="422" y="255">(solid grasp, held, inside</text>
+  <text class="b" x="422" y="270">tolerance); I x F breaks ties</text>
+
+  <rect class="real" x="150" y="200" width="200" height="86" rx="8"/>
+  <text class="h" x="162" y="222">7. ONE SCENE SESSION</text>
+  <text class="b" x="162" y="240">no trial switch, release r12</text>
+  <text class="b" x="162" y="255">(the policy is shown the</text>
+  <text class="b" x="162" y="270">thing itself); judged word</text>
+
+  <rect class="box" x="150" y="340" width="330" height="86" rx="8"/>
+  <text class="h" x="162" y="362">8. FEEDBACK + DATASET</text>
+  <text class="b" x="162" y="380">what the run did to the scene, predicted vs measured;</text>
+  <text class="b" x="162" y="395">every rehearsal and scene run becomes training data</text>
+  <text class="s" x="162" y="413">a pass: S2 ~8 min, the runner ~4 min, one session</text>
+
+  <rect class="model" x="560" y="340" width="340" height="86" rx="8"/>
+  <text class="h" x="572" y="362">9. THE LOOP BACK INTO THE MODEL</text>
+  <text class="b" x="572" y="380">retrain every 10,000 new trajectories; promote only if</text>
+  <text class="b" x="572" y="395">better on the same test rows; half of each probing round</text>
+  <text class="b" x="572" y="410">is placed where the model is least sure (1.96u - |F - 1/2|)</text>
+
+  <path class="flow" d="M160 83 H196"/>
+  <path class="flow" d="M370 83 H406"/>
+  <path class="flow" d="M640 83 H676"/>
+  <path class="flow" d="M770 126 V186"/>
+  <path class="flow" d="M676 240 H614"/>
+  <path class="flow" d="M406 243 H354"/>
+  <path class="flow" d="M250 286 V336"/>
+  <path class="loop" d="M480 383 H556"/>
+  <path class="loop" d="M730 336 C 730 300, 700 170, 648 120"/>
+  <text class="s" x="700" y="320" fill="#008a17">new generation scores the next pass</text>
+
+  <text class="s" x="10" y="470">Measured where it is used (the bars beside this figure): where the model said hold &#8805; 0.7, the share of rehearsal runs that held rose 69% &#8594; 80% &#8594; 89% over generations 3 &#8594; 5.</text>
+  <text class="s" x="10" y="488">A search returns the candidates the model errs upward on (predicted 0.7&#8211;0.9 bin held 52%), which is why step 5 rehearses on the real policy before anything runs in the scene.</text>
+  <text class="s" x="10" y="506">No bundle that failed its rehearsal ever held in the scene; of 30 executed bundles the scene held 24, and 5 of the 6 losses were the scene showing the policy the wrong object (fixed in r12).</text>
+</svg>
