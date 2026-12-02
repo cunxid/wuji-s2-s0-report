@@ -1,0 +1,105 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>t06_something p1: one pass of the search harness</title><style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--line:#e7e7e7;--axis:#c2c2c2;--box:#eef3fb;
+ --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--context:#c2c2c2;--pred:#84b9f3;--meas:#1757ac;--good:#006c10;--bad:#b42318;--code-s:#0f4a96;--code-n:#8a4b00}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+ --line:#303030;--axis:#474747;--box:#1d2633;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--context:#474747;--pred:#1b64be;--meas:#84b9f3;--good:#53c556;--bad:#eb6263;--code-s:#84b9f3;--code-n:#d28e05}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#303030;--axis:#474747;--box:#1d2633;
+ --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--context:#474747;--pred:#1b64be;--meas:#84b9f3;--good:#53c556;--bad:#eb6263;--code-s:#84b9f3;--code-n:#d28e05}
+body{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1180px;margin:24px auto;padding:0 16px;color:var(--text-primary);background:var(--page)}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:20px;margin:30px 0 6px;padding-top:10px;border-top:1px solid var(--line)}h3{font-size:16px;margin:14px 0 4px}h4{font-size:14px;margin:12px 0 2px}
+a{color:var(--series-1)}.na{color:var(--text-secondary);font-size:13px}.one{font-size:16px;margin:2px 0 8px}code{font-size:12.5px}
+.box{background:var(--box);border-left:4px solid var(--series-1);padding:10px 14px;border-radius:6px;margin:10px 0}
+.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border:1px solid var(--axis);border-radius:12px;background:var(--surface-1);margin:0 4px 3px 0}
+.chip.ok{border-color:var(--good);color:var(--good)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media (max-width:900px){.pics{grid-template-columns:1fr}}
+.pics img,video{width:100%;border-radius:8px;border:1px solid var(--line);display:block}figure{margin:0}figcaption{font-size:13px;color:var(--text-secondary);margin:4px 0 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--series-1)}details.more{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}table.t td,table.t th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:12px;color:var(--text-secondary);font-weight:600}td.n,th.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+ul{margin:2px 0 6px;padding-left:20px}li{margin:2px 0}
+pre.rep{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0}
+pre.code{white-space:pre;overflow-x:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;counter-reset:ln}
+pre.code .ln{counter-increment:ln;display:inline-block;width:2.4em;margin-right:12px;color:var(--text-secondary);text-align:right;user-select:none}
+pre.code .ln::before{content:counter(ln)}
+pre.code .k{font-weight:700}pre.code .s{color:var(--code-s)}pre.code .c{color:var(--text-secondary);font-style:italic}pre.code .n{color:var(--code-n)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:12px system-ui,sans-serif;fill:var(--text-secondary)}.chart text.lab{fill:var(--text-primary);font-weight:600}.chart text.tick{font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:2px 0 6px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%}.legend i.line{width:18px;height:2px;border-radius:1px}
+.tip{position:absolute;pointer-events:none;display:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12.5px;max-width:360px;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:5}
+.tip b{font-weight:700}.tip .sub{color:var(--text-secondary)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}.kv>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kv .v{font-size:20px;font-weight:600}.kv .l{font-size:12px;color:var(--text-secondary)}
+</style></head><body class='viz-root'><p class='na'>the search harness · task t06_something · pass 1 · built 2026-12-01 20:22 from the pass's own files</p>
+<h1>t06_something, pass 1: one pass of the search harness, end to end</h1>
+<p class='one'>The instruction the session gives: <b>“None”</b> <span class='chip '>tick budget None</span></p>
+<p><span class='chip '>result: the pass has no record yet</span><span class='chip '>not counted</span><span class='chip bad'>A LABELLED TEST: no S2 agent wrote this folder</span><span class='chip bad'>audit: FAILS</span></p>
+
+
+
+<div class='box'><b>What this page is.</b> One pass: S2 looks, writes a plan and a short search script; the script scores candidate trajectories without simulation (<b>I</b>: the arm can follow, <b>F</b>: a model of “S0 will track this”, <b>C</b>: clear of the scene; executable = all three, E = C x I x F); the best three are rehearsed on the real S0 on flat ground; the best measured one is executed in the task's scene and judged; every measured run goes back into the model's data. S0 is the new checkpoint only (release r10, engine v25). Open <i>Details</i> for the rest.</div>
+<h2>1. The task and the look</h2>
+<div class='pics'></div>
+<h2>2. The plan, in words (a tool test: written by the test's maker in S2's place)</h2>
+<h2>3. The search script (a tool test: not written by an S2 agent)</h2>
+<p class='na'>There is no search.py in the pass folder.</p>
+<details class='more'><summary>Details: what the runner checked before anything ran</summary><p><span class='chip bad'>the check: FAILED</span></p><ul><li>there is no task folder daily50/t06_something</li><li>the task has no look folder (/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/loop/overnight_1129/t06_something/look_fast)</li><li>the folder is incomplete: plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing</li></ul></details>
+<h2>4. The candidates: I against F</h2>
+<p class='na'>There is no candidates.jsonl.</p>
+<h2>5. Before anything is simulated: the let-go rewritten, then clearance (C)</h2>
+
+<p class='na'>The clearance step did not run.</p>
+<h2>6. The rehearsal on the real S0 (flat ground, its own simulator), and the set-down corrected</h2>
+<p class='na'>Nothing was rehearsed: not run: the folder is incomplete (plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing).</p>
+<h2>7. The bundle that was executed</h2>
+<p><b>No bundle was executed.</b> not run: the folder is incomplete (plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing)</p>
+<h2>8. In the task's scene</h2>
+<p class='na'>No scene session was started: .</p>
+<h2>9. The judged word and the audit</h2>
+<p><span class='chip '>judged (the run without the trial switches): no word</span><span class='chip '>not counted</span></p>
+<p class='na'>the executor&#x27;s result.json `status`: the harness&#x27;s judge after the close. The judge&#x27;s rule is not read by the runner. A judged PASS still needs its verifier.</p>
+<p><span class='chip bad'>harness-only audit: FAILS: bundles_are_the_searchs_own</span><span class='chip ok'>asked again when this page was built: every seal holds</span></p>
+<details class='more'><summary>Details: every check of the audit</summary><table class='t'><tr><th>check</th><th>holds</th><th>what was found</th></tr><tr><td>not a held out task</td><td>yes</td><td>t06_something</td></tr><tr><td>s2 files unchanged since the check</td><td>yes</td><td>0 files of S2 sealed by step a</td></tr><tr><td>step outputs unchanged</td><td>yes</td><td>1 files sealed</td></tr><tr><td>inputs read as made</td><td>yes</td><td>every input had its maker&#x27;s hash</td></tr><tr><td>every file has a maker</td><td>yes</td><td>every file of the folder was written by S2 before the check or by a step</td></tr><tr><td>evidence outside unchanged</td><td>yes</td><td>0 files outside the pass folder (ground-truth run, executor&#x27;s cases, bundles) and 0 of the look folder are as they were read</td></tr><tr><td>steps in order</td><td>yes</td><td>S2, then a to f, each after the one before</td></tr><tr><td>script names nothing forbidden</td><td>does not apply</td><td>search.py names no judge, task folder, old note or simulator</td></tr><tr><td>bundles are the searchs own</td><td>NO</td><td>there is no task folder daily50/t06_something; the task has no look folder (/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/loop/overnight_1129/t06_something/look_fast); the folder is incomplete: plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing</td></tr><tr><td>wrist rule</td><td>does not apply</td><td>no bundle was checked</td></tr><tr><td>new checkpoint only</td><td>does not apply</td><td>nothing was scored, rehearsed or run</td></tr><tr><td>release and engine</td><td>does not apply</td><td>no scene session</td></tr><tr><td>rewritten bundles are the searchs plus the let go</td><td>does not apply</td><td>no bundle&#x27;s let-go was rewritten</td></tr><tr><td>rehearsed files are the bundles</td><td>does not apply</td><td>nothing was rehearsed</td></tr><tr><td>corrected bundle is the rehearsed plus the shift</td><td>does not apply</td><td>no bundle was chosen</td></tr><tr><td>executed bundle is the chosen</td><td>does not apply</td><td>no scene session</td></tr><tr><td>executed plan is s2s plan</td><td>does not apply</td><td>no scene session</td></tr><tr><td>executed calls are the plans calls</td><td>does not apply</td><td>no scene session</td></tr><tr><td>executed rows are the bundles rows</td><td>does not apply</td><td>no scene session</td></tr><tr><td>no trial switch in the counted run</td><td>does not apply</td><td>no scene session</td></tr><tr><td>no bench job in the session</td><td>does not apply</td><td>no scene session</td></tr><tr><td>shown is the rehearsals</td><td>does not apply</td><td>no scene session</td></tr></table><p class='na'>Scored by model run <code>None</code> (sha256 None); S0 = <code>auto3_cfpm_mixed_v25_m39999__object</code>; 0 files of S2 and 0 of the look folder are written down with their sha256 in audit.json.</p></details>
+<h2>10. What the pass cost</h2>
+<div class='kv'><div><div class='v'>-</div><div class='l'>S2</div></div><div><div class='v'>-</div><div class='l'>candidates scored</div></div><div><div class='v'>-</div><div class='l'>search</div></div><div><div class='v'>-</div><div class='l'>bench runs</div></div><div><div class='v'>-</div><div class='l'>scene sessions</div></div><div><div class='v'>-</div><div class='l'>planner calls in the scene</div></div><div><div class='v'>-</div><div class='l'>the runner</div></div></div>
+<details class='more'><summary>Details: every step with its state and seconds</summary><table class='t'><tr><th>step</th><th>state</th><th class=n>seconds</th><th>what it says</th></tr><tr><td>a_check</td><td>failed</td><td class=n>0.0</td><td>there is no task folder daily50/t06_something; the task has no look folder (/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/loop/overnight_1129/t06_something/look_fast); the folder is incomplete: plan.json, search.py, candidates.jsonl, chose</td></tr><tr><td>g_audit</td><td>failed</td><td class=n>0.0</td><td>THE AUDIT FAILS: bundles_are_the_searchs_own: there is no task folder daily50/t06_something; the task has no look folder (/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/loop/overnight_1129/t06_something/look_fast); the folder is incomplete:</td></tr><tr><td>h_feedback</td><td>done</td><td class=n>0.0</td><td>feedback written; handed on to p2: feedback.md</td></tr></table></details>
+<details class='more'><summary>What S2 is told for its next pass (feedback.md, written by a script)</summary><pre class='rep'># What happened to your last search (pass 1 of `t06_something`)
+
+YOUR FOLDER WAS NOT RUN: there is no task folder daily50/t06_something; the task has no look folder (/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/loop/overnight_1129/t06_something/look_fast); the folder is incomplete: plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing.
+Nothing was simulated. Write the whole folder again as `S2_TASK.md` says: `plan.json` (with the place&#x27;s `tolerance_mm`), `search.py`, `candidates.jsonl`, `chosen.json`, `bundle_1..3` written by `ctx.write_chosen` (never by hand: a bundle is built again from its plan and must give the same rows), `search_report.md`, the two time files.
+
+## The passes so far
+- pass 1: not run: the folder is incomplete (plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_started.txt, s2_finished.txt missing)
+</pre></details><script>
+(function(){
+  function tipOf(wrap){var t=wrap.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';wrap.appendChild(t);}return t;}
+  function show(wrap,rows,cx,cy){var t=tipOf(wrap);t.textContent='';rows.forEach(function(r){var d=document.createElement('div');
+      if(r[0]){var b=document.createElement('b');b.textContent=r[0];d.appendChild(b);d.appendChild(document.createTextNode(' '));}
+      var s=document.createElement('span');s.className='sub';s.textContent=r[1];d.appendChild(s);t.appendChild(d);});
+    t.style.display='block';var w=wrap.getBoundingClientRect();var x=cx-w.left+14,y=cy-w.top+14;
+    if(x+t.offsetWidth>w.width)x=Math.max(0,cx-w.left-t.offsetWidth-14);t.style.left=x+'px';t.style.top=y+'px';}
+  function hide(wrap){tipOf(wrap).style.display='none';}
+  // scatter: the nearest point within 28 px
+  document.querySelectorAll('.chart[data-kind=scatter]').forEach(function(wrap){
+    var svg=wrap.querySelector('svg'),pts=JSON.parse(wrap.querySelector('script[type="application/json"]').textContent),ring=svg.querySelector('.hover');
+    function at(ev){var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sx=vb.width/r.width,px=(ev.clientX-r.left)*sx,py=(ev.clientY-r.top)*sx,best=null,bd=28*sx;
+      pts.forEach(function(p){var d=Math.hypot(p.x-px,p.y-py);if(d<bd){bd=d;best=p;}});return best;}
+    function tell(p,cx,cy){ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);ring.style.display='';show(wrap,p.rows,cx,cy);}
+    svg.addEventListener('pointermove',function(ev){var p=at(ev);if(p)tell(p,ev.clientX,ev.clientY);else{ring.style.display='none';hide(wrap);}});
+    svg.addEventListener('pointerleave',function(){ring.style.display='none';hide(wrap);});
+    svg.querySelectorAll('[data-i]').forEach(function(el){var p=pts[+el.dataset.i];
+      el.addEventListener('focus',function(){var b=el.getBoundingClientRect();tell(p,b.left+b.width/2,b.top+b.height/2);});
+      el.addEventListener('blur',function(){ring.style.display='none';hide(wrap);});});
+  });
+  // line: a crosshair that snaps to the nearest row; one readout for every series
+  document.querySelectorAll('.chart[data-kind=line]').forEach(function(wrap){
+    var svg=wrap.querySelector('svg'),d=JSON.parse(wrap.querySelector('script[type="application/json"]').textContent),hair=svg.querySelector('.hair');
+    svg.addEventListener('pointermove',function(ev){var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,px=(ev.clientX-r.left)*vb.width/r.width;
+      var i=Math.round((px-d.x0)/(d.x1-d.x0)*(d.n-1));if(i<0||i>=d.n){hair.style.display='none';hide(wrap);return;}
+      var x=d.x0+(d.x1-d.x0)*i/(d.n-1);hair.setAttribute('x1',x);hair.setAttribute('x2',x);hair.style.display='';show(wrap,d.rows[i],ev.clientX,ev.clientY);});
+    svg.addEventListener('pointerleave',function(){hair.style.display='none';hide(wrap);});
+  });
+})();
+</script></body></html>
