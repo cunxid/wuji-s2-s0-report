@@ -1,7 +1,7 @@
 <!doctype html><meta charset='utf-8'><title>Search harness: passes</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1b1b1b}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.4em .6em;text-align:left;vertical-align:top}.pass{color:#0a7a35;font-weight:600}.fail{color:#b3261e;font-weight:600}.tool{color:#666}</style>
 <h1>Search harness on the new checkpoint: every pass</h1>
-<p>S2 writes a plan and a search script; candidates are scored without simulation (C: clear of the scene, I: the arm can follow, F: S0 will track); the best are rehearsed on the real S0, the set-down is corrected from the rehearsal, one is executed in the task's scene and judged. A pass is <b>counted</b> only when a fresh S2 agent wrote it and the runner produced it end to end without the trial switches; a <b>tool test</b> is not a result. Written 2026-12-02 04:46.</p>
+<p>S2 writes a plan and a search script; candidates are scored without simulation (C: clear of the scene, I: the arm can follow, F: S0 will track); the best are rehearsed on the real S0, the set-down is corrected from the rehearsal, one is executed in the task's scene and judged. A pass is <b>counted</b> only when a fresh S2 agent wrote it and the runner produced it end to end without the trial switches; a <b>tool test</b> is not a result. Written 2026-12-02 11:08.</p>
 <table><tr><th>page</th><th>kind</th><th>result</th><th>judged</th></tr>
 <tr><td><a href='t01_hammer_nail_p1.html'>t01_hammer_nail_p1</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t01_hammer_nail_p2.html'>t01_hammer_nail_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
@@ -9,6 +9,7 @@
 <tr><td><a href='t02_crack_walnut_p0_e21.html'>t02_crack_walnut_p0_e21</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t02_crack_walnut_p1.html'>t02_crack_walnut_p1</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t02_crack_walnut_p2.html'>t02_crack_walnut_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
+<tr><td><a href='t02_crack_walnut_p3.html'>t02_crack_walnut_p3</a></td><td class='tool'>not counted</td><td>not executed: nothing survived the rehearsal</td><td class=''></td></tr>
 <tr><td><a href='t03_paint_lid_shut_p1.html'>t03_paint_lid_shut_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 2 (I = 0 for 0, C = 0 for 0)</td><td class=''></td></tr>
 <tr><td><a href='t03_paint_lid_shut_p2.html'>t03_paint_lid_shut_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t04_pull_nail_p1.html'>t04_pull_nail_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 96 (I = 0 for 36, C = 0 for 60)</td><td class=''></td></tr>
@@ -40,6 +41,7 @@
 <tr><td><a href='t16_block_tower_p0_demo.html'>t16_block_tower_p0_demo</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t16_block_tower_p0_demo2.html'>t16_block_tower_p0_demo2</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t16_block_tower_p0_r12test.html'>t16_block_tower_p0_r12test</a></td><td class='tool'>not counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
+<tr><td><a href='t16_block_tower_p0_ratchetreg.html'>t16_block_tower_p0_ratchetreg</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t16_block_tower_p0_tooltest.html'>t16_block_tower_p0_tooltest</a></td><td class='tool'>tool test</td><td>refused before rehearsal: clearance (C = 0 for all 3 bundles)</td><td class=''></td></tr>
 <tr><td><a href='t16_block_tower_p0_tooltest_c1.html'>t16_block_tower_p0_tooltest_c1</a></td><td class='tool'>tool test</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t16_block_tower_p0_tooltest_c2.html'>t16_block_tower_p0_tooltest_c2</a></td><td class='tool'>tool test</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
@@ -51,6 +53,7 @@
 <tr><td><a href='t17_shape_sorter_p2.html'>t17_shape_sorter_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t17_shape_sorter_p3.html'>t17_shape_sorter_p3</a></td><td class='tool'>not counted</td><td>not executed: nothing survived the rehearsal</td><td class=''></td></tr>
 <tr><td><a href='t17_shape_sorter_p4.html'>t17_shape_sorter_p4</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
+<tr><td><a href='t17_shape_sorter_p5.html'>t17_shape_sorter_p5</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t18_hob_knob_p1.html'>t18_hob_knob_p1</a></td><td class='tool'>not counted</td><td>refused in the scene before anything moved: the sessions look has no masks</td><td class=''></td></tr>
 <tr><td><a href='t18_hob_knob_p2.html'>t18_hob_knob_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t18_hob_knob_p3.html'>t18_hob_knob_p3</a></td><td class='tool'>not counted</td><td>not executed: the executor did not finish (the executor left no outcome (no log))</td><td class=''></td></tr>
@@ -59,6 +62,7 @@
 <tr><td><a href='t20_sink_plug_p1.html'>t20_sink_plug_p1</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t20_sink_plug_p2.html'>t20_sink_plug_p2</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t20_sink_plug_p3.html'>t20_sink_plug_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
+<tr><td><a href='t20_sink_plug_p4.html'>t20_sink_plug_p4</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t21_calendar_cube_p1.html'>t21_calendar_cube_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 120 (I = 0 for 110, C = 0 for 10)</td><td class=''></td></tr>
 <tr><td><a href='t21_calendar_cube_p2.html'>t21_calendar_cube_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t21_calendar_cube_p3.html'>t21_calendar_cube_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
@@ -97,6 +101,7 @@
 <tr><td><a href='t30_toggle_clamp_p0_pushhome.html'>t30_toggle_clamp_p0_pushhome</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t30_toggle_clamp_p1.html'>t30_toggle_clamp_p1</a></td><td class='tool'>not counted</td><td>refused in the scene before anything moved: planner refused the bundles rows</td><td class=''></td></tr>
 <tr><td><a href='t30_toggle_clamp_p10.html'>t30_toggle_clamp_p10</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
+<tr><td><a href='t30_toggle_clamp_p11.html'>t30_toggle_clamp_p11</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t30_toggle_clamp_p2.html'>t30_toggle_clamp_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t30_toggle_clamp_p3.html'>t30_toggle_clamp_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t30_toggle_clamp_p4.html'>t30_toggle_clamp_p4</a></td><td class='tool'>not counted</td><td>refused in the scene before anything moved: planner refused the bundles rows</td><td class=''></td></tr>
@@ -111,6 +116,7 @@
 <tr><td><a href='t31_tube_lamp_p4.html'>t31_tube_lamp_p4</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t32_umbrella_stand_p1.html'>t32_umbrella_stand_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 138 (I = 0 for 138, C = 0 for 0)</td><td class=''></td></tr>
 <tr><td><a href='t32_umbrella_stand_p2.html'>t32_umbrella_stand_p2</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 140 (I = 0 for 140, C = 0 for 0)</td><td class=''></td></tr>
+<tr><td><a href='t32_umbrella_stand_p3.html'>t32_umbrella_stand_p3</a></td><td class='tool'>not counted</td><td>no plan: S2 says the job cannot be done with a searched transport (t32_umbrella_stand: one transport cannot put the umbrella in the stand, because the stand&#x27;s o</td><td class=''></td></tr>
 <tr><td><a href='t33_candle_holder_p1.html'>t33_candle_holder_p1</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t33_candle_holder_p2.html'>t33_candle_holder_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t33_candle_holder_p3.html'>t33_candle_holder_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
@@ -120,6 +126,7 @@
 <tr><td><a href='t34_crush_crackers_p4.html'>t34_crush_crackers_p4</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t35_flashlight_p1.html'>t35_flashlight_p1</a></td><td class='tool'>not counted</td><td>no plan: S2 says the job cannot be done with a searched transport (t35_flashlight: &quot;switch on&quot; needs a finger PRESS on the flashlight&#x27;s own button (site flashli</td><td class=''></td></tr>
 <tr><td><a href='t35_flashlight_p2.html'>t35_flashlight_p2</a></td><td class='tool'>not counted</td><td>no plan: S2 says the job cannot be done with a searched transport (t35_flashlight: no plan this harness runs does the job, and this time it is scored (122 candi</td><td class=''></td></tr>
+<tr><td><a href='t35_flashlight_p3.html'>t35_flashlight_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t36_thermos_pour_p0_e21.html'>t36_thermos_pour_p0_e21</a></td><td class='tool'>not counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t36_thermos_pour_p1.html'>t36_thermos_pour_p1</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t37_box_cutter_p1.html'>t37_box_cutter_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 60 (I = 0 for 12, C = 0 for 15)</td><td class=''></td></tr>
@@ -157,9 +164,12 @@
 <tr><td><a href='t46_table_leg_p2.html'>t46_table_leg_p2</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 1 (I = 0 for 0, C = 0 for 0)</td><td class=''></td></tr>
 <tr><td><a href='t47_level_shelf_p1.html'>t47_level_shelf_p1</a></td><td class='tool'>not counted</td><td>no plan: S2 says the job cannot be done with a searched transport (t47_level_shelf: laying the level (thing 10) on the shelf is one transport, but the job is do</td><td class=''></td></tr>
 <tr><td><a href='t47_level_shelf_p2.html'>t47_level_shelf_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
+<tr><td><a href='t47_level_shelf_p3.html'>t47_level_shelf_p3</a></td><td class='tool'>not counted</td><td>no plan: S2 says the job cannot be done with a searched transport (t47_level_shelf: laying the level (thing 10) on the shelf board is one transport, but the job</td><td class=''></td></tr>
+<tr><td><a href='t48_wheel_chock_p0_recheck.html'>t48_wheel_chock_p0_recheck</a></td><td class='tool'>not counted</td><td>not executed: nothing survived the rehearsal</td><td class=''></td></tr>
 <tr><td><a href='t48_wheel_chock_p1.html'>t48_wheel_chock_p1</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t48_wheel_chock_p2.html'>t48_wheel_chock_p2</a></td><td class='tool'>not counted</td><td>not executed: nothing survived the rehearsal</td><td class=''></td></tr>
 <tr><td><a href='t48_wheel_chock_p3.html'>t48_wheel_chock_p3</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
+<tr><td><a href='t48_wheel_chock_p4.html'>t48_wheel_chock_p4</a></td><td class='tool'>not counted</td><td>not run: bundle 1: candidates.jsonl and bundle.json give this trajectory different scores</td><td class=''></td></tr>
 <tr><td><a href='t49_weigh_orange_p1.html'>t49_weigh_orange_p1</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t49_weigh_orange_p2.html'>t49_weigh_orange_p2</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
 <tr><td><a href='t49_weigh_orange_p3.html'>t49_weigh_orange_p3</a></td><td class=''>counted</td><td>judged PASS (the run without the trial switches)</td><td class='pass'>PASS</td></tr>
