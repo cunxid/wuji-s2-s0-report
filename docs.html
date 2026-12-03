@@ -13,10 +13,10 @@ details{margin:6px 0}summary{cursor:pointer;color:#2056a8;font-size:13px}
 <p class='na'><a href='index.html'>&larr; the project page</a></p>
 <h1>The harness, documented</h1>
 <p class='sub'>The search harness that runs S2 over the frozen policy S0, documented from its own tree.
-Generated 2026-12-03 03:07 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
+Generated 2026-12-03 03:32 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
 extracted from the code where they are shown as quotes or marked “read at build time”; the connective prose is maintained in the builder and reviewed against the tree. The tree: <code>s2/outputs/harness_round/s0skill/tracknet/</code>
 (map: its <code>README.md</code>; state: <code>STATUS</code>; every failure and change: <code>../S0_TRACKING_FAILURES.md</code>).
-Board today: <b>28 of 50</b> tasks verified over 167 numbered passes
+Board today: <b>28 of 50</b> tasks verified over 169 numbered passes
 (<a href='daily50_trials.html'>the board</a>).</p>
 <div class='toc'><a href='#the-pass-end-to-end'>the pass</a> · <a href='#scores-and-verdicts'>scores &amp; verdicts</a> ·
 <a href='#the-modules'>modules</a> · <a href='#what-a-pass-writes'>contracts</a> · <a href='#tests-and-rigor'>tests</a> ·
@@ -490,7 +490,8 @@ already timed by the generator (`v_carry_m_s`); the recorded rows were not.
 A: a bench reference (thing, wrist, fingers, has_interaction, clip_frame, phase, release_row, attach_row, ...) or a bundle&#x27;s
 scene.npz (palm, thing, thing_rec, wrist, middle, frame, fingers, phase, phase_names, ...). `phase` holds indices into
 `phase_names` (given, or the program&#x27;s PHASES passed as `names`). Pure numpy; nothing is simulated.</pre></details></td><td>search/tn.py</td></tr>
-<tr><td><code>atlas/</code></td><td>what was measured about S0 and written as cards (grasp cards, speed, stretch, wrist distance)</td><td>search/tn.py</td></tr>
+<tr><td><code>atlas/</code></td><td>what was measured about S0 and written as cards (grasp cards, speed, stretch, wrist distance; MOTION_KINDS.md + motion_cards.json from motion/cards.py)</td><td>search/tn.py, reading</td></tr>
+<tr><td><code>motion/</code></td><td>the motion-kind program (2026-12-03): S2 declares a motion of the fingers on the held thing (S2_PLAN.md &quot;A MOTION IN THE HAND&quot;), MOTIONS.md registers the demand, motion_gen.py writes a kind&#x27;s finger rows onto a reference, mobench.py runs the bench in the FULL command mode (gt_bench untouched), measure.py + cards.py record how each kind is steered. Bench-side only until a release runs the full mode in the scene</td><td>the orchestrator; a future densifier</td></tr>
 <tr><td><code>objects/</code></td><td>per-object notes of the probed library objects</td><td>reading</td></tr>
 <tr><td><code>guard/</code></td><td>mem_guard.py: the machine&#x27;s memory guard for agent fan-outs<details><summary>its files, in their own words</summary><p><code>guard/mem_guard.py</code></p><pre>The owner&#x27;s rule (s2/overview.md): use the machine fully and NEVER bring it down. This guard watches memory.
 
@@ -504,7 +505,7 @@ Every 5 s:
   - when the machine&#x27;s available memory is under LOW_GB (6) the largest process of this project&#x27;s tools is killed, the
     probing rounds are asked to stop at their next object (STOP files) and a file guard/MEMORY_LOW says so.
 Written after 06:21 on 2026-11-30, when one of this project&#x27;s own scripts grew to 34 GB and the machine swapped for 23 minutes.</pre></details></td><td>the orchestrator</td></tr>
-<tr><td><code>scripts/</code></td><td>the launchers, as ASPIRE codes them: run_task.sh (one task end to end: planner per pass, the pass under the lock, the verifier, publish), start_pass_agent.sh, start_verifier_agent.sh (headless agents with the fixed messages injected); docs/RUNBOOK.md is their table</td><td>the operator</td></tr>
+<tr><td><code>scripts/</code></td><td>the launchers, as ASPIRE codes them: run_task.sh (one task end to end: planner per pass, the pass under the lock, the verifier, publish), start_pass_agent.sh, start_verifier_agent.sh (headless agents with the fixed messages injected), run_queue.sh (a queue of tasks), remake_look.sh (a new look after a task&#x27;s scene was revised); docs/RUNBOOK.md is their table</td><td>the operator</td></tr>
 <tr><td><code>docs/</code></td><td>build_docs.py: the harness documentation (dashboard/docs.html) and the project page&#x27;s board numbers, generated from this tree at every publish</td><td>runner/publish.sh</td></tr>
 <tr><td><code>baseline_free/</code></td><td>the harness-free baseline: agents with the robot&#x27;s generic interface only, wall clock recorded (README.md, FREE_TASK.md, profile.json, LANES.md, RESULTS.jsonl)<details><summary>its files, in their own words</summary><p><code>baseline_free/page.py</code></p><pre>baseline_free/page: ONE page that shows the baseline that was run on 2026-12-02 (an agent WITHOUT S0), 2026-12-02.
 
