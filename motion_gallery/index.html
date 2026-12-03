@@ -14,7 +14,7 @@ figure{margin:0} video{width:300px;border-radius:6px;background:#000}
 figcaption{font-size:12.5px;color:#555;text-align:center}
 .nums{font-size:13.5px;color:#333;background:#f5f6f8;border-radius:6px;padding:.5em .8em}
 </style>
-<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><a href='#press_spray'>press_spray</a><a href='#trigger_pulse_spray'>trigger_pulse_spray</a><a href='#press_spray_wrong_grip'>press_spray_wrong_grip</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a><div class='fam'>Turn skills</div><a href='#turn_steps'>turn_steps</a><a href='#turn_steps_gait'>turn_steps_gait</a><a href='#turn_steps_composite'>turn_steps_composite</a><a href='#turn_steps_ease040'>turn_steps_ease040</a></nav>
+<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#trigger_pulse_fast'>trigger_pulse_fast</a><a href='#press_past_the_hold'>press_past_the_hold</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><a href='#press_spray'>press_spray</a><a href='#trigger_pulse_spray'>trigger_pulse_spray</a><a href='#press_spray_wrong_grip'>press_spray_wrong_grip</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a><div class='fam'>Turn skills</div><a href='#turn_steps'>turn_steps</a><a href='#turn_steps_gait'>turn_steps_gait</a><a href='#turn_steps_composite'>turn_steps_composite</a><a href='#turn_steps_ease040'>turn_steps_ease040</a></nav>
 <main>
 <h1>Motion skills: steering S0 through the reference</h1>
 <p>S0 (SuperMimic V25) was trained mostly in FULL command mode — finger joints + hand links + object in the
@@ -40,15 +40,27 @@ are bench results.</p>
 </section>
 <section id='trigger_pulse'>
 <h3>trigger_pulse</h3>
-<p class='demand'>the spray trigger&#x27;s rhythm (1 s pulses) — t10 t11</p>
+<p class='demand'>the spray trigger&#x27;s rhythm (1 s pulses) — t10 t11; on THIS loose hold the pulses are weak at every cycle time (p14: the hold offset decides more than the cycle)</p>
 <div class='clips'><figure><video src='trigger_pulse__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='trigger_pulse__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='trigger_pulse__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
 <p class='nums'><b>full:</b> gain 0.392, corr 0.655, lag 5 rows, hold 8/8, obj err 10.6 mm<br><b>object:</b> gain 0.176, corr 0.316, lag 31 rows, hold 8/8, obj err 7.8 mm</p>
 </section>
 <section id='tap'>
 <h3>tap</h3>
-<p class='demand'>tapping, poking: the finger lifts OFF and presses back — candidate (keys, switches)</p>
+<p class='demand'>tapping, poking: the finger lifts OFF and presses back — candidate (keys, switches); cycle-time curve in p14/p14b</p>
 <div class='clips'><figure><video src='tap__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='tap__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='tap__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
 <p class='nums'><b>full:</b> gain 0.266, corr 0.342, lag 50 rows, hold 8/8, obj err 10.4 mm<br><b>object:</b> gain 0.11, corr -0.049, lag 50 rows, hold 8/8, obj err 7.8 mm</p>
+</section>
+<section id='trigger_pulse_fast'>
+<h3>trigger_pulse_fast</h3>
+<p class='demand'>the cycle-time FLOOR (p14b): 0.3 s pulses on a hold S0 keeps tight (hammerL) still follow at corr 0.89 — fast cycles were never the limit, the hold offset was</p>
+<div class='clips'><figure><video src='trigger_pulse_fast__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='trigger_pulse_fast__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='trigger_pulse_fast__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> gain 0.66, corr 0.894, lag 1 rows, hold 8/8, obj err 21.1 mm<br><b>object:</b> gain 0.391, corr -0.104, lag -44 rows, hold 8/8, obj err 13.7 mm</p>
+</section>
+<section id='press_past_the_hold'>
+<h3>press_past_the_hold</h3>
+<p class='demand'>the rescue for a loose hold (p14c): S0 holds this cube 0.4 rad more closed than the reference says, so a 1.0 rad press PAST the offset follows at corr 0.91 where 0.6 rad reads 0.75</p>
+<div class='clips'><figure><video src='press_past_the_hold__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='press_past_the_hold__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='press_past_the_hold__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> gain 0.351, corr 0.906, lag 6 rows, hold 8/8, obj err 10.5 mm<br><b>object:</b> gain 0.112, corr 0.287, lag 29 rows, hold 8/8, obj err 7.7 mm</p>
 </section>
 <section id='crush'>
 <h3>crush</h3>
