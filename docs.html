@@ -13,10 +13,10 @@ details{margin:6px 0}summary{cursor:pointer;color:#2056a8;font-size:13px}
 <p class='na'><a href='index.html'>&larr; the project page</a></p>
 <h1>The harness, documented</h1>
 <p class='sub'>The search harness that runs S2 over the frozen policy S0, documented from its own tree.
-Generated 2026-12-02 21:37 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
+Generated 2026-12-02 22:04 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
 extracted from the code where they are shown as quotes or marked “read at build time”; the connective prose is maintained in the builder and reviewed against the tree. The tree: <code>s2/outputs/harness_round/s0skill/tracknet/</code>
 (map: its <code>README.md</code>; state: <code>STATUS</code>; every failure and change: <code>../S0_TRACKING_FAILURES.md</code>).
-Board today: <b>12 of 50</b> tasks verified over 163 numbered passes
+Board today: <b>15 of 50</b> tasks verified over 163 numbered passes
 (<a href='daily50_trials.html'>the board</a>).</p>
 <div class='toc'><a href='#the-pass-end-to-end'>the pass</a> · <a href='#scores-and-verdicts'>scores &amp; verdicts</a> ·
 <a href='#the-modules'>modules</a> · <a href='#what-a-pass-writes'>contracts</a> · <a href='#tests-and-rigor'>tests</a> ·
@@ -90,9 +90,9 @@ Exit: 0 the pass has its record; 2 refused at once (no folder; the mask service 
 
 A task&#x27;s state, from runner/RESULTS.jsonl (numbered passes only; a labelled pass is a test) and the verifiers&#x27; files
 (passes/&lt;task&gt;/p&lt;K&gt;_verify.json):
-  SUCCESS            a numbered pass was judged PASS, is solid, and its verifier did not refute it (&quot;verified&quot;)
-  PASS, NOT SOLID    judged PASS at least once, but never verified: a holding part of the hand was inside a fixed thing, or the
-                     verifier refuted the pass. Not counted as a success.
+  SUCCESS            a numbered pass was judged PASS by the task&#x27;s own judge and no verifier refuted it (the owner&#x27;s ruling of
+                     2026-12-02: a judged PASS counts; whether the pass is solid and verified is shown on the row, not a gate)
+  PASS, REFUTED      judged PASS, but an independent verifier refuted the pass. Not counted.
   FAIL               executed in the scene, never judged PASS; or never executed (no plan, no executable candidate, lost in
                      the rehearsal, refused by the scene): the last pass&#x27;s result says which
   NOT RUN            no pass of the search harness
@@ -207,9 +207,9 @@ plan asked (then the plan, not the grasp, is short of the job).</pre><p><code>ru
 
 A task&#x27;s state, from runner/RESULTS.jsonl (numbered passes only; a labelled pass is a test) and the verifiers&#x27; files
 (passes/&lt;task&gt;/p&lt;K&gt;_verify.json):
-  SUCCESS            a numbered pass was judged PASS, is solid, and its verifier did not refute it (&quot;verified&quot;)
-  PASS, NOT SOLID    judged PASS at least once, but never verified: a holding part of the hand was inside a fixed thing, or the
-                     verifier refuted the pass. Not counted as a success.
+  SUCCESS            a numbered pass was judged PASS by the task&#x27;s own judge and no verifier refuted it (the owner&#x27;s ruling of
+                     2026-12-02: a judged PASS counts; whether the pass is solid and verified is shown on the row, not a gate)
+  PASS, REFUTED      judged PASS, but an independent verifier refuted the pass. Not counted.
   FAIL               executed in the scene, never judged PASS; or never executed (no plan, no executable candidate, lost in
                      the rehearsal, refused by the scene): the last pass&#x27;s result says which
   NOT RUN            no pass of the search harness
