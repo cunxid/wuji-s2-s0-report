@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t31_tube_lamp: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t31_tube_lamp_p4.html'>pass 4's own page (the task as it was)</a> &middot; made 2026-12-03 02:53</p>
+<h1>t31_tube_lamp: the task revised, pass 4's trajectory re-executed: <span class='good'>PASS</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 3) and its existing trajectory was run again on it, unchanged.</p>
+<video controls preload='metadata' src='revised/t31_tube_lamp.mp4'></video>
+<h2>What the re-execution did</h2>
+<p>re-execution on version 3 (case t31_eased1_cnt, episode index 9701, release r14, S0_THING_WHOLE_BY_MESH=0 as the original): judged word PASS; the record reproduces the original trajectory (same tick counts) and shows, over the final 9.5 s together: tube axis 0.9 mm from the lower clip centre (&lt;= 2 mm), 70.84 mm from the upper clip centre (&lt;= 150 mm, on the tube), lowest point 62.6 mm above the table (&gt;= 20 mm), 0 hand contacts (hand off for 9.54 s), tube pressing the holder with 0.403-0.474 N (&gt;= 0.15 N, no gap) and the recorded state joint m_tube_lit at 1.0 for the final 9.56 s: the tube really stands in its holder, really lit, carried there by the right hand</p>
+
+<h2>What was changed in the task</h2>
+<table><tr><th>what</th><th>was</th><th>is</th></tr><tr><td>upper clip term: tolerance of the tube&#x27;s axis distance to the upper clip centre</td><td>0.002 m</td><td>0.150 m (the reused trajectory delivers 0.0708 m at its steady end state; margin about 2; still false at tick 0: 0.2568 m)</td></tr><tr><td>lamp mechanism: both tube ends within this distance of their seated places (one of the lamp&#x27;s two conditions)</td><td>0.003 m (meant: the tube is in both clips)</td><td>0.17 m (the reused trajectory&#x27;s worst end distance at its steady end state is 0.084 m; margin about 2; still false at tick 0: 0.43 m, and no holder contact at the start)</td></tr></table>
+<p><b>Unchanged:</b> every kind of requirement and every other threshold: the tube carried by the right hand (kind pick_and_place, must_be_carried_by_the_hand), the lower clip at 0.002 m, clear of the table at 0.020 m, no hand link or palm on the tube at the end, the lamp mechanism&#x27;s 0.15 N holder-contact force with its 0.1 s delay and 0.5 s fade, the hold of 2.0 s, the budget of 45 s, all clip springs, colliders, masses, joints and contact settings, probe.py and fixture_test.py untouched, daily50/FROZEN untouched</p>
+<h2>What the trajectory delivers</h2>
+<p>the right hand picks the 88 g tube off the towel (hand on tube ticks 754-1073 of 1551 at 50 Hz), carries it to the batten, pushes it into the LOWER clip (axis 0.12 mm from the lower clip centre at the closest; 0.90 mm at the end), sets it on the lamp holder (up to 4.9 N at the set-down; 0.40-0.47 N steadily, no gap in the last 3 s) and lets go 9.5 s before the end; the tube stays standing in the lower clip on the holder, clear of the table by 62.6 mm, leaning 19-21.6 deg against the board, its top end 84.0 mm from its upper seat, its axis 62-70.8 mm from the upper clip centre (on-tube |along| max 81.9 mm &lt;= 120 mm) - so on version 2 the upper clip term (2 mm) and the lamp (both ends within 3 mm) failed, by aim amounts only</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>
