@@ -14,7 +14,7 @@ figure{margin:0} video{width:300px;border-radius:6px;background:#000}
 figcaption{font-size:12.5px;color:#555;text-align:center}
 .nums{font-size:13.5px;color:#333;background:#f5f6f8;border-radius:6px;padding:.5em .8em}
 </style>
-<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><a href='#press_spray'>press_spray</a><a href='#trigger_pulse_spray'>trigger_pulse_spray</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a><div class='fam'>Turn skills</div><a href='#turn_steps'>turn_steps</a><a href='#turn_steps_gait'>turn_steps_gait</a><a href='#turn_steps_composite'>turn_steps_composite</a><a href='#turn_steps_ease040'>turn_steps_ease040</a></nav>
+<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><a href='#press_spray'>press_spray</a><a href='#trigger_pulse_spray'>trigger_pulse_spray</a><a href='#press_spray_wrong_grip'>press_spray_wrong_grip</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a><div class='fam'>Turn skills</div><a href='#turn_steps'>turn_steps</a><a href='#turn_steps_gait'>turn_steps_gait</a><a href='#turn_steps_composite'>turn_steps_composite</a><a href='#turn_steps_ease040'>turn_steps_ease040</a></nav>
 <main>
 <h1>Motion skills: steering S0 through the reference</h1>
 <p>S0 (SuperMimic V25) was trained mostly in FULL command mode — finger joints + hand links + object in the
@@ -88,15 +88,21 @@ are bench results.</p>
 </section>
 <section id='press_spray'>
 <h3>press_spray</h3>
-<p class='demand'>the index TRIGGER SQUEEZE on a HELD SPRAY BOTTLE (the t10 t11 object class, its own mesh): press_in_hand on the SprayBottle asset, grasp from a hammerS recording</p>
+<p class='demand'>the index TRIGGER SQUEEZE on a held spray bottle, the clip&#x27;s own SPRAYING grip (neck, under the head) — t10 t11; the hold SURVIVES here (from a mid-body grasp it is ejected: p12)</p>
 <div class='clips'><figure><video src='press_spray__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='press_spray__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='press_spray__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
-<p class='nums'><b>full:</b> gain 0.694, corr 0.84, lag 1 rows, hold 0/8, obj err 260.8 mm<br><b>object:</b> gain 0.251, corr 0.235, lag 11 rows, hold 8/8, obj err 10.7 mm</p>
+<p class='nums'><b>full:</b> gain 1.05, corr 0.689, lag 5 rows, hold 8/8, obj err 24.5 mm<br><b>object:</b> gain 0.561, corr 0.061, lag 50 rows, hold 8/8, obj err 17.6 mm</p>
 </section>
 <section id='trigger_pulse_spray'>
 <h3>trigger_pulse_spray</h3>
-<p class='demand'>the trigger&#x27;s 1 s rhythm on the held spray bottle — t10 t11</p>
+<p class='demand'>the RECORDED human trigger work (the bottle&#x27;s own teleop clip, true grip) replayed — full mode tracks it at gain 1.18 corr 0.84 lag 0, hold kept</p>
 <div class='clips'><figure><video src='trigger_pulse_spray__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='trigger_pulse_spray__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='trigger_pulse_spray__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
-<p class='nums'><b>full:</b> gain 0.633, corr 0.797, lag 0 rows, hold 0/8, obj err 263.3 mm<br><b>object:</b> gain 0.244, corr -0.011, lag 33 rows, hold 8/8, obj err 8.4 mm</p>
+<p class='nums'><b>full:</b> gain 1.182, corr 0.841, lag 0 rows, hold 8/8, obj err 10.9 mm<br><b>object:</b> gain 1.08, corr 0.71, lag -12 rows, hold 8/8, obj err 11.4 mm</p>
+</section>
+<section id='press_spray_wrong_grip'>
+<h3>press_spray_wrong_grip</h3>
+<p class='demand'>the SAME press from a hammerS-retargeted MID-BODY grasp (p12, superseded by the owner&#x27;s correction): followed, and the bottle is levered out — the hold limit is per grasp</p>
+<div class='clips'><figure><video src='press_spray_wrong_grip__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='press_spray_wrong_grip__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='press_spray_wrong_grip__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> gain 0.694, corr 0.84, lag 1 rows, hold 0/8, obj err 260.8 mm<br><b>object:</b> gain 0.251, corr 0.235, lag 11 rows, hold 8/8, obj err 10.7 mm</p>
 </section><h2 class='famh'>Wrist skills (wrist + thing move as one body; does the hold survive)</h2>
 <section id='swing'>
 <h3>swing</h3>
