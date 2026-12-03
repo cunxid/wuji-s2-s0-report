@@ -2,7 +2,7 @@
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1b1b1b}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.4em .6em;text-align:left;vertical-align:top}.pass{color:#0a7a35;font-weight:600}.fail{color:#b3261e;font-weight:600}.tool{color:#666}</style>
 <p><a href='../daily50_trials.html'><b>The fifty tasks: success or fail, with a link to each task's latest pass</b></a> &middot; <a href='pipeline_walkthrough.html'>the pipeline on one task</a> &middot; <a href='baseline_no_s0.html'>the baseline without S0</a></p>
 <h1>Search harness on the new checkpoint: every pass</h1>
-<p>S2 writes a plan and a search script; candidates are scored without simulation (C: clear of the scene, I: the arm can follow, F: S0 will track); the best are rehearsed on the real S0, the set-down is corrected from the rehearsal, one is executed in the task's scene and judged. A pass is <b>counted</b> only when a fresh S2 agent wrote it and the runner produced it end to end without the trial switches; a <b>tool test</b> is not a result. Written 2026-12-03 16:53.</p>
+<p>S2 writes a plan and a search script; candidates are scored without simulation (C: clear of the scene, I: the arm can follow, F: S0 will track); the best are rehearsed on the real S0, the set-down is corrected from the rehearsal, one is executed in the task's scene and judged. A pass is <b>counted</b> only when a fresh S2 agent wrote it and the runner produced it end to end without the trial switches; a <b>tool test</b> is not a result. Written 2026-12-03 17:18.</p>
 <table><tr><th>page</th><th>kind</th><th>result</th><th>judged</th></tr>
 <tr><td><a href='baseline_no_s0.html'>baseline_no_s0</a></td><td class='tool'>not counted</td><td></td><td class=''></td></tr>
 <tr><td><a href='pipeline_walkthrough.html'>pipeline_walkthrough</a></td><td class='tool'>not counted</td><td></td><td class=''></td></tr>
@@ -34,9 +34,12 @@
 <tr><td><a href='t06_hinge_screw_p1.html'>t06_hinge_screw_p1</a></td><td class='tool'>not counted</td><td>not executed: nothing survived the rehearsal</td><td class=''></td></tr>
 <tr><td><a href='t06_hinge_screw_p2.html'>t06_hinge_screw_p2</a></td><td class='tool'>not counted</td><td>refused in the scene before anything moved: the plan is longer than the ticks left</td><td class=''></td></tr>
 <tr><td><a href='t06_hinge_screw_p3.html'>t06_hinge_screw_p3</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
+<tr><td><a href='t06_hinge_screw_p4.html'>t06_hinge_screw_p4</a></td><td class='tool'>not counted</td><td>not run: the folder is incomplete (plan.json, search.py, candidates.jsonl, chosen.json, search_report.md, s2_finished.txt missing)</td><td class=''></td></tr>
+<tr><td><a href='t06_hinge_screw_p5.html'>t06_hinge_screw_p5</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t06_hinge_screw_revised.html'>t06_hinge_screw_revised</a></td><td class='tool'>not counted</td><td></td><td class=''></td></tr>
 <tr><td><a href='t06_something_p1.html'>t06_something_p1</a></td><td class='tool'>not counted</td><td></td><td class=''></td></tr>
 <tr><td><a href='t07_battery_cover_p1.html'>t07_battery_cover_p1</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 48 (I = 0 for 46, C = 0 for 2)</td><td class=''></td></tr>
+<tr><td><a href='t07_battery_cover_p2.html'>t07_battery_cover_p2</a></td><td class='tool'>not counted</td><td>no bundle: S2&#x27;s search found no executable candidate among 84 (I = 0 for 84, C = 0 for 0)</td><td class=''></td></tr>
 <tr><td><a href='t08_pry_paint_lid_p1.html'>t08_pry_paint_lid_p1</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t08_pry_paint_lid_p2.html'>t08_pry_paint_lid_p2</a></td><td class=''>counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
 <tr><td><a href='t08_pry_paint_lid_p3.html'>t08_pry_paint_lid_p3</a></td><td class='tool'>not counted</td><td>judged FAIL (the run without the trial switches)</td><td class='fail'>FAIL</td></tr>
