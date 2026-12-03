@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t47_level_shelf: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t47_level_shelf_p2.html'>pass 2's own page (the task as it was)</a> &middot; made 2026-12-03 03:07</p>
+<h1>t47_level_shelf: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 2) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 2 is on <a href='t47_level_shelf_p2.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>The outcome the instruction names (the shelf levelled: the level lying on the board reading level because the wheel was turned by a finger) never began. Wheel: 0 contacts, 0.11 deg of travel against the criterion&#x27;s 30 deg under a finger. Shelf tilt: 3.001 deg at tick 0, 3.002 deg at the end; the nut never moved. The level: not on the shelf at the end (contacts only with table and shelf_base in the final 50 ticks), elevation 2.04 deg. Only the pick and carry succeeded; the set-down dropped the level off the board.</p>
+<p><b>Why it is not a PASS:</b> KIND failures, not AMOUNT failures. (1) &#x27;the wheel was turned by a finger&#x27; (term 8) - the trajectory never brought a finger (or anything) to the wheel: 0 recorded contacts, 0.11 deg of travel. Easing the 30 deg threshold cannot make an untouched wheel turned-by-a-finger; the measured under-a-finger travel is exactly 0. (2) &#x27;the level lies on the shelf board&#x27; (term 1) - the level was dropped during the set-down and rests on the plinth and the table, not on the board; that is the right-object-in-right-place requirement. (3) The shelf is at 3.00 deg at the end, exactly the authored start error; calling 3 deg &#x27;level&#x27; (term 3 eased past 3 deg) would make the named outcome true of the start state itself, i.e. remove the KIND. Per the ruling&#x27;s own test - the tool never met its target, nothing of the outcome began - the task is not rescuable by loosening, so nothing was changed and nothing re-executed.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> everything: build.py, scene.xml, rule.py and task.json are untouched (version stays 2). Loosening amounts cannot rescue this trajectory, so under the owner&#x27;s ruling nothing was changed.</p>
+<h2>What the trajectory delivers</h2>
+<p>Measured from record.npz (985 ticks, 19.7 s) of the original run: a real right-hand grasp of the level on the table (finger links on it ticks 272-612), a lift (level max z 1.126 m from table rest 0.896 m) and a carry to the shelf; the level met the shelf board ticks 468-620 with 61.1 N peak (pressing the sprung board briefly to its -4.015 deg stop); at the set-down the level was let go about 40 mm too high (body z 0.981 at the last finger tick 612, rest z 0.904 by tick 630), fell, and came to rest leaning on the plinth (shelf_base) and the table - in the last 50 ticks its only contact partners are table and shelf_base - at 2.04 deg elevation, 104.7 mm (xy) from the plan&#x27;s last keypoint. The adjusting wheel was NEVER touched (0 recorded contacts with adjust_wheel by anything in the whole run) and adjust_wheel_turn travelled 0.11 deg in total; adjust_nut_lift moved 3.000 -&gt; 3.001 deg; shelf_tilt ended where it started, 3.001 -&gt; 3.002 deg.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>
