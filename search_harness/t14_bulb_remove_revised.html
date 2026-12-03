@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t14_bulb_remove: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t14_bulb_remove_p2.html'>pass 2's own page (the task as it was)</a> &middot; made 2026-12-03 01:19</p>
+<h1>t14_bulb_remove: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 1) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 2 is on <a href='t14_bulb_remove_p2.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>No re-execution was made. In the original run the bulb went from in the socket (thread 252.00 deg, engaged) -&gt; in the socket (thread 252.00 deg, engaged): 0.0 mm from its start at the end and 242 mm from the box&#x27;s axis throughout.</p>
+<p><b>Why it is not a PASS:</b> Nothing of the outcome began, so there is no amount to loosen. For the bulb the record&#x27;s last tick equals its first (0.0 mm apart, thread 252.00 deg, engaged 1): a criterion loose enough to accept that end would already be true before the robot moves. The four terms false at the end (the thread holds nothing; the cap end 40 mm clear; the centre in the box; resting on the box) are the outcome itself. In the fixture, the one requirement in the way is that the cap leaves the socket only by being turned: the trajectory turns it 0.0007 deg, and half of that is no thread at all. Taking the thread&#x27;s hold away would remove criterion term 1 (&quot;the bulb started screwed in&quot;) and the unscrewing the task is named for: that is a kind of requirement, not an amount.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> All of them, with every number: nothing was edited. The seven terms, the 1.0 s hold, the 90 s budget, carried by the hand, and the thread (0.70 turn + 15 deg release, 0.08 N m prevailing torque, self-locking under a pull) are as in version 1.</p>
+<h2>What the trajectory delivers</h2>
+<p>Pass 2&#x27;s trajectory is a straight lift, a carry and a let-go over the box, with no turn in it. In its record (798 ticks, 15.9 s): the thread angle went 252.0001 -&gt; 252.0008 deg, a range of 0.0007 deg where 267 deg of unscrewing are needed (0.70 turn + 15 deg); the thread read engaged = 1 at every tick; the bulb rose 0.13 mm at most, moved 1.2 mm at most, leaned 0.46 deg at most, and ended 0.0 mm from where it started. Cap end to the thread start: 2.5 mm at the start, 2.6 mm at most, 2.5 mm at the end (40 mm asked). Bulb centre in the box frame: (0.100, 0.220, 0.149) m at the start and at the end, 242 mm from the box&#x27;s axis (within 0.078 m in x and y and z 0.012 to 0.090 asked). Bulb-box contact: 0 ticks. The hand: a finger link on the bulb in 94 ticks (1.9 s), one link at a time except in 4 ticks, the thumb together with another finger in 1 tick, no palm contact; 4.1 N at most on one link (median 1.5 N, 6.9 N summed in a tick). At the grasp row (tick 331) only the index tip was on it, with 1.4 to 1.8 N. The palm then rose 76 mm with the fingertips sliding up the glass, the wrist passed 26.8 mm from the box&#x27;s axis and went home, without the bulb.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>

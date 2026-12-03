@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t29_lighter_candle: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t29_lighter_candle_p4.html'>pass 4's own page (the task as it was)</a> &middot; made 2026-12-03 01:19</p>
+<h1>t29_lighter_candle: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 2) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 4 is on <a href='t29_lighter_candle_p4.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>No re-execution (nothing was changed). In pass 4&#x27;s own run: candle dark -&gt; dark (judged FAIL); lighter on the table at (-0.380, -0.400) -&gt; tip held 28.8 mm from the wick -&gt; back on the table at (-0.520, -0.423), free and at rest.</p>
+<p><b>Why it is not a PASS:</b> Term 1, &quot;the candle burns&quot;. The task lights the candle only from an arc STRUCK with the tip already at the wick (flag `armed` in d50:candle_lit; success statement: &quot;lit by the lighter&#x27;s arc struck at the wick&quot;; build.py: &quot;a hand that squeezes the button merely by holding the bar does not do the task&quot;). The trajectory has no press at the wick: the button was squeezed by the grasp on the table, 4.0 s before the tip came within 60 mm, and held down through the whole visit; the plan has 0 push/press calls, its one &quot;action&quot; is a 45 mm thrust of the bar towards the wick held 1.5 s. That is a requirement of KIND (a press there: asked 1, delivered 0), not of amount. Two amounts are missed besides (distance 28.8 mm against 15 mm; the arc&#x27;s 2.5 s against the 4.3 s between the squeeze and 0.3 s inside 60 mm), but loosening those alone cannot light the candle: with 60 mm and any cut-off the arc is either already burning on arrival (not armed) or already out with the button never released.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> Everything: version 2 as it was. All five terms (candle burns; lighter on the table; free of the robot; at rest; tip 0.05 m from the wick), the hold of 1.0 s, the 45 s budget, carried by the hand; of the fixture: button zone 60 x 21 mm at 1.0 N for 0.1 s (release 0.3 N), cut-off 2.5 s, 15 mm, 0.3 s, struck at the wick, smothering.</p>
+<h2>What the trajectory delivers</h2>
+<p>Pass 4&#x27;s trajectory (record of 1437 ticks of 20 ms = 28.74 s), measured from poses and contacts only. THE CARRY: the right hand took the lighter off the table (2 or more finger links on it for 9.74 s, ticks 575-1061; 6 to 8 links while carrying), raised it 232 mm, and brought it level (0.6 deg) with its tip to 28.8 mm from the wick tip at the nearest (tick 861: 18.8 mm short along the bar, 19.3 mm above the wick tip, 9.5 mm to the side). The tip was within 32 mm for 1.68 s and within 60 mm for 2.16 s (ticks 777-884); within 15 mm or 20 mm for 0 ticks. The candle was touched 0 times. THE SET-DOWN: lighter back on the table at x -0.520, y -0.423, centre 10.6 mm above the top; last robot contact at tick 1066, then free and still (under 0.002 m/s) for 7.4 s, tip 337 mm from the wick. THE BUTTON: the thumb tip lay on the button zone (contact point 21 mm from the bar&#x27;s middle, 9 mm inside the zone&#x27;s end) and pressed it with 1 N or more from tick 576 - the lighter still lying on the table, tip 264 mm from the wick - without a break to tick 913 (6.76 s; median 5.8 N; tick mean never under 1.5 N, never under 2.0 N while the tip was within 60 mm, all 10 substeps of every tick in contact). A second stretch on the zone began at tick 941 with the tip 131 mm from the wick and moving away. Presses that BEGAN while the tip was near the wick: 0.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>

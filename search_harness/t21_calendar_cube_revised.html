@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t21_calendar_cube: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t21_calendar_cube_p3.html'>pass 3's own page (the task as it was)</a> &middot; made 2026-12-03 01:19</p>
+<h1>t21_calendar_cube: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 2) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 3 is on <a href='t21_calendar_cube_p3.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>No re-execution was made. In pass 3&#x27;s own run: 7 face from the tray&#x27;s front 90.00 -&gt; 89.95 deg (never turned to the front; it stays face down); cube centre from the free slot centre 112.0 -&gt; 0.63 mm (in the tray, seated, let go, at rest).</p>
+<p><b>Why it is not a PASS:</b> Terms 3 and 4, the outcome the instruction names (the 7 to the front, upright). The trajectory misses each by the full quarter turn (90 deg against 10 deg) and ends exactly where it started on both. The 7 is on the cube&#x27;s bottom face and needs a tip; the trajectory turned the cube about the vertical instead and brought the 2 to the front. The task&#x27;s own rule counts 0 ticks true for either term; the nearest the 7 face came to the front was 64 deg, for a moment, while the cube hung 26 deg off level in the fingers. This is the wrong face, not an imprecise aim: a threshold wide enough to pass (over 90 deg; 180 deg with the margin of 2) admits a 7 that faces the floor and is already true at tick 0, so it removes the requirement instead of loosening it. Every requirement of amount (placing, seating, the pocket&#x27;s fit, rest, hold) is already met with a margin of 6 or more, so nothing that may be loosened changes the word.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> Everything: nothing was changed. Version 2 stands with all six terms and their thresholds (4 mm, 3 mm, 10 deg, 10 deg, no robot contact, 0.02 m/s and 0.5 rad/s), hold 1.0 s, budget 60 s, cube carried by the hand. build.py, scene.xml, rule.py and task.json are untouched (git shows no change in the folder).</p>
+<h2>What the trajectory delivers</h2>
+<p>Pass 3&#x27;s run, 1107 ticks (22.1 s), measured from record.npz poses and contacts. PLACING, all met: the right hand held the day cube with 2 or more finger links for 304 ticks (6.1 s; up to 7 links, at most 6.8 N on a link), lifted it 111 mm, and set it down 112 mm away in the free half of the tray&#x27;s pocket: centre 0.63 mm from the slot centre (asked 4 mm), 0.04 mm off the seated height (asked 3 mm), level within 0.06 deg. Last robot contact at 13.18 s; then untouched and at rest (0.000 m/s) for the last 8.9 s (asked 1.0 s). TURNING, not met: the cube was turned 90.85 deg about the VERTICAL (a heading turn), not tipped. The 7 face (cube -z) pointed straight down at tick 0 and points straight down at the end: 90.000 -&gt; 89.952 deg from the tray&#x27;s front (asked within 10 deg); top of the 7: 90.000 -&gt; 89.959 deg from the vertical (asked within 10 deg). The face at the front is the cube&#x27;s +x, the digit 2; the head camera&#x27;s after picture shows the 0 on top, so the 7 lies on the pocket floor.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>

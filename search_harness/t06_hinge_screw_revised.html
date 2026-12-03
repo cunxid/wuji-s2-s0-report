@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t06_hinge_screw: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t06_hinge_screw_p3.html'>pass 3's own page (the task as it was)</a> &middot; made 2026-12-03 01:19</p>
+<h1>t06_hinge_screw: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 4) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 3 is on <a href='t06_hinge_screw_p3.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>No re-execution was made. In pass 3&#x27;s run the screw&#x27;s feed went 0.000 mm -&gt; 0.000 mm (at most 0.00006 mm) and its turn 0.000 deg -&gt; 0.000 deg (at most 0.00024 deg).</p>
+<p><b>Why it is not a PASS:</b> The screwdriver never met the screw. In pass 3&#x27;s run the blade point came down 18.9 to 20.7 mm beside the screw&#x27;s axis (closest ever 17.5 mm; the head is 6.4 mm in radius, the drive&#x27;s capture radius is 6 mm, the plan aimed 0.8 to 2.0 mm from the axis) and stood on the hinge leaf. Screwdriver-on-screw contact: 0 ticks, 0 N. Screw turn at most 0.00024 deg of the 162 needed, feed at most 0.00006 mm of the 2.7 needed. Nothing of the outcome began. The capture zone is already the whole face of the head: a wider one would let a blade standing on the hinge leaf turn a screw it does not touch, and terms 4 and 5 (contact between screwdriver and screw) would have to be dropped. That is a KIND of requirement, not an amount, so nothing was changed.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> Everything: no value and no kind of requirement was changed. Fixture as it was: thread friction 0.20 N m, lead 6 mm a turn, capture radius 6 mm, tilt 20 deg, slot angle 12 deg, engage window -4 to -0.03 mm, max torque 0.6 N m. Criterion as it was: feed &gt;= 0.0027 m, no screwdriver-on-screw contact at the end, door moved &lt;= 5 mm, &gt;= 0.5 s of screwdriver-on-screw contact before seating, &gt;= 120 deg turned together, hold 1.0 s, budget 60 s, the screwdriver carried by the hand.</p>
+<h2>What the trajectory delivers</h2>
+<p>Pass 3&#x27;s run (bundle_1, set-down corrected), 2914 ticks at 50 Hz, measured from pose and contact channels only. HELD: yes, the right thing: at least 2 finger links on the screwdriver for 42.3 s (ticks 403 to 2517); off the table from tick 406 to 2370; during the press 5 to 6 hand parts on it (2 to 5 finger links pressing with 0.5 N or more, peak 6.49 N on one link). AIMED: no: the tool&#x27;s origin was 3.7 to 5.1 mm off the plan but its axis 8.2 to 9.5 deg off the planned upright, so the blade point was 17.2 to 20.8 mm beside the planned point. PRESS: on the hinge fixture (body hinge_block), at the height of the leaf&#x27;s top face (3.2 mm under the screw head&#x27;s top), 34 ticks = 0.68 s (ticks 1406 to 1439), peak 3.84 N. TURN: one stroke, 60.3 deg clockwise during that contact (77.6 deg over ticks 1400 to 1460; 75 planned). ON THE SCREW: 0 contact ticks, 0 N; turn at most 0.00024 deg, feed at most 0.00006 mm. The task&#x27;s own judge on that record (rule unchanged): seated FALSE (0.00000006 m of 0.0027), driven with the screwdriver FALSE (0.0 s of 0.5), turned together FALSE (0.0 deg of 120), not touching the screw true, door not moved true. The screwdriver was laid back on the table 22.4 mm from where it started.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>

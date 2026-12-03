@@ -1,0 +1,26 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>t08_pry_paint_lid: the task revised, its trajectory re-executed</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:940px;margin:1.4em auto;padding:0 1em}
+h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.1em;margin:1.7em 0 .3em;padding-top:.6em;border-top:1px solid #e7e7e7}
+.sub{color:#555}a{color:#1f6fd0}.good{color:#0a7a2f;font-weight:600}.bad{color:#b3261e;font-weight:600}
+video{width:100%;max-width:848px;border-radius:8px;border:1px solid #e7e7e7;display:block;margin:.6em 0}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em}td,th{border-bottom:1px solid #e3e3e3;padding:.3em .8em;text-align:left;vertical-align:top}th{color:#444}
+.note{border-left:3px solid #9a5b00;padding:.3em .9em;margin:1em 0;font-size:.95em}
+</style>
+<p class='sub'><a href='../daily50_trials.html'>the board</a> &middot; <a href='t08_pry_paint_lid_p5.html'>pass 5's own page (the task as it was)</a> &middot; made 2026-12-03 01:19</p>
+<h1>t08_pry_paint_lid: looked at for easing: <span class='bad'>not rescuable by a looser task</span></h1>
+<p>The owner's ruling of 2 to 3 December 2026: tasks that need force or fine aim are to be easy, with looser success criteria and a more
+forgiving simulation. This task was revised (version 4) and its existing trajectory was run again on it, unchanged.</p>
+<p><b>Not re-executed:</b> loosening the task would not have helped, so nothing was changed. The film of pass 5 is on <a href='t08_pry_paint_lid_p5.html'>its own page</a>.</p>
+<h2>What the existing trajectory did</h2>
+<p>No re-execution was made, because nothing was changed. In the pass-5 run the lid&#x27;s near edge went 0.000 mm -&gt; 0.000 mm (hinge 0.0 deg -&gt; 0.0 deg; it can go to 34.4 deg). The screwdriver went from the bench to the tin&#x27;s outer wall, into the air above the lid, and down on to the mat.</p>
+<p><b>Why it is not a PASS:</b> The tool never met the lid, so nothing of the outcome began; this is a miss of KIND, not of amount. Both failing terms read their start-state values (lid lift -0.0003 mm of 8 mm; lever stroke 0.000 rad of 0.1745 rad), so no threshold exists that this trajectory meets and tick 0 does not. The fixture&#x27;s firmness (hinge friction 0.55 N m = 6 N at the near edge) was never tested: 0 N reached the lid, and a lid with no friction at all would have stayed shut. For the blade to meet the lid, the lid or the tin would have to be reshaped to where the blade happened to go (the lip moved 8.4 mm outward over the tin&#x27;s wall, or raised into the path 3.3 mm above its top). That replaces the fixture; it is not a looser amount.</p>
+<h2>What was changed in the task</h2>
+<p>Nothing: loosening would not have helped (see above).</p>
+<p><b>Unchanged:</b> Everything. Version 4 stands: scene.xml, build.py, rule.py and task.json are untouched (git status of the task folder is clean; no folder was made under gap/force_eased). All five terms and their thresholds (8 mm lift, 0 contacts, tin within 10 mm, 0.5 mm of rise without the tool, 10 deg lever stroke with 5 N on the lid), the 1.0 s hold, the 60 s budget, the hinge friction 0.55 N m and the lid&#x27;s geometry are as they were.</p>
+<h2>What the trajectory delivers</h2>
+<p>Force on the lid: 0 N, 0 screwdriver-lid contacts in all 1424 ticks (28.5 s). Lid hinge: -0.0000033 rad at tick 0 and never higher, so the near edge rose 0.000 mm of the 8 mm asked. Lever term: 0.000 rad of the 0.1745 rad asked; its conditions held in 0 ticks. What the tool did instead: it was in the right hand (2 or more finger links, 3 to 6 during the action) for 12.0 s, t = 10.5 to 22.6 s. The blade point came in at 0.19 m/s, tilted 29.5 deg, and struck the OUTER WALL of the tin at t = 12.30 s with 3.80 N: 54.4 mm from the tin&#x27;s axis (the wall is at 54.0), 6.9 mm below the top of the rim, 4.3 mm beside the notch&#x27;s centre line. It stayed on the wall for 64 ticks (1.3 s, median 0.64 N), sliding down to 19 mm below the rim and back up (tilt 29.5 -&gt; 39.0 -&gt; 30.5 deg). It came over the rim at t = 13.62 s, and the plan&#x27;s lever stroke (handle down 40.4 deg, from 30.5 to -9.9 deg) was made in free air, the point swinging up to 78 mm above the rim. Nearest the tool came to the lid: 3.3 mm, passing ABOVE its top edge (t = 13.72 s); over the lid it stayed 8.2 mm or more above the lid&#x27;s top (250 ticks). Nearest while below the lip&#x27;s underside, where a lift could start: 9.1 mm, outside the tin&#x27;s wall. The tool was then laid on the mat and the hand left it at t = 22.6 s.</p>
+<div class='note'><b>For the record.</b> This revision was made after the passes of the search harness had failed on the earlier version, and the new
+values were set from what this trajectory delivers. The run shown is an earlier pass's executed trajectory re-executed as that pass ran; it is recorded
+as a re-execution on the revised task, not as a new pass. The task's own history (its <code>task.json</code>) lists every value with the owner's words.</div>
