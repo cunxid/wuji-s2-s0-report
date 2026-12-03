@@ -14,7 +14,7 @@ figure{margin:0} video{width:300px;border-radius:6px;background:#000}
 figcaption{font-size:12.5px;color:#555;text-align:center}
 .nums{font-size:13.5px;color:#333;background:#f5f6f8;border-radius:6px;padding:.5em .8em}
 </style>
-<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a></nav>
+<nav><div class='fam' style='margin-top:0'><a href='../index.html' style='font-weight:700'>&larr; project</a></div><div class='fam'>Finger skills</div><a href='#squeeze'>squeeze</a><a href='#press_in_hand'>press_in_hand</a><a href='#trigger_pulse'>trigger_pulse</a><a href='#tap'>tap</a><a href='#crush'>crush</a><a href='#pinch_shift'>pinch_shift</a><a href='#splay'>splay</a><a href='#finger_wave'>finger_wave</a><a href='#thumb_sweep'>thumb_sweep</a><a href='#wave'>wave</a><div class='fam'>Wrist skills</div><a href='#swing'>swing</a><a href='#wrist_flick'>wrist_flick</a><a href='#tilt_pour'>tilt_pour</a><a href='#twist_wrist'>twist_wrist</a><a href='#shake'>shake</a><div class='fam'>Replayed recordings</div><a href='#turn_in_hand'>turn_in_hand</a><div class='fam'>Turn skills</div><a href='#turn_steps'>turn_steps</a><a href='#turn_steps_gait'>turn_steps_gait</a><a href='#turn_steps_composite'>turn_steps_composite</a><a href='#turn_steps_ease040'>turn_steps_ease040</a></nav>
 <main>
 <h1>Motion skills: steering S0 through the reference</h1>
 <p>S0 (SuperMimic V25) was trained mostly in FULL command mode — finger joints + hand links + object in the
@@ -121,5 +121,29 @@ are bench results.</p>
 <p class='demand'>the thing turns in the fingers — t12 t13 t14 t15 (bulb threads), t09, t06; UNLOCKED by full mode on the bench</p>
 <div class='clips'><figure><video src='turn_in_hand__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='turn_in_hand__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='turn_in_hand__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
 <p class='nums'><b>full:</b> turn 70.6 / 68.9 deg (share 1.02), hold 0.995, ori err 12.6 deg<br><b>object:</b> turn 0.0 / 68.9 deg (share 0.0), hold 0.0, ori err 118.4 deg</p>
+</section><h2 class='famh'>Turn skills (the thing&#x27;s own rows turn, cycle by cycle; does the turn accumulate)</h2>
+<section id='turn_steps'>
+<h3>turn_steps</h3>
+<p class='demand'>multi-rotation, the bulb class (t12 t13 t14 t15): ONLY the thing&#x27;s rows turn, 4 x 120 deg on a still wrist, no finger rows written — S0 re-grips by itself, in BOTH modes</p>
+<div class='clips'><figure><video src='turn_steps__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='turn_steps__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='turn_steps__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> turned 503.7 of 480.0 deg in 4 cycles (share 1.05 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 5.5 deg<br><b>object:</b> turned 483.3 of 480.0 deg in 4 cycles (share 1.01 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 3.1 deg</p>
+</section>
+<section id='turn_steps_gait'>
+<h3>turn_steps_gait</h3>
+<p class='demand'>turn_steps --by gait: the recorded twirl&#x27;s re-grip cycle written as finger rows, 4 x 176 deg — the rows change nothing, the turn accumulates with or without them</p>
+<div class='clips'><figure><video src='turn_steps_gait__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='turn_steps_gait__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='turn_steps_gait__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> turned 701.8 of 703.2 deg in 4 cycles (share 1.0 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 9.4 deg<br><b>object:</b> turned 696.8 of 703.2 deg in 4 cycles (share 0.99 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 3.8 deg</p>
+</section>
+<section id='turn_steps_composite'>
+<h3>turn_steps_composite</h3>
+<p class='demand'>turn_steps --by wrist, the composite twist_wrist + splay (0.25 rad) + re-grip, 4 x 45 deg: it accumulates in both modes, no better than the thing&#x27;s rows alone; the thing is carried back with the returning wrist and walked forward again</p>
+<div class='clips'><figure><video src='turn_steps_composite__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='turn_steps_composite__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='turn_steps_composite__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> turned 173.8 of 180.0 deg in 4 cycles (share 0.97 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 7.7 deg<br><b>object:</b> turned 178.5 of 180.0 deg in 4 cycles (share 0.99 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 6.2 deg</p>
+</section>
+<section id='turn_steps_ease040'>
+<h3>turn_steps_ease040</h3>
+<p class='demand'>the same composite with a 0.4 rad ease on another grasp, 4 x 40 deg: full mode FOLLOWS the ease and drops the free cube; object mode (the ease unseen) keeps it and turns</p>
+<div class='clips'><figure><video src='turn_steps_ease040__reference.mp4' muted loop autoplay playsinline></video><figcaption>the commanded reference</figcaption></figure><figure><video src='turn_steps_ease040__full.mp4' muted loop autoplay playsinline></video><figcaption>S0, FULL command mode</figcaption></figure><figure><video src='turn_steps_ease040__object.mp4' muted loop autoplay playsinline></video><figcaption>S0, object mode (today's) — the control</figcaption></figure></div>
+<p class='nums'><b>full:</b> turned 124.7 of 160.0 deg in 4 cycles (share 0.78 over the 8/8 runs that entered holding), in the fingers at the end 1/8, ori err 28.8 deg<br><b>object:</b> turned 156.3 of 160.0 deg in 4 cycles (share 0.98 over the 8/8 runs that entered holding), in the fingers at the end 8/8, ori err 4.1 deg</p>
 </section>
 </main>
