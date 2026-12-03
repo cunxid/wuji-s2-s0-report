@@ -13,8 +13,8 @@ details{margin:6px 0}summary{cursor:pointer;color:#2056a8;font-size:13px}
 <p class='na'><a href='index.html'>&larr; the project page</a></p>
 <h1>The harness, documented</h1>
 <p class='sub'>The search harness that runs S2 over the frozen policy S0, documented from its own tree.
-Generated 2026-12-02 20:01 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
-extracted from the code, so this page cannot drift from it. The tree: <code>s2/outputs/harness_round/s0skill/tracknet/</code>
+Generated 2026-12-02 20:25 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
+extracted from the code where they are shown as quotes or marked “read at build time”; the connective prose is maintained in the builder and reviewed against the tree. The tree: <code>s2/outputs/harness_round/s0skill/tracknet/</code>
 (map: its <code>README.md</code>; state: <code>STATUS</code>; every failure and change: <code>../S0_TRACKING_FAILURES.md</code>).
 Board today: <b>12 of 50</b> tasks verified over 163 numbered passes
 (<a href='daily50_trials.html'>the board</a>).</p>
@@ -22,7 +22,7 @@ Board today: <b>12 of 50</b> tasks verified over 163 numbered passes
 <a href='#the-modules'>modules</a> · <a href='#what-a-pass-writes'>contracts</a> · <a href='#tests-and-rigor'>tests</a> ·
 <a href='#environment-switches'>switches</a> · <a href='#the-studies'>studies</a> · <a href='#rules-of-the-house'>house rules</a></div>
 <h2 id='the-pass-end-to-end'>The pass, end to end</h2>
-<p>One pass = one attempt at one task, run by <code>runner/run_pass.sh &lt;task&gt; &lt;K&gt;</code> under the scene lock. Its steps, in order:</p><p><code>a_check</code> → <code>ab_letgo</code> → <code>b_clear</code> → <code>c_rehearse</code> → <code>d_fix</code> → <code>ds_setdown</code> → <code>du_under</code> → <code>e_choose</code> → <code>f_execute</code> → <code>fp_through</code> → <code>g_audit</code> → <code>h_feedback</code> → <code>i_dataset</code> → <code>j_record</code></p><details><summary>the runner's own header (what every step does, verbatim)</summary><pre>!/usr/bin/env bash
+<p>One pass = one attempt at one task, run by <code>runner/run_pass.sh &lt;task&gt; &lt;K&gt;</code>; its caller serializes scene work with <code>flock runner/.chain.lock</code>. Its steps, in order:</p><p><code>a_check</code> → <code>ab_letgo</code> → <code>b_clear</code> → <code>c_rehearse</code> → <code>d_fix</code> → <code>ds_setdown</code> → <code>du_under</code> → <code>e_choose</code> → <code>f_execute</code> → <code>fp_through</code> → <code>g_audit</code> → <code>h_feedback</code> → <code>i_dataset</code> → <code>j_record</code></p><details><summary>the runner's own header (what every step does, verbatim)</summary><pre>!/usr/bin/env bash
 ONE PASS OF THE HARNESS, after S2 has written its folder (tracknet/runner, 2026-11-30). Deterministic, no LLM.
 
 bash run_pass.sh &lt;task&gt; &lt;K&gt; [--with-trial] [--clear on|advisory|off] [--no-place-fix] [--from-run NAME] [--resume]
@@ -83,7 +83,7 @@ own counts. --no-place-fix leaves the let-go rewrite and the correction out.
 the first step that failed (never from a_check: its verdict is the pass&#x27;s result).
 Exit: 0 the pass has its record; 2 refused at once (no folder; the mask service does not answer: runner/eyes_up.py); 3 the pass was run already.</pre></details><p>The planner's side: a fresh agent per pass gets one fixed message and writes the pass folder; its briefs are <code>runner/S2_TASK.md</code> (the job), <code>runner/S2_PLAN.md</code> (what a plan may ask), <code>search/S2_SEARCH.md</code> (the search library and the table of refusal reasons), <code>runner/VERIFIER.md</code> (the refuting verifier's brief).</p>
 <h2 id='scores-and-verdicts'>Scores and verdicts</h2>
-<table><tr><th>term</th><th>meaning</th></tr><tr><td><b>C</b></td><td>clear of the scene: would the arm's planner take these rows in the recorded planner world (<code>clear/clear_score.py</code>); the pre-check (<code>refuse/</code>) agrees with what recorded sessions refused in 125 of 125.</td></tr><tr><td><b>I</b></td><td>the arm can follow the wrist path (<code>ik/ik_score.py</code>), with a reach probe when it cannot.</td></tr><tr><td><b>F</b></td><td>a learned model of “S0 will hold and track this” (<code>model/</code>), trained on every rehearsal ever run.</td></tr><tr><td><b>E</b></td><td>C × I × F: a candidate with E = 0 is never rehearsed.</td></tr></table><p>The verdict ladder of a finished pass (the board's own words):</p><pre>runner/board: THE LIST OF THE FIFTY TASKS: for each, success or fail with S0 + the harness, and a link to its latest pass.
+<table><tr><th>term</th><th>meaning</th></tr><tr><td><b>C</b></td><td>clear of the scene: would the arm's planner take these rows in the recorded planner world (<code>clear/clear_score.py</code>); the pre-check (<code>refuse/</code>) gives the recorded sessions' own verdicts, refusals and non-refusals alike in 125 of 125 (refuse/parity.py, re-run after every change).</td></tr><tr><td><b>I</b></td><td>the arm can follow the wrist path (<code>ik/ik_score.py</code>), with a reach probe when it cannot.</td></tr><tr><td><b>F</b></td><td>a learned model of “S0 will hold and track this” (<code>model/</code>), trained on S0's measured runs — the bench's probe runs and the passes' rehearsals; <code>data/INVENTORY.md</code> is the inventory and <code>data/EXCLUDE_RUNS.txt</code> what was left out.</td></tr><tr><td><b>E</b></td><td>C × I × F: the search's order. The runner drops C = 0 bundles before the rehearsal (step b_clear); candidates with I = 0 are not executable and S2's brief sends none, though nothing after S2 re-checks that.</td></tr></table><p>The verdict ladder of a finished pass (the board's own words):</p><pre>runner/board: THE LIST OF THE FIFTY TASKS: for each, success or fail with S0 + the harness, and a link to its latest pass.
 
     python3 board.py        -&gt; s2/reports/dashboard/daily50_trials.html   (runner/publish.sh calls it, so the list is current
                                whenever passes are published)
@@ -96,7 +96,10 @@ A task&#x27;s state, from runner/RESULTS.jsonl (numbered passes only; a labelled
   FAIL               executed in the scene, never judged PASS; or never executed (no plan, no executable candidate, lost in
                      the rehearsal, refused by the scene): the last pass&#x27;s result says which
   NOT RUN            no pass of the search harness
-The link goes to the page of the LATEST numbered pass (search_harness/&lt;task&gt;_p&lt;K&gt;.html); for a success whose verified pass</pre><details><summary>solid, in through.py's own words</summary><pre>runner/through: did the hand go THROUGH a fixed thing, and was the part that went through HOLDING the thing?
+The link goes to the page of the LATEST numbered pass (search_harness/&lt;task&gt;_p&lt;K&gt;.html); for a success whose verified pass
+is an earlier one, a second link goes there. Only the judged word of a pass is used; nothing of a task&#x27;s rule or judge is read.
+The page this replaces (the plan-first trials of 2026-11-29, s2/s2loop/daily50_trials_page.py) is kept beside it once as
+daily50_trials_1129.html.</pre><details><summary>solid, in through.py's own words</summary><pre>runner/through: did the hand go THROUGH a fixed thing, and was the part that went through HOLDING the thing?
 (step fp_through of run_pass.sh, after the execution; no simulation)
 
     pixi run python through.py &lt;task&gt; &lt;K&gt;            the step: &lt;pass&gt;/run/through.json + run/steps/fp_through.json
@@ -520,7 +523,7 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <h2 id='what-a-pass-writes'>What a pass writes</h2>
 <table><tr><th>file</th><th>written by</th><th>what it is</th></tr>
 <tr><td><code>plan.json, search.py</code></td><td>S2</td><td>the plan (instruction, calls, keypoints, place) and the search script that scored the candidates</td></tr>
-<tr><td><code>candidates.jsonl</code></td><td>S2&#x27;s search</td><td>one line per scored candidate: params, C, I, F, P_hold, E/order, the refusal reason, finger_room_mm, carry_room_mm, traj_sha</td></tr>
+<tr><td><code>candidates.jsonl</code></td><td>S2&#x27;s search</td><td>one line per scored candidate: params, C, I, F, P_hold, E/order, the refusal reason, traj_sha; finger_room_mm and carry_room_mm when the recorded scene could be asked</td></tr>
 <tr><td><code>chosen.json + bundle_1..3/</code></td><td>S2&#x27;s search</td><td>the chosen bundles: bundle.json (plan + grasp + scores) and scene.npz (the dense trajectory: thing, palm, wrist, fingers, 50 Hz)</td></tr>
 <tr><td><code>run/rehearsal.json</code></td><td>c_rehearse</td><td>per bundle: runs tracked / held to the let-go on the real S0, first-loss rows, the corrected set-down</td></tr>
 <tr><td><code>run/clear.json</code></td><td>b_clear</td><td>the planner&#x27;s verdict on each bundle&#x27;s rows in the recorded scene</td></tr>
@@ -536,7 +539,7 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <table><tr><th>check</th><th>what it holds</th></tr>
 <tr><td><code>runner/tests/test_refusals.sh</code></td><td>every way a pass folder can be refused, against fixtures</td></tr>
 <tr><td><code>runner/tests/test_fixes.sh</code></td><td>replays of real recorded passes through the live runner (one known failing case, &#x27;4k&#x27;, documented inside)</td></tr>
-<tr><td><code>search/tests/run_tests.py</code></td><td>the search library end to end, groups A to G (B replays recorded searches line for line; D is a timing test)</td></tr>
+<tr><td><code>search/tests/run_tests.py</code></td><td>the search library end to end, groups A to G (B re-scores recorded plans; D is a timing test); bundles rebuilt line for line is a_check&#x27;s own test and tests/test_bundles_reproduce.py</td></tr>
 <tr><td><code>refuse/parity.py</code></td><td>the pre-check against every recorded scene session: does it refuse exactly what the scene refused</td></tr>
 <tr><td><code>runner/audit.py --verify</code></td><td>re-checks a finished pass: every file&#x27;s maker, every seal, every number&#x27;s source</td></tr>
 <tr><td><code>gap/bulb_contact/through_audit/</code></td><td>the solid measure recomputed with an independent distance on every recorded pass: no verdict changed</td></tr>
@@ -550,6 +553,8 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <tr><td><code>ACTION_WINDOWS_JSON</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
 <tr><td><code>ARM_FOLLOW_LOG</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
 <tr><td><code>ARM_FOLLOW_NEAREST</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>BUNDLE</code></td><td><code>/nonexistent</code></td><td><code>runner/run_pass.sh</code></td></tr>
+<tr><td><code>CASE</code></td><td><code>—</code></td><td><code>runner/run_pass.sh</code></td></tr>
 <tr><td><code>CLEAR_PROGRAM</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
 <tr><td><code>CLEAR_RELEASE</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
 <tr><td><code>ENGINE</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
@@ -563,6 +568,7 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <tr><td><code>HARNESS_RELEASE</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>HARNESS_RELEASE_ROOT</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>LOOK_R14_OUT</code></td><td><code>—</code></td><td><code>runner/look_r14.py</code></td></tr>
+<tr><td><code>NEXT</code></td><td><code>—</code></td><td><code>runner/run_pass.sh</code></td></tr>
 <tr><td><code>PROBE_DEEP_SINK</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
 <tr><td><code>PROBE_LET_GO</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
 <tr><td><code>PROBE_SIZE_WITHIN_MM</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
@@ -571,10 +577,31 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <tr><td><code>PROBE_WRIST_RANGE_MM</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
 <tr><td><code>REFUSE_JUDGED</code></td><td><code>—</code></td><td><code>refuse/precheck.py</code></td></tr>
 <tr><td><code>REFUSE_RELEASE</code></td><td><code>—</code></td><td><code>refuse/precheck.py</code></td></tr>
+<tr><td><code>RUN</code></td><td><code>—</code></td><td><code>runner/film.sh</code></td></tr>
 <tr><td><code>RUNNER_PASSES_ROOT</code></td><td><code>—</code></td><td><code>runner/lib.py</code></td></tr>
 <tr><td><code>RUNNER_RECORD_HAND</code></td><td><code>1</code></td><td><code>runner/rehearse_hand.py</code></td></tr>
 <tr><td><code>RUNNER_REHEARSAL_PROTOCOL</code></td><td><code>—</code></td><td><code>runner/rehearse_hand.py</code></td></tr>
 <tr><td><code>RUNNER_SERVICE_WAIT_S</code></td><td><code>—</code></td><td><code>runner/steps.py</code></td></tr>
+<tr><td><code>RUN_BUNDLE_CASES</code></td><td><code>$H/cases</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_EPISODE</code></td><td><code>9100</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_GPU_FREE_MIB</code></td><td><code>8192</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_LOGS</code></td><td><code>$H/logs</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_NO_TRIAL</code></td><td><code>0</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_OUTCOME</code></td><td><code>$H/bundle_outcome.py</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_PROG</code></td><td><code>$H/prog/s0_exec_bundle.py</code></td><td><code>refuse/run_bundle.sh</code></td></tr>
+<tr><td><code>RUN_BUNDLE_RELEASE</code></td><td><code>rNN</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>RUN_PASS_EYES_TOOL</code></td><td><code>$R/eyes_up.py</code></td><td><code>runner/run_pass.sh</code></td></tr>
+<tr><td><code>RUN_PASS_NO_DRY_WORLD</code></td><td><code>0</code></td><td><code>runner/run_pass.sh</code></td></tr>
+<tr><td><code>RUN_PASS_NO_EYES_CHECK</code></td><td><code>0</code></td><td><code>runner/run_pass.sh</code></td></tr>
+<tr><td><code>RUN_PASS_NO_HARVEST</code></td><td><code>0</code></td><td><code>runner/run_pass.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_CASES</code></td><td><code>$H/cases</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_DRY</code></td><td><code>0</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_EPISODE</code></td><td><code>9300</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_GPU_FREE_MIB</code></td><td><code>10240</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_RAM_FREE_MIB</code></td><td><code>12288</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_RELEASE</code></td><td><code>${RUN_BUNDLE_RELEASE:-r14</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_TIMEOUT_S</code></td><td><code>2700</code></td><td><code>harness/run_plan.sh</code></td></tr>
+<tr><td><code>RUN_PLAN_TRIAL</code></td><td><code>0</code></td><td><code>harness/run_plan.sh</code></td></tr>
 <tr><td><code>S0SKILL_HOST_PATH</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>S0SKILL_V2_RUNS</code></td><td><code>—</code></td><td><code>harness/prog/gt_as_mbench.py</code></td></tr>
 <tr><td><code>S0_AIR_YAW_DEG</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
@@ -583,7 +610,7 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <tr><td><code>S0_EXEC_BUNDLE</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>S0_EXEC_PLAN</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>S0_EXEC_REHEARSAL</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
-<tr><td><code>S0_EXEC_SHOWN</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_EXEC_SHOWN</code></td><td><code>thing</code></td><td><code>harness/dry_bundle.sh</code></td></tr>
 <tr><td><code>S0_GENERATE_ONLY</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>S0_LIST_GRASPS</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
 <tr><td><code>S0_NEAR_MISS</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
@@ -609,11 +636,24 @@ Nothing is simulated. The baseline&#x27;s session folder (session_private) is re
 <table><tr><th>study</th><th>its report's first line</th></tr>
 <tr><td><code>gap/bulb_contact</code></td><td>Why S0&#x27;s hand did not touch the bulb standing in its lamp (t12 to t15)</td></tr>
 <tr><td><code>gap/carry_room</code></td><td>carry_room: the planned fingers against the scene AFTER the pick-up. In the score as information; a sign, not a rule</td></tr>
+<tr><td><code>gap/cases</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
 <tr><td><code>gap/exclusion</code></td><td>exclusion: keep what lies under the thing in the planner&#x27;s world? MEASURED: it changes no verdict. NOT INSTALLED</td></tr>
 <tr><td><code>gap/finger_room</code></td><td>finger_room: the planned fingers against the scene, per candidate. IN THE SCORE AS INFORMATION; a sign, not a rule</td></tr>
+<tr><td><code>gap/jobs</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/judge_private</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/logs</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/patches</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/prog</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/r10s</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
 <tr><td><code>gap/ratchet</code></td><td>ratchet: a transport repeated in one session. THE MECHANISM RUNS; ONE CYCLE DOES NOT TURN THE BULB</td></tr>
 <tr><td><code>gap/rehearse_spread</code></td><td>rehearse_spread: the five rehearsal runs made different, as an option that is OFF</td></tr>
+<tr><td><code>gap/rig</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/runs</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/scene_tests</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/t30_push</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
+<tr><td><code>gap/t30_strip</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
 <tr><td><code>gap/thing_cut</code></td><td>E22: the thing cut out of a blob by its own mesh. WRITTEN AND MEASURED, NOT INSTALLED</td></tr>
+<tr><td><code>gap/twins</code></td><td>(no REPORT.md — the folder itself is the record)</td></tr>
 <tr><td><code>gap/wider_offer</code></td><td>The grasp offer was narrow: recordings of another size, added to it</td></tr>
 </table><p class='na'>A study is evidence for a decision, one folder each, never on the path of a pass. Studies that refuted their own premise say so in their report — the record keeps negative results.</p>
 <h2 id='rules-of-the-house'>Rules of the house</h2>
