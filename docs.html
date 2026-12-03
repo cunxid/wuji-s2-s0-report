@@ -1,0 +1,628 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>The harness, documented</title>
+<style>
+body{font:15.5px/1.6 -apple-system,"Segoe UI",sans-serif;color:#0b0b0b;background:#fcfcfb;max-width:1000px;margin:26px auto;padding:0 18px}
+h1{font-size:24px;margin-bottom:2px}h2{font-size:17.5px;margin-top:32px;border-bottom:1px solid #e1e0d9;padding-bottom:5px}
+.sub{color:#444;font-size:14.5px}.na{color:#898781;font-size:12.5px}
+a{color:#2056a8}code{background:#f1f0ec;padding:1px 5px;border-radius:4px;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}td,th{border:1px solid #e1e0d9;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f2ee}
+pre{background:#f6f5f1;border:1px solid #e7e6df;border-radius:8px;padding:10px 12px;font:12px/1.5 ui-monospace,monospace;overflow:auto;white-space:pre-wrap}
+details{margin:6px 0}summary{cursor:pointer;color:#2056a8;font-size:13px}
+.toc{font-size:13.5px;margin:10px 0;color:#555}
+</style></head><body>
+<p class='na'><a href='index.html'>&larr; the project page</a></p>
+<h1>The harness, documented</h1>
+<p class='sub'>The search harness that runs S2 over the frozen policy S0, documented from its own tree.
+Generated 2026-12-02 20:01 by <code>tracknet/docs/build_docs.py</code> at publish time — the words below are
+extracted from the code, so this page cannot drift from it. The tree: <code>s2/outputs/harness_round/s0skill/tracknet/</code>
+(map: its <code>README.md</code>; state: <code>STATUS</code>; every failure and change: <code>../S0_TRACKING_FAILURES.md</code>).
+Board today: <b>12 of 50</b> tasks verified over 163 numbered passes
+(<a href='daily50_trials.html'>the board</a>).</p>
+<div class='toc'><a href='#the-pass-end-to-end'>the pass</a> · <a href='#scores-and-verdicts'>scores &amp; verdicts</a> ·
+<a href='#the-modules'>modules</a> · <a href='#what-a-pass-writes'>contracts</a> · <a href='#tests-and-rigor'>tests</a> ·
+<a href='#environment-switches'>switches</a> · <a href='#the-studies'>studies</a> · <a href='#rules-of-the-house'>house rules</a></div>
+<h2 id='the-pass-end-to-end'>The pass, end to end</h2>
+<p>One pass = one attempt at one task, run by <code>runner/run_pass.sh &lt;task&gt; &lt;K&gt;</code> under the scene lock. Its steps, in order:</p><p><code>a_check</code> → <code>ab_letgo</code> → <code>b_clear</code> → <code>c_rehearse</code> → <code>d_fix</code> → <code>ds_setdown</code> → <code>du_under</code> → <code>e_choose</code> → <code>f_execute</code> → <code>fp_through</code> → <code>g_audit</code> → <code>h_feedback</code> → <code>i_dataset</code> → <code>j_record</code></p><details><summary>the runner's own header (what every step does, verbatim)</summary><pre>!/usr/bin/env bash
+ONE PASS OF THE HARNESS, after S2 has written its folder (tracknet/runner, 2026-11-30). Deterministic, no LLM.
+
+bash run_pass.sh &lt;task&gt; &lt;K&gt; [--with-trial] [--clear on|advisory|off] [--no-place-fix] [--from-run NAME] [--resume]
+
+&lt;task&gt;  a daily50 task name; a held-out task is refused by its name before anything is touched
+&lt;K&gt;     the pass number (1, 2, ...). Anything that is not a plain positive integer (0_tooltest) is a LABELLED TEST: never counted,
+its measured runs are staged inside the pass folder instead of being added to the model&#x27;s dataset
+P = runner/passes/&lt;task&gt;/p&lt;K&gt;/ must hold S2&#x27;s files (S2_TASK.md): plan.json search.py candidates.jsonl chosen.json bundle_1..3
+search_report.md s2_started.txt s2_finished.txt
+A PLAN OF PUSH / PRESS CALLS ONLY (no transport: every call of plan.json is {&quot;skill&quot;: &quot;push&quot;}; a press = a push whose direction
+points down) holds plan.json s2_started.txt s2_finished.txt and nothing else: there is nothing to search. The steps ab, b, c, d,
+ds, du, e and i then have nothing to do (each says so), and f runs tracknet/harness/run_plan.sh &lt;task&gt; &lt;P/plan.json&gt; &lt;case&gt;.
+
+The steps, each with a status file P/run/steps/&lt;id&gt;.json and a log P/run/logs/&lt;id&gt;.log; a step that fails is recorded and the
+pass goes on to its record, the machine is never stopped:
+a_check     the folder is complete; the bundles are the search&#x27;s own (hashes; built again from their own plan they give the
+same rows); the wrist rule (loop/wrist_check.py); the plan names its place&#x27;s tolerance
+ab_letgo    THE LET-GO, once, before anything is rehearsed: tracknet/place/place_fix.py letgo_bundle on each set-down bundle
+(the deep sink: the thing&#x27;s reference sinks 40 mm in 80 rows with the wrist still, the wrist leaves as it did, the
+reference returns to the rest pose). A reverse-form bundle is refused by the tool and goes on as S2 wrote it; a
+let-go above an opening is S2&#x27;s own. F (the current model, on the new bench copy) and I (on the new palm rows)
+are asked again: both numbers, as searched and as executed, are recorded
+b_clear     C: tracknet/clear/clear_score.py on each bundle AS REWRITTEN; C = 0 is dropped with its reason; none left = the
+pass ends &quot;refused before rehearsal: clearance&quot;
+c_rehearse  tracknet/search/rehearse.py (through rehearse_hand.py: the hand recorded) on what is left: 5 runs each on the real S0
+d_fix       tracknet/place/place_fix.py fix_bundle: the set-down of each bundle S0 held moved by minus its rehearsed error; C
+again on the corrected rows; REHEARSED AGAIN (the second rehearsal is what is scored). A corrected copy that
+tracks worse than before falls back to the uncorrected bundle, and the record says so
+ds_setdown  tracknet/place/setdown_score.py on both rehearsals with the plan&#x27;s tolerance: the runs in which the thing stayed
+inside it from the release row on
+du_under    solid.py: THE HAND UNDER THE SUPPORT, measured in the rehearsals before anything is executed. From the bench jobs&#x27; hand
+records (the simulated palm and finger joints of every run and row, the contact sensor per finger) the training hand&#x27;s
+collision meshes are laid on flat ground: how deep any hand part is under the support plane, for how many rows, in
+which phase, and whether that part&#x27;s finger is on the thing at that row (a HOLDING finger) -&gt; P/run/under_support.json
+e_choose    the best MEASURED bundle. First the SOLID-SUPPORT RULE: a bundle whose holding fingers were more than 2 mm under the
+support while it picked the thing up (in at least half of its runs) comes behind every bundle that is not; when every
+rehearsed bundle needs it the best is still executed and the pass is recorded rests_on_hand_through_support. Then: most
+runs inside the tolerance from the release row on, ties by I x F (the rule is written into choice.json); nothing held
+to the let-go in any run = the pass ends &quot;not executed: nothing survived the rehearsal&quot; (no scene session)
+f_execute   tracknet/harness/run_bundle.sh &lt;task&gt; &lt;bundle&gt; &lt;case&gt; on the chosen bundle (rewritten, corrected), cases under
+runner/cases, RUN_BUNDLE_NO_TRIAL=1: ONE scene session through release r10 (it asks the slot pool and waits for
+RAM and GPU memory itself). --with-trial: when that run is refused before anything moves, the trial switches are
+run as a second, separate, labelled session. A session refused for a LOOK WITHOUT MASKS (the perception service was
+busy: the machine&#x27;s) is run again, up to three sessions in all, each under its own case name; every try is recorded
+fp_through  through.py: did the hand go THROUGH a fixed thing in the scene run? No simulation: the record&#x27;s joint angles put into
+the session&#x27;s scene file (kinematics only), the hand&#x27;s collision parts against everything fixed to the world. How deep,
+where, for how many ticks, and whether that finger was carrying load -&gt; P/run/through.json, pass.json, the page and
+RESULTS.jsonl (hand_through_fixed_mm; holding_through_fixed_mm: the part was pressing the carried thing at that tick;
+solid = no holding part more than 2 mm inside a fixed thing). The scene&#x27;s physics lets the hand through fixed things;
+this makes it visible. It never changes `counted`
+g_audit     audit.py: harness-only provenance -&gt; P/audit.json
+h_feedback  feedback.py: what S2 is told next -&gt; P/run/feedback.md (and into p&lt;K+1&gt;/ for a numbered pass)
+i_dataset   the rehearsal runs and the scene outcome into tracknet/data/v2 (a labelled test: staged in P/run/dataset_staged)
+j_record    P/pass.json and one line of runner/RESULTS.jsonl
+Without the tools of tracknet/clear and tracknet/place the steps ab, b, d, ds say so and the pass goes on with the rehearsal&#x27;s
+own counts. --no-place-fix leaves the let-go rewrite and the correction out.
+--clear advisory | off and --from-run are for TESTS: the pass is then not counted. --resume goes on after a broken run from
+the first step that failed (never from a_check: its verdict is the pass&#x27;s result).
+Exit: 0 the pass has its record; 2 refused at once (no folder; the mask service does not answer: runner/eyes_up.py); 3 the pass was run already.</pre></details><p>The planner's side: a fresh agent per pass gets one fixed message and writes the pass folder; its briefs are <code>runner/S2_TASK.md</code> (the job), <code>runner/S2_PLAN.md</code> (what a plan may ask), <code>search/S2_SEARCH.md</code> (the search library and the table of refusal reasons), <code>runner/VERIFIER.md</code> (the refuting verifier's brief).</p>
+<h2 id='scores-and-verdicts'>Scores and verdicts</h2>
+<table><tr><th>term</th><th>meaning</th></tr><tr><td><b>C</b></td><td>clear of the scene: would the arm's planner take these rows in the recorded planner world (<code>clear/clear_score.py</code>); the pre-check (<code>refuse/</code>) agrees with what recorded sessions refused in 125 of 125.</td></tr><tr><td><b>I</b></td><td>the arm can follow the wrist path (<code>ik/ik_score.py</code>), with a reach probe when it cannot.</td></tr><tr><td><b>F</b></td><td>a learned model of “S0 will hold and track this” (<code>model/</code>), trained on every rehearsal ever run.</td></tr><tr><td><b>E</b></td><td>C × I × F: a candidate with E = 0 is never rehearsed.</td></tr></table><p>The verdict ladder of a finished pass (the board's own words):</p><pre>runner/board: THE LIST OF THE FIFTY TASKS: for each, success or fail with S0 + the harness, and a link to its latest pass.
+
+    python3 board.py        -&gt; s2/reports/dashboard/daily50_trials.html   (runner/publish.sh calls it, so the list is current
+                               whenever passes are published)
+
+A task&#x27;s state, from runner/RESULTS.jsonl (numbered passes only; a labelled pass is a test) and the verifiers&#x27; files
+(passes/&lt;task&gt;/p&lt;K&gt;_verify.json):
+  SUCCESS            a numbered pass was judged PASS, is solid, and its verifier did not refute it (&quot;verified&quot;)
+  PASS, NOT SOLID    judged PASS at least once, but never verified: a holding part of the hand was inside a fixed thing, or the
+                     verifier refuted the pass. Not counted as a success.
+  FAIL               executed in the scene, never judged PASS; or never executed (no plan, no executable candidate, lost in
+                     the rehearsal, refused by the scene): the last pass&#x27;s result says which
+  NOT RUN            no pass of the search harness
+The link goes to the page of the LATEST numbered pass (search_harness/&lt;task&gt;_p&lt;K&gt;.html); for a success whose verified pass</pre><details><summary>solid, in through.py's own words</summary><pre>runner/through: did the hand go THROUGH a fixed thing, and was the part that went through HOLDING the thing?
+(step fp_through of run_pass.sh, after the execution; no simulation)
+
+    pixi run python through.py &lt;task&gt; &lt;K&gt;            the step: &lt;pass&gt;/run/through.json + run/steps/fp_through.json
+    pixi run python through.py &lt;task&gt; &lt;K&gt; --beside   a pass that is already finished: nothing is written into its folder;
+                                                     the result goes beside it, passes/&lt;task&gt;/p&lt;K&gt;_through.json
+                                                     (solid.py --beside writes this measure AND the rehearsal&#x27;s: p&lt;K&gt;_solid.json)
+    pixi run python through.py --run &lt;session run folder&gt; [--out FILE]      any session&#x27;s record
+
+WHY. Every scene session of release r10 runs with S0_PHYSICS=train, S0_CONTACT=table: the right hand meets the thing it</pre></details>
+<h2 id='the-modules'>The modules</h2>
+<table><tr><th>module</th><th>what it is (README.md's words)</th><th>asked by</th></tr>
+<tr><td><code>runner/</code></td><td>the pass runner: run_pass.sh, steps.py, hooks.py, feedback.py, audit.py, solid.py, through.py, page.py, walkthrough.py (one page that walks through the pipeline on one pass), board.py (the list of the fifty tasks: success or fail, the latest pass of each; made at every publish), status.py; S2&#x27;s briefs S2_TASK.md, S2_PLAN.md; run_task.md (how the orchestrator runs a task); passes/, cases/, RESULTS.jsonl; tests/ (test_refusals.sh, test_fixes.sh, make_tooltest.py). No README: run_task.md and the head of run_pass.sh are it<details><summary>its files, in their own words</summary><p><code>runner/run_pass.sh</code></p><pre>ONE PASS OF THE HARNESS, after S2 has written its folder (tracknet/runner, 2026-11-30). Deterministic, no LLM.
+
+bash run_pass.sh &lt;task&gt; &lt;K&gt; [--with-trial] [--clear on|advisory|off] [--no-place-fix] [--from-run NAME] [--resume]
+
+&lt;task&gt;  a daily50 task name; a held-out task is refused by its name before anything is touched
+&lt;K&gt;     the pass number (1, 2, ...). Anything that is not a plain positive integer (0_tooltest) is a LABELLED TEST: never counted,
+its measured runs are staged inside the pass folder instead of being added to the model&#x27;s dataset
+P = runner/passes/&lt;task&gt;/p&lt;K&gt;/ must hold S2&#x27;s files (S2_TASK.md): plan.json search.py candidates.jsonl chosen.json bundle_1..3
+search_report.md s2_started.txt s2_finished.txt
+A PLAN OF PUSH / PRESS CALLS ONLY (no transport: every call of plan.json is {&quot;skill&quot;: &quot;push&quot;}; a press = a push whose direction
+points down) holds plan.json s2_started.txt s2_finished.txt and nothing else: there is nothing to search. The steps ab, b, c, d,
+ds, du, e and i then have nothing to do (each says so), and f runs tracknet/harness/run_plan.sh &lt;task&gt; &lt;P/plan.json&gt; &lt;case&gt;.
+
+The steps, each with a status file P/run/steps/&lt;id&gt;.json and a log P/run/logs/&lt;id&gt;.log; a step that fails is recorded and the
+pass goes on to its record, the machine is never stopped:
+a_check     the folder is complete; the bundles are the search&#x27;s own (hashes; built again from their own plan they give the</pre><p><code>runner/steps.py</code></p><pre>runner/steps: the deterministic steps of a pass (no LLM). Called by run_pass.sh, one step a call:
+
+    pixi run python steps.py start    &lt;task&gt; &lt;K&gt; [--clear on|advisory|off] [--with-trial] [--no-place-fix] [--from-run NAME] [--resume]
+    pixi run python steps.py check    &lt;task&gt; &lt;K&gt;     a   the folder is complete, the bundles are the search&#x27;s own, the wrist rule
+    pixi run python steps.py letgo    &lt;task&gt; &lt;K&gt;     ab  the let-go of each set-down bundle rewritten as the deep sink; F and I asked again (hook)
+    pixi run python steps.py clear    &lt;task&gt; &lt;K&gt;     b   C on the bundles as rewritten: what the planner would refuse is dropped (hook)
+    pixi run python steps.py rehearse &lt;task&gt; &lt;K&gt;     c   the bundles left, 5 runs each on the real S0, the hand recorded (rehearse.py through rehearse_hand.py)
+    pixi run python steps.py fix      &lt;task&gt; &lt;K&gt;     d   the set-down moved by minus the rehearsed error, C again, rehearsed again (hook)
+    pixi run python steps.py setdown  &lt;task&gt; &lt;K&gt;     ds  both rehearsals&#x27; runs counted by the plan&#x27;s tolerance (hook)
+    pixi run python steps.py choose   &lt;task&gt; &lt;K&gt;     e   the best MEASURED bundle
+    pixi run python steps.py execute-begin  &lt;task&gt; &lt;K&gt;   f  prints &quot;&lt;case&gt; &lt;bundle dir&gt; &lt;rehearsal.json&gt; &lt;episode&gt;&quot; for run_bundle.sh; for a plan of
+                                                             push / press calls only &quot;&lt;case&gt; &lt;P/plan.json&gt; - &lt;episode&gt;&quot; for run_plan.sh
+    pixi run python steps.py execute-again  &lt;task&gt; &lt;K&gt;   f  after a session: prints the case name of the NEXT try when the session just run was
+                                                             refused for a look without masks (the perception service was busy: the machine&#x27;s,
+                                                             not the plan&#x27;s) and fewer than three sessions were run; it waits for the service
+                                                             first and keeps the refused try&#x27;s outcome in the pass. Prints nothing otherwise</pre><p><code>runner/through.py</code></p><pre>runner/through: did the hand go THROUGH a fixed thing, and was the part that went through HOLDING the thing?
+(step fp_through of run_pass.sh, after the execution; no simulation)
+
+    pixi run python through.py &lt;task&gt; &lt;K&gt;            the step: &lt;pass&gt;/run/through.json + run/steps/fp_through.json
+    pixi run python through.py &lt;task&gt; &lt;K&gt; --beside   a pass that is already finished: nothing is written into its folder;
+                                                     the result goes beside it, passes/&lt;task&gt;/p&lt;K&gt;_through.json
+                                                     (solid.py --beside writes this measure AND the rehearsal&#x27;s: p&lt;K&gt;_solid.json)
+    pixi run python through.py --run &lt;session run folder&gt; [--out FILE]      any session&#x27;s record
+
+WHY. Every scene session of release r10 runs with S0_PHYSICS=train, S0_CONTACT=table: the right hand meets the thing it
+carries and the movable bodies, and NOTHING FIXED TO THE WORLD (S0 was trained with a hand that passes through the ground).
+A fingertip can therefore pass into a box, a saucer or the table without the record showing a contact, and a judged PASS can
+rest on it: the verifier of t33 pass 1 refuted that pass because the candle, lying flat, was pinched by fingers that were 4 to
+10 mm inside the table. This step measures it for every pass, against EVERY fixed thing of the scene, and says whether the
+part that was inside was HOLDING. It changes nothing about `counted`; it gives `solid` (pass.json, the page, RESULTS.jsonl).</pre><p><code>runner/solid.py</code></p><pre>runner/solid: THE SOLID-SUPPORT MEASURE. Did a HOLDING finger have to be inside the support to take the thing?
+
+    pixi run python solid.py &lt;task&gt; &lt;K&gt;            step du_under of run_pass.sh (after the rehearsals, before the choice):
+                                                   &lt;pass&gt;/run/under_support.json + run/steps/du_under.json
+    pixi run python solid.py &lt;task&gt; &lt;K&gt; --beside   a pass that is already finished: nothing is written into its folder; both
+                                                   measures (the rehearsal&#x27;s and the scene&#x27;s) go beside it,
+                                                   passes/&lt;task&gt;/p&lt;K&gt;_solid.json
+    pixi run python solid.py --table               the table of every pass that has a measure (solid or not)
+    pixi run python solid.py --supplement          for every pass measured --beside whose line of RESULTS.jsonl has no `solid` yet: one
+                                                   more line that restates the pass&#x27;s line with the measure (the LAST line of a pass
+                                                   holds; pass.json is not touched and the line keeps its pass_json_sha256)
+
+WHY. S0 was trained with a hand that meets the thing and NOTHING ELSE: its fingers pass through the ground the thing lies on
+(training: hand meshes contype 2 / conaffinity 0 against the plane&#x27;s 1 / 1). The scene sessions of release r10 keep that
+(S0_PHYSICS=train, S0_CONTACT=table: the right hand meets nothing fixed to the world). A thing that lies flat and low can so
+be pinched by fingers that are INSIDE the table, and a judged PASS can rest on it (the verifier of t33 pass 1 refuted that pass</pre><p><code>runner/audit.py</code></p><pre>runner/audit: HARNESS-ONLY PROVENANCE of one pass (step g of run_pass.sh), and the same checks asked again at any time.
+
+    pixi run python audit.py &lt;task&gt; &lt;K&gt;            writes &lt;pass&gt;/audit.json (a step: its status file is run/steps/g_audit.json)
+    pixi run python audit.py &lt;task&gt; &lt;K&gt; --verify   nothing is written: the seals of every step against the disk, pass.json against its
+                                                   line of RESULTS.jsonl; prints the result, exit 0 = holds, 1 = does not
+
+&quot;Experiments use the harness only&quot; (s2/overview.md section 11, rule 1), as checks a script can make. Each check is true, false, or
+null (does not apply to this pass: nothing was executed, nothing was corrected). The audit FAILS when any check is false.
+
+  not_a_held_out_task                    the task&#x27;s name
+  s2_files_unchanged_since_the_check     every file S2 wrote has the sha256 it had when step a sealed it
+  step_outputs_unchanged                 every file a step wrote has the sha256 it had when that step ended (a file modified after the
+                                         step that made it fails the audit)
+  inputs_read_as_made                    every file a step read had, when it was read, the sha256 its maker sealed
+  every_file_has_a_maker                 no file in the pass folder that neither S2 (before the check) nor a step wrote
+  evidence_outside_unchanged             the ground-truth run&#x27;s files, the executor&#x27;s outcome and rows, the look folder: as they were read</pre><p><code>runner/feedback.py</code></p><pre>runner/feedback: what S2 is told after a pass, for its next pass (step h of run_pass.sh). Written by this script from the
+pass&#x27;s own files, in the words of S2_SEARCH.md (bundle, grasp, I, F, P_hold, the phases approach / contact / lift / carry /
+let-go / leave, `try`). Nothing of how the task is judged: only the judged word.
+
+    pixi run python feedback.py &lt;task&gt; &lt;K&gt;      -&gt; &lt;pass&gt;/run/feedback.md
+                                                   and, for a numbered pass, the next pass&#x27;s folder p&lt;K+1&gt;/ with feedback.md,
+                                                   last_plan.json, last_search.py, after_head_rgb.jpg, feedback_from.json
+
+It says: what the check found; which bundles were refused for clearance and why, with the tool&#x27;s `try`; for each rehearsed
+bundle the predicted F against the measured share, where the thing was first lost, where it ended against the plan&#x27;s
+tolerance, and the same after the set-down correction; which bundle was executed and by which rule; in the scene: what the
+arm&#x27;s planner refused (stretch, rows, link, millimetres) or where the thing really was against the keypoints, when the
+fingers left it, where it ended; the judged word; WHAT THE RUN DID TO THE SCENE (every other loose thing and every part on a
+joint: how far it moved, what touched it, what did not move; what the carried thing and the hand touched, with the force:
+from the session&#x27;s record, also written as run/effects.json); then what to change, FIRST whether the transport did what the
+plan asked (then the plan, not the grasp, is short of the job).</pre><p><code>runner/board.py</code></p><pre>runner/board: THE LIST OF THE FIFTY TASKS: for each, success or fail with S0 + the harness, and a link to its latest pass.
+
+    python3 board.py        -&gt; s2/reports/dashboard/daily50_trials.html   (runner/publish.sh calls it, so the list is current
+                               whenever passes are published)
+
+A task&#x27;s state, from runner/RESULTS.jsonl (numbered passes only; a labelled pass is a test) and the verifiers&#x27; files
+(passes/&lt;task&gt;/p&lt;K&gt;_verify.json):
+  SUCCESS            a numbered pass was judged PASS, is solid, and its verifier did not refute it (&quot;verified&quot;)
+  PASS, NOT SOLID    judged PASS at least once, but never verified: a holding part of the hand was inside a fixed thing, or the
+                     verifier refuted the pass. Not counted as a success.
+  FAIL               executed in the scene, never judged PASS; or never executed (no plan, no executable candidate, lost in
+                     the rehearsal, refused by the scene): the last pass&#x27;s result says which
+  NOT RUN            no pass of the search harness
+The link goes to the page of the LATEST numbered pass (search_harness/&lt;task&gt;_p&lt;K&gt;.html); for a success whose verified pass
+is an earlier one, a second link goes there. Only the judged word of a pass is used; nothing of a task&#x27;s rule or judge is read.
+The page this replaces (the plan-first trials of 2026-11-29, s2/s2loop/daily50_trials_page.py) is kept beside it once as</pre><p><code>runner/walkthrough.py</code></p><pre>runner/walkthrough: ONE page that walks through the pipeline AS IT IS NOW, on one finished pass (2026-12-02).
+
+    pixi run python walkthrough.py [task] [K]      default t05_hang_hammer 3  -&gt;  runner/pages/pipeline_walkthrough.html
+    (publish with runner/publish.sh: it lands on the site&#x27;s search_harness/ folder)
+
+Every number on the page is read from the pass&#x27;s own files (plan.json, candidates.jsonl, chosen.json, pass.json, run/*.json,
+the look, the session&#x27;s per-row file, p&lt;K&gt;_verify.json); the &quot;today&quot; numbers of the three bundles are asked of today&#x27;s
+pre-check (refuse/precheck.check_bundle) when the page is made. The 3D view: the loose things&#x27; real meshes (the look&#x27;s
+gt/*.stl), the fixed things of the scene (the session&#x27;s scene file compiled as through.py compiles it, read for its GEOMETRY
+only), the three bundles&#x27; paths (bundle_k/scene.npz) and what S0 did (run/rows.npz). Nothing is simulated. Nothing of a
+task&#x27;s rule, judge, task.json or evaluation folder is read; of the session&#x27;s record only qpos[0] and the `arena` of `meta`
+(through._model) are used.</pre><p><code>runner/eyes_up.py</code></p><pre>eyes_up: does the perception (mask) service answer? Asked by run_pass.sh before a pass begins (2026-12-02).
+
+    pixi run python runner/eyes_up.py          exit 0: it answers `status` AND segments a small test picture (or says it is busy:
+                                               alive);  exit 1: it does not answer, or cannot segment
+
+Why: on 2026-12-01 the service was down from 21:04 to 21:41 and a pass (t30 p5) spent its three scene tries on
+&quot;the session&#x27;s look has no masks&quot; before anybody knew. A scene session without the service sees by depth alone and the
+executor refuses the look. Nothing is started here and nothing of a task is read; one `status` request (10 s at most) and one segmentation of a
+96 x 128 test picture (the service loads SAM on its first request: up to a few tens of seconds once).
+The last line printed is the reason.</pre></details></td><td>the orchestrator</td></tr>
+<tr><td><code>search/</code></td><td>tn.py: the library S2&#x27;s script calls (open, grasps, score, save); S2_SEARCH.md (its guide, the table of reasons); rehearse.py; tests/run_tests.py<details><summary>its files, in their own words</summary><p><code>search/tn.py</code></p><pre>tn: the search tools S2&#x27;s own script calls to find an EXECUTABLE trajectory (s2/overview.md WP6, step 2 and 3).
+
+    import sys; sys.path.insert(0, &quot;/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search&quot;)
+    import tn
+    ctx = tn.open(look_dir)                    the look of one task (things, meshes, poses); nothing else about the task
+    ctx.grasps(thing_number)                   every way the generator can take that thing (recording x turn about the vertical)
+    ctx.with_grasp(plan, grasp)                the plan with that grasp named (&quot;hand&quot;) and the wrist keypoints written from it
+    ctx.score(plan, **options)                 C, I, F (P_hold, q_setdown, u, untested), E = C x I x F, the margins, and reasons
+    ctx.score_many(candidates, workers=8)      the same for many candidates in parallel (64 in well under a minute)
+    ctx.save(plan, score, path)                the bundle the executor runs WITHOUT rebuilding it
+    ctx.write_chosen(best, out_dir)            bundles of the best few + chosen.json (what rehearse.py takes)
+    tn.Sampler(box, seed) / tn.TopK(k) / tn.Log(path)       a seeded sampler over a box of parameters, a top-k keeper, a JSONL logger
+
+    pixi run python .../search/tn.py grasps &lt;look_dir&gt; &lt;thing number&gt;
+    pixi run python .../search/tn.py score &lt;plan.json&gt; --look &lt;look_dir&gt; [--opt name=json ...] [--save DIR] [--json]</pre><p><code>search/rehearse.py</code></p><pre>rehearse: run the chosen candidates&#x27; flat-ground copies on the ground-truth bench, in ONE job, and order them by what was measured.
+
+    pixi run python s2/outputs/harness_round/s0skill/tracknet/search/rehearse.py &lt;chosen.json&gt; [--runs 5] [--out rehearsal.json]
+                                                                                 [--name NAME] [--dry] [--from-run NAME]
+                                                                                 [--protocol copies|spread]
+
+chosen.json (written by tn.Context.write_chosen): {&quot;chosen&quot;: [{&quot;rank&quot;, &quot;bundle&quot;: &lt;folder&gt;, &quot;order&quot;, &quot;I&quot;, &quot;F&quot;, &quot;IF&quot;, ...}]}, at most
+three. Each bundle holds bench.npz, the flat-ground copy of its trajectory in the ground-truth bench&#x27;s form, and bundle.json with
+the bench item (asset, asset_dir, supplier).
+
+What runs: tracknet/gt/gt_bench.py run_manifest(): S0 = SuperMimic V25 (model_39999, object-reference mode: the object&#x27;s reference
+and the wrist pose), in its own environment, the V25 tree&#x27;s own evaluator. gt_bench refuses any other checkpoint and mode. One job
+at a time through its own file lock (tracknet/gt/.lock): this script WAITS for the lock, possibly for a while. This is the only
+GPU use of the search step besides the model&#x27;s forward pass. Nothing else is simulated.
+
+Writes rehearsal.json beside chosen.json: per candidate the measured successes of the runs, the first-loss rows (and the phase</pre></details></td><td>S2, the runner</td></tr>
+<tr><td><code>ik/</code></td><td>I: the arm&#x27;s IK score of a wrist path (ik_score.py), the reach probe&#x27;s solver<details><summary>its files, in their own words</summary><p><code>ik/ik_score.py</code></p><pre>The arm IK score: how well the right Tianji arm can follow a wrist (&quot;palm&quot;) path, in [0, 1].
+
+No learned model, no simulation session, no GPU: the harness&#x27;s own inverse kinematics
+(``s2/dexharness/cap/providers/ik.py``: ``ArmKinematics``, ``ArmIK.solve``, ``ArmIK.solve_one``) is
+run along the path exactly as the planner&#x27;s ``follow`` segment runs it (``planner.py``, ``_follow``):
+one ``solve_one`` per row, warm-started from the answer of the row before, ``posture_gain=0``.
+
+Two numbers come back (IK_SCORE.md says why there are two and what each was checked against):
+
+``score``        the owner&#x27;s form: would the planner, as it counts, take these rows as they are
+
+    I(path) = 1[ max_t r_t &lt;= eps  AND  one branch ] * m_lim * m_vel * m_cond
+
+    m_lim  = clip( min_{t,j} min(q_tj - q_j^min, q_j^max - q_tj) / delta , 0, 1 )
+    m_vel  = clip( 1 - max_{t,j} |q_tj - q_(t-1)j| / (dt * qdot^max) , 0, 1 )
+    m_cond = clip( min_t sigma_min(J(q_t)) / sigma_min(J(q_home)) , 0, 1 )</pre></details></td><td>search/tn.py</td></tr>
+<tr><td><code>clear/</code></td><td>C: would the arm&#x27;s planner take these rows (clear_score.py); worlds/ (recorded planner worlds); harvest_worlds.py<details><summary>its files, in their own words</summary><p><code>clear/clear_score.py</code></p><pre>clear_score: C of E = C x I x F. Does the session&#x27;s own planner take these rows for clearance? Asked OFFLINE.
+
+No session, no simulation, no checkpoint, CPU only. What decides is not a model of the planner but the planner itself:
+
+  * the collision model, the link classes, the thresholds (5 mm on a followed row, 20 mm at the end of the free approach,
+    10 mm for the held thing), the contact zones and the final gate are the harness&#x27;s own code, loaded from the frozen
+    release the sessions run from (release r10: s2/dexharness/cap/providers/planner.py, collision.py, contracts.py),
+    under a private package name so that a caller that already imported `s2` from the main tree is not disturbed;
+  * the segments (approach, contact, loaded, set-down), the ladder (how the held thing is modelled x the contact clearance
+    x the hand model of the approach), the declared contacts, the near-miss tracking are the skill program&#x27;s own text:
+    `_plan_arm_one`, `held_box`, `place_of`, `rules_for` are taken with `ast` out of harness/prog/s0_exec_bundle.py (the
+    executor, bundle mode) and run over a namespace that holds what a session has in scope there;
+  * the scene is the planner&#x27;s world of the task&#x27;s first look as a session recorded it (the world its first planner call
+    was given: trace/calls/*-planner-plan/input.json): clear/worlds/&lt;task&gt;__thing&lt;NN&gt;.npz, written by
+    clear/harvest_worlds.py, with the located things&#x27; boxes and the robot&#x27;s state. The world of a task at tick 0 is the
+    same in every session (checked there by its digest), so one recorded world is what the next session&#x27;s planner sees;</pre><p><code>clear/harvest_worlds.py</code></p><pre>The planner&#x27;s world of every task&#x27;s first look, harvested from the traces sessions left (no session is started).
+
+    pixi run python clear/harvest_worlds.py [--cases DIR ...] [--run-folder DIR ...] [--only t16_block_tower ...]
+
+A session&#x27;s run folder keeps, for every planner call, the world the planner was given (trace/calls/*-planner-plan/input.json:
+PlanningWorld boxes, excluded, unobserved, table_z) and the robot&#x27;s state; trace/calls/*-perception-locate/output.json keeps the
+located things (their boxes; of their points only the count). This writes, per task:
+
+    clear/worlds/&lt;task&gt;.json               the located things, the robot&#x27;s state at the look, per carried thing the world&#x27;s digest
+                                           and how many sessions had it at their first planner call
+    clear/worlds/&lt;task&gt;__thing&lt;NN&gt;.npz     boxes [N, 6], excluded [M, 6], unobserved [K, 6] (thing NN taken out)
+    clear/worlds/&lt;task&gt;.places.json        what sessions read of the depth under a plan&#x27;s last keypoint (result.json check.landing:
+                                           the support&#x27;s height by the depth points, the numbered thing or none, a recess), per
+                                           carried thing and keypoint: clear_score uses the nearest one within 10 mm of a plan&#x27;s own
+
+The carried thing is the located thing whose point count is the excluded cloud&#x27;s (the trace keeps the count). Held-out tasks</pre></details></td><td>search/tn.py, refuse/</td></tr>
+<tr><td><code>refuse/</code></td><td>the pre-check: would the session refuse this bundle before anything moves (the look and the thing: rf.py match_thing, the binder, the planner, the ticks); looks/, worlds/; parity.py (against every recorded session)<details><summary>its files, in their own words</summary><p><code>refuse/precheck.py</code></p><pre>precheck: WOULD THE SESSION REFUSE THIS BUNDLE BEFORE ANYTHING MOVES, AND WHY. Asked offline, before any rehearsal or session.
+
+A pass that ends &quot;refused in the scene before anything moved&quot; has cost one S2 agent, a search, 10 to 30 rehearsal runs and a
+scene session. What the executor (harness/prog/s0_exec_bundle.py through harness/run_bundle.sh) asks before it binds, in its
+order, is asked here of the same things with the same code:
+
+  1 THE LOOK AND THE THING. The session looks again and takes as the thing the located object whose box CENTRE lies within
+    40 mm of the plan&#x27;s first keypoint (a mask part of it when there is one). The depth objects are the same in every
+    session; the MASK PARTS are the perception service&#x27;s and are not (t14: the bulb was a part of its lamp in 1 of 9 session
+    looks). Asked of every look of the task that a session recorded (refuse/looks/&lt;task&gt;.json, refuse/harvest_looks.py): in
+    how many the thing is found, as which object. Refusal: nothing_near_first_keypoint.
+    (A look WITHOUT MASKS, &quot;the_sessions_look_has_no_masks&quot;, is the machine&#x27;s: the perception service had no GPU memory at
+    that moment. It is not a property of a bundle and is not predicted; `machine()` says whether a session started now
+    would have the 10 GB it needs.)
+  2 THE BINDER&#x27;S EVALUATION (planner.evaluate_clip, before the bind and again at the bind). Release r10 asks it of the
+    RECORDING&#x27;s own wrist rows at the placement, one recorded frame a tick; release r11 (with the executor of</pre><p><code>refuse/rf.py</code></p><pre>Shared pieces of the refuse unit: the release&#x27;s planner through clear_score (not edited: imported by path), the recorded worlds
+of both folders, the thing&#x27;s POINTS as a session has them (the contact zone), the binder asked of either subject.
+
+    import rf                      # sets CLEAR_RELEASE before clear_score is imported: REFUSE_RELEASE, else r11 when it exists, else r10
+    CS = rf.CS
+
+THE THING&#x27;S POINTS (found on t50 pass 2: the offline binder took a grasp the session&#x27;s binder refused). clear_score stands the
+8 corners of the located thing&#x27;s BOX in for its point cloud. The planner reads of the cloud only the box around it (the contact
+zone: a sphere about the middle of the points, half their largest extent + 0.10 m, inside which the fingers are exempt). But a
+depth object&#x27;s box reaches down to what it stands on, while its points begin `object_clearance_m` (6 mm) above it (release
+perception.py: points within 6 mm of the support are the support&#x27;s) and are thinned to one mean a 4 mm cell: the box is up
+to about 10 mm taller than the points, the zone 5 mm larger and 5 mm lower. `points_box` gives the box of the points as a
+session has them (nominal; `spread` says how far each face can be off), `use_points` makes clear_score use it.</pre><p><code>refuse/parity.py</code></p><pre>PARITY of the pre-check against the sessions that really ran: every bundle-mode session on disk without the trial switches
+(refuse/sessions.json: the counted passes, the refusals, the labelled tests, the dry sessions).
+
+    pixi run python refuse/parity.py [--only CASE ...]        -&gt; refuse/parity.json, refuse/PARITY.md
+
+For each session the pre-check is asked of the session&#x27;s own bundle, with the release the session ran (r10 unless its result
+names another) and the rows that release&#x27;s binder judged, twice:
+  A  with the session&#x27;s OWN look (the located things of its trace): tests that the rules are the executor&#x27;s (the thing matching,
+     the binder, the planner, the ticks) given what the session saw;
+  B  with the looks of the OTHER sessions of the task only (this session left out): what the pre-check would have said BEFORE the
+     session ran.
+The session&#x27;s word: its refusal before anything moved, or &quot;moves&quot; (it moved, or it planned and stopped at --no-commit). A session
+whose look had NO MASKS is the machine&#x27;s (not a bundle&#x27;s) and is listed apart. Read only; no session is started.</pre><p><code>refuse/harvest_looks.py</code></p><pre>What every session&#x27;s OWN look saw, per task: refuse/looks/&lt;task&gt;.json. Read only; no session is started.
+
+    pixi run python refuse/harvest_looks.py
+
+A session looks again (the executor&#x27;s step 1: api.locate_objects). The depth objects (label &quot;depth+masks&quot;) are the depth
+image&#x27;s and the same in every session; the MASK PARTS (&quot;mask part k/n of object N&quot;) come from the perception service and are
+not: the same scene is split otherwise from one session to the next, and with the service busy there are none
+(&quot;depth only: service_busy&quot;). This collects every look on disk so that the pre-check can say how often a plan&#x27;s first
+keypoint finds its thing.
+
+Sources: trace/calls/call-*-perception-locate/output.json of every session run folder named by a result.json under
+tracknet/{runner,harness,ab}/**/cases and last night&#x27;s loop/overnight_1129/cases; the look folder&#x27;s own look.json. Only the
+FIRST locate call of a session (tick 0: the scene as the task starts). Held-out tasks are skipped by name.</pre></details></td><td>runner/hooks.py, search/tn.py</td></tr>
+<tr><td><code>model/</code></td><td>F: the trackability model (tn_score.py; current/ = the deployed generation; HISTORY.md; training, promotion). No README: HISTORY.md and current/MODEL_CARD.md<details><summary>its files, in their own words</summary><p><code>model/tn_score.py</code></p><pre>tracknet: score a trajectory (s2/overview.md WP4, `score_traj`). No simulation.
+
+    from tn_score import Scorer
+    sc = Scorer(&quot;tracknet/model/runs/&lt;name&gt;/model.pt&quot;)
+    out = sc.score(obj (T,7), wrist (T,7), asset=&quot;cube42_local_mocap&quot;, release_row=int)
+    -&gt; {&quot;F&quot;: P(tracked to the reference&#x27;s end), &quot;P_hold&quot;: P(held to the let-go), &quot;q_setdown&quot;: F / P_hold,
+        &quot;u&quot;: spread over the ensemble, &quot;untested&quot;: bool, &quot;out_of_range_share&quot;: float,
+        &quot;hazard&quot;: [(first_row, last_row, h), ...], &quot;weakest&quot;: {&quot;rows&quot;: [a, b], &quot;hazard&quot;: h},
+        &quot;u_hold&quot;: spread of P_hold over the ensemble, &quot;F_members&quot;: [each member&#x27;s F], &quot;F_min&quot;: the lowest of them,
+        &quot;P_hold_map&quot;: &quot;own&quot; | &quot;end&quot;, &quot;points_as_trained&quot;: True | None | False, &quot;notes&quot;: [sentences, empty when nothing fell back]}
+Many trajectories at once: sc.score_many([...]).
+
+The scorer reproduces the trainer&#x27;s evaluation of a trajectory (tn_core.predict over a store that holds it): the same
+surface points in the same order (tn_core.point_sets, by the rule the model file names), the row features through float16
+as the trainer keeps them, the same normalisation, windows and maps. `test_core.py` holds the two together to 1e-4.</pre></details></td><td>search/tn.py</td></tr>
+<tr><td><code>data/</code></td><td>the model&#x27;s training data (v2/ shards, SCHEMA.md, INVENTORY.md, EXCLUDE_RUNS.txt). Not in git (3.4 GB)</td><td>model/</td></tr>
+<tr><td><code>gt/</code></td><td>the ground-truth bench: does S0 track this reference (the rehearsal&#x27;s simulator)<details><summary>its files, in their own words</summary><p><code>gt/gt_bench.py</code></p><pre>Ground-truth bench: does S0 (SuperMimic V25, model_39999, object-reference mode) track this reference?
+
+  pixi run python s2/outputs/harness_round/s0skill/tracknet/gt/gt_bench.py --manifest M.json --name NAME [--runs R]
+                                                                           [--record-hand]
+
+The label comes from the V25 source tree&#x27;s own evaluator, unchanged:
+  s0/v25/source/src/wuji_mjlab/workflows/train_eval/evaluator.py  evaluate()  (TrackingMetricAccumulator, EvalProtocolCfg)
+run with the settings of the formal evaluation that produced the README numbers
+  s0/v25/source/scripts/eval/formal_eval.py  (env seed, njmax 600, nconmax 120, every clip from frame 0 to its end).
+This file only (1) writes the references as clips of a mini release inside the run folder, (2) gives the run a
+Local64 manifest for its assets that points at the shared surface bank tracknet/surface/bank (an entry is built with
+the tree&#x27;s own builder only for a mesh that bank does not hold, into gt/bank_extra), (3) calls evaluate() and
+(4) reads the simulator state at the moment the evaluator&#x27;s metrics are computed. One thing is done differently
+from a plain evaluate() call, through its own policy_loader argument: the actor is called on batches of exactly 256
+rows instead of one batch with a row per world, because its bfloat16 output for an observation changes with the batch
+size and a label would otherwise depend on the size of its job (--policy-batch native restores the single batch).</pre></details></td><td>search/rehearse.py, runner/</td></tr>
+<tr><td><code>gen/</code></td><td>the trajectory generator without a session</td><td>search/tn.py</td></tr>
+<tr><td><code>place/</code></td><td>the set-down: the let-go rewrite, the correction, the score of a set-down<details><summary>its files, in their own words</summary><p><code>place/place_fix.py</code></p><pre>place_fix: correct a reference&#x27;s set-down by what its rehearsal measured.
+
+S0 (SuperMimic V25, object reference + wrist pose) sets a thing down a centimetre or so beside where its reference rests,
+and for one reference the miss is nearly the same in every run (MEASURE.md). So: rehearse the reference on the ground-truth
+bench, measure where the thing ended against where the PLAN wants it, move the set-down of the reference by minus that, and
+rehearse again. This file does the measuring and the moving; the rehearsing is `gt/gt_bench.py` / `search/rehearse.py`.
+
+    # a reference file + the run folder of its rehearsal (the item&#x27;s name in that run)
+    pixi run python s2/outputs/harness_round/s0skill/tracknet/place/place_fix.py reference REF.npz --run gt/runs/NAME --item ITEM --out FIXED.npz
+    # a bundle of the search + its rehearsal.json  -&gt;  a new bundle folder (scene.npz AND bench.npz corrected, hashes rewritten)
+    pixi run python s2/outputs/harness_round/s0skill/tracknet/place/place_fix.py bundle BUNDLE_DIR --rehearsal rehearsal.json --out NEW_BUNDLE_DIR
+    # no rehearsal: the prior alone (a constant of the grasp recording in the wrist frame, data/prior.json; see prior.py)
+    pixi run python s2/outputs/harness_round/s0skill/tracknet/place/place_fix.py reference REF.npz --prior --asset ASSET --out FIXED.npz
+    # only measure
+    pixi run python s2/outputs/harness_round/s0skill/tracknet/place/place_fix.py measure --run gt/runs/NAME --item ITEM [--reference REF.npz]
+    # the let-go itself: a sink-form reference / bundle rewritten with the deep sink (40 mm, wrist still, the reference returns</pre></details></td><td>runner/steps.py</td></tr>
+<tr><td><code>harness/</code></td><td>the executor: run_bundle.sh, dry_bundle.sh, prog/s0_exec_bundle.py, plan_outcome.py, bundle_outcome.py, measure_scene.py, the press tools; cases/, runs/, logs/. No README: the head of run_bundle.sh is it<details><summary>its files, in their own words</summary><p><code>harness/run_bundle.sh</code></p><pre>ONE BUNDLE OF THE SEARCH, EXECUTED IN THE TASK SCENE (tracknet/harness, 2026-11-30).
+
+bash run_bundle.sh &lt;task&gt; &lt;bundle dir&gt; &lt;case name&gt;
+
+&lt;task&gt;        a daily50 task folder name (s2/benchmark/InHouse/daily50/&lt;task&gt;); a held-out task is refused by its name
+&lt;bundle dir&gt;  a bundle of tracknet/search (ctx.save): bundle.json + scene.npz (tracknet/search/README.md)
+&lt;case name&gt;   the case folders are &lt;cases&gt;/&lt;case&gt;_cnt and, when the trial is run, &lt;cases&gt;/&lt;case&gt;_trial
+
+What it does, as loop/overnight_1129/run_pass.sh runs a counted pass, on the new checkpoint only:
+1 the executor harness/prog/s0_exec_bundle.py through release r10 with S0_EXEC_BUNDLE=&lt;bundle dir&gt;, WITHOUT the trial
+switches, the planner&#x27;s near misses tracked (S0_NEAR_MISS=1): look, the binder&#x27;s evaluation, the arm&#x27;s plan of the
+bundle&#x27;s rows, the bind, the execution, the plan&#x27;s push calls, home, the after-look, the judge. NO bench job for the
+transport. A PRESS call after the transport (a push call of the bundle&#x27;s plan whose direction points down) is planned
+in the session as a push is, and measures S0&#x27;s finger posture on the V25 ground-truth bench first (its own jobs
+press_*: about 1 GB of GPU memory and 25 s each, at most six); such a bundle&#x27;s session may take 45 minutes.
+2 only when 1 was refused by the binder or the planner before anything moved: the same with the trial switches</pre><p><code>harness/dry_bundle.sh</code></p><pre>WOULD THE EXECUTOR TAKE THIS BUNDLE? One session that looks, asks the binder and the planner as a counted run does, and STOPS
+before the bind (--no-commit): nothing is bound, nothing moves, nothing is judged. A labelled test, never a result.
+
+bash dry_bundle.sh &lt;task&gt; &lt;bundle dir&gt; &lt;case name&gt;      -&gt; &lt;cases&gt;/&lt;case&gt;_dry/result.json; prints one line
+
+The same guards as run_bundle.sh (12 GB of RAM, RUN_BUNDLE_GPU_FREE_MIB or 8 GB of GPU memory), the same release (run_bundle.sh&#x27;s: r12), the
+same executor, the same switches (S0_NEAR_MISS=1, no trial switch), the same action-contact windows. What it cannot say: whether the plan fits the ticks at the
+execution (clear_score&#x27;s `ticks` says that offline) and what S0 does.</pre><p><code>harness/prog/s0_exec_bundle.py</code></p><pre>s0_exec_bundle (tracknet/harness, 2026-11-30): THE EXECUTOR OF A SEARCHED TRAJECTORY. This file is harness/prog/s0_skill_v3.py
+(the copied skill program) with a BUNDLE MODE, made from it by harness/prog/tools/make_s0_exec_bundle.py (the edits are
+in harness/prog/EXEC_BUNDLE_vs_s0_skill_v3.diff; every one is marked BUNDLE MODE).
+
+    S0_EXEC_BUNDLE=&lt;bundle dir&gt; S0_NEAR_MISS=1 DEX_EYES_SOCKET=default PYTHONDONTWRITEBYTECODE=1 python3 s2/harness/release.py pyrun r10 -- \
+        &lt;this file&gt; --scene &lt;task folder&gt; --name &lt;case&gt; --episode-index &lt;n&gt; --out-root &lt;dir&gt;          (harness/run_bundle.sh does it)
+
+A bundle is what tracknet/search writes (ctx.save; tracknet/search/README.md &quot;What the executor reads from a bundle&quot;):
+bundle.json + scene.npz (+ bench.npz, not read here). In bundle mode the session
+  - reads S2&#x27;s plan from bundle.json (&quot;plan&quot;); --keypoints is not needed and not read;
+  - makes the look and reads the place as always (the thing = the numbered object nearest the first keypoint; the support
+    under the last keypoint: they give the planner&#x27;s contact declarations), and writes down where what it SEES differs
+    from what the bundle assumed;
+  - asks NO grasp proposer and searches NO candidate: the one candidate is the bundle&#x27;s recording at the bundle&#x27;s own
+    placement (anchor, turn psi) with the bundle&#x27;s frames;
+  - builds NO reference: the bundle&#x27;s dense rows (scene.npz palm, thing_rec, frame, phase, middle) are the reference, row</pre><p><code>harness/plan_outcome.py</code></p><pre>The outcome of one plan of push / press calls run through harness/run_plan.sh: &lt;cases&gt;/&lt;case&gt;.outcome.json, with the
+fields of bundle_outcome.py where they apply (the runner&#x27;s execute-record step can read it with the same code).
+
+    python3 plan_outcome.py --plan &lt;plan.json&gt; --case &lt;case name&gt; --cases &lt;cases folder&gt; [--task &lt;task&gt;]
+
+Reads the executor&#x27;s result.json of &lt;case&gt;_cnt (the run without the trial switches) and, when there is one, of &lt;case&gt;_trial;
+the session&#x27;s record.npz; &lt;cases&gt;/&lt;case&gt;.through.json when run_plan.sh made it (runner/through.py on the session&#x27;s record).
+Nothing of a task&#x27;s rule: the judged word is result.json&#x27;s `status` (the harness&#x27;s judge after the close). numpy and json
+only; no simulator, no checkpoint.
+
+Also used by bundle_outcome.py for the push / press calls a bundle&#x27;s plan has after its transport (calls_brief,
+calls_in_the_scene), and it keeps what a press measured of S0&#x27;s fingers (keep_posture: harness/press_posture/).
+
+What a press leaves in the outcome (calls[i]):
+  kind, refused (by name), seen_before / seen_after (the face along the line, by the head view), the bench jobs (S0&#x27;s finger
+  posture: the first reading over the point, then the rehearsal rounds on the plan&#x27;s own rows: which finger, the attitude,</pre><p><code>harness/measure_scene.py</code></p><pre>What one run of the copied skill program did in the task scene, read from the program&#x27;s result.json, the session&#x27;s
+own files (session.json, run.json, result.json, outcome.json) and the session&#x27;s record.npz. The logic of
+loop/overnight_1129/measure.py (the judged word, the refusal, the grasp, the free check, the arm) plus the scene record:
+the tracked thing&#x27;s path against the reference that was sent, and where it ended.
+
+    python3 measure_scene.py &lt;case folder&gt; [&gt; out.json]
+
+Nothing of the task&#x27;s rule is read: the judged word is result.json&#x27;s `status` (the harness&#x27;s judge after the close).
+No checkpoint, no simulator: numpy and json only.</pre></details></td><td>runner/run_pass.sh</td></tr>
+<tr><td><code>surface/</code></td><td>the surface points of every library object as S0 is shown them</td><td>harness/, gt/</td></tr>
+<tr><td><code>stretch/</code></td><td>stretch.py: slowing recorded rows (grasp_time_scale)<details><summary>its files, in their own words</summary><p><code>stretch/stretch.py</code></p><pre>Slowing the recorded rows of a trajectory (the approach on the recording, the contact, the recorded lift).
+
+Why (s2/overview.md WP6, 2026-11-30): the grasp rows of every trajectory are a PERSON&#x27;s recorded hand, played at the
+recording&#x27;s own speed. The Tianji arm must swing the wrist as fast as the person did: on t29 137 of 140 candidates ask
+3.98 rad/s or more of a joint limited to 2.83 on the recording&#x27;s own swing-in row, and the arm&#x27;s score is 0. The carry is
+already timed by the generator (`v_carry_m_s`); the recorded rows were not.
+
+    stretch_rows(A, factor, phases=(&quot;approach_clip&quot;, &quot;contact&quot;, &quot;clip_lift&quot;))  -&gt;  a new dict, the rows of those phases
+        resampled to `factor` times as many rows (poses interpolated: positions linearly, quaternions on the great circle;
+        float arrays linearly; integer and boolean arrays by the nearest earlier row), every other row as it was.
+
+A: a bench reference (thing, wrist, fingers, has_interaction, clip_frame, phase, release_row, attach_row, ...) or a bundle&#x27;s
+scene.npz (palm, thing, thing_rec, wrist, middle, frame, fingers, phase, phase_names, ...). `phase` holds indices into
+`phase_names` (given, or the program&#x27;s PHASES passed as `names`). Pure numpy; nothing is simulated.</pre></details></td><td>search/tn.py</td></tr>
+<tr><td><code>atlas/</code></td><td>what was measured about S0 and written as cards (grasp cards, speed, stretch, wrist distance)</td><td>search/tn.py</td></tr>
+<tr><td><code>objects/</code></td><td>per-object notes of the probed library objects</td><td>reading</td></tr>
+<tr><td><code>guard/</code></td><td>mem_guard.py: the machine&#x27;s memory guard for agent fan-outs<details><summary>its files, in their own words</summary><p><code>guard/mem_guard.py</code></p><pre>The owner&#x27;s rule (s2/overview.md): use the machine fully and NEVER bring it down. This guard watches memory.
+
+    nohup pixi run python tracknet/guard/mem_guard.py &amp;          log: tracknet/guard/mem_guard.log
+
+Every 5 s:
+  - any process OF THIS PROJECT&#x27;S TOOLS (its command line contains &#x27;/s0skill/tracknet/&#x27;) whose resident memory is over
+    RSS_KILL_GB (16) is killed (SIGTERM, then SIGKILL) and the kill is logged with its command line. Simulation workers
+    (gt_bench --worker) are allowed 24 GB. Nothing else on the machine is ever touched: not another user&#x27;s job, not a
+    session, not an agent.
+  - when the machine&#x27;s available memory is under LOW_GB (6) the largest process of this project&#x27;s tools is killed, the
+    probing rounds are asked to stop at their next object (STOP files) and a file guard/MEMORY_LOW says so.
+Written after 06:21 on 2026-11-30, when one of this project&#x27;s own scripts grew to 34 GB and the machine swapped for 23 minutes.</pre></details></td><td>the orchestrator</td></tr>
+<tr><td><code>docs/</code></td><td>build_docs.py: the harness documentation (dashboard/docs.html) and the project page&#x27;s board numbers, generated from this tree at every publish</td><td>runner/publish.sh</td></tr>
+<tr><td><code>baseline_free/</code></td><td>the harness-free baseline: agents with the robot&#x27;s generic interface only, wall clock recorded (README.md, FREE_TASK.md, profile.json, LANES.md, RESULTS.jsonl)<details><summary>its files, in their own words</summary><p><code>baseline_free/page.py</code></p><pre>baseline_free/page: ONE page that shows the baseline that was run on 2026-12-02 (an agent WITHOUT S0), 2026-12-02.
+
+    python3 page.py [task]      default t05_hang_hammer  -&gt;  ../runner/pages/baseline_no_s0.html  (runner/publish.sh puts it on the site)
+
+What it shows, all from this folder&#x27;s own files: the definition and the calls the agent was allowed (profile.json), every
+attempt&#x27;s outcome beside the harness (COMPARISON.md, RESULTS.jsonl, the verifiers&#x27; files), and one task try by try: the
+pictures the agent&#x27;s own program took, the program of the try that was judged PASS, what it called, and the verifier&#x27;s
+words. Read: profile.json, COMPARISON.md, RESULTS.jsonl, runs/&lt;task&gt;/&lt;lane&gt;/{tries.jsonl, try_NN/*.jpg, program.py, result.json,
+calls.jsonl, try_NN_verify.json}. NOT read: judge_private, session_private (of a try only the judged word, in result.json).</pre><p><code>baseline_free/side_by_side.sh</code></p><pre>The final motion WITH S0 (a harness pass) beside the one WITHOUT (a baseline try), one film, the same head camera:
+bash side_by_side.sh &lt;task&gt; &lt;K&gt; &lt;lane&gt; &lt;try&gt;      -&gt; films/&lt;task&gt;_p&lt;K&gt;_vs_&lt;lane&gt;_try&lt;NN&gt;.mp4 (+ .json: what it is made of)
+Left: the pass&#x27;s own film (runner/passes/&lt;task&gt;/p&lt;K&gt;/run/film/episode_head.mp4, made by runner/film.sh). Right: the baseline
+try&#x27;s session record drawn by the same tool (handson_bridge/head_film.py, stride 4). The shorter one holds its last frame.
+Nothing is simulated. The baseline&#x27;s session folder (session_private) is read by the film tool only.</pre></details></td><td>the orchestrator</td></tr>
+</table>
+<p class='na'>The table is README.md's module map, read at build time; the folded blocks are the files' own head docstrings.</p>
+<h2 id='what-a-pass-writes'>What a pass writes</h2>
+<table><tr><th>file</th><th>written by</th><th>what it is</th></tr>
+<tr><td><code>plan.json, search.py</code></td><td>S2</td><td>the plan (instruction, calls, keypoints, place) and the search script that scored the candidates</td></tr>
+<tr><td><code>candidates.jsonl</code></td><td>S2&#x27;s search</td><td>one line per scored candidate: params, C, I, F, P_hold, E/order, the refusal reason, finger_room_mm, carry_room_mm, traj_sha</td></tr>
+<tr><td><code>chosen.json + bundle_1..3/</code></td><td>S2&#x27;s search</td><td>the chosen bundles: bundle.json (plan + grasp + scores) and scene.npz (the dense trajectory: thing, palm, wrist, fingers, 50 Hz)</td></tr>
+<tr><td><code>run/rehearsal.json</code></td><td>c_rehearse</td><td>per bundle: runs tracked / held to the let-go on the real S0, first-loss rows, the corrected set-down</td></tr>
+<tr><td><code>run/clear.json</code></td><td>b_clear</td><td>the planner&#x27;s verdict on each bundle&#x27;s rows in the recorded scene</td></tr>
+<tr><td><code>run/choice.json</code></td><td>e_choose</td><td>which bundle was executed and the fixed rule that chose it</td></tr>
+<tr><td><code>run/outcome.json, run/effects.json</code></td><td>f_execute</td><td>what the scene session did: the carried thing&#x27;s path, what moved, what was touched and how hard</td></tr>
+<tr><td><code>run/through.json</code></td><td>fp_through</td><td>how deep any holding hand part went into a fixed thing (the solid measure)</td></tr>
+<tr><td><code>pass.json, RESULTS.jsonl</code></td><td>j_record</td><td>the pass&#x27;s one record: judged word, counted, solid, numbers, seals</td></tr>
+<tr><td><code>p&lt;K+1&gt;/feedback.md</code></td><td>h_feedback</td><td>everything the next pass&#x27;s planner is told</td></tr>
+<tr><td><code>p&lt;K&gt;_verify.{md,json}</code></td><td>the verifier</td><td>an independent agent&#x27;s attempt to refute a judged PASS</td></tr>
+</table>
+<p class='na'>Every file of a finished pass carries its maker and is sealed by the audit (<code>runner/audit.py --verify</code> re-checks a pass end to end).</p>
+<h2 id='tests-and-rigor'>Tests and rigor</h2>
+<table><tr><th>check</th><th>what it holds</th></tr>
+<tr><td><code>runner/tests/test_refusals.sh</code></td><td>every way a pass folder can be refused, against fixtures</td></tr>
+<tr><td><code>runner/tests/test_fixes.sh</code></td><td>replays of real recorded passes through the live runner (one known failing case, &#x27;4k&#x27;, documented inside)</td></tr>
+<tr><td><code>search/tests/run_tests.py</code></td><td>the search library end to end, groups A to G (B replays recorded searches line for line; D is a timing test)</td></tr>
+<tr><td><code>refuse/parity.py</code></td><td>the pre-check against every recorded scene session: does it refuse exactly what the scene refused</td></tr>
+<tr><td><code>runner/audit.py --verify</code></td><td>re-checks a finished pass: every file&#x27;s maker, every seal, every number&#x27;s source</td></tr>
+<tr><td><code>gap/bulb_contact/through_audit/</code></td><td>the solid measure recomputed with an independent distance on every recorded pass: no verdict changed</td></tr>
+</table>
+<p>A pass label that is not a plain number is a <b>labelled test</b>: it runs the same machinery and is never counted. A counted pass is made by the runner end to end in its standard form; the audit refuses anything else.</p>
+<h2 id='environment-switches'>Environment switches</h2>
+<table><tr><th>switch</th><th>default</th><th>lives in</th></tr>
+<tr><td><code>ABL_B18_FT_STEPS</code></td><td><code>B18_FT_STEPS</code></td><td><code>model/ablate.py</code></td></tr>
+<tr><td><code>ABL_B18_MIN</code></td><td><code>B18_MIN</code></td><td><code>model/ablate.py</code></td></tr>
+<tr><td><code>ABL_B18_SCRATCH</code></td><td><code>first+max</code></td><td><code>model/ablate.py</code></td></tr>
+<tr><td><code>ACTION_WINDOWS_JSON</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>ARM_FOLLOW_LOG</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>ARM_FOLLOW_NEAREST</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>CLEAR_PROGRAM</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>CLEAR_RELEASE</code></td><td><code>—</code></td><td><code>clear/clear_score.py</code></td></tr>
+<tr><td><code>ENGINE</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_BENCH_HOLDS_SLOTS</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_PREPARE_AHEAD</code></td><td><code>PREPARE_AHEAD</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_PRIORITY</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_PROFILE_ENV</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_RECORD_HAND</code></td><td><code>1</code></td><td><code>harness/prog/gt_as_mbench.py</code></td></tr>
+<tr><td><code>GT_SLOTS</code></td><td><code>SLOTS</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>GT_TIME_ROLLOUT</code></td><td><code>—</code></td><td><code>gt/gt_bench.py</code></td></tr>
+<tr><td><code>HARNESS_RELEASE</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>HARNESS_RELEASE_ROOT</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>LOOK_R14_OUT</code></td><td><code>—</code></td><td><code>runner/look_r14.py</code></td></tr>
+<tr><td><code>PROBE_DEEP_SINK</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>PROBE_LET_GO</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>PROBE_SIZE_WITHIN_MM</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>PROBE_STRETCH</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>PROBE_SWEEP_MM</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>PROBE_WRIST_RANGE_MM</code></td><td><code>—</code></td><td><code>gen/probe_gen.py</code></td></tr>
+<tr><td><code>REFUSE_JUDGED</code></td><td><code>—</code></td><td><code>refuse/precheck.py</code></td></tr>
+<tr><td><code>REFUSE_RELEASE</code></td><td><code>—</code></td><td><code>refuse/precheck.py</code></td></tr>
+<tr><td><code>RUNNER_PASSES_ROOT</code></td><td><code>—</code></td><td><code>runner/lib.py</code></td></tr>
+<tr><td><code>RUNNER_RECORD_HAND</code></td><td><code>1</code></td><td><code>runner/rehearse_hand.py</code></td></tr>
+<tr><td><code>RUNNER_REHEARSAL_PROTOCOL</code></td><td><code>—</code></td><td><code>runner/rehearse_hand.py</code></td></tr>
+<tr><td><code>RUNNER_SERVICE_WAIT_S</code></td><td><code>—</code></td><td><code>runner/steps.py</code></td></tr>
+<tr><td><code>S0SKILL_HOST_PATH</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0SKILL_V2_RUNS</code></td><td><code>—</code></td><td><code>harness/prog/gt_as_mbench.py</code></td></tr>
+<tr><td><code>S0_AIR_YAW_DEG</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_BINDER_JUDGES</code></td><td><code>bundle_rows</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_DUMP_REFERENCE</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_EXEC_BUNDLE</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_EXEC_PLAN</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_EXEC_REHEARSAL</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_EXEC_SHOWN</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_GENERATE_ONLY</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_LIST_GRASPS</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_NEAR_MISS</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_OWNER_TRIAL</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_RATCHET_ROWS</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_THING_BY_MESH</code></td><td><code>1</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>S0_THING_WHOLE_BY_MESH</code></td><td><code>1</code></td><td><code>refuse/rf.py</code></td></tr>
+<tr><td><code>S0_TRIAL_FIRST</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+<tr><td><code>TN_AUTO_SLOW</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_FLANGE</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_GRASPS_WIDE</code></td><td><code>GRASPS_WIDE_TOP</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_LINK_LOOSE</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_MAX_WORKERS</code></td><td><code>5</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_REACH_PROBE</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_REFUSE</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_ROW_CACHE</code></td><td><code>—</code></td><td><code>model/tn_rows.py</code></td></tr>
+<tr><td><code>TN_SEARCH_SLOTS</code></td><td><code>1</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_SLOT_DIR</code></td><td><code>—</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>TN_SLOT_WAIT_S</code></td><td><code>900</code></td><td><code>search/tn.py</code></td></tr>
+<tr><td><code>V25_BANK</code></td><td><code>—</code></td><td><code>harness/prog/s0_exec_bundle.py</code></td></tr>
+</table><p class='na'>Read from the sources at build time; each switch's full meaning is in the comment where it lives. Every switch defaults to the behaviour described on this page; a non-default run says so in its record.</p>
+<h2 id='the-studies'>The studies</h2>
+<table><tr><th>study</th><th>its report's first line</th></tr>
+<tr><td><code>gap/bulb_contact</code></td><td>Why S0&#x27;s hand did not touch the bulb standing in its lamp (t12 to t15)</td></tr>
+<tr><td><code>gap/carry_room</code></td><td>carry_room: the planned fingers against the scene AFTER the pick-up. In the score as information; a sign, not a rule</td></tr>
+<tr><td><code>gap/exclusion</code></td><td>exclusion: keep what lies under the thing in the planner&#x27;s world? MEASURED: it changes no verdict. NOT INSTALLED</td></tr>
+<tr><td><code>gap/finger_room</code></td><td>finger_room: the planned fingers against the scene, per candidate. IN THE SCORE AS INFORMATION; a sign, not a rule</td></tr>
+<tr><td><code>gap/ratchet</code></td><td>ratchet: a transport repeated in one session. THE MECHANISM RUNS; ONE CYCLE DOES NOT TURN THE BULB</td></tr>
+<tr><td><code>gap/rehearse_spread</code></td><td>rehearse_spread: the five rehearsal runs made different, as an option that is OFF</td></tr>
+<tr><td><code>gap/thing_cut</code></td><td>E22: the thing cut out of a blob by its own mesh. WRITTEN AND MEASURED, NOT INSTALLED</td></tr>
+<tr><td><code>gap/wider_offer</code></td><td>The grasp offer was narrow: recordings of another size, added to it</td></tr>
+</table><p class='na'>A study is evidence for a decision, one folder each, never on the path of a pass. Studies that refuted their own premise say so in their report — the record keeps negative results.</p>
+<h2 id='rules-of-the-house'>Rules of the house</h2>
+<pre>- An improvement goes into a module and is measured on the whole record (every recorded session or pass), with the
+  switch that gives the behaviour as it was; a task-specific patch is not an improvement.
+- No backup copies beside live code: git has the history. (The 128 that lay here until 2026-12-02 are in
+  `../attic/tracknet_backups_20261202`, listed in its `MOVED.json`.) Scratch goes in /tmp; a study gets one folder
+  under `gap/` with its REPORT.md.
+- Nobody reads a task&#x27;s `rule.py`, judge, `task.json` or `evaluation/` folder; only the judged word leaves the judge.
+- A labelled pass (a pass label that is not a plain number) is a test and is never counted.</pre>
+<h2>Running it</h2><p>From a clone: <code>s2/DEMO.md</code> (28 checked steps, verified in a clean container). One pass: a fresh S2 agent on <code>runner/S2_TASK.md</code>, then <code>flock runner/.chain.lock bash runner/run_pass.sh &lt;task&gt; &lt;K&gt;</code>. The pages: <code>runner/pages_all.sh</code>; the board and this page are rebuilt by <code>runner/publish.sh</code>.</p>
+</body></html>
