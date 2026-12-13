@@ -1,0 +1,829 @@
+{
+  "task": "t25_fish_food",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "13b30a2b9422bab75e65cf2cab4dc93c5047623664f299acd6387ec935340880",
+  "source": {
+    "source_clip": "c124",
+    "source_npz": "trajectories/c124.npz",
+    "source_sha256": "6c918ce98f9d03485ac6e1a9769b10b9f39aaddb47ec39d7d114c7e3d99edf51",
+    "source_frames": [
+      642,
+      644,
+      645,
+      647,
+      648,
+      650,
+      651,
+      653,
+      655,
+      656,
+      658,
+      659,
+      661,
+      662,
+      664,
+      666,
+      667,
+      669,
+      670,
+      672,
+      673,
+      675,
+      677,
+      678,
+      680,
+      681,
+      683,
+      684,
+      686,
+      688,
+      689,
+      691,
+      692,
+      694,
+      695,
+      697,
+      699,
+      700,
+      702,
+      703,
+      705,
+      707,
+      708,
+      710,
+      711,
+      713,
+      714,
+      716,
+      718,
+      719,
+      721,
+      722,
+      724,
+      725,
+      727,
+      729,
+      730,
+      732,
+      733,
+      735,
+      736,
+      738,
+      740,
+      741,
+      743,
+      744,
+      746,
+      747,
+      749,
+      751,
+      752,
+      754,
+      755,
+      757,
+      758,
+      760
+    ],
+    "source_asset": "local_mocap/cylD45H70_local_mocap",
+    "task_asset": "local_mocap/cylD45H70_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t25_fish_food",
+    "title": "Feed the fish through the hood opening",
+    "object_body": "fish_food",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the food tub from its wooden box."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll the tub so its mouth aims through the hood opening while the palm stays outside."
+      },
+      {
+        "name": "action",
+        "caption": "Shake a small visible portion of flakes through the aperture onto the water."
+      },
+      {
+        "name": "completion",
+        "caption": "Bring the tub upright and return it to its box, leaving flakes inside the bowl."
+      }
+    ],
+    "inhand_change": "Tilt the upright container inside the fingers, shake with the mouth over the target, then roll it upright before setting it down.",
+    "visible_goal": "Visible material lands on the original target, and the container returns upright with the hand clear.",
+    "anchors": {
+      "fish_food": {
+        "kind": "body",
+        "world_pos": [
+          -0.37,
+          -0.4,
+          0.98121
+        ],
+        "world_quat": [
+          0.843391,
+          0.0,
+          0.0,
+          0.5373
+        ],
+        "parent": null
+      },
+      "fish_food_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.37,
+          -0.4,
+          1.03
+        ],
+        "body": "fish_food",
+        "attributes": {
+          "name": "fish_food_top",
+          "pos": "0 0 0.04879",
+          "quat": "1 0 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "fish_food_nozzle": {
+        "kind": "site",
+        "world_pos": [
+          -0.37,
+          -0.4,
+          1.026
+        ],
+        "body": "fish_food",
+        "attributes": {
+          "name": "fish_food_nozzle",
+          "pos": "0 0 0.04479",
+          "size": "0.0015",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "fish_bowl_hood": {
+        "kind": "body",
+        "world_pos": [
+          -0.3,
+          -0.12,
+          1.05
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "fish_bowl_rim": {
+        "kind": "site",
+        "world_pos": [
+          -0.3,
+          -0.12,
+          1.048
+        ],
+        "body": "fish_bowl_water",
+        "attributes": {
+          "name": "fish_bowl_rim",
+          "pos": "0 0 0.158",
+          "size": "0.003",
+          "rgba": "0 0.5 1 0",
+          "group": "4"
+        }
+      },
+      "fish_bowl_surface_zone": {
+        "kind": "site",
+        "world_pos": [
+          -0.3,
+          -0.12,
+          1.004
+        ],
+        "body": "fish_bowl_water",
+        "attributes": {
+          "name": "fish_bowl_surface_zone",
+          "pos": "0 0 0.114",
+          "size": "0.003",
+          "rgba": "0 0.5 1 0",
+          "group": "4"
+        }
+      }
+    },
+    "uncertainties": [
+      "The hood opening is larger than the tub mouth; it does not by itself establish an in-hand advantage. Clearance and deposition are illustrative."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Deposited grains/flakes are authored particle-body poses. They illustrate the outcome without claiming simulated dispensing or a measured amount."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.4,
+          0.98121
+        ],
+        "quat": [
+          0.843391,
+          0.0,
+          0.0,
+          0.5373
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.4,
+          1.04621
+        ],
+        "quat": [
+          0.843391,
+          0.0,
+          0.0,
+          0.5373
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.355,
+          -0.34,
+          1.07121
+        ],
+        "quat": [
+          0.92387953,
+          -0.38268343,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.3,
+          -0.1605935,
+          1.0939291
+        ],
+        "quat": [
+          0.53729961,
+          -0.84339145,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.1525935,
+          1.0939291
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          0.07350641,
+          0.04682875
+        ],
+        "bodies": {
+          "flake_0": {
+            "pos": [
+              -0.314,
+              -0.126,
+              1.0399999999999998
+            ]
+          },
+          "flake_1": {
+            "pos": [
+              -0.307,
+              -0.126,
+              1.0399999999999998
+            ]
+          },
+          "flake_2": {
+            "pos": [
+              -0.3,
+              -0.126,
+              1.0399999999999998
+            ]
+          },
+          "flake_3": {
+            "pos": [
+              -0.293,
+              -0.126,
+              1.0399999999999998
+            ]
+          },
+          "flake_4": {
+            "pos": [
+              -0.286,
+              -0.126,
+              1.0399999999999998
+            ]
+          },
+          "flake_5": {
+            "pos": [
+              -0.314,
+              -0.12,
+              1.0399999999999998
+            ]
+          },
+          "flake_6": {
+            "pos": [
+              -0.307,
+              -0.12,
+              1.0399999999999998
+            ]
+          },
+          "flake_7": {
+            "pos": [
+              -0.3,
+              -0.12,
+              1.0399999999999998
+            ]
+          },
+          "flake_8": {
+            "pos": [
+              -0.293,
+              -0.12,
+              1.0399999999999998
+            ]
+          },
+          "flake_9": {
+            "pos": [
+              -0.286,
+              -0.12,
+              1.0399999999999998
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.1685935,
+          1.0939291
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          -0.07350641,
+          -0.04682875
+        ],
+        "bodies": {
+          "flake_10": {
+            "pos": [
+              -0.314,
+              -0.126,
+              1.021
+            ]
+          },
+          "flake_11": {
+            "pos": [
+              -0.307,
+              -0.126,
+              1.021
+            ]
+          },
+          "flake_12": {
+            "pos": [
+              -0.3,
+              -0.126,
+              1.021
+            ]
+          },
+          "flake_13": {
+            "pos": [
+              -0.293,
+              -0.126,
+              1.021
+            ]
+          },
+          "flake_14": {
+            "pos": [
+              -0.286,
+              -0.126,
+              1.021
+            ]
+          },
+          "flake_15": {
+            "pos": [
+              -0.314,
+              -0.12,
+              1.021
+            ]
+          },
+          "flake_16": {
+            "pos": [
+              -0.307,
+              -0.12,
+              1.021
+            ]
+          },
+          "flake_17": {
+            "pos": [
+              -0.3,
+              -0.12,
+              1.021
+            ]
+          },
+          "flake_18": {
+            "pos": [
+              -0.293,
+              -0.12,
+              1.021
+            ]
+          },
+          "flake_19": {
+            "pos": [
+              -0.286,
+              -0.12,
+              1.021
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.72,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.1525935,
+          1.0939291
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          0.07350641,
+          0.04682875
+        ],
+        "bodies": {
+          "flake_20": {
+            "pos": [
+              -0.314,
+              -0.126,
+              1.005
+            ]
+          },
+          "flake_21": {
+            "pos": [
+              -0.307,
+              -0.126,
+              1.005
+            ]
+          },
+          "flake_22": {
+            "pos": [
+              -0.3,
+              -0.126,
+              1.005
+            ]
+          },
+          "flake_23": {
+            "pos": [
+              -0.293,
+              -0.126,
+              1.005
+            ]
+          },
+          "flake_24": {
+            "pos": [
+              -0.286,
+              -0.126,
+              1.005
+            ]
+          },
+          "flake_25": {
+            "pos": [
+              -0.314,
+              -0.12,
+              1.005
+            ]
+          },
+          "flake_26": {
+            "pos": [
+              -0.307,
+              -0.12,
+              1.005
+            ]
+          },
+          "flake_27": {
+            "pos": [
+              -0.3,
+              -0.12,
+              1.005
+            ]
+          },
+          "flake_28": {
+            "pos": [
+              -0.293,
+              -0.12,
+              1.005
+            ]
+          },
+          "flake_29": {
+            "pos": [
+              -0.286,
+              -0.12,
+              1.005
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.83,
+        "phase": "completion",
+        "pos": [
+          -0.37,
+          -0.345,
+          1.07121
+        ],
+        "quat": [
+          0.95371695,
+          -0.3007058,
+          -0.0,
+          -0.0
+        ],
+        "bodies": {
+          "flake_0": {
+            "pos": [
+              -0.314,
+              -0.135,
+              1.005
+            ]
+          },
+          "flake_1": {
+            "pos": [
+              -0.307,
+              -0.135,
+              1.005
+            ]
+          },
+          "flake_2": {
+            "pos": [
+              -0.3,
+              -0.135,
+              1.005
+            ]
+          },
+          "flake_3": {
+            "pos": [
+              -0.293,
+              -0.135,
+              1.005
+            ]
+          },
+          "flake_4": {
+            "pos": [
+              -0.286,
+              -0.135,
+              1.005
+            ]
+          },
+          "flake_5": {
+            "pos": [
+              -0.314,
+              -0.129,
+              1.005
+            ]
+          },
+          "flake_6": {
+            "pos": [
+              -0.307,
+              -0.129,
+              1.005
+            ]
+          },
+          "flake_7": {
+            "pos": [
+              -0.3,
+              -0.129,
+              1.005
+            ]
+          },
+          "flake_8": {
+            "pos": [
+              -0.293,
+              -0.129,
+              1.005
+            ]
+          },
+          "flake_9": {
+            "pos": [
+              -0.286,
+              -0.129,
+              1.005
+            ]
+          },
+          "flake_10": {
+            "pos": [
+              -0.314,
+              -0.123,
+              1.005
+            ]
+          },
+          "flake_11": {
+            "pos": [
+              -0.307,
+              -0.123,
+              1.005
+            ]
+          },
+          "flake_12": {
+            "pos": [
+              -0.3,
+              -0.123,
+              1.005
+            ]
+          },
+          "flake_13": {
+            "pos": [
+              -0.293,
+              -0.123,
+              1.005
+            ]
+          },
+          "flake_14": {
+            "pos": [
+              -0.286,
+              -0.123,
+              1.005
+            ]
+          },
+          "flake_15": {
+            "pos": [
+              -0.314,
+              -0.11699999999999999,
+              1.005
+            ]
+          },
+          "flake_16": {
+            "pos": [
+              -0.307,
+              -0.11699999999999999,
+              1.005
+            ]
+          },
+          "flake_17": {
+            "pos": [
+              -0.3,
+              -0.11699999999999999,
+              1.005
+            ]
+          },
+          "flake_18": {
+            "pos": [
+              -0.293,
+              -0.11699999999999999,
+              1.005
+            ]
+          },
+          "flake_19": {
+            "pos": [
+              -0.286,
+              -0.11699999999999999,
+              1.005
+            ]
+          },
+          "flake_20": {
+            "pos": [
+              -0.314,
+              -0.11099999999999999,
+              1.005
+            ]
+          },
+          "flake_21": {
+            "pos": [
+              -0.307,
+              -0.11099999999999999,
+              1.005
+            ]
+          },
+          "flake_22": {
+            "pos": [
+              -0.3,
+              -0.11099999999999999,
+              1.005
+            ]
+          },
+          "flake_23": {
+            "pos": [
+              -0.293,
+              -0.11099999999999999,
+              1.005
+            ]
+          },
+          "flake_24": {
+            "pos": [
+              -0.286,
+              -0.11099999999999999,
+              1.005
+            ]
+          },
+          "flake_25": {
+            "pos": [
+              -0.314,
+              -0.105,
+              1.005
+            ]
+          },
+          "flake_26": {
+            "pos": [
+              -0.307,
+              -0.105,
+              1.005
+            ]
+          },
+          "flake_27": {
+            "pos": [
+              -0.3,
+              -0.105,
+              1.005
+            ]
+          },
+          "flake_28": {
+            "pos": [
+              -0.293,
+              -0.105,
+              1.005
+            ]
+          },
+          "flake_29": {
+            "pos": [
+              -0.286,
+              -0.105,
+              1.005
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.93,
+        "phase": "completion",
+        "pos": [
+          -0.37,
+          -0.4,
+          1.01621
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.37,
+          -0.4,
+          0.98121
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        -0.3,
+        -0.12,
+        1.014
+      ],
+      "distance": 0.3,
+      "azimuth": -35,
+      "elevation": -50
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "1f4ccb30e2a88869ceee3b4dc48e7741c3c84695a1a0d51c0c75be82cb4a0c37",
+    "poster.jpg": "f6242c3a816fcb127fc90d3c35f661a2f383ee0519f2e4937389d877b409658c",
+    "storyboard.jpg": "307e659daf372852fdf23242e2049d4c94292f6c56b7e196e2fc19df1dfef0d5"
+  }
+}

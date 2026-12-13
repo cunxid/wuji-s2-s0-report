@@ -1,0 +1,397 @@
+{
+  "task": "t18_hob_knob",
+  "version": 7,
+  "scene_version": 7,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "58cb824fc0543ea976974142c81cd43cbaaa16c5a45c3e07ff0ae48311d61c2c",
+  "source": {
+    "source_clip": "c089",
+    "source_npz": "trajectories/c089.npz",
+    "source_sha256": "1d0c43813b4214a1a89217b0c8c1c4f7117bc829157d268dd4a749fa3eb2492d",
+    "source_frames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "source_asset": "local_mocap/penta60_local_mocap",
+    "task_asset": "local_mocap/penta60_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t18_hob_knob",
+    "title": "Replace the hob knob and light the burner",
+    "object_body": "knob",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the loose knob beside the hob."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it upright and align its single keyed phase inside the hand."
+      },
+      {
+        "name": "action",
+        "caption": "Press the knob onto the hub, then turn it through the normal burner sweep."
+      },
+      {
+        "name": "completion",
+        "caption": "Release the mounted knob and show the blue burner flame."
+      }
+    ],
+    "inhand_change": "Sideways pickup to upright key alignment, followed by an approximately 90-degree finger-driven operating sweep.",
+    "visible_goal": "The knob is seated on its hub and the existing burner flame becomes visible.",
+    "anchors": {
+      "knob": {
+        "kind": "body",
+        "world_pos": [
+          -0.4,
+          -0.5,
+          0.914771
+        ],
+        "world_quat": [
+          0.5,
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "parent": null
+      },
+      "knob_drive": {
+        "kind": "site",
+        "world_pos": [
+          -0.3788,
+          -0.5,
+          0.914771
+        ],
+        "body": "knob",
+        "attributes": {
+          "name": "knob_drive",
+          "pos": "0 0 -0.0212",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "hob_hub_seat": {
+        "kind": "site",
+        "world_pos": [
+          -0.41,
+          -0.245,
+          0.98
+        ],
+        "body": "hob_hub",
+        "attributes": {
+          "name": "hob_hub_seat",
+          "pos": "0 0 0.0195",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "hob_hub_key": {
+        "kind": "site",
+        "world_pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "body": "hob_hub",
+        "attributes": {
+          "name": "hob_hub_key",
+          "pos": "0 0 0.0407",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "hob_knob_hinge": {
+        "kind": "joint",
+        "world_pos": [
+          -0.41,
+          -0.245,
+          0.9605
+        ],
+        "body": "hob_hub",
+        "attributes": {
+          "name": "hob_knob_hinge",
+          "type": "hinge",
+          "axis": "0 0 1",
+          "range": "0 2.0944",
+          "frictionloss": "0.015",
+          "damping": "0.004",
+          "armature": "0.001",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001"
+        }
+      }
+    },
+    "uncertainties": [
+      "Weak efficiency fit: this is a finite hob sweep, not repeated screw work. Keyed contact and torque transmission are illustrative."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.5,
+          0.914771
+        ],
+        "quat": [
+          0.5,
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.5,
+          1.014771
+        ],
+        "quat": [
+          0.5,
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.4,
+          1.07
+        ],
+        "quat": [
+          0.92387953,
+          -0.0,
+          -0.38268343,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.41,
+          -0.28,
+          1.0512
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.53,
+        "phase": "action",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0212
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.74,
+        "phase": "action",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "quat": [
+          0.92387953,
+          0.0,
+          0.0,
+          0.38268343
+        ],
+        "joints": {
+          "hob_knob_hinge": 0.7853981633974483
+        }
+      },
+      {
+        "t": 0.85,
+        "phase": "action",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ],
+        "joints": {
+          "hob_knob_hinge": 1.5707963267948966
+        },
+        "rgba": {
+          "burner_flame": [
+            0.16,
+            0.38,
+            1,
+            1
+          ],
+          "burner_flame_core": [
+            0.6,
+            0.85,
+            1,
+            1
+          ]
+        },
+        "lights": {
+          "burner_light": true
+        }
+      },
+      {
+        "t": 0.93,
+        "phase": "completion",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.41,
+          -0.245,
+          1.0012
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ],
+        "held": false
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "8e3048eb09d6c5afb1dd36ee45e5d047d9e67f96c4eb26169dbca1062987dba9",
+    "poster.jpg": "c66c395c249be891d068f64ad075aeed4cd614fe00b908d8f94c10c41a01b622",
+    "storyboard.jpg": "021fdaf2f112c7054d39fe686cd1af12a829a051fff418bedbbe8398be690d13"
+  }
+}

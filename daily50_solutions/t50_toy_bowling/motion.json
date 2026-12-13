@@ -1,0 +1,638 @@
+{
+  "task": "t50_toy_bowling",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "8feef85598b1725e130541106d874d4ab50e656f3a46ebf3ace3eeb40cfd988e",
+  "source": {
+    "source_clip": "c215",
+    "source_npz": "trajectories/c215.npz",
+    "source_sha256": "b6c91e995ad2db3dd3ca102f04571fb3aeac7e3889f4734ac63792c6cd8223e2",
+    "source_frames": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      45,
+      47,
+      49,
+      51,
+      53,
+      55,
+      57,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83,
+      84,
+      86,
+      88,
+      90,
+      92,
+      94,
+      96,
+      97,
+      99,
+      101,
+      103,
+      105,
+      107,
+      108,
+      110,
+      112,
+      114,
+      116,
+      118,
+      120,
+      121,
+      123,
+      125,
+      127,
+      129,
+      131,
+      133,
+      134,
+      136,
+      138,
+      140
+    ],
+    "source_asset": "local_mocap/sphere60_local_mocap",
+    "task_asset": "local_mocap/sphere60_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t50_toy_bowling",
+    "title": "Roll the ball through the toy bowling pins",
+    "object_body": "ball",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the ball from its cup."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the ball within the fingers to set the launch grip."
+      },
+      {
+        "name": "action",
+        "caption": "Bring the ball to the lane, release it, and show it rolling toward the pin triangle."
+      },
+      {
+        "name": "completion",
+        "caption": "The ball reaches the pins and the pins topple across the end of the lane."
+      }
+    ],
+    "inhand_change": "An optional pre-release sphere roll in the fingers; rolling down the lane happens after release and is separate.",
+    "visible_goal": "The released ball travels down the lane and knocks the six pins over.",
+    "anchors": [
+      {
+        "name": "ball",
+        "kind": "body",
+        "world_pos": [
+          -0.478,
+          -0.33,
+          0.941344
+        ]
+      },
+      {
+        "name": "ball_cup",
+        "kind": "body",
+        "world_pos": [
+          -0.478,
+          -0.33,
+          0.89
+        ]
+      },
+      {
+        "name": "lane",
+        "kind": "body",
+        "world_pos": [
+          -0.32,
+          -0.55,
+          0.89
+        ]
+      },
+      {
+        "name": "pin1",
+        "kind": "body",
+        "world_pos": [
+          -0.32,
+          -0.065,
+          0.9023
+        ]
+      },
+      {
+        "name": "pin2",
+        "kind": "body",
+        "world_pos": [
+          -0.341,
+          -0.0286269,
+          0.9023
+        ]
+      },
+      {
+        "name": "pin3",
+        "kind": "body",
+        "world_pos": [
+          -0.299,
+          -0.0286269,
+          0.9023
+        ]
+      },
+      {
+        "name": "pin4",
+        "kind": "body",
+        "world_pos": [
+          -0.362,
+          0.0077461,
+          0.9023
+        ]
+      },
+      {
+        "name": "pin5",
+        "kind": "body",
+        "world_pos": [
+          -0.32,
+          0.0077461,
+          0.9023
+        ]
+      },
+      {
+        "name": "pin6",
+        "kind": "body",
+        "world_pos": [
+          -0.278,
+          0.0077461,
+          0.9023
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Weak natural-turn fit: a smooth ball needs no orientation-specific launch. Post-release rolling is not in-hand rotation. Ball motion and pin falls are authored and not a bowling-policy result."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t50_toy_bowling/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.478,
+          -0.33,
+          0.941344
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.478,
+          -0.33,
+          1.07
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.478,
+          -0.33,
+          1.07
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.478,
+          -0.33,
+          1.07
+        ],
+        "held": true
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.41,
+          1.0
+        ],
+        "quat": [
+          0.0,
+          0.866025404,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.41,
+          0.9323
+        ],
+        "quat": [
+          0.0,
+          0.866025404,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "t": 0.58,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.41,
+          0.9323
+        ],
+        "quat": [
+          0.0,
+          0.866025404,
+          0.0,
+          0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.622,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.36,
+          0.9323
+        ],
+        "quat": [
+          0.641011958,
+          0.582326085,
+          0.370088427,
+          0.336206122
+        ],
+        "held": false
+      },
+      {
+        "t": 0.664,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.31,
+          0.9323
+        ],
+        "quat": [
+          0.862048579,
+          -0.082899024,
+          0.497703979,
+          -0.047861774
+        ],
+        "held": false
+      },
+      {
+        "t": 0.706,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.26,
+          0.9323
+        ],
+        "quat": [
+          0.51829208,
+          -0.693810723,
+          0.299236072,
+          -0.400571808
+        ],
+        "held": false
+      },
+      {
+        "t": 0.748,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.21,
+          0.9323
+        ],
+        "quat": [
+          -0.165036697,
+          -0.850154626,
+          -0.095283981,
+          -0.490837002
+        ],
+        "held": false
+      },
+      {
+        "t": 0.79,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.16,
+          0.9323
+        ],
+        "quat": [
+          -0.740237472,
+          -0.449498037,
+          -0.427376304,
+          -0.259517813
+        ],
+        "held": false
+      },
+      {
+        "t": 0.832,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.11,
+          0.9323
+        ],
+        "quat": [
+          -0.830452782,
+          0.245658659,
+          -0.479462137,
+          0.141831093
+        ],
+        "held": false
+      },
+      {
+        "t": 0.874,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.06,
+          0.9323
+        ],
+        "quat": [
+          -0.376575766,
+          0.779865817,
+          -0.21741612,
+          0.450255739
+        ],
+        "held": false,
+        "bodies": {
+          "pin1": {
+            "pos": [
+              -0.32,
+              -0.049,
+              0.914
+            ],
+            "quat": [
+              0.6545135580638303,
+              0.6103437669761601,
+              0.3043061768043628,
+              0.32632842227223746
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.916,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.01,
+          0.9323
+        ],
+        "quat": [
+          0.324024471,
+          0.803123989,
+          0.187075615,
+          0.463683852
+        ],
+        "held": false,
+        "bodies": {
+          "pin1": {
+            "pos": [
+              -0.32,
+              -0.049,
+              0.914
+            ],
+            "quat": [
+              0.6545135580638303,
+              0.6103437669761601,
+              0.3043061768043628,
+              0.32632842227223746
+            ]
+          },
+          "pin2": {
+            "pos": [
+              -0.329,
+              0.0033731000000000004,
+              0.914
+            ],
+            "quat": [
+              0.44013964487227736,
+              0.41043685885067155,
+              0.5446681081399307,
+              0.5840850365176018
+            ]
+          },
+          "pin3": {
+            "pos": [
+              -0.311,
+              0.0193731,
+              0.914
+            ],
+            "quat": [
+              0.13327862613519673,
+              0.12428432953077219,
+              0.6705782344820206,
+              0.7191071162821135
+            ]
+          },
+          "pin4": {
+            "pos": [
+              -0.362,
+              0.07174613,
+              0.914
+            ],
+            "quat": [
+              -0.20158840048128268,
+              -0.18798422463915676,
+              0.6555789002208297,
+              0.7030222995492111
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.958,
+        "phase": "completion",
+        "pos": [
+          -0.32,
+          0.04,
+          0.9323
+        ],
+        "quat": [
+          0.812331809,
+          0.300194991,
+          0.468999988,
+          0.173317659
+        ],
+        "held": false,
+        "bodies": {
+          "pin1": {
+            "pos": [
+              -0.32,
+              -0.049,
+              0.914
+            ],
+            "quat": [
+              0.6545135580638303,
+              0.6103437669761601,
+              0.3043061768043628,
+              0.32632842227223746
+            ]
+          },
+          "pin2": {
+            "pos": [
+              -0.329,
+              0.0033731000000000004,
+              0.914
+            ],
+            "quat": [
+              0.44013964487227736,
+              0.41043685885067155,
+              0.5446681081399307,
+              0.5840850365176018
+            ]
+          },
+          "pin3": {
+            "pos": [
+              -0.311,
+              0.0193731,
+              0.914
+            ],
+            "quat": [
+              0.13327862613519673,
+              0.12428432953077219,
+              0.6705782344820206,
+              0.7191071162821135
+            ]
+          },
+          "pin4": {
+            "pos": [
+              -0.362,
+              0.07174613,
+              0.914
+            ],
+            "quat": [
+              -0.20158840048128268,
+              -0.18798422463915676,
+              0.6555789002208297,
+              0.7030222995492111
+            ]
+          },
+          "pin5": {
+            "pos": [
+              -0.308,
+              0.08774613,
+              0.914
+            ],
+            "quat": [
+              -0.494095399117377,
+              -0.46075141366816313,
+              0.502821934615751,
+              0.5392105093960081
+            ]
+          },
+          "pin6": {
+            "pos": [
+              -0.29000000000000004,
+              0.10374613,
+              0.914
+            ],
+            "quat": [
+              -0.6827775006779325,
+              -0.6367003198575396,
+              0.24440635388885498,
+              0.2620937264416275
+            ]
+          }
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.32,
+          0.07,
+          0.9323
+        ],
+        "quat": [
+          0.856809375,
+          -0.126006726,
+          0.494679123,
+          -0.072750017
+        ],
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "67e1637dd9b3810a1a6ba0b640486776f9e0bf222470b4561661c25dee2522dd",
+    "poster.jpg": "b1fa59ce8760d8c84297132b5664ab3f912fd05f0b66c3d3bcb36fc96eac750d",
+    "storyboard.jpg": "d7c415ab5baafdd7ccdaa75990ca3c27b6974653635ae704e90ec6c04eb1b5d9"
+  }
+}

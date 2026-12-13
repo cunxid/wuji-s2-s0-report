@@ -1,0 +1,408 @@
+{
+  "task": "t37_box_cutter",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "82547b06ee42069ac8d273eb1434214a20fc5eb2b72b31909bbe3d5b2645534a",
+  "source": {
+    "source_clip": "c015",
+    "source_npz": "trajectories/c015.npz",
+    "source_sha256": "d43c07f9d9b7ec9eea8c0a91e7294c641fe1ae31f601098733c681987fdc62a8",
+    "source_frames": [
+      844,
+      846,
+      848,
+      850,
+      852,
+      854,
+      856,
+      858,
+      861,
+      863,
+      865,
+      867,
+      869,
+      871,
+      873,
+      875,
+      877,
+      879,
+      881,
+      883,
+      885,
+      887,
+      889,
+      892,
+      894,
+      896,
+      898,
+      900,
+      902,
+      904,
+      906,
+      908,
+      910,
+      912,
+      914,
+      916,
+      918,
+      920,
+      923,
+      925,
+      927,
+      929,
+      931,
+      933,
+      935,
+      937,
+      939,
+      941,
+      943,
+      945,
+      947,
+      949,
+      951,
+      954,
+      956,
+      958,
+      960,
+      962,
+      964,
+      966,
+      968,
+      970,
+      972,
+      974,
+      976,
+      978,
+      980,
+      982,
+      985,
+      987,
+      989,
+      991,
+      993,
+      995,
+      997,
+      999
+    ],
+    "source_asset": "local_mocap/rect30x45x200z50_local_mocap",
+    "task_asset": "local_mocap/rect20x35x200z50_local_mocap",
+    "exact_geometry": false
+  },
+  "storyboard": {
+    "task": "t37_box_cutter",
+    "title": "Cut the parcel’s three H-tape seams",
+    "object_body": "knife",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the box cutter with its blade clear of the parcel."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it into a cutting hold with the blade plane along the centre seam."
+      },
+      {
+        "name": "action",
+        "caption": "Cut the centre seam, turn in the fingers, and cut both transverse end seams."
+      },
+      {
+        "name": "completion",
+        "caption": "Withdraw the knife and open both released carton flaps."
+      }
+    ],
+    "inhand_change": "Turn the knife between longitudinal and transverse cuts while retaining the handle.",
+    "visible_goal": "The centre and both end tape seams are cut; both parcel flaps visibly open.",
+    "anchors": [
+      {
+        "name": "knife",
+        "kind": "body",
+        "world_pos": [
+          -0.42,
+          -0.47,
+          0.9075
+        ]
+      },
+      {
+        "name": "knife_tip",
+        "kind": "site",
+        "world_pos": [
+          -0.42,
+          -0.32,
+          0.925
+        ]
+      },
+      {
+        "name": "parcel_seam_near",
+        "kind": "site",
+        "world_pos": [
+          -0.28,
+          -0.21,
+          0.99
+        ]
+      },
+      {
+        "name": "parcel_seam_far",
+        "kind": "site",
+        "world_pos": [
+          -0.28,
+          0.01,
+          0.99
+        ]
+      },
+      {
+        "name": "parcel_flap_a_hinge",
+        "kind": "joint",
+        "axis": "0 -1 0",
+        "range": "0 2.4"
+      },
+      {
+        "name": "parcel_flap_b_hinge",
+        "kind": "joint",
+        "axis": "0 1 0",
+        "range": "0 2.4"
+      }
+    ],
+    "uncertainties": [
+      "The blade path follows the authored tip and tape layout, but the cuts and released flaps are prescribed, not contact-generated."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t37_box_cutter/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.47,
+          0.9075
+        ],
+        "quat": [
+          -0.707106781,
+          0.707106781,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.09
+        ],
+        "quat": [
+          -0.707106781,
+          0.707106781,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.09
+        ],
+        "quat": [
+          -0.707106781,
+          0.707106781,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.09
+        ],
+        "held": true
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          -0.28,
+          -0.3486538,
+          1.0498446
+        ],
+        "quat": [
+          0.5,
+          -0.866025404,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.28,
+          -0.1286538,
+          1.0498446
+        ],
+        "quat": [
+          0.5,
+          -0.866025404,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.66,
+        "phase": "action",
+        "pos": [
+          -0.5286538,
+          -0.21,
+          1.0898446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.5286538,
+          -0.21,
+          1.0498446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.3086538,
+          -0.21,
+          1.0498446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.82,
+        "phase": "action",
+        "pos": [
+          -0.5286538,
+          0.01,
+          1.0898446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.86,
+        "phase": "action",
+        "pos": [
+          -0.5286538,
+          0.01,
+          1.0498446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.92,
+        "phase": "action",
+        "pos": [
+          -0.3086538,
+          0.01,
+          1.0498446
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ]
+      },
+      {
+        "t": 0.97,
+        "phase": "completion",
+        "pos": [
+          -0.43,
+          -0.33,
+          1.13
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ],
+        "joints": {
+          "parcel_flap_a_hinge": 1.25,
+          "parcel_flap_b_hinge": 1.25
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.43,
+          -0.33,
+          1.13
+        ],
+        "quat": [
+          0.353553391,
+          -0.612372436,
+          0.612372436,
+          -0.353553391
+        ],
+        "joints": {
+          "parcel_flap_a_hinge": 1.8,
+          "parcel_flap_b_hinge": 1.8
+        }
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "2e15c179530bc2664fe73924242788c9f2748f24d10df877d56d69c8f8bf9350",
+    "poster.jpg": "aba93f8d4b8aa7b6353b43de895a29ec8494d053c0e68ed3a35f9a6327784c00",
+    "storyboard.jpg": "da957d434d377040dcc049c66e5b9bfd2622f9d65aea4c128bdfda949a49f948"
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "task": "t26_can_rack",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "1431f3847f28fa41f83997173078dbe61f135b075cff556a782146c5f8fae633",
+  "source": {
+    "source_clip": "c055",
+    "source_npz": "trajectories/c055.npz",
+    "source_sha256": "cc63d387deffce41505e8cf151ea5d062ddff23544dde9ea3a20f64da5782a5d",
+    "source_frames": [
+      961,
+      964,
+      966,
+      969,
+      971,
+      974,
+      976,
+      979,
+      982,
+      984,
+      987,
+      989,
+      992,
+      994,
+      997,
+      1000,
+      1002,
+      1005,
+      1007,
+      1010,
+      1012,
+      1015,
+      1018,
+      1020,
+      1023,
+      1025,
+      1028,
+      1030,
+      1033,
+      1036,
+      1038,
+      1041,
+      1043,
+      1046,
+      1048,
+      1051,
+      1054,
+      1056,
+      1059,
+      1061,
+      1064,
+      1067,
+      1069,
+      1072,
+      1074,
+      1077,
+      1079,
+      1082,
+      1085,
+      1087,
+      1090,
+      1092,
+      1095,
+      1097,
+      1100,
+      1103,
+      1105,
+      1108,
+      1110,
+      1113,
+      1115,
+      1118,
+      1121,
+      1123,
+      1126,
+      1128,
+      1131,
+      1133,
+      1136,
+      1139,
+      1141,
+      1144,
+      1146,
+      1149,
+      1151,
+      1154
+    ],
+    "source_asset": "local_mocap/disc60h7_local_mocap",
+    "task_asset": "local_mocap/disc60h7_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t26_can_rack",
+    "title": "Load the rear can-rack lane",
+    "object_body": "can",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the can from beside the rack in a fingertip hold."
+      },
+      {
+        "name": "reorient",
+        "caption": "Adjust the can within the fingers while staying outside the upper shelf."
+      },
+      {
+        "name": "action",
+        "caption": "Feed the can crosswise onto the rear rails and release it."
+      },
+      {
+        "name": "completion",
+        "caption": "The released can rolls down the empty lane and rests against its front stop."
+      }
+    ],
+    "inhand_change": "Change the can tilt within the fingers and finish with its long axis across the rails.",
+    "visible_goal": "The can is supported by the rack and has rolled forward to the front stop.",
+    "anchors": [
+      {
+        "name": "can",
+        "kind": "body",
+        "world_pos": [
+          -0.42,
+          -0.34379,
+          0.9203
+        ]
+      },
+      {
+        "name": "can_rack",
+        "kind": "body",
+        "world_pos": [
+          -0.305,
+          -0.128,
+          0.89
+        ]
+      },
+      {
+        "name": "rack_upper_shelf",
+        "kind": "body",
+        "world_pos": [
+          -0.305,
+          -0.128,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The authored start already has the can axis crosswise. This grip/tilt adjustment is preferred choreography, not evidence that a turn is necessary; label rotation has no functional meaning."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t26_can_rack/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.34379,
+          0.9203
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.34379,
+          1.065
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.34379,
+          1.065
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.34379,
+          1.065
+        ],
+        "held": true
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.355,
+          -0.25379,
+          1.014
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.252,
+          -0.25379,
+          0.99
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.66,
+        "phase": "action",
+        "pos": [
+          -0.252,
+          -0.25379,
+          0.99
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.135,
+          -0.25379,
+          0.976
+        ],
+        "quat": [
+          -0.241844763,
+          0.241844763,
+          -0.664463024,
+          -0.664463024
+        ],
+        "held": false
+      },
+      {
+        "t": 0.89,
+        "phase": "action",
+        "pos": [
+          0.025,
+          -0.25379,
+          0.956
+        ],
+        "quat": [
+          -0.122787804,
+          0.122787804,
+          0.69636424,
+          0.69636424
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          0.0858,
+          -0.25379,
+          0.9483
+        ],
+        "quat": [
+          0.521333804,
+          -0.521333804,
+          0.477714417,
+          0.477714417
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.14,
+        -0.22,
+        0.99
+      ],
+      "distance": 0.95,
+      "azimuth": 145,
+      "elevation": -8
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "86569b1b348434e1a3a07de6f05f1e8327e9f1ae91422a7343b1d4afa9c06efe",
+    "poster.jpg": "18e07160d0d2a61ad12e0c04bfe47b246bb71504bd64cb6e7410e72ed726edd3",
+    "storyboard.jpg": "5b0eeeacd1662712ef21329a18affe95e10e259a6cee376edfac3915072b2e3c"
+  }
+}

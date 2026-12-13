@@ -1,0 +1,507 @@
+{
+  "task": "t03_paint_lid_shut",
+  "version": 12,
+  "scene_version": 12,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "f43cf4b2dd6a9e882548ee84a0d434445a6d4be787e534697040e54758524c45",
+  "source": {
+    "source_clip": "c019",
+    "source_npz": "trajectories/c019.npz",
+    "source_sha256": "a5f1437862db4f2b597403b27f2656a217a4e845e2030735cab861f1a3c77912",
+    "source_frames": [
+      313,
+      315,
+      316,
+      318,
+      320,
+      321,
+      323,
+      325,
+      326,
+      328,
+      330,
+      331,
+      333,
+      334,
+      336,
+      338,
+      339,
+      341,
+      343,
+      344,
+      346,
+      348,
+      349,
+      351,
+      353,
+      354,
+      356,
+      358,
+      359,
+      361,
+      363,
+      364,
+      366,
+      368,
+      369,
+      371,
+      373,
+      374,
+      376,
+      377,
+      379,
+      381,
+      382,
+      384,
+      386,
+      387,
+      389,
+      391,
+      392,
+      394,
+      396,
+      397,
+      399,
+      401,
+      402,
+      404,
+      406,
+      407,
+      409,
+      411,
+      412,
+      414,
+      416,
+      417,
+      419,
+      420,
+      422,
+      424,
+      425,
+      427,
+      429,
+      430,
+      432,
+      434,
+      435,
+      437
+    ],
+    "source_asset": "local_mocap/hammerL_local_mocap",
+    "task_asset": "local_mocap/hammerL_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t03_paint_lid_shut",
+    "title": "Tap all four paint-lid sectors shut",
+    "object_body": "hammer",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the hammer from its batten rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll to a face-down tapping grip and approach the near rim."
+      },
+      {
+        "name": "action",
+        "caption": "Visit near, right, far and left rim sectors, visibly rolling the handle between approaches; each tap lowers one part of the lid."
+      },
+      {
+        "name": "completion",
+        "caption": "Lift away to show the lid level and seated all round."
+      }
+    ],
+    "inhand_change": "Four handle headings are presented successively to the same downward tapping face.",
+    "visible_goal": "Four separated rim contacts produce a closed, level lid on the original paint tin.",
+    "anchors": {
+      "hammer": {
+        "kind": "body",
+        "world_pos": [
+          -0.405,
+          -0.5,
+          0.9496
+        ],
+        "world_quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "parent": null
+      },
+      "hammer_face": {
+        "kind": "site",
+        "world_pos": [
+          -0.351706,
+          -0.308342,
+          0.949621
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_face",
+          "pos": "2.13817e-05 0.0532943 0.191658",
+          "quat": "0.5 -0.5 -0.5 -0.5",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "paint_tin": {
+        "kind": "body",
+        "world_pos": [
+          -0.235,
+          -0.185,
+          0.892
+        ],
+        "world_quat": [
+          0.594823,
+          0.0,
+          0.0,
+          -0.803857
+        ],
+        "parent": null
+      },
+      "paint_lid": {
+        "kind": "body",
+        "world_pos": [
+          -0.235,
+          -0.185,
+          1.017
+        ],
+        "world_quat": [
+          0.952952,
+          -0.012044,
+          -0.038199,
+          -0.300465
+        ],
+        "parent": null
+      },
+      "paint_lid_slide": {
+        "kind": "joint",
+        "world_pos": [
+          -0.235,
+          -0.185,
+          1.017
+        ],
+        "body": "paint_lid",
+        "attributes": {
+          "name": "paint_lid_slide",
+          "type": "slide",
+          "axis": "0.0800405 0 0.996792",
+          "ref": "0.00450223",
+          "range": "0 0.01",
+          "frictionloss": "0.2",
+          "armature": "0.05",
+          "damping": "2",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001 0.5 2",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001 0.5 2"
+        }
+      },
+      "paint_lid_tilt_a": {
+        "kind": "joint",
+        "world_pos": [
+          -0.235,
+          -0.185,
+          1.017
+        ],
+        "body": "paint_lid",
+        "attributes": {
+          "name": "paint_lid_tilt_a",
+          "type": "hinge",
+          "axis": "0 1 0",
+          "ref": "-0.0801262",
+          "range": "-0.3 0.3",
+          "frictionloss": "0.006",
+          "armature": "0.001",
+          "damping": "0.002",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001 0.5 2",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001 0.5 2"
+        }
+      },
+      "paint_lid_stop_tilt": {
+        "kind": "joint",
+        "world_pos": [
+          -0.280053,
+          -0.153453,
+          1.0025
+        ],
+        "body": "paint_lid_stop",
+        "attributes": {
+          "name": "paint_lid_stop_tilt",
+          "type": "hinge",
+          "axis": "0 1 0",
+          "ref": "-0.0801262",
+          "range": "-0.100126 0.0005",
+          "armature": "0.002",
+          "damping": "0.05",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001 0.5 2"
+        }
+      }
+    },
+    "uncertainties": [
+      "The sequence illustrates local seating. Four contacts alone do not prove in-hand motion is faster than walking the arm around the can."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.405,
+          -0.5,
+          0.9496
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.405,
+          -0.5,
+          1.0496
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.26,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.35,
+          1.2
+        ],
+        "quat": [
+          0.95371695,
+          -0.3007058,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.32,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.35,
+          1.2
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.36,
+        "phase": "action",
+        "pos": [
+          -0.2350214,
+          -0.426658,
+          1.1152943
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.42,
+        "phase": "action",
+        "pos": [
+          -0.2350214,
+          -0.426658,
+          1.0702943
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "paint_lid_slide": 0.0033766725000000004,
+          "paint_lid_tilt_a": -0.06009465,
+          "paint_lid_tilt_b": 0,
+          "paint_lid_stop_tilt": -0.06009465
+        }
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          0.006658,
+          -0.1850214,
+          1.1141943
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          0.006658,
+          -0.1850214,
+          1.0691943
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        "joints": {
+          "paint_lid_slide": 0.002251115,
+          "paint_lid_tilt_a": -0.0400631,
+          "paint_lid_tilt_b": 0,
+          "paint_lid_stop_tilt": -0.0400631
+        }
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.2349786,
+          0.056658,
+          1.1130943
+        ],
+        "quat": [
+          0.0,
+          -0.0,
+          -0.70710678,
+          0.70710678
+        ]
+      },
+      {
+        "t": 0.68,
+        "phase": "action",
+        "pos": [
+          -0.2349786,
+          0.056658,
+          1.0680943
+        ],
+        "quat": [
+          0.0,
+          -0.0,
+          -0.70710678,
+          0.70710678
+        ],
+        "joints": {
+          "paint_lid_slide": 0.0011255575,
+          "paint_lid_tilt_a": -0.02003155,
+          "paint_lid_tilt_b": 0,
+          "paint_lid_stop_tilt": -0.02003155
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.476658,
+          -0.1849786,
+          1.1119943
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      {
+        "t": 0.81,
+        "phase": "action",
+        "pos": [
+          -0.476658,
+          -0.1849786,
+          1.0669943
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "joints": {
+          "paint_lid_slide": 0.0,
+          "paint_lid_tilt_a": -0.0,
+          "paint_lid_tilt_b": 0,
+          "paint_lid_stop_tilt": -0.0
+        }
+      },
+      {
+        "t": 0.92,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.32,
+          1.18
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.32,
+          1.18
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "895ad61dc4b35d81f7b302c6b7906fe83d130cad213d162efbbd46d8566faca8",
+    "poster.jpg": "ddde4d054254edef4836b9149a9385d9ad6e14d672a589141e24aeb9e3b60bc3",
+    "storyboard.jpg": "f1c9a25b602a0eb388bd7aacc3551880d07797eab59a80a650325feeec5310b5"
+  }
+}

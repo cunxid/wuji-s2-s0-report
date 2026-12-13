@@ -1,0 +1,545 @@
+{
+  "task": "t46_table_leg",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "3cc935f371fef3de24686bfdc28ec518cace48bd6bbc6a75b67fd5f4bdc523d8",
+  "source": {
+    "source_clip": "c037",
+    "source_npz": "trajectories/c037.npz",
+    "source_sha256": "e1bc886bc24dce9c2ae906882ae17041b1d9fbbabf391600ed10d030944d92e7",
+    "source_frames": [
+      851,
+      853,
+      855,
+      857,
+      859,
+      861,
+      862,
+      864,
+      866,
+      868,
+      870,
+      872,
+      874,
+      876,
+      878,
+      880,
+      882,
+      883,
+      885,
+      887,
+      889,
+      891,
+      893,
+      895,
+      897,
+      899,
+      901,
+      902,
+      904,
+      906,
+      908,
+      910,
+      912,
+      914,
+      916,
+      918,
+      920,
+      922,
+      923,
+      925,
+      927,
+      929,
+      931,
+      933,
+      935,
+      937,
+      939,
+      941,
+      943,
+      944,
+      946,
+      948,
+      950,
+      952,
+      954,
+      956,
+      958,
+      960,
+      962,
+      963,
+      965,
+      967,
+      969,
+      971,
+      973,
+      975,
+      977,
+      979,
+      981,
+      983,
+      984,
+      986,
+      988,
+      990,
+      992,
+      994
+    ],
+    "source_asset": "local_mocap/quad50_local_mocap",
+    "task_asset": "local_mocap/quad50_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t46_table_leg",
+    "title": "Screw the table leg fully into its plate",
+    "object_body": "leg",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the loose table leg from the bench rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn its threaded end downward and align it with the empty plate."
+      },
+      {
+        "name": "action",
+        "caption": "Seat the thread and walk the fingers around the leg through three full turns."
+      },
+      {
+        "name": "completion",
+        "caption": "Release the fully seated leg beside the three existing legs."
+      }
+    ],
+    "inhand_change": "Three axial turns within the hand while the threaded end stays seated and advances 6 mm into the plate.",
+    "visible_goal": "The fourth leg remains upright and seated after three turns and 6 mm of thread feed.",
+    "anchors": [
+      {
+        "name": "leg",
+        "kind": "body",
+        "world_pos": [
+          -0.42,
+          -0.526,
+          0.948078
+        ]
+      },
+      {
+        "name": "leg_thread",
+        "kind": "site",
+        "world_pos": [
+          -0.3700003,
+          -0.439398,
+          0.948078
+        ]
+      },
+      {
+        "name": "legplate_socket",
+        "kind": "site",
+        "world_pos": [
+          -0.36,
+          -0.34,
+          0.921
+        ]
+      },
+      {
+        "name": "legplate_turn",
+        "kind": "joint",
+        "axis": "0 0 -1",
+        "range": "-0.4363323 18.84956"
+      },
+      {
+        "name": "legplate_feed",
+        "kind": "joint",
+        "axis": "0 0 -1",
+        "range": null
+      },
+      {
+        "name": "stool",
+        "kind": "body",
+        "world_pos": [
+          -0.27,
+          -0.25,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Square corners and adjacent legs may restrict the real hand. The prescribed screw motion is not a validated thread engagement or load-bearing result."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t46_table_leg/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.526,
+          0.948078
+        ],
+        "quat": [
+          0.353553286,
+          0.612372496,
+          0.353553286,
+          -0.612372496
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.526,
+          1.105
+        ],
+        "quat": [
+          0.353553286,
+          0.612372496,
+          0.353553286,
+          -0.612372496
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.526,
+          1.105
+        ],
+        "quat": [
+          0.353553286,
+          0.612372496,
+          0.353553286,
+          -0.612372496
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.526,
+          1.105
+        ],
+        "held": true
+      },
+      {
+        "t": 0.48,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0509994
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0209994
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "legplate_turn": 0.0,
+          "legplate_feed": 0.0
+        }
+      },
+      {
+        "t": 0.551,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0204994
+        ],
+        "quat": [
+          0.707106781,
+          -0.0,
+          -0.0,
+          -0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 1.5707963267948966,
+          "legplate_feed": 0.0005
+        }
+      },
+      {
+        "t": 0.582,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0199994
+        ],
+        "quat": [
+          0.0,
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "joints": {
+          "legplate_turn": 3.141592653589793,
+          "legplate_feed": 0.001
+        }
+      },
+      {
+        "t": 0.613,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0194994
+        ],
+        "quat": [
+          -0.707106781,
+          -0.0,
+          -0.0,
+          -0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 4.71238898038469,
+          "legplate_feed": 0.0015
+        }
+      },
+      {
+        "t": 0.644,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0189994
+        ],
+        "quat": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "legplate_turn": 6.283185307179586,
+          "legplate_feed": 0.002
+        }
+      },
+      {
+        "t": 0.675,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0184994
+        ],
+        "quat": [
+          -0.707106781,
+          0.0,
+          0.0,
+          0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 7.853981633974483,
+          "legplate_feed": 0.0025
+        }
+      },
+      {
+        "t": 0.706,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0179994
+        ],
+        "quat": [
+          -0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joints": {
+          "legplate_turn": 9.42477796076938,
+          "legplate_feed": 0.003
+        }
+      },
+      {
+        "t": 0.737,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0174994
+        ],
+        "quat": [
+          0.707106781,
+          0.0,
+          0.0,
+          0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 10.995574287564276,
+          "legplate_feed": 0.0035
+        }
+      },
+      {
+        "t": 0.768,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0169994
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "legplate_turn": 12.566370614359172,
+          "legplate_feed": 0.004
+        }
+      },
+      {
+        "t": 0.799,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0164994
+        ],
+        "quat": [
+          0.707106781,
+          -0.0,
+          -0.0,
+          -0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 14.137166941154069,
+          "legplate_feed": 0.0045000000000000005
+        }
+      },
+      {
+        "t": 0.83,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0159994
+        ],
+        "quat": [
+          0.0,
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "joints": {
+          "legplate_turn": 15.707963267948966,
+          "legplate_feed": 0.005
+        }
+      },
+      {
+        "t": 0.861,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0154994
+        ],
+        "quat": [
+          -0.707106781,
+          -0.0,
+          -0.0,
+          -0.707106781
+        ],
+        "joints": {
+          "legplate_turn": 17.27875959474386,
+          "legplate_feed": 0.0055
+        }
+      },
+      {
+        "t": 0.892,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0149994
+        ],
+        "quat": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "legplate_turn": 18.84955592153876,
+          "legplate_feed": 0.006
+        }
+      },
+      {
+        "t": 0.95,
+        "phase": "completion",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0149994
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.0149994
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "90081446a89f04c3263c1965c1e4ca17dae75aa998b357be442dc2b79c84e576",
+    "poster.jpg": "d5ab65ababcc8543b1a1165cf11e183daeda97830ff1f54544ac63d972bbc395",
+    "storyboard.jpg": "2b61ca6a0d3f31f6b9b18bb40b21c077e2ab5559a3a6d06017f1ce38fbbe4e5b"
+  }
+}

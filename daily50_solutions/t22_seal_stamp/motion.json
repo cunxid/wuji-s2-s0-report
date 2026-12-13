@@ -1,0 +1,414 @@
+{
+  "task": "t22_seal_stamp",
+  "version": 7,
+  "scene_version": 7,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "afaa3e3b9cb8f06e3ac11c3e9c029c63bc0b4929c3c58d17462ff993b69636a9",
+  "source": {
+    "source_clip": "c035",
+    "source_npz": "trajectories/c035.npz",
+    "source_sha256": "f35453e2b68f2b07b4b8f9a99bb89e10f7b24984bbe462e376544a4622e560e1",
+    "source_frames": [
+      292,
+      294,
+      297,
+      299,
+      301,
+      304,
+      306,
+      308,
+      310,
+      313,
+      315,
+      317,
+      320,
+      322,
+      324,
+      327,
+      329,
+      331,
+      334,
+      336,
+      338,
+      340,
+      343,
+      345,
+      347,
+      350,
+      352,
+      354,
+      357,
+      359,
+      361,
+      364,
+      366,
+      368,
+      370,
+      373,
+      375,
+      377,
+      380,
+      382,
+      384,
+      387,
+      389,
+      391,
+      393,
+      396,
+      398,
+      400,
+      403,
+      405,
+      407,
+      410,
+      412,
+      414,
+      417,
+      419,
+      421,
+      423,
+      426,
+      428,
+      430,
+      433,
+      435,
+      437,
+      440,
+      442,
+      444,
+      447,
+      449,
+      451,
+      453,
+      456,
+      458,
+      460,
+      463,
+      465
+    ],
+    "source_asset": "local_mocap/cube42h7_local_mocap",
+    "task_asset": "local_mocap/cube42h7_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t22_seal_stamp",
+    "title": "Ink the seal and stamp the document",
+    "object_body": "seal",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the stone seal from its separate rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll the carved end toward the tilted ink pad and press it into the paste."
+      },
+      {
+        "name": "action",
+        "caption": "Turn the inked seal back to face down, carry it over the printed box and press a single impression."
+      },
+      {
+        "name": "completion",
+        "caption": "Lift the seal to reveal the red mark on the document."
+      }
+    ],
+    "inhand_change": "Carved +Z face changes from a 45-degree tilted inking contact to a vertical downward stamping contact.",
+    "visible_goal": "A visible imprint remains inside the document stamp box after the seal lifts.",
+    "anchors": {
+      "seal": {
+        "kind": "body",
+        "world_pos": [
+          -0.49,
+          -0.36,
+          0.97099
+        ],
+        "world_quat": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "seal_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.49,
+          -0.36,
+          0.9222
+        ],
+        "body": "seal",
+        "attributes": {
+          "name": "seal_top",
+          "pos": "0 0 0.04879",
+          "quat": "1 0 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "inkpad": {
+        "kind": "body",
+        "world_pos": [
+          -0.4,
+          -0.36,
+          0.928
+        ],
+        "world_quat": [
+          0.92388,
+          0.0,
+          0.382683,
+          0.0
+        ],
+        "parent": null
+      },
+      "paste_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.376665,
+          -0.36,
+          0.951335
+        ],
+        "body": "inkpad",
+        "attributes": {
+          "name": "paste_top",
+          "pos": "0 0 0.033",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "stamp_box": {
+        "kind": "site",
+        "world_pos": [
+          -0.4,
+          -0.16,
+          0.895
+        ],
+        "body": "document",
+        "attributes": {
+          "name": "stamp_box",
+          "pos": "-0.0735 -0.045 0.003",
+          "type": "box",
+          "size": "0.035 0.035 0.0005",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "ink_0": {
+        "kind": "body",
+        "world_pos": [
+          0.9,
+          0.9,
+          -1.0
+        ],
+        "world_quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "A fixed grasp may serve both contacts. Paste transfer and imprint appearance are deliberately animated."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.49,
+          -0.36,
+          0.97099
+        ],
+        "quat": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.49,
+          -0.36,
+          1.03099
+        ],
+        "quat": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.3421653,
+          -0.36,
+          1.0358347
+        ],
+        "quat": [
+          0.0,
+          0.92387953,
+          0.0,
+          -0.38268343
+        ]
+      },
+      {
+        "t": 0.37,
+        "phase": "reorient",
+        "pos": [
+          -0.3421653,
+          -0.36,
+          0.9858347
+        ],
+        "quat": [
+          0.0,
+          0.92387953,
+          0.0,
+          -0.38268343
+        ]
+      },
+      {
+        "t": 0.46,
+        "phase": "action",
+        "pos": [
+          -0.3421653,
+          -0.36,
+          1.0358347
+        ],
+        "quat": [
+          0.0,
+          0.92387953,
+          0.0,
+          -0.38268343
+        ]
+      },
+      {
+        "t": 0.58,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.16,
+          1.02379
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.16,
+          0.94379
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.78,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.16,
+          0.94379
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bodies": {
+          "ink_0": {
+            "pos": [
+              -0.4,
+              -0.16,
+              0.8952
+            ],
+            "quat": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.89,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.16,
+          1.02379
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.46,
+          -0.19,
+          1.02379
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        -0.4,
+        -0.16,
+        0.8952
+      ],
+      "distance": 0.23,
+      "azimuth": -35,
+      "elevation": -55
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "d4e12f990328111a6e34e99b621f7de2d37cf59b12679769860c02fdb5a6a810",
+    "poster.jpg": "8e0ae5d7e3ef96dd93d5e48505455c982ab802fcd5a3757a61150d77f1a5ed33",
+    "storyboard.jpg": "238cd48cb19b6a5c3de0101397ae6eebd8dc473daf41575ede64feed0f72dc2f"
+  }
+}

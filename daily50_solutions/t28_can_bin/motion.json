@@ -1,0 +1,350 @@
+{
+  "task": "t28_can_bin",
+  "version": 3,
+  "scene_version": 3,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "f27607ca65da42a11c67e54e5da9789eced2950a73e20dda45e3f5716850c56c",
+  "source": {
+    "source_clip": "n002",
+    "source_npz": "trajectories/n002.npz",
+    "source_sha256": "a230415db47218c2fd18be43f4dae0df90cff8820346016bda83c8921fa7b911",
+    "source_frames": [
+      846,
+      849,
+      852,
+      855,
+      858,
+      861,
+      864,
+      868,
+      871,
+      874,
+      877,
+      880,
+      883,
+      886,
+      889,
+      892,
+      895,
+      898,
+      901,
+      905,
+      908,
+      911,
+      914,
+      917,
+      920,
+      923,
+      926,
+      929,
+      932,
+      935,
+      938,
+      941,
+      945,
+      948,
+      951,
+      954,
+      957,
+      960,
+      963,
+      966,
+      969,
+      972,
+      975,
+      978,
+      982,
+      985,
+      988,
+      991,
+      994,
+      997,
+      1000,
+      1003,
+      1006,
+      1009,
+      1012,
+      1015,
+      1018,
+      1022,
+      1025,
+      1028,
+      1031,
+      1034,
+      1037,
+      1040,
+      1043,
+      1046,
+      1049,
+      1052,
+      1055,
+      1059,
+      1062,
+      1065,
+      1068,
+      1071,
+      1074,
+      1077
+    ],
+    "source_asset": "local_mocap/cyl50h9_local_mocap",
+    "task_asset": "local_mocap/cyl50h9_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t28_can_bin",
+    "title": "Push a can through the swing-bin mouth",
+    "object_body": "can",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the can from the desk."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the can end-first between the fingers."
+      },
+      {
+        "name": "action",
+        "caption": "Push its end against the flap through the narrow mouth."
+      },
+      {
+        "name": "completion",
+        "caption": "Release the can inside; it falls into the bin and the flap closes."
+      }
+    ],
+    "inhand_change": "Turn the long can axis into the opening direction, keeping the fingertips behind its leading end.",
+    "visible_goal": "The can is inside the bin and the swing flap has returned closed.",
+    "anchors": [
+      {
+        "name": "can",
+        "kind": "body",
+        "world_pos": [
+          -0.36,
+          -0.4,
+          0.9155
+        ]
+      },
+      {
+        "name": "bin_drop",
+        "kind": "site",
+        "world_pos": [
+          -0.2440192,
+          -0.175,
+          1.11026
+        ]
+      },
+      {
+        "name": "bin_flap_mid",
+        "kind": "site",
+        "world_pos": [
+          -0.2458063,
+          -0.1739682,
+          1.1109216
+        ]
+      },
+      {
+        "name": "bin_flap_hinge",
+        "kind": "joint",
+        "axis": "0 1 0",
+        "range": "0 1.3"
+      },
+      {
+        "name": "bin_mouth_cheeks",
+        "kind": "body",
+        "world_pos": [
+          -0.27,
+          -0.16,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The flap and falling can are animated explicitly. Clearances, hand contacts and alternative lid-opening strategies are not validated."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t28_can_bin/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.4,
+          0.9155
+        ],
+        "quat": [
+          -0.560985864,
+          0.560985864,
+          0.430458895,
+          -0.430458895
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.4,
+          1.15
+        ],
+        "quat": [
+          -0.560985864,
+          0.560985864,
+          0.430458895,
+          -0.430458895
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.4,
+          1.15
+        ],
+        "quat": [
+          -0.560985864,
+          0.560985864,
+          0.430458895,
+          -0.430458895
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.4,
+          1.15
+        ],
+        "held": true
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.3196379,
+          -0.1313223,
+          1.1956153
+        ],
+        "quat": [
+          0.369643811,
+          0.239117618,
+          0.892399101,
+          -0.099045761
+        ]
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.2746379,
+          -0.1573223,
+          1.1456153
+        ],
+        "quat": [
+          0.369643811,
+          0.239117618,
+          0.892399101,
+          -0.099045761
+        ],
+        "joints": {
+          "bin_flap_hinge": 0.8
+        }
+      },
+      {
+        "t": 0.72,
+        "phase": "action",
+        "pos": [
+          -0.2440192,
+          -0.175,
+          1.09526
+        ],
+        "quat": [
+          0.369643811,
+          0.239117618,
+          0.892399101,
+          -0.099045761
+        ],
+        "joints": {
+          "bin_flap_hinge": 1.15
+        },
+        "held": false
+      },
+      {
+        "t": 0.84,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.16,
+          1.025
+        ],
+        "quat": [
+          0.173648178,
+          0.0,
+          0.984807753,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.94,
+        "phase": "completion",
+        "pos": [
+          -0.27,
+          -0.16,
+          0.948
+        ],
+        "quat": [
+          0.707106781,
+          0.707106781,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "bin_flap_hinge": 0.35
+        },
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.27,
+          -0.16,
+          0.948
+        ],
+        "quat": [
+          0.707106781,
+          0.707106781,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "bin_flap_hinge": 0
+        },
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "a4e7d41d97b9cb7c3889a5cacd97c1f7b53d7c40fbc0a62ae71eb86ea59bbb66",
+    "poster.jpg": "b9317c6af6abfc19dd1e4cee9904445ec62920ccfcba556593487e77a8a9ba9b",
+    "storyboard.jpg": "21525873f73f46cda4d89d25ece082c094ccb8528e10a7b37e2540f1da9dfbd3"
+  }
+}

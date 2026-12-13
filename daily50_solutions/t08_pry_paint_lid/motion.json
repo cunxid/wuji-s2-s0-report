@@ -1,0 +1,468 @@
+{
+  "task": "t08_pry_paint_lid",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "d01dda845af354816b24df48d530d438e75f7a57b300eb1c6a261a8015af4dd0",
+  "source": {
+    "source_clip": "c081",
+    "source_npz": "trajectories/c081.npz",
+    "source_sha256": "000beab352ca0df2070060fb790eea6b7d4920c11e83a9e78afc62262a4595ae",
+    "source_frames": [
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838
+    ],
+    "source_asset": "local_mocap/screw_local_mocap",
+    "task_asset": "local_mocap/screw_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t08_pry_paint_lid",
+    "title": "Pry four rim clips and open the paint lid",
+    "object_body": "screwdriver",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the screwdriver beside the paint tin."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn its blade edge into a useful prying orientation."
+      },
+      {
+        "name": "action",
+        "caption": "Visit each of four rim clips, changing the tool heading within the hand; lift each clip before levering the main lid up."
+      },
+      {
+        "name": "completion",
+        "caption": "Withdraw to show the raised lid and open tin mouth."
+      }
+    ],
+    "inhand_change": "Blade heading follows four rim slots; the handle is rolled and shifted in the fingers between pries.",
+    "visible_goal": "All four clip bodies rise, then the original lid hinges up to reveal the tin opening.",
+    "anchors": {
+      "screwdriver": {
+        "kind": "body",
+        "world_pos": [
+          -0.37,
+          -0.43,
+          0.906734
+        ],
+        "world_quat": [
+          -0.503172,
+          -0.549393,
+          0.49193,
+          -0.450543
+        ],
+        "parent": null
+      },
+      "screwdriver_tip": {
+        "kind": "site",
+        "world_pos": [
+          -0.36982,
+          -0.568791,
+          0.896035
+        ],
+        "body": "screwdriver",
+        "attributes": {
+          "name": "screwdriver_tip",
+          "pos": "0.00151875 -1.30154e-05 0.139195",
+          "quat": "0.0045275 -0.993676 0.112136 0.00351175",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "paint_lid_hinge": {
+        "kind": "joint",
+        "world_pos": [
+          -0.32,
+          -0.039,
+          1.017
+        ],
+        "body": "paint_lid",
+        "attributes": {
+          "name": "paint_lid_hinge",
+          "type": "hinge",
+          "pos": "2.81669e-18 0.046 0",
+          "axis": "-1 6.12323e-17 0",
+          "range": "0 0.6",
+          "frictionloss": "0.02",
+          "armature": "0.001",
+          "damping": "0.01",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001"
+        }
+      },
+      "lid_clip_0_lift": {
+        "kind": "joint",
+        "world_pos": [
+          -0.261,
+          -0.085,
+          1.018
+        ],
+        "body": "lid_clip_0",
+        "attributes": {
+          "name": "lid_clip_0_lift",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.004",
+          "stiffness": "100",
+          "damping": "0.3"
+        }
+      },
+      "lid_clip_1_lift": {
+        "kind": "joint",
+        "world_pos": [
+          -0.32,
+          -0.026,
+          1.018
+        ],
+        "body": "lid_clip_1",
+        "attributes": {
+          "name": "lid_clip_1_lift",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.004",
+          "stiffness": "100",
+          "damping": "0.3"
+        }
+      },
+      "lid_clip_2_lift": {
+        "kind": "joint",
+        "world_pos": [
+          -0.379,
+          -0.085,
+          1.018
+        ],
+        "body": "lid_clip_2",
+        "attributes": {
+          "name": "lid_clip_2_lift",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.004",
+          "stiffness": "100",
+          "damping": "0.3"
+        }
+      },
+      "lid_clip_3_lift": {
+        "kind": "joint",
+        "world_pos": [
+          -0.32,
+          -0.144,
+          1.018
+        ],
+        "body": "lid_clip_3",
+        "attributes": {
+          "name": "lid_clip_3_lift",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.004",
+          "stiffness": "100",
+          "damping": "0.3"
+        }
+      }
+    },
+    "uncertainties": [
+      "The clips approximate press-fit compliance. Their contacts and the screwdriver sweep remain untested."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.43,
+          0.906734
+        ],
+        "quat": [
+          -0.503172,
+          -0.549393,
+          0.49193,
+          -0.450543
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.43,
+          1.006734
+        ],
+        "quat": [
+          -0.503172,
+          -0.549393,
+          0.49193,
+          -0.450543
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.25,
+          1.1
+        ],
+        "quat": [
+          0.93969262,
+          -0.34202014,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.31,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.23,
+          1.1
+        ],
+        "quat": [
+          0.79335334,
+          -0.60876143,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.36,
+        "phase": "action",
+        "pos": [
+          -0.1223447,
+          -0.084987,
+          1.0293392
+        ],
+        "quat": [
+          0.67100532,
+          0.0,
+          -0.74145253,
+          0.0
+        ]
+      },
+      {
+        "t": 0.41,
+        "phase": "action",
+        "pos": [
+          -0.1223447,
+          -0.084987,
+          1.0353392
+        ],
+        "quat": [
+          0.7210919,
+          0.0,
+          -0.69283943,
+          0.0
+        ],
+        "joints": {
+          "lid_clip_0_lift": 0.003
+        }
+      },
+      {
+        "t": 0.48,
+        "phase": "action",
+        "pos": [
+          -0.3215188,
+          0.1125029,
+          1.0308634
+        ],
+        "quat": [
+          0.67100532,
+          0.74145253,
+          -0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.53,
+        "phase": "action",
+        "pos": [
+          -0.3215188,
+          0.1125029,
+          1.0368634
+        ],
+        "quat": [
+          0.7210919,
+          0.69283943,
+          -0.0,
+          0.0
+        ],
+        "joints": {
+          "lid_clip_1_lift": 0.003
+        }
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.5173531,
+          -0.084987,
+          1.0323616
+        ],
+        "quat": [
+          0.67100532,
+          0.0,
+          0.74145253,
+          0.0
+        ]
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.5173531,
+          -0.084987,
+          1.0383616
+        ],
+        "quat": [
+          0.7210919,
+          0.0,
+          0.69283943,
+          0.0
+        ],
+        "joints": {
+          "lid_clip_2_lift": 0.003
+        }
+      },
+      {
+        "t": 0.72,
+        "phase": "action",
+        "pos": [
+          -0.3215188,
+          -0.2825055,
+          1.0308375
+        ],
+        "quat": [
+          0.67100532,
+          -0.74145253,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.3215188,
+          -0.2825055,
+          1.0368375
+        ],
+        "quat": [
+          0.7210919,
+          -0.69283943,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "lid_clip_3_lift": 0.003
+        }
+      },
+      {
+        "t": 0.87,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.25,
+          1.08
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "paint_lid_hinge": 0.55
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.29,
+          1.12
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "b251feb789a1757aee93cb67097dbbed887c31dca7e98b9e2e68f418f6b57545",
+    "poster.jpg": "56c96ddb9e67ec6440587c246e43b2caf144cb8a101a5d9e91f279e2e0d85b41",
+    "storyboard.jpg": "5fb6bd46a0375c2381a633a9169faf1627e0cdf03e1e30b339f618168ee8aaf3"
+  }
+}

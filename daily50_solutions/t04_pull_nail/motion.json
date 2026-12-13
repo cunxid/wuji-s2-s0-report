@@ -1,0 +1,418 @@
+{
+  "task": "t04_pull_nail",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "45f1833cd391b285268ca2dbe38e36f3036058ba9a6ac753ed3366ea7193ac37",
+  "source": {
+    "source_clip": "c019",
+    "source_npz": "trajectories/c019.npz",
+    "source_sha256": "a5f1437862db4f2b597403b27f2656a217a4e845e2030735cab861f1a3c77912",
+    "source_frames": [
+      313,
+      315,
+      316,
+      318,
+      320,
+      321,
+      323,
+      325,
+      326,
+      328,
+      330,
+      331,
+      333,
+      334,
+      336,
+      338,
+      339,
+      341,
+      343,
+      344,
+      346,
+      348,
+      349,
+      351,
+      353,
+      354,
+      356,
+      358,
+      359,
+      361,
+      363,
+      364,
+      366,
+      368,
+      369,
+      371,
+      373,
+      374,
+      376,
+      377,
+      379,
+      381,
+      382,
+      384,
+      386,
+      387,
+      389,
+      391,
+      392,
+      394,
+      396,
+      397,
+      399,
+      401,
+      402,
+      404,
+      406,
+      407,
+      409,
+      411,
+      412,
+      414,
+      416,
+      417,
+      419,
+      420,
+      422,
+      424,
+      425,
+      427,
+      429,
+      430,
+      432,
+      434,
+      435,
+      437
+    ],
+    "source_asset": "local_mocap/hammerL_local_mocap",
+    "task_asset": "local_mocap/hammerL_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t04_pull_nail",
+    "title": "Lever the nail out with the claw",
+    "object_body": "hammer",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the hammer and lift its head clear of the offcut."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the handle in the fingers so the claw slot faces the low nail head."
+      },
+      {
+        "name": "action",
+        "caption": "Slide the claw beneath the head, rock the hammer against the wood and adjust the handle within the palm during the pull."
+      },
+      {
+        "name": "completion",
+        "caption": "Raise the extracted nail clear and pause over the board."
+      }
+    ],
+    "inhand_change": "Pickup heading changes to claw-down; fingers shift around the handle during a short lever stroke.",
+    "visible_goal": "The nail rises out of its original hole and remains visibly clear of the board.",
+    "anchors": {
+      "hammer": {
+        "kind": "body",
+        "world_pos": [
+          -0.2453,
+          -0.3351,
+          0.9546
+        ],
+        "world_quat": [
+          0.549525,
+          -0.444997,
+          -0.549525,
+          -0.444997
+        ],
+        "parent": null
+      },
+      "hammer_claw_slot": {
+        "kind": "site",
+        "world_pos": [
+          -0.345825,
+          -0.163702,
+          0.954595
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_claw_slot",
+          "pos": "-5.31478e-06 -0.0626927 0.188553",
+          "quat": "0.77397 -0.633219 0.00171801 -0.00140558",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "hammer_claw_tip": {
+        "kind": "site",
+        "world_pos": [
+          -0.37347,
+          -0.177933,
+          0.954593
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_claw_tip",
+          "pos": "-7.49905e-06 -0.0926927 0.180381",
+          "quat": "0.80824 -0.588851 0.00111119 -0.000809568",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "wood": {
+        "kind": "body",
+        "world_pos": [
+          -0.47,
+          -0.115,
+          0.89
+        ],
+        "world_quat": [
+          -0.707107,
+          0.0,
+          0.0,
+          0.707107
+        ],
+        "parent": null
+      },
+      "nail_under_head": {
+        "kind": "site",
+        "world_pos": [
+          -0.47,
+          -0.19,
+          0.938
+        ],
+        "body": "nail",
+        "attributes": {
+          "name": "nail_under_head",
+          "pos": "0 0 -0.0034",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4"
+        }
+      },
+      "nail_slide_joint": {
+        "kind": "joint",
+        "world_pos": [
+          -0.47,
+          -0.19,
+          0.9414
+        ],
+        "body": "nail",
+        "attributes": {
+          "name": "nail_slide_joint",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "-0 0.0155",
+          "damping": "2",
+          "frictionloss": "1.2",
+          "armature": "0.05",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001 0.5 2",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001 0.5 2"
+        }
+      },
+      "nail_drawn": {
+        "kind": "body",
+        "world_pos": [
+          -0.15,
+          0.3,
+          0.0077
+        ],
+        "world_quat": [
+          0.707107,
+          0.0,
+          0.707107,
+          0.0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "Claw seating and fulcrum clearance are approximate. No force or retention claim follows from this animation."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.2453,
+          -0.3351,
+          0.9546
+        ],
+        "quat": [
+          0.549525,
+          -0.444997,
+          -0.549525,
+          -0.444997
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.2453,
+          -0.3351,
+          1.0546
+        ],
+        "quat": [
+          0.549525,
+          -0.444997,
+          -0.549525,
+          -0.444997
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.35,
+          -0.29,
+          1.12
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.4699947,
+          -0.036447,
+          1.0356927
+        ],
+        "quat": [
+          0.70710678,
+          0.70710678,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.4699947,
+          -0.001447,
+          1.0006927
+        ],
+        "quat": [
+          0.70710678,
+          0.70710678,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.63,
+        "phase": "action",
+        "pos": [
+          -0.5059547,
+          -0.001447,
+          1.0033579
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          0.21263111
+        ],
+        "joints": {
+          "nail_slide_joint": 0.014
+        }
+      },
+      {
+        "t": 0.76,
+        "phase": "action",
+        "pos": [
+          -0.5059547,
+          -0.001447,
+          1.0633579
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          0.21263111
+        ],
+        "bodies": {
+          "nail": {
+            "pos": [
+              -0.47,
+              -0.19,
+              1.01
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.9,
+        "phase": "completion",
+        "pos": [
+          -0.5259547,
+          -0.031447,
+          1.1033579
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          0.21263111
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.5259547,
+          -0.031447,
+          1.1033579
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          0.21263111
+        ]
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        -0.47,
+        -0.19,
+        0.985
+      ],
+      "distance": 0.28,
+      "azimuth": 130,
+      "elevation": -30
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "cc8bd26fe0c55ea6f575239cc92e04b9fa84f72d2aba8ee0df75fc2150983836",
+    "poster.jpg": "b197ee0d04a84bc99265400b33196aeb06e2405bd215c6853c1be61809cd54d4",
+    "storyboard.jpg": "4fbb6d3296eb56d41e5d225ea1cb6ce21a813bfde4f216a555e6b0dae3963143"
+  }
+}

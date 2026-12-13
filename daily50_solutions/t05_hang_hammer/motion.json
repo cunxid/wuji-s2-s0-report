@@ -1,0 +1,384 @@
+{
+  "task": "t05_hang_hammer",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "2d3feaa1c7b9b5d51782752b21f9ef7e8dfc8552e11ed237bf282d0b43491ab3",
+  "source": {
+    "source_clip": "c019",
+    "source_npz": "trajectories/c019.npz",
+    "source_sha256": "a5f1437862db4f2b597403b27f2656a217a4e845e2030735cab861f1a3c77912",
+    "source_frames": [
+      313,
+      315,
+      316,
+      318,
+      320,
+      321,
+      323,
+      325,
+      326,
+      328,
+      330,
+      331,
+      333,
+      334,
+      336,
+      338,
+      339,
+      341,
+      343,
+      344,
+      346,
+      348,
+      349,
+      351,
+      353,
+      354,
+      356,
+      358,
+      359,
+      361,
+      363,
+      364,
+      366,
+      368,
+      369,
+      371,
+      373,
+      374,
+      376,
+      377,
+      379,
+      381,
+      382,
+      384,
+      386,
+      387,
+      389,
+      391,
+      392,
+      394,
+      396,
+      397,
+      399,
+      401,
+      402,
+      404,
+      406,
+      407,
+      409,
+      411,
+      412,
+      414,
+      416,
+      417,
+      419,
+      420,
+      422,
+      424,
+      425,
+      427,
+      429,
+      430,
+      432,
+      434,
+      435,
+      437
+    ],
+    "source_asset": "local_mocap/hammerL_local_mocap",
+    "task_asset": "local_mocap/hammerL_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t05_hang_hammer",
+    "title": "Hang the hammer beneath the pegboard shelf",
+    "object_body": "hammer",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the hammer from the battens by the handle."
+      },
+      {
+        "name": "reorient",
+        "caption": "Enter head-first below the short shelf, then turn the handle downward between the fingers."
+      },
+      {
+        "name": "action",
+        "caption": "Place the hammer head across the two prongs and lower it onto their support."
+      },
+      {
+        "name": "completion",
+        "caption": "Open the fingers and withdraw, leaving the hammer hanging handle-down."
+      }
+    ],
+    "inhand_change": "Horizontal carried hammer becomes a vertical handle-down hanging pose inside the same hand.",
+    "visible_goal": "The head rests on both pegboard prongs, with the hand visibly clear.",
+    "anchors": {
+      "hammer": {
+        "kind": "body",
+        "world_pos": [
+          -0.369683,
+          -0.470556,
+          0.924726
+        ],
+        "world_quat": [
+          0.503522,
+          -0.496458,
+          -0.503509,
+          -0.496462
+        ],
+        "parent": null
+      },
+      "hammer_head_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.372591,
+          -0.26447,
+          0.924789
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_head_top",
+          "pos": "5.89853e-05 0 0.206106",
+          "quat": "0.707107 0 0 0.707107",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "pegboard_hook": {
+        "kind": "site",
+        "world_pos": [
+          -0.27,
+          -0.14,
+          1.2516
+        ],
+        "body": "pegboard",
+        "attributes": {
+          "name": "pegboard_hook",
+          "pos": "0.068 -0.0508 0.3616",
+          "size": "0.003",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "pegboard_prong_a": {
+        "kind": "body",
+        "world_pos": [
+          -0.260006,
+          -0.05571,
+          0.89
+        ],
+        "world_quat": [
+          0.866025,
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "parent": "pegboard"
+      },
+      "pegboard_prong_b": {
+        "kind": "body",
+        "world_pos": [
+          -0.260006,
+          -0.05571,
+          0.89
+        ],
+        "world_quat": [
+          0.866025,
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "parent": "pegboard"
+      },
+      "pegboard_storage": {
+        "kind": "body",
+        "world_pos": [
+          -0.260006,
+          -0.05571,
+          0.89
+        ],
+        "world_quat": [
+          0.866025,
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "Shelf and divider clearances are illustrative; an alternate end grip may perform the same chore."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.369683,
+          -0.470556,
+          0.924726
+        ],
+        "quat": [
+          0.503522,
+          -0.496458,
+          -0.503509,
+          -0.496462
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.369683,
+          -0.470556,
+          1.024726
+        ],
+        "quat": [
+          0.503522,
+          -0.496458,
+          -0.503509,
+          -0.496462
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.28,
+          1.17
+        ],
+        "quat": [
+          0.90630779,
+          -0.42261826,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.38,
+        "phase": "reorient",
+        "pos": [
+          -0.34,
+          -0.2,
+          1.1166
+        ],
+        "quat": [
+          0.84549714,
+          -0.1874422,
+          0.10821981,
+          -0.488148
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.315,
+          -0.165,
+          1.1066
+        ],
+        "quat": [
+          0.8660254,
+          -0.0,
+          -0.0,
+          -0.5
+        ]
+      },
+      {
+        "t": 0.66,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.14,
+          1.0846
+        ],
+        "quat": [
+          0.8660254,
+          -0.0,
+          -0.0,
+          -0.5
+        ]
+      },
+      {
+        "t": 0.78,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.14,
+          1.0666
+        ],
+        "quat": [
+          0.8660254,
+          -0.0,
+          -0.0,
+          -0.5
+        ]
+      },
+      {
+        "t": 0.88,
+        "phase": "completion",
+        "pos": [
+          -0.27,
+          -0.14,
+          1.0666
+        ],
+        "quat": [
+          0.8660254,
+          -0.0,
+          -0.0,
+          -0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.27,
+          -0.14,
+          1.0666
+        ],
+        "quat": [
+          0.8660254,
+          -0.0,
+          -0.0,
+          -0.5
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.3,
+        -0.21,
+        1.12
+      ],
+      "distance": 0.7,
+      "azimuth": 120,
+      "elevation": -20
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "32d1f5771201667f8b46777123d5f1fafc5c8a012e7c92878e3b4a4b7ae75d39",
+    "poster.jpg": "7adef54ea94f9dd0353bea12d4f85bcb4dbbfd30beb8948fc3e28106cb9ebd42",
+    "storyboard.jpg": "3b350d8bc5edfdaf4262d1bb9ae0f6da6d6a7f5ffc5a583d45d0eb9284bb167b"
+  }
+}

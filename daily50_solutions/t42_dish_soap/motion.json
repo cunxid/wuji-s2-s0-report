@@ -1,0 +1,749 @@
+{
+  "task": "t42_dish_soap",
+  "version": 7,
+  "scene_version": 7,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "a86d8678a7860ce7df3c41d5a181119ab223c7e4aa96887d3519fc2a6383eea4",
+  "source": {
+    "source_clip": "c007",
+    "source_npz": "trajectories/c007.npz",
+    "source_sha256": "b8237799a2a6c43affc3a85370bfb84f9d2b81e4eaf7a7c8fbaff2d5000a647f",
+    "source_frames": [
+      1334,
+      1335,
+      1337,
+      1338,
+      1339,
+      1340,
+      1342,
+      1343,
+      1344,
+      1345,
+      1347,
+      1348,
+      1349,
+      1350,
+      1352,
+      1353,
+      1354,
+      1356,
+      1357,
+      1358,
+      1359,
+      1361,
+      1362,
+      1363,
+      1364,
+      1366,
+      1367,
+      1368,
+      1369,
+      1371,
+      1372,
+      1373,
+      1375,
+      1376,
+      1377,
+      1378,
+      1380,
+      1381,
+      1382,
+      1383,
+      1385,
+      1386,
+      1387,
+      1388,
+      1390,
+      1391,
+      1392,
+      1394,
+      1395,
+      1396,
+      1397,
+      1399,
+      1400,
+      1401,
+      1402,
+      1404,
+      1405,
+      1406,
+      1407,
+      1409,
+      1410,
+      1411,
+      1413,
+      1414,
+      1415,
+      1416,
+      1418,
+      1419,
+      1420,
+      1421,
+      1423,
+      1424,
+      1425,
+      1426,
+      1428,
+      1429
+    ],
+    "source_asset": "local_mocap/cyl40x200z50_local_mocap",
+    "task_asset": "local_mocap/elliptic_frustum_local_mocap",
+    "exact_geometry": false
+  },
+  "storyboard": {
+    "task": "t42_dish_soap",
+    "title": "Squeeze soap onto the sheltered sponge",
+    "object_body": "bottle",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the bottle upright so its actual outlet stays above the liquid."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the narrow upper end downward within the grip."
+      },
+      {
+        "name": "action",
+        "caption": "Bring that outlet under the overhang and squeeze a visible dose onto the sponge."
+      },
+      {
+        "name": "completion",
+        "caption": "Stop squeezing, turn upright and set the bottle safely back on the counter."
+      }
+    ],
+    "inhand_change": "Invert and tilt the bottle within the fingers so the actual narrow +z outlet points toward the sponge.",
+    "visible_goal": "Soap blobs land on the sponge and the bottle finishes upright.",
+    "anchors": [
+      {
+        "name": "bottle",
+        "kind": "body",
+        "world_pos": [
+          -0.36,
+          -0.38,
+          0.99
+        ]
+      },
+      {
+        "name": "bottle_top",
+        "kind": "site",
+        "world_pos": [
+          -0.36,
+          -0.38,
+          1.09
+        ]
+      },
+      {
+        "name": "sponge_top",
+        "kind": "site",
+        "world_pos": [
+          -0.335,
+          -0.19,
+          0.919911
+        ]
+      },
+      {
+        "name": "sponge_overhang",
+        "kind": "body",
+        "world_pos": [
+          -0.335,
+          -0.19,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The painted cap is on the opposite end from the functional outlet: the animation deliberately pours from bottle_top. The bottle/shelf sweep and squeeze contacts are not validated."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t42_dish_soap/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.38,
+          0.99
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.38,
+          1.1
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.38,
+          1.1
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.38,
+          1.1
+        ],
+        "held": true
+      },
+      {
+        "t": 0.51,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.31,
+          1.05
+        ],
+        "quat": [
+          0.608761429,
+          -0.79335334,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.2473576,
+          1.0219152
+        ],
+        "quat": [
+          0.3007058,
+          -0.953716951,
+          -0.0,
+          -0.0
+        ],
+        "bodies": {
+          "blob_0": {
+            "pos": [
+              -0.3395,
+              -0.1945,
+              0.94
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_1": {
+            "pos": [
+              -0.3365,
+              -0.1945,
+              0.9349999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_2": {
+            "pos": [
+              -0.3335,
+              -0.1945,
+              0.9299999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_3": {
+            "pos": [
+              -0.3305,
+              -0.1945,
+              0.9249999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_4": {
+            "pos": [
+              -0.3395,
+              -0.1915,
+              0.94
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_5": {
+            "pos": [
+              -0.3365,
+              -0.1915,
+              0.9349999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_6": {
+            "pos": [
+              -0.3335,
+              -0.1915,
+              0.9299999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_7": {
+            "pos": [
+              -0.3305,
+              -0.1915,
+              0.9249999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_8": {
+            "pos": [
+              -0.3395,
+              -0.1885,
+              0.94
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_9": {
+            "pos": [
+              -0.3365,
+              -0.1885,
+              0.9349999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_10": {
+            "pos": [
+              -0.3335,
+              -0.1885,
+              0.9299999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_11": {
+            "pos": [
+              -0.3305,
+              -0.1885,
+              0.9249999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_12": {
+            "pos": [
+              -0.3395,
+              -0.1855,
+              0.94
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_13": {
+            "pos": [
+              -0.3365,
+              -0.1855,
+              0.9349999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_14": {
+            "pos": [
+              -0.3335,
+              -0.1855,
+              0.9299999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_15": {
+            "pos": [
+              -0.3305,
+              -0.1855,
+              0.9249999999999999
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.2473576,
+          1.0219152
+        ],
+        "quat": [
+          0.3007058,
+          -0.953716951,
+          -0.0,
+          -0.0
+        ],
+        "bodies": {
+          "blob_0": {
+            "pos": [
+              -0.3425,
+              -0.199,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_1": {
+            "pos": [
+              -0.3375,
+              -0.199,
+              0.9214
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_2": {
+            "pos": [
+              -0.3325,
+              -0.199,
+              0.9218000000000001
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_3": {
+            "pos": [
+              -0.3275,
+              -0.199,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_4": {
+            "pos": [
+              -0.3425,
+              -0.193,
+              0.9214
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_5": {
+            "pos": [
+              -0.3375,
+              -0.193,
+              0.9218000000000001
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_6": {
+            "pos": [
+              -0.3325,
+              -0.193,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_7": {
+            "pos": [
+              -0.3275,
+              -0.193,
+              0.9214
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_8": {
+            "pos": [
+              -0.3425,
+              -0.187,
+              0.9218000000000001
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_9": {
+            "pos": [
+              -0.3375,
+              -0.187,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_10": {
+            "pos": [
+              -0.3325,
+              -0.187,
+              0.9214
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_11": {
+            "pos": [
+              -0.3275,
+              -0.187,
+              0.9218000000000001
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_12": {
+            "pos": [
+              -0.3425,
+              -0.181,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_13": {
+            "pos": [
+              -0.3375,
+              -0.181,
+              0.9214
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_14": {
+            "pos": [
+              -0.3325,
+              -0.181,
+              0.9218000000000001
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "blob_15": {
+            "pos": [
+              -0.3275,
+              -0.181,
+              0.921
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.87,
+        "phase": "action",
+        "pos": [
+          -0.36,
+          -0.38,
+          1.1
+        ],
+        "quat": [
+          0.953716951,
+          -0.3007058,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.95,
+        "phase": "completion",
+        "pos": [
+          -0.36,
+          -0.38,
+          1.1
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.36,
+          -0.38,
+          0.99
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "72d5aee9023bf8d2e8a21b4811160f53dfa6013c77aafbc03bf89006be35b078",
+    "poster.jpg": "1afe792ec8125b8fb5f0af47690a16150f2c0338d58e4deac3c55a23a28d43b3",
+    "storyboard.jpg": "a500b6872a57028c0f0e189f57b0a4b7b49833150839ecd32d00a62c997dc2b0"
+  }
+}

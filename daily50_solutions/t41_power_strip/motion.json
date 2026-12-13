@@ -1,0 +1,423 @@
+{
+  "task": "t41_power_strip",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "d1f5aa404f0f63c5abd090169f0b913ccf0a1663f9cecf1f722e52db7d7f8bcf",
+  "source": {
+    "source_clip": "c060",
+    "source_npz": "trajectories/c060.npz",
+    "source_sha256": "989bda9147b3db937988eca443969c895262ff0af3359763dc9242dc3393f2a7",
+    "source_frames": [
+      870,
+      873,
+      875,
+      878,
+      880,
+      883,
+      886,
+      888,
+      891,
+      893,
+      896,
+      899,
+      901,
+      904,
+      906,
+      909,
+      912,
+      914,
+      917,
+      919,
+      922,
+      925,
+      927,
+      930,
+      932,
+      935,
+      938,
+      940,
+      943,
+      945,
+      948,
+      951,
+      953,
+      956,
+      958,
+      961,
+      964,
+      966,
+      969,
+      971,
+      974,
+      977,
+      979,
+      982,
+      984,
+      987,
+      990,
+      992,
+      995,
+      997,
+      1000,
+      1003,
+      1005,
+      1008,
+      1010,
+      1013,
+      1016,
+      1018,
+      1021,
+      1023,
+      1026,
+      1029,
+      1031,
+      1034,
+      1036,
+      1039,
+      1042,
+      1044,
+      1047,
+      1049,
+      1052,
+      1055,
+      1057,
+      1060,
+      1062,
+      1065
+    ],
+    "source_asset": "local_mocap/ell50x30_local_mocap",
+    "task_asset": "local_mocap/ell50x30_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t41_power_strip",
+    "title": "Turn, reconnect and switch on the power strip",
+    "object_body": "power_strip",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the face-down strip slightly within the cable cradle."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll it face-up without a large sweep of the short cable routes."
+      },
+      {
+        "name": "action",
+        "caption": "Return its sockets to the existing connector seats, seat the connections, and press its exposed switch."
+      },
+      {
+        "name": "completion",
+        "caption": "The desk lamp lights while the strip remains in its cradle."
+      }
+    ],
+    "inhand_change": "Roll 180 degrees about the strip’s long axis to expose the sockets and real switch.",
+    "visible_goal": "Both original cable/plug connections are visibly seated and the desk lamp lights.",
+    "anchors": [
+      {
+        "name": "power_strip",
+        "kind": "body",
+        "world_pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ]
+      },
+      {
+        "name": "power_strip_switch",
+        "kind": "site",
+        "world_pos": [
+          -0.3922313,
+          -0.26108,
+          0.890283
+        ]
+      },
+      {
+        "name": "power_strip_socket3",
+        "kind": "site",
+        "world_pos": [
+          -0.3487947,
+          -0.1417391,
+          0.890283
+        ]
+      },
+      {
+        "name": "lamp_plug_seat",
+        "kind": "site",
+        "world_pos": [
+          -0.348795,
+          -0.141739,
+          0.920283
+        ]
+      },
+      {
+        "name": "desk_lamp",
+        "kind": "body",
+        "world_pos": [
+          -0.24,
+          0.07,
+          0.89
+        ]
+      },
+      {
+        "name": "cable_cradle",
+        "kind": "body",
+        "world_pos": [
+          -0.37,
+          -0.2,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Cable geometry is visible dressing with limited slack; this illustration does not solve cable dynamics or verify the return-to-seat tolerance."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t41_power_strip/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ],
+        "quat": [
+          0.122788035,
+          -0.122788035,
+          -0.6963642,
+          0.6963642
+        ],
+        "held": false,
+        "rgba": {
+          "lamp_plug": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "lamp_plug_boot": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "lamp_cord_rise": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strip_sleeve": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strip_cord_rise": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.94
+        ],
+        "quat": [
+          0.122788035,
+          -0.122788035,
+          -0.6963642,
+          0.6963642
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.94
+        ],
+        "quat": [
+          0.122788035,
+          -0.122788035,
+          -0.6963642,
+          0.6963642
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.94
+        ],
+        "held": true
+      },
+      {
+        "t": 0.51,
+        "phase": "action",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.938
+        ],
+        "quat": [
+          -0.6963642,
+          -0.6963642,
+          0.122788035,
+          0.122788035
+        ]
+      },
+      {
+        "t": 0.63,
+        "phase": "action",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ],
+        "quat": [
+          -0.6963642,
+          -0.6963642,
+          0.122788035,
+          0.122788035
+        ],
+        "rgba": {
+          "lamp_plug": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "lamp_plug_boot": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "lamp_cord_rise": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strip_sleeve": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strip_cord_rise": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ],
+        "quat": [
+          -0.6963642,
+          -0.6963642,
+          0.122788035,
+          0.122788035
+        ],
+        "emission": {
+          "d50_t41_lamp_glow": 1,
+          "d50_ell50x30_body": 0.012
+        },
+        "lights": {
+          "lamp_light": true
+        }
+      },
+      {
+        "t": 0.88,
+        "phase": "action",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ],
+        "quat": [
+          -0.6963642,
+          -0.6963642,
+          0.122788035,
+          0.122788035
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.37,
+          -0.2,
+          0.905283
+        ],
+        "quat": [
+          -0.6963642,
+          -0.6963642,
+          0.122788035,
+          0.122788035
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.36,
+        -0.17,
+        0.94
+      ],
+      "distance": 1,
+      "azimuth": 0,
+      "elevation": -1
+    },
+    "detail_camera": {
+      "lookat": [
+        -0.37,
+        -0.2,
+        0.932
+      ],
+      "distance": 0.43,
+      "azimuth": 0,
+      "elevation": -3
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "f5ea41cc4f3112d192be818b3108fe356e6d01ec170f4b5bd78ca365d1074af8",
+    "poster.jpg": "9d9903d4e8cda72550f4b3642993e5311e39271b084306643989325f99a65d18",
+    "storyboard.jpg": "57bca0f5db4a108faac6220b2ffc37d12db4d3d150b1f2da1ff4ed5b41ba6eaa"
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "task": "t07_battery_cover",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "5272f6b9180f1e31c430020542bbe591e3443baade1ac0cf54ba45ede83ccd18",
+  "source": {
+    "source_clip": "c081",
+    "source_npz": "trajectories/c081.npz",
+    "source_sha256": "000beab352ca0df2070060fb790eea6b7d4920c11e83a9e78afc62262a4595ae",
+    "source_frames": [
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838
+    ],
+    "source_asset": "local_mocap/screw_local_mocap",
+    "task_asset": "local_mocap/screw_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t07_battery_cover",
+    "title": "Unscrew and open the battery cover",
+    "object_body": "screwdriver",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the screwdriver beside the raised toy-car repair cradle."
+      },
+      {
+        "name": "reorient",
+        "caption": "Align the blade with the captive screw without moving the car."
+      },
+      {
+        "name": "action",
+        "caption": "Roll the handle between the fingers for three unscrewing revolutions; the captive screw backs out."
+      },
+      {
+        "name": "completion",
+        "caption": "Withdraw the tool, then swing the released cover open to expose the battery compartment."
+      }
+    ],
+    "inhand_change": "Three complete axial revolutions through finger gait, with the tip kept at the screw while the palm stays approximately steady.",
+    "visible_goal": "The captive screw backs out 3 mm and the battery cover opens on its hinge.",
+    "anchors": {
+      "screwdriver": {
+        "kind": "body",
+        "world_pos": [
+          -0.302856,
+          -0.352947,
+          0.947434
+        ],
+        "world_quat": [
+          -0.304961,
+          0.617361,
+          0.403352,
+          0.602636
+        ],
+        "parent": null
+      },
+      "latch_recess": {
+        "kind": "site",
+        "world_pos": [
+          -0.190116,
+          -0.157316,
+          1.024
+        ],
+        "body": "cover_latch",
+        "attributes": {
+          "name": "latch_recess",
+          "pos": "0 0 0.014",
+          "quat": "0.359384 0 0 0.93319",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4"
+        }
+      },
+      "latch_turn": {
+        "kind": "joint",
+        "world_pos": [
+          -0.183116,
+          -0.145192,
+          1.024
+        ],
+        "body": "cover_latch",
+        "attributes": {
+          "name": "latch_turn",
+          "type": "hinge",
+          "axis": "0 0 1",
+          "range": "0 18.8496",
+          "frictionloss": "0.01",
+          "damping": "0.01",
+          "armature": "0.0005",
+          "solreffriction": "0.005 1",
+          "solimpfriction": "0.999 0.999 0.001 0.5 2",
+          "solreflimit": "0.005 1",
+          "solimplimit": "0.95 0.99 0.001 0.5 2"
+        }
+      },
+      "latch_feed": {
+        "kind": "joint",
+        "world_pos": [
+          -0.183116,
+          -0.145192,
+          1.024
+        ],
+        "body": "cover_latch",
+        "attributes": {
+          "name": "latch_feed",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.003",
+          "damping": "5",
+          "armature": "0.01",
+          "solreflimit": "0.004 1"
+        }
+      },
+      "cover_hinge": {
+        "kind": "joint",
+        "world_pos": [
+          -0.237345,
+          -0.12312,
+          1.024
+        ],
+        "body": "battery_cover",
+        "attributes": {
+          "name": "cover_hinge",
+          "type": "hinge",
+          "axis": "-1 0 0",
+          "range": "0 1.45",
+          "stiffness": "0.05",
+          "springref": "1.25",
+          "damping": "0.01",
+          "armature": "0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001 0.5 2"
+        }
+      },
+      "battery_cover": {
+        "kind": "body",
+        "world_pos": [
+          -0.237345,
+          -0.12312,
+          1.024
+        ],
+        "world_quat": [
+          0.612372,
+          0.353553,
+          -0.612372,
+          0.353553
+        ],
+        "parent": "toy_car"
+      },
+      "repair_cradle": {
+        "kind": "body",
+        "world_pos": [
+          -0.168704,
+          -0.08423,
+          0.925
+        ],
+        "world_quat": [
+          0.866025,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The cover opening is animated after thread withdrawal; the cover spring is not used to supply screw rotation."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Successive 120-degree quaternion samples preserve all three visible revolutions. Joint travel is authored thread work, not a solved contact trajectory."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.302856,
+          -0.352947,
+          0.947434
+        ],
+        "quat": [
+          -0.304961,
+          0.617361,
+          0.403352,
+          0.602636
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.302856,
+          -0.352947,
+          1.047434
+        ],
+        "quat": [
+          -0.304961,
+          0.617361,
+          0.403352,
+          0.602636
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.3008582,
+          -0.3272015,
+          1.0697481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ]
+      },
+      {
+        "t": 0.34,
+        "phase": "reorient",
+        "pos": [
+          -0.2758582,
+          -0.3022015,
+          1.0397481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "action",
+        "pos": [
+          -0.2608582,
+          -0.2772015,
+          1.0247481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ],
+        "joints": {
+          "latch_turn": 0.0,
+          "latch_feed": 0.0
+        }
+      },
+      {
+        "t": 0.45,
+        "phase": "action",
+        "pos": [
+          -0.2598689,
+          -0.2781576,
+          1.0224812
+        ],
+        "quat": [
+          0.35355339,
+          -0.61237244,
+          -0.35355339,
+          -0.61237244
+        ],
+        "joints": {
+          "latch_turn": 2.0943951023931953,
+          "latch_feed": 0.0003333333333333333
+        }
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.2589134,
+          -0.2790942,
+          1.0247706
+        ],
+        "quat": [
+          -0.35355339,
+          -0.0,
+          -0.70710678,
+          -0.61237244
+        ],
+        "joints": {
+          "latch_turn": 4.1887902047863905,
+          "latch_feed": 0.0006666666666666666
+        }
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.2613582,
+          -0.2780675,
+          1.0247481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          -0.0
+        ],
+        "joints": {
+          "latch_turn": 6.283185307179586,
+          "latch_feed": 0.001
+        }
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.2603689,
+          -0.2790236,
+          1.0224812
+        ],
+        "quat": [
+          -0.35355339,
+          0.61237244,
+          0.35355339,
+          0.61237244
+        ],
+        "joints": {
+          "latch_turn": 8.377580409572781,
+          "latch_feed": 0.0013333333333333333
+        }
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.2594134,
+          -0.2799602,
+          1.0247706
+        ],
+        "quat": [
+          0.35355339,
+          0.0,
+          0.70710678,
+          0.61237244
+        ],
+        "joints": {
+          "latch_turn": 10.471975511965978,
+          "latch_feed": 0.0016666666666666666
+        }
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.2618582,
+          -0.2789336,
+          1.0247481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ],
+        "joints": {
+          "latch_turn": 12.566370614359172,
+          "latch_feed": 0.002
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.2608689,
+          -0.2798896,
+          1.0224812
+        ],
+        "quat": [
+          0.35355339,
+          -0.61237244,
+          -0.35355339,
+          -0.61237244
+        ],
+        "joints": {
+          "latch_turn": 14.660765716752367,
+          "latch_feed": 0.0023333333333333335
+        }
+      },
+      {
+        "t": 0.8,
+        "phase": "action",
+        "pos": [
+          -0.2599134,
+          -0.2808262,
+          1.0247706
+        ],
+        "quat": [
+          -0.35355339,
+          -0.0,
+          -0.70710678,
+          -0.61237244
+        ],
+        "joints": {
+          "latch_turn": 16.755160819145562,
+          "latch_feed": 0.0026666666666666666
+        }
+      },
+      {
+        "t": 0.85,
+        "phase": "action",
+        "pos": [
+          -0.2623582,
+          -0.2797996,
+          1.0247481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          -0.0
+        ],
+        "joints": {
+          "latch_turn": 18.84955592153876,
+          "latch_feed": 0.003
+        }
+      },
+      {
+        "t": 0.92,
+        "phase": "completion",
+        "pos": [
+          -0.3173582,
+          -0.3747996,
+          1.0597481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          -0.0
+        ],
+        "joints": {
+          "cover_hinge": 1.25
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.3423582,
+          -0.4147996,
+          1.0747481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          -0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "9079d8658392d8fe9170954e242df2620ece7829d6aa706160821e0f82c78c18",
+    "poster.jpg": "b73904425830a9a53a867680cc14c894c9c4e870953e47b733e3da0b2ac96e39",
+    "storyboard.jpg": "0cc86f0f08a8dffc6b85032b1ac38d59911d9605da8b859778b05eb11a399161"
+  }
+}

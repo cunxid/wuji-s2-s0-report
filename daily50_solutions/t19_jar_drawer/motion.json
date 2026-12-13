@@ -1,0 +1,444 @@
+{
+  "task": "t19_jar_drawer",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "03c9d1d3fdfa3f79d1f85bb06926931eff1be46029ea385422406c25d9d0452d",
+  "source": {
+    "source_clip": "c045",
+    "source_npz": "trajectories/c045.npz",
+    "source_sha256": "532f36a120cd29ceaebc038d9338c1323b4547b177df3045de396f56a372ec10",
+    "source_frames": [
+      1281,
+      1284,
+      1286,
+      1289,
+      1292,
+      1294,
+      1297,
+      1299,
+      1302,
+      1305,
+      1307,
+      1310,
+      1313,
+      1315,
+      1318,
+      1320,
+      1323,
+      1326,
+      1328,
+      1331,
+      1334,
+      1336,
+      1339,
+      1341,
+      1344,
+      1347,
+      1349,
+      1352,
+      1355,
+      1357,
+      1360,
+      1362,
+      1365,
+      1368,
+      1370,
+      1373,
+      1376,
+      1378,
+      1381,
+      1383,
+      1386,
+      1389,
+      1391,
+      1394,
+      1397,
+      1399,
+      1402,
+      1404,
+      1407,
+      1410,
+      1412,
+      1415,
+      1418,
+      1420,
+      1423,
+      1425,
+      1428,
+      1431,
+      1433,
+      1436,
+      1439,
+      1441,
+      1444,
+      1446,
+      1449,
+      1452,
+      1454,
+      1457,
+      1460,
+      1462,
+      1465,
+      1467,
+      1470,
+      1473,
+      1475,
+      1478
+    ],
+    "source_asset": "local_mocap/cyl50h7_local_mocap",
+    "task_asset": "local_mocap/cyl50_local_mocap",
+    "exact_geometry": false
+  },
+  "storyboard": {
+    "task": "t19_jar_drawer",
+    "title": "Put away the cream jar and close the drawer",
+    "object_body": "jar",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the cream jar from the cloth."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll the jar upright into a side pinch before the dresser counter lip."
+      },
+      {
+        "name": "action",
+        "caption": "Slide it into the open drawer beneath the counter and set it on the drawer floor."
+      },
+      {
+        "name": "completion",
+        "caption": "Release the jar, move the hand to the drawer front and push the drawer closed with the jar inside."
+      }
+    ],
+    "inhand_change": "Side-lying pickup becomes an upright side pinch with the palm kept outside the low counter.",
+    "visible_goal": "The jar rests inside the original drawer and moves with it as the drawer shuts.",
+    "anchors": {
+      "jar": {
+        "kind": "body",
+        "world_pos": [
+          -0.4,
+          -0.42,
+          0.927149
+        ],
+        "world_quat": [
+          -0.686489,
+          0.692486,
+          -0.157696,
+          -0.155976
+        ],
+        "parent": null
+      },
+      "chest_drawer0_inside": {
+        "kind": "site",
+        "world_pos": [
+          -0.34,
+          -0.192,
+          0.912
+        ],
+        "body": "chest_drawer0",
+        "attributes": {
+          "name": "chest_drawer0_inside",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0 0 0.008"
+        }
+      },
+      "chest_drawer0_handle": {
+        "kind": "site",
+        "world_pos": [
+          -0.34,
+          -0.315,
+          0.941
+        ],
+        "body": "chest_drawer0",
+        "attributes": {
+          "name": "chest_drawer0_handle",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0.123 0 0.037"
+        }
+      },
+      "chest_drawer0_slide": {
+        "kind": "joint",
+        "world_pos": [
+          -0.34,
+          -0.192,
+          0.904
+        ],
+        "body": "chest_drawer0",
+        "attributes": {
+          "name": "chest_drawer0_slide",
+          "type": "slide",
+          "axis": "1 0 0",
+          "range": "0 0.15",
+          "damping": "12",
+          "frictionloss": "2",
+          "armature": "0.2",
+          "solreflimit": "0.005 1",
+          "solimplimit": "0.95 0.99 0.001",
+          "ref": "0.135",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001"
+        }
+      },
+      "dresser_counter": {
+        "kind": "body",
+        "world_pos": [
+          -0.34,
+          -0.13,
+          0.89
+        ],
+        "world_quat": [
+          0.707107,
+          0.0,
+          0.0,
+          0.707107
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The final jar-to-drawer movement is kinematic. A separate push follows release; the same hand is not shown holding the jar while closing."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Hand should visit chest_drawer0_handle for the closure beat after jar release; auto-retreat alone does not depict that secondary action."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.42,
+          0.927149
+        ],
+        "quat": [
+          -0.686489,
+          0.692486,
+          -0.157696,
+          -0.155976
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.42,
+          1.017149
+        ],
+        "quat": [
+          -0.686489,
+          0.692486,
+          -0.157696,
+          -0.155976
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.35,
+          1.01
+        ],
+        "quat": [
+          0.92387953,
+          -0.38268343,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.34,
+          -0.31,
+          0.98
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.34,
+          -0.262,
+          0.9452
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.68,
+        "phase": "action",
+        "pos": [
+          -0.34,
+          -0.192,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.76,
+        "phase": "action",
+        "pos": [
+          -0.34,
+          -0.192,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "hand_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.82,
+        "phase": "completion",
+        "pos": [
+          -0.34,
+          -0.192,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "hand_offset": [
+          -0.07462882,
+          -0.22001762,
+          0.02707231
+        ]
+      },
+      {
+        "t": 0.88,
+        "phase": "completion",
+        "pos": [
+          -0.34,
+          -0.122,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "chest_drawer0_slide": 0.065
+        },
+        "hand_offset": [
+          -0.07462882,
+          -0.11001762,
+          -0.02092769
+        ]
+      },
+      {
+        "t": 0.96,
+        "phase": "completion",
+        "pos": [
+          -0.34,
+          -0.057,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "chest_drawer0_slide": 0
+        },
+        "hand_offset": [
+          -0.07462882,
+          -0.04501762,
+          -0.02092769
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.34,
+          -0.057,
+          0.9332
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "chest_drawer0_slide": 0
+        },
+        "hand_offset": [
+          -0.07462882,
+          -0.14001762,
+          0.09907231
+        ]
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.35,
+        -0.24,
+        0.965
+      ],
+      "distance": 0.6,
+      "azimuth": 90,
+      "elevation": -20
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "8a370d00afd9114003c2f76f94a0f1027b93107d675d44cc815a5e88101b7d73",
+    "poster.jpg": "0de5cc26f972a8282cc74168db6d5878bb0210dcf77ad2f65fa3952ec91ed027",
+    "storyboard.jpg": "11f7e67445b80b1e5625d0a511237f40a86d6b747e58297b142477b1820e0efa"
+  }
+}

@@ -1,0 +1,637 @@
+{
+  "task": "t34_crush_crackers",
+  "version": 6,
+  "scene_version": 6,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "4d0440da6280fe44ccdba05f40d76bcea37848b3020d8faeb12fb8ad9e20885f",
+  "source": {
+    "source_clip": "c004",
+    "source_npz": "trajectories/c004.npz",
+    "source_sha256": "2222acb80ec2318d96796c02e87157f589afdd55fe71d2f092c85ce9c8f71149",
+    "source_frames": [
+      1747,
+      1748,
+      1749,
+      1750,
+      1751,
+      1752,
+      1753,
+      1754,
+      1755,
+      1756,
+      1757,
+      1758,
+      1759,
+      1760,
+      1761,
+      1762,
+      1763,
+      1764,
+      1765,
+      1766,
+      1767,
+      1768,
+      1769,
+      1770,
+      1771,
+      1772,
+      1773,
+      1774,
+      1775,
+      1776,
+      1777,
+      1778,
+      1779,
+      1780,
+      1781,
+      1782,
+      1783,
+      1784,
+      1785,
+      1786,
+      1787,
+      1788,
+      1789,
+      1790,
+      1791,
+      1792,
+      1793,
+      1794,
+      1795,
+      1796,
+      1797,
+      1798
+    ],
+    "source_asset": "local_mocap/cyl35x200z50_local_mocap",
+    "task_asset": "local_mocap/cyl35x200z50_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t34_crush_crackers",
+    "title": "Roll and crush all three cracker pads",
+    "object_body": "pin",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the handleless rolling pin above the bag."
+      },
+      {
+        "name": "reorient",
+        "caption": "Orient its long axis across the cracker pads and let the fingers reposition around it."
+      },
+      {
+        "name": "action",
+        "caption": "Make two loaded rolling passes across all three pads while the pin turns under a steady palm."
+      },
+      {
+        "name": "completion",
+        "caption": "Lift the pin to reveal flattened pads and crumbs inside the bag."
+      }
+    ],
+    "inhand_change": "Let the cylinder rotate within the hand during both translated rolling passes; reverse the roll on the return.",
+    "visible_goal": "All three pads lower and whole crackers change to visible crumbs.",
+    "anchors": [
+      {
+        "name": "pin",
+        "kind": "body",
+        "world_pos": [
+          -0.36,
+          -0.41,
+          0.9128
+        ]
+      },
+      {
+        "name": "board",
+        "kind": "body",
+        "world_pos": [
+          -0.335,
+          -0.15,
+          0.89
+        ]
+      },
+      {
+        "name": "bag",
+        "kind": "body",
+        "world_pos": [
+          -0.335,
+          -0.15,
+          0.92
+        ]
+      },
+      {
+        "name": "zone_1",
+        "kind": "body",
+        "world_pos": [
+          -0.367,
+          -0.15,
+          0.932
+        ]
+      },
+      {
+        "name": "zone_2",
+        "kind": "body",
+        "world_pos": [
+          -0.335,
+          -0.15,
+          0.932
+        ]
+      },
+      {
+        "name": "zone_3",
+        "kind": "body",
+        "world_pos": [
+          -0.303,
+          -0.15,
+          0.932
+        ]
+      },
+      {
+        "name": "zone_1_slide",
+        "kind": "joint",
+        "axis": "0 0 1",
+        "range": "-0.006 0"
+      }
+    ],
+    "uncertainties": [
+      "The rolling/crush state is authored and not driven by contact force. The two 96 mm passes illustrate the intended work, not measured rolling or a successful hand grasp."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t34_crush_crackers/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.41,
+          0.9128
+        ],
+        "quat": [
+          0.706642259,
+          0.706642259,
+          -0.025626509,
+          0.025626509
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.36,
+          -0.41,
+          1.06
+        ],
+        "quat": [
+          0.706642259,
+          0.706642259,
+          -0.025626509,
+          0.025626509
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.41,
+          1.06
+        ],
+        "quat": [
+          0.706642259,
+          0.706642259,
+          -0.025626509,
+          0.025626509
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.41,
+          1.06
+        ],
+        "held": true
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          -0.383,
+          -0.2,
+          0.985
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.383,
+          -0.2,
+          0.9495
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.64,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.2,
+          0.9495
+        ],
+        "quat": [
+          0.14004225,
+          -0.14004225,
+          0.693100403,
+          0.693100403
+        ],
+        "joints": {
+          "zone_1_slide": -0.003,
+          "zone_2_slide": -0.003,
+          "zone_3_slide": -0.003
+        },
+        "rgba": {}
+      },
+      {
+        "t": 0.73,
+        "phase": "action",
+        "pos": [
+          -0.287,
+          -0.2,
+          0.9495
+        ],
+        "quat": [
+          -0.651636144,
+          0.651636144,
+          0.274536583,
+          0.274536583
+        ],
+        "joints": {
+          "zone_1_slide": -0.003,
+          "zone_2_slide": -0.003,
+          "zone_3_slide": -0.003
+        },
+        "rgba": {}
+      },
+      {
+        "t": 0.81,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.2,
+          0.9435
+        ],
+        "quat": [
+          0.14004225,
+          -0.14004225,
+          0.693100403,
+          0.693100403
+        ],
+        "joints": {
+          "zone_1_slide": -0.006,
+          "zone_2_slide": -0.006,
+          "zone_3_slide": -0.006
+        },
+        "rgba": {
+          "zone_1_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_1_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_1_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.89,
+        "phase": "action",
+        "pos": [
+          -0.383,
+          -0.2,
+          0.9435
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "zone_1_slide": -0.006,
+          "zone_2_slide": -0.006,
+          "zone_3_slide": -0.006
+        },
+        "rgba": {
+          "zone_1_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_1_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_1_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_1_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_2_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_2_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_whole_1": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_2": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_3": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_whole_4": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "zone_3_crumb_baked": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_crumb_broken": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "zone_3_crumb_shards": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.95,
+        "phase": "completion",
+        "pos": [
+          -0.383,
+          -0.2,
+          1.035
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.32,
+          1.06
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "af1d2110e97dab79b54985e7a6dc92bde749f5e1677e2acea88de44582a31bb4",
+    "poster.jpg": "19d561f7bc4f8bc4d431a6efbf0d46877d592f035f0397829e1f1b47b465e5b7",
+    "storyboard.jpg": "38f0e782f7648432b8fe0221a1816cc5a91bfaf3b598d4ef5c3f5b3583511dd4"
+  }
+}

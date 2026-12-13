@@ -1,0 +1,334 @@
+{
+  "task": "t49_weigh_orange",
+  "version": 2,
+  "scene_version": 2,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "2a2135d96ba9f0a5a327339f5f52343dc21478862846dcabbdc78f9199beeaa5",
+  "source": {
+    "source_clip": "c216",
+    "source_npz": "trajectories/c216.npz",
+    "source_sha256": "73e72d3dc2e6e83eef01bcd9002d9394b8f49116ede7183d7c7aac81051df114",
+    "source_frames": [
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      592,
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "source_asset": "local_mocap/sphere70_local_mocap",
+    "task_asset": "local_mocap/sphere70_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t49_weigh_orange",
+    "title": "Place the orange on the scale",
+    "object_body": "orange",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the orange from its dish."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the orange in the fingers while carrying it to the scale."
+      },
+      {
+        "name": "action",
+        "caption": "Lower it into the scale pan and release all hand support."
+      },
+      {
+        "name": "completion",
+        "caption": "The pan lowers and the dial settles to show that the orange is being weighed."
+      }
+    ],
+    "inhand_change": "An optional gentle sphere roll between the fingers; it changes the grasp but not the weighing geometry.",
+    "visible_goal": "The orange rests in the pan without hand support, with visible platform and dial movement.",
+    "anchors": [
+      {
+        "name": "orange",
+        "kind": "body",
+        "world_pos": [
+          -0.4,
+          -0.4,
+          0.9292
+        ]
+      },
+      {
+        "name": "scale_pan_floor",
+        "kind": "site",
+        "world_pos": [
+          -0.27,
+          -0.2,
+          1.042
+        ]
+      },
+      {
+        "name": "scale_platform_slide",
+        "kind": "joint",
+        "axis": "0 0 1",
+        "range": "-0.0215 0.0001"
+      },
+      {
+        "name": "scale_needle_hinge",
+        "kind": "joint",
+        "axis": "-0.966382 -0 -0.257111",
+        "range": null
+      }
+    ],
+    "uncertainties": [
+      "Weak natural-turn fit: a smooth sphere has no orientation-specific weighing solution. The dial deflection is illustrative and is not a calibrated numeric weight measurement."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t49_weigh_orange/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.4,
+          0.9292
+        ],
+        "quat": [
+          0.748162784,
+          0.525973836,
+          0.40447988,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.4,
+          -0.4,
+          1.11
+        ],
+        "quat": [
+          0.748162784,
+          0.525973836,
+          0.40447988,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.4,
+          1.11
+        ],
+        "quat": [
+          0.748162784,
+          0.525973836,
+          0.40447988,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.4,
+          1.11
+        ],
+        "held": true
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.2,
+          1.132
+        ],
+        "quat": [
+          0.445688037,
+          0.455506704,
+          0.724371243,
+          0.262986918
+        ]
+      },
+      {
+        "t": 0.66,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.2,
+          1.077
+        ],
+        "quat": [
+          0.445688037,
+          0.455506704,
+          0.724371243,
+          0.262986918
+        ]
+      },
+      {
+        "t": 0.76,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.2,
+          1.077
+        ],
+        "quat": [
+          0.445688037,
+          0.455506704,
+          0.724371243,
+          0.262986918
+        ],
+        "held": false
+      },
+      {
+        "t": 0.87,
+        "phase": "action",
+        "pos": [
+          -0.27,
+          -0.2,
+          1.07
+        ],
+        "quat": [
+          0.445688037,
+          0.455506704,
+          0.724371243,
+          0.262986918
+        ],
+        "joints": {
+          "scale_platform_slide": -0.007,
+          "scale_needle_hinge": 0.65
+        },
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.27,
+          -0.2,
+          1.07
+        ],
+        "quat": [
+          0.445688037,
+          0.455506704,
+          0.724371243,
+          0.262986918
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.29,
+        -0.26,
+        1.015
+      ],
+      "distance": 0.68,
+      "azimuth": 150,
+      "elevation": -16
+    },
+    "detail_camera": {
+      "lookat": [
+        -0.22921,
+        -0.22355,
+        0.952
+      ],
+      "distance": 0.32,
+      "azimuth": 150,
+      "elevation": -15
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "6314e00644e62d91150ab2bd66610b0e83c5daeed1b9c571e9d98aabedfb8e2c",
+    "poster.jpg": "199859083841d247a3acaa6eef240d31df0a75c72a0ecaef518390747e2c57a7",
+    "storyboard.jpg": "a50613cb459f69c47e74123e05979bd2a896cece49ed9d6adc59777e4f52d52d"
+  }
+}

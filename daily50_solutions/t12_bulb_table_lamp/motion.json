@@ -1,0 +1,520 @@
+{
+  "task": "t12_bulb_table_lamp",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "a7682e3058ae85d6e6e3a3f22916e2c68996dd534b54fa32d22c33373f032f31",
+  "source": {
+    "source_clip": "c112",
+    "source_npz": "trajectories/c112.npz",
+    "source_sha256": "05ae084fa7c95911d29016a18ee90ec26eb397534e8363fbf9455b09bf2ebd15",
+    "source_frames": [
+      689,
+      690,
+      692,
+      693,
+      695,
+      696,
+      698,
+      699,
+      701,
+      702,
+      704,
+      705,
+      706,
+      708,
+      709,
+      711,
+      712,
+      714,
+      715,
+      717,
+      718,
+      720,
+      721,
+      722,
+      724,
+      725,
+      727,
+      728,
+      730,
+      731,
+      733,
+      734,
+      736,
+      737,
+      738,
+      740,
+      741,
+      743,
+      744,
+      746,
+      747,
+      749,
+      750,
+      751,
+      753,
+      754,
+      756,
+      757,
+      759,
+      760,
+      762,
+      763,
+      765,
+      766,
+      767,
+      769,
+      770,
+      772,
+      773,
+      775,
+      776,
+      778,
+      779,
+      781,
+      782,
+      783,
+      785,
+      786,
+      788,
+      789,
+      791,
+      792,
+      794,
+      795,
+      797,
+      798
+    ],
+    "source_asset": "local_mocap/dengpao_local_mocap",
+    "task_asset": "local_mocap/dengpao_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t12_bulb_table_lamp",
+    "title": "Screw a bulb into the table lamp",
+    "object_body": "bulb",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the loose bulb by the globe."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the cap downward inside the hand and centre it over the table-lamp socket."
+      },
+      {
+        "name": "action",
+        "caption": "Finger-gait the bulb through three turns as the cap descends along the thread."
+      },
+      {
+        "name": "completion",
+        "caption": "Open the fingers and withdraw; the mounted bulb remains lit."
+      }
+    ],
+    "inhand_change": "Reorient the globe so its cap meets the socket, then rotate the bulb three complete turns within the fingers while the socket supports the cap.",
+    "visible_goal": "The cap advances into the original socket, the bulb lights, and it stays mounted after the fingers open.",
+    "anchors": {
+      "bulb": {
+        "kind": "body",
+        "world_pos": [
+          -0.37,
+          -0.51,
+          0.9304
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "bulb_cap_tip": {
+        "kind": "site",
+        "world_pos": [
+          -0.37,
+          -0.51,
+          0.9804
+        ],
+        "body": "bulb",
+        "attributes": {
+          "name": "bulb_cap_tip",
+          "pos": "0 0 0.05",
+          "quat": "0 1 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "lamp_socket": {
+        "kind": "site",
+        "world_pos": [
+          -0.32,
+          -0.2,
+          0.992887
+        ],
+        "body": "lamp",
+        "attributes": {
+          "name": "lamp_socket",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0 0 0.102887"
+        }
+      },
+      "lamp_turn": {
+        "kind": "joint",
+        "world_pos": [
+          -0.32,
+          -0.2,
+          0.992887
+        ],
+        "body": "lamp_carriage",
+        "attributes": {
+          "name": "lamp_turn",
+          "type": "hinge",
+          "axis": "0 0 -1",
+          "range": "-0.4363323 18.84956",
+          "frictionloss": "0.05",
+          "damping": "0.002",
+          "armature": "0.0005",
+          "solreffriction": "0.005 1",
+          "solimpfriction": "0.999 0.999 0.001 0.5 2",
+          "solreflimit": "0.005 1",
+          "solimplimit": "0.95 0.99 0.001 0.5 2"
+        }
+      },
+      "lamp_feed": {
+        "kind": "joint",
+        "world_pos": [
+          -0.32,
+          -0.2,
+          0.992887
+        ],
+        "body": "lamp_carriage",
+        "attributes": {
+          "name": "lamp_feed",
+          "type": "slide",
+          "axis": "0 0 -1",
+          "armature": "0.002",
+          "damping": "0.2"
+        }
+      }
+    },
+    "uncertainties": [
+      "Loaded finger gait, thread capture and nearby fixture clearance are not validated; the lit state is an authored visual outcome."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Three revolutions are sampled in 120-degree steps. Bulb emission and the existing fixture light are turned on only at full illustrated seating."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.51,
+          0.9304
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.37,
+          -0.51,
+          1.0104
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.32,
+          -0.26,
+          1.077887
+        ],
+        "quat": [
+          0.0,
+          0.97629601,
+          0.0,
+          0.21643961
+        ]
+      },
+      {
+        "t": 0.34,
+        "phase": "reorient",
+        "pos": [
+          -0.32,
+          -0.22,
+          1.057887
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.042887
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 0.0,
+          "lamp_feed": 0.0
+        }
+      },
+      {
+        "t": 0.45,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0416773
+        ],
+        "quat": [
+          0.0,
+          0.5,
+          -0.8660254,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 2.0943951023931953,
+          "lamp_feed": 0.0012096666666666668
+        }
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0404677
+        ],
+        "quat": [
+          -0.0,
+          -0.5,
+          -0.8660254,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 4.1887902047863905,
+          "lamp_feed": 0.0024193333333333337
+        }
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.039258
+        ],
+        "quat": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 6.283185307179586,
+          "lamp_feed": 0.0036290000000000003
+        }
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0380483
+        ],
+        "quat": [
+          -0.0,
+          -0.5,
+          0.8660254,
+          -0.0
+        ],
+        "joints": {
+          "lamp_turn": 8.377580409572781,
+          "lamp_feed": 0.004838666666666667
+        }
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0368387
+        ],
+        "quat": [
+          0.0,
+          0.5,
+          0.8660254,
+          -0.0
+        ],
+        "joints": {
+          "lamp_turn": 10.471975511965978,
+          "lamp_feed": 0.0060483333333333335
+        }
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.035629
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "joints": {
+          "lamp_turn": 12.566370614359172,
+          "lamp_feed": 0.0072580000000000006
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0344193
+        ],
+        "quat": [
+          0.0,
+          0.5,
+          -0.8660254,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 14.660765716752367,
+          "lamp_feed": 0.008467666666666667
+        }
+      },
+      {
+        "t": 0.8,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.0332097
+        ],
+        "quat": [
+          -0.0,
+          -0.5,
+          -0.8660254,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 16.755160819145562,
+          "lamp_feed": 0.009677333333333335
+        }
+      },
+      {
+        "t": 0.85,
+        "phase": "action",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.032
+        ],
+        "quat": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "joints": {
+          "lamp_turn": 18.84955592153876,
+          "lamp_feed": 0.010887
+        },
+        "emission": {
+          "d50_dengpao_opal": 1.0
+        },
+        "lights": {
+          "lamp_light": true
+        }
+      },
+      {
+        "t": 0.92,
+        "phase": "completion",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.032
+        ],
+        "quat": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.32,
+          -0.2,
+          1.032
+        ],
+        "quat": [
+          -0.0,
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "held": false
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "0919fe5d1a2dd915d378f0acc57190685198052034e8e2d2619b3dff16dfab0e",
+    "poster.jpg": "0b6bb49c3b7a0e57e7a618d990e2a1077b36192ba79be0344bcee5b73e34f886",
+    "storyboard.jpg": "c2aeeadf6bcbdb93dea29fc62634de84d0df708e46a125d6acc550d8ca36b0dd"
+  }
+}

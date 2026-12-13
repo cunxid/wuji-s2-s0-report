@@ -1,0 +1,1482 @@
+{
+  "task": "t11_spray_mirror",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "f5684c6a48bfbedb18e9d40a015557bfbe135b9df40848bde09e2804e87eca6f",
+  "source": {
+    "source_clip": "c074",
+    "source_npz": "trajectories/c073.npz",
+    "source_sha256": "38e77eb5c435635e94e65b3bea6bca5ca1ce47f93b5fc16b3d9ce62916172f9c",
+    "source_frames": [
+      227,
+      229,
+      232,
+      234,
+      236,
+      239,
+      241,
+      243,
+      246,
+      248,
+      250,
+      253,
+      255,
+      258,
+      260,
+      262,
+      265,
+      267,
+      269,
+      272,
+      274,
+      276,
+      279,
+      281,
+      283,
+      286,
+      288,
+      290,
+      293,
+      295,
+      297,
+      300,
+      302,
+      304,
+      307,
+      309,
+      311,
+      314,
+      316,
+      319,
+      321,
+      323,
+      326,
+      328,
+      330,
+      333,
+      335,
+      337,
+      340,
+      342,
+      344,
+      347,
+      349,
+      351,
+      354,
+      356,
+      358,
+      361,
+      363,
+      365,
+      368,
+      370,
+      372,
+      375,
+      377,
+      380,
+      382,
+      384,
+      387,
+      389,
+      391,
+      394,
+      396,
+      398,
+      401,
+      403
+    ],
+    "source_asset": "local_mocap/SprayBottle",
+    "task_asset": "local_mocap/SprayBottle",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t11_spray_mirror",
+    "title": "Spray cleaner across the mirror",
+    "object_body": "spray_bottle",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the cleaner bottle from its rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the nozzle toward the mirror inside the fingers."
+      },
+      {
+        "name": "action",
+        "caption": "Squeeze and sweep over the upper and lower glass, changing pitch while maintaining trigger access."
+      },
+      {
+        "name": "completion",
+        "caption": "Show droplets on the mirror and return the bottle upright."
+      }
+    ],
+    "inhand_change": "Rotate the bottle relative to the palm to bring the nozzle from its away-facing pickup heading toward the target; adjust pitch while retaining trigger access.",
+    "visible_goal": "Visible spray droplets reach the original target; the bottle returns upright with the hand clear.",
+    "anchors": {
+      "spray_bottle": {
+        "kind": "body",
+        "world_pos": [
+          -0.44,
+          0.2,
+          1.0405
+        ],
+        "world_quat": [
+          -0.608761,
+          0.0,
+          0.0,
+          0.793353
+        ],
+        "parent": null
+      },
+      "spray_bottle_nozzle": {
+        "kind": "site",
+        "world_pos": [
+          -0.454235,
+          0.146874,
+          1.1625
+        ],
+        "body": "spray_bottle",
+        "attributes": {
+          "name": "spray_bottle_nozzle",
+          "pos": "0.055 0 0.122",
+          "quat": "0 0.707107 0 0.707107",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "spray_bottle_trigger": {
+        "kind": "site",
+        "world_pos": [
+          -0.448541,
+          0.168124,
+          1.1375
+        ],
+        "body": "spray_bottle",
+        "attributes": {
+          "name": "spray_bottle_trigger",
+          "pos": "0.033 0 0.097",
+          "type": "box",
+          "size": "0.002 0.0095 0.0105",
+          "rgba": "1 0.6 0 0",
+          "group": "4"
+        }
+      },
+      "mirror_glass": {
+        "kind": "body",
+        "world_pos": [
+          -0.340707,
+          0.533244,
+          1.17317
+        ],
+        "world_quat": [
+          0.737277,
+          0.67559,
+          0.0,
+          0.0
+        ],
+        "parent": "mirror_panel"
+      },
+      "mirror_q_ul": {
+        "kind": "site",
+        "world_pos": [
+          -0.415707,
+          0.54196,
+          1.272789
+        ],
+        "body": "mirror_glass",
+        "attributes": {
+          "name": "mirror_q_ul",
+          "pos": "-0.075 0.1 0",
+          "type": "box",
+          "size": "0.075 0.1 0.006",
+          "rgba": "0 1 0 0",
+          "group": "4"
+        }
+      },
+      "mirror_q_ur": {
+        "kind": "site",
+        "world_pos": [
+          -0.265707,
+          0.54196,
+          1.272789
+        ],
+        "body": "mirror_glass",
+        "attributes": {
+          "name": "mirror_q_ur",
+          "pos": "0.075 0.1 0",
+          "type": "box",
+          "size": "0.075 0.1 0.006",
+          "rgba": "0 1 0 0",
+          "group": "4"
+        }
+      },
+      "mirror_q_ll": {
+        "kind": "site",
+        "world_pos": [
+          -0.415707,
+          0.524528,
+          1.073551
+        ],
+        "body": "mirror_glass",
+        "attributes": {
+          "name": "mirror_q_ll",
+          "pos": "-0.075 -0.1 0",
+          "type": "box",
+          "size": "0.075 0.1 0.006",
+          "rgba": "0 1 0 0",
+          "group": "4"
+        }
+      },
+      "mirror_q_lr": {
+        "kind": "site",
+        "world_pos": [
+          -0.265707,
+          0.524528,
+          1.073551
+        ],
+        "body": "mirror_glass",
+        "attributes": {
+          "name": "mirror_q_lr",
+          "pos": "0.075 -0.1 0",
+          "type": "box",
+          "size": "0.075 0.1 0.006",
+          "rgba": "0 1 0 0",
+          "group": "4"
+        }
+      }
+    },
+    "uncertainties": [
+      "Weak natural-turn fit: broad mirror coverage does not establish that in-hand rotation is necessary or faster. This is the original spraying chore."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "The spray bottle is one rigid authored body; trigger squeeze is represented by finger motion and visible droplets, not a nonexistent trigger joint."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.44,
+          0.2,
+          1.0405
+        ],
+        "quat": [
+          -0.608761,
+          0.0,
+          0.0,
+          0.793353
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.44,
+          0.2,
+          1.0955
+        ],
+        "quat": [
+          -0.608761,
+          0.0,
+          0.0,
+          0.793353
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.425,
+          0.215,
+          1.1205
+        ],
+        "quat": [
+          0.3007058,
+          0.0,
+          0.0,
+          0.95371695
+        ]
+      },
+      {
+        "t": 0.38,
+        "phase": "reorient",
+        "pos": [
+          -0.405,
+          0.235,
+          1.1205
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ]
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.415707,
+          0.4135271,
+          1.1420198
+        ],
+        "quat": [
+          0.70323318,
+          0.07391279,
+          -0.07391279,
+          0.70323318
+        ],
+        "bodies": {
+          "spray_drop_0": {
+            "pos": [
+              -0.421707,
+              0.48196,
+              1.268789
+            ]
+          },
+          "spray_drop_1": {
+            "pos": [
+              -0.417707,
+              0.48196,
+              1.272789
+            ]
+          },
+          "spray_drop_2": {
+            "pos": [
+              -0.413707,
+              0.49696,
+              1.276789
+            ]
+          },
+          "spray_drop_3": {
+            "pos": [
+              -0.409707,
+              0.49696,
+              1.268789
+            ]
+          },
+          "spray_drop_4": {
+            "pos": [
+              -0.421707,
+              0.51196,
+              1.272789
+            ]
+          },
+          "spray_drop_5": {
+            "pos": [
+              -0.417707,
+              0.51196,
+              1.276789
+            ]
+          },
+          "spray_drop_6": {
+            "pos": [
+              -0.413707,
+              0.52696,
+              1.268789
+            ]
+          },
+          "spray_drop_7": {
+            "pos": [
+              -0.409707,
+              0.52696,
+              1.272789
+            ]
+          }
+        },
+        "rgba": {
+          "spray_drop_0_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_1_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_2_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_3_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_4_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_5_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_6_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_7_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ]
+        }
+      },
+      {
+        "t": 0.59,
+        "phase": "action",
+        "pos": [
+          -0.265707,
+          0.4135271,
+          1.1420198
+        ],
+        "quat": [
+          0.70323318,
+          0.07391279,
+          -0.07391279,
+          0.70323318
+        ],
+        "bodies": {
+          "spray_drop_8": {
+            "pos": [
+              -0.27170700000000003,
+              0.48196,
+              1.268789
+            ]
+          },
+          "spray_drop_9": {
+            "pos": [
+              -0.26770700000000003,
+              0.48196,
+              1.272789
+            ]
+          },
+          "spray_drop_10": {
+            "pos": [
+              -0.263707,
+              0.49696,
+              1.276789
+            ]
+          },
+          "spray_drop_11": {
+            "pos": [
+              -0.259707,
+              0.49696,
+              1.268789
+            ]
+          },
+          "spray_drop_12": {
+            "pos": [
+              -0.27170700000000003,
+              0.51196,
+              1.272789
+            ]
+          },
+          "spray_drop_13": {
+            "pos": [
+              -0.26770700000000003,
+              0.51196,
+              1.276789
+            ]
+          },
+          "spray_drop_14": {
+            "pos": [
+              -0.263707,
+              0.52696,
+              1.268789
+            ]
+          },
+          "spray_drop_15": {
+            "pos": [
+              -0.259707,
+              0.52696,
+              1.272789
+            ]
+          }
+        },
+        "rgba": {
+          "spray_drop_8_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_9_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_10_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_11_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_12_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_13_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_14_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_15_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ]
+        }
+      },
+      {
+        "t": 0.68,
+        "phase": "action",
+        "pos": [
+          -0.415707,
+          0.3453647,
+          0.9656521
+        ],
+        "quat": [
+          0.70323318,
+          -0.07391279,
+          0.07391279,
+          0.70323318
+        ],
+        "bodies": {
+          "spray_drop_16": {
+            "pos": [
+              -0.421707,
+              0.464528,
+              1.069551
+            ]
+          },
+          "spray_drop_17": {
+            "pos": [
+              -0.417707,
+              0.464528,
+              1.073551
+            ]
+          },
+          "spray_drop_18": {
+            "pos": [
+              -0.413707,
+              0.479528,
+              1.077551
+            ]
+          },
+          "spray_drop_19": {
+            "pos": [
+              -0.409707,
+              0.479528,
+              1.069551
+            ]
+          },
+          "spray_drop_20": {
+            "pos": [
+              -0.421707,
+              0.49452799999999997,
+              1.073551
+            ]
+          },
+          "spray_drop_21": {
+            "pos": [
+              -0.417707,
+              0.49452799999999997,
+              1.077551
+            ]
+          },
+          "spray_drop_22": {
+            "pos": [
+              -0.413707,
+              0.509528,
+              1.069551
+            ]
+          },
+          "spray_drop_23": {
+            "pos": [
+              -0.409707,
+              0.509528,
+              1.073551
+            ]
+          }
+        },
+        "rgba": {
+          "spray_drop_16_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_17_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_18_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_19_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_20_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_21_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_22_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_23_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ]
+        }
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.265707,
+          0.3453647,
+          0.9656521
+        ],
+        "quat": [
+          0.70323318,
+          -0.07391279,
+          0.07391279,
+          0.70323318
+        ],
+        "bodies": {
+          "spray_drop_24": {
+            "pos": [
+              -0.27170700000000003,
+              0.464528,
+              1.069551
+            ]
+          },
+          "spray_drop_25": {
+            "pos": [
+              -0.26770700000000003,
+              0.464528,
+              1.073551
+            ]
+          },
+          "spray_drop_26": {
+            "pos": [
+              -0.263707,
+              0.479528,
+              1.077551
+            ]
+          },
+          "spray_drop_27": {
+            "pos": [
+              -0.259707,
+              0.479528,
+              1.069551
+            ]
+          },
+          "spray_drop_28": {
+            "pos": [
+              -0.27170700000000003,
+              0.49452799999999997,
+              1.073551
+            ]
+          },
+          "spray_drop_29": {
+            "pos": [
+              -0.26770700000000003,
+              0.49452799999999997,
+              1.077551
+            ]
+          },
+          "spray_drop_30": {
+            "pos": [
+              -0.263707,
+              0.509528,
+              1.069551
+            ]
+          },
+          "spray_drop_31": {
+            "pos": [
+              -0.259707,
+              0.509528,
+              1.073551
+            ]
+          }
+        },
+        "rgba": {
+          "spray_drop_24_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_25_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_26_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_27_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_28_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_29_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_30_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ],
+          "spray_drop_31_mist": [
+            0.7,
+            0.9,
+            1,
+            0.65
+          ]
+        }
+      },
+      {
+        "t": 0.89,
+        "phase": "completion",
+        "pos": [
+          -0.44,
+          0.2,
+          1.1105
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ],
+        "bodies": {
+          "spray_drop_0": {
+            "pos": [
+              -0.421707,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_1": {
+            "pos": [
+              -0.417707,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_2": {
+            "pos": [
+              -0.413707,
+              0.53996,
+              1.276789
+            ]
+          },
+          "spray_drop_3": {
+            "pos": [
+              -0.409707,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_4": {
+            "pos": [
+              -0.421707,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_5": {
+            "pos": [
+              -0.417707,
+              0.53996,
+              1.276789
+            ]
+          },
+          "spray_drop_6": {
+            "pos": [
+              -0.413707,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_7": {
+            "pos": [
+              -0.409707,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_8": {
+            "pos": [
+              -0.27170700000000003,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_9": {
+            "pos": [
+              -0.26770700000000003,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_10": {
+            "pos": [
+              -0.263707,
+              0.53996,
+              1.276789
+            ]
+          },
+          "spray_drop_11": {
+            "pos": [
+              -0.259707,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_12": {
+            "pos": [
+              -0.27170700000000003,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_13": {
+            "pos": [
+              -0.26770700000000003,
+              0.53996,
+              1.276789
+            ]
+          },
+          "spray_drop_14": {
+            "pos": [
+              -0.263707,
+              0.53996,
+              1.268789
+            ]
+          },
+          "spray_drop_15": {
+            "pos": [
+              -0.259707,
+              0.53996,
+              1.272789
+            ]
+          },
+          "spray_drop_16": {
+            "pos": [
+              -0.421707,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_17": {
+            "pos": [
+              -0.417707,
+              0.522528,
+              1.073551
+            ]
+          },
+          "spray_drop_18": {
+            "pos": [
+              -0.413707,
+              0.522528,
+              1.077551
+            ]
+          },
+          "spray_drop_19": {
+            "pos": [
+              -0.409707,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_20": {
+            "pos": [
+              -0.421707,
+              0.522528,
+              1.073551
+            ]
+          },
+          "spray_drop_21": {
+            "pos": [
+              -0.417707,
+              0.522528,
+              1.077551
+            ]
+          },
+          "spray_drop_22": {
+            "pos": [
+              -0.413707,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_23": {
+            "pos": [
+              -0.409707,
+              0.522528,
+              1.073551
+            ]
+          },
+          "spray_drop_24": {
+            "pos": [
+              -0.27170700000000003,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_25": {
+            "pos": [
+              -0.26770700000000003,
+              0.522528,
+              1.073551
+            ]
+          },
+          "spray_drop_26": {
+            "pos": [
+              -0.263707,
+              0.522528,
+              1.077551
+            ]
+          },
+          "spray_drop_27": {
+            "pos": [
+              -0.259707,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_28": {
+            "pos": [
+              -0.27170700000000003,
+              0.522528,
+              1.073551
+            ]
+          },
+          "spray_drop_29": {
+            "pos": [
+              -0.26770700000000003,
+              0.522528,
+              1.077551
+            ]
+          },
+          "spray_drop_30": {
+            "pos": [
+              -0.263707,
+              0.522528,
+              1.069551
+            ]
+          },
+          "spray_drop_31": {
+            "pos": [
+              -0.259707,
+              0.522528,
+              1.073551
+            ]
+          }
+        },
+        "rgba": {
+          "spray_drop_0_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_1_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_2_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_3_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_4_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_5_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_6_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_7_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_8_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_9_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_10_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_11_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_12_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_13_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_14_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_15_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_16_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_17_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_18_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_19_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_20_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_21_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_22_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_23_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_24_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_25_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_26_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_27_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_28_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_29_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_30_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_31_mist": [
+            0.7,
+            0.9,
+            1,
+            0
+          ],
+          "spray_drop_0_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_1_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_2_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_3_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_4_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_5_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_6_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_7_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_8_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_9_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_10_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_11_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_12_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_13_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_14_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_15_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_16_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_17_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_18_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_19_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_20_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_21_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_22_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_23_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_24_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_25_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_26_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_27_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_28_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_29_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_30_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ],
+          "spray_drop_31_film": [
+            0.5,
+            0.8,
+            1,
+            0.6
+          ]
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.44,
+          0.2,
+          1.0405
+        ],
+        "quat": [
+          0.70710678,
+          0.0,
+          0.0,
+          0.70710678
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.37,
+        0.38,
+        1.14
+      ],
+      "distance": 0.72,
+      "azimuth": 90,
+      "elevation": -18
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "183edf94e596c0767e50c1c5bed01becb437029322076a1871a6ac82d457d755",
+    "poster.jpg": "4c6b1668deeddba9e3f605e1a7c3d4ecf6fe1ac6197be6409438e5c7855006a2",
+    "storyboard.jpg": "f36b36761c5d5bb9dd3e428ae9d2b5636c5fd4707d554bd7ab3cdbe9f6a67f84"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "task": "t20_sink_plug",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "fe0c406c8262cf3358d499e0c2674f05c34a1e9e448cb9a681e5132e2fe02328",
+  "source": {
+    "source_clip": "c088",
+    "source_npz": "trajectories/c088.npz",
+    "source_sha256": "17333c359118c93914cfa68ac916e75284d0748f0d310392267459c655c7ec87",
+    "source_frames": [
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834
+    ],
+    "source_asset": "local_mocap/cyl60_local_mocap",
+    "task_asset": "local_mocap/cyl60_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t20_sink_plug",
+    "title": "Seat the sink plug and retain water",
+    "object_body": "plug",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the plug from its separate dish."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the plug flat within the fingers while keeping the wrist in front of the drying shelf."
+      },
+      {
+        "name": "action",
+        "caption": "Carry the plug beneath the shelf and centre it in the waste seat."
+      },
+      {
+        "name": "completion",
+        "caption": "Release the seated plug; show the basin water level building rather than draining away."
+      }
+    ],
+    "inhand_change": "The side-lying plug becomes flat for seating; no purposeless axial spinning is included.",
+    "visible_goal": "The plug covers the original drain and visible water accumulates in the basin.",
+    "anchors": {
+      "plug": {
+        "kind": "body",
+        "world_pos": [
+          -0.375,
+          -0.425,
+          0.9383
+        ],
+        "world_quat": [
+          -0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "plug_bottom": {
+        "kind": "site",
+        "world_pos": [
+          -0.375,
+          -0.4462,
+          0.9383
+        ],
+        "body": "plug",
+        "attributes": {
+          "name": "plug_bottom",
+          "pos": "0 0 -0.0212",
+          "quat": "0 1 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "basin_seat": {
+        "kind": "site",
+        "world_pos": [
+          -0.4,
+          -0.17,
+          0.9412
+        ],
+        "body": "basin",
+        "attributes": {
+          "name": "basin_seat",
+          "pos": "0 0 0.0512",
+          "size": "0.004",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "basin_pool_zone": {
+        "kind": "site",
+        "world_pos": [
+          -0.4,
+          -0.17,
+          0.923
+        ],
+        "body": "basin",
+        "attributes": {
+          "name": "basin_pool_zone",
+          "pos": "0 0 0.033",
+          "size": "0.004",
+          "rgba": "0 0 1 0",
+          "group": "4"
+        }
+      },
+      "sink_drying_shelf": {
+        "kind": "body",
+        "world_pos": [
+          -0.4,
+          -0.17,
+          0.89
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The round plug is yaw-symmetric. This is an illustrative tilt-to-seat strategy, not evidence of a required axial turn."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.375,
+          -0.425,
+          0.9383
+        ],
+        "quat": [
+          -0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.375,
+          -0.425,
+          1.0083
+        ],
+        "quat": [
+          -0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.34,
+          1.02
+        ],
+        "quat": [
+          0.92387953,
+          -0.38268343,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.28,
+          0.99
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.56,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.21,
+          0.975
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.17,
+          0.9412
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.79,
+        "phase": "action",
+        "pos": [
+          -0.4,
+          -0.17,
+          0.9412
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.88,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.17,
+          0.9412
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "rgba": {
+          "water_level_2": [
+            0.72,
+            0.86,
+            0.95,
+            0.7
+          ]
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.17,
+          0.9412
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "rgba": {
+          "water_level_2": [
+            0.72,
+            0.86,
+            0.95,
+            0
+          ],
+          "water_level_4": [
+            0.72,
+            0.86,
+            0.95,
+            0.7
+          ]
+        }
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "22656c331913c46144c73a731ba734521b76864409569194ffcb6c2f6134f23a",
+    "poster.jpg": "8afd68716a12fe569a28c5ab96c96b86321c2a744b32eeebb85c03f74669334e",
+    "storyboard.jpg": "3669de46a8b1957751a974afe94b486fcdb090c6f5a03bb8fed883f937b5b0e9"
+  }
+}

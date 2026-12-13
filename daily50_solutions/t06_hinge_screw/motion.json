@@ -1,0 +1,490 @@
+{
+  "task": "t06_hinge_screw",
+  "version": 10,
+  "scene_version": 10,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "d5aff5d6e8821a8f264e98e6129a8a778691816f845f75e5fa214871ccb102eb",
+  "source": {
+    "source_clip": "c081",
+    "source_npz": "trajectories/c081.npz",
+    "source_sha256": "000beab352ca0df2070060fb790eea6b7d4920c11e83a9e78afc62262a4595ae",
+    "source_frames": [
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838
+    ],
+    "source_asset": "local_mocap/screw_local_mocap",
+    "task_asset": "local_mocap/screw_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t06_hinge_screw",
+    "title": "Seat the hinge screw through three turns",
+    "object_body": "screwdriver",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the screwdriver from its separate rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it within the hand to align the blade with the hinge screw recess."
+      },
+      {
+        "name": "action",
+        "caption": "Keep the blade engaged and walk the fingers around the handle for three full turns as the screw advances."
+      },
+      {
+        "name": "completion",
+        "caption": "Withdraw the blade and show the screw seated flush in the hinge."
+      }
+    ],
+    "inhand_change": "Three complete axial revolutions through finger gait, with the tip kept at the screw while the palm stays approximately steady.",
+    "visible_goal": "The hinge screw visibly turns three revolutions and advances 3 mm before the tool withdraws.",
+    "anchors": {
+      "screwdriver": {
+        "kind": "body",
+        "world_pos": [
+          -0.301271,
+          -0.353602,
+          0.947065
+        ],
+        "world_quat": [
+          -0.320549,
+          0.628388,
+          0.390003,
+          0.59184
+        ],
+        "parent": null
+      },
+      "screwdriver_tip": {
+        "kind": "site",
+        "world_pos": [
+          -0.232558,
+          -0.233094,
+          0.935497
+        ],
+        "body": "screwdriver",
+        "attributes": {
+          "name": "screwdriver_tip",
+          "pos": "0.00151875 -1.30154e-05 0.139195",
+          "quat": "0.0045275 -0.993676 0.112136 0.00351175",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "hinge_screw_recess": {
+        "kind": "site",
+        "world_pos": [
+          -0.191,
+          -0.159432,
+          1.0185
+        ],
+        "body": "hinge_screw_screw",
+        "attributes": {
+          "name": "hinge_screw_recess",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0 0 0.0103"
+        }
+      },
+      "hinge_screw_turn": {
+        "kind": "joint",
+        "world_pos": [
+          -0.18585,
+          -0.150512,
+          1.0185
+        ],
+        "body": "hinge_screw_screw",
+        "attributes": {
+          "name": "hinge_screw_turn",
+          "type": "hinge",
+          "axis": "0 0 -1",
+          "range": "-1.570796 18.84956",
+          "frictionloss": "0.01",
+          "damping": "0.005",
+          "armature": "0.001",
+          "solreffriction": "0.005 1",
+          "solimpfriction": "0.999 0.999 0.001 0.5 2",
+          "solreflimit": "0.005 1",
+          "solimplimit": "0.95 0.99 0.001 0.5 2"
+        }
+      },
+      "hinge_screw_feed": {
+        "kind": "joint",
+        "world_pos": [
+          -0.18585,
+          -0.150512,
+          1.0185
+        ],
+        "body": "hinge_screw_screw",
+        "attributes": {
+          "name": "hinge_screw_feed",
+          "type": "slide",
+          "axis": "0 0 -1",
+          "armature": "0.002",
+          "damping": "0.2",
+          "range": "-0.0003 0.00305",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.9999 0.9999 0.001 0.5 2"
+        }
+      }
+    },
+    "uncertainties": [
+      "The finger gait, preload and loaded retention are not validated; fixed-grasp resets remain a legitimate alternative."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Successive 120-degree quaternion samples preserve all three visible revolutions. Joint travel is authored thread work, not a solved contact trajectory."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.301271,
+          -0.353602,
+          0.947065
+        ],
+        "quat": [
+          -0.320549,
+          0.628388,
+          0.390003,
+          0.59184
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.301271,
+          -0.353602,
+          1.047065
+        ],
+        "quat": [
+          -0.320549,
+          0.628388,
+          0.390003,
+          0.59184
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.3017422,
+          -0.3293175,
+          1.0642481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ]
+      },
+      {
+        "t": 0.34,
+        "phase": "reorient",
+        "pos": [
+          -0.2767422,
+          -0.3043175,
+          1.0342481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "action",
+        "pos": [
+          -0.2617422,
+          -0.2793175,
+          1.0192481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          0.0
+        ],
+        "joints": {
+          "hinge_screw_turn": 0.0,
+          "hinge_screw_feed": 0.0
+        }
+      },
+      {
+        "t": 0.45,
+        "phase": "action",
+        "pos": [
+          -0.2592974,
+          -0.2803441,
+          1.0192706
+        ],
+        "quat": [
+          0.35355339,
+          0.0,
+          0.70710678,
+          0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 2.0943951023931953,
+          "hinge_screw_feed": 0.0003333333333333333
+        }
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.2602529,
+          -0.2794075,
+          1.0169812
+        ],
+        "quat": [
+          -0.35355339,
+          0.61237244,
+          0.35355339,
+          0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 4.1887902047863905,
+          "hinge_screw_feed": 0.0006666666666666666
+        }
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.2612422,
+          -0.2784515,
+          1.0192481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          0.0
+        ],
+        "joints": {
+          "hinge_screw_turn": 6.283185307179586,
+          "hinge_screw_feed": 0.001
+        }
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.2587974,
+          -0.2794781,
+          1.0192706
+        ],
+        "quat": [
+          -0.35355339,
+          -0.0,
+          -0.70710678,
+          -0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 8.377580409572781,
+          "hinge_screw_feed": 0.0013333333333333333
+        }
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.2597529,
+          -0.2785415,
+          1.0169812
+        ],
+        "quat": [
+          0.35355339,
+          -0.61237244,
+          -0.35355339,
+          -0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 10.471975511965978,
+          "hinge_screw_feed": 0.0016666666666666666
+        }
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.2607422,
+          -0.2775854,
+          1.0192481
+        ],
+        "quat": [
+          0.70710678,
+          -0.61237244,
+          0.35355339,
+          -0.0
+        ],
+        "joints": {
+          "hinge_screw_turn": 12.566370614359172,
+          "hinge_screw_feed": 0.002
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.2582974,
+          -0.2786121,
+          1.0192706
+        ],
+        "quat": [
+          0.35355339,
+          0.0,
+          0.70710678,
+          0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 14.660765716752367,
+          "hinge_screw_feed": 0.0023333333333333335
+        }
+      },
+      {
+        "t": 0.8,
+        "phase": "action",
+        "pos": [
+          -0.2592529,
+          -0.2776755,
+          1.0169812
+        ],
+        "quat": [
+          -0.35355339,
+          0.61237244,
+          0.35355339,
+          0.61237244
+        ],
+        "joints": {
+          "hinge_screw_turn": 16.755160819145562,
+          "hinge_screw_feed": 0.0026666666666666666
+        }
+      },
+      {
+        "t": 0.85,
+        "phase": "action",
+        "pos": [
+          -0.2602422,
+          -0.2767194,
+          1.0192481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          0.0
+        ],
+        "joints": {
+          "hinge_screw_turn": 18.84955592153876,
+          "hinge_screw_feed": 0.003
+        }
+      },
+      {
+        "t": 0.92,
+        "phase": "completion",
+        "pos": [
+          -0.3152422,
+          -0.3717194,
+          1.0542481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.3402422,
+          -0.4117194,
+          1.0692481
+        ],
+        "quat": [
+          -0.70710678,
+          0.61237244,
+          -0.35355339,
+          0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "5e26320c12eaa30b489ac08d1e2408c88affe175799e14d885a08c84b6c55c37",
+    "poster.jpg": "639691d6315e797645d2eee76511a88afcc28f27a0b78ce4c708bc1ceb643551",
+    "storyboard.jpg": "a3a9f57b08d4f268f6a46b982db9bf81adb7a69a6a719b229dc2cc022ba552e6"
+  }
+}

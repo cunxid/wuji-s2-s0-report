@@ -1,0 +1,334 @@
+{
+  "task": "t16_block_tower",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "853cf58dc72800f3d20460eb611aada5e8a0858823b4db7aab7c85ebae78c77d",
+  "source": {
+    "source_clip": "c082",
+    "source_npz": "trajectories/c082.npz",
+    "source_sha256": "59c17da0a5dda8fc4e1bd85b1dcfe9bc99034d52d485ce2fac71294466aa3ff8",
+    "source_frames": [
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686
+    ],
+    "source_asset": "local_mocap/cube42_local_mocap",
+    "task_asset": "local_mocap/cube42_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t16_block_tower",
+    "title": "Add the top block inside the toy cubby",
+    "object_body": "block",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the loose block clear of its box."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the cube within the fingers and shift to a side pinch before the upper shelf."
+      },
+      {
+        "name": "action",
+        "caption": "Slide the block through the open front and lower its bottom face onto the existing two-block tower."
+      },
+      {
+        "name": "completion",
+        "caption": "Open the fingers and withdraw, leaving a three-block tower."
+      }
+    ],
+    "inhand_change": "A visibly tilted pickup becomes an upright, side-pinched cube without setting it down.",
+    "visible_goal": "The loose block rests directly on tower_mid under the cubby shelf, with both lower blocks undisturbed.",
+    "anchors": {
+      "block": {
+        "kind": "body",
+        "world_pos": [
+          -0.39,
+          -0.4,
+          0.9765
+        ],
+        "world_quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "tower_mid_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.28,
+          -0.27,
+          0.9752
+        ],
+        "body": "tower_mid",
+        "attributes": {
+          "name": "tower_mid_top",
+          "pos": "0 0 0.0212",
+          "quat": "1 0 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "tower_base": {
+        "kind": "body",
+        "world_pos": [
+          -0.28,
+          -0.27,
+          0.9114
+        ],
+        "world_quat": [
+          0.996917,
+          0.0,
+          0.0,
+          0.078459
+        ],
+        "parent": null
+      },
+      "tower_mid": {
+        "kind": "body",
+        "world_pos": [
+          -0.28,
+          -0.27,
+          0.954
+        ],
+        "world_quat": [
+          0.99863,
+          0.0,
+          0.0,
+          -0.052336
+        ],
+        "parent": null
+      },
+      "tower_cubby": {
+        "kind": "body",
+        "world_pos": [
+          -0.28,
+          -0.27,
+          0.89
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The cube has equivalent stable faces; the turn is a grasp transition, not a new face-label requirement. Finger clearance is untested."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.39,
+          -0.4,
+          0.9765
+        ],
+        "quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.39,
+          -0.4,
+          1.0315
+        ],
+        "quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.4,
+          -0.37,
+          1.03
+        ],
+        "quat": [
+          0.92387953,
+          0.38268343,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.36,
+          -0.31,
+          1.01
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.335,
+          -0.27,
+          1.003
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.28,
+          -0.27,
+          1.003
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.82,
+        "phase": "action",
+        "pos": [
+          -0.28,
+          -0.27,
+          0.9966
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.9,
+        "phase": "completion",
+        "pos": [
+          -0.28,
+          -0.27,
+          0.9966
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.28,
+          -0.27,
+          0.9966
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "410871d467ea3f2017016fd94cccac268613b530c896047fbdab60b5443c5620",
+    "poster.jpg": "36637b06935da50020f58b65d406e606245810f37df8653f8e60fef0953671bc",
+    "storyboard.jpg": "6495aec5e4a83ed9ec250c3965a436e2790b260adadef15577d8bb5fd5a04133"
+  }
+}

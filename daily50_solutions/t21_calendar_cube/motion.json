@@ -1,0 +1,328 @@
+{
+  "task": "t21_calendar_cube",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "3a7d91b529346797cffc3da089c1368897f0570dd76feb639472945d1043156c",
+  "source": {
+    "source_clip": "c082",
+    "source_npz": "trajectories/c082.npz",
+    "source_sha256": "59c17da0a5dda8fc4e1bd85b1dcfe9bc99034d52d485ce2fac71294466aa3ff8",
+    "source_frames": [
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686
+    ],
+    "source_asset": "local_mocap/cube42_local_mocap",
+    "task_asset": "local_mocap/cube42_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t21_calendar_cube",
+    "title": "Set the calendar cube to an upright 7",
+    "object_body": "cube",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the day cube beside the calendar tray."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it in the fingers until the 7 faces the calendar front with the digit upright."
+      },
+      {
+        "name": "action",
+        "caption": "Keep that orientation and slide the cube beneath the header rail into its pocket."
+      },
+      {
+        "name": "completion",
+        "caption": "Release and reveal an upright 7 at the front of the calendar."
+      }
+    ],
+    "inhand_change": "The local -Z face marked 7 turns toward world azimuth 55 degrees while local +Y becomes up.",
+    "visible_goal": "The original numbered cube sits in the tray with 7 readable and upright.",
+    "anchors": {
+      "cube": {
+        "kind": "body",
+        "world_pos": [
+          -0.444681,
+          -0.039699,
+          0.9117
+        ],
+        "world_quat": [
+          0.627211,
+          0.627211,
+          0.326506,
+          0.326506
+        ],
+        "parent": null
+      },
+      "calendar_tray": {
+        "kind": "body",
+        "world_pos": [
+          -0.33,
+          -0.12,
+          0.89
+        ],
+        "world_quat": [
+          0.300706,
+          0.0,
+          0.0,
+          0.953717
+        ],
+        "parent": null
+      },
+      "tray_slot": {
+        "kind": "site",
+        "world_pos": [
+          -0.33,
+          -0.12,
+          0.9272
+        ],
+        "body": "calendar_tray",
+        "attributes": {
+          "name": "tray_slot",
+          "pos": "0 0 0.0372",
+          "size": "0.003",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "calendar_header": {
+        "kind": "body",
+        "world_pos": [
+          -0.33,
+          -0.12,
+          0.89
+        ],
+        "world_quat": [
+          0.300706,
+          0.0,
+          0.0,
+          0.953717
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The target face orientation follows the authored skin convention; a need or speed advantage for the in-hand turn has not been measured."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.444681,
+          -0.039699,
+          0.9117
+        ],
+        "quat": [
+          0.627211,
+          0.627211,
+          0.326506,
+          0.326506
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.444681,
+          -0.039699,
+          1.0117
+        ],
+        "quat": [
+          0.627211,
+          0.627211,
+          0.326506,
+          0.326506
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.43,
+          -0.06,
+          1.03
+        ],
+        "quat": [
+          0.45451948,
+          0.45451948,
+          0.54167522,
+          0.54167522
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.08,
+          1.01
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.38,
+          -0.095,
+          0.9452
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.12,
+          0.9352
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ]
+      },
+      {
+        "t": 0.82,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.12,
+          0.9272
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ]
+      },
+      {
+        "t": 0.9,
+        "phase": "completion",
+        "pos": [
+          -0.33,
+          -0.12,
+          0.9272
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ],
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.33,
+          -0.12,
+          0.9272
+        ],
+        "quat": [
+          0.67437972,
+          0.67437972,
+          -0.21263111,
+          -0.21263111
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.33,
+        -0.12,
+        0.94
+      ],
+      "distance": 0.46,
+      "azimuth": 235,
+      "elevation": -15
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "7cd0a5b7b105457917597297dcea5d26d9507f380cafcefe384c2357aa071c9c",
+    "poster.jpg": "ccd4d1dd30cca90e2743248a51dcfa14747a2be2624b125621b8711a6ba566fc",
+    "storyboard.jpg": "8d6a10b1a389e19bf44c259953de6b46d2f45cce27554580756859461db24f27"
+  }
+}

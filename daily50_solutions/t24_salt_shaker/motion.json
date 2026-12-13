@@ -1,0 +1,811 @@
+{
+  "task": "t24_salt_shaker",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "d01027bbdd6befa64dd4786ea7a61a9e0acf98beca61acb68eb1ea25f9b627da",
+  "source": {
+    "source_clip": "c045",
+    "source_npz": "trajectories/c045.npz",
+    "source_sha256": "532f36a120cd29ceaebc038d9338c1323b4547b177df3045de396f56a372ec10",
+    "source_frames": [
+      1281,
+      1284,
+      1286,
+      1289,
+      1292,
+      1294,
+      1297,
+      1299,
+      1302,
+      1305,
+      1307,
+      1310,
+      1313,
+      1315,
+      1318,
+      1320,
+      1323,
+      1326,
+      1328,
+      1331,
+      1334,
+      1336,
+      1339,
+      1341,
+      1344,
+      1347,
+      1349,
+      1352,
+      1355,
+      1357,
+      1360,
+      1362,
+      1365,
+      1368,
+      1370,
+      1373,
+      1376,
+      1378,
+      1381,
+      1383,
+      1386,
+      1389,
+      1391,
+      1394,
+      1397,
+      1399,
+      1402,
+      1404,
+      1407,
+      1410,
+      1412,
+      1415,
+      1418,
+      1420,
+      1423,
+      1425,
+      1428,
+      1431,
+      1433,
+      1436,
+      1439,
+      1441,
+      1444,
+      1446,
+      1449,
+      1452,
+      1454,
+      1457,
+      1460,
+      1462,
+      1465,
+      1467,
+      1470,
+      1473,
+      1475,
+      1478
+    ],
+    "source_asset": "local_mocap/cyl50h7_local_mocap",
+    "task_asset": "local_mocap/cyl50h7_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t24_salt_shaker",
+    "title": "Salt the steak beneath the serving shelf",
+    "object_body": "shaker",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the salt shaker from its caddy."
+      },
+      {
+        "name": "reorient",
+        "caption": "Tip the shaker within the fingers under the serving shelf."
+      },
+      {
+        "name": "action",
+        "caption": "Shake over the steak, showing grains fall onto the meat."
+      },
+      {
+        "name": "completion",
+        "caption": "Roll the shaker upright and return it to the caddy; the steak retains the visible salt."
+      }
+    ],
+    "inhand_change": "Tilt the upright container inside the fingers, shake with the mouth over the target, then roll it upright before setting it down.",
+    "visible_goal": "Visible material lands on the original target, and the container returns upright with the hand clear.",
+    "anchors": {
+      "shaker": {
+        "kind": "body",
+        "world_pos": [
+          -0.38,
+          -0.405,
+          0.96121
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "shaker_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.38,
+          -0.405,
+          1.01
+        ],
+        "body": "shaker",
+        "attributes": {
+          "name": "shaker_top",
+          "pos": "0 0 0.04879",
+          "quat": "1 0 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "plate": {
+        "kind": "body",
+        "world_pos": [
+          -0.25,
+          -0.17,
+          0.89
+        ],
+        "world_quat": [
+          0.707107,
+          0.0,
+          0.0,
+          0.707107
+        ],
+        "parent": null
+      },
+      "steak": {
+        "kind": "body",
+        "world_pos": [
+          -0.25,
+          -0.17,
+          0.89
+        ],
+        "world_quat": [
+          0.707107,
+          0.0,
+          0.0,
+          0.707107
+        ],
+        "parent": null
+      },
+      "serving_shelf": {
+        "kind": "body",
+        "world_pos": [
+          -0.25,
+          -0.17,
+          0.89
+        ],
+        "world_quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The shelf may restrict a broad wrist swing, but the proposed hand and shaker sweep has not been collision-checked."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Deposited grains/flakes are authored particle-body poses. They illustrate the outcome without claiming simulated dispensing or a measured amount."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.38,
+          -0.405,
+          0.96121
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.38,
+          -0.405,
+          1.02621
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.365,
+          -0.345,
+          1.05121
+        ],
+        "quat": [
+          0.92387953,
+          -0.38268343,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.25,
+          -0.2142188,
+          0.9936195
+        ],
+        "quat": [
+          0.53729961,
+          -0.84339145,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.25,
+          -0.2062188,
+          0.9936195
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          0.07350641,
+          0.04682875
+        ],
+        "bodies": {
+          "grain_0": {
+            "pos": [
+              -0.264,
+              -0.17600000000000002,
+              0.9480000000000001
+            ]
+          },
+          "grain_1": {
+            "pos": [
+              -0.257,
+              -0.17600000000000002,
+              0.9480000000000001
+            ]
+          },
+          "grain_2": {
+            "pos": [
+              -0.25,
+              -0.17600000000000002,
+              0.9480000000000001
+            ]
+          },
+          "grain_3": {
+            "pos": [
+              -0.243,
+              -0.17600000000000002,
+              0.9480000000000001
+            ]
+          },
+          "grain_4": {
+            "pos": [
+              -0.236,
+              -0.17600000000000002,
+              0.9480000000000001
+            ]
+          },
+          "grain_5": {
+            "pos": [
+              -0.264,
+              -0.17,
+              0.9480000000000001
+            ]
+          },
+          "grain_6": {
+            "pos": [
+              -0.257,
+              -0.17,
+              0.9480000000000001
+            ]
+          },
+          "grain_7": {
+            "pos": [
+              -0.25,
+              -0.17,
+              0.9480000000000001
+            ]
+          },
+          "grain_8": {
+            "pos": [
+              -0.243,
+              -0.17,
+              0.9480000000000001
+            ]
+          },
+          "grain_9": {
+            "pos": [
+              -0.236,
+              -0.17,
+              0.9480000000000001
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.25,
+          -0.2222188,
+          0.9936195
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          -0.07350641,
+          -0.04682875
+        ],
+        "bodies": {
+          "grain_10": {
+            "pos": [
+              -0.264,
+              -0.17600000000000002,
+              0.929
+            ]
+          },
+          "grain_11": {
+            "pos": [
+              -0.257,
+              -0.17600000000000002,
+              0.929
+            ]
+          },
+          "grain_12": {
+            "pos": [
+              -0.25,
+              -0.17600000000000002,
+              0.929
+            ]
+          },
+          "grain_13": {
+            "pos": [
+              -0.243,
+              -0.17600000000000002,
+              0.929
+            ]
+          },
+          "grain_14": {
+            "pos": [
+              -0.236,
+              -0.17600000000000002,
+              0.929
+            ]
+          },
+          "grain_15": {
+            "pos": [
+              -0.264,
+              -0.17,
+              0.929
+            ]
+          },
+          "grain_16": {
+            "pos": [
+              -0.257,
+              -0.17,
+              0.929
+            ]
+          },
+          "grain_17": {
+            "pos": [
+              -0.25,
+              -0.17,
+              0.929
+            ]
+          },
+          "grain_18": {
+            "pos": [
+              -0.243,
+              -0.17,
+              0.929
+            ]
+          },
+          "grain_19": {
+            "pos": [
+              -0.236,
+              -0.17,
+              0.929
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.72,
+        "phase": "action",
+        "pos": [
+          -0.25,
+          -0.2062188,
+          0.9936195
+        ],
+        "quat": [
+          0.53525502,
+          -0.84018209,
+          0.07350641,
+          0.04682875
+        ],
+        "bodies": {
+          "grain_20": {
+            "pos": [
+              -0.264,
+              -0.17600000000000002,
+              0.913
+            ]
+          },
+          "grain_21": {
+            "pos": [
+              -0.257,
+              -0.17600000000000002,
+              0.913
+            ]
+          },
+          "grain_22": {
+            "pos": [
+              -0.25,
+              -0.17600000000000002,
+              0.913
+            ]
+          },
+          "grain_23": {
+            "pos": [
+              -0.243,
+              -0.17600000000000002,
+              0.913
+            ]
+          },
+          "grain_24": {
+            "pos": [
+              -0.236,
+              -0.17600000000000002,
+              0.913
+            ]
+          },
+          "grain_25": {
+            "pos": [
+              -0.264,
+              -0.17,
+              0.913
+            ]
+          },
+          "grain_26": {
+            "pos": [
+              -0.257,
+              -0.17,
+              0.913
+            ]
+          },
+          "grain_27": {
+            "pos": [
+              -0.25,
+              -0.17,
+              0.913
+            ]
+          },
+          "grain_28": {
+            "pos": [
+              -0.243,
+              -0.17,
+              0.913
+            ]
+          },
+          "grain_29": {
+            "pos": [
+              -0.236,
+              -0.17,
+              0.913
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.83,
+        "phase": "completion",
+        "pos": [
+          -0.38,
+          -0.35,
+          1.05121
+        ],
+        "quat": [
+          0.95371695,
+          -0.3007058,
+          -0.0,
+          -0.0
+        ],
+        "bodies": {
+          "grain_0": {
+            "pos": [
+              -0.264,
+              -0.185,
+              0.913
+            ]
+          },
+          "grain_1": {
+            "pos": [
+              -0.257,
+              -0.185,
+              0.913
+            ]
+          },
+          "grain_2": {
+            "pos": [
+              -0.25,
+              -0.185,
+              0.913
+            ]
+          },
+          "grain_3": {
+            "pos": [
+              -0.243,
+              -0.185,
+              0.913
+            ]
+          },
+          "grain_4": {
+            "pos": [
+              -0.236,
+              -0.185,
+              0.913
+            ]
+          },
+          "grain_5": {
+            "pos": [
+              -0.264,
+              -0.17900000000000002,
+              0.913
+            ]
+          },
+          "grain_6": {
+            "pos": [
+              -0.257,
+              -0.17900000000000002,
+              0.913
+            ]
+          },
+          "grain_7": {
+            "pos": [
+              -0.25,
+              -0.17900000000000002,
+              0.913
+            ]
+          },
+          "grain_8": {
+            "pos": [
+              -0.243,
+              -0.17900000000000002,
+              0.913
+            ]
+          },
+          "grain_9": {
+            "pos": [
+              -0.236,
+              -0.17900000000000002,
+              0.913
+            ]
+          },
+          "grain_10": {
+            "pos": [
+              -0.264,
+              -0.17300000000000001,
+              0.913
+            ]
+          },
+          "grain_11": {
+            "pos": [
+              -0.257,
+              -0.17300000000000001,
+              0.913
+            ]
+          },
+          "grain_12": {
+            "pos": [
+              -0.25,
+              -0.17300000000000001,
+              0.913
+            ]
+          },
+          "grain_13": {
+            "pos": [
+              -0.243,
+              -0.17300000000000001,
+              0.913
+            ]
+          },
+          "grain_14": {
+            "pos": [
+              -0.236,
+              -0.17300000000000001,
+              0.913
+            ]
+          },
+          "grain_15": {
+            "pos": [
+              -0.264,
+              -0.167,
+              0.913
+            ]
+          },
+          "grain_16": {
+            "pos": [
+              -0.257,
+              -0.167,
+              0.913
+            ]
+          },
+          "grain_17": {
+            "pos": [
+              -0.25,
+              -0.167,
+              0.913
+            ]
+          },
+          "grain_18": {
+            "pos": [
+              -0.243,
+              -0.167,
+              0.913
+            ]
+          },
+          "grain_19": {
+            "pos": [
+              -0.236,
+              -0.167,
+              0.913
+            ]
+          },
+          "grain_20": {
+            "pos": [
+              -0.264,
+              -0.161,
+              0.913
+            ]
+          },
+          "grain_21": {
+            "pos": [
+              -0.257,
+              -0.161,
+              0.913
+            ]
+          },
+          "grain_22": {
+            "pos": [
+              -0.25,
+              -0.161,
+              0.913
+            ]
+          },
+          "grain_23": {
+            "pos": [
+              -0.243,
+              -0.161,
+              0.913
+            ]
+          },
+          "grain_24": {
+            "pos": [
+              -0.236,
+              -0.161,
+              0.913
+            ]
+          },
+          "grain_25": {
+            "pos": [
+              -0.264,
+              -0.15500000000000003,
+              0.913
+            ]
+          },
+          "grain_26": {
+            "pos": [
+              -0.257,
+              -0.15500000000000003,
+              0.913
+            ]
+          },
+          "grain_27": {
+            "pos": [
+              -0.25,
+              -0.15500000000000003,
+              0.913
+            ]
+          },
+          "grain_28": {
+            "pos": [
+              -0.243,
+              -0.15500000000000003,
+              0.913
+            ]
+          },
+          "grain_29": {
+            "pos": [
+              -0.236,
+              -0.15500000000000003,
+              0.913
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.93,
+        "phase": "completion",
+        "pos": [
+          -0.38,
+          -0.405,
+          0.99621
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.38,
+          -0.405,
+          0.96121
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        -0.25,
+        -0.17,
+        0.918
+      ],
+      "distance": 0.3,
+      "azimuth": 0,
+      "elevation": -16
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "46c74ccf79c93268ba622a260b09f3a008d10a4e9a913b54b519a3780b61f32e",
+    "poster.jpg": "2b7a4af5221cd49c280251b9247b639b2cf4ac976d98b33f73e629eb7b65f47d",
+    "storyboard.jpg": "94eaa3e9d66863252044963b9b1eabf96fcb9340fe6197de2f2aa74d8e57e26e"
+  }
+}

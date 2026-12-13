@@ -1,0 +1,477 @@
+{
+  "task": "t47_level_shelf",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "48f717b7d1c0b6b755e322d5ae70995fd50334ed2af619d05902d59ae15c1b71",
+  "source": {
+    "source_clip": "c065",
+    "source_npz": "trajectories/c065.npz",
+    "source_sha256": "32657072cea3cf5c26e6d2d55445d781fff002019f0ac5db1759df7c5a03e293",
+    "source_frames": [
+      915,
+      917,
+      918,
+      920,
+      922,
+      924,
+      925,
+      927,
+      929,
+      930,
+      932,
+      934,
+      935,
+      937,
+      939,
+      941,
+      942,
+      944,
+      946,
+      947,
+      949,
+      951,
+      953,
+      954,
+      956,
+      958,
+      959,
+      961,
+      963,
+      964,
+      966,
+      968,
+      970,
+      971,
+      973,
+      975,
+      976,
+      978,
+      980,
+      982,
+      983,
+      985,
+      987,
+      988,
+      990,
+      992,
+      994,
+      995,
+      997,
+      999,
+      1000,
+      1002,
+      1004,
+      1005,
+      1007,
+      1009,
+      1011,
+      1012,
+      1014,
+      1016,
+      1017,
+      1019,
+      1021,
+      1023,
+      1024,
+      1026,
+      1028,
+      1029,
+      1031,
+      1033,
+      1034,
+      1036,
+      1038,
+      1040,
+      1041,
+      1043
+    ],
+    "source_asset": "local_mocap/rect12_local_mocap",
+    "task_asset": "local_mocap/rect12_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t47_level_shelf",
+    "title": "Lay the level and adjust the shelf",
+    "object_body": "level",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the level from its rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the level into a readable, flat measuring pose."
+      },
+      {
+        "name": "action",
+        "caption": "Lay it along the shelf, release it, and move the same hand to the adjusting wheel."
+      },
+      {
+        "name": "completion",
+        "caption": "Turn the wheel until the shelf is level and the bubble is centred."
+      }
+    ],
+    "inhand_change": "Turn the held level into a placement/readout pose before using the separate fixture wheel.",
+    "visible_goal": "The shelf settles horizontal with the level supported on it and its bubble at the vial centre.",
+    "anchors": [
+      {
+        "name": "level",
+        "kind": "body",
+        "world_pos": [
+          -0.35,
+          -0.47,
+          0.954569
+        ]
+      },
+      {
+        "name": "level_vial",
+        "kind": "body",
+        "world_pos": [
+          -0.35,
+          -0.47,
+          0.954569
+        ]
+      },
+      {
+        "name": "shelf_top",
+        "kind": "site",
+        "world_pos": [
+          -0.2903306,
+          -0.0287661,
+          1.0067749
+        ]
+      },
+      {
+        "name": "shelf_tilt",
+        "kind": "joint",
+        "axis": "-1 0 0",
+        "range": "-0.0698132 0.0698132"
+      },
+      {
+        "name": "adjust_wheel",
+        "kind": "body",
+        "world_pos": [
+          -0.1958929,
+          -0.2189374,
+          1.0096717
+        ]
+      },
+      {
+        "name": "adjust_wheel_turn",
+        "kind": "joint",
+        "axis": "0 0 1",
+        "range": null
+      },
+      {
+        "name": "adjust_nut_lift",
+        "kind": "joint",
+        "axis": "-1 0 0",
+        "range": "0 0.0698132"
+      },
+      {
+        "name": "level_bubble_slide",
+        "kind": "joint",
+        "axis": "0 0 1",
+        "range": "-0.014 0.014"
+      }
+    ],
+    "uncertainties": [
+      "Weak natural-turn fit: this is a one-axis levelling chore. Turning the separate wheel is not in-hand reorientation of the tracked level."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t47_level_shelf/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.35,
+          -0.47,
+          0.954569
+        ],
+        "quat": [
+          0.612372496,
+          0.353553286,
+          -0.612372496,
+          0.353553286
+        ],
+        "held": false,
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.35,
+              -0.47,
+              0.954569
+            ],
+            "quat": [
+              0.612372496,
+              0.353553286,
+              -0.612372496,
+              0.353553286
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.35,
+          -0.47,
+          1.1
+        ],
+        "quat": [
+          0.612372496,
+          0.353553286,
+          -0.612372496,
+          0.353553286
+        ],
+        "held": true,
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.35,
+              -0.47,
+              1.1
+            ],
+            "quat": [
+              0.612372496,
+              0.353553286,
+              -0.612372496,
+              0.353553286
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.35,
+          -0.47,
+          1.1
+        ],
+        "quat": [
+          0.612372496,
+          0.353553286,
+          -0.612372496,
+          0.353553286
+        ],
+        "held": true,
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.35,
+              -0.47,
+              1.1
+            ],
+            "quat": [
+              0.612372496,
+              0.353553286,
+              -0.612372496,
+              0.353553286
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.35,
+          -0.47,
+          1.1
+        ],
+        "held": true
+      },
+      {
+        "t": 0.51,
+        "phase": "action",
+        "pos": [
+          -0.2903306,
+          -0.0287661,
+          1.0677749
+        ],
+        "quat": [
+          0.719168712,
+          0.682465626,
+          0.089848159,
+          0.094680205
+        ],
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.2903306,
+              -0.0287661,
+              1.0677749
+            ],
+            "quat": [
+              0.719168712,
+              0.682465626,
+              0.089848159,
+              0.094680205
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.63,
+        "phase": "action",
+        "pos": [
+          -0.2903306,
+          -0.0287661,
+          1.0127749
+        ],
+        "quat": [
+          0.719168712,
+          0.682465626,
+          0.089848159,
+          0.094680205
+        ],
+        "joints": {
+          "level_bubble_slide": 0.012
+        },
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.2903306,
+              -0.0287661,
+              1.0127749
+            ],
+            "quat": [
+              0.719168712,
+              0.682465626,
+              0.089848159,
+              0.094680205
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.73,
+        "phase": "action",
+        "pos": [
+          -0.2903306,
+          -0.0287661,
+          1.0127749
+        ],
+        "quat": [
+          0.719168712,
+          0.682465626,
+          0.089848159,
+          0.094680205
+        ],
+        "hand_offset": [
+          0.095,
+          -0.19,
+          0.02
+        ],
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.2903306,
+              -0.0287661,
+              1.0127749
+            ],
+            "quat": [
+              0.719168712,
+              0.682465626,
+              0.089848159,
+              0.094680205
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.86,
+        "phase": "action",
+        "pos": [
+          -0.2900001,
+          -0.0299998,
+          1.006
+        ],
+        "quat": [
+          0.701057404,
+          0.701057404,
+          0.092295809,
+          0.092295809
+        ],
+        "joints": {
+          "adjust_wheel_turn": 0.5235987755982988,
+          "adjust_nut_lift": 0,
+          "shelf_tilt": 0,
+          "level_bubble_slide": 0
+        },
+        "hand_offset": [
+          0.095,
+          -0.19,
+          0
+        ],
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.2900001,
+              -0.0299998,
+              1.006
+            ],
+            "quat": [
+              0.701057404,
+              0.701057404,
+              0.092295809,
+              0.092295809
+            ]
+          }
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.2900001,
+          -0.0299998,
+          1.006
+        ],
+        "quat": [
+          0.701057404,
+          0.701057404,
+          0.092295809,
+          0.092295809
+        ],
+        "held": false,
+        "bodies": {
+          "level_vial": {
+            "pos": [
+              -0.2900001,
+              -0.0299998,
+              1.006
+            ],
+            "quat": [
+              0.701057404,
+              0.701057404,
+              0.092295809,
+              0.092295809
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "ed37c0abbcc39bcccd9ae31d082a77e5d5e6519ca4df700bd529648cc32eaba0",
+    "poster.jpg": "ce505e7cf03dba0a811e85a671fa17c88054a6cdd375069b15f8677851df046f",
+    "storyboard.jpg": "eb7d2694f468989697e673251391ef9e0ed8984fcc1288d80f8217168345d7d7"
+  }
+}

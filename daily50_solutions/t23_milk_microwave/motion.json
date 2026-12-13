@@ -1,0 +1,548 @@
+{
+  "task": "t23_milk_microwave",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "acd6caa21d0af375725992cf9c49adbf679747c57d8a1b837deca7a27fd7cd71",
+  "source": {
+    "source_clip": "c044",
+    "source_npz": "trajectories/c044.npz",
+    "source_sha256": "b1ecd453290634bc964df888c19cd61501fb932f04bb225ebbee64417af8385a",
+    "source_frames": [
+      1769,
+      1770,
+      1772,
+      1773,
+      1774,
+      1775,
+      1777,
+      1778,
+      1779,
+      1780,
+      1782,
+      1783,
+      1784,
+      1785,
+      1787,
+      1788,
+      1789,
+      1791,
+      1792,
+      1793,
+      1794,
+      1796,
+      1797,
+      1798,
+      1799,
+      1801,
+      1802,
+      1803,
+      1804,
+      1806,
+      1807,
+      1808,
+      1810,
+      1811,
+      1812,
+      1813,
+      1815,
+      1816,
+      1817,
+      1818,
+      1820,
+      1821,
+      1822,
+      1823,
+      1825,
+      1826,
+      1827,
+      1829,
+      1830,
+      1831,
+      1832,
+      1834,
+      1835,
+      1836,
+      1837,
+      1839,
+      1840,
+      1841,
+      1842,
+      1844,
+      1845,
+      1846,
+      1848,
+      1849,
+      1850,
+      1851,
+      1853,
+      1854,
+      1855,
+      1856,
+      1858,
+      1859,
+      1860,
+      1861,
+      1863,
+      1864
+    ],
+    "source_asset": "local_mocap/cubeh7_local_mocap",
+    "task_asset": "local_mocap/cubeh7_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t23_milk_microwave",
+    "title": "Load the milk carton and close the microwave",
+    "object_body": "carton",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the carton from its stand beside the open microwave."
+      },
+      {
+        "name": "reorient",
+        "caption": "Tip it within the fingers to pass the low loading opening."
+      },
+      {
+        "name": "action",
+        "caption": "Move through the opening, stand the carton upright on the turntable and release it."
+      },
+      {
+        "name": "completion",
+        "caption": "Move to the door handle and push the door closed, leaving the carton upright inside."
+      }
+    ],
+    "inhand_change": "The carton travels tipped through the 62 mm loading gap and turns upright within the cavity.",
+    "visible_goal": "The carton stands on the turntable inside the microwave and the original door closes.",
+    "anchors": {
+      "carton": {
+        "kind": "body",
+        "world_pos": [
+          -0.26,
+          -0.42,
+          1.017
+        ],
+        "world_quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "parent": null
+      },
+      "carton_bottom": {
+        "kind": "site",
+        "world_pos": [
+          -0.26,
+          -0.393,
+          1.017
+        ],
+        "body": "carton",
+        "attributes": {
+          "name": "carton_bottom",
+          "pos": "0 0 -0.027",
+          "quat": "0 1 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "mw_plate": {
+        "kind": "site",
+        "world_pos": [
+          -0.195,
+          -0.22,
+          0.994
+        ],
+        "body": "mw_turntable",
+        "attributes": {
+          "name": "mw_plate",
+          "pos": "0 0 0",
+          "size": "0.004",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "mw_mouth": {
+        "kind": "site",
+        "world_pos": [
+          -0.095,
+          -0.22,
+          1.0775
+        ],
+        "body": "microwave",
+        "attributes": {
+          "name": "mw_mouth",
+          "pos": "-0.0650 -0.1400 0.1375",
+          "size": "0.004",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "mw_cavity": {
+        "kind": "site",
+        "world_pos": [
+          0.045,
+          -0.22,
+          1.0775
+        ],
+        "body": "microwave",
+        "attributes": {
+          "name": "mw_cavity",
+          "pos": "-0.0650 0 0.1375",
+          "size": "0.004",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "mw_tray_slide": {
+        "kind": "joint",
+        "world_pos": [
+          -0.195,
+          -0.22,
+          0.94
+        ],
+        "body": "mw_tray",
+        "attributes": {
+          "name": "mw_tray_slide",
+          "type": "slide",
+          "axis": "0 -1 0",
+          "range": "0 0.28",
+          "ref": "0.24",
+          "damping": "2",
+          "frictionloss": "1.0",
+          "armature": "0.01",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001"
+        }
+      },
+      "mw_door_hinge": {
+        "kind": "joint",
+        "world_pos": [
+          -0.105,
+          -0.07,
+          0.94
+        ],
+        "body": "mw_door",
+        "attributes": {
+          "name": "mw_door_hinge",
+          "type": "hinge",
+          "axis": "0 0 -1",
+          "range": "0 1.75",
+          "ref": "1.66",
+          "damping": "1.0",
+          "frictionloss": "0.05",
+          "armature": "0.002",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001"
+        }
+      },
+      "microwave_loading_lip": {
+        "kind": "body",
+        "world_pos": [
+          0.045,
+          -0.285,
+          0.94
+        ],
+        "world_quat": [
+          0.707107,
+          0.0,
+          0.0,
+          -0.707107
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "Finger and carton clearance through the low opening is not solved. This scene asks for loading and door closure, not heating or a new start-button action."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "After carton release the hand should visit the door handle/front for closure. Tray motion and door hinge motion are authored illustration."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.26,
+          -0.42,
+          1.017
+        ],
+        "quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.26,
+          -0.42,
+          1.097
+        ],
+        "quat": [
+          0.707107,
+          0.707107,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.23,
+          -0.32,
+          1.09
+        ],
+        "quat": [
+          0.92387953,
+          0.38268343,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.19,
+          -0.22,
+          1.025
+        ],
+        "quat": [
+          0.70710678,
+          0.70710678,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.11,
+          -0.22,
+          1.025
+        ],
+        "quat": [
+          0.70710678,
+          0.70710678,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          0.015,
+          -0.22,
+          1.031
+        ],
+        "quat": [
+          0.93969262,
+          0.34202014,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "mw_tray_slide": 0.07
+        }
+      },
+      {
+        "t": 0.76,
+        "phase": "action",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "joints": {
+          "mw_tray_slide": 0
+        }
+      },
+      {
+        "t": 0.82,
+        "phase": "action",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "hand_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.85,
+        "phase": "completion",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "mw_door_hinge": 1.66
+        },
+        "hand_offset": [
+          -0.42078861,
+          0.23935933,
+          0.016
+        ]
+      },
+      {
+        "t": 0.89,
+        "phase": "completion",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "mw_door_hinge": 1.66
+        },
+        "hand_offset": [
+          -0.42078861,
+          0.27935933,
+          -0.032
+        ]
+      },
+      {
+        "t": 0.94,
+        "phase": "completion",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "mw_door_hinge": 0.75
+        },
+        "hand_offset": [
+          -0.36305977,
+          0.07264292,
+          -0.068
+        ]
+      },
+      {
+        "t": 0.98,
+        "phase": "completion",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "mw_door_hinge": 0
+        },
+        "hand_offset": [
+          -0.185,
+          -0.025,
+          -0.068
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          0.045,
+          -0.22,
+          1.021
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "held": false,
+        "joints": {
+          "mw_door_hinge": 0
+        },
+        "hand_offset": [
+          -0.185,
+          -0.105,
+          0.032
+        ]
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        0.045,
+        -0.22,
+        1.045
+      ],
+      "distance": 0.42,
+      "azimuth": 0,
+      "elevation": -5
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "06d97c16c28428545233cda2c660685be2a148ce85bb271a8002465de62fca27",
+    "poster.jpg": "f3ffafd3d858140ed1130023807de5703a569e7bfb8d0027e02439285b934b10",
+    "storyboard.jpg": "2995bfb9e0c2d2a9a2a2e823aafba2934c84ce58d143a1f5ed6b2c982ae06de0"
+  }
+}

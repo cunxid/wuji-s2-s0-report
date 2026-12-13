@@ -1,0 +1,372 @@
+{
+  "task": "t29_lighter_candle",
+  "version": 5,
+  "scene_version": 5,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "07e69281b895c4eebc46c9bf4a7baf6ede0bf24d1c383742495ea7cf338d3994",
+  "source": {
+    "source_clip": "c041",
+    "source_npz": "trajectories/c041.npz",
+    "source_sha256": "8f97cd20eec655bf2cb0f4ddd3b9f6ddf88d3e231cd8baf482b2937c497bd719",
+    "source_frames": [
+      1959,
+      1962,
+      1964,
+      1967,
+      1970,
+      1973,
+      1975,
+      1978,
+      1981,
+      1983,
+      1986,
+      1989,
+      1992,
+      1994,
+      1997,
+      2000,
+      2003,
+      2005,
+      2008,
+      2011,
+      2013,
+      2016,
+      2019,
+      2022,
+      2024,
+      2027,
+      2030,
+      2032,
+      2035,
+      2038,
+      2041,
+      2043,
+      2046,
+      2049,
+      2051,
+      2054,
+      2057,
+      2060,
+      2062,
+      2065,
+      2068,
+      2071,
+      2073,
+      2076,
+      2079,
+      2081,
+      2084,
+      2087,
+      2090,
+      2092,
+      2095,
+      2098,
+      2100,
+      2103,
+      2106,
+      2109,
+      2111,
+      2114,
+      2117,
+      2119,
+      2122,
+      2125,
+      2128,
+      2130,
+      2133,
+      2136,
+      2139,
+      2141,
+      2144,
+      2147,
+      2149,
+      2152,
+      2155,
+      2158,
+      2160,
+      2163
+    ],
+    "source_asset": "local_mocap/cube30L250C_local_mocap",
+    "task_asset": "local_mocap/cube30L250C_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t29_lighter_candle",
+    "title": "Light the candle inside its lantern",
+    "object_body": "lighter",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the lighter and retain its handle."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn the electrode down and expose the side button to a free finger."
+      },
+      {
+        "name": "action",
+        "caption": "Lower the narrow shaft through the lantern opening, press the button and bring the electrode to the wick."
+      },
+      {
+        "name": "completion",
+        "caption": "A flame remains on the candle as the lighter withdraws."
+      }
+    ],
+    "inhand_change": "Turn from horizontal carry to a long electrode-down hold with the side button accessible.",
+    "visible_goal": "The candle flame appears at its wick and stays lit after the lighter retreats.",
+    "anchors": [
+      {
+        "name": "lighter",
+        "kind": "body",
+        "world_pos": [
+          -0.38,
+          -0.4,
+          0.900907
+        ]
+      },
+      {
+        "name": "lighter_button",
+        "kind": "site",
+        "world_pos": [
+          -0.38,
+          -0.4,
+          0.9115136
+        ]
+      },
+      {
+        "name": "lighter_front_end",
+        "kind": "site",
+        "world_pos": [
+          -0.38,
+          -0.275,
+          0.900907
+        ]
+      },
+      {
+        "name": "candle_wick",
+        "kind": "site",
+        "world_pos": [
+          -0.3319054,
+          -0.1206851,
+          1.1096
+        ]
+      },
+      {
+        "name": "storm_lantern",
+        "kind": "body",
+        "world_pos": [
+          -0.33,
+          -0.12,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Finger actuation and ignition are illustrated. The full shaft/finger sweep through the lantern is not a contact-tested path."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t29_lighter_candle/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.38,
+          -0.4,
+          0.900907
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.38,
+          -0.4,
+          1.28
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.38,
+          -0.4,
+          1.28
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.38,
+          -0.4,
+          1.28
+        ],
+        "held": true
+      },
+      {
+        "t": 0.53,
+        "phase": "action",
+        "pos": [
+          -0.3319054,
+          -0.1206851,
+          1.3246
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.3319054,
+          -0.1206851,
+          1.2346
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.3319054,
+          -0.1206851,
+          1.2346
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rgba": {
+          "candle_flame": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "candle_flame_halo1": [
+            1,
+            0.5,
+            0.12,
+            0.25
+          ],
+          "candle_flame_halo2": [
+            1,
+            0.5,
+            0.12,
+            0.12
+          ]
+        }
+      },
+      {
+        "t": 0.86,
+        "phase": "action",
+        "pos": [
+          -0.3319054,
+          -0.1906851,
+          1.3346
+        ],
+        "quat": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.39,
+          -0.33,
+          1.25
+        ],
+        "quat": [
+          0.3007058,
+          0.0,
+          0.953716951,
+          0.0
+        ],
+        "rgba": {
+          "candle_flame": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "candle_flame_halo1": [
+            1,
+            0.5,
+            0.12,
+            0.25
+          ],
+          "candle_flame_halo2": [
+            1,
+            0.5,
+            0.12,
+            0.12
+          ]
+        }
+      }
+    ],
+    "detail_camera": {
+      "lookat": [
+        -0.3319,
+        -0.1207,
+        1.11
+      ],
+      "distance": 0.28,
+      "azimuth": -35,
+      "elevation": -78
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "c8c2e7c0ac40644ea9917b1dc0fd67836f543416421893b84e7c50ff6c7ad74b",
+    "poster.jpg": "842542473395dc58727a726ded98a7d435bf6648551f8bc476af1c39ee5fd11b",
+    "storyboard.jpg": "0461dd89500be1d0d26037a5b5ad979124081c583b4db5a5d73cbf8abdb78f66"
+  }
+}

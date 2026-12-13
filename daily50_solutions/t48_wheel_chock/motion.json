@@ -1,0 +1,356 @@
+{
+  "task": "t48_wheel_chock",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "ef514a058a894413e9576cc6229ba96846d4b4e91182cf896c65b9f648870639",
+  "source": {
+    "source_clip": "c102",
+    "source_npz": "trajectories/c102.npz",
+    "source_sha256": "55df5f72f407b066e4db65f239ca692ffde9b0a7918d6c4f7c6fe27064a5ba31",
+    "source_frames": [
+      1000,
+      1002,
+      1004,
+      1006,
+      1007,
+      1009,
+      1011,
+      1013,
+      1015,
+      1017,
+      1019,
+      1020,
+      1022,
+      1024,
+      1026,
+      1028,
+      1030,
+      1032,
+      1033,
+      1035,
+      1037,
+      1039,
+      1041,
+      1043,
+      1044,
+      1046,
+      1048,
+      1050,
+      1052,
+      1054,
+      1056,
+      1057,
+      1059,
+      1061,
+      1063,
+      1065,
+      1067,
+      1069,
+      1070,
+      1072,
+      1074,
+      1076,
+      1078,
+      1080,
+      1082,
+      1083,
+      1085,
+      1087,
+      1089,
+      1091,
+      1093,
+      1095,
+      1096,
+      1098,
+      1100,
+      1102,
+      1104,
+      1106,
+      1107,
+      1109,
+      1111,
+      1113,
+      1115,
+      1117,
+      1119,
+      1120,
+      1122,
+      1124,
+      1126,
+      1128,
+      1130,
+      1132,
+      1133,
+      1135,
+      1137,
+      1139
+    ],
+    "source_asset": "local_mocap/tri50_local_mocap",
+    "task_asset": "local_mocap/tri50_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t48_wheel_chock",
+    "title": "Chock the drum before the pin releases",
+    "object_body": "chock",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the triangular chock from its rack."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it onto a ramp-matching face with its length across the drum."
+      },
+      {
+        "name": "action",
+        "caption": "Insert it through the side gap beneath the drum and release it."
+      },
+      {
+        "name": "completion",
+        "caption": "The retaining pin withdraws; the drum settles against the chock and stops."
+      }
+    ],
+    "inhand_change": "Turn the triangular prism from vertical storage to a sideways wedge pose, selecting an equivalent sloping face.",
+    "visible_goal": "The drum remains on the ramp against the chock after the retaining pin retracts.",
+    "anchors": [
+      {
+        "name": "chock",
+        "kind": "body",
+        "world_pos": [
+          -0.42,
+          -0.47,
+          0.9905
+        ]
+      },
+      {
+        "name": "ramp_seat",
+        "kind": "site",
+        "world_pos": [
+          -0.275257,
+          -0.225,
+          0.9402084
+        ]
+      },
+      {
+        "name": "ramp_side_rail",
+        "kind": "body",
+        "world_pos": [
+          -0.5,
+          -0.225,
+          0.896
+        ]
+      },
+      {
+        "name": "drum",
+        "kind": "body",
+        "world_pos": [
+          -0.226124,
+          -0.225,
+          0.99508
+        ]
+      },
+      {
+        "name": "drum_bolt_slide",
+        "kind": "joint",
+        "axis": "0 -1 0",
+        "range": "0 0.040"
+      }
+    ],
+    "uncertainties": [
+      "Equivalent triangular faces are acceptable. The shown anti-roll contact and pin release are prescribed, with no stability or force verification."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t48_wheel_chock/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.47,
+          0.9905
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.11
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.11
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.42,
+          -0.47,
+          1.11
+        ],
+        "held": true
+      },
+      {
+        "t": 0.51,
+        "phase": "action",
+        "pos": [
+          -0.291,
+          -0.355,
+          0.985
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ]
+      },
+      {
+        "t": 0.64,
+        "phase": "action",
+        "pos": [
+          -0.291,
+          -0.225,
+          0.958
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ]
+      },
+      {
+        "t": 0.73,
+        "phase": "action",
+        "pos": [
+          -0.291,
+          -0.225,
+          0.958
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ],
+        "held": false
+      },
+      {
+        "t": 0.82,
+        "phase": "action",
+        "pos": [
+          -0.291,
+          -0.225,
+          0.958
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ],
+        "joints": {
+          "drum_bolt_slide": 0.04
+        },
+        "held": false
+      },
+      {
+        "t": 0.91,
+        "phase": "action",
+        "pos": [
+          -0.291,
+          -0.225,
+          0.958
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ],
+        "bodies": {
+          "drum": {
+            "pos": [
+              -0.239,
+              -0.225,
+              0.993
+            ],
+            "quat": [
+              -0.1227880351861444,
+              -0.1227880351861444,
+              -0.6963641995501536,
+              0.6963641995501536
+            ]
+          }
+        },
+        "held": false
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.291,
+          -0.225,
+          0.958
+        ],
+        "quat": [
+          0.705384305,
+          0.705384305,
+          -0.049325276,
+          0.049325276
+        ],
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "4e5856b9389f8d2f5428df2bef309bc943d7dcf0d786662a686f711c9cb68074",
+    "poster.jpg": "0106e69ace7142a56b24e4a846df79442c14fee5c1a047c79589072d4b0b4890",
+    "storyboard.jpg": "6f570f8d23230d2626a9a789887e91ef6d912dcb5de4821bced05f30cec84e82"
+  }
+}

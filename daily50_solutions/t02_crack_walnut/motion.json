@@ -1,0 +1,503 @@
+{
+  "task": "t02_crack_walnut",
+  "version": 7,
+  "scene_version": 7,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "b6f2046fd7529496346d4bd7c3464c7a2f7d8fb91e9f2c83c1af0051cce7efb7",
+  "source": {
+    "source_clip": "c022",
+    "source_npz": "trajectories/c022.npz",
+    "source_sha256": "c5a7ca85591cbae2b68b82b26dcc266f94adc909d55aeb13089db3e73df8bb8b",
+    "source_frames": [
+      371,
+      372,
+      373,
+      375,
+      376,
+      377,
+      378,
+      379,
+      381,
+      382,
+      383,
+      384,
+      385,
+      387,
+      388,
+      389,
+      390,
+      391,
+      393,
+      394,
+      395,
+      396,
+      397,
+      399,
+      400,
+      401,
+      402,
+      403,
+      405,
+      406,
+      407,
+      408,
+      409,
+      411,
+      412,
+      413,
+      414,
+      415,
+      417,
+      418,
+      419,
+      420,
+      421,
+      423,
+      424,
+      425,
+      426,
+      427,
+      429,
+      430,
+      431,
+      432,
+      433,
+      435,
+      436,
+      437,
+      438,
+      439,
+      441,
+      442,
+      443,
+      444,
+      445,
+      447,
+      448,
+      449,
+      450,
+      451,
+      453,
+      454,
+      455,
+      456,
+      457,
+      459,
+      460,
+      461
+    ],
+    "source_asset": "local_mocap/hammerS_local_mocap",
+    "task_asset": "local_mocap/hammerS_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t02_crack_walnut",
+    "title": "Crack the walnut on its board",
+    "object_body": "hammer",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the hammer while leaving the walnut in its shallow board pocket."
+      },
+      {
+        "name": "reorient",
+        "caption": "Adjust the handle inside the fingers to present the flat striking face."
+      },
+      {
+        "name": "action",
+        "caption": "Give a controlled downward tap at the walnut; open the shell around the exposed kernel."
+      },
+      {
+        "name": "completion",
+        "caption": "Raise the hammer and show the kernel and shell pieces still on the board."
+      }
+    ],
+    "inhand_change": "One visible handle roll before a downward strike; the turn is an illustrative preference.",
+    "visible_goal": "An opened shell and exposed kernel remain on the original nut board.",
+    "anchors": {
+      "hammer": {
+        "kind": "body",
+        "world_pos": [
+          -0.42,
+          -0.45,
+          0.903181
+        ],
+        "world_quat": [
+          0.499405,
+          -0.513569,
+          -0.467531,
+          -0.517934
+        ],
+        "parent": null
+      },
+      "hammer_face": {
+        "kind": "site",
+        "world_pos": [
+          -0.368143,
+          -0.309739,
+          0.907374
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_face",
+          "pos": "0.000350132 0.0426295 0.143396",
+          "quat": "0.5 -0.5 -0.5 -0.5",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "walnut": {
+        "kind": "body",
+        "world_pos": [
+          -0.29,
+          -0.18,
+          0.921
+        ],
+        "world_quat": [
+          0.92388,
+          0.0,
+          0.0,
+          0.382683
+        ],
+        "parent": null
+      },
+      "walnut_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.29,
+          -0.18,
+          0.936
+        ],
+        "body": "walnut",
+        "attributes": {
+          "name": "walnut_top",
+          "pos": "0 0 0.015",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "kernel": {
+        "kind": "body",
+        "world_pos": [
+          -0.29,
+          -0.18,
+          0.921
+        ],
+        "world_quat": [
+          0.92388,
+          0.0,
+          0.0,
+          0.382683
+        ],
+        "parent": null
+      },
+      "nutboard": {
+        "kind": "body",
+        "world_pos": [
+          -0.29,
+          -0.18,
+          0.89
+        ],
+        "world_quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "Weak natural-turn fit: the installed single walnut does not establish a functional need for in-hand rotation."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results.",
+      "Shell opening and exposed kernel are visibility/pose edits, not simulated fracture. The original single-walnut chore is retained."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.45,
+          0.903181
+        ],
+        "quat": [
+          0.499405,
+          -0.513569,
+          -0.467531,
+          -0.517934
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.42,
+          -0.45,
+          1.003181
+        ],
+        "quat": [
+          0.499405,
+          -0.513569,
+          -0.467531,
+          -0.517934
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.36,
+          1.07
+        ],
+        "quat": [
+          0.98480775,
+          -0.17364818,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "reorient",
+        "pos": [
+          -0.2903501,
+          -0.323396,
+          1.0686295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.53,
+        "phase": "action",
+        "pos": [
+          -0.2903501,
+          -0.323396,
+          1.0086295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.2903501,
+          -0.323396,
+          0.9786295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ],
+        "rgba": {
+          "walnut_vis": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "kernel_vis": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_0_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_0_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ],
+          "shell_1_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_1_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ],
+          "shell_2_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_2_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ],
+          "shell_3_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_3_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ],
+          "shell_4_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_4_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ],
+          "shell_5_vis_outer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "shell_5_vis_inner": [
+            0.8,
+            0.69,
+            0.52,
+            1
+          ]
+        },
+        "bodies": {
+          "shell_0": {
+            "pos": [
+              -0.26799999999999996,
+              -0.18,
+              0.913
+            ]
+          },
+          "shell_1": {
+            "pos": [
+              -0.27899999999999997,
+              -0.16094744111674233,
+              0.913
+            ]
+          },
+          "shell_2": {
+            "pos": [
+              -0.301,
+              -0.16094744111674233,
+              0.913
+            ]
+          },
+          "shell_3": {
+            "pos": [
+              -0.312,
+              -0.18,
+              0.913
+            ]
+          },
+          "shell_4": {
+            "pos": [
+              -0.301,
+              -0.19905255888325762,
+              0.913
+            ]
+          },
+          "shell_5": {
+            "pos": [
+              -0.27899999999999997,
+              -0.19905255888325765,
+              0.913
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.72,
+        "phase": "action",
+        "pos": [
+          -0.2903501,
+          -0.323396,
+          1.0436295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.88,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.35,
+          1.08
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.4,
+          -0.35,
+          1.08
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "b4d3c1042138384420c4a350c4ab8899fdcc31b83e8ebc45db7d84d44222d36c",
+    "poster.jpg": "fb2139b47c04f4b2439926e4bb8eefc6f4bf9170afeef230a96e6c4143d97f31",
+    "storyboard.jpg": "45be2a08f456e29b74f3868632cf342bba47ff8d6b56159a3dd6544f87700f69"
+  }
+}

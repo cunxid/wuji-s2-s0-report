@@ -1,0 +1,439 @@
+{
+  "task": "t01_hammer_nail",
+  "version": 8,
+  "scene_version": 8,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "bbfe9dd0512b642c601cc382b94a4013a4e01885f47deecce42e6871b5caecde",
+  "source": {
+    "source_clip": "c022",
+    "source_npz": "trajectories/c022.npz",
+    "source_sha256": "c5a7ca85591cbae2b68b82b26dcc266f94adc909d55aeb13089db3e73df8bb8b",
+    "source_frames": [
+      371,
+      372,
+      373,
+      375,
+      376,
+      377,
+      378,
+      379,
+      381,
+      382,
+      383,
+      384,
+      385,
+      387,
+      388,
+      389,
+      390,
+      391,
+      393,
+      394,
+      395,
+      396,
+      397,
+      399,
+      400,
+      401,
+      402,
+      403,
+      405,
+      406,
+      407,
+      408,
+      409,
+      411,
+      412,
+      413,
+      414,
+      415,
+      417,
+      418,
+      419,
+      420,
+      421,
+      423,
+      424,
+      425,
+      426,
+      427,
+      429,
+      430,
+      431,
+      432,
+      433,
+      435,
+      436,
+      437,
+      438,
+      439,
+      441,
+      442,
+      443,
+      444,
+      445,
+      447,
+      448,
+      449,
+      450,
+      451,
+      453,
+      454,
+      455,
+      456,
+      457,
+      459,
+      460,
+      461
+    ],
+    "source_asset": "local_mocap/hammerS_local_mocap",
+    "task_asset": "local_mocap/hammerS_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t01_hammer_nail",
+    "title": "Drive both repair-frame nails",
+    "object_body": "hammer",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the hammer by its handle and lift clear of the bench."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll the handle in the fingers until the striking face points down; keep the wrist outside the frame."
+      },
+      {
+        "name": "action",
+        "caption": "Tap the top nail flush, then turn the hammer within the hand and tap the inner side nail beneath the crosspiece."
+      },
+      {
+        "name": "completion",
+        "caption": "Withdraw the hammer to reveal two flush nail heads."
+      }
+    ],
+    "inhand_change": "Downward striking face to side-facing striking face while the handle remains between the fingers.",
+    "visible_goal": "The top and side nail heads each travel into their own board; both remain seated after withdrawal.",
+    "anchors": {
+      "hammer": {
+        "kind": "body",
+        "world_pos": [
+          -0.420281,
+          -0.449536,
+          0.901556
+        ],
+        "world_quat": [
+          0.483347,
+          -0.516099,
+          -0.483345,
+          -0.516134
+        ],
+        "parent": null
+      },
+      "hammer_face": {
+        "kind": "site",
+        "world_pos": [
+          -0.36835,
+          -0.309241,
+          0.901913
+        ],
+        "body": "hammer",
+        "attributes": {
+          "name": "hammer_face",
+          "pos": "0.000350132 0.0426295 0.143396",
+          "quat": "0.5 -0.5 -0.5 -0.5",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "nail_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.285,
+          -0.18,
+          0.9495
+        ],
+        "body": "nail",
+        "attributes": {
+          "name": "nail_top",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0 0 0"
+        }
+      },
+      "frame_nail_top": {
+        "kind": "site",
+        "world_pos": [
+          -0.252,
+          -0.2,
+          1.01
+        ],
+        "body": "frame_nail",
+        "attributes": {
+          "name": "frame_nail_top",
+          "size": "0.002",
+          "rgba": "1 0.2 0.2 0",
+          "group": "4",
+          "pos": "0 0 0"
+        }
+      },
+      "nail_slide_joint": {
+        "kind": "joint",
+        "world_pos": [
+          -0.285,
+          -0.18,
+          0.9495
+        ],
+        "body": "nail",
+        "attributes": {
+          "name": "nail_slide_joint",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "-0.02 0",
+          "damping": "0",
+          "frictionloss": "0",
+          "armature": "0.05",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001 0.5 2",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.98 0.999 0.0005 0.5 2"
+        }
+      },
+      "frame_nail_slide_joint": {
+        "kind": "joint",
+        "world_pos": [
+          -0.252,
+          -0.2,
+          1.01
+        ],
+        "body": "frame_nail",
+        "attributes": {
+          "name": "frame_nail_slide_joint",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "-0.02 0",
+          "damping": "2",
+          "frictionloss": "0",
+          "armature": "0.03",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001 0.5 2",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.98 0.999 0.0005 0.5 2"
+        }
+      },
+      "repair_frame": {
+        "kind": "body",
+        "world_pos": [
+          0,
+          0,
+          0
+        ],
+        "world_quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "The illustrated side approach has not been checked for hand or crosspiece clearance; it is not evidence that a fixed grasp cannot do the chore."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.420281,
+          -0.449536,
+          0.901556
+        ],
+        "quat": [
+          0.483347,
+          -0.516099,
+          -0.483345,
+          -0.516134
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.420281,
+          -0.449536,
+          1.001556
+        ],
+        "quat": [
+          0.483347,
+          -0.516099,
+          -0.483345,
+          -0.516134
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.39,
+          -0.38,
+          1.09
+        ],
+        "quat": [
+          0.97629601,
+          -0.21643961,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.38,
+        "phase": "reorient",
+        "pos": [
+          -0.2853501,
+          -0.323396,
+          1.0821295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          -0.2853501,
+          -0.323396,
+          0.9921295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.2853501,
+          -0.323396,
+          0.9721295
+        ],
+        "quat": [
+          0.70710678,
+          -0.70710678,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "nail_slide_joint": -0.02
+        }
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.39,
+          -0.32,
+          1.1
+        ],
+        "quat": [
+          0.93969262,
+          -0.34202014,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.3546295,
+          -0.343396,
+          1.0096499
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      },
+      {
+        "t": 0.79,
+        "phase": "action",
+        "pos": [
+          -0.2746295,
+          -0.343396,
+          1.0096499
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "joints": {
+          "frame_nail_slide_joint": -0.02
+        }
+      },
+      {
+        "t": 0.9,
+        "phase": "completion",
+        "pos": [
+          -0.3846295,
+          -0.403396,
+          1.0696499
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.43,
+          -0.4,
+          1.08
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "f7fef695e17370ab169c9d97ff37fd15c1d19140341f2eb468918661353a2c9e",
+    "poster.jpg": "ee5d2e7d6e4e2a91d480644478e0f78a374ae43a687eaf52f096ba08fdf1ab57",
+    "storyboard.jpg": "108943f387178b81aa12c3c5adec826c1f5f2842ddf61f04a65f385b55366373"
+  }
+}

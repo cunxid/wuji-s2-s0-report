@@ -1,0 +1,364 @@
+{
+  "task": "t30_toggle_clamp",
+  "version": 4,
+  "scene_version": 4,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "f903f278d8ac88e4fecd9c3424f4676af734919b627f8a5c79fecfc90958b780",
+  "source": {
+    "source_clip": "c032",
+    "source_npz": "trajectories/c032.npz",
+    "source_sha256": "a2db3491e45be15244140f965048a2fa1a41e45b53c5011899a3dbe7793990e1",
+    "source_frames": [
+      166,
+      168,
+      169,
+      171,
+      172,
+      174,
+      175,
+      177,
+      178,
+      180,
+      181,
+      183,
+      184,
+      186,
+      187,
+      189,
+      191,
+      192,
+      194,
+      195,
+      197,
+      198,
+      200,
+      201,
+      203,
+      204,
+      206,
+      207,
+      209,
+      210,
+      212,
+      214,
+      215,
+      217,
+      218,
+      220,
+      221,
+      223,
+      224,
+      226,
+      227,
+      229,
+      230,
+      232,
+      233,
+      235,
+      237,
+      238,
+      240,
+      241,
+      243,
+      244,
+      246,
+      247,
+      249,
+      250,
+      252,
+      253,
+      255,
+      256,
+      258,
+      260,
+      261,
+      263,
+      264,
+      266,
+      267,
+      269,
+      270,
+      272,
+      273,
+      275,
+      276,
+      278,
+      279,
+      281
+    ],
+    "source_asset": "local_mocap/cube40L250C_local_mocap",
+    "task_asset": "local_mocap/cube40L250C_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t30_toggle_clamp",
+    "title": "Seat the wood strip and close the toggle clamp",
+    "object_body": "strip",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the wood strip from the bench."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll it narrow-side-first for the loading bridge."
+      },
+      {
+        "name": "action",
+        "caption": "Slide it into the seat, roll it flat, then release it and press the clamp lever."
+      },
+      {
+        "name": "completion",
+        "caption": "The clamp pad holds the strip in the jig with the lever locked."
+      }
+    ],
+    "inhand_change": "Roll the strip about its long axis during insertion, then restore a flat seating face.",
+    "visible_goal": "The wood strip lies in the jig and the toggle lever and pad close onto it.",
+    "anchors": [
+      {
+        "name": "strip",
+        "kind": "body",
+        "world_pos": [
+          -0.3,
+          -0.44,
+          0.904642
+        ]
+      },
+      {
+        "name": "t30_jig",
+        "kind": "body",
+        "world_pos": [
+          -0.275,
+          -0.17,
+          0.89
+        ]
+      },
+      {
+        "name": "jig_seat",
+        "kind": "site",
+        "world_pos": [
+          -0.275,
+          -0.17,
+          0.9261421
+        ]
+      },
+      {
+        "name": "clamp_lever",
+        "kind": "body",
+        "world_pos": [
+          -0.32,
+          -0.085,
+          0.9622843
+        ]
+      },
+      {
+        "name": "clamp_lever_hinge",
+        "kind": "joint",
+        "axis": "0 1 0",
+        "range": "0 1.5708"
+      },
+      {
+        "name": "clamp_pad_slide",
+        "kind": "joint",
+        "axis": "-1 0 0",
+        "range": "0 0.003"
+      },
+      {
+        "name": "jig_loading_bridge",
+        "kind": "body",
+        "world_pos": [
+          -0.275,
+          -0.17,
+          0.89
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The square-stock symmetry may allow an equivalent fixed grasp. The slide and clamp motions are authored, not clearance or force validation."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t30_toggle_clamp/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.3,
+          -0.44,
+          0.904642
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.3,
+          -0.44,
+          1.04
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.3,
+          -0.44,
+          1.04
+        ],
+        "quat": [
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.3,
+          -0.44,
+          1.04
+        ],
+        "held": true
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.275,
+          -0.34,
+          0.949
+        ],
+        "quat": [
+          0.653281482,
+          -0.653281482,
+          0.27059805,
+          0.27059805
+        ]
+      },
+      {
+        "t": 0.61,
+        "phase": "action",
+        "pos": [
+          -0.275,
+          -0.23,
+          0.94
+        ],
+        "quat": [
+          0.653281482,
+          -0.653281482,
+          0.27059805,
+          0.27059805
+        ]
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.275,
+          -0.17,
+          0.9261421
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.79,
+        "phase": "action",
+        "pos": [
+          -0.275,
+          -0.17,
+          0.9261421
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ],
+        "hand_offset": [
+          -0.04,
+          0.105,
+          0.045
+        ]
+      },
+      {
+        "t": 0.88,
+        "phase": "action",
+        "pos": [
+          -0.275,
+          -0.17,
+          0.9261421
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "clamp_lever_hinge": 1.570796,
+          "clamp_pad_slide": 0.0015
+        },
+        "hand_offset": [
+          0.01,
+          0.105,
+          -0.01
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.275,
+          -0.17,
+          0.9261421
+        ],
+        "quat": [
+          0.707106781,
+          -0.707106781,
+          -0.0,
+          -0.0
+        ],
+        "held": false
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "d4e834f24a881460eeb1af65fcdd6d3f6a3d7c248d6dc6a9478161df93079f6e",
+    "poster.jpg": "334134c913be48d72be13299d4b44401125ac3f3d0063e3b3bee604eead80226",
+    "storyboard.jpg": "9f848d6c314066e9eb9797e246bd4278f3d3f99bf91a2f3b3f67eda8841fad4b"
+  }
+}

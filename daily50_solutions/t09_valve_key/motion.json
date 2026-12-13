@@ -1,0 +1,645 @@
+{
+  "task": "t09_valve_key",
+  "version": 9,
+  "scene_version": 9,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "719b297ca1a27972922a80a53c987750be62d6cfa23ffa72a0f9819feb0a33d8",
+  "source": {
+    "source_clip": "c045",
+    "source_npz": "trajectories/c045.npz",
+    "source_sha256": "532f36a120cd29ceaebc038d9338c1323b4547b177df3045de396f56a372ec10",
+    "source_frames": [
+      1281,
+      1284,
+      1286,
+      1289,
+      1292,
+      1294,
+      1297,
+      1299,
+      1302,
+      1305,
+      1307,
+      1310,
+      1313,
+      1315,
+      1318,
+      1320,
+      1323,
+      1326,
+      1328,
+      1331,
+      1334,
+      1336,
+      1339,
+      1341,
+      1344,
+      1347,
+      1349,
+      1352,
+      1355,
+      1357,
+      1360,
+      1362,
+      1365,
+      1368,
+      1370,
+      1373,
+      1376,
+      1378,
+      1381,
+      1383,
+      1386,
+      1389,
+      1391,
+      1394,
+      1397,
+      1399,
+      1402,
+      1404,
+      1407,
+      1410,
+      1412,
+      1415,
+      1418,
+      1420,
+      1423,
+      1425,
+      1428,
+      1431,
+      1433,
+      1436,
+      1439,
+      1441,
+      1444,
+      1446,
+      1449,
+      1452,
+      1454,
+      1457,
+      1460,
+      1462,
+      1465,
+      1467,
+      1470,
+      1473,
+      1475,
+      1478
+    ],
+    "source_asset": "local_mocap/cyl50h7_local_mocap",
+    "task_asset": "local_mocap/cyl50h7_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t09_valve_key",
+    "title": "Open the gate valve and fill the bucket",
+    "object_body": "valve_key",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Pick up the key from its rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Turn it upright and seat its end on the valve drive plate."
+      },
+      {
+        "name": "action",
+        "caption": "Walk the fingers around the seated key for three turns as the internal gate rises."
+      },
+      {
+        "name": "completion",
+        "caption": "Lift the key away and show water flowing into the bucket and a visible water surface."
+      }
+    ],
+    "inhand_change": "Three axial rotations of the key inside the fingers while its end remains seated.",
+    "visible_goal": "The gate advances 6 mm; the open valve is followed by a visible stream and collected water.",
+    "anchors": {
+      "valve_key": {
+        "kind": "body",
+        "world_pos": [
+          -0.33,
+          -0.44,
+          0.914998
+        ],
+        "world_quat": [
+          0.5,
+          -0.506098,
+          -0.493827,
+          -0.5
+        ],
+        "parent": null
+      },
+      "valve_key_end_face": {
+        "kind": "site",
+        "world_pos": [
+          -0.33026,
+          -0.461208,
+          0.914998
+        ],
+        "body": "valve_key",
+        "attributes": {
+          "name": "valve_key_end_face",
+          "pos": "0 0 -0.02121",
+          "quat": "1 0 0 0",
+          "size": "0.002",
+          "rgba": "1 0 0 0",
+          "group": "4"
+        }
+      },
+      "tap_cup_seat": {
+        "kind": "site",
+        "world_pos": [
+          -0.3,
+          -0.24,
+          1.19
+        ],
+        "body": "tap_rotor",
+        "attributes": {
+          "name": "tap_cup_seat",
+          "pos": "0 0 0",
+          "size": "0.003",
+          "rgba": "1 0.5 0 0",
+          "group": "4"
+        }
+      },
+      "tap_valve": {
+        "kind": "joint",
+        "world_pos": [
+          -0.3,
+          -0.24,
+          1.19
+        ],
+        "body": "tap_rotor",
+        "attributes": {
+          "name": "tap_valve",
+          "type": "hinge",
+          "axis": "0 0 1",
+          "range": "0 18.8496",
+          "frictionloss": "0.008",
+          "armature": "0.001",
+          "damping": "0.005",
+          "solreffriction": "0.004 1",
+          "solimpfriction": "0.9999 0.9999 0.001",
+          "solreflimit": "0.004 1",
+          "solimplimit": "0.99 0.999 0.001"
+        }
+      },
+      "tap_gate_feed": {
+        "kind": "joint",
+        "world_pos": [
+          -0.3,
+          -0.24,
+          1.075
+        ],
+        "body": "tap_gate",
+        "attributes": {
+          "name": "tap_gate_feed",
+          "type": "slide",
+          "axis": "0 0 1",
+          "range": "0 0.006",
+          "damping": "5",
+          "armature": "0.01"
+        }
+      },
+      "tap_nozzle": {
+        "kind": "site",
+        "world_pos": [
+          -0.201702,
+          -0.171171,
+          1.055
+        ],
+        "body": "standpipe",
+        "attributes": {
+          "name": "tap_nozzle",
+          "pos": "0.0982982 0.0688292 0.165",
+          "quat": "0 1 0 0",
+          "size": "0.003",
+          "rgba": "0 0.6 1 0",
+          "group": "4"
+        }
+      },
+      "bucket": {
+        "kind": "body",
+        "world_pos": [
+          -0.201702,
+          -0.171171,
+          0.89
+        ],
+        "world_quat": [
+          0.819152,
+          0.0,
+          0.0,
+          -0.573576
+        ],
+        "parent": null
+      },
+      "bucket_water": {
+        "kind": "body",
+        "world_pos": [
+          -0.201702,
+          -0.171171,
+          0.912
+        ],
+        "world_quat": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "parent": null
+      }
+    },
+    "uncertainties": [
+      "Water and gate motion are illustrative. No torque transmission, flow quantity or timed advantage is claimed."
+    ],
+    "notes": [
+      "Authored kinematic illustration of the preferred choreography; contact, grasp retention, forces and timing are not validated. Object and fixture outcomes are deliberately animated, not policy results."
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.33,
+          -0.44,
+          0.914998
+        ],
+        "quat": [
+          0.5,
+          -0.506098,
+          -0.493827,
+          -0.5
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.33,
+          -0.44,
+          1.014998
+        ],
+        "quat": [
+          0.5,
+          -0.506098,
+          -0.493827,
+          -0.5
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.35,
+          -0.29,
+          1.25121
+        ],
+        "quat": [
+          0.95371695,
+          0.0,
+          0.3007058,
+          0.0
+        ]
+      },
+      {
+        "t": 0.34,
+        "phase": "reorient",
+        "pos": [
+          -0.315,
+          -0.255,
+          1.23121
+        ],
+        "quat": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.4,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "tap_valve": 0.0,
+          "tap_gate_feed": 0.0
+        }
+      },
+      {
+        "t": 0.45,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          0.5,
+          0.0,
+          0.0,
+          0.8660254
+        ],
+        "joints": {
+          "tap_valve": 2.0943951023931953,
+          "tap_gate_feed": 0.0006666666666666666
+        }
+      },
+      {
+        "t": 0.5,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          -0.5,
+          0.0,
+          0.0,
+          0.8660254
+        ],
+        "joints": {
+          "tap_valve": 4.1887902047863905,
+          "tap_gate_feed": 0.0013333333333333333
+        }
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "tap_valve": 6.283185307179586,
+          "tap_gate_feed": 0.002
+        }
+      },
+      {
+        "t": 0.6,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          -0.5,
+          -0.0,
+          -0.0,
+          -0.8660254
+        ],
+        "joints": {
+          "tap_valve": 8.377580409572781,
+          "tap_gate_feed": 0.0026666666666666666
+        }
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          0.5,
+          -0.0,
+          -0.0,
+          -0.8660254
+        ],
+        "joints": {
+          "tap_valve": 10.471975511965978,
+          "tap_gate_feed": 0.003333333333333333
+        }
+      },
+      {
+        "t": 0.7,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "joints": {
+          "tap_valve": 12.566370614359172,
+          "tap_gate_feed": 0.004
+        }
+      },
+      {
+        "t": 0.75,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          0.5,
+          0.0,
+          0.0,
+          0.8660254
+        ],
+        "joints": {
+          "tap_valve": 14.660765716752367,
+          "tap_gate_feed": 0.004666666666666667
+        }
+      },
+      {
+        "t": 0.8,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          -0.5,
+          0.0,
+          0.0,
+          0.8660254
+        ],
+        "joints": {
+          "tap_valve": 16.755160819145562,
+          "tap_gate_feed": 0.005333333333333333
+        }
+      },
+      {
+        "t": 0.85,
+        "phase": "action",
+        "pos": [
+          -0.3,
+          -0.24,
+          1.21121
+        ],
+        "quat": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joints": {
+          "tap_valve": 18.84955592153876,
+          "tap_gate_feed": 0.006
+        }
+      },
+      {
+        "t": 0.9,
+        "phase": "completion",
+        "pos": [
+          -0.33,
+          -0.29,
+          1.26121
+        ],
+        "quat": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bodies": {
+          "water_0": {
+            "pos": [
+              -0.2047,
+              -0.1742,
+              1.045
+            ]
+          },
+          "water_1": {
+            "pos": [
+              -0.2017,
+              -0.1742,
+              1.029
+            ]
+          },
+          "water_2": {
+            "pos": [
+              -0.1987,
+              -0.1742,
+              1.013
+            ]
+          },
+          "water_3": {
+            "pos": [
+              -0.2047,
+              -0.1712,
+              0.9969999999999999
+            ]
+          },
+          "water_4": {
+            "pos": [
+              -0.2017,
+              -0.1712,
+              0.9809999999999999
+            ]
+          },
+          "water_5": {
+            "pos": [
+              -0.1987,
+              -0.1712,
+              0.965
+            ]
+          },
+          "water_6": {
+            "pos": [
+              -0.2047,
+              -0.1682,
+              0.949
+            ]
+          },
+          "water_7": {
+            "pos": [
+              -0.2017,
+              -0.1682,
+              0.9329999999999999
+            ]
+          },
+          "water_8": {
+            "pos": [
+              -0.1987,
+              -0.1682,
+              0.9169999999999999
+            ]
+          },
+          "bucket_water": {
+            "pos": [
+              -0.201702,
+              -0.171171,
+              1.015
+            ]
+          }
+        },
+        "rgba": {
+          "bucket_water_surface": [
+            0.74,
+            0.86,
+            0.92,
+            0.7
+          ],
+          "bucket_water_ripple_vis": [
+            0.74,
+            0.86,
+            0.92,
+            0.55
+          ]
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.36,
+          -0.34,
+          1.26121
+        ],
+        "quat": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "action_inhand": true
+  },
+  "media_sha256": {
+    "intended.gif": "259f025f1c9d4051fc48e927e3519409bdbfc03749560af3c0c9f278edf07197",
+    "poster.jpg": "85127a3a00883bf32c8014983912f861db4e3b0df1eca3b9f20c035cfbef5656",
+    "storyboard.jpg": "fa9ad738a6ee61649fae9b3a417d94e4aea6b7faa9cc6cd18b5426fc2874f636"
+  }
+}

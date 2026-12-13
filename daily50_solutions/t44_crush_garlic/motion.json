@@ -1,0 +1,601 @@
+{
+  "task": "t44_crush_garlic",
+  "version": 7,
+  "scene_version": 7,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 120,
+  "fps": 10,
+  "duration_s": 13.15,
+  "scene_sha256": "ffcab43a5a68a5f4069baae7115497f4ba5c6960718ac5b1529430bdc62e3e12",
+  "source": {
+    "source_clip": "c004",
+    "source_npz": "trajectories/c004.npz",
+    "source_sha256": "2222acb80ec2318d96796c02e87157f589afdd55fe71d2f092c85ce9c8f71149",
+    "source_frames": [
+      1747,
+      1748,
+      1749,
+      1750,
+      1751,
+      1752,
+      1753,
+      1754,
+      1755,
+      1756,
+      1757,
+      1758,
+      1759,
+      1760,
+      1761,
+      1762,
+      1763,
+      1764,
+      1765,
+      1766,
+      1767,
+      1768,
+      1769,
+      1770,
+      1771,
+      1772,
+      1773,
+      1774,
+      1775,
+      1776,
+      1777,
+      1778,
+      1779,
+      1780,
+      1781,
+      1782,
+      1783,
+      1784,
+      1785,
+      1786,
+      1787,
+      1788,
+      1789,
+      1790,
+      1791,
+      1792,
+      1793,
+      1794,
+      1795,
+      1796,
+      1797,
+      1798
+    ],
+    "source_asset": "local_mocap/cyl35x200z50_local_mocap",
+    "task_asset": "local_mocap/cyl35x200z50_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t44_crush_garlic",
+    "title": "Crush all three garlic cloves",
+    "object_body": "pestle",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the pestle from its rest."
+      },
+      {
+        "name": "reorient",
+        "caption": "Tilt the pestle upright and adjust grip depth above the mortar rim."
+      },
+      {
+        "name": "action",
+        "caption": "Press the working end onto the centre and wall-side cloves, repositioning within the fingers between them."
+      },
+      {
+        "name": "completion",
+        "caption": "Raise the pestle to show all three cloves crushed inside the mortar."
+      }
+    ],
+    "inhand_change": "Tilt and adjust the pestle within the grasp as its working end changes from centre to wall-side positions.",
+    "visible_goal": "Each whole clove is replaced by its four flattened pieces, all remaining in the mortar.",
+    "anchors": [
+      {
+        "name": "pestle",
+        "kind": "body",
+        "world_pos": [
+          -0.405,
+          -0.376699,
+          0.947899
+        ]
+      },
+      {
+        "name": "pestle_bottom",
+        "kind": "site",
+        "world_pos": [
+          -0.38,
+          -0.3333977,
+          0.947899
+        ]
+      },
+      {
+        "name": "clove_0",
+        "kind": "body",
+        "world_pos": [
+          -0.3065,
+          -0.2,
+          0.9708
+        ]
+      },
+      {
+        "name": "clove_1",
+        "kind": "body",
+        "world_pos": [
+          -0.335611,
+          -0.184846,
+          0.9708
+        ]
+      },
+      {
+        "name": "clove_2",
+        "kind": "body",
+        "world_pos": [
+          -0.333399,
+          -0.216484,
+          0.9708
+        ]
+      }
+    ],
+    "uncertainties": [
+      "Weak natural-turn fit: either end of this straight cylindrical pestle works, and a fixed upright hold may crush all cloves. Crushing is an authored visual swap."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t44_crush_garlic/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.405,
+          -0.376699,
+          0.947899
+        ],
+        "quat": [
+          0.610192033,
+          0.349789019,
+          -0.614530034,
+          0.35730402
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.405,
+          -0.3767,
+          1.11
+        ],
+        "quat": [
+          0.610192033,
+          0.349789019,
+          -0.614530034,
+          0.35730402
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.405,
+          -0.3767,
+          1.11
+        ],
+        "quat": [
+          0.610192033,
+          0.349789019,
+          -0.614530034,
+          0.35730402
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.405,
+          -0.3767,
+          1.11
+        ],
+        "held": true
+      },
+      {
+        "t": 0.49,
+        "phase": "action",
+        "pos": [
+          -0.325,
+          -0.2,
+          1.085
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.55,
+        "phase": "action",
+        "pos": [
+          -0.3151824,
+          -0.2,
+          1.0650404
+        ],
+        "quat": [
+          0.996194698,
+          -0.0,
+          -0.087155743,
+          -0.0
+        ]
+      },
+      {
+        "t": 0.62,
+        "phase": "action",
+        "pos": [
+          -0.3151824,
+          -0.2,
+          1.0200404
+        ],
+        "quat": [
+          0.996194698,
+          -0.0,
+          -0.087155743,
+          -0.0
+        ],
+        "rgba": {
+          "clove_0_vis": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "clove_0_piece_0_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_0_piece_1_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_0_piece_2_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_0_piece_3_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        "bodies": {
+          "clove_0_piece_0": {
+            "pos": [
+              -0.3135,
+              -0.20600000000000002,
+              0.9678
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "clove_0_piece_1": {
+            "pos": [
+              -0.2995,
+              -0.20600000000000002,
+              0.9678
+            ],
+            "quat": [
+              0.9537169507482269,
+              0.0,
+              0.0,
+              0.3007057995042731
+            ]
+          },
+          "clove_0_piece_2": {
+            "pos": [
+              -0.3135,
+              -0.194,
+              0.9678
+            ],
+            "quat": [
+              0.8191520442889918,
+              0.0,
+              0.0,
+              0.573576436351046
+            ]
+          },
+          "clove_0_piece_3": {
+            "pos": [
+              -0.2995,
+              -0.194,
+              0.9678
+            ],
+            "quat": [
+              0.6087614290087207,
+              0.0,
+              0.0,
+              0.7933533402912352
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.69,
+        "phase": "action",
+        "pos": [
+          -0.335611,
+          -0.184846,
+          1.0658
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": 0.76,
+        "phase": "action",
+        "pos": [
+          -0.335611,
+          -0.184846,
+          1.0208
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rgba": {
+          "clove_1_vis": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "clove_1_piece_0_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_1_piece_1_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_1_piece_2_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_1_piece_3_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        "bodies": {
+          "clove_1_piece_0": {
+            "pos": [
+              -0.342611,
+              -0.19084600000000002,
+              0.9678
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "clove_1_piece_1": {
+            "pos": [
+              -0.328611,
+              -0.19084600000000002,
+              0.9678
+            ],
+            "quat": [
+              0.9537169507482269,
+              0.0,
+              0.0,
+              0.3007057995042731
+            ]
+          },
+          "clove_1_piece_2": {
+            "pos": [
+              -0.342611,
+              -0.178846,
+              0.9678
+            ],
+            "quat": [
+              0.8191520442889918,
+              0.0,
+              0.0,
+              0.573576436351046
+            ]
+          },
+          "clove_1_piece_3": {
+            "pos": [
+              -0.328611,
+              -0.178846,
+              0.9678
+            ],
+            "quat": [
+              0.6087614290087207,
+              0.0,
+              0.0,
+              0.7933533402912352
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.83,
+        "phase": "action",
+        "pos": [
+          -0.3247166,
+          -0.216484,
+          1.0650404
+        ],
+        "quat": [
+          0.996194698,
+          0.0,
+          0.087155743,
+          0.0
+        ]
+      },
+      {
+        "t": 0.9,
+        "phase": "action",
+        "pos": [
+          -0.3247166,
+          -0.216484,
+          1.0200404
+        ],
+        "quat": [
+          0.996194698,
+          0.0,
+          0.087155743,
+          0.0
+        ],
+        "rgba": {
+          "clove_2_vis": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "clove_2_piece_0_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_2_piece_1_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_2_piece_2_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ],
+          "clove_2_piece_3_vis": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        "bodies": {
+          "clove_2_piece_0": {
+            "pos": [
+              -0.340399,
+              -0.22248400000000002,
+              0.9678
+            ],
+            "quat": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "clove_2_piece_1": {
+            "pos": [
+              -0.326399,
+              -0.22248400000000002,
+              0.9678
+            ],
+            "quat": [
+              0.9537169507482269,
+              0.0,
+              0.0,
+              0.3007057995042731
+            ]
+          },
+          "clove_2_piece_2": {
+            "pos": [
+              -0.340399,
+              -0.210484,
+              0.9678
+            ],
+            "quat": [
+              0.8191520442889918,
+              0.0,
+              0.0,
+              0.573576436351046
+            ]
+          },
+          "clove_2_piece_3": {
+            "pos": [
+              -0.326399,
+              -0.210484,
+              0.9678
+            ],
+            "quat": [
+              0.6087614290087207,
+              0.0,
+              0.0,
+              0.7933533402912352
+            ]
+          }
+        }
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.325,
+          -0.2,
+          1.11
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "media_sha256": {
+    "intended.gif": "cd0a7fc8830d25b87c8d670adca01dd5f3f9f6a4870871209052fcbb369e190f",
+    "poster.jpg": "6d864ae9d4e1b2a95140c7577a9894c230bc4a54152f7e6a06f1120f4859fa07",
+    "storyboard.jpg": "b556fc2fa96c05cbfb1a11c43bc32b6acc32e08aa6ab7c9cfe41e386decf714f"
+  }
+}

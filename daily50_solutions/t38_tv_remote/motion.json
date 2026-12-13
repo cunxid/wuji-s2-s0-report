@@ -1,0 +1,348 @@
+{
+  "task": "t38_tv_remote",
+  "version": 6,
+  "scene_version": 6,
+  "kinematic_illustration": true,
+  "physics_simulated": false,
+  "policy_rollout": false,
+  "arm_solved": false,
+  "success_claimed": false,
+  "scope": "Authored intended chore. Object, fixtures and outcomes are prescribed; no physical or S0 success is demonstrated.",
+  "hand_scope": "Pack hand only. Source finger poses and object-relative grasp during reorient; scripted approach, placement and release. When action_inhand is true, work fixes palm orientation and cycles source fingers without preserving the recorded object-relative grasp.",
+  "frame_count": 130,
+  "fps": 10,
+  "duration_s": 14.15,
+  "scene_sha256": "e358db3bd92d1bbeface81dc9a4dc44ea77ce812efd99b3446d77baf765b7632",
+  "source": {
+    "source_clip": "c057",
+    "source_npz": "trajectories/c057.npz",
+    "source_sha256": "7732a6a643e651aef6e8a2e0d32cecd00e0a7584e1910467a75d057d8b9186cc",
+    "source_frames": [
+      1325,
+      1326,
+      1327,
+      1328,
+      1329,
+      1330,
+      1331,
+      1332,
+      1333,
+      1334,
+      1335,
+      1336,
+      1337,
+      1338,
+      1339,
+      1340,
+      1341,
+      1342,
+      1343,
+      1344,
+      1345,
+      1346,
+      1347,
+      1348,
+      1349,
+      1350,
+      1351,
+      1352,
+      1353,
+      1354,
+      1355,
+      1356,
+      1357,
+      1358,
+      1359,
+      1360,
+      1361,
+      1362,
+      1363,
+      1364,
+      1365,
+      1366,
+      1367,
+      1368,
+      1369,
+      1370,
+      1371,
+      1372,
+      1373,
+      1374,
+      1375,
+      1376,
+      1377,
+      1378,
+      1379,
+      1380,
+      1381,
+      1382,
+      1383,
+      1384,
+      1385,
+      1386
+    ],
+    "source_asset": "local_mocap/ell50x12_local_mocap",
+    "task_asset": "local_mocap/ell50x12_local_mocap",
+    "exact_geometry": true
+  },
+  "storyboard": {
+    "task": "t38_tv_remote",
+    "title": "Turn the remote face-up and power the TV",
+    "object_body": "remote",
+    "phases": [
+      {
+        "name": "pickup",
+        "caption": "Lift the face-down remote from the table."
+      },
+      {
+        "name": "reorient",
+        "caption": "Roll the remote face-up in the fingers to expose its power key."
+      },
+      {
+        "name": "action",
+        "caption": "Aim its infrared end at the television and press the power key."
+      },
+      {
+        "name": "completion",
+        "caption": "The television picture appears; set the remote down face-up."
+      }
+    ],
+    "inhand_change": "Roll the button face upward while keeping the infrared end available for aiming.",
+    "visible_goal": "The TV screen switches from dark glass to its picture and the remote is returned face-up.",
+    "anchors": [
+      {
+        "name": "remote",
+        "kind": "body",
+        "world_pos": [
+          -0.33,
+          -0.28,
+          0.8962
+        ]
+      },
+      {
+        "name": "remote_power_zone",
+        "kind": "site",
+        "world_pos": [
+          -0.3606077,
+          -0.2029859,
+          0.8909
+        ]
+      },
+      {
+        "name": "remote_power_key",
+        "kind": "site",
+        "world_pos": [
+          -0.3593757,
+          -0.2011199,
+          0.8912
+        ]
+      },
+      {
+        "name": "remote_front_end",
+        "kind": "site",
+        "world_pos": [
+          -0.3799936,
+          -0.1933937,
+          0.8962
+        ]
+      },
+      {
+        "name": "tv_ir",
+        "kind": "site",
+        "world_pos": [
+          0.00264,
+          0.4101476,
+          0.94
+        ]
+      },
+      {
+        "name": "tv_screen_centre",
+        "kind": "site",
+        "world_pos": [
+          0.0025882,
+          0.4103407,
+          1.074
+        ]
+      }
+    ],
+    "uncertainties": [
+      "The press and TV response are authored. This shows a preferred grip transition without proving it is necessary."
+    ],
+    "notes": "Authored kinematic illustration of a preferred complete chore. Object, hand and outcome changes are prescribed; this is not a policy rollout, contact validation, timing result or success certificate.",
+    "source_files": [
+      "s2/benchmark/InHouse/daily50/t38_tv_remote/scene.xml",
+      "s2/reports/dashboard/daily50_rotation_work.json"
+    ],
+    "keyframes": [
+      {
+        "t": 0,
+        "phase": "pickup",
+        "pos": [
+          -0.33,
+          -0.28,
+          0.8962
+        ],
+        "quat": [
+          -0.183012906,
+          -0.183012906,
+          0.683012647,
+          0.683012647
+        ],
+        "held": false
+      },
+      {
+        "t": 0.12,
+        "phase": "pickup",
+        "pos": [
+          -0.33,
+          -0.28,
+          1.055
+        ],
+        "quat": [
+          -0.183012906,
+          -0.183012906,
+          0.683012647,
+          0.683012647
+        ],
+        "held": true
+      },
+      {
+        "t": 0.25,
+        "phase": "reorient",
+        "pos": [
+          -0.33,
+          -0.28,
+          1.055
+        ],
+        "quat": [
+          -0.183012906,
+          -0.183012906,
+          0.683012647,
+          0.683012647
+        ],
+        "held": true
+      },
+      {
+        "t": 0.43,
+        "phase": "reorient",
+        "pos": [
+          -0.33,
+          -0.28,
+          1.055
+        ],
+        "held": true
+      },
+      {
+        "t": 0.52,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.15,
+          1.035
+        ],
+        "quat": [
+          0.677987936,
+          -0.677987936,
+          0.200829176,
+          -0.200829176
+        ]
+      },
+      {
+        "t": 0.65,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.15,
+          1.035
+        ],
+        "quat": [
+          0.677987936,
+          -0.677987936,
+          0.200829176,
+          -0.200829176
+        ],
+        "rgba": {
+          "tv_glass": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "tv_led": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "emission": {
+          "d50_tv_image": 1
+        },
+        "lights": {
+          "tv_glow": true
+        }
+      },
+      {
+        "t": 0.77,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.15,
+          1.035
+        ],
+        "quat": [
+          0.677987936,
+          -0.677987936,
+          0.200829176,
+          -0.200829176
+        ]
+      },
+      {
+        "t": 0.89,
+        "phase": "action",
+        "pos": [
+          -0.33,
+          -0.28,
+          0.8962
+        ],
+        "quat": [
+          0.677987936,
+          -0.677987936,
+          0.200829176,
+          -0.200829176
+        ]
+      },
+      {
+        "t": 1,
+        "phase": "completion",
+        "pos": [
+          -0.33,
+          -0.28,
+          0.8962
+        ],
+        "quat": [
+          0.677987936,
+          -0.677987936,
+          0.200829176,
+          -0.200829176
+        ],
+        "held": false
+      }
+    ],
+    "camera": {
+      "lookat": [
+        -0.18,
+        0.05,
+        1.04
+      ],
+      "distance": 1.15,
+      "azimuth": 105,
+      "elevation": -18
+    }
+  },
+  "media_sha256": {
+    "intended.gif": "125d1933b56a7f4803696f7d2fbe45ec7ad97830f7e2a71b9730e638e1af0f97",
+    "poster.jpg": "83eff0e072116d33f6755e95e813dcb94b62fa185204a53212b97fe0587baf94",
+    "storyboard.jpg": "b4a86a1181ee4089ade0a7ad6ea48df4734687179393f4e64bcdb1d3d8dd8b20"
+  }
+}
