@@ -1,0 +1,52 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>t01_hammer_nail · pass 12</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1250px;margin:24px auto;padding:0 18px;color:#202832;background:#f7f9fb}a{color:#175fa5}h1{font-size:30px}h2{font-size:22px}h3{font-size:16px}section,.status{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:18px;margin:18px 0}.status{border-left:5px solid #c57716}.chip{display:inline-block;border:1px solid #abb7c5;border-radius:20px;padding:1px 10px;font-size:13px}.traj{width:100%;height:580px;border:1px solid #cdd7e0;border-radius:8px}.cap,figcaption{font-size:14px;color:#526171}.empty{padding:20px;border:1px dashed #adb9c5;border-radius:8px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #d7dfe7}td:last-child{min-width:280px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}summary{cursor:pointer}video{width:100%;border-radius:8px}figure{margin:12px 0}nav{display:flex;gap:16px;flex-wrap:wrap}code{overflow-wrap:anywhere}@media(max-width:600px){body{padding:0 10px}.traj{height:540px}section{padding:12px}}</style></head><body>
+<nav><a href='../../index.html'>Report home</a><a href='../../daily50_solutions/t01_hammer_nail/index.html'>Intended solution</a><a href='../../daily50_trials.html'>Daily50 results</a><a href='../../search_harness/t01_hammer_nail_p12.html'>Detailed standard runner page</a></nav>
+<h1>t01_hammer_nail · pass 12</h1><p>One current-harness attempt · four pipeline stages · artifact-backed report</p>
+<div class='status'><strong>no bundle: S2&#x27;s search found no executable candidate among 8 (I = 0 for 3, C = 0 for 5)</strong><p>No S0 rehearsal or task-scene execution occurred. No judged result was produced.</p></div>
+<nav><a href='#step1'>Step 1</a><a href='#step2'>Step 2</a><a href='#step3'>Step 3</a><a href='#step4'>Step 4</a></nav>
+<section id='step1'><h2>Step 1 — Planner keypoints</h2><p><span class='chip'>preview</span> Planner keypoints, drawn with the observed object mesh. No rollout was performed.</p><iframe class='traj' src='view.html#run=plan&row=0&az=215&el=24&d=1.0' title='Interactive planner keypoints: drag to orbit, scrub or play'></iframe><p class='cap'>Spline through planner keypoints and their stated attitudes; no generated action rows, in-hand motion or physical timing. Simplified display mesh: 2,128 triangles, 5 mm vertex clustering; not collision geometry. Drag to orbit; use the slider or Play to inspect the path.</p><details><summary>Planner instruction and requested actions</summary><p>Drive both nails flush: the nail on top of the board and the side nail beneath the frame crosspiece. Reorient the hammer in your fingers between the two access directions.</p><h3>motion</h3><pre>{
+  &quot;kind&quot;: &quot;turn_in_hand&quot;,
+  &quot;between&quot;: [
+    &quot;K4&quot;,
+    &quot;K5&quot;
+  ],
+  &quot;about_own&quot;: [
+    1,
+    0,
+    0
+  ],
+  &quot;degrees&quot;: 90,
+  &quot;cycles&quot;: 1,
+  &quot;what&quot;: &quot;Quarter-turn about the thin-side normal in free air; wrist stays still during finger reorientation.&quot;
+}</pre><h3>actions</h3><pre>[
+  {
+    &quot;kind&quot;: &quot;strike&quot;,
+    &quot;at&quot;: 3,
+    &quot;to&quot;: [
+      -0.3758737,
+      -0.18,
+      0.9839327
+    ],
+    &quot;speed_m_s&quot;: 0.35,
+    &quot;repeat&quot;: 2,
+    &quot;may_contact&quot;: {
+      &quot;number&quot;: 9,
+      &quot;what&quot;: &quot;top nail and wood board&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;strike&quot;,
+    &quot;at&quot;: 5,
+    &quot;to&quot;: [
+      -0.26243269999999996,
+      -0.2908737,
+      1.01
+    ],
+    &quot;speed_m_s&quot;: 0.35,
+    &quot;repeat&quot;: 2,
+    &quot;may_contact&quot;: {
+      &quot;number&quot;: 0,
+      &quot;what&quot;: &quot;side nail in the frame board&quot;
+    }
+  }
+]</pre><p><a href='source_plan.json'>Planner source JSON</a> · <a href='plan.json'>3D preview data</a></p></details></section><section id='step2'><h2>Step 2 — Selected generated trajectory</h2><p><span class='chip'>not run</span> No bundle was selected. No generated reference was saved for rehearsal or execution.</p><p>8 candidates were recorded. Scores describe search checks, not S0 or task-scene measurements.</p><div class='table-scroll'><table class='t'><thead><tr><th>#</th><th>Grasp</th><th>I</th><th>C</th><th>F</th><th>Order</th><th>Recorded reason</th></tr></thead><tbody><tr><td>1</td><td>hammerS_20261023_204056_56s @ -120.0 deg</td><td>0.0</td><td>—</td><td>0.0</td><td>0.0</td><td>the arm cannot follow from row 195 (carry) on; worst at row 373 (carry): 15 mm, 5 deg off, the wrist 0.43 m from the shoulder; the arm HAS a posture for this pose moved 6 cm along +x, or 6 cm along +y, or 6 cm along +z</td></tr><tr><td>2</td><td>hammerS_20261023_210635_60s @ -120.0 deg</td><td>0.2871</td><td>0</td><td>0.0</td><td>0.0</td><td>the held thing is short of its 5 mm from row 105 to row 418 and 31 mm INSIDE thing 0 of the look at row 135: it needs 36 mm more room, not 0.36 (row 105 is only the FIRST row short of what is asked). in the loaded stretch (the carry), row 105 (loaded_curve) the held thing (held_object) is 4.6 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.330, -0.320, 0.935), thing 0 of the look; over the whole stretch its least room is -31.1 mm (row 135): 36.1 mm are missing, rows 105 to 418 are short</td></tr><tr><td>3</td><td>session_003__pick_hammerL__20260917T0850 @ -120.0 deg</td><td>0.0</td><td>—</td><td>0.0002</td><td>0.0</td><td>the arm cannot follow from row 189 (carry) on; worst at row 193 (carry): 17 mm, 12 deg off, the wrist 0.43 m from the shoulder; the arm HAS a posture for this pose moved 6 cm along +x, or 6 cm along +y, or 6 cm along +z</td></tr><tr><td>4</td><td>session_113__12330_8_1520633399 @ -120.0 deg</td><td>0.0</td><td>—</td><td>0.0002</td><td>0.0</td><td>the arm has no posture for the FIRST wrist pose (where the hand comes in for this grasp): 14 mm, 123 deg off at best, the wrist 0.64 m from the shoulder; no move of 6 cm along x, y or z gives this pose a posture: it is the wrist&#x27;s ATTITUDE there the arm cannot take, or the place is far out of reach; no turn of this grasp about the vertical gives it one</td></tr><tr><td>5</td><td>session_012__pick_quad50__20260920T15084 @ -120.0 deg</td><td>0.0773</td><td>0</td><td>0.0002</td><td>0.0</td><td>the held thing is short of its 5 mm from row 189 to row 533 and 29 mm INSIDE the table at row 526: it needs 34 mm more room, not 0.36 (row 189 is only the FIRST row short of what is asked). in the loaded stretch (the carry), row 189 (loaded_curve) the held thing (held_object) is 4.6 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.467, -0.470, 0.890); over the whole stretch its least room is -29.2 mm (row 526): 34.2 mm are missing, rows 189 to 533 are short</td></tr><tr><td>6</td><td>session_004__pick_cyl35x200z50__20260929 @ -120.0 deg</td><td>0.3193</td><td>0</td><td>0.0007</td><td>0.0</td><td>the held thing is short of its 5 mm from row 233 to row 763 and 29 mm INSIDE the table at row 757: it needs 34 mm more room, not 0.09 (row 233 is only the FIRST row short of what is asked). in the loaded stretch (the carry), row 233 (loaded_curve) the held thing (held_object) is 4.9 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.480, -0.443, 0.890); over the whole stretch its least room is -29.1 mm (row 757): 34.1 mm are missing, rows 233 to 763 are short</td></tr><tr><td>7</td><td>session_004__pick_ell50x12__20260921T025 @ -120.0 deg</td><td>0.0261</td><td>0</td><td>0.0001</td><td>0.0</td><td>the held thing is short of its -8 mm from row 97 to row 477 and 44 mm INSIDE the table at row 132: it needs 37 mm more room, not 0.22 (row 97 is only the FIRST row short of what is asked). in the loaded stretch (the carry), row 97 (loaded_curve) the held thing (held_object) is -7.9 mm from the seen scene where -7.7 mm are asked; the scene box there is nearest the palm at (-0.473, -0.406, 0.890); over the whole stretch its least room is -44.3 mm (row 132): 36.6 mm are missing, rows 97 to 477 are short</td></tr><tr><td>8</td><td>session_004__pick_cyl35x200z50__20260929 @ -120.0 deg</td><td>0.1122</td><td>0</td><td>0.0013</td><td>0.0</td><td>the held thing is short of its 5 mm from row 228 to row 818 and 29 mm INSIDE the table at row 814: it needs 34 mm more room, not 1.44 (row 228 is only the FIRST row short of what is asked). in the loaded stretch (the carry), row 228 (loaded_curve) the held thing (held_object) is 3.6 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.490, -0.439, 0.890); over the whole stretch its least room is -28.5 mm (row 814): 33.5 mm are missing, rows 228 to 818 are short</td></tr></tbody></table></div></section><section id='step3'><h2>Step 3 — Recorded S0 rehearsal</h2><p><span class='chip'>not run</span> Not run: the pass stopped before S0 rehearsal. No rehearsal record exists.</p></section><section id='step4'><h2>Step 4 — Task-scene record and final video</h2><p><span class='chip'>not run</span> Not run: the pass stopped before task-scene execution. No task-scene record or execution video exists.</p><figure><video controls playsinline preload='metadata' poster='preview.jpg' src='attempt_summary.mp4'></video><figcaption>Planner preview; no S0 rehearsal or task-scene execution occurred.</figcaption></figure><p><a href='attempt_summary.mp4' download>Download preview video (MP4)</a> · <a href='video.json'>Video provenance</a></p></section><p class='cap'>Source: <code>s2/outputs/harness_round/s0skill/tracknet/runner/passes/t01_hammer_nail/p12</code>. The 3D preview is an illustration of planner output; it does not establish feasibility or success.</p>
+</body></html>
