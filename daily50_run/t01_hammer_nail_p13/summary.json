@@ -17,15 +17,25 @@
   },
   "stages": {
     "step1": {
-      "state": "preview",
-      "message": "Planner keypoints, drawn with the observed object mesh. This view is a planner illustration.",
-      "asset": "plan.json",
-      "rows": 401,
-      "keypoints": 6
+      "state": "paired_reference",
+      "message": "Object and wrist poses sampled together at each generated keypoint match. Nominal targets and target misses remain in the linked JSON.",
+      "asset": "generated_keypoints.json",
+      "keypoints": 6,
+      "provenance": {
+        "bundle_sha256": "4bb563a92e5a2ca0ca5bd5a81c9abba7525f677da7f33b49789dca4032e0e6c7",
+        "scene_sha256": "3b142bf0af47b6e26978ba79845749de92d390fb9915fbb25484bc0eb8e4c74b",
+        "bench_sha256": "17fc5158c5cecaa9fe6350f7392011a133f8be57d227b3d48120587f5c767b39",
+        "projected_from_saved_rows": true,
+        "standard_pass_selected": false,
+        "new_simulation": false
+      }
     },
     "step2": {
-      "state": "not_run",
-      "message": "Standard pass: no bundle was selected for rehearsal or execution. The separate S0 diagnostic below uses a reconstructed reference from a rejected candidate."
+      "state": "diagnostic_reference",
+      "standard_state": "not_run",
+      "rows": 1125,
+      "asset": "dense/trajectory.json",
+      "message": "All 1,125 saved object and wrist frames at 50 Hz are available for the rejected candidate used in the separate S0 diagnostic. The standard pass selected no candidate."
     },
     "step3": {
       "state": "not_run",

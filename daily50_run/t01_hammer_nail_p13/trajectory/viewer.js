@@ -164,20 +164,20 @@
   View.prototype.resources = function (id) {       // what one call needs in this view, built once
     if (this.res[id]) return this.res[id];
     var d = loaded[id], self = this, r = { mesh: this.tris(trisOf(d.mesh.v, d.mesh.f)) };
-    function track(arr, count) {
+    function track(arr, count, colour) {
       var o = [];
-      for (var i = 0; i < count; i++) { var c = d.phaseOf[i].rgb; o.push(arr[i * 7] / 1e4, arr[i * 7 + 1] / 1e4, arr[i * 7 + 2] / 1e4, c[0], c[1], c[2]); }
+      for (var i = 0; i < count; i++) { var c = colour || d.phaseOf[i].rgb; o.push(arr[i * 7] / 1e4, arr[i * 7 + 1] / 1e4, arr[i * 7 + 2] / 1e4, c[0], c[1], c[2]); }
       return self.lines(o);
     }
     function ticks(arr, count, len) {              // a short triad every 12 rows: the rotation along the track
       var o = [], cols = [[0.9, 0.15, 0.15], [0.1, 0.65, 0.15], [0.15, 0.35, 0.95]];
-      for (var i = 0; i < count; i += 12) {
+      for (var i = 0; i < count; i += d.source_rows ? 1 : 12) {
         var P = pose(arr, i);
         for (var a = 0; a < 3; a++) o.push(P.p[0], P.p[1], P.p[2], cols[a][0], cols[a][1], cols[a][2], P.p[0] + P.R[0][a] * len, P.p[1] + P.R[1][a] * len, P.p[2] + P.R[2][a] * len, cols[a][0], cols[a][1], cols[a][2]);
       }
       return self.lines(o);
     }
-    r.tc = track(d.tc, d.rows); r.wc = track(d.wc, d.rows); r.ta = track(d.ta, d.rows_recorded); r.pa = track(d.pa, d.rows_recorded);
+    r.tc = track(d.tc, d.rows); r.wc = track(d.wc, d.rows, d.wrist_axes ? WRIST : null); r.ta = track(d.ta, d.rows_recorded); r.pa = track(d.pa, d.rows_recorded);
     r.tcTicks = ticks(d.tc, d.rows, 0.022); r.wcTicks = ticks(d.wc, d.rows, 0.03); r.taTicks = ticks(d.ta, d.rows_recorded, 0.022);
     r.wkTicks = (function () {                     // the wrist's own axes at every keypoint (a run with wrist_axes: S2's wrist keypoints)
       var o = [], cols = [[0.9, 0.15, 0.15], [0.1, 0.65, 0.15], [0.15, 0.35, 0.95]];
@@ -369,6 +369,7 @@
   }
   function describe(id, row) {
     var d = loaded[id], r = Math.min(row, d.rows - 1), s = d.phaseOf[r];
+    if (d.source_rows) return '<b>paired keypoint ' + (r + 1) + '</b> of ' + d.rows + ' &nbsp;·&nbsp; saved row ' + d.source_rows[r] + ' (' + (d.source_rows[r] * d.dt).toFixed(2) + ' s) &nbsp;·&nbsp; discrete object and wrist poses; no interpolation';
     if (d.no_time) return '<b>point ' + r + '</b> of ' + (d.rows - 1) + ' along the way (points 2 mm apart: not time steps) &nbsp;·&nbsp; <span class="vchip" style="background:' +
       (T.phases[s.phase] || '#888') + '"></span><b>' + esc(s.phase) + '</b>';
     return '<b>row ' + r + '</b> of ' + (d.rows - 1) + ' (tick ' + (d.row0_tick + r) + ') &nbsp;·&nbsp; ' + (r * d.dt).toFixed(2) + ' s &nbsp;·&nbsp; <span class="vchip" style="background:' +
@@ -401,8 +402,8 @@
   // ---------------------------------------------------------------- loop and controls
   var last = 0, carry = 0;
   function frame(now) {
-    if (S.playing) {
-      carry += (now - last) / 1000 / 0.02 * S.speed;
+    if (S.playing && loaded[S.left]) {
+      carry += (now - last) / 1000 / (loaded[S.left].playback_interval || 0.02) * S.speed;
       var step = Math.floor(carry);
       if (step > 0) { carry -= step; if (S.row + step >= maxRows() - 1) { setRow(maxRows() - 1); setPlaying(false); } else setRow(S.row + step); }
     }
