@@ -1,12 +1,12 @@
 # Overnight S0 harness work
 
-Updated 2026-12-14T07:14:04.428280+00:00. **Active: r16 is installed and fresh nominal no-S0 controls passed; F remains unvalidated.** S0 and benchmark requirements remain unchanged. [Previous report snapshot](s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.html).
+Updated 2026-12-14T07:33:53.080109+00:00. **Active: r16 is installed and fresh nominal no-S0 controls passed; F remains unvalidated.** S0 and benchmark requirements remain unchanged. [Previous report snapshot](s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.html).
 
 ## Current runtime: r16 activated
 
 **`r16_link64_coverplan` is active; S0 remains frozen. F is still unknown.** Offline clearance C and the scene planner now use the same immutable hand model with **21 training cover geometries**. The release has 443 pinned files and 97 mesh files. Current runtime identity: `92910591758e7a057a7143a354772c87b0f0893e6c2c66a691338f9db38fd6cb`.
 
-**E = C × I × F:** C screens collision clearance, I screens arm and trajectory feasibility, and F estimates S0 reference-tracking feasibility. The corrected geometry and C/I integration have been revalidated by software checks; every proposed motion still needs its own geometry, reach, limits, timing, support, contact and real-rehearsal checks. This does not turn unknown F into a pass. **Fresh F probing, training, calibration and untouched qualification are still required under the current identity.** No new F has been fitted or promoted, and no counted Daily50 success is claimed.
+**E = C × I × F:** C screens collision clearance, I screens arm and trajectory feasibility, and F estimates S0 reference-tracking feasibility. The corrected geometry and C/I integration have been revalidated by software checks; every proposed motion still needs its own geometry, reach, limits, timing, support, contact and real-rehearsal checks. This does not turn unknown F into a pass. **Current-identity F probing, fitting and calibration have completed. The sealed m7 candidate cannot satisfy the unchanged rejection-decision gate, even before qualification.** It stays unqualified and inactive, so active F remains unknown; all 165 holdouts are preserved unmeasured. No counted Daily50 success is claimed.
 
 The earlier bare-model coverage gap of **7.994 mm** was a **zero-step point witness**, not a rollout collision bound or a safety margin. The planner now receives the covered model itself; that witness cannot certify any new trajectory.
 
@@ -15,10 +15,22 @@ The earlier bare-model coverage gap of **7.994 mm** was a **zero-step point witn
 | Covered geometry / planner integration | **8 passed** | Installed CPU checks; 4.33 s |
 | Release transition, model, perception, resume and resource checks | **90 passed + 52 subtests** | Installed CPU checks; 6.76 s |
 | Native no-S0 controls | **Two nominal episodes completed** | Empty hand and one cube push; measurements below |
-| B05 native probes | **15 executed; 12/15 full-reference tracking checks passed** | Continuous-delivery readout pending; no qualified-turn claim |
-| New F and counted Daily50 results | **None** | No new trained/qualified predictor or counted task success |
+| B05 native probes | **15 executed; 12/15 full-reference tracking checks passed** | Continuous readout complete; all 15 excluded from F qualification |
+| New F and counted Daily50 results | **m7 fit sealed; mathematical prequalification failure** | No promotion; 165 holdouts unmeasured; active F unknown; no counted task success |
 
 [Activation receipt](s0_overnight_assets/link64_20261214/r16_activation.json) · [Current evidence and identities](s0_overnight.json). The activation receipt is preserved as written; its native-controls-pending field describes activation time, before the two controls below completed.
+
+## Fresh blind planning and executor maintenance
+
+**Fresh blind `t01_r16_p14` planning is in progress against current version 8.** This is planning status, not a passed task or a new successful S0 rollout.
+
+A separate antipodal-rotation fix changed two mutable executor program files and added regression coverage; **15 tests passed**. The frozen r16 release, physics/native payload and sealed m7 model are unchanged. [Installed executor-fix receipt](s0_overnight_assets/link64_20261214/r16_executor_antipodal_installed.json).
+
+## Current pickup infrastructure check
+
+The implicit historical r11 fallback in the pickup selector is fixed; **13 focused tests plus 12 subtests passed**. The fresh r16 t01 pickup diagnostic now finds two clear, reachable candidates from two recordings across all four existing forms. Its status remains **UNVALIDATED**: actual S0 hold is unknown and requires a real rehearsal. No native rollout or task success is claimed by this check. Earlier unknown artifacts remain archived unchanged.
+
+[Public infrastructure summary](s0_overnight_assets/link64_20261214/r16_pickup_summary.json) · [Installed diagnostic receipt](s0_overnight_assets/link64_20261214/r16_pickup_receipt.json)
 
 ## Fresh r16 no-S0 controls
 
@@ -33,9 +45,82 @@ The push's separate perceived target translation was **14.571 mm**, with reporte
 
 [Fresh empty-hand receipt](s0_overnight_assets/link64_20261214/r16_empty_hand_01.json) · [Fresh push receipt](s0_overnight_assets/link64_20261214/r16_push_pa04_01.json). The replay below remains the earlier r15 recording; no r16 replay is claimed.
 
+## B06: development evidence and frozen F split
+
+**249 current-r16 development references have been measured and imported: 174 training-role references plus 75 calibration references.** The reviewed matrix is **`core_plus_reserve`**. Its labels measure nominal whole-reference tracking to the end, not successful delivery of an intended turn or a completed task.
+
+| Frozen role | References / source groups | Current native evidence |
+|---|---|---|
+| Fit | 116 / 4 | 67 passes, 49 failures; no unknown labels |
+| Early stopping | 58 / 2 | 32 passes, 26 failures; no unknown labels |
+| Calibration | 75 / 3 | 52 passes, 23 failures; no unknown labels |
+| Untouched qualification | 165 / 5 | No outcomes or imports; remains untouched |
+
+The **414-reference split is frozen**, SHA256 `adc38ca20bb71e006ec1e6ac97f5e03eca38953583a0c60445424054bc6f32f2`. Selection used only training-role outcomes. The core fit-turn negatives numbered 13, below the predeclared floor of 16, so the entire 24-reference training reserve was measured and retained. Calibration was measured only after this matrix and exact split were frozen; its outcomes cannot change selection.
+
+The import validation confirms exact frozen development coverage, with no unknown or skipped shards and **zero qualification references imported**. These native-label counts do not establish calibrated prediction, delivered-turn qualification or task success. **The later sealed m7 fit cannot meet the unchanged rejection gate; it is unqualified and inactive, and qualification remains unmeasured.** The source records retain their earlier at-selection, pre-fit or import-time status.
+
+[Training-role public readout](s0_overnight_assets/link64_20261214/b06_train_public_readout.json) · [Calibration public readout](s0_overnight_assets/link64_20261214/b06_calibration_public_readout.json) · [Exact development import validation](s0_overnight_assets/link64_20261214/b06_development_import.json) · [Train-only selection decision](s0_overnight_assets/link64_20261214/b06_train_only_decision.json) · [Selected matrix](s0_overnight_assets/link64_20261214/b06_selection.json) · [Successful freeze receipt](s0_overnight_assets/link64_20261214/b06_freeze_receipt.json) · [Frozen 414-reference declaration](s0_overnight_assets/link64_20261214/b06_frozen_split.json)
+
+### m7 cannot meet the existing rejection gate
+
+**The five-member m7 F candidate is trained and sealed, but fails a mathematical prequalification check. It remains exploratory, unqualified and inactive; active F remains unknown.** One declared fit completed in 125.89 seconds using the 249 development references, with no extra fit or reseed. Candidate model SHA256: `00edbcee923579604b225b4082d10f8ffe325fc3efe61701288a4bd62c4e186e`.
+
+The five sealed endpoint-map minima imply **every finite ensemble F ≥ 107/280 = 0.382142857**. The unchanged “will fail” rule requires **F < 0.3**. Therefore m7 can produce at most **zero rejection decisions**, while the existing gate requires **at least 20**. This obstruction holds independently of holdout labels; the bound remains above 0.3 after the checked numerical margin, and NaN does not satisfy the strict comparison.
+
+**All 165 qualification references remain unmeasured.** No qualification score or claim was created, no model inference or native run was needed for this proof, and no thresholds, maps or weights changed. The original candidate seal and fit readout retain their dated, earlier “await qualification” status. This mathematical rejection is not an observed holdout result or a task failure.
+
+The fitted calibration set had AUROC **0.653**, correct “will track” decisions **81.5% over 27 decisions**, **zero “will fail” decisions**, top-1 **66.7% across three groups**, ECE **0.061**, and maximum bin gap **0.105**. These remain **in-sample diagnostics of the fitted calibration maps**, not untouched qualification or evidence of useful turn prediction.
+
+[Exact prequalification bound](s0_overnight_assets/link64_20261214/b06_m7_prequalification_bound.json) · [Proof explanation and limits](s0_overnight_assets/link64_20261214/b06_m7_PREQUALIFICATION_BOUND.md) · [Original sealed candidate receipt](s0_overnight_assets/link64_20261214/b06_m7_candidate_seal.json) · [Original sealed fit readout](s0_overnight_assets/link64_20261214/b06_m7_SEALED_READOUT.md)
+
+## B05: continuous acquisition and turn readout
+
+**The fresh r16 B05 batch completed 12/15 whole-reference tracking checks.** All 15 references started from the ground and reached their intended pre-turn anchor before any sticky tracking loss. Acquisition, turn and terminal hold stayed in one continuous native run, with no held-state reset or controller restart at the turn. Every intended anchor and all 150 rows of motion plus final hold were observed.
+
+The three failures remain visible: cube still −30° first failed during commanded motion (row 243); screw hold and screw still +30° failed in the final hold (rows 378 and 408). The cube's eventual +112.44° reading occurred after loss, with contact on only 65/150 motion-plus-hold rows; it is not a successful positive turn. Both failed screw cases retained detected contact, with final full relative orientation errors of 49.34° and 52.17°. Contact alone did not prevent drift. Screw still −30° passed the native rule but ended at only −10.87°, with 41.93° full relative orientation error.
+
+These hammer records were selected before rendering to include a hold control and both turn signs. Each is one nominal observation of the actual hammer mesh:
+
+| Hammer reference | Native full-reference check | Signed turn at motion end / final hold | Final full relative orientation error | Motion + hold contact |
+|---|---|---|---|---|
+| Hold (target 0°) | Passed | −4.69° / −4.35° drift | 10.00° | 150/150 observed rows |
+| Still wrist +30° | Passed | +30.43° / +32.26° | 2.65° | 150/150 observed rows |
+| Ratchet wrist −30° | Passed | −31.32° / −33.16° | 5.81° | 150/150 observed rows |
+
+### Current r16: commanded reference versus measured motion
+
+Three preselected hammerL bench diagnostic records show a hold control and both turn signs. The t01 task uses hammerS; these clips do not demonstrate a task-scene solution. Each comparison includes **all 484 rows** from initial acquisition through final hold: 50 fps, 9.68 s of encoded video, with native row timestamps from 0 to 9.66 s. The left panel shows the declared object/wrist reference; the right shows measured native object, palm and finger poses. Both use the actual hammer mesh, the selected source covered-hand XML with all 21 training covers, and one shared camera.
+
+These are kinematic replays of existing B05 records, with **zero new physics steps**. The source floating-hand XML is recorded separately from the immutable full-scene r16 robot XML. Reference fingers are a recorded visualization guide, not an object-mode S0 input. Row 0 has observed poses but no scored tracking/contact metrics; captions begin those metrics at row 1.
+
+#### Hold control
+
+<video controls preload="metadata" playsinline poster="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_hold.jpg" aria-label="Actual hammer Hold control: reference and measured native pose comparison"><source src="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_hold.mp4" type="video/mp4">Download the comparison using the link below.</video>
+
+[Download MP4](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_hold.mp4) · [Four-phase contact sheet](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_hold.contact.png) · [Time-stamped paired poses and public metrics](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_hold.npz)
+
+#### Still wrist +30 degrees
+
+<video controls preload="metadata" playsinline poster="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_still_plus30.jpg" aria-label="Actual hammer Still wrist +30 degrees: reference and measured native pose comparison"><source src="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_still_plus30.mp4" type="video/mp4">Download the comparison using the link below.</video>
+
+[Download MP4](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_still_plus30.mp4) · [Four-phase contact sheet](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_still_plus30.contact.png) · [Time-stamped paired poses and public metrics](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_still_plus30.npz)
+
+#### Ratchet wrist -30 degrees
+
+<video controls preload="metadata" playsinline poster="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_ratchet_minus30.jpg" aria-label="Actual hammer Ratchet wrist -30 degrees: reference and measured native pose comparison"><source src="s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_ratchet_minus30.mp4" type="video/mp4">Download the comparison using the link below.</video>
+
+[Download MP4](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_ratchet_minus30.mp4) · [Four-phase contact sheet](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_ratchet_minus30.contact.png) · [Time-stamped paired poses and public metrics](s0_overnight_assets/link64_20261214/b05_comparisons/l64_b05_hammerL_ratchet_minus30.npz)
+
+[Input whitelist and hashes](s0_overnight_assets/link64_20261214/b05_comparisons/preparation.json) · [Pose-render receipt](s0_overnight_assets/link64_20261214/b05_comparisons/original_render_receipt.json) · [Caption correction and final video hashes](s0_overnight_assets/link64_20261214/b05_comparisons/composition_receipt.json) · [Frame and visual verification](s0_overnight_assets/link64_20261214/b05_comparisons/verification.json). Original compositions are retained; the corrected versions change only presentation of unavailable initial metrics. No new rollout or task success is claimed.
+
+Fourteen references retained detected contact on every motion-plus-hold row. All six ratchet cases passed the native 50 mm / 45° rule, but their final full relative orientation errors ranged from 2.85° to 19.09°. Initial measured grasps differ and S0 sees future reference rows, so the paired counts do not isolate a causal benefit of ratcheting. A ±30° request can also pass a 45° tracking bound despite poor delivery. **All 15 are excluded F diagnostics; there is no qualified skill, robustness, resisting-load or task-success claim.**
+
+[All 15 public outcomes](s0_overnight_assets/link64_20261214/b05_PUBLIC_READOUT.md) · [Continuous readout and limits](s0_overnight_assets/link64_20261214/b05_READOUT.md) · [Exact measurements and provenance](s0_overnight_assets/link64_20261214/b05_public_readout.json)
+
 ## Historical r15 evidence
 
-The pilot, B02 follow-ups, earlier no-S0 episodes and replay below retain their **r15 historical geometry identity**. Their values and source records are preserved; they are not r16 measurements or current F qualification. The transport-only B04 declaration also predates this activation and contains no native outcomes. The previous work queue is retained as a dated record, not the current queue.
+The pilot, B02 follow-ups, earlier no-S0 episodes and replay below retain their **r15 historical geometry identity**. Their values and source records are preserved; they are not r16 measurements or current F qualification. The transport-only B04 declaration also predates this activation and contains no native outcomes. The previous work queue is retained as a dated record, not the current queue. The following historical sections also preserve their pre-fit statements; current m7 status is above.
 
 ## Earlier software changes
 
