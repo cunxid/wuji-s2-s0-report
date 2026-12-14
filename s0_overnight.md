@@ -1,3 +1,33 @@
+# Current plan and source candidates
+
+Current plan draft 0.2 is now available as an exact source copy. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence.
+
+The staged shared depth-recovery candidate passed three of four initial software tests; the exact-cloud assertion failure at line 156 remains in the original log. A focused follow-up confirmed exact agreement with unchanged cloud thinning and all seven provider fields, with no tolerance: the raw-point difference was 2.7756 × 10⁻¹⁷ m from existing mean rounding. A test-oracle-only amendment is pending; no production change is reported. The separate 16-file current-LOOK provenance candidate passed all 13 synthetic tests. Root reports that independent static review still found source-completion and receipt-propagation gaps under repair. Neither candidate is installed or qualified; synthetic checks do not qualify runtime observation, tasks or scripted skills.
+
+[Current draft 0.2](s0_harness_plan_current.md) · [Archived draft 0.1](s0_harness_plan.html) · [Software evidence](s0_overnight.html#current-plan-and-candidates).
+
+# Actual recorded paperweight p7 replay
+
+The final replay contains 772 fully decoded frames at 25 fps and 1280 × 720 (30.88 seconds). All 1,543 recorded rows were pose-checked; the display samples every second row, including the final row, over a 30.84-second source span. The root reviewed sampled frames for readable labels and alignment. This remains the counted/audited FAIL: hold loss at contact row 235 and a 119.3 mm own-middle XY miss.
+
+The actual body-local paperweight STL and covered-hand display meshes follow recorded object/hand transforms; saved LOOK poses never drive the animation. The covered hand uses 43 visual components with 21 covers, simplified by 2.5 mm snapping and convex hulls. Dashed fixture bounds are static saved observations; articulated poster geometry is not drawn. This is a reconstructed view, not head-camera footage. The 0° / 90° delivered/requested palm-relative turn and 0.1 mm wrist movement describe only the declared turn window. No new physics, policy inference, exhaustive clearance certificate or task success is inferred.
+
+[Play the reconstructed counted-FAIL replay](s0_overnight.html#t27-p7-replay-current).
+
+# Perception and bound-geometry diagnostics
+
+Unchanged depth replay still returned the same six boxes in the same order. A diagnostic 26-connected 3D voxel partition split the rejected 71,491-point oversized XY group into four children that pass the existing prebox gates. The root image reviewer identified child 2 (4,152 points) as covering the visibly hammer-shaped object. This is an engineering interpretation of one observation, not a supplied semantic label or mask.
+
+The diagnostic added no provider objects and changed no live provider. Prebox admission does not establish object identity, complete surfaces, useful grasps or support qualification. A shared candidate and broader regression are still pending; future normal volume ordering may change object numbers. No task or scripted skill is qualified.
+
+Two bound-track geometry diagnostics failed before a paired observer run. The first timed out during admission before an adapter or run directory was created. The unchanged fixture in a fresh output folder then completed hello and bound a 2,219-row reference at tick 0, but raised AssertionError before its first execute. The diagnostic driver did not retain the assertion message, so the exact refusal branch remains unresolved. Both releases matched their pre-run manifests afterward. No further retry or bound qualification is reported.
+
+A separate source review keeps all six of 1,578 native ellipsoid–sphere analytic discrepancies as failures (maximum 0.291 mm). Saved parity and witness evidence narrows the issue to the native distance-query path; the exact internal branch is unproved. The observer performs no distance calculation, and no observer repair or validated native fix follows. Pose provenance and distance accuracy remain separate evidence requirements.
+
+Totals remain 75 completed harness attempts, 14 task-scene episodes, zero certified current-version solutions and 22 current-checkpoint attempts. Earlier task failures, no-S0 qualifications and p12 / calendar-cube p7 replays are preserved.
+
+[Readouts and diagnostic images](s0_overnight.html#depth-bound-diagnostics).
+
 # T05 initial-view capture and unchanged depth replay
 
 The t05 current-runtime initial-view capture completed and closed normally, with no task motion. Nineteen mocked checks and one real codec check passed. Offline replay with unchanged depth processing reproduced the exact six historical boxes and their order. The trace contains eight XY components: six accepted, one below the minimum point count, and one oversized component rejected at 71,491 points / 744 cells with a 0.383 × 0.701 m footprint.
