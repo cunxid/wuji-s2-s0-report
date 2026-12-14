@@ -1,3 +1,23 @@
+# Normal-capture service diagnostic and dated t26 p5 launch
+
+The earlier AKP 700 saved-capture diagnostic passed the real public API/service path. A fresh normal AKP 3350 capture then completed with six numbered objects and same-run recorded initial geometry; no task plan ran. Four synthetic capture-binding checks passed, followed by the unchanged depth-recovery/3D-owner overlay passing the real API/service path on that saved normal capture.
+
+The normal diagnostic preserved all six original depth objects exactly in geometry, point cloud and order. It returned ten depth objects plus two service parts with valid public parent associations. The generic query “an object” remained ambiguous. The public API recorded one observe and two locate calls; planning, binding, execution, state and task calls were zero. The adapter was called only for info and the observation.
+
+This is saved native-origin capture replay with fake protocol session metadata. It does not qualify a live candidate session, native candidate geometry or execution, semantic target identification, motion, a skill or a task. Providers remain inactive. Service provenance is bounded to pinned on-disk source and status/PID/backend paths; it does not attest in-memory code or weights.
+
+T26 can-rack version 5 now has a qualified eight-file public world source. The no-commit probe retained binder_evaluation_refuses_the_bundles_grasp, moved=false and an unknown planner-call count. It did not execute a task plan. Source qualification is not an accepted grasp, trajectory, clearance certificate or task result; the earlier unqualified source attempts remain preserved.
+
+At 2026-12-14 19:56:34.454091 UTC, fresh standard t26 p5 launched with the existing fixed brief, current normal LOOK, a fresh sealed public feedback view and local-only publication. The command setting is --max-passes 1. The loop has one shared 1,500-second admission budget and at most three new numbers, with deadline 20:21:34.453933 UTC. This dated launch has no completed p5 result in this report; it is excluded from completed totals.
+
+Completed totals remain 78 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 25 current-checkpoint attempts.
+
+The public execution-evidence update installed three paths and preserves existing execution diagnostics and planned segment boundaries. Five focused synthetic checks passed. The original existing-suite result, three passes and one failure from its robot_depth_m artifact expectation, remains retained. After the fixture correction, the installed combined suite passed nine tests plus two subtests. Control and verification behavior and frozen releases are unchanged; these checks add no native or physical skill validation.
+
+Two subsequent engineering source searches exceeded their authorized scope: one exposed task-specific success/state-machine semantics in a shared protocol, and the other exposed real-scene test expectations beyond a synthetic-only boundary. Both searches stopped; neither reviewer is eligible for blind task planning or verification, and no implementation from the exposure was produced. Earlier completed diagnostics and seals are unchanged. The linked notes disclose scope only and reproduce no task criteria.
+
+[Service measurements and limits](s0_overnight.html#normal-perception-service) · [T26 source and dated launch](s0_overnight.html#t26-current-p5) · [Execution-evidence checks](s0_overnight.html#execution-evidence-installed) · [Scope notes and dated STATUS excerpt](s0_overnight.html#press-fixture-source-scope).
+
 # T28 p8 complete: three-pass loop closed
 
 T28 can-bin version 3, pass 8 completed once as an audited harness-only no-bundle refusal. The public refusal reports 12 candidates: seven with I=0 and five with C=0. No S0 rehearsal or task scene ran; counted=false and the judged word is null. This search result does not establish physical impossibility or an S0 tracking failure.

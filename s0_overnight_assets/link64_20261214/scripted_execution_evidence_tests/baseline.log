@@ -1,0 +1,24 @@
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_public_observation_artifacts _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-jimmy/pytest-2331/test_public_observation_artifa0')
+
+    def test_public_observation_artifacts(tmp_path):
+        from s2.dexharness.cap.adapters.fake import FakeAdapter
+        observation = FakeAdapter().get_observation()
+        Q.save_observation(observation, tmp_path)
+        image = tmp_path / f'head_{observation.tick:05d}.png'
+        assert image.is_file()
+        with np.load(image.with_suffix('.npz'), allow_pickle=False) as saved:
+>           assert set(saved.files) == {'depth_m', 'intrinsics', 'camera_pose', 'tick'}
+E           AssertionError: assert {'camera_pose...th_m', 'tick'} == {'camera_pose...sics', 'tick'}
+E             
+E             Extra items in the left set:
+E             'robot_depth_m'
+E             Use -v to get more diff
+
+s2/dexharness/cap/tests/test_scripted_qualification_evidence.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED s2/dexharness/cap/tests/test_scripted_qualification_evidence.py::test_public_observation_artifacts
+1 failed, 3 passed in 0.12s
