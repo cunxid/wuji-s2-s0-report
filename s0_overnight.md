@@ -1,3 +1,19 @@
+# T28 public source and dated pass launch
+
+At 2026-12-14 19:26:26 UTC, the standard launcher started t28_can_bin version 3, pass 6, using the fresh public source and the existing fixed brief. The coordinator reported this pass RUNNING for this update. The launcher uses the exact --max-passes 1 setting within a shared 1,500-second loop admission budget and the root’s three-new-number allowance, with local-only report publication. This page includes the launch and loop-start receipts only; no final pass result, task-scene result or task video is included.
+
+T28’s fresh normal-runtime observation completed with 18 numbered objects and validated recorded-initial-pose geometry. The generic lift-8-cm/set-back probe produced one bundle, for public number 5: reported I=0.2176 with 7/36 feasible grasps. The other numbers had no mapped mesh in this probe. This probe is source preparation and is not a task plan or a physical-infeasibility finding.
+
+The no-commit dry run made no motion. The planner refused the bundle’s rows across five calls, while the completed 15-file public world source passed its source-validation gate. The sealed source and observation LOOK hashes are recorded below. This qualifies the public world-source evidence only; it does not establish an accepted grasp, accepted trajectory, successful task or exhaustive clearance certificate. The frozen release remained unchanged, and no task plan ran during capture or dry-source preparation.
+
+The corrected combined recovery/3D-owner regression wrapper passed all 17 tests, with zero import-path errors and zero runtime-guard violations across 71 object-naming calls. Its receipt identifies the shared parent-package symlink; the earlier 16/17 result, blocked import and parent-path flag remain in the history. The perception providers remain inactive. Qualification against the saved capture with the real service is still pending; these checks add no native-runtime, physical or task qualification.
+
+The shared task-marker selector correction was installed with one focused and 27 installed checks passing. The shared no-commit binder-refusal/world-evidence correction was then installed with three focused and 30 installed checks passing. The exact receipts and raw logs are copied without whitespace normalization; earlier t26 capture and dry-source failures remain preserved.
+
+Completed totals remain 75 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 22 current-checkpoint attempts. The running pass is not added to completed totals.
+
+[Exact public receipts and limits](s0_overnight.html#t28-current-source).
+
 # T26 current observation and initial geometry
 
 After the include-context resolver fix passed five focused and 25 installed checks, t26’s third observation attempt opened a normal capture session. Its initial public view was at tick 0 / time 0, and observed runtime fields matched the normal launch; normal close used 300 ticks. Capture completed, but geometry production rejected two spellings of the same canonical run path (release symlink versus workspace path). That exit-1 binding failure and the earlier two pre-session refusals remain preserved. No task plan ran.
