@@ -2,11 +2,11 @@
   "kind": "s0_feasibility_study",
   "counted_task_pass": false,
   "scene_executed": false,
-  "state": "in_progress",
-  "updated_at_utc": "2026-12-14T01:17:05.679750+00:00",
-  "headline": "S0 delivered about 90 degrees of in-hand rotation from an initialized grasp; a valid pickup is still unresolved.",
-  "interpretation": "In five copies, the negative axial turn delivered 91.3-94.9 degrees relative to the palm, with wrist rotation below 0.028 degrees and finger contact at all 241 recorded samples, including the final one-second hold. The hammer remained above the support. This is approximate axial reorientation: off-axis swing during motion reached 13.3-16.4 degrees and mesh-center drift reached 10.4-16.3 mm. Post-turn axial error stayed within 4.93 degrees; maximum full orientation error during the authored turn window ranged from 22.6 to 34.7 degrees, and maximum object-to-palm position error from 14.9 to 17.4 mm. The opposite direction lost tracking in every copy. The successful turn starts from an elevated recorded grasp with velocities reset; its source pickup was inadmissible because fingers crossed the support. We have not demonstrated a complete redesigned-task solution.",
-  "limits": "All five-copy groups use seed 42; these are protocol copies, not independent randomized trials. Contacts are sampled at 50 Hz, exclude palm contact and forces, and have the runtime sensor timing within a 5 ms physics substep. Support overlap is estimated from recorded collision-mesh states; finger joints are recorded at reduced precision. The bench disables hand-ground contacts, so tracking success alone does not establish support admissibility. Initialized-grasp evidence cannot certify acquisition. No task-scene execution or physical-impossibility proof is claimed.",
+  "state": "bounded_diagnosis_complete",
+  "updated_at_utc": "2026-12-14T01:24:26.181394+00:00",
+  "headline": "S0 can acquire the hammer and perform an in-hand turn in separate tests; the current task trajectory still fails.",
+  "interpretation": "The exact historical g00 control provides a sampled support-clear pickup and lift in all five copies: the hammer root rises 231-233 mm, with every recorded hand collision vertex at least 1.30 mm above the support through the lift apex. Its late return does cross the support, beginning before release. Separately, the initialized negative axial turn delivers 91.3-94.9 degrees relative to the palm, with wrist rotation below 0.028 degrees and finger contact at all 241 recorded samples. These use different references and grasp states; they are not a continuous pickup-and-turn solution. Both current-scene adaptations of the historical controls failed pickup. The original pass-13 reference remains rejected by scene-clearance checks and fails S0. No full current-task solution or impossibility proof has been established.",
+  "limits": "All five-copy groups use seed 42; these are protocol copies, not independent randomized trials. Contacts are sampled at 50 Hz, exclude palm contact and forces, and have the runtime sensor timing within a 5 ms physics substep. Support overlap is estimated from recorded collision-mesh states; finger joints are recorded at reduced precision. The bench disables hand-ground contacts, so tracking success alone does not establish support admissibility. Initialized-grasp evidence cannot certify acquisition. No task-scene execution or physical-impossibility proof is claimed. The historical pickup witness ends at the lift apex for its support-clear claim; the full return is not admissible. Its normal current-task support gate was not invented or bypassed. The turn has approximate axial delivery: post-turn axial error is at most 4.93 degrees, but maximum full orientation error during its authored turn window is 22.6-34.7 degrees and maximum object-to-palm position error is 14.9-17.4 mm.",
   "trials": [
     {
       "label": "Generated g01, original pickup",
@@ -147,6 +147,46 @@
       "result": "Delivered 91.3-94.9 degrees of axial reorientation with 241/241 contact samples per copy and no support overlap. Conditional on the initialized grasp; no pickup or task execution.",
       "job": "rptest_t01_feasibility_isolated_turn_20261214T011133Z",
       "item": "turn_minus90"
+    },
+    {
+      "label": "Current-scene adaptation of historical g01",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 1.6,
+      "result": "No retained pickup: brief contact and at most 1.35 mm root rise; a holding-depth estimate below the 2 mm limit alone is insufficient.",
+      "job": "rptest_t01_feasibility_prior_pickups_20261214T011630Z",
+      "item": "c1"
+    },
+    {
+      "label": "Current-scene adaptation of historical g00",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No pickup: no finger contact during the requested hold, no lift.",
+      "job": "rptest_t01_feasibility_prior_pickups_20261214T011630Z",
+      "item": "c2"
+    },
+    {
+      "label": "Exact historical g01 pickup control",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": 5.9,
+      "result": "Tracking and lift reproduced, but acquisition has about 5.9 mm holding-finger support overlap.",
+      "job": "rptest_t01_feasibility_prior_pickups_20261214T011630Z",
+      "item": "prior_g01"
+    },
+    {
+      "label": "Exact historical g00 pickup control",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "Sampled support-clear acquisition and lift through the apex in all five copies. Late descent crosses support before release. This is a different reference and grasp from the initialized turn.",
+      "job": "rptest_t01_feasibility_prior_pickups_20261214T011630Z",
+      "item": "prior_g00"
     }
   ],
   "replays": [
@@ -154,6 +194,11 @@
       "slug": "initialized_turn_minus90",
       "title": "Measured in-hand turn from an initialized elevated grasp",
       "caption": "Actual S0, turn_minus90, copy 0, shown without rerunning physics. Requested -90 degrees; measured final axial turn -91.30 degrees. Wrist rotation stays below 0.028 degrees. All five copies and their full-window errors are retained in the evidence. The video begins already holding the hammer; the source pickup failed the support check."
+    },
+    {
+      "slug": "prior_pickup_control",
+      "title": "Historical control: support-clear pickup and lift, followed by an invalid return",
+      "caption": "Actual S0, prior_g00, copy 0. All five copies acquire and lift the hammer without recorded hand-support overlap through the apex (rows 192-194 across copies). Contact is continuous from row 149 to row 271. Support overlap exceeds 2 mm during late descent at rows 270-271, before release 272. The full record is shown, including that violation. This pickup uses a different grasp and reference from the turn video; neither video establishes current-task completion."
     },
     {
       "slug": "pickup_rejected",
@@ -243,6 +288,23 @@
         "result_summary.json": "998dd5daa277e7bfe1e98945b7b47c3078dd9e12f5b35d3ab8d7e4b88adb0f67",
         "accounting_receipt.json": "579cec0ad646c40f649c8f31933a5bacb91bffe4846fcecfe22e1d8ea558592e"
       }
+    },
+    {
+      "label": "t01_feasibility_prior_pickups_20261214T011630Z",
+      "job": "rptest_t01_feasibility_prior_pickups_20261214T011630Z",
+      "runs": 20,
+      "record_sha256": "4d5b884f133de920d153bd2eb1a6254079429340a1f8ef960f75d4465eb66153",
+      "source": "gap/t01_feasibility_prior_pickups_20261214T011630Z",
+      "hashes": {
+        "prelaunch.json": "f7da07769ee9b5b9bdd51df896db7feb0be8cae8761af2b8a3eae2a9b7d71113",
+        "native_collection.json": "bd106a5289441aeab6841bb9df00349fd84acabf2cb474a7df9404a327ee2562",
+        "public_direct_metrics.json": "395fd7edae6d4da0964c9aa559d6383302e851b28d1e57bb5f819843f0bb3d7e",
+        "public_generated_metrics.json": "e3bc0413d64e5cc061e92d917a58c7e3b7efc69531056d979744b783fcc60a79",
+        "under_support_generated.json": "1f80504b50bc1516b2fb2341a4e985e58140f53bcd876c1b3329218a5be0f322",
+        "result_summary.json": "1c9f8a640734d93ef132cfc3ab796bf3b253e00206c783ad03171a1b96c67ef9",
+        "accounting_receipt.json": "713fad01ee8734f371d77872aa9921edf80ab05ecbefe2d8a3cbb5dcab235a77",
+        "prior_g00_transfer_difference.json": "62b5c33cc550026da7bdce349b8a806cc52ee0811f6f9691c0c49692202905b4"
+      }
     }
   ],
   "evidence": [
@@ -253,13 +315,22 @@
     "isolated_turn_summary.json",
     "experiment_inventory.json",
     "isolated_geometry_contact_review.json",
-    "isolated_input_review.json"
+    "isolated_input_review.json",
+    "prior_pickup_evidence.json",
+    "prior_adaptation_evidence.json",
+    "prior_adaptation_support.json",
+    "prior_pickup_summary.json",
+    "prior_support_windows.json",
+    "prior_transfer_difference.json"
   ],
   "decision": {
     "exact_p13_reference": "rejected by existing scene-clearance checks and failed current S0 execution",
     "working_current_task_reference": "not demonstrated",
     "physical_impossibility": "not established",
-    "isolated_in_hand_rotation": "negative axial turn demonstrated numerically from initialized elevated grasp; positive direction failed"
+    "isolated_in_hand_rotation": "negative axial turn demonstrated numerically from initialized elevated grasp; positive direction failed",
+    "historical_sampled_support_clear_acquisition": "demonstrated through the lift apex in prior_g00; late return has support overlap",
+    "continuous_pickup_and_turn": "not demonstrated; positive component witnesses use different grasp states",
+    "current_scene_generated_acquisition": "no admissible tracked pickup demonstrated in ten generated reference families"
   },
   "physics_findings": {
     "hand_ground_contacts_enabled": false,
@@ -304,5 +375,5 @@
     ],
     "anchor_row": 90
   },
-  "inventory_sha256": "74be36ed24449aaa84154cc73d0f8789dfec7118812baeee543bd3dafc5febfb"
+  "inventory_sha256": "515b97e5d9efa895195579e44ed6eb1d2daebe64f42aacf8011fa0496be56ab9"
 }
