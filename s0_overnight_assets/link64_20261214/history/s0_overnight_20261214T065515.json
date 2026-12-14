@@ -1,0 +1,1054 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-14T06:55:15.429772+00:00",
+  "status": "active",
+  "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r15_link64",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "active_predictor": null,
+  "predictor_status": "unvalidated; deterministic screening plus mandatory real rehearsal",
+  "checks": [
+    {
+      "scope": "model identity, grouped split and qualification plus predictor admission",
+      "passed": 83,
+      "components": {
+        "model": 76,
+        "predictor_admission": 7
+      },
+      "evidence": "completed CPU checks reported by implementation owner; not rerun for this report"
+    },
+    {
+      "scope": "scripted backend, skill contracts, wire and public replay evidence",
+      "passed": 78,
+      "evidence": "completed focused CPU checks; separate from the native episodes"
+    },
+    {
+      "scope": "full-window contact evidence",
+      "passed": 13,
+      "additional_subtests": 4,
+      "evidence": "completed synthetic regression checks reported by implementation owner"
+    },
+    {
+      "scope": "pickup status with unknown F",
+      "passed": 10,
+      "evidence": "completed canned-score checks reported by implementation owner"
+    },
+    {
+      "scope": "configured perception compatibility and look failure propagation",
+      "passed": 26,
+      "additional_subtests": 17,
+      "evidence": "completed existing perception and five new regression checks reported by implementation owner"
+    },
+    {
+      "scope": "look/world launchers",
+      "shell_syntax_checks_passed": 2
+    }
+  ],
+  "scripted_native": {
+    "schema": "scripted_qualification:1",
+    "identity": {
+      "profile": "link64_current_runtime_scripted_v1",
+      "profile_sha256": "eeee353f7b7ea4915c1859d3c1447989f7d4121725a0c04975c67129fc7a0d14",
+      "scene": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/probe_arena/pa15_cube42_on_saucer/scene.xml",
+      "scene_sha256": "9a5209627ad33180b60ef2b6d4c633975141c640e6d9956d54e22a6f618062c0",
+      "sources": {
+        "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+        "handson_bridge/skill_server.py": "1ec880995e777de91965ebaa850be631820e9fa5adae5ed9f90af0e4b5954c0d",
+        "handson_bridge/s0_physics.py": "8b9709bc0fc9f9794de85bb2c7641b3e0744ce1fda5f55e9fe67f1b1927985e7",
+        "s2/dexharness/cap/api.py": "e49b7ec98b5cb8cd27e0721a628beef0760097f12f2088fab7bbec8348b16a8a",
+        "s2/dexharness/cap/adapters/cosim.py": "f6f61675dc2003bec8bd4f6b805ccaaf22a69a4b34cfd18a8de123d04f410447"
+      },
+      "backend": "unbound_scripted",
+      "checkpoint": null,
+      "resources_before": {
+        "ram_available_mib": 20799,
+        "gpu_free_mib": 28608
+      }
+    },
+    "probe": "empty-hand",
+    "backend_qualified": true,
+    "stages": [
+      {
+        "skill": "open_release",
+        "preconditions": {
+          "observation_tick": 0,
+          "controller": "unbound_scripted"
+        },
+        "expected_effect": "empty hand opens in place",
+        "ok": true,
+        "verified": null,
+        "measurement": {
+          "looked": false,
+          "finger_flexion_rad": -0.09545047714159548,
+          "release_open_max_rad": 0.35,
+          "hand_open": true,
+          "points_in_hand": false,
+          "landed": "unknown",
+          "landed_why_unknown": "the session did not believe the hand held anything: there is nothing to look for"
+        },
+        "failure_reason": null,
+        "diagnostics": {
+          "call": "0001-release_in_place",
+          "arm": "right",
+          "observation_tick": 0,
+          "observation_age_ticks": 0,
+          "cameras": [
+            "head"
+          ],
+          "holding": false,
+          "segments": [
+            "release/open"
+          ],
+          "world_digest": "c9eca37fd9fd4fda72e854505cf4ac7bbbf0720641602b640f981850b0aafb37",
+          "unseen_fraction_swept": 0.2413793103448276,
+          "stage": "done",
+          "planner_calls": 1,
+          "execute_calls": 1,
+          "skill_wall_s": 0.5988746741786599,
+          "thresholds_provisional": true,
+          "plan_id": "plan-000001-62492114",
+          "planner": "tianji_planner/1",
+          "rows": 85,
+          "latency_ticks": 0,
+          "capability": {
+            "row": "empty",
+            "evidence": "measured",
+            "palm_lin_m_s": 0.4,
+            "palm_acc_m_s2": 2.5,
+            "palm_ang_rad_s": 1.5,
+            "tilt_max_deg": 170.0,
+            "strike_speed_m_s": 0.25,
+            "strike_speed_max_m_s": 0.8,
+            "unmeasured": [
+              "strike_speed_m_s",
+              "strike_speed_max_m_s",
+              "strike_acc_m_s2"
+            ],
+            "limited_by": "capability_row"
+          },
+          "release": {
+            "hand_command": "flexion_then_splay",
+            "open_ticks": 50,
+            "back_m": 0.0,
+            "back_along": "up",
+            "rise_m": 0.0
+          },
+          "landed": "unknown"
+        }
+      },
+      {
+        "skill": "hold",
+        "preconditions": {
+          "observation_tick": 85,
+          "controller": "unbound_scripted"
+        },
+        "expected_effect": "scripted posture retained for the declared duration",
+        "ok": true,
+        "verified": null,
+        "measurement": {
+          "holding": false,
+          "held": "no"
+        },
+        "failure_reason": null,
+        "diagnostics": {
+          "call": "0002-hold",
+          "arm": "right",
+          "observation_tick": 85,
+          "observation_age_ticks": 0,
+          "cameras": [
+            "head"
+          ],
+          "holding": false,
+          "segments": [
+            "hold"
+          ],
+          "world_digest": "18182f1059f9a69dba5bab8097c6de9640bcacc184970be3af41077c05c19a5b",
+          "unseen_fraction_swept": 0.1724137931034483,
+          "stage": "done",
+          "planner_calls": 1,
+          "execute_calls": 1,
+          "skill_wall_s": 0.3137949490919709,
+          "thresholds_provisional": true,
+          "plan_id": "plan-000002-fa11882b",
+          "planner": "tianji_planner/1",
+          "rows": 25,
+          "latency_ticks": 0,
+          "capability": {
+            "row": "empty",
+            "evidence": "measured",
+            "palm_lin_m_s": 0.4,
+            "palm_acc_m_s2": 2.5,
+            "palm_ang_rad_s": 1.5,
+            "tilt_max_deg": 170.0,
+            "strike_speed_m_s": 0.25,
+            "strike_speed_max_m_s": 0.8,
+            "unmeasured": [
+              "strike_speed_m_s",
+              "strike_speed_max_m_s",
+              "strike_acc_m_s2"
+            ],
+            "limited_by": "capability_row"
+          },
+          "hand_command": "hold"
+        }
+      },
+      {
+        "skill": "retreat",
+        "preconditions": {
+          "observation_tick": 110,
+          "controller": "unbound_scripted"
+        },
+        "expected_effect": "palm moves upward by the declared distance",
+        "ok": true,
+        "verified": true,
+        "measurement": {
+          "position_error_m": 0.00013324917303190627,
+          "position_tolerance_m": 0.02,
+          "orientation_error_deg": 0.0024155934721207134,
+          "orientation_tolerance_deg": 10.0,
+          "planned_as": "linear",
+          "fell_back_to_free": false
+        },
+        "failure_reason": null,
+        "diagnostics": {
+          "call": "0003-retreat",
+          "arm": "right",
+          "observation_tick": 110,
+          "observation_age_ticks": 0,
+          "cameras": [
+            "head"
+          ],
+          "holding": false,
+          "segments": [
+            "retreat"
+          ],
+          "world_digest": "497c544e4d07b7d62b3197f3929d331b55bbb0c59ee05c9a386094378860982d",
+          "unseen_fraction_swept": 0.3448275862068966,
+          "stage": "done",
+          "planner_calls": 1,
+          "execute_calls": 1,
+          "skill_wall_s": 0.37882819306105375,
+          "thresholds_provisional": true,
+          "plan_id": "plan-000003-4d705a15",
+          "planner": "tianji_planner/1",
+          "rows": 28,
+          "latency_ticks": 0,
+          "capability": {
+            "row": "empty",
+            "evidence": "measured",
+            "palm_lin_m_s": 0.4,
+            "palm_acc_m_s2": 2.5,
+            "palm_ang_rad_s": 1.5,
+            "tilt_max_deg": 170.0,
+            "strike_speed_m_s": 0.25,
+            "strike_speed_max_m_s": 0.8,
+            "unmeasured": [
+              "strike_speed_m_s",
+              "strike_speed_max_m_s",
+              "strike_acc_m_s2"
+            ],
+            "limited_by": "capability_row"
+          },
+          "escaped_from_contact": false
+        }
+      },
+      {
+        "skill": "reach",
+        "preconditions": {
+          "observation_tick": 138,
+          "controller": "unbound_scripted"
+        },
+        "expected_effect": "palm returns to its measured initial pose",
+        "ok": true,
+        "verified": true,
+        "measurement": {
+          "position_error_m": 0.00011180359630271482,
+          "position_tolerance_m": 0.02,
+          "orientation_error_deg": 0.0008079044876551444,
+          "orientation_tolerance_deg": 10.0
+        },
+        "failure_reason": null,
+        "diagnostics": {
+          "call": "0004-move_to_pose",
+          "arm": "right",
+          "observation_tick": 138,
+          "observation_age_ticks": 0,
+          "cameras": [
+            "head"
+          ],
+          "holding": false,
+          "segments": [
+            "move_to_pose"
+          ],
+          "world_digest": "daba3cb09ba7d19d0214c2f93c8541689f8c6e1880af9302e819553ebf3fed68",
+          "unseen_fraction_swept": 0.12807881773399016,
+          "stage": "done",
+          "planner_calls": 1,
+          "execute_calls": 1,
+          "skill_wall_s": 0.3560429799836129,
+          "thresholds_provisional": true,
+          "plan_id": "plan-000004-f4ecb991",
+          "planner": "tianji_planner/1",
+          "rows": 28,
+          "latency_ticks": 0,
+          "capability": {
+            "row": "empty",
+            "evidence": "measured",
+            "palm_lin_m_s": 0.4,
+            "palm_acc_m_s2": 2.5,
+            "palm_ang_rad_s": 1.5,
+            "tilt_max_deg": 170.0,
+            "strike_speed_m_s": 0.25,
+            "strike_speed_max_m_s": 0.8,
+            "unmeasured": [
+              "strike_speed_m_s",
+              "strike_speed_max_m_s",
+              "strike_acc_m_s2"
+            ],
+            "limited_by": "capability_row"
+          }
+        }
+      }
+    ],
+    "physical_validation": "native scene; skill outcomes are the public measurements below",
+    "benchmark_task_claim": null,
+    "calls": [
+      {
+        "n": 1,
+        "call": "get_observation",
+        "at_s": 0.0,
+        "s": 0.722,
+        "ok": true,
+        "tick": 0
+      },
+      {
+        "n": 2,
+        "call": "release_in_place",
+        "at_s": 0.72,
+        "s": 0.599,
+        "ok": true,
+        "ticks_executed": 85,
+        "rows": 85
+      },
+      {
+        "n": 3,
+        "call": "get_observation",
+        "at_s": 1.32,
+        "s": 0.012,
+        "ok": true,
+        "tick": 85
+      },
+      {
+        "n": 4,
+        "call": "hold",
+        "at_s": 1.33,
+        "s": 0.314,
+        "ok": true,
+        "ticks_executed": 25,
+        "rows": 25
+      },
+      {
+        "n": 5,
+        "call": "get_observation",
+        "at_s": 1.65,
+        "s": 0.021,
+        "ok": true,
+        "tick": 110
+      },
+      {
+        "n": 6,
+        "call": "retreat",
+        "at_s": 1.67,
+        "s": 0.379,
+        "ok": true,
+        "ticks_executed": 28,
+        "rows": 28
+      },
+      {
+        "n": 7,
+        "call": "get_observation",
+        "at_s": 2.05,
+        "s": 0.009,
+        "ok": true,
+        "tick": 138
+      },
+      {
+        "n": 8,
+        "call": "move_to_pose",
+        "at_s": 2.06,
+        "s": 0.356,
+        "ok": true,
+        "ticks_executed": 28,
+        "rows": 28
+      },
+      {
+        "n": 9,
+        "call": "get_observation",
+        "at_s": 2.41,
+        "s": 0.009,
+        "ok": true,
+        "tick": 166
+      }
+    ],
+    "initial_policy_runtime": {
+      "engine_present_at_start": false,
+      "build_calls": 0,
+      "bind_calls": 0,
+      "inference_calls": 0,
+      "reference_write_calls": 0,
+      "reference_rows": 0,
+      "engine_present": false,
+      "bound": false
+    },
+    "runtime_physics": {
+      "s0_physics": "train+step",
+      "s0_contact": "table",
+      "timestep_s": 0.005,
+      "substeps_per_tick": 4,
+      "right_training_cover_geoms": [
+        "s0train_right_softcover_adductorpollicis",
+        "s0train_right_softcover_hypothenar",
+        "s0train_right_softcover_indexfingermiddle",
+        "s0train_right_softcover_indexfingerproximalabd",
+        "s0train_right_softcover_indexpalm",
+        "s0train_right_softcover_middlefingermiddle",
+        "s0train_right_softcover_middlefingerproximalabd",
+        "s0train_right_softcover_middlepalm",
+        "s0train_right_softcover_midpalm",
+        "s0train_right_softcover_palmindex",
+        "s0train_right_softcover_palmmiddle",
+        "s0train_right_softcover_palmring",
+        "s0train_right_softcover_pinkymiddle",
+        "s0train_right_softcover_pinkyproximal",
+        "s0train_right_softcover_pinkyproximalabd",
+        "s0train_right_softcover_ringfingermiddle",
+        "s0train_right_softcover_ringfingerproximalabd",
+        "s0train_right_softcover_ringpalm",
+        "s0train_right_softcover_thenar",
+        "s0train_right_softcover_thumbmiddle",
+        "s0train_right_softcover_thumbpalm"
+      ]
+    },
+    "robot_model_sha256": "d1368cc1d719669b7bb3ac2f4bdb54e9db8197be98ab93d95996ce55e217425f",
+    "api_counters": {
+      "observe": 9,
+      "state": 8,
+      "task": 4,
+      "world": 4,
+      "locate": 0,
+      "in_hand": 1,
+      "grasp": 0,
+      "atlas": 0,
+      "bind": 0,
+      "clip": 0,
+      "ik": 0,
+      "plan": 4,
+      "ledger": 8,
+      "reference_check": 0,
+      "execute": 4
+    },
+    "final_policy_runtime": {
+      "engine_present_at_start": false,
+      "build_calls": 0,
+      "bind_calls": 0,
+      "inference_calls": 0,
+      "reference_write_calls": 0,
+      "reference_rows": 0,
+      "engine_present": false,
+      "bound": false
+    },
+    "ticks": 166,
+    "recorded_ticks": 166,
+    "policy_drove_ticks": 0,
+    "verified_skills": [
+      "retreat",
+      "reach"
+    ]
+  },
+  "s0_probe_campaign": {
+    "status": "development acquisition and separate initialized diagnostics completed",
+    "development_acquisition": 16,
+    "development_initialized_controls": 4,
+    "reserved_qualification": 5,
+    "copies_per_reference": 1,
+    "partition_policy": "source, mesh and sweep families isolated; sphere remains untouched",
+    "acquisition_run_id": "link64_nominal_b01_20261214T063056Z_development_acq",
+    "acquisition_summary": {
+      "items": 16,
+      "items_run": 16,
+      "items_rejected": 0,
+      "rollouts": 16,
+      "successes": 12,
+      "success_rate": 0.75,
+      "items_all_runs_succeed": 12,
+      "items_no_run_succeeds": 4
+    },
+    "acquisition_failures": [
+      {
+        "name": "l64_b01_cube42_yaw_positive_acq",
+        "asset": "cube42_local_mocap",
+        "success": false,
+        "first_lost_row": 274,
+        "first_lost_phase": "release_reverse",
+        "cause": "position",
+        "release_row": 206,
+        "held_to_release": true,
+        "last_contact_row": 324,
+        "at_rest_end": true,
+        "final_pos_err_mm": 29.717,
+        "final_ori_err_deg": 179.926,
+        "wrist_pos_err_mm_max": 0.937,
+        "wrist_rot_err_deg_max": 0.218
+      },
+      {
+        "name": "l64_b01_cube42_tip_back_acq",
+        "asset": "cube42_local_mocap",
+        "success": false,
+        "first_lost_row": 382,
+        "first_lost_phase": "release_reverse",
+        "cause": "position",
+        "release_row": 312,
+        "held_to_release": true,
+        "last_contact_row": 427,
+        "at_rest_end": true,
+        "final_pos_err_mm": 32.189,
+        "final_ori_err_deg": 179.649,
+        "wrist_pos_err_mm_max": 0.859,
+        "wrist_rot_err_deg_max": 0.218
+      },
+      {
+        "name": "l64_b01_dengpao55_yaw_positive_acq",
+        "asset": "dengpao55_local_mocap",
+        "success": false,
+        "first_lost_row": 436,
+        "first_lost_phase": "release_reverse",
+        "cause": "position",
+        "release_row": 361,
+        "held_to_release": true,
+        "last_contact_row": 433,
+        "at_rest_end": false,
+        "final_pos_err_mm": 163.482,
+        "final_ori_err_deg": 118.04,
+        "wrist_pos_err_mm_max": 0.953,
+        "wrist_rot_err_deg_max": 0.206
+      },
+      {
+        "name": "l64_b01_dengpao55_tip_back_acq",
+        "asset": "dengpao55_local_mocap",
+        "success": false,
+        "first_lost_row": 563,
+        "first_lost_phase": "leave",
+        "cause": "rotation",
+        "release_row": 469,
+        "held_to_release": true,
+        "last_contact_row": 535,
+        "at_rest_end": false,
+        "final_pos_err_mm": 37.176,
+        "final_ori_err_deg": 61.352,
+        "wrist_pos_err_mm_max": 0.858,
+        "wrist_rot_err_deg_max": 0.206
+      }
+    ],
+    "all_acquisition_losses_after_release_started": true,
+    "acquisition_tracking_held_to_release": true,
+    "initialized_run_id": "link64_nominal_b01_20261214T063056Z_development_initialized_diag",
+    "initialized_summary": {
+      "items": 4,
+      "items_run": 4,
+      "items_rejected": 0,
+      "rollouts": 4,
+      "successes": 3,
+      "success_rate": 0.75,
+      "items_all_runs_succeed": 3,
+      "items_no_run_succeeds": 1
+    },
+    "initialized_predictor_cohort_eligible": false,
+    "acquisition_requested_in_hand_turn": false,
+    "full_reference_rule": {
+      "position_threshold_mm": 50.0,
+      "rotation_threshold_deg": 45.0,
+      "success_rule": "complete_reference_without_failure",
+      "tracking_failure": "sticky_continue",
+      "unstable_max_pos_m": 3.0,
+      "unstable_max_vel_m_s": 80.0
+    },
+    "measurement_notes": [
+      "record.palm is the actual right_palm_link pose in the same frame as ref_wrist",
+      "relative poses are object-in-right_palm_link, with both measured poses used",
+      "contact_dist is the sensor signed distance only at sensor entries with contact_found>0; it is not all scene penetration",
+      "native held_to_release means no native threshold loss through that row, not an independent grasp proof",
+      "all carry references preserve object-in-wrist pose; measured relative change is grip drift, not a commanded in-hand turn",
+      "release_reverse is the generator phase name; these references request set_down_sink, not the reverse release form",
+      "full-window sticky failure remains failure even if final position error recovers"
+    ],
+    "initialized_notes": [
+      "Reset controls start at reference poses and finger joints with zero velocities; no preceding acquisition is simulated.",
+      "A native pass means the full reference stays within sticky 50 mm / 45 degree criteria, not stable placement or task success.",
+      "contact_dist is signed sensor distance for contact_found entries only; it is not all-scene penetration.",
+      "release_reverse is the generator phase name; these references request set_down_sink.",
+      "No commanded in-hand turn, robustness or qualification claim; all four controls excluded from F import."
+    ],
+    "public_readouts": {
+      "native_initial_readout.json": "s0_overnight_assets/link64_20261214/native_initial_readout.json",
+      "phase_readout.json": "s0_overnight_assets/link64_20261214/phase_readout.json",
+      "initialized_readout.json": "s0_overnight_assets/link64_20261214/initialized_readout.json"
+    }
+  },
+  "new_predictor_trained": false,
+  "new_current_checkpoint_daily50_passes": 0,
+  "source_sha256": {
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/runs/empty_hand_02/qualification.json": "20d6f6a77ea57efc71c30d6f27835ea3946c929d9e82b69ec4c1b31eb155c779",
+    "s2/outputs/harness_round/s0skill/tracknet/model/runtime_identity.py": "df8ec731c9253a20e7869990fd0150d1ac10a1ee112cf6137f7f433724dc4280",
+    "s2/outputs/harness_round/s0skill/tracknet/model/promote.py": "fdd473459c2cd40388f8fb3fe94385ffdcb07e848e8cc02bebefd1ddd5409987",
+    "s2/outputs/harness_round/s0skill/tracknet/search/tn.py": "3edd9e2f96f3d62d7084afb9014f03d027720380f1e5e2c69b95ee4b16853aa6",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/lib.py": "bb864af58038ec903e83f4fe71afbc5bffdea1a4f1493f187ba76442a7d3a328",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/steps.py": "5b83b24199e4581bc3a02b7ce61390ef27f52e397aa8f2cb5c5437cff170af32",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/hooks.py": "33201eb62a5096790a28d554fe749c71f39eb40afd32ebe2c4c50a0851e0969c",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/audit.py": "29d82dbc6e856495d6cbdce1348f226429a2b8630306784b6de7239116cdbc07",
+    "s2/outputs/harness_round/s0skill/tracknet/gt/gt_bench.py": "800a7b1d6cf6e31024e216fb3ab77819a4167134597e87c84fea7644482240ab",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/campaign.json": "2eb9b64e818caa85c1209b05d34969c52ede56e292aa6318b7242af24b937ba1",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/native_initial_readout.json": "de013db19deda177ae04ee91cc8c967d01047467582ae617555f0a4ccdb0ccf8",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/phase_readout.json": "e15ccedc5de839e6a50d0c1850f243aaf7f04be04084dcc158585d08c8c5df53",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/initialized_readout.json": "37521a660817c7d5a4032d730f3224e4bffa76e2ccbb227641251a8d4464cfc8",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/runs/push_pa04_01/qualification.json": "bf5f76e80e1f0b36b036bb651c13727e0e69a4d32b5dd72fb9f1d347cc6cdb44",
+    "s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/replays/empty_and_push_01/replay.json": "5d5098a66bd560551cefe6f1a7c1e7835610c34a1b0f19299d7e5673335017f4",
+    "s2/outputs/harness_round/s0skill/tracknet/data/link64_cb14ed966d60_4f2375949ef3/test_frozen_b04.json": "19e97d88c4b5e485bc48b5c4fe4bc64b015bbfb97f91ba4d7728ef0088359d32"
+  },
+  "limits": [
+    "Native scripted evidence covers one nominal empty-hand episode and one cube push; no general reliability or contact-force envelope.",
+    "Slide, press, scripted grasp, loaded hold/carry and supported placement are not qualified by these two episodes.",
+    "No new F fit or qualified current predictor yet; grouped split and admission software are not a fitted predictor.",
+    "The 12/16 and 3/4 results are nominal full-reference tracking outcomes, not independent grasp, stable placement, in-hand rotation or task certificates.",
+    "Initialized controls have no preceding acquisition and are excluded from the ground-start F cohort.",
+    "All acquisition carry references preserve object-in-wrist pose; no in-hand acquisition success is claimed.",
+    "No complete current-checkpoint Daily50 solution claimed."
+  ],
+  "previous_publication": {
+    "updated_utc": "2026-12-14T06:35:13.941512+00:00",
+    "html": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T063513.html",
+    "json": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T063513.json",
+    "checks": [
+      {
+        "scope": "current predictor admission",
+        "passed": 7
+      },
+      {
+        "scope": "dataset identity and model qualification",
+        "passed": 38
+      },
+      {
+        "scope": "historical shard compatibility",
+        "passed": 5
+      },
+      {
+        "scope": "scripted backend, skill contracts and wire",
+        "passed": 74
+      }
+    ]
+  },
+  "implementation": {
+    "grouped_split": "installed; mesh, source and sweep families stay isolated across declared partitions",
+    "cohort_readiness_and_qualification": "installed; the pilot is not sufficient to fit or promote F",
+    "full_window_contact_gate": "installed; endpoint contact cannot erase an earlier sampled-window contact loss",
+    "pickup_status": "unknown F is UNVALIDATED and needs real rehearsal; known collision/arm refusals still apply",
+    "new_F_fit": false,
+    "new_F_promoted": false,
+    "perception_refresh_fixes": "configured routing, dense-provider compatibility, look failure propagation and explicit dry-world runtime release are fixed",
+    "historical_contract": "r14 and r15_link64 segment/perception files verified byte-identical; historical profile contract preserved"
+  },
+  "scripted_push_native": {
+    "schema": "scripted_qualification:1",
+    "identity": {
+      "profile": "link64_current_runtime_scripted_v1",
+      "profile_sha256": "eeee353f7b7ea4915c1859d3c1447989f7d4121725a0c04975c67129fc7a0d14",
+      "driver_sha256": "4caa07a1b6f5106ee0f8c90eda90296e1de881ce12ee861dcb2ba1cdfbd39e40",
+      "scene": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/probe_arena/pa04_cube42/scene.xml",
+      "scene_sha256": "0947ad4133071924cd81ada45006d0714a17cb15fc4cc73a8d4cca8c1c3f4cc1",
+      "sources": {
+        "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+        "handson_bridge/skill_server.py": "1ec880995e777de91965ebaa850be631820e9fa5adae5ed9f90af0e4b5954c0d",
+        "handson_bridge/s0_physics.py": "8b9709bc0fc9f9794de85bb2c7641b3e0744ce1fda5f55e9fe67f1b1927985e7",
+        "s2/dexharness/cap/api.py": "e49b7ec98b5cb8cd27e0721a628beef0760097f12f2088fab7bbec8348b16a8a",
+        "s2/dexharness/cap/adapters/cosim.py": "f6f61675dc2003bec8bd4f6b805ccaaf22a69a4b34cfd18a8de123d04f410447"
+      },
+      "backend": "unbound_scripted",
+      "checkpoint": null,
+      "resources_before": {
+        "ram_available_mib": 19991,
+        "gpu_free_mib": 28620
+      }
+    },
+    "probe": "push",
+    "backend_qualified": true,
+    "stages": [
+      {
+        "skill": "push",
+        "preconditions": {
+          "observation_tick": 0,
+          "controller": "unbound_scripted"
+        },
+        "expected_effect": "visible object shifts along world +x",
+        "ok": true,
+        "verified": true,
+        "measurement": {
+          "commanded_m": 0.03,
+          "remaining_after_stroke_m": 2.7755575615628914e-17,
+          "guard_threshold": 0.3,
+          "stroke_stopped_on_guard": false,
+          "change_camera": "head",
+          "change_radius_m": 0.06,
+          "change_comparable_fraction": 1.0,
+          "depth_changed_fraction": 0.2715033657442034,
+          "depth_change_median_mm": 0.0,
+          "depth_change_p90_mm": 37.17198967933656,
+          "colour_changed_fraction": 0.38107703814510097,
+          "colour_change_mean": 33.50224382946896,
+          "picture_brightness_change": 0.8088720446829143,
+          "target_shift_mm": 14.570704283010222,
+          "target_shift_xyz_mm": [
+            14.1,
+            3.5,
+            -0.6
+          ],
+          "target_moved": true,
+          "target_changed": true,
+          "progress_m": 0.01563273497914347,
+          "push_min_progress_m": 0.01
+        },
+        "failure_reason": null,
+        "diagnostics": {
+          "call": "0001-push",
+          "arm": "right",
+          "observation_tick": 0,
+          "observation_age_ticks": 0,
+          "cameras": [
+            "head"
+          ],
+          "holding": false,
+          "segments": [
+            "push/hover",
+            "push/descend",
+            "push/stroke",
+            "push/rise"
+          ],
+          "world_digest": "b2a968a5f15419f09b8a8f98a8ed0f618425b64a2db5830358f74e80031e43bd",
+          "unseen_fraction_swept": 0.08394287704632532,
+          "stage": "done",
+          "planner_calls": 1,
+          "execute_calls": 1,
+          "skill_wall_s": 1.3314257480669767,
+          "thresholds_provisional": true,
+          "plan_id": "plan-000001-6432bd00",
+          "planner": "tianji_planner/1",
+          "rows": 395,
+          "latency_ticks": 0,
+          "capability": {
+            "row": "empty",
+            "evidence": "measured",
+            "palm_lin_m_s": 0.4,
+            "palm_acc_m_s2": 2.5,
+            "palm_ang_rad_s": 1.5,
+            "tilt_max_deg": 170.0,
+            "strike_speed_m_s": 0.25,
+            "strike_speed_max_m_s": 0.8,
+            "unmeasured": [
+              "strike_speed_m_s",
+              "strike_speed_max_m_s",
+              "strike_acc_m_s2"
+            ],
+            "limited_by": "capability_row"
+          },
+          "fist_low_z": 0.9003464138379554,
+          "fist_top_z": 1.0272541993329403,
+          "target_top_z": 0.9340594176605572,
+          "under_stroke_z": 0.8903419332683236,
+          "table_z": 0.8903464138379554,
+          "height_by": "depth",
+          "hand_posture_by": "direct",
+          "target_changed": true,
+          "target_moved": true,
+          "target_shift_mm": 14.570704283010222,
+          "target_shift_xyz_mm": [
+            14.1,
+            3.5,
+            -0.6
+          ],
+          "depth_changed_fraction": 0.2715033657442034,
+          "depth_change_p90_mm": 37.17198967933656,
+          "colour_changed_fraction": 0.38107703814510097,
+          "change_comparable_fraction": 1.0,
+          "change_why_unknown": null,
+          "progress_m": 0.01563273497914347
+        }
+      }
+    ],
+    "physical_validation": "native scene; skill outcomes are the public measurements below",
+    "benchmark_task_claim": null,
+    "calls": [
+      {
+        "n": 1,
+        "call": "get_observation",
+        "at_s": 0.0,
+        "s": 0.559,
+        "ok": true,
+        "tick": 0
+      },
+      {
+        "n": 2,
+        "call": "locate_objects",
+        "at_s": 0.6,
+        "s": 0.081,
+        "ok": true,
+        "items": 1
+      },
+      {
+        "n": 3,
+        "call": "push",
+        "at_s": 0.68,
+        "s": 1.331,
+        "ok": true,
+        "ticks_executed": 395,
+        "rows": 395
+      },
+      {
+        "n": 4,
+        "call": "get_observation",
+        "at_s": 2.02,
+        "s": 0.012,
+        "ok": true,
+        "tick": 395
+      }
+    ],
+    "initial_policy_runtime": {
+      "engine_present_at_start": false,
+      "build_calls": 0,
+      "bind_calls": 0,
+      "inference_calls": 0,
+      "reference_write_calls": 0,
+      "reference_rows": 0,
+      "engine_present": false,
+      "bound": false
+    },
+    "runtime_physics": {
+      "s0_physics": "train+step",
+      "s0_contact": "table",
+      "timestep_s": 0.005,
+      "substeps_per_tick": 4,
+      "right_training_cover_geoms": [
+        "s0train_right_softcover_adductorpollicis",
+        "s0train_right_softcover_hypothenar",
+        "s0train_right_softcover_indexfingermiddle",
+        "s0train_right_softcover_indexfingerproximalabd",
+        "s0train_right_softcover_indexpalm",
+        "s0train_right_softcover_middlefingermiddle",
+        "s0train_right_softcover_middlefingerproximalabd",
+        "s0train_right_softcover_middlepalm",
+        "s0train_right_softcover_midpalm",
+        "s0train_right_softcover_palmindex",
+        "s0train_right_softcover_palmmiddle",
+        "s0train_right_softcover_palmring",
+        "s0train_right_softcover_pinkymiddle",
+        "s0train_right_softcover_pinkyproximal",
+        "s0train_right_softcover_pinkyproximalabd",
+        "s0train_right_softcover_ringfingermiddle",
+        "s0train_right_softcover_ringfingerproximalabd",
+        "s0train_right_softcover_ringpalm",
+        "s0train_right_softcover_thenar",
+        "s0train_right_softcover_thumbmiddle",
+        "s0train_right_softcover_thumbpalm"
+      ]
+    },
+    "robot_model_sha256": "d1368cc1d719669b7bb3ac2f4bdb54e9db8197be98ab93d95996ce55e217425f",
+    "perception": {
+      "source": "public head depth",
+      "tick": 0,
+      "count": 1,
+      "objects": [
+        {
+          "center": [
+            -0.35995732177068296,
+            -0.40952474173565134,
+            0.9122029157492564
+          ],
+          "size": [
+            0.0475883342071019,
+            0.047299055154571334,
+            0.04371300382260179
+          ],
+          "top_z": 0.9340594176605572
+        }
+      ]
+    },
+    "target": {
+      "source": "public head depth",
+      "center": [
+        -0.35995732177068296,
+        -0.40952474173565134,
+        0.9122029157492564
+      ],
+      "size": [
+        0.0475883342071019,
+        0.047299055154571334,
+        0.04371300382260179
+      ]
+    },
+    "api_counters": {
+      "observe": 3,
+      "state": 2,
+      "task": 1,
+      "world": 1,
+      "locate": 2,
+      "in_hand": 0,
+      "grasp": 0,
+      "atlas": 0,
+      "bind": 0,
+      "clip": 0,
+      "ik": 0,
+      "plan": 1,
+      "ledger": 2,
+      "reference_check": 0,
+      "execute": 1
+    },
+    "final_policy_runtime": {
+      "engine_present_at_start": false,
+      "build_calls": 0,
+      "bind_calls": 0,
+      "inference_calls": 0,
+      "reference_write_calls": 0,
+      "reference_rows": 0,
+      "engine_present": false,
+      "bound": false
+    },
+    "ticks": 395,
+    "recorded_ticks": 395,
+    "policy_drove_ticks": 0,
+    "verified_skills": [
+      "push"
+    ]
+  },
+  "scripted_native_artifacts": {
+    "empty_hand_02": "s0_overnight_assets/link64_20261214/empty_hand_02.json",
+    "push_pa04_01": "s0_overnight_assets/link64_20261214/push_pa04_01.json"
+  },
+  "scripted_replay": {
+    "video": "s0_overnight_assets/link64_20261214/scripted_qualification_replay.mp4",
+    "receipt": "s0_overnight_assets/link64_20261214/replay.json",
+    "contact_sheet": "s0_overnight_assets/link64_20261214/replay_contact_sheet.png",
+    "sha256": "d02b754bfa0e0e11fdc3eff5293a0a14314e63197fac87a89594f8d0647a7aa7",
+    "frames": 561,
+    "fps": 50,
+    "duration_s": 11.22,
+    "physics_steps_added": 0,
+    "meaning": "Replay of actual recorded native joint/body states; not a new episode.",
+    "channels_copied": [
+      "qpos",
+      "xpos",
+      "xquat",
+      "qpos_start",
+      "xpos_start",
+      "xquat_start",
+      "body_names",
+      "joint_names",
+      "jnt_qposadr"
+    ],
+    "original_record_metadata_read": false,
+    "task_snapshots_read": false,
+    "scene_hashes_match": true,
+    "max_body_fk_error_m": 5.9576673150374404e-08,
+    "visibility_limit": "The head camera sees little of the empty-hand motion itself, mostly its shadow; the native joint/endpoint measurements remain the evidence.",
+    "appearance_limit": "Matching public scene geometry; private mechanism appearance channels omitted."
+  },
+  "t01_refresh": {
+    "status": "zero_tick_look_world_refresh_completed",
+    "previous_blocker": "stale run_case configured-perception release guard; compatibility fixes now installed",
+    "next": "align planner collision geometry before fresh blind pass14",
+    "pass_14_started": false,
+    "new_scene_outcome": null,
+    "preserved_failure": "An overly strict state=open check rejected a successful synchronous session/run_folder response; diagnostic retained, guard fixed and regression added.",
+    "review_before_publish": false,
+    "numbered_objects": 13,
+    "recorded_planner_worlds": 1,
+    "dry_planner_accepted": true,
+    "dry_planner_calls": 6,
+    "moved": false,
+    "pickup": "UNVALIDATED",
+    "next_counted_pass": 14,
+    "task_pass_claim": false
+  },
+  "next_probe_batch": {
+    "batch": "B04",
+    "status": "declaration-only freeze completed",
+    "references": 232,
+    "source_groups": 14,
+    "declared_roles": {
+      "fit": {
+        "references": 64,
+        "groups": 4
+      },
+      "stop": {
+        "references": 32,
+        "groups": 2
+      },
+      "calibration": {
+        "references": 36,
+        "groups": 3
+      },
+      "qualification": {
+        "references": 100,
+        "groups": 5
+      }
+    },
+    "declaration": "s0_overnight_assets/link64_20261214/test_frozen_b04.json",
+    "declaration_sha256": "19e97d88c4b5e485bc48b5c4fe4bc64b015bbfb97f91ba4d7728ef0088359d32",
+    "native_outcomes_available": false,
+    "new_F_fit": false,
+    "domain": "transport-only; loaded wrist and object move rigidly together",
+    "model_limit": "Any fit remains exploratory until ground-start in-hand coverage exists."
+  },
+  "source_hash_note": "Existing source hashes retain the earlier publication identity; newly added artifact hashes identify this update. Each native episode pins its actual live source separately.",
+  "planner_geometry": {
+    "status": "mismatch_under_correction",
+    "physics": "selected covered hand",
+    "planner": "bare robot-only rig",
+    "equivalence": "checks pre-replacement rig collision geometry",
+    "conservative_containment_proven": false,
+    "numbered_passes_started": false
+  },
+  "paired_reference": {
+    "installed": true,
+    "live_tests_passed": 62,
+    "live_subtests_passed": 27,
+    "exact_legacy_comparisons_passed": 14,
+    "physical_ratchet_validated": false,
+    "axial_feed_validated": false
+  },
+  "diagnostics_b02": {
+    "release_passed": 3,
+    "release_total": 12,
+    "release_losses_after_declared_release": 9,
+    "initialized_native_passed": 9,
+    "initialized_total": 9,
+    "actual_turns_qualified": false,
+    "predictor_eligible": false,
+    "b04_native_launched": false,
+    "explanation": "Native45degree threshold is looser than30degree turn commands; measured signed palm-relative turn and static drift are reported separately."
+  }
+}

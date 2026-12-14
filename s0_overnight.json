@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T06:55:15.429772+00:00",
+  "updated_utc": "2026-12-14T07:14:04.428280+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -14,7 +14,7 @@
     "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
     "hand_geometry": "wh120_right_soft_cover",
     "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
-    "scene_release": "r15_link64",
+    "scene_release": "r16_link64_coverplan",
     "observation_source": "simulator_state",
     "physics": {
       "stepping": "train",
@@ -24,7 +24,7 @@
     }
   },
   "active_predictor": null,
-  "predictor_status": "unvalidated; deterministic screening plus mandatory real rehearsal",
+  "predictor_status": "unvalidated on r16; fresh probing, training, calibration and untouched qualification required; deterministic C/I screening plus mandatory real rehearsal",
   "checks": [
     {
       "scope": "model identity, grouped split and qualification plus predictor admission",
@@ -633,6 +633,9 @@
     "s2/outputs/harness_round/s0skill/tracknet/data/link64_cb14ed966d60_4f2375949ef3/test_frozen_b04.json": "19e97d88c4b5e485bc48b5c4fe4bc64b015bbfb97f91ba4d7728ef0088359d32"
   },
   "limits": [
+    "Fresh r16 native scripted evidence covers one nominal empty-hand episode and one cube push; separate from S0/F evidence.",
+    "Historical pilot, B02, no-S0 episodes and replay retain r15 geometry identity and are not current r16 qualification.",
+    "The 7.994 mm bare-coverage gap is a zero-step point witness, not a rollout collision bound.",
     "Native scripted evidence covers one nominal empty-hand episode and one cube push; no general reliability or contact-force envelope.",
     "Slide, press, scripted grasp, loaded hold/carry and supported placement are not qualified by these two episodes.",
     "No new F fit or qualified current predictor yet; grouped split and admission software are not a fitted predictor.",
@@ -642,25 +645,45 @@
     "No complete current-checkpoint Daily50 solution claimed."
   ],
   "previous_publication": {
-    "updated_utc": "2026-12-14T06:35:13.941512+00:00",
-    "html": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T063513.html",
-    "json": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T063513.json",
+    "updated_utc": "2026-12-14T06:55:15.429772+00:00",
+    "html": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.html",
+    "json": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.json",
+    "markdown": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.md",
     "checks": [
       {
-        "scope": "current predictor admission",
-        "passed": 7
+        "scope": "model identity, grouped split and qualification plus predictor admission",
+        "passed": 83,
+        "components": {
+          "model": 76,
+          "predictor_admission": 7
+        },
+        "evidence": "completed CPU checks reported by implementation owner; not rerun for this report"
       },
       {
-        "scope": "dataset identity and model qualification",
-        "passed": 38
+        "scope": "scripted backend, skill contracts, wire and public replay evidence",
+        "passed": 78,
+        "evidence": "completed focused CPU checks; separate from the native episodes"
       },
       {
-        "scope": "historical shard compatibility",
-        "passed": 5
+        "scope": "full-window contact evidence",
+        "passed": 13,
+        "additional_subtests": 4,
+        "evidence": "completed synthetic regression checks reported by implementation owner"
       },
       {
-        "scope": "scripted backend, skill contracts and wire",
-        "passed": 74
+        "scope": "pickup status with unknown F",
+        "passed": 10,
+        "evidence": "completed canned-score checks reported by implementation owner"
+      },
+      {
+        "scope": "configured perception compatibility and look failure propagation",
+        "passed": 26,
+        "additional_subtests": 17,
+        "evidence": "completed existing perception and five new regression checks reported by implementation owner"
+      },
+      {
+        "scope": "look/world launchers",
+        "shell_syntax_checks_passed": 2
       }
     ]
   },
@@ -1023,14 +1046,19 @@
     "domain": "transport-only; loaded wrist and object move rigidly together",
     "model_limit": "Any fit remains exploratory until ground-start in-hand coverage exists."
   },
-  "source_hash_note": "Existing source hashes retain the earlier publication identity; newly added artifact hashes identify this update. Each native episode pins its actual live source separately.",
+  "source_hash_note": "Existing source hashes and old top-level evidence retain their earlier identities. current_runtime and current_no_s0_controls identify the r16 activation and two fresh native episodes; their public receipts are byte-for-byte copies.",
   "planner_geometry": {
-    "status": "mismatch_under_correction",
-    "physics": "selected covered hand",
-    "planner": "bare robot-only rig",
-    "equivalence": "checks pre-replacement rig collision geometry",
-    "conservative_containment_proven": false,
-    "numbered_passes_started": false
+    "status": "covered_model_aligned_installed_checks_passed",
+    "offline_clearance_and_scene_planner": "same immutable covered robot model",
+    "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f",
+    "active_training_cover_geometries": 21,
+    "mesh_files": 97,
+    "release_files": 443,
+    "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+    "bare_coverage_gap_point_witness_mm": 7.994,
+    "witness_scope": "zero-step point witness; not a rollout collision bound or a safety margin",
+    "candidate_gates": "geometry, reach, limits, timing, support, contact and real rehearsal remain required",
+    "general_trajectory_safety_established": false
   },
   "paired_reference": {
     "installed": true,
@@ -1050,5 +1078,181 @@
     "predictor_eligible": false,
     "b04_native_launched": false,
     "explanation": "Native45degree threshold is looser than30degree turn commands; measured signed palm-relative turn and static drift are reported separately."
+  },
+  "runtime_identity_sha256": "92910591758e7a057a7143a354772c87b0f0893e6c2c66a691338f9db38fd6cb",
+  "historical_evidence": {
+    "runtime_identity": {
+      "schema": 1,
+      "controller": "s0",
+      "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+      "profile": "s0_link64_v25_m39999__object",
+      "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+      "mode": "object",
+      "source_local": "v25/source",
+      "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+      "hand_geometry": "wh120_right_soft_cover",
+      "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+      "scene_release": "r15_link64",
+      "observation_source": "simulator_state",
+      "physics": {
+        "stepping": "train",
+        "contact": "table",
+        "timestep": 0.005,
+        "decimation": 4
+      }
+    },
+    "scope": "r15 historical geometry identity; original records and outcomes retained unchanged; not r16 measurements or current F qualification",
+    "preserved_top_level_fields": [
+      "scripted_native",
+      "scripted_push_native",
+      "scripted_replay",
+      "s0_probe_campaign",
+      "diagnostics_b02",
+      "next_probe_batch",
+      "t01_refresh"
+    ],
+    "b04_status": "transport-only declaration predates r16 activation; no native outcomes"
+  },
+  "planner_geometry_before_activation": {
+    "status": "mismatch_under_correction",
+    "physics": "selected covered hand",
+    "planner": "bare robot-only rig",
+    "equivalence": "checks pre-replacement rig collision geometry",
+    "conservative_containment_proven": false,
+    "numbered_passes_started": false
+  },
+  "current_runtime": {
+    "release": "r16_link64_coverplan",
+    "runtime_identity_sha256": "92910591758e7a057a7143a354772c87b0f0893e6c2c66a691338f9db38fd6cb",
+    "activated_utc": "2026-12-14T07:08:26.377015+00:00",
+    "activation_receipt": "s0_overnight_assets/link64_20261214/r16_activation.json",
+    "activation_receipt_sha256": "e2c1664c715fca83b3f43a33a4d6a0e207e76e6a49f6e81143dccbe8f4dacbef",
+    "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+    "s0_frozen": true,
+    "fresh_native_no_s0_controls_completed": 2,
+    "new_f_qualified": false,
+    "new_predictor_trained": false,
+    "counted_daily50_successes": 0,
+    "e_contract": {
+      "expression": "E = C × I × F",
+      "C": "collision clearance",
+      "I": "arm and trajectory feasibility",
+      "F": "S0 reference-tracking feasibility; unknown"
+    },
+    "b05": {
+      "native_probes_executed": 15,
+      "full_reference_tracking_passed": 12,
+      "continuous_delivery_readout": "pending",
+      "qualified_turn_claim": false,
+      "evidence": "completed native count supplied by run coordinator; detailed delivery readout pending"
+    }
+  },
+  "current_release_checks": [
+    {
+      "scope": "installed covered geometry and planner integration",
+      "passed": 8,
+      "wall_seconds": 4.33,
+      "evidence": "installation owner supplied completed CPU test result; no new native rollout"
+    },
+    {
+      "scope": "installed release transition, model, perception, resume and resource checks",
+      "passed": 90,
+      "additional_subtests": 52,
+      "wall_seconds": 6.76,
+      "evidence": "installation owner supplied completed CPU test result; no new native rollout"
+    }
+  ],
+  "current_no_s0_controls": {
+    "scope": "two nominal frozen-r16 scripted controls; separate from S0/F capability and benchmark task success",
+    "release": "r16_link64_coverplan",
+    "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+    "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f",
+    "profile": "link64_r16_coverplan_scripted_v1",
+    "active_training_covers": 21,
+    "physics": {
+      "s0_physics": "train+step",
+      "s0_contact": "table",
+      "timestep_s": 0.005,
+      "substeps_per_tick": 4,
+      "right_training_cover_geoms": [
+        "s0train_right_softcover_adductorpollicis",
+        "s0train_right_softcover_hypothenar",
+        "s0train_right_softcover_indexfingermiddle",
+        "s0train_right_softcover_indexfingerproximalabd",
+        "s0train_right_softcover_indexpalm",
+        "s0train_right_softcover_middlefingermiddle",
+        "s0train_right_softcover_middlefingerproximalabd",
+        "s0train_right_softcover_middlepalm",
+        "s0train_right_softcover_midpalm",
+        "s0train_right_softcover_palmindex",
+        "s0train_right_softcover_palmmiddle",
+        "s0train_right_softcover_palmring",
+        "s0train_right_softcover_pinkymiddle",
+        "s0train_right_softcover_pinkyproximal",
+        "s0train_right_softcover_pinkyproximalabd",
+        "s0train_right_softcover_ringfingermiddle",
+        "s0train_right_softcover_ringfingerproximalabd",
+        "s0train_right_softcover_ringpalm",
+        "s0train_right_softcover_thenar",
+        "s0train_right_softcover_thumbmiddle",
+        "s0train_right_softcover_thumbpalm"
+      ]
+    },
+    "policy_engine_present": false,
+    "policy_counters_all_zero": true,
+    "policy_drove_ticks": 0,
+    "empty_hand": {
+      "episode": "r16_empty_hand_01",
+      "ticks": 166,
+      "all_stages_ok": true,
+      "retreat_error_mm": 0.1332491730317937,
+      "return_error_mm": 0.11180359630275606,
+      "receipt": "s0_overnight_assets/link64_20261214/r16_empty_hand_01.json",
+      "sha256": "a1d3b575cd8cf596f8ab32869246d45c051dc91b67e49b76797290a616840041"
+    },
+    "push": {
+      "episode": "r16_push_pa04_01",
+      "ticks": 395,
+      "ok": true,
+      "verified": true,
+      "measurement": {
+        "commanded_m": 0.02999999999999997,
+        "remaining_after_stroke_m": 0.0,
+        "guard_threshold": 0.3,
+        "stroke_stopped_on_guard": false,
+        "change_camera": "head",
+        "change_radius_m": 0.06,
+        "change_comparable_fraction": 1.0,
+        "depth_changed_fraction": 0.2715033657442034,
+        "depth_change_median_mm": 0.0,
+        "depth_change_p90_mm": 37.17198967933656,
+        "colour_changed_fraction": 0.38107703814510097,
+        "colour_change_mean": 33.50224382946896,
+        "picture_brightness_change": 0.8088720446829143,
+        "target_shift_mm": 14.570704283010073,
+        "target_shift_xyz_mm": [
+          14.1,
+          3.5,
+          -0.6
+        ],
+        "target_moved": true,
+        "target_changed": true,
+        "progress_m": 0.01563273497914347,
+        "push_min_progress_m": 0.01
+      },
+      "metric_note": "API progress and perceived target translation are distinct measurements",
+      "receipt": "s0_overnight_assets/link64_20261214/r16_push_pa04_01.json",
+      "sha256": "de853e4bd4c3cc51360fa7b70b05e56e03fa2c3b72da7b97daa7bc4417c4557b"
+    },
+    "replay_status": "existing report replay is historical r15; no r16 replay published here",
+    "unqualified": [
+      "slide",
+      "press",
+      "scripted grasp",
+      "loaded hold/carry",
+      "supported placement",
+      "general reliability",
+      "force envelope"
+    ]
   }
 }
