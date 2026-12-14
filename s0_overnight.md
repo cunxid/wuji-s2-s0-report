@@ -1,3 +1,45 @@
+### Stronger scripted grasp: lift refused
+
+One fixed squeeze-2 experiment closed for 213 ticks, loading all five fingertips. Lift planning then refused a finger path near a remembered part of the target: 4.139 mm clearance against a 4.181 mm required margin. No lift, hold or carry ran, so this does not test stronger-grip carry retention. All S0 counters and policy-drive flags stayed zero; no skill was certified.
+
+[Exact public readout](s0_overnight_assets/link64_20261214/scripted_squeeze2/public_readout.json)
+
+### Geometry export: partial evidence; qualification failed
+
+All 1,890 native geometry parity probes and the independently authored primitive checks passed. The full synthetic fixture then failed at rollout tick 12 on an iM_colind state mismatch; lifecycle, invariance and overhead checks did not complete. Separately, all 1,578 native analytic comparisons completed with six ellipsoid errors, up to 0.291 mm. The observer remains inactive; this is no task certificate.
+
+[Exact public readout](s0_overnight_assets/link64_20261214/geometry_export_fidelity/public_readout.json)
+
+# Latest completed measurements · 2026-12-14T16:51:40.151677+00:00
+
+Shape-sorter v6 p11 completed once in the standard harness. Its final search scored 44 candidates; one rehearsal job measured 10 copies across two bundles. The declared relative turn was delivered in 0/5 and 3/5 copies, but holding through the let-go was 0/10 and full-reference tracking was 0/10. No bundle met the combined rehearsal requirements, so no task-scene session ran.
+
+This is a completed harness attempt with counted=false and audit=true, with no judged word or task-scene result. Pickup support admission remained unknown because the required finite evidence was incomplete. Partial turn delivery does not establish maintained grasp, full-reference tracking, placement or task success.
+
+[Standard pass page](search_harness/t17_shape_sorter_p11.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p11/public_readout.json) · [Rehearsal feedback](s0_overnight_assets/link64_20261214/t17_p11/feedback.md).
+
+**65 completed harness attempts, 8 task-scene episodes, 0 certified current-version solutions; 12 completed attempts on the current checkpoint.**
+
+The five-seed m9 fit completed on 427 development references: 214 fit, 98 stop and 115 calibration. The candidate is sealed and inactive. On the 115 calibration references, diagnostic AUROC was 0.644 and maximum calibration-bin gap was 0.262. These development diagnostics are not independent qualification.
+
+m9 was rejected after one fixed qualification run: all five acceptance gates failed. All 165 reference measurements completed, with 79 complete-reference successes and 86 sticky failures; there were no collection failures. The candidate remains sealed and inactive, and F remains unknown. No retry, refit, reseed, threshold change or promotion occurred; sealed artifacts and the active pointer are unchanged. All reserved family tokens remain consumed, so this set cannot be reused to tune or select a replacement. Qualification rejection is not a task result.
+
+[Sealed fit readout](s0_overnight_assets/link64_20261214/m9/fit_public_readout.json).
+
+| Fixed qualification gate | Measured | Required | Met |
+|---|---:|---:|---|
+| “Will track” correct (%) | 36.6 | >= 92.0 | No |
+| “Will fail” correct (%) | 45.0 | >= 92.0 | No |
+| Family top pick success (%) | 40.0 | >= 85.0 | No |
+| Reserved-family AUROC | 0.356 | >= 0.85 | No |
+| Worst calibration-bin gap | 0.617 | <= 0.08 | No |
+
+[Qualification public readout](s0_overnight_assets/link64_20261214/m9/qualification_public_readout.json).
+
+After p11, the shared release generator correction was installed under the chain lock at 16:51 UTC. A requested sink now holds the full wrist pose while the object reference completes its descent, sink and wait, including through-place and recess calls; ordinary sink and explicit reverse behavior are preserved. All seven persistent synthetic regression tests passed. The original source is archived with a manifest. Frozen runtime and checkpoint identities are unchanged. Physical release behavior remains unvalidated; subsequent generation must use a fresh process. [Installation receipt](s0_overnight_assets/link64_20261214/release_sink_fix/installation_receipt.json).
+
+Earlier snapshots remain below.
+
 # Latest completed measurements · 2026-12-14T16:36:02.150301+00:00
 
 Shape-sorter v6 p10 completed once in the standard harness and received a counted, audited judged FAIL. The final search scored 65 candidates; one rehearsal job ran 15 copies, followed by one task-scene episode of 1,096 ticks. The declared relative turn was delivered in 4/5, 5/5 and 0/5 copies across the three bundles; holding through release was 5/5, 5/5 and 0/5. Full-reference tracking remained 0/15.

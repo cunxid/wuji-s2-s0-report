@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-14T16:52:25.421859+00:00",
+  "status": "failed_export_fidelity_qualification",
+  "geometry": {
+    "status": "pass",
+    "fixed_geoms": 13,
+    "query_count": 1890,
+    "max_native_distance_error_m": 3.903127820947816e-16,
+    "max_reference_frame_error": 2.886579864025407e-15,
+    "max_mesh_world_point_error_m": 6.591873214910273e-10,
+    "explicit_pair_native_contact": true,
+    "compound_gap_m": 0.10373928633425604
+  },
+  "authored_primitive_guard": {
+    "checked": [
+      "world_box",
+      "fixed_plane",
+      "fixed_sphere",
+      "fixed_capsule",
+      "fixed_ellipsoid",
+      "fixed_cylinder",
+      "fixed_box",
+      "pair_only",
+      "type_only",
+      "affinity_only",
+      "nested_box"
+    ],
+    "oracle": "authored synthetic XML, independent of compiled/exported fields",
+    "size_conventions": {
+      "box": "X/Y/Z half-extents",
+      "capsule": "radius and cylinder half-length along local Z",
+      "cylinder": "radius and half-length along local Z",
+      "ellipsoid": "X/Y/Z radii",
+      "plane": "rendering X/Y half-sizes and grid spacing; infinite +Z-facing collision plane",
+      "sphere": "radius"
+    },
+    "status": "pass"
+  },
+  "native_analytic_accuracy": {
+    "status": "fail",
+    "coverage_complete": true,
+    "samples": 1578,
+    "failures": 6,
+    "max_error_m": 0.00029090909090907953,
+    "tolerance_m": 2e-06
+  },
+  "failure": {
+    "message": "rollout tick 12: changed iM_colind",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/link64-public-geometry-export-fidelity-20261214/qualify_public_geometry.py\", line 789, in main\n    result[\"rollout\"] = qualify_rollout(helper, out)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/link64-public-geometry-export-fidelity-20261214/qualify_public_geometry.py\", line 560, in qualify_rollout\n    same_arrays(native_arrays(a, baseline), b, \"rollout tick \" + str(tick), observed)\n  File \"/tmp/link64-public-geometry-export-fidelity-20261214/qualify_public_geometry.py\", line 254, in same_arrays\n    check(np.array_equal(before[name], after[name], equal_nan=True), context + \": changed \" + name)\n  File \"/tmp/link64-public-geometry-export-fidelity-20261214/qualify_public_geometry.py\", line 39, in check\n    raise AssertionError(message)\nAssertionError: rollout tick 12: changed iM_colind\n",
+    "type": "AssertionError"
+  },
+  "full_rollout_completed": false,
+  "invariance_completed": false,
+  "overhead_completed": false,
+  "production_activation": false,
+  "result_sha256": "11b4962f585a690acb0565489f20ed6c2343166637855d27b029a804d8173e61",
+  "limits": [
+    "Geometry parity is partial evidence; full lifecycle qualification failed.",
+    "No observer, engine, policy or runtime changed; no task certification.",
+    "All earlier failures remain retained."
+  ]
+}

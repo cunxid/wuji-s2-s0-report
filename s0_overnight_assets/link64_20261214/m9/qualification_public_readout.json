@@ -1,0 +1,164 @@
+{
+  "utc": "2026-12-14T16:50:47.126530+00:00",
+  "status": "rejected_candidate_retained_no_retry",
+  "candidate": "m9",
+  "candidate_model_sha256": "4f4c01fef70ad2d10c220270cffa4322a6e2701ec29c4f7e23705ef8f2f10d18",
+  "qualification_report_sha256": "ef66814c60249c9f81c739f4077813116fbedb8db493c404c3d8af4165b60c98",
+  "counts": {
+    "references": 165,
+    "groups": 5,
+    "successes": 79,
+    "failures": 86
+  },
+  "measurements_complete": 165,
+  "collection_failures": 0,
+  "harness_issues": 0,
+  "metrics": {
+    "n": 165,
+    "measured_success_pct": 47.9,
+    "mae": 0.549,
+    "pearson": -0.199,
+    "auroc": 0.356,
+    "will_track_right_pct": 36.6,
+    "will_track_n": 82,
+    "will_fail_right_pct": 45.0,
+    "will_fail_n": 20,
+    "top1_pct": 40.0,
+    "blind_pct": 47.9,
+    "top1_groups": 5,
+    "top1_tied_groups": 1,
+    "ece": 0.315,
+    "max_bin_gap": 0.617,
+    "bins": [
+      {
+        "bin": "0.2-0.4",
+        "n": 32,
+        "predicted": 0.271,
+        "measured": 0.531
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 21,
+        "predicted": 0.491,
+        "measured": 0.714
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 74,
+        "predicted": 0.709,
+        "measured": 0.5
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 38,
+        "predicted": 0.88,
+        "measured": 0.263
+      }
+    ]
+  },
+  "acceptance_rows": [
+    {
+      "row": "4.1",
+      "what": "reserved nominal: 'will track' right",
+      "value": 36.6,
+      "target": ">= 92.0",
+      "met": false
+    },
+    {
+      "row": "4.2",
+      "what": "reserved nominal: 'will fail' right",
+      "value": 45.0,
+      "target": ">= 92.0",
+      "met": false
+    },
+    {
+      "row": "4.3",
+      "what": "reserved sweep-family top pick measured",
+      "value": 40.0,
+      "target": ">= 85.0",
+      "met": false
+    },
+    {
+      "row": "4.4",
+      "what": "reserved unseen mesh/source families: AUROC",
+      "value": 0.356,
+      "target": ">= 0.85",
+      "met": false
+    },
+    {
+      "row": "4.5",
+      "what": "all reserved nominal references: worst calibration gap",
+      "value": 0.617,
+      "target": "<= 0.08",
+      "met": false
+    }
+  ],
+  "held_to_let_go_diagnostic": {
+    "n": 165,
+    "measured_success_pct": 53.3,
+    "mae": 0.474,
+    "pearson": 0.027,
+    "auroc": 0.398,
+    "will_track_right_pct": 58.6,
+    "will_track_n": 133,
+    "will_fail_right_pct": null,
+    "will_fail_n": 0,
+    "top1_pct": 60.0,
+    "blind_pct": 53.3,
+    "top1_groups": 5,
+    "top1_tied_groups": 2,
+    "ece": 0.277,
+    "max_bin_gap": 0.418,
+    "bins": [
+      {
+        "bin": "0.2-0.4",
+        "n": 9,
+        "predicted": 0.333,
+        "measured": 0.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 11,
+        "predicted": 0.514,
+        "measured": 0.273
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 50,
+        "predicted": 0.727,
+        "measured": 0.72
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 95,
+        "predicted": 0.934,
+        "measured": 0.516
+      }
+    ]
+  },
+  "false_acceptance_wilson95": [
+    0.52607266837636,
+    0.7302137496580033
+  ],
+  "false_rejection_wilson95": [
+    0.34208534245034233,
+    0.7418021417443759
+  ],
+  "all_existing_targets_met": false,
+  "active_F": "unknown",
+  "candidate_retained": true,
+  "sealed_artifacts_unchanged": true,
+  "active_pointer_unchanged": true,
+  "qualification_calls": 1,
+  "refits": 0,
+  "reseeds": 0,
+  "promotions": 0,
+  "all_reserved_families_spent": true,
+  "no_retry_or_threshold_change": true,
+  "native_outcomes_sha256": "99d88dadd8f71d5e7b233419f5865616550b7db7b5169159c851a078d9b84f8e",
+  "limitations": [
+    "Wilson intervals treat references as independent; family correlation can widen uncertainty",
+    "group bootstrap, top-k and geometric/historical-F comparisons remain separate milestone-4 work",
+    "Qualification rejection is not a task result. No S0 checkpoint or runtime changed. This reserved set cannot be reused to tune or select a replacement."
+  ]
+}
