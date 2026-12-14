@@ -1,0 +1,124 @@
+{
+  "mem_available_kib": 24721300,
+  "steps": [
+    {
+      "argv": [
+        "bash",
+        "/tmp/l64-rf2-20261214/build_release.sh"
+      ],
+      "started_utc": "2026-12-14T17:20:15.174350+00:00",
+      "log": "/tmp/l64-rf2-20261214/build.log",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:16.836840+00:00",
+      "log_sha256": "54567598733da9b2d85b48fa47b85f1fc8fbacc07a181b5b80174c5f521f2643"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/l64-rf2-20261214/check_packet.py",
+        "--release"
+      ],
+      "started_utc": "2026-12-14T17:20:16.837014+00:00",
+      "log": "/tmp/l64-rf2-20261214/actual_release_receipt.json",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:16.877158+00:00",
+      "log_sha256": "b47d76e91bd6baf71d1db0f5efe07408e56d7f3bc36a064b3b612128efa99d35"
+    },
+    {
+      "argv": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64-rf-rel2-20261214",
+        "pyrun",
+        "diag_l64_rf2",
+        "--",
+        "/tmp/l64-rf2-20261214/candidate/qualify.py",
+        "--scene",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/probe_arena/pa04_cube42/scene.xml",
+        "--out",
+        "/tmp/l64-rf2-20261214/native_rest_refresh_attempt01",
+        "--probe",
+        "pick-carry-atomic-squeeze2",
+        "--preflight"
+      ],
+      "started_utc": "2026-12-14T17:20:16.877419+00:00",
+      "log": "/tmp/l64-rf2-20261214/import_preflight.json",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:17.946205+00:00",
+      "log_sha256": "0c26e973bd1d582b5c825a4c3533f554ecd0043ccbffd32021cae0c0ca7aff76"
+    },
+    {
+      "argv": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64-rf-rel2-20261214",
+        "pyrun",
+        "diag_l64_rf2",
+        "--",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_grasp_scripted_plans_preshape_guarded_approach_close_and_firm_inside_one_zone",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_grasp_scripted_reports_fingers_that_closed_on_nothing_and_a_hand_that_hides_the_target",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_grasp_scripted_with_a_lift_names_the_target_for_the_lift_only_and_carries_its_top_part",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_grasp_scripted_takes_a_pose_with_a_size_the_left_arm_and_refuses_what_it_cannot_do",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_hold_squeezes_again_after_a_scripted_grasp_and_the_grasp_remembers_how_high_the_palm_stood",
+        "s2/dexharness/cap/tests/test_scripted_skills.py::test_hold_keeps_the_fingers_as_they_are_without_the_policy_and_does_not_call_a_light_grip_a_slip",
+        "s2/dexharness/cap/tests/test_fix4_hold_and_lift.py::test_acquire_ends_with_a_settle_and_one_more_firm_and_hold_keeps_it",
+        "s2/dexharness/cap/tests/test_fix4_hold_and_lift.py::test_a_plan_that_commands_the_hand_ends_the_kept_firm_and_hold_commands_it_once_again",
+        "s2/dexharness/cap/tests/test_fix4_hold_and_lift.py::test_a_hold_that_was_not_executed_does_not_count_as_the_one_firm"
+      ],
+      "started_utc": "2026-12-14T17:20:17.946473+00:00",
+      "log": "/tmp/l64-rf2-20261214/fake_session_tests.log",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:18.844220+00:00",
+      "log_sha256": "1c59e9e37f0420540ba4f33fe9b5803946b2e8af28de298740d61c2c5b1a3016"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64-rf-rel2-20261214",
+        "verify",
+        "diag_l64_rf2"
+      ],
+      "started_utc": "2026-12-14T17:20:18.844510+00:00",
+      "log": "/tmp/l64-rf2-20261214/verify_after_tests.log",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:18.912192+00:00",
+      "log_sha256": "9b1dacec0baa5773c91eb6804c0c8f9003aac0d5974e7d21235a1e7e1d0eb350"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/l64-rf2-20261214/check_packet.py",
+        "--release"
+      ],
+      "started_utc": "2026-12-14T17:20:18.912458+00:00",
+      "log": "/tmp/l64-rf2-20261214/release_receipt_before_native.json",
+      "exit_code": 0,
+      "finished_utc": "2026-12-14T17:20:18.963478+00:00",
+      "log_sha256": "b47d76e91bd6baf71d1db0f5efe07408e56d7f3bc36a064b3b612128efa99d35"
+    }
+  ],
+  "native_run": false
+}

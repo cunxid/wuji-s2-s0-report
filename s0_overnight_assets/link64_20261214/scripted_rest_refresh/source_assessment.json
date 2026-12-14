@@ -1,0 +1,62 @@
+{
+  "schema": "rest_refresh_source_assessment:1",
+  "observation_facts": {
+    "first_control_difference_row": 260,
+    "all_named_controls_and_states_exact_equal_rows": [
+      0,
+      259
+    ],
+    "planned_arm_and_palm_commands_exact_equal_all_rows": true,
+    "all_20_finger_targets_changed_once_at_rest_onset": true,
+    "object_hand_contact_present_in_first_rest_row": true,
+    "last_recorded_active_object_hand_contact_row": 275,
+    "first_object_table_contact_after_peak_row": 277,
+    "common_object_height_above_first_recorded_row_before_refresh_mm": 29.109000205993606,
+    "common_peak_to_pre_rest_height_decrease_mm": 0.6741294860840297,
+    "online_held": "unknown",
+    "online_verified": null,
+    "derivative_final_fingers_gripping": 5,
+    "derivative_final_support_connected_points": 179,
+    "derivative_final_unsupported_points": 0
+  },
+  "source_contract_facts": [
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/handson_bridge/skill_server.py",
+      "line": 1079,
+      "function": "_finger_effort",
+      "fact": "Fingertip force is a quasi-static estimate from servo torque and a fingertip Jacobian, not target-labelled contact force. Self-contact or joint-limit resistance can also produce it."
+    },
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/s2/dexharness/cap/api.py",
+      "line": 1604,
+      "function": "grip_load",
+      "fact": "Load is thresholded servo-derived fingertip force or target-minus-measured joint stall. It reads no object identity or camera."
+    },
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/s2/dexharness/cap/api.py",
+      "line": 3379,
+      "function": "_hand_evidence",
+      "fact": "Load alone cannot establish held yes; closed fingers can press on each other. Depth evidence must also support an unsupported object in hand."
+    },
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/s2/dexharness/cap/api.py",
+      "line": 3425,
+      "function": "_hand_evidence",
+      "fact": "Support-connected points give seen_in_hand unknown, even when grip load is present."
+    },
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/s2/dexharness/cap/api.py",
+      "line": 3736,
+      "function": "_held_answer",
+      "fact": "held yes requires place_left, seen_in_hand and grip_loaded; remaining ambiguity stays unknown."
+    },
+    {
+      "path": "/tmp/l64-rf-rel2-20261214/diag_l64_rf2/s2/dexharness/cap/api.py",
+      "line": 4042,
+      "function": "estimate_in_hand",
+      "fact": "The existing public API distinguishes fresh depth geometry with load from a carried prior; carried/unknown evidence is not fresh retention proof."
+    }
+  ],
+  "assessment": "The command was delivered at the intended boundary while recorded object-hand contact still existed; this is not evidence that it simply arrived after complete loss. The small pre-rest height decline leaves an earlier-onset hypothesis open, but no earlier-command counterfactual was tested. Servo load remains explicitly non-object-specific, and the final five-finger load did not establish target retention. The record does not identify which non-object resistance produced that final estimate.",
+  "next_step_boundary_only": "For any later generic controller work, use existing grasp_scripted configuration and get_observation/estimate_in_hand evidence while retaining the same fresh-depth plus load gates. This result does not select an earlier refresh time, a squeeze value or a preshape, and does not justify promoting force-only load to held yes. No API change, tolerance change, edit or new experiment is proposed or performed here."
+}

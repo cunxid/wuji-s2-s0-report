@@ -1,3 +1,39 @@
+## No-S0 rest refresh: physical retention failed
+
+An isolated no-S0 rest-target refresh ran 310 ticks and failed physical retention. All 11 compared public per-tick arrays matched the baseline through row 259; all 20 finger targets changed once at row 260, while object-hand contact was still recorded. The derivative last recorded hand contact was row 275 and table contact resumed at row 277, versus rows 290 and 292 in the baseline. Palm commands stayed identical; measured derivative palm displacement during rest was at most 0.071 mm.
+
+The later pose/contact review resolves physical retention separately from the original online held=unknown and verified=null result, which remains unchanged. Five gripping fingers and 179 support-connected points with zero unsupported object points did not establish retention; servo-derived load is not target-labelled contact evidence. All S0 counters and policy-drive flags were zero. No subsequent hold, carry or placement ran, and the failed derivative was not activated. One run per condition and the named public channels do not establish exhaustive state equality, continuous contact, a general causal mechanism or an earlier-refresh counterfactual.
+
+The first build failed on a 109-byte socket path and remains retained. The shortened-path build, import check, nine fake-session tests and manifest gates passed. Those packaging checks do not certify grasp retention; the later physical probe still failed.
+
+[Online public readout](s0_overnight_assets/link64_20261214/scripted_rest_refresh/public_readout.json) · [Later recorded comparison](s0_overnight_assets/link64_20261214/scripted_rest_refresh/public_record_readout.json) · [Source assessment](s0_overnight_assets/link64_20261214/scripted_rest_refresh/source_assessment.json) · [Build/test gates](s0_overnight_assets/link64_20261214/scripted_rest_refresh/gates_receipt.json) · [Root review](s0_overnight_assets/link64_20261214/scripted_rest_refresh/root_review.json).
+
+## Installed source fixes: wording and missing import
+
+The feedback/page wording correction is installed as a source-only change: object rise is described before final finger separation, without assuming wrist departure caused it. Numerical logic, the legacy data key and historical records remain unchanged. Separately, the one-line missing-re import fix in search auto_slow was installed only after calendar-cube p6 ended. Three persistent tests passed afterward; two had failed before. P6 was neither changed nor rerun, and this source check adds no task success.
+
+[Wording installation receipt](s0_overnight_assets/link64_20261214/release_rise_wording/installation_receipt.json) · [Post-p6 regex installation receipt](s0_overnight_assets/link64_20261214/search_regex/installation_receipt.json).
+
+## Full Server fixture failed before the observed run
+
+The authored unbound full Server observer/export/copy fixture failed with ApiError before the observed run started; only the baseline tick-0 boundary was recorded. Both release manifests verified afterward with zero differences. The observer remains inactive, and there is no full Server, policy, physical, task or native analytic qualification. The publication owner subsequently reported a source diagnosis: the authored fixture used older separate-arm rig includes, and the real hello rejected robot-model equivalence because tianji_stand and the full bimanual joint set were absent. This is attributed to the diagnostic fixture, not a checkpoint or S0 tracking failure. The bounded public log projection and a separate bimanual fixture correction are being sealed; no corrective native rerun or activation is claimed.
+
+The preceding independent source review separately reproduced a partial-write sealing gap: a created partial file could remain unclaimed, causing refusal and failed seals. It did not permit false qualification, and its original evidence is preserved. Earlier qualification failures and the native analytic diagnostic—six errors in 1,578 comparisons, up to 0.291 mm—remain unchanged. This failed invocation does not fill the missing observed-run coverage.
+
+[Public failure readout](s0_overnight_assets/link64_20261214/geometry_fullserver/public_readout.json) · [Earlier independent source review](s0_overnight_assets/link64_20261214/geometry_fullserver/independent_source_review.md).
+
+# Calendar cube p6 · rehearsal failed, no scene
+
+Calendar-cube v5 p6 completed once through actual S0 rehearsal, then refused execution: no task scene and no judged word. The final search scored 19 candidates; the planner report lists 71 across three allowed searches. One selected bundle produced five bench copies: 0/5 held through let-go and 0/5 tracked the full reference. The declared -90° turn was delivered in 1/5; recorded turns were -11.9°, 0°, -82.6°, 0°, 0°. Only 1/5 had continuous contact at sampled ticks over the turn window.
+
+The first tracking loss occurred at row 61, with median first loss at row 73, during carry. No copy retained the hold to release, so no set-down was measured. This does not establish reorientation from a maintained grasp or general S0 capability. The current v5 attempt is separate from the historical v3 PASS results. There is no task-scene video because no scene launched, and no task or skill certificate. The missing-import source fix was installed only after p6 ended; p6 was not rerun.
+
+Planner time was 272 seconds; the public pass records 22.3 seconds in the runner. The operator-recorded standard invocation window was 17:25:57–17:26:27 UTC on 2026-12-14. These describe different intervals, not a combined runtime.
+
+[Standard pass page](search_harness/t21_calendar_cube_p6.html) · [Public readout](s0_overnight_assets/link64_20261214/t21_p6/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t21_p6/feedback.md).
+
+**69 completed attempts, 11 task scenes, zero certified current solutions; 16 current-checkpoint attempts.**
+
 # Latest completed measurements · 2026-12-14T17:15:57.383715+00:00
 
 Shape-sorter v6 p14 completed once in the standard harness: counted, audited judged FAIL. Its search scored 47 candidates; one rehearsal job measured 15 copies across three bundles. All 15 copies failed full-reference tracking; 10/15 held through let-go. The declared turn was delivered in 5/5, 0/5 and 5/5 copies. Selected bundle 1 ran in one task scene for 1,419 ticks. Public runner feedback reports a -68° turn relative to the palm against -60° requested, with continuous contact at sampled ticks and wrist displacement rounded to 0.1 mm during the turn.
