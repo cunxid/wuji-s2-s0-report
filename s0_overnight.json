@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T08:19:29.067605+00:00",
+  "updated_utc": "2026-12-14T09:03:46.063677+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -24,7 +24,7 @@
     }
   },
   "active_predictor": null,
-  "predictor_status": "m8 completed one five-seed fit and is sealed, unqualified and inactive. Static bounds no longer prove rejection impossible; in-sample calibration remains weak. All 165 qualification references untouched; active F unknown.",
+  "predictor_status": "m8 is sealed, inactive and unqualified. Independent qualification was deferred as a resource-allocation choice after weak development diagnostics. All 165 qualification references remain unmeasured. A development reviewer accidentally displayed declaration metadata and stopped design; no qualification payload or outcome was opened, and m8 is unchanged.",
   "checks": [
     {
       "scope": "model identity, grouped split and qualification plus predictor admission",
@@ -613,7 +613,7 @@
     }
   },
   "new_predictor_trained": true,
-  "new_current_checkpoint_daily50_passes": 0,
+  "new_current_checkpoint_daily50_passes": 1,
   "source_sha256": {
     "s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/runs/empty_hand_02/qualification.json": "20d6f6a77ea57efc71c30d6f27835ea3946c929d9e82b69ec4c1b31eb155c779",
     "s2/outputs/harness_round/s0skill/tracknet/model/runtime_identity.py": "df8ec731c9253a20e7869990fd0150d1ac10a1ee112cf6137f7f433724dc4280",
@@ -645,10 +645,8 @@
     "Current F candidates remain inactive until the unchanged independent qualification gate passes; B07 nominal tracking labels do not certify task success or a delivered turn."
   ],
   "previous_publication": {
-    "commit": "fc9c6b19f8e073ada89e38ea2c6672a46ce9bbef",
-    "deployment_id": 49240632464,
-    "live_verified": true,
-    "files_verified": 47
+    "commit": "11a93c1604ffe3948b9033d42062c6ad2cbf19d1",
+    "scope": "base publication preserved"
   },
   "implementation": {
     "grouped_split": "installed; mesh, source and sweep families stay isolated across declared partitions",
@@ -658,7 +656,56 @@
     "new_F_fit": true,
     "new_F_promoted": false,
     "perception_refresh_fixes": "configured routing, dense-provider compatibility, look failure propagation and explicit dry-world runtime release are fixed",
-    "historical_contract": "r14 and r15_link64 segment/perception files verified byte-identical; historical profile contract preserved"
+    "historical_contract": "r14 and r15_link64 segment/perception files verified byte-identical; historical profile contract preserved",
+    "paired_reference_repetition": {
+      "state": "installed",
+      "tests": 62,
+      "subtests": 8,
+      "legacy_profiles_byte_identical": 76,
+      "physical_capability_claim": false,
+      "report": "s0_overnight_assets/link64_20261214/paired_repeat/REPORT.md",
+      "receipt": "s0_overnight_assets/link64_20261214/paired_repeat/installed.json"
+    },
+    "reference_prefix_and_worker_guards": {
+      "state": "installed",
+      "tests_passed": 89,
+      "subtests_passed": 12,
+      "hard_worker_limit": 2,
+      "memory_guard": true,
+      "old_references_retroactively_certified": false,
+      "receipt": "s0_overnight_assets/link64_20261214/prefix_worker/receipt.json",
+      "tests": "s0_overnight_assets/link64_20261214/prefix_worker/tests.log"
+    },
+    "rewritten_keypoint_metadata": {
+      "state": "installed",
+      "tests_passed": 78,
+      "subtests_passed": 7,
+      "historical_source_artifacts_unchanged": true,
+      "receipt": "s0_overnight_assets/link64_20261214/rewrite_keypoints/installed.json"
+    },
+    "named_release_public_reader": {
+      "state": "installed",
+      "tests_passed": 34,
+      "pass_artifacts_unchanged": true,
+      "receipt": "s0_overnight_assets/link64_20261214/public_seals_release/installed.json"
+    },
+    "turn_anchor_guard": {
+      "state": "installed",
+      "changed_shared_files": 6,
+      "synthetic_tests_passed": 28,
+      "paired_tests_passed": 20,
+      "historical_artifacts_unchanged": true,
+      "native_execution": false,
+      "earlier_wrapper_failures_retained": true,
+      "receipt": "s0_overnight_assets/link64_20261214/turn_anchor/installed.json"
+    },
+    "scripted_carry_place_composition": {
+      "state": "installed",
+      "tests_passed": 168,
+      "frozen_runtime_changed": false,
+      "receipt": "s0_overnight_assets/link64_20261214/carry_place/installed.json",
+      "source_proof": "s0_overnight_assets/link64_20261214/carry_place/source_proof.json"
+    }
   },
   "scripted_push_native": {
     "schema": "scripted_qualification:1",
@@ -1517,14 +1564,16 @@
         }
       }
     },
-    "active_f_status": "unknown; sealed m7 fails mathematical prequalification and remains exploratory, unqualified and inactive",
+    "active_f_status": "unknown; sealed m8 is inactive and unqualified; independent qualification explicitly deferred",
     "fresh_blind_planning": {
-      "pass": "t01_r16_p16",
-      "status": "completed_rehearsal_refused",
-      "current_version": 8,
-      "task_pass_claim": false,
-      "successful_native_rollout_claim": false,
-      "source": "s0_overnight_assets/link64_20261214/t01_p16_public_readout.json"
+      "pass": "t46_r16_p11",
+      "status": "completed_judged_pass_invalid_certificate",
+      "current_version": 9,
+      "judged_word": "PASS",
+      "counted": true,
+      "certified_solution_claim": false,
+      "source": "s0_overnight_assets/link64_20261214/t46_p11/public_readout.json",
+      "verdict_valid": false
     },
     "executor_antipodal_fix": {
       "mutable_program_files_changed": 2,
@@ -1541,18 +1590,39 @@
       }
     },
     "blind_task_work": {
-      "task": "t01_hammer_nail",
-      "completed_pass": 16,
-      "next_task": "t06_hinge_screw",
+      "task": "t46_table_leg",
+      "completed_pass": 11,
       "next_pass": null,
-      "next_state": "look_and_world_refresh_running",
-      "completed_result": "two candidates acquired; all failed the maintained-contact turn; no scene execution",
+      "next_state": "completed_with_invalid_certificate",
+      "counted_judged_word": "PASS",
       "qualified_task_success": false,
-      "readout": "s0_overnight_assets/link64_20261214/t01_p16_public_readout.json",
-      "details": "search_harness/t01_hammer_nail_p16.html",
-      "previous_readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
+      "completed_result": "Table-leg p11 completed once in 343.7 s and received a counted, audited judged PASS. One task-scene episode ran for 4,996 ticks (99.9 s). Runner public scene measurements report 1,080\u00b0 rotation and 6.0 mm axial feed. All 25 flat-bench copies failed full-reference tracking; their turn/holding measurements remain separate from the actual scene result. The selected corrected candidate 2 passed its maintained-turn gate in 4/5 copies, with pickup support admitted (0.8 mm median deepest holding-finger depth). The independent certificate is invalid: its reviewer disclosed exposure to another agent\u2019s operational text, and exact fixed-surface clearance could not be established. The recorded physical effect is not refuted, but this is not a solved certificate.",
+      "readout": "s0_overnight_assets/link64_20261214/t46_p11/public_readout.json",
+      "details": "search_harness/t46_table_leg_p11.html",
+      "independent_certificate": {
+        "verdict_as_written": "PASS, verified",
+        "verdict_valid": false,
+        "scope": "Provisional physical-effect finding only; invalid/incomplete review, not a solved certificate.",
+        "certified_solution_claim": false,
+        "other_agent_operational_text_exposure": true,
+        "exact_fixed_surface_clearance": "unknown",
+        "recorded_thread_turn_deg": 1080.0007825882235,
+        "recorded_thread_feed_mm": 6.002552556122563,
+        "missing_contact_ticks_grasp_through_release": 0,
+        "contact_sampling_hz": 50,
+        "physical_effect_refuted": false,
+        "seal_hashes_checked": 100,
+        "seal_hashes_requested": 100,
+        "sealed_files": 86,
+        "byte_integrity_only": true,
+        "runtime_authentication": "unknown",
+        "rerun_or_reverification_performed": false,
+        "json": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.json",
+        "report": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.md",
+        "sha256": "663fd5b35aef08379dbdfa89df341a426970ed83b5d98031f3a39d59f1780947"
+      }
     },
-    "completed_current_checkpoint_task_attempts": 4,
+    "completed_current_checkpoint_task_attempts": 8,
     "t21_preflight": {
       "status": "SHUT",
       "task_version": 5,
@@ -1572,6 +1642,99 @@
       "task_feasibility": "unmeasured",
       "page": "search_harness/t06_hinge_screw_p13.html",
       "receipt": "s0_overnight_assets/link64_20261214/t06_p13_refusal.json"
+    },
+    "t06_p14": {
+      "state": "completed_rehearsal_refused",
+      "audit_ok": true,
+      "candidates": 3,
+      "nominal_copies": 15,
+      "qualified_turns": 0,
+      "scene_sessions": 0,
+      "certified": false,
+      "summary": "The shared repeated-turn interface is installed. Standard p14 rehearsed three candidates \u00d7 five nominal copies with 27 \u00d7 40\u00b0 strokes. Candidate 1 acquired in all five copies; copies 2\u20134 accumulated 1,095.8\u00b0, 1,091.0\u00b0 and 1,089.2\u00b0 relative to the palm, but all five had earlier 45\u00b0 tracking-loss crossings and contact gaps. The three large-turn copies missed contact on 5, 1 and 3 sampled rows. Endpoint recovery does not erase those failures. Candidates 2 and 3 failed acquisition. Qualified turns: 0/15; no task-scene execution or certified solution.",
+      "endpoint_recovery_does_not_erase_sticky_loss_or_contact_gaps": true,
+      "page": "daily50_run/t06_hinge_screw_p14/index.html",
+      "readout": "s0_overnight_assets/link64_20261214/t06_p14/public_readout.json"
+    },
+    "t46_p10": {
+      "state": "completed_geometry_refusal",
+      "audit_ok": true,
+      "candidates_final_search": 40,
+      "native_rehearsal": false,
+      "scene_execution": false,
+      "certified": false,
+      "summary": "Table-leg p10 completed with a geometry/arm refusal: none of the final 40 searched candidates was executable (I = 0 for 14; C = 0 for 22). The planner reported 125 scores across two searches. Fresh preflight had 11 clear candidates and pickup UNVALIDATED; this did not establish acquisition. No native rehearsal or task-scene execution followed.",
+      "page": "search_harness/t46_table_leg_p10.html",
+      "readout": "s0_overnight_assets/link64_20261214/t46_p10/public_readout.json",
+      "preflight": "s0_overnight_assets/link64_20261214/t46_p10/preflight_completed.json"
+    },
+    "t06_p15": {
+      "state": "completed_support_refusal",
+      "audit_ok": true,
+      "bench_jobs": 2,
+      "nominal_copies": 20,
+      "reference_tracking_successes": 10,
+      "turn_gate_successes": 10,
+      "valid_task_pickup_claim": false,
+      "holding_finger_pickup_depth_mm": 15.1,
+      "support_limit_mm": 2.0,
+      "scene_sessions": 0,
+      "task_success": false,
+      "summary": "Screwdriver p15 completed two rehearsal jobs / 20 nominal copies. Candidate 3 and its set-down-corrected variant each tracked the full reference and passed the maintained 1,080\u00b0 turn gate in 5/5 copies, with continuous sampled contact. Original candidate 3 accumulated 1,099.4\u20131,111.4\u00b0 relative to the palm; corrected candidate 3 accumulated 1,096.3\u20131,104.9\u00b0. Wrist orientation excursion was 30\u00b0. Both candidate-3 variants had holding fingers 15.1 mm below the support during pickup in all five copies, above the unchanged 2 mm limit. The runner refused execution. Candidates 1 and 2 failed tracking/turn checks. This is conditional turn evidence after an inadmissible pickup, not a valid pickup or task solution. No task-scene session or task pass.",
+      "page": "daily50_run/t06_hinge_screw_p15/index.html",
+      "readout": "s0_overnight_assets/link64_20261214/t06_p15/public_readout.json",
+      "all_candidate_summary": "s0_overnight_assets/link64_20261214/t06_p15/all_candidate_summary.json",
+      "replay_state": "verified_original_candidate3_with_separate_corrected_metrics",
+      "all_copy_plot": "s0_overnight_assets/link64_20261214/t06_p15/all_copies.png",
+      "all_copy_plot_data": "s0_overnight_assets/link64_20261214/t06_p15/all_copies.json"
+    },
+    "counted_judged_daily50_passes": 1,
+    "counted_daily50_successes_is": "certified current-version solutions",
+    "t46_p11": {
+      "state": "judged_pass_invalid_certificate",
+      "counted": true,
+      "judged_word": "PASS",
+      "audit_ok": true,
+      "certified": false,
+      "runner_seconds": 343.7,
+      "bench_jobs": 2,
+      "nominal_bench_copies": 25,
+      "bench_full_reference_tracking_successes": 0,
+      "scene_sessions": 1,
+      "scene_ticks": 4996,
+      "scene_seconds_rounded": 99.9,
+      "runner_reported_rotation_deg": 1080,
+      "runner_reported_axial_feed_mm": 6.0,
+      "selected_candidate_rank": 2,
+      "selected_variant": "set-down corrected",
+      "selected_bench_turn_gate_successes": 4,
+      "selected_bench_turn_gate_runs": 5,
+      "selected_bench_pickup_support_median_depth_mm": 0.8,
+      "summary": "Table-leg p11 completed once in 343.7 s and received a counted, audited judged PASS. One task-scene episode ran for 4,996 ticks (99.9 s). Runner public scene measurements report 1,080\u00b0 rotation and 6.0 mm axial feed. All 25 flat-bench copies failed full-reference tracking; their turn/holding measurements remain separate from the actual scene result. The selected corrected candidate 2 passed its maintained-turn gate in 4/5 copies, with pickup support admitted (0.8 mm median deepest holding-finger depth). The independent certificate is invalid: its reviewer disclosed exposure to another agent\u2019s operational text, and exact fixed-surface clearance could not be established. The recorded physical effect is not refuted, but this is not a solved certificate.",
+      "page": "search_harness/t46_table_leg_p11.html",
+      "readout": "s0_overnight_assets/link64_20261214/t46_p11/public_readout.json",
+      "independent_certificate": {
+        "verdict_as_written": "PASS, verified",
+        "verdict_valid": false,
+        "scope": "Provisional physical-effect finding only; invalid/incomplete review, not a solved certificate.",
+        "certified_solution_claim": false,
+        "other_agent_operational_text_exposure": true,
+        "exact_fixed_surface_clearance": "unknown",
+        "recorded_thread_turn_deg": 1080.0007825882235,
+        "recorded_thread_feed_mm": 6.002552556122563,
+        "missing_contact_ticks_grasp_through_release": 0,
+        "contact_sampling_hz": 50,
+        "physical_effect_refuted": false,
+        "seal_hashes_checked": 100,
+        "seal_hashes_requested": 100,
+        "sealed_files": 86,
+        "byte_integrity_only": true,
+        "runtime_authentication": "unknown",
+        "rerun_or_reverification_performed": false,
+        "json": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.json",
+        "report": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.md",
+        "sha256": "663fd5b35aef08379dbdfa89df341a426970ed83b5d98031f3a39d59f1780947"
+      }
     }
   },
   "current_release_checks": [
@@ -1743,6 +1906,143 @@
       "hold_or_set_down_executed": false,
       "readout": "s0_overnight_assets/link64_20261214/grasp_observation/readout.json",
       "summary": "s0_overnight_assets/link64_20261214/grasp_observation/readout.md"
+    },
+    "grasp_lift_observation_diagnostic": {
+      "label": "r16_grasp_lift_observe_pa04_01",
+      "ticks": 479,
+      "policy_drove_ticks": 0,
+      "held": "unknown",
+      "fresh_hand_points_at_final": 0,
+      "verified_skills": [],
+      "hold_or_set_down_executed": false,
+      "image_audit": "visible cube separated from raised hand and consistent with resting on support; separation time unknown; original API verdict unchanged",
+      "readout": "s0_overnight_assets/link64_20261214/grasp_lift_observation/readout.json",
+      "summary": "s0_overnight_assets/link64_20261214/grasp_lift_observation/readout.md",
+      "retention_audit": "s0_overnight_assets/link64_20261214/grasp_retention_audit/REPORT.md"
+    },
+    "grasp_phase_diagnostic": {
+      "label": "r16_grasp_phases_pa04_01",
+      "ticks": 262,
+      "phase_ticks": [
+        213,
+        49
+      ],
+      "policy_drove_ticks": 0,
+      "backend_qualified": true,
+      "raw_endpoint_held": "yes",
+      "fresh_hand_points": 259,
+      "measured_palm_rise_mm": 39.70176413874482,
+      "lowest_visible_point_above_support_mm": 33.393,
+      "closure_verdict": "unknown",
+      "settle_hold_carry_setdown_executed": false,
+      "verified_skills": [],
+      "effect_verification": null,
+      "downstream_withheld": true,
+      "summary": "The new 262-tick phase diagnostic (closure 213 + lift 49) ended with raw held=yes and 259 fresh depth points after a linear 40 mm lift: measured palm rise 39.702 mm, lowest visible point 33.393 mm above support, no fallback or contact escape. This is endpoint pickup evidence only. The underside and old location remain occluded; no settling, hold, carry or set-down ran, and no skill was certified.",
+      "readout": "s0_overnight_assets/link64_20261214/grasp_phases/readout.json",
+      "report": "s0_overnight_assets/link64_20261214/grasp_phases/readout.md",
+      "public_images": [
+        "s0_overnight_assets/link64_20261214/grasp_phases/head_00213.png",
+        "s0_overnight_assets/link64_20261214/grasp_phases/head_00262.png"
+      ]
+    },
+    "grasp_diagnostic_chronology_newest_first": [
+      "carry_place_diagnostic",
+      "grasp_active_hold_diagnostic",
+      "grasp_phase_diagnostic",
+      "grasp_lift_observation_diagnostic",
+      "grasp_observation_diagnostic"
+    ],
+    "grasp_active_hold_diagnostic": {
+      "label": "r16_grasp_phases_hold_pa04_01",
+      "ticks": 312,
+      "phase_ticks": [
+        213,
+        49,
+        50
+      ],
+      "hold_duration_s": 1.0,
+      "backend_qualified": true,
+      "policy_drove_ticks": 0,
+      "raw_endpoint_held": "yes",
+      "fresh_depth_points": 282,
+      "hand_visible_fraction": 0.608,
+      "lowest_visible_point_above_support_mm": 25.55139377396676,
+      "active_firm_targets": true,
+      "squeeze": 1,
+      "underside_visible": false,
+      "uninterrupted_contact_certified": false,
+      "durable_retention_certified": false,
+      "original_closure_verdict": "unknown",
+      "verified_skills": [],
+      "effect_verification": null,
+      "downstream_withheld": true,
+      "summary": "The independent 312-tick diagnostic preserved the earlier closure/lift observations, then added a 50-tick (1.0 s) active hold. At tick 312, raw held=yes and the same-observation estimate had 282 fresh depth points, zero support-connected points, five loaded fingers and 60.8% hand-volume visibility; the lowest visible point was 25.551 mm above the observed support. The underside remains hidden and the fitted box includes a prior confirmed and grown by depth. The hold renews firm targets at squeeze=1. This supports observed endpoint retention after one second of active hold, not uninterrupted contact, durable retention, passive settling, transport, set-down or a general grasp certificate. Original closure stays unknown, verified_skills is empty, and all S0 work remains zero.",
+      "prefix_comparison": {
+        "observation_files_byte_identical": 6,
+        "original_target_equal": true,
+        "phase_boundaries_equal": true,
+        "whole_reports_byte_identical": false,
+        "stage_differences": [
+          "plan IDs",
+          "wall durations"
+        ]
+      },
+      "readout": "s0_overnight_assets/link64_20261214/grasp_active_hold/independent_readout.json",
+      "report": "s0_overnight_assets/link64_20261214/grasp_active_hold/independent_readout.md",
+      "prefix_receipt": "s0_overnight_assets/link64_20261214/grasp_active_hold/independent_prefix_comparison.json",
+      "independent_manifest": "s0_overnight_assets/link64_20261214/grasp_active_hold/independent_manifest.json",
+      "public_image": "s0_overnight_assets/link64_20261214/grasp_active_hold/head_00312.png",
+      "public_depth": "s0_overnight_assets/link64_20261214/grasp_active_hold/head_00312.npz"
+    },
+    "carry_place_status": {
+      "state": "completed_diagnostic_stopped_before_descent_and_release",
+      "installed_tests_passed": 168,
+      "completed_result_claimed": true,
+      "skill_certificate_claimed": false,
+      "composition_completed": false
+    },
+    "carry_place_diagnostic": {
+      "ticks": 356,
+      "phase_ticks": [
+        213,
+        49,
+        50,
+        44
+      ],
+      "requested_carry_mm": 30,
+      "actual_carry_x_mm": 29.763136734814346,
+      "palm_endpoint_error_mm": 0.314282211839961,
+      "unchanged_pose_tolerance_mm": 20,
+      "pose_verified": true,
+      "held": "unknown",
+      "support_connected_points": 153,
+      "fresh_unsupported_held_points": 0,
+      "descent_executed": false,
+      "release_executed": false,
+      "composition_completed": false,
+      "backend_qualified": true,
+      "frozen_source_hashes_match": true,
+      "actual_cover_count": 21,
+      "s0_invocation_counters_zero": 5,
+      "policy_drove_ticks": 0,
+      "verified_skills": [],
+      "original_grasp_verdict": "unknown",
+      "summary": "The independent 356-tick carry diagnostic reused the 312-tick closure/lift/active-hold prefix, then moved for 44 ticks toward a 30 mm palm target. Actual x displacement was 29.763 mm and endpoint error was 0.314 mm, within the unchanged 20 mm pose tolerance. Pose verification passed, but held remained unknown: 153 hand-volume points were support-connected and zero fresh unsupported held points remained. The composition stopped before descent or release. Supplementary visible-orange depth reached within 0.027 mm of the observed support plane by the endpoint, supporting return to support without establishing full release, contact timing/path or cause. No completed carry/place skill or general grasp certificate follows.",
+      "prefix_summary": "Saved prefix depth/state/measurement data match the earlier active-hold diagnostic. Six PNG/NPZ files at ticks 0/213/262 are byte-identical; the tick-312 RGB image differs in 23 pixels by at most one intensity level, while its depth archive is exact. This is not a comparison of every continuous physics channel.",
+      "prefix_depth_and_state_equal": true,
+      "earlier_observation_files_byte_identical": 6,
+      "tick312_rgb_different_pixels": 23,
+      "tick312_rgb_max_component_delta": 1,
+      "all_sensor_artifacts_byte_identical": false,
+      "hand_commands_unchanged_during_carry": true,
+      "physical_interpretation": "return to support by endpoint supported; release/contact path/timing/cause unresolved",
+      "readout": "s0_overnight_assets/link64_20261214/carry_place/independent_readout.json",
+      "report": "s0_overnight_assets/link64_20261214/carry_place/review.md",
+      "manifest": "s0_overnight_assets/link64_20261214/carry_place/independent_manifest.json",
+      "source_proof": "s0_overnight_assets/link64_20261214/carry_place/source_proof.json",
+      "before_image": "s0_overnight_assets/link64_20261214/carry_place/head_00312.png",
+      "after_image": "s0_overnight_assets/link64_20261214/carry_place/head_00356.png"
     }
   },
   "b05_continuous_readout": {
@@ -2644,5 +2944,75 @@
     "candidate_seal": "s0_overnight_assets/link64_20261214/m8/candidate_seal.json",
     "readout": "s0_overnight_assets/link64_20261214/m8/SEALED_READOUT.md",
     "checker_limitation": "first static check required equal outputs at duplicate knots; corrected static check preserves original knots; no model or threshold change"
-  }
+  },
+  "m8_qualification_deferral": {
+    "decision": "defer_m8_independent_qualification",
+    "classification": "resource_allocation_choice_not_protocol_failure",
+    "qualification_references_unmeasured": 165,
+    "criteria_changed": false,
+    "candidate_artifacts_unchanged": true,
+    "receipt": "s0_overnight_assets/link64_20261214/m8/root_deferral_decision.json"
+  },
+  "t06_recorded_playback": {
+    "selected_search_rank": 1,
+    "default_copy": 0,
+    "rows": 3473,
+    "frames": 1737,
+    "fps": 25,
+    "duration_s": 69.48,
+    "last_source_row_time_s": 69.44,
+    "hand_visual_components": 43,
+    "cover_components": 21,
+    "object_source_triangles": 500,
+    "all_candidate_copy_metrics": 15,
+    "scene_executed": false,
+    "new_physics_steps": 0,
+    "page": "daily50_run/t06_hinge_screw_p14/index.html",
+    "verification": "s0_overnight_assets/link64_20261214/t06_p14/replay_verification.json",
+    "visual_inspection": "s0_overnight_assets/link64_20261214/t06_p14/visual_inspection.json"
+  },
+  "t06_p15_recorded_playback": {
+    "state": "verified_four_stage_page_and_actual_replay",
+    "selected_search_rank": 3,
+    "variant": "original",
+    "default_copy": 0,
+    "rows": 4270,
+    "frames": 2136,
+    "fps": 25,
+    "duration_s": 85.44,
+    "last_source_row": 4269,
+    "last_source_row_time_s": 85.38,
+    "hand_visual_components": 43,
+    "cover_components": 21,
+    "object_source_triangles": 500,
+    "object_mesh_sha256": "4e65b1094bab6ffa7b50dd49fb3ec77027befe9f0c11ae2266ca3ea9835ed63e",
+    "original_copy_metrics": 15,
+    "corrected_copy_metrics": 5,
+    "all_candidate_copy_metrics": 20,
+    "scene_executed": false,
+    "new_physics_steps": 0,
+    "policy_inference_during_render": false,
+    "pickup_support_admitted": false,
+    "video": "daily50_run/t06_hinge_screw_p15/s0_rehearsal/s0_replay.mp4",
+    "verification": "s0_overnight_assets/link64_20261214/t06_p15/replay_verification.json",
+    "visual_inspection": "s0_overnight_assets/link64_20261214/t06_p15/visual_inspection.json",
+    "page": "daily50_run/t06_hinge_screw_p15/index.html",
+    "four_stages": 4,
+    "step1": "explicit reconstructed display from saved dense reference; original cached metadata retained",
+    "stale_cache_scalar_mismatches": 28,
+    "source_artifacts_unchanged": true,
+    "page_verification": "s0_overnight_assets/link64_20261214/t06_p15/page_verification.json",
+    "keypoint_reconstruction": "daily50_run/t06_hinge_screw_p15/keypoint_reconstruction.json"
+  },
+  "qualification_declaration_metadata_exposure": {
+    "status": "design_stopped_after_metadata_exposure",
+    "qualification_payload_reads": 0,
+    "qualification_outcome_reads": 0,
+    "qualification_references_unmeasured": 165,
+    "m8_unchanged": true,
+    "exposed_reference_count": null,
+    "exact_count_unknown_due_truncated_display": true,
+    "receipt": "s0_overnight_assets/link64_20261214/m8/EXPOSURE_RECEIPT.json"
+  },
+  "new_current_checkpoint_daily50_passes_is": "counted audited judged PASS; distinct from valid independent certification"
 }

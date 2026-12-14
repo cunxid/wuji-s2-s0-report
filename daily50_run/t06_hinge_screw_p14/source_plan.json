@@ -1,0 +1,196 @@
+{
+  "instruction": "Tighten the loose screw on the door hinge with the screwdriver. The door stands upright and the screw axis is horizontal. The screw starts 3 mm proud and advances 1 mm per full clockwise turn: drive it fully home, about three full turns, then withdraw the screwdriver.",
+  "why": "Engage the horizontal screw with the screwdriver blade, accumulate three clockwise turns with the observed 1 mm thread pitch, then withdraw and return the tool. The paired reference is a search candidate; contact torque and S0 delivery need rehearsal and scene evidence.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "the screwdriver on the tool rest",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "screwdriver",
+          "asset": "screw_local_mocap",
+          "file": "gt/screwdriver.stl",
+          "pose": [
+            -0.30127,
+            -0.3536,
+            0.94707,
+            -0.32055,
+            0.62838,
+            0.39001,
+            0.59184
+          ],
+          "extents_m": [
+            0.0353,
+            0.0353,
+            0.1896
+          ],
+          "long_axis_world": [
+            0.4938,
+            0.8645,
+            -0.0939
+          ],
+          "middle": [
+            -0.284,
+            -0.3164,
+            0.9478
+          ],
+          "lowest_z": 0.9298,
+          "moved_while_settling_mm": 0.0,
+          "stands": {
+            "nudge": "0.3 of its weight (0.12 N) at its highest point, level, 0.3 s, four directions, then 0.7 s free",
+            "disturbed_is": "tilted more than 15 deg or its centre moved more than 30 mm, the worst of the four",
+            "in_the_scene": {
+              "tilt_deg": 10.4,
+              "moved_mm": 2.0,
+              "disturbed": false
+            },
+            "on_flat_ground": {
+              "tilt_deg": 151.2,
+              "moved_mm": 225.3,
+              "disturbed": true
+            },
+            "held_by_the_scene": true,
+            "is": "held by the scene = the nudge disturbs it on flat ground (the thing alone on a plane: what the rehearsal bench has) and does not disturb it in the scene: something of the scene keeps it where it stands, and the bench cannot show its pick-up"
+          },
+          "middle_from_the_seen_middle_mm": 19.9
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.284,
+          "y": -0.3164,
+          "z": 0.9478,
+          "axis": [
+            0.4938,
+            0.8645,
+            -0.0939
+          ],
+          "what": "current mesh middle"
+        },
+        {
+          "name": "K2",
+          "x": -0.284,
+          "y": -0.3164,
+          "z": 1.0977999999999999,
+          "axis": [
+            0.5000110003630134,
+            0.8660190526287391,
+            0.0
+          ],
+          "what": "lift clear and align the blade with the screw axis"
+        },
+        {
+          "name": "K3",
+          "x": -0.23334237765782279,
+          "y": -0.23254471310491592,
+          "z": 1.016598107891235,
+          "axis": [
+            0.5000110003630134,
+            0.8660190526287391,
+            0.0
+          ],
+          "what": "blade tip at the observed screw axis anchor"
+        },
+        {
+          "name": "K4",
+          "x": -0.26334303767960354,
+          "y": -0.28450585626264024,
+          "z": 1.016598107891235,
+          "axis": [
+            0.5000110003630134,
+            0.8660190526287391,
+            0.0
+          ],
+          "what": "withdraw 60 mm along the axis after three turns"
+        },
+        {
+          "name": "K5",
+          "x": -0.29,
+          "y": -0.3224,
+          "z": 1.0977999999999999,
+          "axis": [
+            0.4938,
+            0.8645,
+            -0.0939
+          ],
+          "what": "carry above the tool rest"
+        },
+        {
+          "name": "K6",
+          "x": -0.29,
+          "y": -0.3224,
+          "z": 0.9478,
+          "axis": [
+            0.4938,
+            0.8645,
+            -0.0939
+          ],
+          "what": "return to the tool rest"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about": [
+          0.5000110003630134,
+          0.8660190526287391,
+          0.0
+        ],
+        "degrees": 1080,
+        "cycles": 27,
+        "wrist": "ratchet",
+        "pivot_own": [
+          0.0015,
+          0.0,
+          0.1392
+        ],
+        "feed_per_turn_m": 0.001,
+        "what": "Twenty-seven 40-degree clockwise strokes with wrist return and regrip; the blade pivot advances 3 mm over three net revolutions before withdrawal."
+      },
+      "place": {
+        "what": "observed tool rest after withdrawal",
+        "support_z": 0.9298,
+        "through": false,
+        "tolerance_mm": 25,
+        "tolerance_from": "Current object 4 has seen width 104.3 mm; one quarter is 26.1 mm, conservatively 25 mm for an optional return.",
+        "may_touch": [
+          {
+            "what": "tool rest",
+            "center": [
+              -0.2832,
+              -0.3161,
+              0.9279
+            ],
+            "size": [
+              0.1043,
+              0.1609,
+              0.0758
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "free": {
+    "the grasp": "every usable current ctx.grasps recording and offered turn",
+    "wrist distance": "-20 to 0 mm along the recorded approach",
+    "wrist raise": "0 to 20 mm, frozen",
+    "carry height": "100 to 180 mm above pickup",
+    "turn cycles": "12 to 27 cycles for the fixed +1080-degree turn; the paired wrist, pivot and pitch are fixed",
+    "engagement": "The mesh-tip engagement targets the observed joint anchor; nominal carrier keypoints compensate a 7.08 mm deterministic mesh-frame/middle mapping offset measured in the generated reference, without changing the physical target."
+  },
+  "assumed": [
+    "The positive mesh-z narrow end is the blade tip; its pivot is estimated from the mesh extremity at [0.0015,0,0.1392] m.",
+    "The public joint anchor approximates the screw slot; the look supplies no explicit slot site or blade-face alignment.",
+    "Positive rotation around the joint axis is clockwise from the handle toward the screw; +360 degrees is coupled to +1 mm feed.",
+    "No environment-contact permission is added to the turn declaration. Clearance may refuse required engagement; supporting a repeated reference does not validate load capacity.",
+    "F is unknown for Link64. Pickup support clearance, sustained grasp, torque against 0.01 N m friction, and millimetre feed delivery require current-policy and scene evidence.",
+    "The first generated reference missed the target anchor by 7.08 mm; K3 and K4 were shifted by [4.764,1.646,-4.970] mm before rescoring. This is reference geometry, not measured policy compensation."
+  ]
+}
