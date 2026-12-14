@@ -1,0 +1,207 @@
+{
+  "instruction": "Drive both nails flush: the nail on top of the board and the side nail beneath the frame crosspiece. Reorient the hammer in your fingers between the two access directions.",
+  "why": "Bring the downward hammer face through the robot-facing opening, strike the top nail, withdraw back through that opening for the in-hand turn, then strike the side nail.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "hammer",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "hammer",
+          "asset": "hammerS_local_mocap",
+          "file": "gt/hammer.stl",
+          "pose": [
+            -0.42028,
+            -0.44954,
+            0.90156,
+            -0.48338,
+            0.51615,
+            0.48331,
+            0.51608
+          ],
+          "extents_m": [
+            0.0232,
+            0.1172,
+            0.205
+          ],
+          "long_axis_world": [
+            0.0655,
+            0.9979,
+            0.0
+          ],
+          "middle": [
+            -0.4269,
+            -0.3969,
+            0.9016
+          ],
+          "lowest_z": 0.89,
+          "moved_while_settling_mm": 0.0,
+          "stands": {
+            "nudge": "0.3 of its weight (0.19 N) at its highest point, level, 0.3 s, four directions, then 0.7 s free",
+            "disturbed_is": "tilted more than 15 deg or its centre moved more than 30 mm, the worst of the four",
+            "in_the_scene": {
+              "tilt_deg": 0.0,
+              "moved_mm": 0.0,
+              "disturbed": false
+            },
+            "on_flat_ground": {
+              "tilt_deg": 0.1,
+              "moved_mm": 1.2,
+              "disturbed": false
+            },
+            "held_by_the_scene": false,
+            "is": "held by the scene = the nudge disturbs it on flat ground (the thing alone on a plane: what the rehearsal bench has) and does not disturb it in the scene: something of the scene keeps it where it stands, and the bench cannot show its pick-up"
+          },
+          "middle_from_the_seen_middle_mm": 23.4
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4269,
+          "y": -0.3969,
+          "z": 0.9016,
+          "what": "mesh middle now",
+          "axis": [
+            0.997852232,
+            -0.06550499,
+            -0.000139925
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.49,
+          "y": -0.18,
+          "z": 1.0179327,
+          "what": "preorient outside the frame, then enter under the crosspiece from the robot-facing side",
+          "heading_deg": -86.2442,
+          "axis": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "K3",
+          "x": -0.3758737,
+          "y": -0.18,
+          "z": 1.0179327,
+          "what": "top-nail strike ready, face 10 mm above head and beneath crosspiece",
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": -86.2442
+        },
+        {
+          "name": "K4",
+          "x": -0.47,
+          "y": -0.18,
+          "z": 1.0179327,
+          "what": "withdraw along the opening before turning in the hand outside the roof",
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": -86.2442
+        },
+        {
+          "name": "K5",
+          "x": -0.3364327,
+          "y": -0.2908737,
+          "z": 1.01,
+          "what": "side-nail strike ready: face 50 mm toward robot from head",
+          "heading_deg": -86.2442
+        },
+        {
+          "name": "K6",
+          "x": -0.34,
+          "y": -0.37,
+          "z": 0.9016,
+          "what": "rest on free table, with the thin side down",
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          1,
+          0,
+          0
+        ],
+        "degrees": 90,
+        "cycles": 3,
+        "what": "Quarter-turn about the thin-side normal in three 30-degree steps outside the frame; the wrist stays still during finger reorientation."
+      },
+      "actions": [
+        {
+          "kind": "strike",
+          "at": 3,
+          "to": [
+            -0.3758737,
+            -0.18,
+            0.9839327
+          ],
+          "speed_m_s": 0.35,
+          "repeat": 2,
+          "may_contact": {
+            "number": 9,
+            "what": "top nail and wood board"
+          }
+        },
+        {
+          "kind": "strike",
+          "at": 5,
+          "to": [
+            -0.2864327,
+            -0.2908737,
+            1.01
+          ],
+          "speed_m_s": 0.35,
+          "repeat": 2,
+          "may_contact": {
+            "number": 0,
+            "what": "side nail in the frame board"
+          }
+        }
+      ],
+      "place": {
+        "what": "free table beside original hammer location",
+        "support_z": 0.89,
+        "through": false,
+        "set_down": false,
+        "attitude_matters": false
+      }
+    }
+  ],
+  "free": {
+    "grasp": "Both available recordings at turns -165 to 0 degrees, with distinct recording or turn among selected bundles.",
+    "wrist distance": "along_m -0.020 to 0 m",
+    "wrist raise": "0 to 0.020 m, frozen; initially 0.004 m to reduce the grasp displacement.",
+    "top heading": "-101.2442 to -71.2442 degrees, recompute middle to keep the face aimed",
+    "top approach": "face 0.006 to 0.014 m above head; approach at the same height below the crosspiece",
+    "turn point": "x -0.51 to -0.44, y follows the top-nail middle approach, z 1.0139327 to 1.06 m outside the robot-facing opening.",
+    "carry speed": "0.10 to 0.20 m/s",
+    "return place": "x -0.36 to -0.32, y -0.43 to -0.37 m, flat",
+    "side impact": "24 mm beyond the initial head along +x",
+    "lift height": "middle z 1.0139327 to 1.07 m, x -0.53 to -0.47 m and y follows the top-nail middle approach, oriented face down outside the frame before entering.",
+    "turn cycles": "Three 30-degree cycles for the required 90-degree turn."
+  },
+  "assumed": [
+    "Both nails resist steady pushes. Strike references continue 24 mm beyond their initial heads, covering the observed 20 mm joint ranges; impact response remains unmeasured.",
+    "Retention of this asymmetric hammer through an in-hand quarter-turn and both strikes is untested; scoring is predictive and the runner must rehearse it.",
+    "The final turn stays in the hammer thin plane, preserving support height at the flat set-down. No judged-side files or excluded channels were read.",
+    "The public observation has a roof whose underside is about 1.085 m. The low top-strike anchor limits head clearance; scoring must check the full swept trajectory.",
+    "Approach and withdrawal use the robot-facing opening along x because previous diagonal approaches intersected the frame near y=-0.28 m.",
+    "Pass 14 lost the hammer before the turn with the recorded hand raised 10 mm; a lower raise and changed recording or grasp turn need fresh rehearsal. F is unvalidated, and C/I are screening scores only."
+  ]
+}

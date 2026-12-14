@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T07:48:43.279635+00:00",
+  "updated_utc": "2026-12-14T08:02:33.017925+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -645,10 +645,10 @@
     "No complete current-checkpoint Daily50 solution claimed."
   ],
   "previous_publication": {
-    "commit": "cb6d2a076eccd13227e6608b75db8b97c2f612e7",
-    "deployment_id": 49236690596,
+    "commit": "f25edb8241c8308a9343b1e884f187e56ffd9d48",
+    "deployment_id": 49238484837,
     "live_verified": true,
-    "files_verified": 37
+    "files_verified": 15
   },
   "implementation": {
     "grouped_split": "installed; mesh, source and sweep families stay isolated across declared partitions",
@@ -965,7 +965,7 @@
   "t01_refresh": {
     "status": "zero_tick_look_world_refresh_completed",
     "previous_blocker": "stale run_case configured-perception release guard; compatibility fixes now installed",
-    "next": "fresh blind pass16 from standard feedback",
+    "next": "recorded S0 playback publication; t21 fresh look and blind planner next",
     "pass_14_started": true,
     "new_scene_outcome": null,
     "preserved_failure": "An overly strict state=open check rejected a successful synchronous session/run_folder response; diagnostic retained, guard fixed and regression added.",
@@ -976,11 +976,12 @@
     "dry_planner_calls": 6,
     "moved": false,
     "pickup": "UNVALIDATED",
-    "next_counted_pass": 16,
+    "next_counted_pass": null,
     "task_pass_claim": false,
     "completed_passes": [
       14,
-      15
+      15,
+      16
     ]
   },
   "next_probe_batch": {
@@ -1518,12 +1519,12 @@
     },
     "active_f_status": "unknown; sealed m7 fails mathematical prequalification and remains exploratory, unqualified and inactive",
     "fresh_blind_planning": {
-      "pass": "t01_r16_p15",
+      "pass": "t01_r16_p16",
       "status": "completed_rehearsal_refused",
       "current_version": 8,
       "task_pass_claim": false,
       "successful_native_rollout_claim": false,
-      "source": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
+      "source": "s0_overnight_assets/link64_20261214/t01_p16_public_readout.json"
     },
     "executor_antipodal_fix": {
       "mutable_program_files_changed": 2,
@@ -1541,16 +1542,27 @@
     },
     "blind_task_work": {
       "task": "t01_hammer_nail",
-      "completed_pass": 15,
-      "next_pass": 16,
-      "next_state": "queued_not_started",
-      "completed_result": "acquisition succeeded for two candidates; all failed the maintained-contact turn; no scene execution",
+      "completed_pass": 16,
+      "next_task": "t06_hinge_screw",
+      "next_pass": null,
+      "next_state": "look_and_world_refresh_running",
+      "completed_result": "two candidates acquired; all failed the maintained-contact turn; no scene execution",
       "qualified_task_success": false,
-      "readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json",
-      "details": "search_harness/t01_hammer_nail_p15.html",
-      "previous_readout": "s0_overnight_assets/link64_20261214/t01_p14_public_readout.json"
+      "readout": "s0_overnight_assets/link64_20261214/t01_p16_public_readout.json",
+      "details": "search_harness/t01_hammer_nail_p16.html",
+      "previous_readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
     },
-    "completed_current_checkpoint_task_attempts": 2
+    "completed_current_checkpoint_task_attempts": 3,
+    "t21_preflight": {
+      "status": "SHUT",
+      "task_version": 5,
+      "worlds": 1,
+      "world_boxes": 582,
+      "planner_started": false,
+      "task_motion": false,
+      "receipt": "s0_overnight_assets/link64_20261214/t21_pickup_preflight.json",
+      "cause": "covered-hand clearance refusal; shared approach/binder audit pending"
+    }
   },
   "current_release_checks": [
     {
@@ -1669,11 +1681,43 @@
       "episode": "r16_slide_reobserve_pa04_01",
       "status": "tooling_error",
       "ticks": 403,
-      "summary": "A separate one-shot slide visibility diagnostic stopped after the original 403-tick slide because the diagnostic constructed a public Pose without its required frame. No reveal moved, and no slide effect was certified. The failed record is preserved; the constructor and its test double are being corrected.",
+      "summary": "A separate one-shot slide visibility diagnostic stopped after the original 403-tick slide because the diagnostic constructed a public Pose without its required frame. No reveal moved, and no slide effect was certified. The failed record is preserved; the constructor and contract tests were subsequently corrected; both fresh follow-ups are retained.",
       "receipt": "s0_overnight_assets/link64_20261214/r16_slide_reobserve_error.json",
       "sha256": "8d5f32508df3c44fef0f7677e3dce602bad8edbf5673a94691eefc0f822ac429",
       "skill_certified": false,
       "reveal_executed": false
+    },
+    "observation_recovery_followups": {
+      "receipt": "s0_overnight_assets/link64_20261214/scripted_recovery/summary.json",
+      "readout": "s0_overnight_assets/link64_20261214/scripted_recovery/SUMMARY.md",
+      "contact_sheet": "s0_overnight_assets/link64_20261214/scripted_recovery/observations.png",
+      "attempts": [
+        {
+          "episode": "r16_slide_reobserve_pa04_01",
+          "ticks": 403,
+          "status": "constructor_error_before_recovery"
+        },
+        {
+          "episode": "r16_slide_reobserve_pa04_02",
+          "ticks": 435,
+          "status": "pose_verified_target_still_occluded"
+        },
+        {
+          "episode": "r16_slide_clear_view_pa04_01",
+          "ticks": 489,
+          "status": "view_verified_one_fresh_object",
+          "escaped_from_touch": false,
+          "post_sequence_center_delta_mm": [
+            29.0372,
+            13.5432,
+            0.243
+          ]
+        }
+      ],
+      "whole_sequence_centroid_shift_mm": 29.3447,
+      "original_slide_effect_verified": null,
+      "verified_contact_skills_added": 0,
+      "policy_work": 0
     }
   },
   "b05_continuous_readout": {
@@ -2454,5 +2498,55 @@
         "sha256": "9e152cf30872c4486bba86354744e3789b916668740fb68c6a6b6b63033adb7c"
       }
     }
+  },
+  "provenance_and_observation_fix": {
+    "installed": true,
+    "files": 11,
+    "tests_passed": 46,
+    "frozen_runtime_changed": false,
+    "new_probe_batch": "B07 attempt02 preparation; no native outcomes or new trained model yet",
+    "source": "s0_overnight_assets/link64_20261214/provenance_clearview_installed.json",
+    "existing_regressions_passed": 77
+  },
+  "t01_recorded_playback": {
+    "pass": 15,
+    "candidate_rank": 1,
+    "nominal_copy": 0,
+    "page": "daily50_run/t01_hammer_nail_p15/index.html",
+    "video": "daily50_run/t01_hammer_nail_p15/s0_rehearsal/s0_replay.mp4",
+    "video_sha256": "c593cf2a02fe39fba4c5401f7287ddca7e830ab4f7f394c9a9cf4f08084766a6",
+    "rows": 1397,
+    "frames": 699,
+    "fps": 25,
+    "duration_s": 27.96,
+    "last_source_row": 1396,
+    "hand_visual_components": 43,
+    "hand_covers": 21,
+    "object": "hammerS_local_mocap actual declared500triangle visual mesh",
+    "source_record_sha256": "fb78aa4a4e4b4e3377e32dc195476aa83475ca29249a6da4d28135d593cb2a17",
+    "all_candidate_copy_metrics": 15,
+    "physics_steps_added": 0,
+    "scene_executed": false,
+    "scope": "existing failed standard S0 rehearsal; task-scene gate refused",
+    "verification": "s0_overnight_assets/link64_20261214/t01_p15_replay_verification.json"
+  },
+  "b07_preparation": {
+    "references_generated": 58,
+    "generation_refusals": 0,
+    "families": [
+      "cyl50_yuanke",
+      "cyl30x200z50_local_mocap"
+    ],
+    "raw_inventory_references": 256,
+    "approved_existing_references": 249,
+    "explicitly_excluded_legacy_rehearsal_refs": 7,
+    "exclusion_reason": "Generated ground-start acquisition-prefix provenance is unproven; original evidence preserved. Not a motion-validity judgement.",
+    "new_probe_outcomes": 0,
+    "new_fit_run": false,
+    "proposed_total_development_references": 307,
+    "qualification_preserved_unmeasured": 165,
+    "prior_roles_preserved": true,
+    "readout": "s0_overnight_assets/link64_20261214/b07_preparation_review.md",
+    "admission_review": "s0_overnight_assets/link64_20261214/b07_admission_review.json"
   }
 }

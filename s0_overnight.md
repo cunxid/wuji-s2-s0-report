@@ -1,3 +1,13 @@
+Current no-S0 observation recovery: the corrected strict rise (435 ticks) still hid the target; clear_view (489 ticks) recovered one fresh object. Original slide effect remains unknown, zero S0 work, no new verified contact skill. [Three-attempt readout](s0_overnight_assets/link64_20261214/scripted_recovery/SUMMARY.md) · [Camera observations](s0_overnight_assets/link64_20261214/scripted_recovery/observations.png).
+
+[Open p15’s four-stage 3D page and full recorded S0 video](daily50_run/t01_hammer_nail_p15/index.html). Candidate1/copy0; all15metrics retained. Actual hammer mesh and21covers. Failed rehearsal; no task-scene video.
+
+Current update 2026-12-14T07:57:55.496862+00:00
+
+The standard p16 pass completed once on task version 8 with frozen Link64/r16. A fresh planner tried four 22.5° turn increments. Candidates 1 and 2 acquired the hammer and entered the turn in all ten nominal copies, then lost orientation tracking during the declared turn window, rows 441–941. Their first-loss rows were 542–598 and 547–655. Candidate 3 lost position at row 155 before acquisition. All 15 copies failed the maintained-contact turn; no scene execution or certified task success. Audit passed. These are same-seed nominal copies, not independent robustness trials. Three current-checkpoint t01 attempts are now retained; the calendar cube pickup preflight was blocked; the screwdriver preflight is now running.
+
+[Detailed p16 page](search_harness/t01_hammer_nail_p16.html) · [Public measurements](s0_overnight_assets/link64_20261214/t01_p16_public_readout.json).
+
 # Overnight S0 harness work
 
 Updated 2026-12-14T07:33:53.080109+00:00. **Active: r16 is installed and fresh nominal no-S0 controls passed; F remains unvalidated.** S0 and benchmark requirements remain unchanged. [Previous report snapshot](s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.html).
@@ -24,7 +34,7 @@ The earlier bare-model coverage gap of **7.994 mm** was a **zero-step point witn
 
 The standard p15 pass completed once on task version 8 with frozen Link64/r16. All three candidates passed clearance and arm screening. Candidates 1 and 2 acquired the hammer and entered the 90° turn in all ten nominal copies, with 102.54–104.83 mm lift; they first lost orientation tracking during the turn (rows 533–572 and 544–609, within window 441–841). Candidate 3 lost position at row 155 before acquisition. No candidate delivered the maintained-contact turn: 0/15 reached the end or held through release. The runner refused scene execution; audit passed. These are three sets of five same-seed copies, not independent robustness trials. This establishes failure of these references, not task impossibility.
 
-[Detailed p15 page](search_harness/t01_hammer_nail_p15.html) · [All candidates and source hashes](s0_overnight_assets/link64_20261214/t01_p15_public_readout.json). Fresh p16 is queued; recorded S0 playback and four-stage view are being prepared.
+[Detailed p15 page](search_harness/t01_hammer_nail_p15.html) · [All candidates and source hashes](s0_overnight_assets/link64_20261214/t01_p15_public_readout.json). P16 has completed; p15 recorded playback is linked above.
 
 Previous p14: The standard p14 pass on version 8 completed once under Link64/r16: one candidate passed clearance and arm screening, then all five nominal S0 copies lost position tracking at row 151, before the first strike or turn. No finger-object contact was detected on rows 1–151. Wrist error stayed below 0.916 mm / 0.226°, while the object remained within 0.436 mm of its initial position. The runner refused scene execution; audit passed and no task success is claimed. These are same-seed copies, not five independent robustness trials. The evidence identifies missing acquisition for this reference; its cause is unresolved.
 
