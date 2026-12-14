@@ -1,0 +1,96 @@
+{
+  "utc": "2026-12-14T20:44:12.846401+00:00",
+  "state": "passed",
+  "commands": [
+    {
+      "name": "verify-base-before",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "verify",
+        "r16_link64_coverplan"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11394091206602752
+    },
+    {
+      "name": "make-builder",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64rel.47lskb4o",
+        "make",
+        "builder",
+        "--build-root",
+        "--pinned",
+        "--code-from",
+        "base",
+        "--note",
+        "scratch builder from intact r16; two admitted provider replacements only"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7158098160289228
+    },
+    {
+      "name": "make-candidate",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64rel.47lskb4o",
+        "make",
+        "candidate",
+        "--pinned",
+        "--code-from",
+        "builder",
+        "--note",
+        "inactive immutable r16 derivative; exact two admitted providers; default lifecycle qualification pending"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7149089339654893
+    },
+    {
+      "name": "verify-candidate",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64rel.47lskb4o",
+        "verify",
+        "candidate"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11401377199217677
+    },
+    {
+      "name": "verify-base-after",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "verify",
+        "r16_link64_coverplan"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11417415994219482
+    }
+  ],
+  "activated": false,
+  "available_ram_mib": 21864,
+  "collection": "/tmp/l64rel.47lskb4o",
+  "candidate_root": "/tmp/l64rel.47lskb4o/candidate",
+  "candidate_digest": "2cf3797f3642a672b5b5127f77b50db046cf99c875736dabeaf629bc23a40c13",
+  "manifest_sha256": "1504da681e46636e1436895b0b5d158a40c2e93777d0753185a538e6ec904954",
+  "frozen_files": 443,
+  "identical_frozen_entries": 441,
+  "changed_provider_files": [
+    "s2/dexharness/cap/providers/perception.py",
+    "s2/dexharness/cap/providers/segment.py"
+  ],
+  "finished_utc": "2026-12-14T20:44:14.623910+00:00"
+}

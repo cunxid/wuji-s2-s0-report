@@ -1,3 +1,21 @@
+# Default initial perception lifecycle passed; candidate remains inactive
+
+At 20:45:45 UTC, the inactive two-provider derivative passed one default LiveSession initial-observation/world/lifecycle gate in 36.83 seconds. Default stride 16 returned 10 depth objects (SAM2.1_l: 1.71 s), 959 world boxes, zero robot overlap and 5,377 seen support voxels. The normal AKP 3350 runtime used 21 covers and 0.005 s × 4 substeps; hello, one observe, a 300-tick close tail and close completed with clean exit and lease release.
+
+This qualifies the initial default factory, world and lifecycle only. Initial policy counters were zero; final counters were not exposed and remain unobserved. No semantic identification, policy execution or task capability is qualified. The providers remain inactive; activation planning and bounded hold A/B driver preparation were pending at this dated cutoff.
+
+Completed task totals remain 82 attempts / 14 task scenes / 0 certified current-version solutions / 29 current-checkpoint attempts.
+
+The qualifier replay CLI’s covered-native default was installed at 20:39:01 UTC, with its default/missing-manifest check passed. The generic historical head-film default and runtime/policy were unchanged. The three recorded videos remain below; composition placement remains imprecise: 25.4 mm target error from recorded poses versus 26.3 mm from camera geometry, with no skill promotion.
+
+The immutable scratch derivative passed its build and exact 443-file comparison: 441 frozen entries unchanged and only two provider files changed. One focused analytic world/support test passed (1/1). A separate pure transport check forwarded four permitted requests and refused two forbidden requests before forwarding; it performed no native or service execution.
+
+The preceding report is verified live at commit 1ce10ab: successful Pages deployment 49387845344, 49/49 exact files. Its earlier pending-deployment receipt and wrapper receipt-name collision remain preserved; the collision stopped an overwrite and required publication bookkeeping only.
+
+Two content-free engineering scope disclosures record a source-extraction boundary overrun and overbroad filename discovery. Both were stopped and narrowed; no task payload or judged data was read or reused by a blind planner or verifier.
+
+[Exact evidence, preserved failures and dated STATUS snapshot](s0_overnight.html#default-lifecycle-20261214) · [Press and lift/hold videos](s0_overnight.html#no-s0-recorded-development) · [Imprecise composition video](s0_overnight.html#no-s0-composition).
+
 [Exact bounded dated STATUS snapshot](s0_overnight_assets/link64_20261214/t48_report_status_snapshot/status_snapshot.md) · [Snapshot provenance](s0_overnight_assets/link64_20261214/t48_report_status_snapshot/receipt.json). Draft 0.3 remains its original dated plan snapshot.
 
 # Development composition completed; placement was imprecise

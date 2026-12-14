@@ -1,0 +1,910 @@
+{
+  "utc": "2026-12-14T20:45:29.905455+00:00",
+  "exit_code": 0,
+  "seconds": 36.8295041739475,
+  "output": "/tmp/l64life.5jkhwm7c/run",
+  "candidate_digest": "2cf3797f3642a672b5b5127f77b50db046cf99c875736dabeaf629bc23a40c13",
+  "activated": false,
+  "diagnostic_sha256": "d35e16d43c7fc34debc9e52068c55cc07170f99e398ef236b99e98267b6f7d5d",
+  "diagnostic": {
+    "state": "passed_initial_default_lifecycle",
+    "scope": "default factory, initial public view/world, normal hold-tail/close",
+    "phase": "finished",
+    "native_requests": [
+      {
+        "request": {
+          "op": "hello",
+          "version": 1,
+          "client": "cap",
+          "seq": 1
+        },
+        "reply": {
+          "op": "hello",
+          "version": 1,
+          "seq": 1,
+          "ok": true,
+          "tick": 0
+        }
+      },
+      {
+        "request": {
+          "op": "observe",
+          "version": 1,
+          "cameras": [
+            "head"
+          ],
+          "rgb": true,
+          "seq": 2
+        },
+        "reply": {
+          "op": "observe",
+          "version": 1,
+          "seq": 2,
+          "ok": true,
+          "tick": 0
+        }
+      },
+      {
+        "request": {
+          "op": "hold",
+          "version": 1,
+          "ticks": 300,
+          "seq": 3
+        },
+        "reply": {
+          "op": "hold",
+          "version": 1,
+          "seq": 3,
+          "ok": true,
+          "tick": 300,
+          "steps": 300
+        }
+      },
+      {
+        "request": {
+          "op": "close",
+          "version": 1,
+          "seq": 4
+        },
+        "reply": {
+          "op": "close",
+          "version": 1,
+          "seq": 4,
+          "ok": true,
+          "tick": 300,
+          "run_dir": "/tmp/l64life.5jkhwm7c/run/native/perception_lifecycle/20261214T204453Z-6b2fa0dc"
+        }
+      }
+    ],
+    "service_requests": [
+      {
+        "op": "status",
+        "arrays": {},
+        "reply": {
+          "status": "ok"
+        }
+      },
+      {
+        "op": "segment",
+        "arrays": {
+          "rgb": {
+            "shape": [
+              480,
+              848,
+              3
+            ],
+            "dtype": "uint8",
+            "sha256": "56309acb28392a2a41ff7d140f28ac22343050fb76d13a96b6458c57aab11708"
+          }
+        },
+        "reply": {
+          "status": "ok"
+        }
+      },
+      {
+        "op": "status",
+        "arrays": {},
+        "reply": {
+          "status": "ok"
+        }
+      }
+    ],
+    "cleanup_errors": [],
+    "activation": false,
+    "policy_execution_qualified": false,
+    "task_capability_qualified": false,
+    "semantic_identification_qualified": false,
+    "final_policy_counters_observed": false,
+    "policy_evidence_limit": "initial public hello counters and bounded public operations; hold/close do not expose final counters",
+    "release": {
+      "root": "/tmp/l64rel.47lskb4o/candidate",
+      "digest": "2cf3797f3642a672b5b5127f77b50db046cf99c875736dabeaf629bc23a40c13",
+      "manifest_sha256": "1504da681e46636e1436895b0b5d158a40c2e93777d0753185a538e6ec904954",
+      "frozen_files": 443,
+      "unchanged_entries": 441,
+      "providers": {
+        "s2/dexharness/cap/providers/perception.py": "3660539bebff1b64c5858be4072e1959a6a6c338666a61120093eae6158dcd3f",
+        "s2/dexharness/cap/providers/segment.py": "18bd3376c31a7ebb8e95744434935160c977fe3f9c9d75c7f3fb5f443039c597"
+      }
+    },
+    "prerequisites": {
+      "previous_public_sha256": "9cf6cceb797b9013dccb0289ececf23af757c51d47554d27e5f01721dea8bc97",
+      "launch_sha256": "7effdb2855a18e995242f1525dab0f5d506db52e9336ee83bfefc1628d88abdd",
+      "scene_closure_files": 124,
+      "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+      "checkpoint_loaded": false
+    },
+    "dependency_versions": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "mujoco": "3.8.0"
+    },
+    "resources": {
+      "available_ram_mib": 24481,
+      "free_gpu_mib": 28898,
+      "gpu_estimate_mib": 8192,
+      "gpu_reserve_mib": 4096
+    },
+    "imports_before_start": {
+      "s2": {
+        "namespace_paths": [
+          "/tmp/l64rel.47lskb4o/candidate/s2"
+        ]
+      },
+      "s2.dexharness": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/__init__.py",
+        "sha256": "df123c1b95708fae7c0ae2b903d9b5919f85f0b28993344808354960cf557c29"
+      },
+      "s2.dexharness.cap": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/__init__.py",
+        "sha256": "582859e0729c1875ff36250074f5d69d936a04d231d308e1ba98cb8108bb0f51"
+      },
+      "s2.dexharness.cap.adapters": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/__init__.py",
+        "sha256": "93a112947e4f9010159f3bf2caa976e490275badd62679326ef11e1b00210f10"
+      },
+      "s2.dexharness.cap.errors": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/errors.py",
+        "sha256": "fbea08fece99b75e2a0a43fdbf0636266d0d730568b43d663bd8335fdea24dd0"
+      },
+      "s2.dexharness.cap.contracts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/contracts.py",
+        "sha256": "2c3cc4c93c79f14ad38ed22e0dbe2ca101066f744b4954a0674f06181fb6e14e"
+      },
+      "_cap_skill_wire": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/handson_bridge/skill_wire.py",
+        "sha256": "f8138641c5a1b5638e0bf1b5aa8f83f4690ee625a13c435412c9615b27c41b09"
+      },
+      "s2.dexharness.cap.adapters.wire_codec": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/wire_codec.py",
+        "sha256": "63346bd5f1fd51d0a711b404de008437c65de78ded749ee69d743fce78d00333"
+      },
+      "s2.dexharness.cap.adapters.cosim": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/cosim.py",
+        "sha256": "8f9e4f4c79fbe4b70ed1cfde0b8fbd3381a66e9682cb8977ed02157bf7abfc98"
+      },
+      "s2.dexharness.cap.envelope": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/envelope.py",
+        "sha256": "525a288527c9531a1077f183a9c6aa42f51dacfdc5b7efc1cf7f2909354a4351"
+      },
+      "s2.dexharness.cap.geometry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/geometry.py",
+        "sha256": "9e79c17a9804428eacf3272520e47ade3b28642b3833a77ff4329cc2090c191a"
+      },
+      "s2.dexharness.cap.held_contact": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/held_contact.py",
+        "sha256": "ecdd6e47171e3db9cdab68bca7b3e50a8a9e66ef67ab81e0552f5c89751d4428"
+      },
+      "s2.dexharness.cap.protocols": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/protocols.py",
+        "sha256": "52850f9bfe4709c14d94f34db265fec3e1eecee39b9b320f52d3c5fb5002c662"
+      },
+      "s2.dexharness.cap.providers": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/__init__.py",
+        "sha256": "4fae647f871b6fa0dd4ae560a91b31944ab9991560208c4041fc64d1a5562be9"
+      },
+      "s2.dexharness.cap.providers.grasp_synth": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/grasp_synth.py",
+        "sha256": "62e4684f45c4ac9fdab4403bc227f24f2894a34037d5ab29ae53a8f4bd3a2166"
+      },
+      "s2.dexharness.cap.registry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/registry.py",
+        "sha256": "d2c2f88ee854af95f07429173066ca48932730a456e591511a661eafe15d01ce"
+      },
+      "s2.dexharness.cap.api": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/api.py",
+        "sha256": "ac6e8a1d15c8227e297cb001ece028870065ffe70997737fecd2a6cc5e7a7ec5"
+      },
+      "s2.dexharness.cap.artifacts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/artifacts.py",
+        "sha256": "93563adf3635b06c1c0abdf76932c284db2c17ddf4e7799eecdb6ae93a825684"
+      },
+      "s2.dexharness.cap.program_names": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/program_names.py",
+        "sha256": "3c9b47a2e4c6d85cad0f334975c4cbd931952d257a14c2ff6f9b2de3a456cf9a"
+      },
+      "s2.dexharness.cap.runtime": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/runtime.py",
+        "sha256": "385cb81b0d08f8e1cedba30d4510a48b0cf455ca1f06ba980927ca2cfeb8d62b"
+      },
+      "s2.dexharness.cap.run": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/run.py",
+        "sha256": "bd19073f6b299ab7a6d2d0cc2741f2e013feb54b0c7548fcd6b92f838cb37bec"
+      },
+      "s2.dexharness.cap.agent": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/__init__.py",
+        "sha256": "78e2115dd7aa462eb469908e5b48b12ed9293e00a793b25ce9c3b951d484699b"
+      },
+      "s2.dexharness.cap.agent.replies": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/replies.py",
+        "sha256": "045124c1cf7afc7b8238d54ca21da3717dc9f5760e2e105c21a5fdbbb6680cd3"
+      },
+      "s2.dexharness.cap.agent.views": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/views.py",
+        "sha256": "cd26b0416c5bdf12574e127c06b64534fea6618b521c97eeffc9755a0170b207"
+      },
+      "s2.dexharness.cap.agent.card": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/card.py",
+        "sha256": "d99f998673bb197788834c1f88f302b4de9d7db82e4b72c8d32a2e15f8ba3c09"
+      },
+      "s2.dexharness.cap.agent.program_catalog": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/program_catalog.py",
+        "sha256": "37a8c8b1b06a9de761b9801a48b3339f4c438597e3f5184f3f4df13048591c88"
+      },
+      "s2.dexharness.cap.agent.session": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/session.py",
+        "sha256": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+      },
+      "s2.dexharness.cap.providers.world": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/world.py",
+        "sha256": "dae9eefac81cd339feaddc30afa6df8dab0d040180bccd456a14523c0c8f728f"
+      }
+    },
+    "hello": {
+      "runtime": {
+        "arm_servo": "implicit",
+        "arm_kp": 3350.0,
+        "policy_engine": "v25",
+        "s0_physics": "train+step",
+        "timestep_s": 0.005,
+        "substeps_per_tick": 4,
+        "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f"
+      },
+      "covered_hand_count": 21,
+      "policy_runtime": {
+        "engine_present_at_start": false,
+        "build_calls": 0,
+        "bind_calls": 0,
+        "inference_calls": 0,
+        "reference_write_calls": 0,
+        "reference_rows": 0,
+        "engine_present": false,
+        "bound": false
+      }
+    },
+    "mujoco_source": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/mujoco/__init__.py",
+      "sha256": "f8e5b528617004b6215e16cb0c945faf1f8c7b5d798e5b92e3aabce19c838497"
+    },
+    "factory": {
+      "default_call_options": {},
+      "planner_volume_identity": true,
+      "providers": [
+        "TianjiPlanner",
+        "SegmentedPerception",
+        "ClipGraspProvider",
+        "CapabilityAtlas"
+      ],
+      "depth_config": {
+        "voxel_size_m": 0.01,
+        "self_filter_tolerance_m": 0.006,
+        "self_filter_dilate_px": 2,
+        "self_filter_edge_band_m": 0.03,
+        "min_points_per_voxel": 2,
+        "free_band_voxels": 0.5,
+        "min_range_m": 0.02,
+        "layers_below": 5,
+        "table_search_m": 0.3,
+        "table_bin_m": 0.005,
+        "table_min_columns": 200,
+        "table_drift_m": 0.004,
+        "assume_support": true,
+        "extend_cut_off": true,
+        "remember_hidden": true,
+        "robot_pad_voxels": 1.0,
+        "attached_pad_m": 0.01,
+        "exclude_grow_cells": 2,
+        "exclude_shadow_m": 0.08,
+        "max_boxes": 2000,
+        "unobserved_block_voxels": 4,
+        "object_clearance_m": 0.006,
+        "object_min_cells": 3,
+        "object_min_points": 20,
+        "object_max_footprint_m": 0.45,
+        "support_step_m": 0.003,
+        "support_min_points": 20,
+        "elongation_ratio": 1.3,
+        "cloud_cell_m": 0.004,
+        "in_hand_radius_m": 0.35,
+        "in_hand_min_points": 30,
+        "in_hand_max_extent_m": 0.45,
+        "class_candidate_margin": 0.25,
+        "class_candidates_kept": 4,
+        "remember_objects_ticks": 3000,
+        "partly_hidden_min_fraction": 0.05,
+        "prior_pad_m": 0.015,
+        "prior_agreement": 0.8,
+        "partial_share": 0.5,
+        "end_face_tolerance_m": 0.002,
+        "end_face_lean_max_deg": 45.0,
+        "end_face_share": 0.8,
+        "elongated_ratio": 2.0,
+        "hand_volume_lower": [
+          -0.01,
+          -0.08,
+          0.0
+        ],
+        "hand_volume_upper": [
+          0.11,
+          0.08,
+          0.17
+        ]
+      },
+      "segment_config": {
+        "min_pixels": 40,
+        "min_object_fraction": 0.6,
+        "purity": 0.9,
+        "part_min_ratio": 0.06,
+        "part_max_ratio": 0.85,
+        "part_max_height": 0.75,
+        "part_max_footprint": 0.6,
+        "part_min_points": 30,
+        "same_part_height_overlap": 0.35,
+        "same_part_footprint_overlap": 0.35,
+        "same_part_top_m": 0.015,
+        "part_min_views": 1,
+        "max_parts_per_object": 3,
+        "single_view_min_points": 150,
+        "single_view_min_span_m": 0.02,
+        "temperature": 100.0,
+        "part_margin": 0.03,
+        "part_answer_min_views": 2,
+        "found_margin": -0.05,
+        "ambiguity_ratio": 0.6,
+        "max_masks_per_camera": 80,
+        "crop_margin": 0.3,
+        "crop_pad_px": 24,
+        "points_stride": 16,
+        "own_points": true,
+        "step_m": 0.01,
+        "subject_share": 0.5,
+        "foot_band_m": 0.003,
+        "foot_drop_share": 0.5,
+        "foot_drop_m": 0.005,
+        "layer_band_m": 0.0015,
+        "layer_step_m": 0.005,
+        "level_reach_px": 3,
+        "level_share": 0.75,
+        "table_snap_m": 0.002,
+        "box_prompts": true,
+        "flat_share": 0.2,
+        "stand_min_m": 0.015,
+        "isolated_share": 0.6,
+        "box_grow_px": 3
+      },
+      "segment_delta_from_admitted_profile32": {
+        "points_stride": {
+          "admitted": 32,
+          "default": 16
+        }
+      }
+    },
+    "service_before": {
+      "status": "ok",
+      "pid": 361480,
+      "reserve_mib": 5120,
+      "free_mib": 28898,
+      "used_mib": 3206,
+      "total_mib": 32607,
+      "loaded": [],
+      "took_mib": {
+        "cuda": 610,
+        "sam2": 902,
+        "clip": 106
+      },
+      "peak_work_mib": {
+        "segment": 3002,
+        "segment_text": 1428
+      },
+      "torch_allocated_mib": 32,
+      "torch_reserved_mib": 36,
+      "requests": 2138,
+      "refusals": 0,
+      "backends": {
+        "sam3": {
+          "available": false,
+          "reason": "no SAM 3 weights on this machine and the Hugging Face account has no access to facebook/sam3 (HTTP 403 on 2026-11-24); masks come from SAM 2.1 large, text from CLIP ViT-B/32"
+        },
+        "sam2": {
+          "available": true,
+          "weights": "/home/jimmy/workspace/wuji-rl-gmt/s2/perception/third_party/weights/sam2.1_l.pt"
+        },
+        "clip": {
+          "available": true,
+          "weights": "/home/jimmy/.cache/clip/ViT-B-32.pt",
+          "vocabulary": "/home/jimmy/workspace/wuji-rl-gmt/s2/perception/envs/clip/bpe_simple_vocab_16e6.txt.gz"
+        },
+        "sam3d": {
+          "available": false,
+          "weights_present": true,
+          "code_present": false,
+          "reason": "the SAM 3D Objects inference code is not installed (third_party/sam-3d-objects) and its environment is not built; the checkpoints are on disk"
+        }
+      },
+      "mask_backend": "sam2.1_l",
+      "text_backend": "clip_vit_b32_mask_ranking",
+      "shape_backend": null
+    },
+    "imports_after_factory": {
+      "s2": {
+        "namespace_paths": [
+          "/tmp/l64rel.47lskb4o/candidate/s2"
+        ]
+      },
+      "s2.dexharness": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/__init__.py",
+        "sha256": "df123c1b95708fae7c0ae2b903d9b5919f85f0b28993344808354960cf557c29"
+      },
+      "s2.dexharness.cap": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/__init__.py",
+        "sha256": "582859e0729c1875ff36250074f5d69d936a04d231d308e1ba98cb8108bb0f51"
+      },
+      "s2.dexharness.cap.adapters": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/__init__.py",
+        "sha256": "93a112947e4f9010159f3bf2caa976e490275badd62679326ef11e1b00210f10"
+      },
+      "s2.dexharness.cap.errors": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/errors.py",
+        "sha256": "fbea08fece99b75e2a0a43fdbf0636266d0d730568b43d663bd8335fdea24dd0"
+      },
+      "s2.dexharness.cap.contracts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/contracts.py",
+        "sha256": "2c3cc4c93c79f14ad38ed22e0dbe2ca101066f744b4954a0674f06181fb6e14e"
+      },
+      "_cap_skill_wire": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/handson_bridge/skill_wire.py",
+        "sha256": "f8138641c5a1b5638e0bf1b5aa8f83f4690ee625a13c435412c9615b27c41b09"
+      },
+      "s2.dexharness.cap.adapters.wire_codec": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/wire_codec.py",
+        "sha256": "63346bd5f1fd51d0a711b404de008437c65de78ded749ee69d743fce78d00333"
+      },
+      "s2.dexharness.cap.adapters.cosim": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/cosim.py",
+        "sha256": "8f9e4f4c79fbe4b70ed1cfde0b8fbd3381a66e9682cb8977ed02157bf7abfc98"
+      },
+      "s2.dexharness.cap.envelope": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/envelope.py",
+        "sha256": "525a288527c9531a1077f183a9c6aa42f51dacfdc5b7efc1cf7f2909354a4351"
+      },
+      "s2.dexharness.cap.geometry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/geometry.py",
+        "sha256": "9e79c17a9804428eacf3272520e47ade3b28642b3833a77ff4329cc2090c191a"
+      },
+      "s2.dexharness.cap.held_contact": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/held_contact.py",
+        "sha256": "ecdd6e47171e3db9cdab68bca7b3e50a8a9e66ef67ab81e0552f5c89751d4428"
+      },
+      "s2.dexharness.cap.protocols": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/protocols.py",
+        "sha256": "52850f9bfe4709c14d94f34db265fec3e1eecee39b9b320f52d3c5fb5002c662"
+      },
+      "s2.dexharness.cap.providers": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/__init__.py",
+        "sha256": "4fae647f871b6fa0dd4ae560a91b31944ab9991560208c4041fc64d1a5562be9"
+      },
+      "s2.dexharness.cap.providers.grasp_synth": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/grasp_synth.py",
+        "sha256": "62e4684f45c4ac9fdab4403bc227f24f2894a34037d5ab29ae53a8f4bd3a2166"
+      },
+      "s2.dexharness.cap.registry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/registry.py",
+        "sha256": "d2c2f88ee854af95f07429173066ca48932730a456e591511a661eafe15d01ce"
+      },
+      "s2.dexharness.cap.api": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/api.py",
+        "sha256": "ac6e8a1d15c8227e297cb001ece028870065ffe70997737fecd2a6cc5e7a7ec5"
+      },
+      "s2.dexharness.cap.artifacts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/artifacts.py",
+        "sha256": "93563adf3635b06c1c0abdf76932c284db2c17ddf4e7799eecdb6ae93a825684"
+      },
+      "s2.dexharness.cap.program_names": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/program_names.py",
+        "sha256": "3c9b47a2e4c6d85cad0f334975c4cbd931952d257a14c2ff6f9b2de3a456cf9a"
+      },
+      "s2.dexharness.cap.runtime": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/runtime.py",
+        "sha256": "385cb81b0d08f8e1cedba30d4510a48b0cf455ca1f06ba980927ca2cfeb8d62b"
+      },
+      "s2.dexharness.cap.run": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/run.py",
+        "sha256": "bd19073f6b299ab7a6d2d0cc2741f2e013feb54b0c7548fcd6b92f838cb37bec"
+      },
+      "s2.dexharness.cap.agent": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/__init__.py",
+        "sha256": "78e2115dd7aa462eb469908e5b48b12ed9293e00a793b25ce9c3b951d484699b"
+      },
+      "s2.dexharness.cap.agent.replies": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/replies.py",
+        "sha256": "045124c1cf7afc7b8238d54ca21da3717dc9f5760e2e105c21a5fdbbb6680cd3"
+      },
+      "s2.dexharness.cap.agent.views": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/views.py",
+        "sha256": "cd26b0416c5bdf12574e127c06b64534fea6618b521c97eeffc9755a0170b207"
+      },
+      "s2.dexharness.cap.agent.card": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/card.py",
+        "sha256": "d99f998673bb197788834c1f88f302b4de9d7db82e4b72c8d32a2e15f8ba3c09"
+      },
+      "s2.dexharness.cap.agent.program_catalog": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/program_catalog.py",
+        "sha256": "37a8c8b1b06a9de761b9801a48b3339f4c438597e3f5184f3f4df13048591c88"
+      },
+      "s2.dexharness.cap.agent.session": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/session.py",
+        "sha256": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+      },
+      "s2.dexharness.cap.providers.world": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/world.py",
+        "sha256": "dae9eefac81cd339feaddc30afa6df8dab0d040180bccd456a14523c0c8f728f"
+      },
+      "s2.dexharness.cap.providers.atlas": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/atlas.py",
+        "sha256": "f5a546509b7fb7dcc40e217ff3a192976dc194cc626e13d3c0089758360c7b65"
+      },
+      "s2.dexharness.cap.providers.collision": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/collision.py",
+        "sha256": "a92c9c1e9e116079abd0b052fe536abdc94d3bfbafbf7efde555a16ef2bb29f7"
+      },
+      "s2.dexharness.cap.providers.grasp": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/grasp.py",
+        "sha256": "781e5f52397d4eb812e402b8d14d0f9b83057920ec013c29d97d1f3ef2589542"
+      },
+      "s2.dexharness.cap.providers.perception": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/perception.py",
+        "sha256": "3660539bebff1b64c5858be4072e1959a6a6c338666a61120093eae6158dcd3f"
+      },
+      "s2.dexharness.cap.providers.ik": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/ik.py",
+        "sha256": "92fa43d60c9dd743a9b59007de24f2bdad6b017cccb98849f996366fea7e0522"
+      },
+      "s2.dexharness.cap.providers.planner": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/planner.py",
+        "sha256": "6cd9116b6abb82cba05fb7b11a899b2d2366ca323edbde9eec3ff84c8e9f4d54"
+      },
+      "s2.dexharness.cap.providers.segment": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/segment.py",
+        "sha256": "18bd3376c31a7ebb8e95744434935160c977fe3f9c9d75c7f3fb5f443039c597"
+      }
+    },
+    "locate": {
+      "call": "locate",
+      "source": "depth+masks",
+      "objects": 10,
+      "parts": 0,
+      "cameras": [
+        "head"
+      ],
+      "segment_seconds": {
+        "head": 1.71
+      },
+      "mask_backend": "sam2.1_l",
+      "box_prompts": 0,
+      "seconds": 1.754
+    },
+    "observation": {
+      "tick": 0,
+      "depth": {
+        "shape": [
+          480,
+          848
+        ],
+        "dtype": "float32",
+        "sha256": "4344dcfeb93f3af33ebf3338060982400da149fe16a14835e4e403b21d3f1b9c"
+      },
+      "robot_depth": {
+        "shape": [
+          480,
+          848
+        ],
+        "dtype": "float32",
+        "sha256": "ac02fb55ee401c22cc36820160ff5dca902dd9398d5328a124da259af8b62b62"
+      },
+      "robot_mask": {
+        "shape": [
+          480,
+          848
+        ],
+        "dtype": "bool",
+        "sha256": "20e81f89ced3141e55cb53e2719c4e3b6fc91789d826216a9b4df8327362e1be"
+      },
+      "objects": 10,
+      "part_parents_valid": true
+    },
+    "world": {
+      "boxes": {
+        "shape": [
+          959,
+          6
+        ],
+        "dtype": "float64",
+        "sha256": "20e215af7a881798fb514cdb3848ed88c0ceef6d665b11128fbb4410d0b1b54a"
+      },
+      "robot_volume": {
+        "shape": [
+          92,
+          170,
+          81
+        ],
+        "dtype": "bool",
+        "sha256": "9b53a3fe51a679fecc297f44664360eb1f2f54b8122b3c54149de3e742da59a5"
+      },
+      "above_support_robot_voxels": 7346,
+      "robot_world_overlap": 0,
+      "seen_support_voxels": 5377,
+      "cleared_robot_voxels": 0,
+      "occupancy_calls": 2,
+      "table_z": 0.8899999928041428,
+      "grid_shape": [
+        92,
+        170,
+        81
+      ],
+      "scene_objects": 10
+    },
+    "service_after": {
+      "status": "ok",
+      "pid": 361480,
+      "reserve_mib": 5120,
+      "free_mib": 27692,
+      "used_mib": 4412,
+      "total_mib": 32607,
+      "loaded": [
+        "sam2"
+      ],
+      "took_mib": {
+        "cuda": 610,
+        "sam2": 916,
+        "clip": 106
+      },
+      "peak_work_mib": {
+        "segment": 3002,
+        "segment_text": 1428
+      },
+      "torch_allocated_mib": 981,
+      "torch_reserved_mib": 1228,
+      "requests": 2140,
+      "refusals": 0,
+      "backends": {
+        "sam3": {
+          "available": false,
+          "reason": "no SAM 3 weights on this machine and the Hugging Face account has no access to facebook/sam3 (HTTP 403 on 2026-11-24); masks come from SAM 2.1 large, text from CLIP ViT-B/32"
+        },
+        "sam2": {
+          "available": true,
+          "weights": "/home/jimmy/workspace/wuji-rl-gmt/s2/perception/third_party/weights/sam2.1_l.pt"
+        },
+        "clip": {
+          "available": true,
+          "weights": "/home/jimmy/.cache/clip/ViT-B-32.pt",
+          "vocabulary": "/home/jimmy/workspace/wuji-rl-gmt/s2/perception/envs/clip/bpe_simple_vocab_16e6.txt.gz"
+        },
+        "sam3d": {
+          "available": false,
+          "weights_present": true,
+          "code_present": false,
+          "reason": "the SAM 3D Objects inference code is not installed (third_party/sam-3d-objects) and its environment is not built; the checkpoints are on disk"
+        }
+      },
+      "mask_backend": "sam2.1_l",
+      "text_backend": "clip_vit_b32_mask_ranking",
+      "shape_backend": null
+    },
+    "api_counters": {
+      "observe": 1,
+      "state": 0,
+      "task": 0,
+      "world": 0,
+      "locate": 1,
+      "in_hand": 0,
+      "grasp": 0,
+      "atlas": 0,
+      "bind": 0,
+      "clip": 0,
+      "ik": 0,
+      "plan": 0,
+      "ledger": 0,
+      "reference_check": 0,
+      "execute": 0
+    },
+    "world_passed": true,
+    "closing": true,
+    "close_reply": {
+      "closed": true,
+      "ticks_used": 300,
+      "run_folder": "/tmp/l64life.5jkhwm7c/run/native/perception_lifecycle/20261214T204453Z-6b2fa0dc"
+    },
+    "native_exit": {
+      "pid": 3870910,
+      "exit_code": 0,
+      "tick": 300,
+      "requests": {
+        "hello": {
+          "requests": 1,
+          "seconds": 0.26012331200763583
+        },
+        "observe": {
+          "requests": 1,
+          "seconds": 1.0754865631461143
+        },
+        "hold": {
+          "requests": 1,
+          "seconds": 28.211590975988656
+        },
+        "close": {
+          "requests": 1,
+          "seconds": 0.24357844609767199
+        }
+      }
+    },
+    "lease_released_by_session": true,
+    "imports_after_close": {
+      "s2": {
+        "namespace_paths": [
+          "/tmp/l64rel.47lskb4o/candidate/s2"
+        ]
+      },
+      "s2.dexharness": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/__init__.py",
+        "sha256": "df123c1b95708fae7c0ae2b903d9b5919f85f0b28993344808354960cf557c29"
+      },
+      "s2.dexharness.cap": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/__init__.py",
+        "sha256": "582859e0729c1875ff36250074f5d69d936a04d231d308e1ba98cb8108bb0f51"
+      },
+      "s2.dexharness.cap.adapters": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/__init__.py",
+        "sha256": "93a112947e4f9010159f3bf2caa976e490275badd62679326ef11e1b00210f10"
+      },
+      "s2.dexharness.cap.errors": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/errors.py",
+        "sha256": "fbea08fece99b75e2a0a43fdbf0636266d0d730568b43d663bd8335fdea24dd0"
+      },
+      "s2.dexharness.cap.contracts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/contracts.py",
+        "sha256": "2c3cc4c93c79f14ad38ed22e0dbe2ca101066f744b4954a0674f06181fb6e14e"
+      },
+      "_cap_skill_wire": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/handson_bridge/skill_wire.py",
+        "sha256": "f8138641c5a1b5638e0bf1b5aa8f83f4690ee625a13c435412c9615b27c41b09"
+      },
+      "s2.dexharness.cap.adapters.wire_codec": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/wire_codec.py",
+        "sha256": "63346bd5f1fd51d0a711b404de008437c65de78ded749ee69d743fce78d00333"
+      },
+      "s2.dexharness.cap.adapters.cosim": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/adapters/cosim.py",
+        "sha256": "8f9e4f4c79fbe4b70ed1cfde0b8fbd3381a66e9682cb8977ed02157bf7abfc98"
+      },
+      "s2.dexharness.cap.envelope": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/envelope.py",
+        "sha256": "525a288527c9531a1077f183a9c6aa42f51dacfdc5b7efc1cf7f2909354a4351"
+      },
+      "s2.dexharness.cap.geometry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/geometry.py",
+        "sha256": "9e79c17a9804428eacf3272520e47ade3b28642b3833a77ff4329cc2090c191a"
+      },
+      "s2.dexharness.cap.held_contact": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/held_contact.py",
+        "sha256": "ecdd6e47171e3db9cdab68bca7b3e50a8a9e66ef67ab81e0552f5c89751d4428"
+      },
+      "s2.dexharness.cap.protocols": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/protocols.py",
+        "sha256": "52850f9bfe4709c14d94f34db265fec3e1eecee39b9b320f52d3c5fb5002c662"
+      },
+      "s2.dexharness.cap.providers": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/__init__.py",
+        "sha256": "4fae647f871b6fa0dd4ae560a91b31944ab9991560208c4041fc64d1a5562be9"
+      },
+      "s2.dexharness.cap.providers.grasp_synth": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/grasp_synth.py",
+        "sha256": "62e4684f45c4ac9fdab4403bc227f24f2894a34037d5ab29ae53a8f4bd3a2166"
+      },
+      "s2.dexharness.cap.registry": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/registry.py",
+        "sha256": "d2c2f88ee854af95f07429173066ca48932730a456e591511a661eafe15d01ce"
+      },
+      "s2.dexharness.cap.api": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/api.py",
+        "sha256": "ac6e8a1d15c8227e297cb001ece028870065ffe70997737fecd2a6cc5e7a7ec5"
+      },
+      "s2.dexharness.cap.artifacts": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/artifacts.py",
+        "sha256": "93563adf3635b06c1c0abdf76932c284db2c17ddf4e7799eecdb6ae93a825684"
+      },
+      "s2.dexharness.cap.program_names": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/program_names.py",
+        "sha256": "3c9b47a2e4c6d85cad0f334975c4cbd931952d257a14c2ff6f9b2de3a456cf9a"
+      },
+      "s2.dexharness.cap.runtime": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/runtime.py",
+        "sha256": "385cb81b0d08f8e1cedba30d4510a48b0cf455ca1f06ba980927ca2cfeb8d62b"
+      },
+      "s2.dexharness.cap.run": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/run.py",
+        "sha256": "bd19073f6b299ab7a6d2d0cc2741f2e013feb54b0c7548fcd6b92f838cb37bec"
+      },
+      "s2.dexharness.cap.agent": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/__init__.py",
+        "sha256": "78e2115dd7aa462eb469908e5b48b12ed9293e00a793b25ce9c3b951d484699b"
+      },
+      "s2.dexharness.cap.agent.replies": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/replies.py",
+        "sha256": "045124c1cf7afc7b8238d54ca21da3717dc9f5760e2e105c21a5fdbbb6680cd3"
+      },
+      "s2.dexharness.cap.agent.views": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/views.py",
+        "sha256": "cd26b0416c5bdf12574e127c06b64534fea6618b521c97eeffc9755a0170b207"
+      },
+      "s2.dexharness.cap.agent.card": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/card.py",
+        "sha256": "d99f998673bb197788834c1f88f302b4de9d7db82e4b72c8d32a2e15f8ba3c09"
+      },
+      "s2.dexharness.cap.agent.program_catalog": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/program_catalog.py",
+        "sha256": "37a8c8b1b06a9de761b9801a48b3339f4c438597e3f5184f3f4df13048591c88"
+      },
+      "s2.dexharness.cap.agent.session": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/agent/session.py",
+        "sha256": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+      },
+      "s2.dexharness.cap.providers.world": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/world.py",
+        "sha256": "dae9eefac81cd339feaddc30afa6df8dab0d040180bccd456a14523c0c8f728f"
+      },
+      "s2.dexharness.cap.providers.atlas": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/atlas.py",
+        "sha256": "f5a546509b7fb7dcc40e217ff3a192976dc194cc626e13d3c0089758360c7b65"
+      },
+      "s2.dexharness.cap.providers.collision": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/collision.py",
+        "sha256": "a92c9c1e9e116079abd0b052fe536abdc94d3bfbafbf7efde555a16ef2bb29f7"
+      },
+      "s2.dexharness.cap.providers.grasp": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/grasp.py",
+        "sha256": "781e5f52397d4eb812e402b8d14d0f9b83057920ec013c29d97d1f3ef2589542"
+      },
+      "s2.dexharness.cap.providers.perception": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/perception.py",
+        "sha256": "3660539bebff1b64c5858be4072e1959a6a6c338666a61120093eae6158dcd3f"
+      },
+      "s2.dexharness.cap.providers.ik": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/ik.py",
+        "sha256": "92fa43d60c9dd743a9b59007de24f2bdad6b017cccb98849f996366fea7e0522"
+      },
+      "s2.dexharness.cap.providers.planner": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/planner.py",
+        "sha256": "6cd9116b6abb82cba05fb7b11a899b2d2366ca323edbde9eec3ff84c8e9f4d54"
+      },
+      "s2.dexharness.cap.providers.segment": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/providers/segment.py",
+        "sha256": "18bd3376c31a7ebb8e95744434935160c977fe3f9c9d75c7f3fb5f443039c597"
+      },
+      "s2.dexharness.cap.media": {
+        "path": "/tmp/l64rel.47lskb4o/candidate/s2/dexharness/cap/media.py",
+        "sha256": "33a97b7a1e83175b728871c2b18ea51c53f8b489550bf2553bac24a7bfc4fc34"
+      }
+    }
+  }
+}
