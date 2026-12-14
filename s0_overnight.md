@@ -1,3 +1,25 @@
+## P7 actual recorded S0 motion — reconstructed display — counted FAIL
+
+This reconstructs the actual calendar-cube v5 p7 scene record. All 1,849 video frames decoded at 25 fps and 1280 × 720; the MP4 lasts 73.96 seconds and spans 73.92 seconds between its first and last source timestamps. Every one of the 3,697 recorded rows was pose-checked; the display samples every second row. The run remains counted FAIL, with later hold loss, a placement miss and holding-finger penetration.
+
+The hand display uses 43 separate visual components, including 21 covers, simplified with 2.5 mm snapping and convex hulls. The cube is untextured; its axes do not identify digits. Calendar bounds are observed wireframe, not collision or interior geometry. The public wrist value of 0.0 mm is rounded and contact evidence is sampled. Root inspected both contact sheets and a full-resolution middle frame; the entire video was not watched in real time. No new physics, policy inference or task certificate was added.
+
+Timing clarification for p7: 46.0 seconds is the last search, while 246 seconds is planner time. Aggregate search timing is not inferred from those two numbers.
+
+[Video](s0_overnight_assets/link64_20261214/t21_p7_replay/scene_replay.mp4) · [Whole-record contact sheet](s0_overnight_assets/link64_20261214/t21_p7_replay/contact_sheet.jpg) · [Turn-window contact sheet](s0_overnight_assets/link64_20261214/t21_p7_replay/turn_contact_sheet.jpg) · [Reconstruction receipt](s0_overnight_assets/link64_20261214/t21_p7_replay/render_receipt.json) · [Media validation](s0_overnight_assets/link64_20261214/t21_p7_replay/media_validation.json) · [P7 standard pass](search_harness/t21_calendar_cube_p7.html).
+
+# Calendar cube p8 · no bundle, no rehearsal or scene
+
+Calendar-cube v5 p8 completed the standard runner once and stopped at the no-bundle check. The public feedback reports 24 candidates: four had I=0 (the arm could not follow) and twenty had C=0 (clearance or planning refusal). No bundle was selected, no S0 rehearsal ran and no task scene launched. The existing runner audit passed; there is no judged word, counted scene result or certificate.
+
+The three fresh calendar-cube passes p6–p8 are complete and their allowed cap is exhausted: p6 failed rehearsal without a scene, p7 was counted FAIL, and p8 found no executable bundle. Current v5 has no certified solution; historical v3 PASS results remain separate. P8 provides search refusal evidence, not a new S0 rollout or physical-retention measurement. There is no p8 task-scene video because no scene launched. Any replay of p7 belongs to its earlier counted FAIL.
+
+P8 structured candidate-count and planner/search-duration fields are null; the 24-candidate total is quoted from its public refusal feedback. The runner reports 0.0 seconds for its recorded steps, which is not treated as total elapsed work. For the preceding p7, 46.0 seconds refers to the last search and 246 seconds to planner time; these are different scopes and are not added. No aggregate multi-search timing is inferred here.
+
+[Standard pass page](search_harness/t21_calendar_cube_p8.html) · [Public readout](s0_overnight_assets/link64_20261214/t21_p8/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t21_p8/feedback.md).
+
+**71 completed attempts, 12 task scenes, zero certified current solutions; 18 current-checkpoint attempts.**
+
 ## No-S0 firm-floor probe: physical retention failed
 
 An isolated no-S0 firm-floor derivative executed the atomic pickup for 310 ticks. Its online result remained held=unknown and verified=null: five gripping fingers, 107 support-connected points and zero unsupported object points did not verify retention. The fixed gates withheld later hold, carry and placement; no skill was verified.
