@@ -1,0 +1,111 @@
+{
+  "updated_at": "2026-12-14T06:19:19.664852+00:00",
+  "state": "draft_plan_source_and_unit_tests_verified",
+  "plan_version": "0.1",
+  "plan_page": "s0_harness_plan.html",
+  "plan_sha256": "15f4f759f06740117f719c84348e575f9d73f43d6debd10ea3e0116192c82ade",
+  "implementation_changed": false,
+  "native_experiments_run": 0,
+  "training_runs": 0,
+  "task_judging_code_read": false,
+  "checkpoint": "s0/checkpoints/s0_link64_v25/model_39999.pt",
+  "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+  "scene_release": "r15_link64",
+  "physical_no_s0_skills_qualified": false,
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 CAP_RUN_COSIM=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pixi run python -m pytest -q -p no:cacheprovider s2/dexharness/cap/tests/test_scripted_skills.py",
+    "exit_code": 0,
+    "passed": 25,
+    "duration_seconds": 1.42,
+    "scope": "Mocked session: planning, guards, feedback and no-policy-bind contracts; no physical validation."
+  },
+  "decisions": {
+    "C": "Revalidate deterministic clearance against the current runtime and geometry.",
+    "I": "Revalidate deterministic IK and measure dynamic arm tracking.",
+    "F": "Collect current-policy labels, then train and calibrate a new generation.",
+    "E": "Evaluate the combined ranking; do not treat it as task-success probability.",
+    "no_s0_skills": "Reuse existing skills; qualify an unbound backend on the same runtime as S0."
+  },
+  "new_findings": [
+    "The dataset importer records checkpoint identity but does not enforce a selected hash in its admission condition; training reports only the first shard metadata.",
+    "The historical harness-free profile disables capability skills as well as S0, and still selects r14 / S0_PHYSICS=train.",
+    "A hand-command mode alone cannot prove no S0 inference: the bridge evaluates a bound policy before selecting final finger targets."
+  ],
+  "sources": [
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/current/MODEL_CARD.md",
+      "line": 1,
+      "sha256": "55ac55d5cb0c73c32bc9b89540e453277f9a1e0bbe26291a960a3fcd7a210c5c"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 2239,
+      "sha256": "64d5c42daae7f613ca5e73315f7f48ffcbe6b738fe1b6d50075477ecfd6c0d77"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/steps.py",
+      "line": 571,
+      "sha256": "ad5ac78da1da924d8cbc4ea20c5ca1817a5d2efaea5f6b17ce4ad2a9750f1d72"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/clear/clear_score.py",
+      "line": 2,
+      "sha256": "10bdec8464e51f1df2c629901d522849f5509b7a300c3e511885f79aa07b6d76"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/ik/ik_score.py",
+      "line": 2,
+      "sha256": "ac1ab1332c4df99e3791afe13765e2e4924ead986249de21cce419fcc8c89ac6"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/assemble_v2.py",
+      "line": 68,
+      "sha256": "db6a0a7a21b3028a94eaa8cf16b99798cc300ccafcc64e44452e8fdd0821bd1d"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/tn_data.py",
+      "line": 94,
+      "sha256": "3c76f4f546b44c191b04f4e5fb261411996ceab7b89bcf50e3cd7ac1013c0ed4"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/tn_train.py",
+      "line": 312,
+      "sha256": "543ccd5f607f55b053521f181414b484d5c2060b610128a0658ff9fd68e06182"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/promote.py",
+      "line": 1,
+      "sha256": "e319b4b67f4f975a202fcbbff72f1d27467f42b15fa164a615be6821b2d59271"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/baseline_free/profile.json",
+      "line": 1,
+      "sha256": "b4ccd1b8fafbc64194bc493e1e41fa0e3435bfe71c00863226a92b2f7e52e59b"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/baseline_free/lib/freelib.py",
+      "line": 106,
+      "sha256": "4fe072f183eaf64a6bc9622df2cfbebee1b49689581e214ffc0565e115995075"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/harness/prog/s0_exec_bundle.py",
+      "line": 186,
+      "sha256": "130c4855776b8c76bd61a6fe5424f2504d4eb99919b1348f5947a3bdaddb6d41"
+    },
+    {
+      "path": "s2/dexharness/cap/api.py",
+      "line": 7468,
+      "sha256": "e49b7ec98b5cb8cd27e0721a628beef0760097f12f2088fab7bbec8348b16a8a"
+    },
+    {
+      "path": "s2/dexharness/cap/tests/test_scripted_skills.py",
+      "line": 1,
+      "sha256": "14a912e2e09e2c596353774819f612c595dfd917633d705986c73ca815f5a18c"
+    },
+    {
+      "path": "handson_bridge/skill_server.py",
+      "line": 350,
+      "sha256": "262c73c3f7c636a7d5ace9e61ffa3a1209e646d310ba7f37fca6286e8d026b4f"
+    }
+  ]
+}
