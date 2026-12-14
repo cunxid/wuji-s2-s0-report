@@ -1,0 +1,298 @@
+{
+  "schema": "t01_pivot_screen_sampled_visual_review_v1",
+  "reviewed_utc": "2026-12-14 22:24:41 UTC",
+  "verdict": "all_seven_wide_contact_sheets_readable_and_consistent_with_failed_turn_readout",
+  "blocking_visual_defects": [],
+  "task_success_claim": false,
+  "scope": "Personally viewed all seven screen_wide 2x2 contact sheets: 28 timestamped comparison frames. This is sampled-frame visual inspection, not continuous full-video viewing. No physics, renderer, or replay executed by this auditor.",
+  "input_directory": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide",
+  "common_findings": [
+    "Each sheet shows row 0, pickup/turn anchor 491, first native failure (or hold control 641), and endpoint 841.",
+    "Reference and actual columns, condition, pivot fraction, row, time, native failure latch, and contact labels are legible.",
+    "Reference finger pose is explicitly visual only; actual pane is explicitly measured palm, joints and free object. Do not interpret the reference finger pose as object-mode input or evidence of a feasible grasp.",
+    "No object or hand clipping in the 28 inspected frames. Pivot100 reference endpoints have top margin in the wider camera.",
+    "All seven begin with a separated hand and object, then show a raised object near the hand at row 491.",
+    "Hold control remains held at sampled suffix times. All six turn endpoint images show visible pose mismatch and are explicitly labelled post-failure with no recorded contact.",
+    "Signed twist after native failure is clearly marked as not successful delivery; full relative attitude error is shown alongside twist."
+  ],
+  "camera": {
+    "center_world_m": [
+      0.6104968190193176,
+      -0.045729026198387146,
+      0.15000000596046448
+    ],
+    "distance": 1,
+    "azimuth": 135,
+    "elevation": -22
+  },
+  "inspected_sheets": [
+    {
+      "name": "t01_hold_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_hold_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "0eff715b9aaad2d0b9da24503750432550ee6dab5da0060e3699864f39567fba",
+      "rows": [
+        0,
+        491,
+        641,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "At row 0 the hammer rests below a separated hand. At rows 491, 641 and 841 the object is raised adjacent to the closed hand; actual and reference remain close. No latched failure; endpoint contact present.",
+      "first_failure_row": null,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_hold_06s__run0__receipt.json",
+      "receipt_sha256": "ca241c8892db9c2839837f5cb3d03485a33defd4ffd5bcee3dbcc1a680389b37"
+    },
+    {
+      "name": "t01_fixed_wrist_pivot000_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot000_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "4758ef2acf986f0ce94c6eb79fdaf0522226810cc3ec810faa6c171b2d6ed98f",
+      "rows": [
+        0,
+        491,
+        535,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. Failure snapshot 535 shows the actual hammer tilted away from reference despite its +29.19-degree twist label; full error is 46.24 degrees. Endpoint is displaced/lower with no recorded contact.",
+      "first_failure_row": 535,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot000_06s__run0__receipt.json",
+      "receipt_sha256": "2f944176ab254e638519e3e9a4f2656258afae0a005aa56fd01af2f58f093cb7"
+    },
+    {
+      "name": "t01_fixed_wrist_pivot050_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot050_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "e8513d828a3de90fa75b0eb81a4ddc85b1d19bb2ddd75c9dafa6a96ebcd3c212",
+      "rows": [
+        0,
+        491,
+        549,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. At failure 549 the actual object has a different attitude and no detected contact. Endpoint object is visibly separated from the hand and reference.",
+      "first_failure_row": 549,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot050_06s__run0__receipt.json",
+      "receipt_sha256": "f290d4d6a4e41cd50d9be2a54a508819b2bf86c314a1e659a90d59f2b7d33f96"
+    },
+    {
+      "name": "t01_fixed_wrist_pivot100_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot100_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "fde2280272b42f51e3a576e9fb98b20d8f18a945cd7ee51c2cf0c81f6036b085",
+      "rows": [
+        0,
+        491,
+        559,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. At failure 559 the actual hammer remains near the hand but differs from reference. Endpoint actual is low and separated in attitude; the taller reference hammer is fully framed with clear top margin.",
+      "first_failure_row": 559,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_fixed_wrist_pivot100_06s__run0__receipt.json",
+      "receipt_sha256": "25cf95ad562db5dc8ba004220acf9c30c44064bde2b41fc549a2e5e06bc83b9d"
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot000_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "ef87d6116225ed21414afb895d7023131f4d9bf3219109e3267f132a289133c5",
+      "rows": [
+        0,
+        491,
+        574,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. Failure 574 shows attitude divergence. Endpoint actual hammer lies across/below the hand rather than at the reference attitude; no recorded contact.",
+      "first_failure_row": 574,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot000_06s__run0__receipt.json",
+      "receipt_sha256": "bb94801ff61a7039b896458a9631ec210f27b7c58a28813ed820a2ae9406a3c1"
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot050_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "cdd42b1601b748ed04604ed125f6ec67c30d5a8a6ac9b0e321ab1d5633353fdf",
+      "rows": [
+        0,
+        491,
+        590,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. Failure 590 shows a clear attitude mismatch. At endpoint the actual hammer remains below/away from the upright reference orientation with no recorded contact.",
+      "first_failure_row": 590,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot050_06s__run0__receipt.json",
+      "receipt_sha256": "53416ea631e0cd7d0248a3913375473205ab293b22ab58b60675a3a346c728b4"
+    },
+    {
+      "name": "t01_assisted_wrist_pivot100_06s",
+      "run": 0,
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot100_06s__run0__reference_vs_actual.contact.png",
+      "sha256": "83967bbfd9113774397cf9045429b0fcf2e35337ba948fd0d21811d221e396a3",
+      "rows": [
+        0,
+        491,
+        573,
+        841
+      ],
+      "visually_reviewed": true,
+      "all_inspected_frames_unclipped": true,
+      "observations": "Raised pickup is visible at 491. Failure 573 is a position failure (50.14 mm) with 38.07-degree orientation error; this differs from the confirmation orientation failures. Endpoint actual object is separated from the hand. Taller reference hammer is fully framed with clear top margin.",
+      "first_failure_row": 573,
+      "receipt_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/video/screen_wide/t01_assisted_wrist_pivot100_06s__run0__receipt.json",
+      "receipt_sha256": "3c1773f9797e89b4bdd3b79ef0d1ddd85fd4f20fcdd98aeae01af6f0ada37e49"
+    }
+  ],
+  "integrity": {
+    "render_receipt_sha256": "507cd46754794afb00ac54f1c131af701e02506826b32da89d14574a6c313b12",
+    "all_video_snapshot_sheet_and_input_hashes_verified": true,
+    "checks": {
+      "t01_hold_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_fixed_wrist_pivot000_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_fixed_wrist_pivot050_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_fixed_wrist_pivot100_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_assisted_wrist_pivot000_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_assisted_wrist_pivot050_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "t01_assisted_wrist_pivot100_06s": {
+        "video_hash_matches": true,
+        "sheet_hash_matches": true,
+        "snapshot_hashes_match": true
+      },
+      "prep_manifest": {
+        "hash_matches": true
+      },
+      "renderer": {
+        "hash_matches": true
+      },
+      "staged_gallery": {
+        "hash_matches": true
+      },
+      "hand_xml": {
+        "hash_matches": true
+      },
+      "canonical_mesh": {
+        "hash_matches": true
+      },
+      "visual_mesh": {
+        "hash_matches": true
+      }
+    }
+  },
+  "renderer_receipt_claims_not_independently_reexecuted": {
+    "all_outputs_fully_decoded": true,
+    "frames_each": 842,
+    "fps": 50,
+    "encoded_duration_s": 16.84,
+    "native_time_span_s": 16.82,
+    "physics_steps_added": 0,
+    "original_arrays_changed": false,
+    "forward_pose_checks": 23576,
+    "max_reported_orientation_error_deg": 0.0000029575586669421963,
+    "max_reported_position_error_m": 0
+  },
+  "screen_readout_crosscheck": [
+    {
+      "name": "t01_hold_06s",
+      "first_native_failure_row": null,
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "final_relative_orientation_error_deg": 12.17744004764434,
+      "final_finger_contact": true,
+      "native_success": true
+    },
+    {
+      "name": "t01_fixed_wrist_pivot000_06s",
+      "first_native_failure_row": 535,
+      "first_native_failure_position_mm": 28.377487182617188,
+      "first_native_failure_orientation_deg": 46.23137664794922,
+      "final_relative_orientation_error_deg": 164.87908646846944,
+      "final_finger_contact": false,
+      "native_success": false
+    },
+    {
+      "name": "t01_fixed_wrist_pivot050_06s",
+      "first_native_failure_row": 549,
+      "first_native_failure_position_mm": 9.637908935546875,
+      "first_native_failure_orientation_deg": 46.98167037963867,
+      "final_relative_orientation_error_deg": 104.76728897015008,
+      "final_finger_contact": false,
+      "native_success": false
+    },
+    {
+      "name": "t01_fixed_wrist_pivot100_06s",
+      "first_native_failure_row": 559,
+      "first_native_failure_position_mm": 41.920806884765625,
+      "first_native_failure_orientation_deg": 45.396759033203125,
+      "final_relative_orientation_error_deg": 127.06406657300766,
+      "final_finger_contact": false,
+      "native_success": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "first_native_failure_row": 574,
+      "first_native_failure_position_mm": 16.865814208984375,
+      "first_native_failure_orientation_deg": 46.3138427734375,
+      "final_relative_orientation_error_deg": 94.39355386708657,
+      "final_finger_contact": false,
+      "native_success": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "first_native_failure_row": 590,
+      "first_native_failure_position_mm": 18.03615379333496,
+      "first_native_failure_orientation_deg": 50.08897399902344,
+      "final_relative_orientation_error_deg": 106.24117940788766,
+      "final_finger_contact": false,
+      "native_success": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot100_06s",
+      "first_native_failure_row": 573,
+      "first_native_failure_position_mm": 50.137786865234375,
+      "first_native_failure_orientation_deg": 38.0666618347168,
+      "final_relative_orientation_error_deg": 107.24383293755203,
+      "final_finger_contact": false,
+      "native_success": false
+    }
+  ],
+  "limitations": [
+    "The native-array audit establishes outcomes; montage appearance alone does not establish tracking, contact forces, or force closure.",
+    "Sampled clear framing does not prove that every intermediate video frame is unclipped.",
+    "The pivot100 reference endpoint visibly separates much of the hammer from the rendered hand. This is a reference-geometry observation, not proof of physical infeasibility or a causal diagnosis.",
+    "Original screen renders were preserved; this review applies to the screen_wide files and hashes above."
+  ]
+}

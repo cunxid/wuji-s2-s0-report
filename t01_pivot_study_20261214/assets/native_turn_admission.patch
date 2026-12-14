@@ -1,0 +1,359 @@
+--- a/runner/steps.py
++++ b/runner/steps.py
+@@ -1059,13 +1059,19 @@
+ 
+ # ================================================================================================ e. choose
+ def _turn_delivered_without_loss(candidate, turn, last_row):
+-    """Same-run public evidence, or None when the evidence does not cover every rehearsal run."""
++    """Same-run public evidence, or None for missing, malformed or incomplete JSON evidence."""
+     try:
++        runs, turn_runs, rows = candidate["runs"], turn["runs"], candidate["rows"]
+         delivered, lost = turn["delivered"], candidate["first_lost_step"]
+-        if len(delivered) == len(lost) == int(candidate["runs"]) == int(turn["runs"]) > 0:
+-            last_row = int(last_row)
+-            return [d is True and (int(loss) < 0 or int(loss) > last_row) for d, loss in zip(delivered, lost)]
+-    except (KeyError, TypeError, ValueError):
++        if (type(runs) is not int or type(turn_runs) is not int or runs != turn_runs or runs <= 0
++                or type(rows) is not int or rows <= 0 or type(last_row) is not int or not 0 <= last_row < rows
++                or not isinstance(delivered, list) or not isinstance(lost, list)
++                or len(delivered) != runs or len(lost) != runs
++                or any(type(d) is not bool for d in delivered)
++                or any(type(loss) is not int or not (loss == -1 or 0 <= loss < rows) for loss in lost)):
++            return None
++        return [d and (loss == -1 or loss > last_row) for d, loss in zip(delivered, lost)]
++    except (KeyError, TypeError):
+         pass
+     return None
+ 
+@@ -1111,34 +1117,41 @@
+                           "eligible": bool(c.get("status") == "ok" and (held >= 1 or (job_action and int(c.get("counted") or 0) >= 1))),
+                           "stands_for_its_bundle": False, "why_not": None})
+             bundle_meta = L.rd(Path(c["bundle"]) / "bundle.json", {}) or {}
+-            bundle_rows = bundle_meta.get("rows") or {}
++            bundle_rows = bundle_meta.get("rows")
++            bundle_rows = bundle_rows if isinstance(bundle_rows, dict) else {}
+             bundle_call = L.transport_call(bundle_meta.get("plan") or {}) or {}
+             declared_turn = _turn_of(bundle_call) or {}
+             experimental_turn = declared_turn.get("experimental_free_turn") is True
+-            if isinstance(bundle_rows.get("turn_in_hand"), dict) or declared_turn:
++            if "turn_in_hand" in bundle_rows or declared_turn:
+                 # THE TURN GATE: a bundle that declares a turn in the hand is eligible only when its rehearsal DELIVERED the turn (at least half of the
+-                # runs: the asked share about the asked axis, the hold kept, the attitude at the window's end); not measured counts as not delivered
+-                t_ = ((turn or {}).get("corrected" if corrected else "original") or {}).get(str(c["rank"])) or {"error": "the turn was not measured in this rehearsal", "gate": False}
++                # same runs: the asked share/attitude/contact AND no native tracking loss through the turn's inclusive last row).
++                measured_turns = turn.get("corrected" if corrected else "original") if isinstance(turn, dict) else None
++                t_ = measured_turns.get(str(c["rank"])) if isinstance(measured_turns, dict) else None
++                if not isinstance(t_, dict):
++                    t_ = {"error": "the turn was not measured in this rehearsal", "gate": False}
+                 if declared_turn and not isinstance(bundle_rows.get("turn_in_hand"), dict):
+                     t_ = dict(t_, gate=False, error="the declared turn's recorded window is missing")
+                 cands[-1]["turn_in_hand"] = {k: t_.get(k) for k in ("gate", "gate_is", "runs", "runs_delivered", "commanded_deg", "turned_deg_median", "share_median", "share_each",
+                                                                    "held_at_the_window_end", "attitude_error_at_the_end_deg", "error") if k in t_}
+                 turn_gate = cands[-1]["turn_in_hand"]
+                 joint_why = None
+-                if experimental_turn or (bundle_rows.get("turn_in_hand") or {}).get("experimental_free_turn") is True:
+-                    try:
+-                        kept = _turn_delivered_without_loss(c, t_, bundle_rows["turn_in_hand"]["bench_rows"][1])
+-                    except (KeyError, TypeError, IndexError):
+-                        kept = None
+-                    count = None if kept is None else sum(kept)
+-                    need = None if kept is None else max(1, (len(kept) + 1) // 2)
+-                    turn_gate.update(experimental_free_turn=True, stock_loss_free_turn=kept, stock_loss_free_turn_runs=count,
+-                                     gate=t_.get("gate") is True and count is not None and count >= need,
+-                                     gate_is=str(t_.get("gate_is") or "the existing turn threshold") +
+-                                             "; at least half of the same runs delivered it with no stock loss through the turn's last row")
+-                    if count is None or count < need:
+-                        joint_why = ("same-run stock-loss evidence for the experimental turn is missing" if count is None else
+-                                     "%d of %d runs delivered the experimental turn without stock loss through its last row; need %d" % (count, len(kept), need))
++                turn_rows = bundle_rows.get("turn_in_hand")
++                turn_window = turn_rows.get("bench_rows") if isinstance(turn_rows, dict) else None
++                valid_window = (isinstance(turn_window, list) and len(turn_window) == 2
++                                and all(type(row) is int for row in turn_window)
++                                and 1 <= turn_window[0] <= turn_window[1])
++                kept = _turn_delivered_without_loss(c, t_, turn_window[1]) if valid_window else None
++                count = None if kept is None else sum(kept)
++                need = None if kept is None else max(1, (len(kept) + 1) // 2)
++                turn_gate.update(stock_loss_free_turn=kept, stock_loss_free_turn_runs=count,
++                                 gate=t_.get("gate") is True and count is not None and count >= need,
++                                 gate_is=str(t_.get("gate_is") or "the existing turn threshold") +
++                                         "; at least half of the same runs delivered it with no stock loss through the turn's last row")
++                if experimental_turn or (isinstance(turn_rows, dict) and turn_rows.get("experimental_free_turn") is True):
++                    turn_gate["experimental_free_turn"] = True
++                if count is None or count < need:
++                    joint_why = ("same-run stock-loss/run/window evidence for the turn is missing or invalid" if count is None else
++                                 "%d of %d runs delivered the turn without stock loss through its last row; need %d" % (count, len(kept), need))
+                 if bundle_rows.get("actions") or bundle_call.get("actions") or c.get("actions") or (bundle_meta.get("scores") or {}).get("actions"):
+                     # All declared actions and the turn must finish in the same rehearsal without stock loss.
+                     joint = None
+@@ -1151,7 +1164,13 @@
+                             raise ValueError("action windows are missing or disagree")
+                         if declared and sorted((a["at"], a["kind"]) for a in declared) != sorted((a["at"], a["kind"]) for a in recorded):
+                             raise ValueError("the action declaration and recorded windows disagree")
+-                        last_action = max([int(rows[1]) for rows in measured] + [int(bundle_rows["turn_in_hand"]["bench_rows"][1])])
++                        if (not valid_window or not isinstance(measured, list)
++                                or type(c.get("rows")) is not int
++                                or any(not isinstance(rows, list) or len(rows) != 2
++                                       or any(type(row) is not int for row in rows)
++                                       or not 0 <= rows[0] <= rows[1] < c["rows"] for rows in measured)):
++                            raise ValueError("action windows must be integer rows inside the rehearsed reference")
++                        last_action = max([rows[1] for rows in measured] + [turn_window[1]])
+                         joint = _turn_delivered_without_loss(c, t_, last_action)
+                     except (KeyError, TypeError, ValueError, IndexError):
+                         pass
+--- a/runner/tests/test_turn_action_gate.py
++++ b/runner/tests/test_turn_action_gate.py
+@@ -35,7 +35,7 @@
+             "turn_in_hand": {"bench_rows": [50, 100]},
+             "actions": [action]}, "scores": {"actions": [action]}}))
+         candidate = {
+-            "rank": rank, "bundle": str(bundle), "status": "ok", "runs": 5, "successes": 2,
++            "rank": rank, "bundle": str(bundle), "status": "ok", "runs": 5, "rows": 300, "successes": 2,
+             "held_to_release": [False, False, False, True, True],
+             "first_lost_step": [170, 170, 170, -1, -1],
+             "counted": 2, "counted_is": "runs held through the action",
+@@ -54,7 +54,8 @@
+         corrected = corrected or []
+         def support(c):
+             # This suite isolates turn/action behavior with complete unflagged pickup evidence.
+-            n, pickup = c["runs"], 10
++            n = c["runs"] if type(c.get("runs")) is int and c["runs"] > 0 else 5
++            pickup = 10
+             return {"runs": n, "pick_up_rows": pickup, "needs_the_hand_through_the_support": False,
+                     "runs_with_a_holding_finger_under_in_the_pick_up": 0,
+                     "support_evidence": {"schema_version": 1, "expected_runs": n, "pick_up_rows": pickup,
+@@ -135,9 +136,11 @@
+         self.candidate["first_lost_step"] = [80,90,100,-1,-1]
+         self.assertEqual(self.choose()["state"], "refused")
+         self.candidate["first_lost_step"][2] = 101
++        self.assertEqual(self.choose()["state"], "refused")
++        self.candidate["first_lost_step"] = [101,101,101,-1,-1]
+         chosen = self.choose()["choice.json"]["chosen"]
+-        self.assertEqual(chosen["joint_turn_action_runs"], 1)
+-        self.assertEqual(chosen["turn_in_hand"]["joint_turn_action"], [False,False,True,False,False])
++        self.assertEqual(chosen["joint_turn_action_runs"], 3)
++        self.assertEqual(chosen["turn_in_hand"]["joint_turn_action"], [True,True,True,False,False])
+ 
+     def test_missing_or_misaligned_run_evidence_refuses(self):
+         for target, key, value in (
+@@ -189,17 +192,130 @@
+         setdown["original"]["1"]["inside_all_the_way"] = 3
+         self.assertEqual(self.choose(originals, setdown=setdown)["choice.json"]["chosen"]["rank"], 1)
+ 
+-    def test_uncomposed_action_and_turn_keep_existing_eligibility_and_counts(self):
++    def test_nonturn_and_action_only_keep_existing_eligibility_and_counts(self):
+         path = Path(self.candidate["bundle"]) / "bundle.json"
+-        for rows in ({"actions": [{"bench_rows": [150, 200]}]}, {"turn_in_hand": {"bench_rows": [50, 100]}}):
++        for rows in ({}, {"actions": [{"bench_rows": [150, 200]}]}):
+             with self.subTest(rows=rows):
+                 path.write_text(json.dumps({"rows": rows}))
+                 self.candidate["actions"] = None
++                self.candidate.pop("first_lost_step", None)
++                self.candidate.pop("rows", None)
+                 result = self.choose()
+                 chosen = result["choice.json"]["chosen"]
+                 self.assertEqual(result["state"], "done")
+                 self.assertEqual(chosen["counted"], 2)
+                 self.assertNotIn("joint_turn_action_runs", chosen)
++                self.assertNotIn("turn_in_hand", chosen)
++
++    def standalone(self, wrist=None):
++        motion = {"kind": "turn_in_hand", "degrees": 90}
++        rows = {"turn_in_hand": {"bench_rows": [50, 100]}}
++        if wrist is not None:
++            motion["wrist"] = wrist
++            rows["turn_in_hand"]["paired"] = {"wrist": wrist, "pivot_own": None, "feed_per_turn_m": 0.0}
++        self.candidate["actions"] = None
++        self.candidate["counted_is"] = "runs tracked to the reference's end"
++        meta = {"plan": {"calls": [{"skill": "transport", "keypoints": [{}], "motion": motion}]}, "rows": rows}
++        (Path(self.candidate["bundle"]) / "bundle.json").write_text(json.dumps(meta))
++        return meta
++
++    def test_ordinary_and_paired_turns_refuse_disjoint_deliveries_and_native_survivors(self):
++        for wrist in (None, "still", "ratchet"):
++            with self.subTest(wrist=wrist):
++                self.standalone(wrist)
++                self.candidate["first_lost_step"] = [90, 90, 90, -1, -1]
++                result = self.choose(seated_applies=True)
++                self.assertEqual(result["state"], "refused")
++                self.assertIsNone(result["choice.json"]["chosen"])
++                gate = result["choice.json"]["candidates"][0]["turn_in_hand"]
++                self.assertEqual(gate["stock_loss_free_turn"], [False] * 5)
++                self.assertEqual(gate["stock_loss_free_turn_runs"], 0)
++                self.assertNotIn("experimental_free_turn", gate)
++                self.assertEqual(result["seated_inputs"].args[1], [])
++
++    def test_ordinary_and_paired_turn_end_is_inclusive_and_requires_half_the_same_runs(self):
++        for wrist in (None, "still", "ratchet"):
++            self.standalone(wrist)
++            for lost, expected in (([100, 101, -1, 90, 90], False), ([101, 101, -1, 90, 90], True), ([-1] * 5, True)):
++                with self.subTest(wrist=wrist, lost=lost):
++                    self.candidate["first_lost_step"] = lost
++                    result = self.choose()
++                    self.assertEqual(result["state"] == "done", expected)
++                    gate = result["choice.json"]["candidates"][0]["turn_in_hand"]
++                    self.assertEqual(gate["stock_loss_free_turn_runs"], 3 if expected else 2)
++                    self.assertEqual(gate["gate"], expected)
++                    if expected:
++                        self.assertEqual(result["choice.json"]["chosen"]["counted"], 2)
++
++    def test_ordinary_and_paired_turns_fail_closed_on_invalid_run_and_loss_evidence(self):
++        mutations = [("candidate", "first_lost_step", value) for value in (
++            None, [-1], {}, [-2, -1, -1, -1, -1], [300, -1, -1, -1, -1],
++            [True, -1, -1, -1, -1], [-1.0] * 5, ["-1"] * 5,
++            [float("nan"), -1, -1, -1, -1], [float("inf"), -1, -1, -1, -1])]
++        mutations += [(target, "runs", value) for target in ("candidate", "turn")
++                      for value in (None, True, 5.0, "5", 0, -1, 4)]
++        mutations += [("candidate", "rows", value) for value in (None, True, 300.0, "300", 0, 100)]
++        mutations += [("turn", "delivered", value) for value in (None, [True], {}, [1, True, True, False, False],
++                                                                 [True, True, None, False, False])]
++        for wrist in (None, "ratchet"):
++            self.standalone(wrist)
++            for target, key, value in mutations:
++                with self.subTest(wrist=wrist, target=target, key=key, value=value):
++                    candidate, turn = copy.deepcopy(self.candidate), copy.deepcopy(self.turn)
++                    (candidate if target == "candidate" else turn)[key] = value
++                    result = self.choose([(candidate, turn)])
++                    self.assertEqual(result["state"], "refused")
++                    gate = result["choice.json"]["candidates"][0]["turn_in_hand"]
++                    self.assertFalse(gate["gate"])
++                    self.assertIsNone(gate["stock_loss_free_turn"])
++            for key in ("first_lost_step", "runs", "rows"):
++                candidate = copy.deepcopy(self.candidate)
++                candidate.pop(key)
++                self.assertEqual(self.choose([(candidate, self.turn)])["state"], "refused")
++
++    def test_ordinary_and_paired_turns_fail_closed_on_invalid_or_missing_windows(self):
++        invalid = (None, {}, [], [50], [50, 100, 101], [50, 100.0], [50, "100"], [50, True],
++                   [True, 100], [0, 100], [-1, 100], [101, 100], [50, 300], [50, float("nan")])
++        path = Path(self.candidate["bundle"]) / "bundle.json"
++        for wrist in (None, "ratchet"):
++            original = self.standalone(wrist)
++            for window in invalid:
++                with self.subTest(wrist=wrist, window=window):
++                    meta = copy.deepcopy(original)
++                    meta["rows"]["turn_in_hand"]["bench_rows"] = window
++                    path.write_text(json.dumps(meta))
++                    result = self.choose()
++                    self.assertEqual(result["state"], "refused")
++                    self.assertIsNone(result["choice.json"]["candidates"][0]["turn_in_hand"]["stock_loss_free_turn"])
++            for rows in (None, [], ["turn_in_hand"], {}, {"turn_in_hand": None}, {"turn_in_hand": []}, {"turn_in_hand": {}}):
++                path.write_text(json.dumps(dict(original, rows=rows)))
++                self.assertEqual(self.choose()["state"], "refused")
++
++    def test_malformed_turn_measurement_is_unknown(self):
++        self.standalone()
++        for turn in (None, [], "delivered"):
++            with self.subTest(turn=turn):
++                result = self.choose([(self.candidate, turn)])
++                self.assertEqual(result["state"], "refused")
++                self.assertIsNone(result["choice.json"]["candidates"][0]["turn_in_hand"]["stock_loss_free_turn"])
++
++    def test_composed_action_cannot_coerce_invalid_window_rows(self):
++        path = Path(self.candidate["bundle"]) / "bundle.json"
++        original = json.loads(path.read_text())
++        self.candidate.update(first_lost_step=[-1] * 5, held_to_release=[True] * 5)
++        for window in ([150, 200.0], [150, "200"], [True, 200], [200, 150], [150, 300]):
++            with self.subTest(window=window):
++                meta = copy.deepcopy(original)
++                meta["rows"]["actions"][0]["bench_rows"] = window
++                meta["scores"]["actions"][0]["bench_rows"] = window
++                path.write_text(json.dumps(meta))
++                candidate = copy.deepcopy(self.candidate)
++                candidate["actions"]["rows"] = [window]
++                result = self.choose([(candidate, self.turn)])
++                self.assertEqual(result["state"], "refused")
++                gate = result["choice.json"]["candidates"][0]["turn_in_hand"]
++                self.assertEqual(gate["stock_loss_free_turn_runs"], 3)
++                self.assertIsNone(gate["joint_turn_action"])
+ 
+     def experimental(self, *, actions=False):
+         rows = {"turn_in_hand": {"bench_rows": [50, 100], "experimental_free_turn": True}}
+--- a/runner/S2_PLAN.md
++++ b/runner/S2_PLAN.md
+@@ -368,8 +368,9 @@
+   together; later actions preserve the turned pose in the hand. `to`, `axis` and `center` keep their
+   world-frame meanings. The tools refuse a carry with too little room to stop without changing a
+   completed action or turn window. The generator's own `"turn"` in the same call is still refused.
+-  Rehearsal still requires at least half the runs to deliver the turn; at least one of those same runs
+-  must also avoid stock tracking loss through the final action or turn row, whichever ends later.
++  Rehearsal requires at least half the runs to deliver the turn without stock tracking loss through its
++  last row; at least one of those same runs must also avoid stock tracking loss through the final action
++  or turn row, whichever ends later.
+   For action jobs, candidates are ordered by this joint count. This is a free-air hold check; contact work
+   requires separate evidence.
+ - IN YOUR SCRIPT the declaration is part of the plan you score: `ctx.score(plan, ...)` writes the turn into the
+@@ -387,11 +388,16 @@
+ to the measured palm. A bundle is executed only when at least half its rehearsal runs deliver both turns
+ (0.80 to 1.20 of each reference turn, final attitude within 20 degrees of its reference in both frames, and
+ reported hand contact on every sampled turn row, with at least two contacting fingers on 80% of the bench
+-rows and over the final 0.5 s). Missing or invalid palm/reference orientations cannot establish delivery.
++rows and over the final 0.5 s) AND avoid native tracking loss through the turn's inclusive last row in those
++same runs. This applies to every declared turn, including ordinary and explicit paired references.
++The chooser requires complete integer run counts, reference/window rows and native first-loss rows for all
++copies; missing, malformed or mismatched evidence refuses admission. Loss exactly on the last turn row
++does not qualify. Missing or invalid palm/reference orientations cannot establish delivery.
+ Sampled contact does not establish force closure or continuity between ticks; wrist orientation excursion
+ is reported separately.
+-These palm-relative conditions apply prospectively; older records retain their original world-turn meaning. Send THREE
+-bundles of DIFFERENT recordings; where the job allows either sign, score both. The feedback says for every bundle
++These palm-relative and same-run native-loss conditions apply prospectively; older records retain the
++admission rule used when they ran. Send THREE bundles of DIFFERENT recordings; where the job allows either
++sign, score both. The feedback says for every bundle
+ and run how far the thing turned in each frame, with measured contact at the window's end.
+ 
+ ## A MOTION IN THE HAND, every other kind: declare it (collected now, run later)
+--- a/docs/RUNBOOK.md
++++ b/docs/RUNBOOK.md
+@@ -62,6 +62,15 @@
+ 
+ ## Read the results
+ 
++Every declared in-hand turn, including ordinary and paired references, needs at least half its rehearsal
++copies to deliver the measured world/palm-relative turn with the required contact AND avoid native tracking
++loss through the turn's inclusive last row in those same copies. `choice.json` records
++`turn_in_hand.stock_loss_free_turn` and `stock_loss_free_turn_runs`. A loss on the last row refuses that
++copy; missing or malformed run counts, reference/window rows or native first-loss evidence refuses the
++candidate. A composed action must also finish in at least one of those same copies. Existing geometry,
++support, set-down and experimental-profile checks still apply. These admission conditions apply to new
++choices; retain historical records under their original rule.
++
+ | What | Where |
+ | --- | --- |
+ | current-version solved status | `python3 runner/task_state.py <task>` (read-only) |
+@@ -79,6 +88,8 @@
+     bash runner/tests/test_refusals.sh        # 22 refusal cases
+     bash runner/tests/test_fixes.sh           # 54 recorded real passes replayed (one known failure, '4k')
+     pixi run python runner/tests/test_turn_in_hand.py   # the declared turn in the hand: refusals + neutrality
++    pixi run python runner/tests/test_turn_action_gate.py # synthetic same-run native-loss and turn/action admission
++    pixi run python runner/tests/test_support_admission.py # synthetic pickup support and chooser interaction
+     pixi run python runner/tests/test_seated.py         # the seated-thing rule and the look's `stands` measure (15 cases)
+     pixi run python runner/tests/test_pickup_check.py   # the pick-up check's word from canned scores (7 cases)
+     python3 runner/tests/test_task_changed.py           # a changed task's feedback is marked, the same version keeps every byte (add --real: the waiting pass folders)
+--- a/runner/tests/test_support_admission.py
++++ b/runner/tests/test_support_admission.py
+@@ -64,13 +64,15 @@
+         p = Path(temp)
+         (p / "run").mkdir()
+         (p / "run/turn_in_hand.json").write_text("{}")
+-        candidates = [dict(rank=i, status="ok", bundle=str(p / f"bundle{i}"), runs=5,
++        candidates = [dict(rank=i, status="ok", bundle=str(p / f"bundle{i}"), runs=5, rows=60,
++                           first_lost_step=[-1] * 5,
+                            held_to_release=[True] * n + [False] * (5 - n), successes=n, counted=n,
+                            counted_is="synthetic retention", I=1., F=1., IF=1., order_before=1.)
+                       for i, n in enumerate(held, 1)]
+         files = {"rehearsal.json": {"candidates": candidates},
+                  "under_support.json": {"first": {"candidates": {str(i): s for i, s in enumerate(summaries, 1) if s is not None}}},
+-                 "turn_in_hand.json": {"original": {str(i): {"gate": True, "runs": 5, "runs_delivered": 5}
++                 "turn_in_hand.json": {"original": {str(i): {"gate": True, "runs": 5, "runs_delivered": 5,
++                                                            "delivered": [True] * 5}
+                                                     for i in (1, 2, 3)}}}
+         output = {}
+         class Step:
+@@ -91,6 +93,7 @@
+         SE = SimpleNamespace(rule=lambda *args: {"applies": seated, "why": "synthetic fixture holds object"})
+         ns = dict(L=L, Path=Path, _turn_of=lambda call: {}, re=re, time=time,
+                   is_plan_only=lambda p: False, options=lambda p: {})
++        extracted("steps.py", "_turn_delivered_without_loss", ns)
+         chooser = extracted("steps.py", "step_choose", ns)
+         execute = extracted("steps.py", "step_execute_begin", ns)
+         with patch.dict(sys.modules, {"solid": SO, "seated": SE}):

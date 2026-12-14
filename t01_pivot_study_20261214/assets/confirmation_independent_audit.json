@@ -1,0 +1,645 @@
+{
+  "schema": "t01_pivot_confirmation_independent_audit_v1",
+  "audited_utc": "2026-12-14 22:23:37 UTC",
+  "study": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214",
+  "verdict": "retain_as_bounded_failed_confirmation",
+  "blocking_defects": [],
+  "task_success_claim": false,
+  "training_permission": false,
+  "scope": "Read-only public native arrays, public runtime/measurement source, manifests, immutable supplements and asset copies. Independent numerical recomputation preceded reading confirmation_readout.json. No native rollout, renderer, or production import run; no judged fields or raw meta read.",
+  "record_whitelist": [
+    "names",
+    "rows",
+    "offset",
+    "release_row",
+    "ref_thing",
+    "ref_wrist",
+    "obj",
+    "palm",
+    "q",
+    "finger_joint_names",
+    "contact_found",
+    "contact_dist",
+    "pos_err_mm",
+    "ori_err_deg",
+    "success",
+    "first_lost_step"
+  ],
+  "integrity": {
+    "all_protocol_pins_match": true,
+    "all_admission_source_pins_match": true,
+    "all_supplement_sources_match": true,
+    "protocol_sha256": "844368fd361f6339519dff830c1bf4bbac726acc22b2fba380efdf838413f2cb",
+    "record_sha256": "0c583a182febbaf7788451a12ee92991f9aa5d4063bcf20a4c7e30abdd80815e",
+    "record_hash_matches_completion": true,
+    "manifest_hash_matches_admission": true,
+    "script_hash_matches_admission": true,
+    "copied_audit_hash_matches_admission": true
+  },
+  "evidence_sha256": {
+    "protocol.json": "844368fd361f6339519dff830c1bf4bbac726acc22b2fba380efdf838413f2cb",
+    "confirmation_manifest.json": "cd79f3b81eca387c8525a0f669e118236117e443ac24aa2514d84ba14960ee8f",
+    "confirmation_admission.json": "081f3f12c584a474a57b0ff47f6311a60b37ee10aaf5aa6c157f2a2d3470d071",
+    "confirmation_completion.json": "d1d260d2b678f99683a27dd797bf7810c2791d02ced3038a7d85b877161caa13",
+    "confirmation_readout.json": "98a9c20d4aac62d312a487ca753ce034943607f8f3f28db9c217f4378d1ede27",
+    "confirmation_selection.json": "5e7985324f4cfccc06ccc70e61596641ef8f588ea59a92e29e6fc1c4dd9f19c4",
+    "measurement_provenance_supplement.json": "e0f17b4aaa153bb19bcf3059cd4f5e2dac1d1a2536ee5a0e6065ac5b04cd59f5",
+    "physics_provenance_supplement.json": "1aa9ce2f6974c08fb681aed48333b890fa12104a6a09ec9b1d02692e7f4e280f",
+    "independent_audit.json": "55bf22b32b72fe58015cd73e1f4395c5211baefeca5fba1910871c2fbf8186dd"
+  },
+  "design": {
+    "selected_names": [
+      "t01_assisted_wrist_pivot050_06s",
+      "t01_assisted_wrist_pivot000_06s"
+    ],
+    "selection_matches_frozen_top_two": true,
+    "exact_nominal_plus_five": true,
+    "shape_success": [
+      6,
+      2
+    ],
+    "record_names_match_manifest": true,
+    "perturbations": [
+      {},
+      {
+        "toward_palm_mm": -1.5
+      },
+      {
+        "toward_palm_mm": 1.5
+      },
+      {
+        "sideways_mm": -1.5
+      },
+      {
+        "sideways_mm": 1.5
+      },
+      {
+        "yaw_deg": 1
+      }
+    ],
+    "spread_frame": "Frozen row 0 object-to-palm horizontal direction; row 0 is the first reference has_interaction row. It is not measured first contact.",
+    "toward_xy": [
+      0.5677301897837902,
+      -0.8232146935083591
+    ],
+    "sideways_xy": [
+      0.8232146935083591,
+      0.5677301897837902
+    ],
+    "expected_reset_z_offset_mm": 0.1,
+    "max_reset_xyz_residual_mm": 0.00004607651147026104,
+    "max_full_reset_orientation_residual_deg": 0.000003752074318296662,
+    "references": [
+      {
+        "name": "t01_assisted_wrist_pivot050_06s",
+        "prefix_exact": true,
+        "reference_hash_matches": true,
+        "native_reference_poses_exact": true
+      },
+      {
+        "name": "t01_assisted_wrist_pivot000_06s",
+        "prefix_exact": true,
+        "reference_hash_matches": true,
+        "native_reference_poses_exact": true
+      }
+    ],
+    "prefix": "Source rows 0 through 441 preserved exactly in thing, wrist, fingers, clip_frame, phase, has_interaction. Both references and recorded reference poses match frozen hashes.",
+    "initial_state": "All 12 have no initial finger contact, first finger contact at rows 46 to 49, continuous detected finger contact through rows 61 to 491, and over 109 mm maximum prefix object lift. These are full pickup runs, not idealized in-grasp initialization."
+  },
+  "outcome": {
+    "samples": 12,
+    "prefix_valid": 12,
+    "native_success": 0,
+    "production_delivered": 0,
+    "production_and_native_delivered": 0,
+    "engineering_delivered": 0,
+    "first_failure": "All 12 threshold scans match first_lost_step exactly: orientation above 45 degrees while position remains below 50 mm; all occur during cycle 1 dwell.",
+    "first_failure_rows": [
+      574,
+      586
+    ],
+    "zero_finger_contact_at_first_failure": [
+      {
+        "name": "t01_assisted_wrist_pivot050_06s",
+        "run": 1
+      },
+      {
+        "name": "t01_assisted_wrist_pivot050_06s",
+        "run": 2
+      },
+      {
+        "name": "t01_assisted_wrist_pivot000_06s",
+        "run": 0
+      }
+    ],
+    "final_contact_count": 0,
+    "false_ninety_example": {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 0,
+      "final_signed_twist_deg": 88.197696397,
+      "full_relative_orientation_error_deg": 90.566859412,
+      "final_contact": false,
+      "native_success": false
+    }
+  },
+  "measurement_review": {
+    "readout_comparison": {
+      "all12_matched": true,
+      "compared_samples": 12,
+      "mismatches": [],
+      "max_absolute_numeric_differences": {
+        "first_native_failure_row": 0,
+        "first_native_failure_position_mm": 0,
+        "first_native_failure_orientation_deg": 0,
+        "first_native_failure_contact_fingers": 0,
+        "first_sustained_contact_loss_row": 0,
+        "maximum_zero_contact_gap_rows": 0,
+        "last_native_tracked_row": 0,
+        "first_finger_contact_row": 0,
+        "actual_signed_turn_last_native_tracked_deg": 0.0000016994598439623587,
+        "actual_final_signed_turn_deg": 0.00000211766825941595,
+        "final_relative_orientation_error_deg": 0.0000014086250246236887,
+        "production_world_accumulated_deg": 0.046754830853853235,
+        "production_relative_accumulated_deg": 0.04683938688366229,
+        "production_world_tail25_error_deg": 0.049554417111579596,
+        "production_relative_tail25_error_deg": 0.048837856185869555,
+        "production_contact_fraction": 4.5885286786839785e-7,
+        "production_multifinger_fraction": 4.788029925317794e-7
+      }
+    },
+    "signed_twist": "conj(palm)*object, then conj(relative at 491)*relative at t; unwrap 2*atan2(delta x, delta w). This twist projection is secondary and cannot certify a full attitude.",
+    "full_relative_error": "Shortest quaternion angle between actual palm-relative object orientation and reference palm-relative object orientation; independently recomputed.",
+    "production": "Independently recomputed adjacent quaternion rotation increments projected onto declared local +x over rows 441 through 841, world and palm-relative; mean full orientation error over last 25 rows; continuous any-finger contact and >=2 fingers over 80% of full window and tail. Study production flag is native_success AND production delivery.",
+    "contact": "Explicit per-finger found/distance fields only. Inclusive zero-contact runs; sustained loss is at least 5 consecutive 50 Hz rows. Detected contact does not certify force closure.",
+    "last_tracked": "Uses first_lost_step - 1, not the failed row.",
+    "rounding": "Unrounded twist and full-error values agree within 2.12e-6 degrees; production values agree within declared 0.1-degree and 1e-6 contact-fraction output rounding."
+  },
+  "asset_roots": {
+    "source": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap",
+    "study_t01_pivot_20261214_screen": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gt/runs/study_t01_pivot_20261214_screen/data/forge_releases/v9300/local_mocap/assets/hammerS_local_mocap",
+    "study_t01_pivot_20261214_confirmation": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gt/runs/study_t01_pivot_20261214_confirmation/data/forge_releases/v9300/local_mocap/assets/hammerS_local_mocap",
+    "study_t01_turn_20261214_screen": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gt/runs/study_t01_turn_20261214_screen/data/forge_releases/v9300/local_mocap/assets/hammerS_local_mocap",
+    "study_t01_turn_20261214_confirmation": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gt/runs/study_t01_turn_20261214_confirmation/data/forge_releases/v9300/local_mocap/assets/hammerS_local_mocap"
+  },
+  "active_asset_files": [
+    {
+      "file": "asset.json",
+      "sha256": "d3b7679edcecde2f84c1bc699643286664c6614ae3c5fea39ae44f229e6ce681",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "mesh.stl",
+      "sha256": "dca3dd85ee1cf8440e65b244319bc0be00d46d080023c2061464590ed666df8f",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "mesh_viz.stl",
+      "sha256": "77c833b392e74fac4548adbce73d08c3a3f027b0b20d205b263204542c90bc2a",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "inertial_profile.json",
+      "sha256": "7439db330b51ce1bd06553dc7b61a89f042600e2f0d6219907e698d5f7a1d995",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "sources/hammerS.stl",
+      "sha256": "a289853152fae2c1fddd601291bbdeae41986ba56a3aced185d4d8c9ba0849a9",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_00.stl",
+      "sha256": "75aec00da1e87325531ef5e6016f9e12737ddf593cef3e72ca0dd81f7378bc69",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_01.stl",
+      "sha256": "cfe59c4110de5acd9147f6cefec0f917e0ba24e8f85fb1d0b13e03be85c43f81",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_02.stl",
+      "sha256": "55fdd6334b1dedc72ec6c5c19e9b7bc74853465d29e70b11dc33188a1935252a",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_03.stl",
+      "sha256": "c1b5942a9c96ceab65b92c89c6016626132f35d15f857465bee056f18500032d",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_04.stl",
+      "sha256": "c389745079a88e274155f77224ab38001eba507c3f364108f8c31a6b690550d7",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_05.stl",
+      "sha256": "647053a2d2a1da2f5b5cdcd0a94229d01b5d95d77de732a9c4efdcb30aed0439",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_06.stl",
+      "sha256": "bd53e1ac362ea22f2e70461b28d232a2637d73aa8b2afb20d87e698da7f31ae1",
+      "all_five_copies_identical": true
+    },
+    {
+      "file": "collision_parts/part_07.stl",
+      "sha256": "d074baedf073da01579ea1d6af2d6bf1ad65742ea7317a7ba9c1d66d64d9a496",
+      "all_five_copies_identical": true
+    }
+  ],
+  "asset_note": "All 13 asset-local inputs match across current source, pivot screen, pivot confirmation, old turn screen, and old turn confirmation, including 8 collision parts, the inertia profile, and canonical solid inertia source. No additional active asset-local physics file was found in the loader audit. Protocol and both immutable provenance supplements were validated at admission and remain unchanged.",
+  "admission_resources": {
+    "ram_available_mib": 43987,
+    "gpu_free_mib": 31175
+  },
+  "samples": [
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 0,
+      "perturbation": {},
+      "reset_offset_residual_mm": [
+        0,
+        -0.00004470348358154297,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 111.19566299021244,
+      "native_first_failure_row": 581,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 7.4301676750183105,
+      "first_failure_orientation_error_deg": 50.711151123046875,
+      "first_failure_contacting_fingers": 1,
+      "first_sustained_contact_loss_row": 589,
+      "first_sustained_contact_loss_phase": "cycle 1 dwell",
+      "max_zero_contact_gap_rows": 230,
+      "last_tracked_relative_twist_deg": 13.476381760883534,
+      "final_relative_twist_deg": -8.34376920154204,
+      "final_full_relative_error_deg": 125.48762159263175,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 1,
+      "perturbation": {
+        "toward_palm_mm": -1.5
+      },
+      "reset_offset_residual_mm": [
+        0.000023724769679489555,
+        -0.00004476851494938927,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 110.11897958815098,
+      "native_first_failure_row": 586,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 27.76209259033203,
+      "first_failure_orientation_error_deg": 53.68048095703125,
+      "first_failure_contacting_fingers": 0,
+      "first_sustained_contact_loss_row": 586,
+      "first_sustained_contact_loss_phase": "cycle 1 dwell",
+      "max_zero_contact_gap_rows": 256,
+      "last_tracked_relative_twist_deg": 3.3635679591186416,
+      "final_relative_twist_deg": 18.17437471614394,
+      "final_full_relative_error_deg": 113.94954405293136,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 2,
+      "perturbation": {
+        "toward_palm_mm": 1.5
+      },
+      "reset_offset_residual_mm": [
+        -0.000023724769679489555,
+        -0.000044638452213696667,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 48,
+      "max_prefix_object_lift_mm": 111.07881553471088,
+      "native_first_failure_row": 580,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 14.16609001159668,
+      "first_failure_orientation_error_deg": 46.711769104003906,
+      "first_failure_contacting_fingers": 0,
+      "first_sustained_contact_loss_row": 596,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 246,
+      "last_tracked_relative_twist_deg": 7.135939195108794,
+      "final_relative_twist_deg": 11.237860662846023,
+      "final_full_relative_error_deg": 118.23121748397598,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 3,
+      "perturbation": {
+        "sideways_mm": -1.5
+      },
+      "reset_offset_residual_mm": [
+        -0.000007385549229077526,
+        -0.0000433304556928249,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 110.25228537619114,
+      "native_first_failure_row": 581,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 12.477436065673828,
+      "first_failure_orientation_error_deg": 45.59902572631836,
+      "first_failure_contacting_fingers": 3,
+      "first_sustained_contact_loss_row": 600,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 242,
+      "last_tracked_relative_twist_deg": 35.54006632075281,
+      "final_relative_twist_deg": 29.268442717046508,
+      "final_full_relative_error_deg": 108.22821126975454,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 4,
+      "perturbation": {
+        "sideways_mm": 1.5
+      },
+      "reset_offset_residual_mm": [
+        0.000007385549229077526,
+        -0.00004607651147026104,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 49,
+      "max_prefix_object_lift_mm": 111.2524438649416,
+      "native_first_failure_row": 582,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 6.957752227783203,
+      "first_failure_orientation_error_deg": 47.27229690551758,
+      "first_failure_contacting_fingers": 1,
+      "first_sustained_contact_loss_row": 593,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 249,
+      "last_tracked_relative_twist_deg": 30.881632815395733,
+      "final_relative_twist_deg": -49.84132576975549,
+      "final_full_relative_error_deg": 154.37868523461154,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot050_06s",
+      "run": 5,
+      "perturbation": {
+        "yaw_deg": 1
+      },
+      "reset_offset_residual_mm": [
+        0,
+        -0.00004470348358154297,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.000003752074318296662,
+      "prefix_valid": true,
+      "first_finger_contact_row": 46,
+      "max_prefix_object_lift_mm": 109.79110188782215,
+      "native_first_failure_row": 586,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 8.744269371032715,
+      "first_failure_orientation_error_deg": 49.31938934326172,
+      "first_failure_contacting_fingers": 3,
+      "first_sustained_contact_loss_row": 610,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 232,
+      "last_tracked_relative_twist_deg": 19.012513052002717,
+      "final_relative_twist_deg": -64.26215999429627,
+      "final_full_relative_error_deg": 167.3485173963871,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 0,
+      "perturbation": {},
+      "reset_offset_residual_mm": [
+        0,
+        -0.00004470348358154297,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 110.11859960854053,
+      "native_first_failure_row": 575,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 16.482471466064453,
+      "first_failure_orientation_error_deg": 47.16562271118164,
+      "first_failure_contacting_fingers": 0,
+      "first_sustained_contact_loss_row": 606,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 119,
+      "last_tracked_relative_twist_deg": 10.415382345174088,
+      "final_relative_twist_deg": 88.1976963966617,
+      "final_full_relative_error_deg": 90.56685941176296,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 1,
+      "perturbation": {
+        "toward_palm_mm": -1.5
+      },
+      "reset_offset_residual_mm": [
+        0.000023724769679489555,
+        -0.00004476851494938927,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 109.98787172138691,
+      "native_first_failure_row": 581,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 30.814998626708984,
+      "first_failure_orientation_error_deg": 50.06549072265625,
+      "first_failure_contacting_fingers": 2,
+      "first_sustained_contact_loss_row": 602,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 240,
+      "last_tracked_relative_twist_deg": 22.63427741886038,
+      "final_relative_twist_deg": -132.33839215786517,
+      "final_full_relative_error_deg": 148.3884700897608,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 2,
+      "perturbation": {
+        "toward_palm_mm": 1.5
+      },
+      "reset_offset_residual_mm": [
+        -0.000023724769679489555,
+        -0.000044638452213696667,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 48,
+      "max_prefix_object_lift_mm": 111.35938949882984,
+      "native_first_failure_row": 585,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 28.945470809936523,
+      "first_failure_orientation_error_deg": 47.54043960571289,
+      "first_failure_contacting_fingers": 1,
+      "first_sustained_contact_loss_row": 589,
+      "first_sustained_contact_loss_phase": "cycle 1 dwell",
+      "max_zero_contact_gap_rows": 253,
+      "last_tracked_relative_twist_deg": 13.999525781518514,
+      "final_relative_twist_deg": 58.45725178895658,
+      "final_full_relative_error_deg": 97.39150687771382,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 3,
+      "perturbation": {
+        "sideways_mm": -1.5
+      },
+      "reset_offset_residual_mm": [
+        -0.000007385549229077526,
+        -0.0000433304556928249,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 47,
+      "max_prefix_object_lift_mm": 109.9944431334734,
+      "native_first_failure_row": 574,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 15.345627784729004,
+      "first_failure_orientation_error_deg": 47.99515914916992,
+      "first_failure_contacting_fingers": 2,
+      "first_sustained_contact_loss_row": 643,
+      "first_sustained_contact_loss_phase": "cycle 2 wrist return",
+      "max_zero_contact_gap_rows": 109,
+      "last_tracked_relative_twist_deg": 7.968501289261536,
+      "final_relative_twist_deg": 47.760769709043295,
+      "final_full_relative_error_deg": 100.41225473086519,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 4,
+      "perturbation": {
+        "sideways_mm": 1.5
+      },
+      "reset_offset_residual_mm": [
+        0.000007385549229077526,
+        -0.00004607651147026104,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.0000016859006995564027,
+      "prefix_valid": true,
+      "first_finger_contact_row": 49,
+      "max_prefix_object_lift_mm": 110.57214625179768,
+      "native_first_failure_row": 579,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 15.102299690246582,
+      "first_failure_orientation_error_deg": 52.17381286621094,
+      "first_failure_contacting_fingers": 2,
+      "first_sustained_contact_loss_row": 616,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 186,
+      "last_tracked_relative_twist_deg": 14.507940277452489,
+      "final_relative_twist_deg": -33.516458813147665,
+      "final_full_relative_error_deg": 143.2770820835306,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    },
+    {
+      "name": "t01_assisted_wrist_pivot000_06s",
+      "run": 5,
+      "perturbation": {
+        "yaw_deg": 1
+      },
+      "reset_offset_residual_mm": [
+        0,
+        -0.00004470348358154297,
+        7.614493370000641e-7
+      ],
+      "full_reset_orientation_residual_deg": 0.000003752074318296662,
+      "prefix_valid": true,
+      "first_finger_contact_row": 46,
+      "max_prefix_object_lift_mm": 110.32156087458134,
+      "native_first_failure_row": 579,
+      "first_failure_cause": "orientation",
+      "first_failure_phase": "cycle 1 dwell",
+      "first_failure_position_error_mm": 14.906468391418457,
+      "first_failure_orientation_error_deg": 50.4234504699707,
+      "first_failure_contacting_fingers": 1,
+      "first_sustained_contact_loss_row": 597,
+      "first_sustained_contact_loss_phase": "cycle 2 advance",
+      "max_zero_contact_gap_rows": 245,
+      "last_tracked_relative_twist_deg": -0.746485882141765,
+      "final_relative_twist_deg": 33.58067563031432,
+      "final_full_relative_error_deg": 107.85751641477691,
+      "native_success": false,
+      "production_delivered": false,
+      "production_delivered_with_native": false,
+      "engineering_delivered": false
+    }
+  ],
+  "limitations": [
+    "This is a selected two-candidate, six-perturbation bounded confirmation. It does not prove global infeasibility or guarantee behavior at untested initial states.",
+    "Different batches/cohorts/slots can change realized trajectories. Cross-study nominal differences are not pure determinism tests or causal proof of a pivot effect.",
+    "Pivot sweep estimates use palm origin as a proxy, not actual contact material points; no proved causal mechanism follows.",
+    "The original screen protocol omitted analyzer and inertia-source pins; supplements preserve the omission and add verified provenance. They do not retroactively become original pre-registration.",
+    "No native task success or delivered 90-degree turn is established by these samples."
+  ]
+}

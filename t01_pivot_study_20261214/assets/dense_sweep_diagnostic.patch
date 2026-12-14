@@ -1,0 +1,546 @@
+--- a/s2/outputs/harness_round/s0skill/tracknet/motion/coupled.py
++++ b/s2/outputs/harness_round/s0skill/tracknet/motion/coupled.py
+@@ -23,6 +23,86 @@
+ def _rotate(q, v):
+     t = 2.0 * np.cross(q[..., 1:], v)
+     return v + q[..., :1] * t + np.cross(q[..., 1:], t)
++
++
++def material_point_sweep(thing, wrist, turn_rows, dt=0.02, *, point_own=None):
++    """Dense reference material-point motion in S0 wrist coordinates, including entry.
++
++    Poses are matching (rows, 7) mesh-object/S0-wrist arrays, xyz in metres and
++    wxyz in the same world. ``turn_rows`` are zero-based inclusive bounds; their
++    preceding row is required and is the displacement baseline. At each row the
++    point is R_w.T @ (p_o + R_o @ point_own - p_w). Speeds are adjacent-row chord
++    speeds, and path length is the sum of those chords, not an interpolated arc.
++
++    By default point_own is the entry S0 wrist origin expressed in the object's
++    mesh frame and then held fixed in that frame. This geometric proxy is not a
++    measured contact centroid and need not lie on the object. An explicit point
++    is also accepted. Invalid geometry returns unknown with null measurements.
++    These quantities neither predict tracking success nor replace rehearsal.
++    """
++    result = {
++        "schema": "material_point_sweep_v1", "valid": False, "unknown_reason": None,
++        "point_source": ("entry_s0_wrist_origin_proxy" if point_own is None else "explicit_object_local_material_point"),
++        "point_is": "geometric material point; not a measured contact centroid",
++        "point_own_m": None, "point_frame": "object mesh local",
++        "frame": "S0 wrist local at each reference row",
++        "turn_rows": None, "rows": None, "entry_row": None, "exit_row": None,
++        "samples": None, "dt_s": None, "duration_s": None,
++        "entry_in_wrist_m": None, "exit_in_wrist_m": None,
++        "max_displacement_mm": None, "max_displacement_row": None,
++        "path_length_mm": None, "peak_speed_mm_s": None, "peak_speed_rows": None,
++        "units": {"point_own": "m", "relative_position": "m", "displacement": "mm",
++                  "path_length": "mm", "speed": "mm/s", "time": "s", "rows": "zero-based inclusive"},
++    }
++    try:
++        thing, wrist = (np.asarray(x, np.float64) for x in (thing, wrist))
++        if thing.shape != wrist.shape or thing.ndim != 2 or thing.shape[1] != 7 or len(thing) < 2:
++            raise ValueError("thing and wrist need matching (rows, 7) poses with at least two rows")
++        if not np.isfinite(thing).all() or not np.isfinite(wrist).all():
++            raise ValueError("pose rows must be finite")
++        if (not isinstance(dt, (int, float, np.integer, np.floating)) or isinstance(dt, (bool, np.bool_))
++                or not np.isfinite(dt) or dt <= 0):
++            raise ValueError("dt must be a finite positive number of seconds")
++        if (not isinstance(turn_rows, (list, tuple, np.ndarray)) or len(turn_rows) != 2
++                or any(isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)) for x in turn_rows)):
++            raise ValueError("turn_rows must contain two integer row indices")
++        first, last = map(int, turn_rows)
++        if not 1 <= first <= last < len(thing):
++            raise ValueError("turn_rows must be in range and have a preceding entry row")
++        entry = first - 1
++
++        def normalized(q):
++            scale = np.max(np.abs(q), axis=1, keepdims=True)
++            if np.any(scale == 0):
++                raise ValueError("pose quaternions must be nonzero")
++            q = q / scale
++            return q / np.linalg.norm(q, axis=1, keepdims=True)
++
++        # Validate all input quaternions; evaluate every row of the complete window.
++        tq, wq = normalized(thing[:, 3:])[entry:last + 1], normalized(wrist[:, 3:])[entry:last + 1]
++        with np.errstate(over="raise", invalid="raise", divide="raise"):
++            point = (_rotate(_conj(tq[0]), wrist[entry, :3] - thing[entry, :3])
++                     if point_own is None else np.asarray(point_own, np.float64))
++            if point.shape != (3,) or not np.isfinite(point).all():
++                raise ValueError("point_own must contain three finite coordinates in metres")
++            relative = _rotate(_conj(wq), thing[entry:last + 1, :3] + _rotate(tq, point) - wrist[entry:last + 1, :3])
++            displacement = np.linalg.norm(relative - relative[0], axis=1) * 1000.0
++            steps = np.linalg.norm(np.diff(relative, axis=0), axis=1) * 1000.0
++            speeds = steps / float(dt)
++            path_length = float(steps.sum())
++            duration = (last - entry) * float(dt)
++            if not all(np.isfinite(x).all() for x in (relative, displacement, speeds, path_length, duration)):
++                raise ValueError("material-point geometry is not finite")
++        maximum, peak = int(np.argmax(displacement)), int(np.argmax(speeds))
++        result.update(valid=True, point_own_m=point.tolist(), turn_rows=[first, last], rows=[entry, last],
++                      entry_row=entry, exit_row=last, samples=last - entry + 1, dt_s=float(dt), duration_s=duration,
++                      entry_in_wrist_m=relative[0].tolist(), exit_in_wrist_m=relative[-1].tolist(),
++                      max_displacement_mm=float(displacement[maximum]), max_displacement_row=entry + maximum,
++                      path_length_mm=path_length, peak_speed_mm_s=float(speeds[peak]),
++                      peak_speed_rows=[entry + peak, entry + peak + 1])
++    except (TypeError, ValueError, OverflowError, FloatingPointError) as exc:
++        result["unknown_reason"] = f"{type(exc).__name__}: {exc}"
++    return result
+ 
+ 
+ def demands(thing, wrist, axis, dt=0.02):
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/tracknet/motion/test_material_point_sweep.py
+@@ -0,0 +1,154 @@
++"""Pure synthetic geometry regressions; no scene, task artifact or policy."""
++import importlib.util
++from pathlib import Path
++import sys
++
++import numpy as np
++import pytest
++
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++LIVE = Path('/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet')
++sys.path.insert(0, str(LIVE / 'motion'))
++spec = importlib.util.spec_from_file_location('sweep_geometry_coupled', HERE / 'coupled.py')
++coupled = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(coupled)
++
++
++def quat(axis, degrees):
++    axis = np.asarray(axis, float)
++    angles = np.radians(np.atleast_1d(degrees)) / 2
++    return np.c_[np.cos(angles), np.sin(angles)[:, None] * axis / np.linalg.norm(axis)]
++
++
++def rotation(pivot=(0., 0., 0.), angles=None):
++    angles = np.linspace(0., 90., 91) if angles is None else angles
++    q = quat([0, 0, 1], angles)
++    pivot = np.asarray(pivot)
++    position = np.array([.2, -.1, .4]) + pivot - coupled._rotate(q, pivot)
++    thing = np.c_[position, q]
++    wrist = np.tile([.32, -.1, .43, 1., 0., 0., 0.], (len(q), 1))
++    return thing, wrist
++
++
++def test_midpoint_half_and_full_pivot_match_analytic_chords():
++    for fraction in (0., .5, 1.):
++        thing, wrist = rotation(pivot=[.12 * fraction, 0., .03 * fraction])
++        out = coupled.material_point_sweep(thing, wrist, [1, len(thing) - 1])
++        radius = .12 * (1 - fraction)
++        assert out['valid'], out
++        np.testing.assert_allclose(out['point_own_m'], [.12, 0., .03], atol=1e-15)
++        assert out['point_source'] == 'entry_s0_wrist_origin_proxy'
++        assert 'not a measured contact centroid' in out['point_is']
++        assert out['max_displacement_mm'] == pytest.approx(1000 * 2 * radius * np.sin(np.pi / 4), abs=1e-10)
++        assert out['path_length_mm'] == pytest.approx(1000 * 90 * 2 * radius * np.sin(np.pi / 360), abs=1e-9)
++        assert out['peak_speed_mm_s'] == pytest.approx(1000 * 2 * radius * np.sin(np.pi / 360) / .02, abs=1e-9)
++        assert out['rows'] == [0, 90]
++        assert out['turn_rows'] == [1, 90]
++        if fraction != 1:
++            assert out['max_displacement_row'] == 90
++
++
++def test_rigid_object_and_wrist_motion_has_zero_relative_sweep():
++    thing, _ = rotation(angles=np.linspace(0., 320., 101))
++    thing[:, :3] += np.c_[np.linspace(0., .3, 101), np.linspace(0., -.2, 101), np.linspace(0., .1, 101)]
++    local_q = quat([1, 2, -1], 51)[0]
++    wrist = np.c_[thing[:, :3] + coupled._rotate(thing[:, 3:], [.12, .03, -.07]),
++                  coupled._mul(thing[:, 3:], local_q)]
++    out = coupled.material_point_sweep(thing, wrist, [1, 100])
++    assert out['valid']
++    for name in ('max_displacement_mm', 'path_length_mm', 'peak_speed_mm_s'):
++        assert out[name] == pytest.approx(0., abs=1e-8)
++
++
++def test_dense_ratchet_return_and_full_rotation_are_not_hidden_by_endpoints():
++    # First the wrist rigidly carries the point; then it returns while the object holds its turn.
++    object_angles = np.r_[np.linspace(0., 90., 46), np.full(45, 90.)]
++    wrist_angles = np.r_[np.linspace(0., 90., 46), np.linspace(88., 0., 45)]
++    thing, _ = rotation(angles=object_angles)
++    wq = quat([0, 0, 1], wrist_angles)
++    wrist = np.c_[thing[0, :3] + coupled._rotate(wq, [.12, 0., .03]), wq]
++    out = coupled.material_point_sweep(thing, wrist, [1, 90])
++    assert out['valid']
++    assert out['max_displacement_mm'] == pytest.approx(1000 * np.sqrt(2) * .12)
++    early = coupled.material_point_sweep(thing, wrist, [1, 45])
++    assert early['max_displacement_mm'] == pytest.approx(0., abs=1e-10)
++    assert out['peak_speed_rows'][0] >= 45
++    thing, wrist = rotation(angles=np.linspace(0., 360., 361))
++    out = coupled.material_point_sweep(thing, wrist, [1, 360])
++    np.testing.assert_allclose(out['entry_in_wrist_m'], out['exit_in_wrist_m'], atol=1e-15)
++    assert out['max_displacement_mm'] == pytest.approx(240.)
++    assert out['max_displacement_row'] == 180
++    assert out['path_length_mm'] > 750.
++
++
++def test_noncommuting_world_transform_and_quaternion_signs_preserve_geometry():
++    thing, wrist = rotation(pivot=[.025, -.017, .009])
++    baseline = coupled.material_point_sweep(thing, wrist, [7, 85])
++    transform_q = quat([1., -2., 3.], 67.)[0]
++    moved = []
++    for poses in (thing, wrist):
++        copy = np.c_[[.9, -.3, .8] + coupled._rotate(transform_q, poses[:, :3]),
++                     coupled._mul(transform_q, poses[:, 3:])]
++        copy[::2, 3:] *= -3.  # independent sign and non-unit quaternion representation
++        moved.append(copy)
++    out = coupled.material_point_sweep(*moved, [7, 85])
++    assert out['valid']
++    for name in ('point_own_m', 'entry_in_wrist_m', 'exit_in_wrist_m',
++                 'max_displacement_mm', 'path_length_mm', 'peak_speed_mm_s'):
++        np.testing.assert_allclose(out[name], baseline[name], atol=1e-9, rtol=1e-10)
++    assert out['max_displacement_row'] == baseline['max_displacement_row']
++
++
++def test_explicit_material_point_is_retained():
++    thing, wrist = rotation()
++    out = coupled.material_point_sweep(thing, wrist, [1, 90], point_own=[.05, 0., .02])
++    assert out['valid']
++    assert out['point_source'] == 'explicit_object_local_material_point'
++    assert out['point_own_m'] == [.05, 0., .02]
++    assert out['max_displacement_mm'] == pytest.approx(50 * np.sqrt(2))
++
++
++def test_zero_proxy_sweep_does_not_rule_out_relative_rotation():
++    thing, wrist = rotation(pivot=[.12, 0., .03])
++    proxy = coupled.material_point_sweep(thing, wrist, [1, 90])
++    other = coupled.material_point_sweep(thing, wrist, [1, 90], point_own=[0., 0., .03])
++    assert proxy['valid'] and other['valid']
++    assert proxy['max_displacement_mm'] == pytest.approx(0., abs=1e-10)
++    assert coupled.demands(thing, wrist, [0., 0., 1.])['in_hand_turn_deg'] == pytest.approx(90.)
++    assert other['max_displacement_mm'] == pytest.approx(120 * np.sqrt(2))
++
++
++@pytest.mark.parametrize('change', [
++    {'turn_rows': [0, 90]}, {'turn_rows': [-1, 90]}, {'turn_rows': [1, 91]},
++    {'turn_rows': [2, 1]}, {'turn_rows': [True, 90]}, {'turn_rows': [1.5, 90]},
++    {'turn_rows': [1]}, {'turn_rows': None}, {'turn_rows': np.array(1)},
++    {'dt': 0}, {'dt': -1}, {'dt': float('nan')}, {'dt': True}, {'dt': '0.02'},
++    {'point_own': [0, 0]}, {'point_own': [0, np.inf, 0]},
++])
++def test_bad_parameters_are_unknown_with_null_measurements(change):
++    thing, wrist = rotation()
++    kwargs = dict(turn_rows=[1, 90], dt=.02)
++    kwargs.update(change)
++    out = coupled.material_point_sweep(thing, wrist, **kwargs)
++    assert not out['valid']
++    assert out['unknown_reason']
++    for name in ('point_own_m', 'max_displacement_mm', 'path_length_mm', 'peak_speed_mm_s'):
++        assert out[name] is None
++
++
++@pytest.mark.parametrize('bad', ['shape', 'length', 'scalar', 'nan', 'zero_quaternion', 'overflow'])
++def test_bad_pose_geometry_is_unknown(bad):
++    thing, wrist = rotation()
++    if bad == 'shape': wrist = wrist[:, :6]
++    elif bad == 'length': wrist = wrist[:-1]
++    elif bad == 'scalar': thing = np.array(1.)
++    elif bad == 'nan': thing[20, 0] = np.nan
++    elif bad == 'zero_quaternion': wrist[0, 3:] = 0.
++    elif bad == 'overflow': thing[20, :3] = 1e308
++    out = coupled.material_point_sweep(thing, wrist, [1, 90])
++    assert not out['valid']
++    assert out['unknown_reason']
++    assert out['max_displacement_mm'] is None
++    assert out['path_length_mm'] is None
++    assert out['peak_speed_mm_s'] is None
+--- a/s2/outputs/harness_round/s0skill/tracknet/search/tn.py
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/tn.py
+@@ -200,6 +200,16 @@
+     return _M["SCT"]
+ 
+ 
++def _coupled_mod():
++    """Pure material-point geometry, loaded only for a declared turn."""
++    if "COUPLED" not in _M:
++        if str(TN / "motion") not in sys.path:
++            sys.path.insert(0, str(TN / "motion"))
++        import coupled
++        _M["COUPLED"] = coupled
++    return _M["COUPLED"]
++
++
+ def _stretch_mod():
+     """tracknet/stretch/stretch.py (stretch_rows: the recorded rows of a trajectory slowed)"""
+     if "ST" not in _M:
+@@ -534,6 +544,7 @@
+             "keypoints_not_met": [{k: x[k] for k in ("keypoint", "nearest_mm")} for x in (score.get("keypoints") or []) if not x["met"]] or None,
+             "job_is_the_action": True if (score.get("place") or {}).get("set_down_wanted") is False else None,
+             "actions": [{k: a.get(k) for k in ("kind", "at", "rows", "thing_peak_speed_m_s", "thing_peak_acc_m_s2", "thing_peak_turn_rate_deg_s")} for a in (score.get("actions") or [])] or None,
++            "turn_material_point_sweep": copy.deepcopy((score.get("turn_in_hand") or {}).get("material_point_sweep")),
+             "grasp": (score.get("grasp") or {}).get("id") or "%s @ %s deg" % (str((score.get("grasp") or {}).get("recording")).split("/")[-1][:40], (score.get("grasp") or {}).get("psi_deg")),
+             "wrist_offset_mm": ({k[:-2]: round(1000.0 * float(v), 1) for k, v in ((score.get("grasp") or {}).get("wrist_offset") or {}).items()
+                                  if k in ("along_m", "side_m") and v} or None),
+@@ -1814,6 +1825,15 @@
+                 SCT = _turn_mod()
+                 add_b = int(Kb["T"]) - int(len(ref_b["thing"]))
+                 tr_["bench_rows"] = [int(tr_["flat_copy_rows"][0]) + add_b, int(tr_["flat_copy_rows"][1]) + add_b]      # its rows in bench.npz as it is saved and rehearsed
++                sweep = _coupled_mod().material_point_sweep
++                explicit_pivot = (tr_.get("paired") or {}).get("pivot_own")
++                tr_["material_point_sweep"] = {
++                    "scene": sweep(S["thing"], S["wrist"], tr_["rows"], dt=float(sk.DT)),
++                    "bench": sweep(R["thing"], R["wrist"], tr_["bench_rows"], dt=float(sk.DT)),
++                    "effective_pivot_own_m": _js(mid_b if explicit_pivot is None else explicit_pivot),
++                    "pivot_source": "mesh_middle_default" if explicit_pivot is None else "explicit_pivot_own",
++                    "is": "dense reference geometry of an entry S0 wrist-origin proxy, not a measured contact centroid or a success prediction; native rehearsal remains required",
++                }
+                 paired = tr_ if tr_.get("paired") is not None else None
+                 ok_s, mm_s, deg_s, row_s, w_s = SCT.wrist_rule(S["thing"], S["wrist"], Ks["rel_p"], Ks["rel_q"], Ks["carry"], tr_["rows"], tr_["degrees"], tr_["axis_thing"], sk, RIGID_MM, RIGID_DEG,
+                                                             paired=paired, reference=S, mid_b=mid_b)
+@@ -2300,6 +2320,17 @@
+                             "try": ["the rehearsal MEASURES the turn (its share of the asked angle about the asked axis, the hold) and drops a bundle that does not deliver it: "
+                                     "send three bundles of DIFFERENT recordings", "the recordings differ much in which axis they can turn the thing about: score every recording"]})
+             res["untested"] = True
++        sweep = (res.get("turn_in_hand") or {}).get("material_point_sweep")
++        if sweep is not None:
++            parts = []
++            for form in ("scene", "bench"):
++                item = sweep[form]
++                parts.append(("%s max %.1f mm at row %d, path %.1f mm, peak %.1f mm/s" %
++                              (form, item["max_displacement_mm"], item["max_displacement_row"], item["path_length_mm"], item["peak_speed_mm_s"]))
++                             if item["valid"] else "%s unknown (%s)" % (form, item["unknown_reason"]))
++            reasons.append({"about": "geometry", "kind": "turn_material_point_sweep",
++                            "says": "Entry S0 wrist-origin proxy in wrist coordinates: " + "; ".join(parts)
++                                    + ". This is not a measured contact centroid or a success prediction; native rehearsal remains required."})
+         gts = float((res.get("rows") or {}).get("grasp_time_scale") or 1.0)
+         if gts > 1.0 and isinstance(res.get("model"), dict) and res.get("F") is not None:
+             seen = (self._trained or {}).get("slowed_grasp_rows") if isinstance(self._trained, dict) else None
+--- a/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md
+@@ -209,6 +209,18 @@
+ - `score["actions"]`: the rows, the thing's peak speed, acceleration and turn rate, `arrives_with_m_s`, `reaches_mm_from_to`,
+   `outside_the_probed_range`. `untested` is ALWAYS true with an action: the model never saw one (its data stops at 0.5 m/s and 4 m/s2; a
+   strike arriving with 0.4 m/s asks 19 m/s2, a shake of 20 mm at 2.5 Hz 6 m/s2). F is a guess there; the rehearsal decides.
++- `score["turn_in_hand"]["material_point_sweep"]` reports dense reference geometry for each declared turn,
++  separately for final `scene` and `bench` rows. The point is the **S0 wrist origin on the preceding row**,
++  mapped into the mesh object's frame and then held fixed there (`point_own_m`, `point_source`). It is a proxy,
++  not a measured contact centroid, and may lie outside the object. `rows` includes that preceding entry row
++  through the inclusive final turn row, after frame conversion and grasp stretching. In S0 wrist coordinates,
++  `max_displacement_mm` is distance from entry, `path_length_mm` sums adjacent-row chords, and `peak_speed_mm_s`
++  is the largest chord divided by row time; the associated row(s), entry/exit positions, frame and units are retained.
++  `effective_pivot_own_m` records the explicit pivot or default mesh middle; it does not change the pivot.
++  Invalid geometry has `valid: false`, `unknown_reason` and null measurements. The same diagnostic appears in
++  `tn.brief(score)["turn_material_point_sweep"]`, a geometry reason, and the saved bundle's scores.
++  Zero sweep at this single proxy point can coexist with a large relative rotation; it does not certify feasibility.
++  There is no sweep refusal threshold or success prediction: C/I, ordering and native rehearsal requirements remain unchanged.
+ - `place.set_down: false` = the job is the action, where the thing is put down afterwards does not matter. Then the order is C x I x P_hold,
+   the rehearsal counts the runs HELD THROUGH THE LAST ACTION ROW, and the place is not what the candidate is judged by. The transport
+   still ends by putting the thing down at the last keypoint: choose a spot where it can rest (flat, on free table).
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_turn_material_sweep.py
+@@ -0,0 +1,215 @@
++"""Final-row score/brief/save regressions using synthetic production turn construction.
++
++Only the named generic paired fixture is reused. No task artifacts, scene, native
++job, checkpoint or learned predictor is read or run.
++"""
++import copy
++from contextlib import ExitStack, contextmanager
++import importlib.util
++import json
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++import pytest
++
++sys.dont_write_bytecode = True
++ROOT = Path(__file__).resolve().parents[2]
++LIVE = Path('/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet')
++for folder in ('runner', 'motion', 'place'):
++    sys.path.insert(0, str(LIVE / folder))
++
++
++def load(name, path):
++    spec = importlib.util.spec_from_file_location(name, path)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++coupled = load('integration_sweep_coupled', ROOT / 'motion/coupled.py')
++tn = load('integration_sweep_tn', ROOT / 'search/tn.py')
++paired = load('sweep_paired_fixture', LIVE / 'motion/test_paired_turn.py')
++OB, PG, sk = paired.OB, paired.PG, paired.sk
++tn.TN = LIVE  # Unmodified generic builder dependencies remain in their installation.
++tn._M.update(OB=OB, PG=PG, sk=sk, SCT=paired.SCT, COUPLED=coupled)
++BIND_POSITION = np.array([.19, -.11, .08])
++BIND_QUATERNION = paired.quat([2., -1., 3.], 47.)
++
++# Absolute numerical tolerances for this sub-metre float32 serialization fixture.
++# These are rounding allowances in regression tests, not feasibility thresholds.
++SERIALIZED_ATOL = {'point_own_m': 2e-7, 'entry_in_wrist_m': 2e-7, 'exit_in_wrist_m': 2e-7,
++                   'max_displacement_mm': 5e-4, 'path_length_mm': .02, 'peak_speed_mm_s': .02}
++
++
++@contextmanager
++def score_fixture(folder, **motion):
++    ref, middle, K, call = paired.fixture(**motion)
++    names = list(sk.PHASES)
++    ref['phase'][:20] = names.index('approach_clip')
++    ref['phase'][380:] = next(i for i, name in enumerate(names)
++                              if name not in ('approach_clip', 'contact', 'clip_lift', 'loaded_curve'))
++    ref.update(inputs={'frames': {'f_hold': 20}}, anchor=np.array([.04, -.03, .02]), clip_path='synthetic_recording')
++    mesh = dict(asset='synthetic/cube', pose=[0., 0., 0., 1., 0., 0., 0.])
++    call.update(skill='transport', thing={'number': 1, 'mesh': mesh})
++    plan = {'calls': [call]}
++    context = object.__new__(tn.Context)
++    context.tick_budget = None
++    context.perception_selection, context.look_dir, context.task = {}, folder, 'synthetic_sweep'
++    context.base, context.seed, context._trained = [], [], None
++    context._build = lambda *args: copy.deepcopy(ref)
++    context._place = lambda *args: ({'support_z': 0.}, {'kind': 'set down'})
++    context._resolve_grasp = lambda *args: ('synthetic/cube/clip', 0., {'from': 'synthetic', 'id': 'g01'})
++    context._card = lambda *args: None
++    context._arm = lambda *args: {'I': 1., 'I_track': 1., 'reasons': [], 'start': {'rank': 0, 'joints_at_row_0': []}}
++    context._clear = lambda *args: {'C': None, 'asked': False, 'why': 'synthetic test has no scene'}
++    context._flange = lambda clear, *args: clear
++    context.model = lambda: (None, {'runtime_identity': 'synthetic_unqualified', 'reason': 'no model in CPU test'})
++    recording = dict(clip_id='synthetic/cube/clip', bench_name='synthetic/cube/clip', supplier='synthetic',
++                     path='synthetic_recording', asset='synthetic/cube', frames=400,
++                     cq=np.arange(400)[:, None] * .001 + np.linspace(-2.5, 2.5, 20)[None, :],
++                     hi=np.ones(400, bool))
++    vertices = np.array([middle - .02, middle + .02])
++    finals = []
++    original_refs = context._refs
++
++    def references(*args):
++        result = original_refs(*args)
++        finals.append(copy.deepcopy(result))
++        return result
++
++    def bind_transform(path, anchor, psi):
++        assert path == recording['path']
++        np.testing.assert_array_equal(anchor, ref['anchor'])
++        assert psi == ref['psi_rad']
++        return BIND_POSITION.copy(), BIND_QUATERNION.copy()
++
++    with ExitStack() as stack:
++        for obj, name, kwargs in [
++            (OB, 'unique_vertices', {'return_value': vertices}),
++            (PG, '_hull', {'return_value': vertices}),
++            (OB, 'offline_look', {'return_value': {'center': K[0]}}),
++            (OB, 'recording', {'return_value': recording}),
++            (OB, 'helpers', {'return_value': (SimpleNamespace(bind_transform=bind_transform), None)}),
++            (OB, 'asset_dir', {'return_value': folder / 'synthetic/group/cube'}),
++            (paired.MG, 'joint_ranges', {'side_effect': AssertionError('native lookup is forbidden')}),
++            (tn, '_surface', {'side_effect': KeyError('synthetic surface unavailable')}),
++            (tn.PC, 'require_selection', {}),
++            (context, '_refs', {'side_effect': references}),
++        ]:
++            stack.enter_context(patch.object(obj, name, **kwargs))
++        stack.enter_context(patch.dict(sys.modules, {
++            'rehearsal_provenance': SimpleNamespace(capture_bundle=lambda *a, **kw: {'synthetic': True}),
++        }))
++        yield context, plan, middle, finals
++
++
++@pytest.mark.parametrize('motion', [{}, {'wrist': 'still', 'pivot_own': [.026, -.013, .021]},
++                                   {'wrist': 'ratchet', 'feed_per_turn_m': .008}])
++def test_production_score_uses_final_mesh_and_s0_wrist_rows_after_stretch(tmp_path, motion):
++    with score_fixture(tmp_path, **motion) as (context, plan, middle, finals):
++        normal = context._score_cpu(plan, {'middle': 'recorded'})
++        assert normal['ok'], normal
++        score = context._score_cpu(plan, {'middle': 'recorded', 'grasp_time_scale': 1.5})
++        assert score['ok'], score
++        turn = score['turn_in_hand']
++        sweep = turn['material_point_sweep']
++        assert turn['rows'] == [x + 10 for x in normal['turn_in_hand']['rows']]
++        assert turn['bench_rows'] == [x + 10 for x in turn['flat_copy_rows']]
++        # Real to_reference(world='clip') inverts the synthetic noncommuting bind
++        # transform for BOTH pose streams; the scene remains in plan world.
++        scene, bench = finals[-1]
++        assert scene['world'] == 'plan' and bench['world'] == 'clip'
++        for field in ('thing', 'wrist'):
++            assert not np.allclose(scene[field], bench[field])
++            expected_clip = np.c_[sk.qrot(sk.qconj(BIND_QUATERNION), scene[field][:, :3] - BIND_POSITION),
++                                  sk.qnorm(sk.qmul(sk.qconj(BIND_QUATERNION), scene[field][:, 3:]))]
++            np.testing.assert_allclose(bench[field], expected_clip, atol=1e-12, rtol=0.)
++        for form, rows, final in zip(('scene', 'bench'), (turn['rows'], turn['bench_rows']), finals[-1]):
++            expected = coupled.material_point_sweep(final['thing'], final['wrist'], rows, dt=sk.DT)
++            assert sweep[form] == expected
++            assert expected['valid']
++            assert expected['rows'] == [rows[0] - 1, rows[1]]
++            assert expected['samples'] == rows[1] - rows[0] + 2
++            entry = rows[0] - 1
++            expected_point = sk.qrot(sk.qconj(sk.qnorm(final['thing'][entry, 3:])),
++                                    final['wrist'][entry, :3] - final['thing'][entry, :3])
++            np.testing.assert_allclose(expected['point_own_m'], expected_point, atol=1e-12)
++            # Nonzero mesh X and S0-wrist/palm offset are present in the real conversion fixture.
++            assert np.linalg.norm(expected_point) > .01
++        for field in ('point_own_m', 'max_displacement_mm', 'path_length_mm', 'peak_speed_mm_s'):
++            np.testing.assert_allclose(sweep['scene'][field], sweep['bench'][field], atol=2e-5)
++        explicit = motion.get('pivot_own')
++        np.testing.assert_allclose(sweep['effective_pivot_own_m'], middle if explicit is None else explicit)
++        assert sweep['pivot_source'] == ('mesh_middle_default' if explicit is None else 'explicit_pivot_own')
++
++
++def test_saved_bundle_brief_and_reason_keep_dense_diagnostic_and_unknown_f(tmp_path):
++    with score_fixture(tmp_path, wrist='ratchet', pivot_own=[.026, -.013, .021], feed_per_turn_m=-.008) as (context, plan, middle, finals):
++        raw = context._score_cpu(plan, {'middle': 'recorded', 'grasp_time_scale': 1.5})
++        assert raw['ok'], raw
++        score = context._finish(raw)
++        assert score['F'] is None and score['E'] is None
++        assert score['requires_rehearsal'] is True and score['untested'] is True
++        assert score['order'] == 1.
++        sweep = score['turn_in_hand']['material_point_sweep']
++        brief = tn.brief(score)
++        assert brief['turn_material_point_sweep'] == sweep
++        brief['turn_material_point_sweep']['scene']['valid'] = False
++        assert sweep['scene']['valid']  # Logging cannot mutate the score.
++        reason = next(r for r in score['reasons'] if r['kind'] == 'turn_material_point_sweep')
++        assert reason['about'] == 'geometry'
++        assert 'not a measured contact centroid' in reason['says']
++        assert 'native rehearsal remains required' in reason['says']
++        bundle = Path(context.save(plan, score, tmp_path / 'bundle'))
++        stored = json.loads((bundle / 'bundle.json').read_text())
++        assert stored['scores']['turn_in_hand']['material_point_sweep'] == sweep
++        assert stored['rows']['turn_in_hand']['material_point_sweep'] == sweep
++        for form, bounds in [('scene', 'rows'), ('bench', 'bench_rows')]:
++            with np.load(bundle / f'{form}.npz', allow_pickle=False) as data:
++                expected_dtype = np.float32 if form == 'bench' else np.float64
++                for field in ('thing', 'wrist', 'fingers'):
++                    assert data[field].dtype == expected_dtype
++                recomputed = coupled.material_point_sweep(data['thing'], data['wrist'], score['turn_in_hand'][bounds], dt=sk.DT)
++            if form == 'scene':
++                assert recomputed == sweep[form]
++            else:
++                for field, atol in SERIALIZED_ATOL.items():
++                    np.testing.assert_allclose(recomputed[field], sweep[form][field], atol=atol, rtol=0., err_msg=field)
++                for field in ('schema', 'valid', 'unknown_reason', 'point_source', 'point_is', 'point_frame', 'frame',
++                              'turn_rows', 'rows', 'entry_row', 'exit_row', 'samples', 'dt_s', 'duration_s', 'units'):
++                    assert recomputed[field] == sweep[form][field]
++                # Quantization can choose a different member of a plateau or tied
++                # cycle maximum. Each report still points inside the same window.
++                for diagnostic in (recomputed, sweep[form]):
++                    a, b = diagnostic['rows']
++                    assert a <= diagnostic['max_displacement_row'] <= b
++                    u, v = diagnostic['peak_speed_rows']
++                    assert a <= u < v <= b and v == u + 1
++
++
++def test_geometry_failure_stays_unknown_in_score_reason_and_brief(tmp_path):
++    helper = coupled.material_point_sweep
++
++    def invalid_geometry(thing, wrist, rows, dt):
++        damaged = wrist.copy()
++        damaged[rows[0], 3:] = 0.
++        return helper(thing, damaged, rows, dt=dt)
++
++    with score_fixture(tmp_path) as (context, plan, middle, finals), \
++         patch.object(coupled, 'material_point_sweep', side_effect=invalid_geometry):
++        raw = context._score_cpu(plan, {'middle': 'recorded'})
++        assert raw['ok'], raw
++        score = context._finish(raw)
++    for diagnostic in (score['turn_in_hand']['material_point_sweep'], tn.brief(score)['turn_material_point_sweep']):
++        for form in ('scene', 'bench'):
++            assert diagnostic[form]['valid'] is False
++            assert 'nonzero' in diagnostic[form]['unknown_reason']
++            assert diagnostic[form]['max_displacement_mm'] is None
++            assert diagnostic[form]['path_length_mm'] is None
++            assert diagnostic[form]['peak_speed_mm_s'] is None
++    assert any('scene unknown' in r['says'] and 'bench unknown' in r['says'] for r in score['reasons'])
++    assert score['requires_rehearsal'] is True
++    assert score['F'] is None and score['order'] == 1.
