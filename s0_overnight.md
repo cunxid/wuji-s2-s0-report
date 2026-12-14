@@ -1,3 +1,23 @@
+# Synthetic export fidelity · scoped pass
+
+The amended synthetic export-fidelity fixture passed: 1,890 native geometry parity queries, 240 ticks with four substeps each, and all 481 paired-state checks. Direct observer before/after checks retained full arrays; the invariance checks completed and overhead was measured in synthetic stationary domains. This run recorded zero unused-tail difference events.
+
+The paired sparse comparison excludes only validated unused allocation tails; the earlier failures and tail diagnostic remain unchanged. Native analytic accuracy remains a separate failed diagnostic: six errors in 1,578 comparisons, up to 0.291 mm. Only recorded tick boundaries are observed; transient/substep geometry changes and exhaustive native-memory equality are not covered. There is no full Server, policy, real-scene or deadline qualification, no observer activation and no task certificate.
+
+[Scoped public readout](s0_overnight_assets/link64_20261214/synthetic_fidelity_amended/public_readout.json).
+
+# Latest completed measurements · 2026-12-14T17:07:30.481491+00:00
+
+Shape-sorter v6 p13 completed once in the standard harness: counted, audited judged FAIL. Its search scored 51 candidates; one rehearsal job measured 15 copies across three bundles. All 15 copies failed full-reference tracking; 10/15 held through let-go. The declared turn was delivered in 5/5, 5/5 and 0/5 copies. Selected bundle 2 ran in one task scene for 1,210 ticks. Public runner feedback reports a -58° turn relative to the palm against -60° requested, with continuous contact at sampled ticks and wrist displacement rounded to 0.0 mm during the turn.
+
+The selected release form was reverse, so this run did not exercise the new sink-release behavior. The wrist began leaving one row after release; the last finger left 22 rows after release. The departing hand pulled the object upward another 125.7 mm, and its own middle ended 4,712.5 mm beside the final keypoint. Runner solid=true means no penetration was flagged by that measure; it is not an exhaustive clearance or physical certificate. The public turn values are rounded and contact is sampled-tick evidence. No independent task certificate or task solution is claimed.
+
+[Standard pass page](search_harness/t17_shape_sorter_p13.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p13/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t17_p13/feedback.md).
+
+**67 completed harness attempts, 10 task-scene episodes, 0 certified current-version solutions; 14 completed attempts on the current checkpoint.**
+
+Earlier snapshots remain below.
+
 # Atomic pickup follow-up · physical retention failed
 
 A separate post-run public pose/contact readout shows physical retention failed in this atomic pickup: the object rose 29.783 mm, then descended 29.395 mm during the final 50-row internal rest while the palm moved at most 0.043 mm. The last object-hand contact was at row 290; object-table contact was recorded at rows 292–309. The original API result remains held unknown and unverified. No later carry ran, no new physics was executed, and this does not isolate a cause or certify a general skill.

@@ -1,0 +1,195 @@
+{
+  "utc": "2026-12-14T17:07:06.917632+00:00",
+  "status": "synthetic_export_fidelity_pass",
+  "source": "/home/jimmy/workspace/wuji-rl-gmt/s0/verification/link64-public-geometry-sparse-amended-20261214/native_output/results.json",
+  "source_sha256": "320e5bfc642032527d25d24aa948b7e897322ff96c2cc5da473e67a892d048cf",
+  "fixture_sha256": "ca6488b75c8b2f6616727c23a0eef874bfd002215d7f51c04aab3f72f320cf84",
+  "geometry": {
+    "status": "pass",
+    "query_count": 1890,
+    "max_native_distance_error_m": 3.903127820947816e-16,
+    "max_mesh_world_point_error_m": 6.591873214910273e-10,
+    "max_reference_frame_error": 2.886579864025407e-15,
+    "authored_primitive_conventions": {
+      "checked": [
+        "world_box",
+        "fixed_plane",
+        "fixed_sphere",
+        "fixed_capsule",
+        "fixed_ellipsoid",
+        "fixed_cylinder",
+        "fixed_box",
+        "pair_only",
+        "type_only",
+        "affinity_only",
+        "nested_box"
+      ],
+      "oracle": "authored synthetic XML, independent of compiled/exported fields",
+      "size_conventions": {
+        "box": "X/Y/Z half-extents",
+        "capsule": "radius and cylinder half-length along local Z",
+        "cylinder": "radius and half-length along local Z",
+        "ellipsoid": "X/Y/Z radii",
+        "plane": "rendering X/Y half-sizes and grid spacing; infinite +Z-facing collision plane",
+        "sphere": "radius"
+      },
+      "status": "pass"
+    }
+  },
+  "rollout": {
+    "status": "pass",
+    "ticks": 240,
+    "substeps_per_tick": 4,
+    "contact_ticks": 228,
+    "active_island_ticks": 228,
+    "native_time_equal": true,
+    "capture_sample_finish_preserve_compared_fields": true,
+    "copied_status": "complete",
+    "scope": "Synthetic paired rollout plus direct helper calls; no full Server or policy qualification."
+  },
+  "paired_sparse": {
+    "active_layout_comparisons": 228,
+    "buffers": [
+      "iM_colind",
+      "iM",
+      "iLD"
+    ],
+    "comparisons_passed": 481,
+    "comparisons_started": 481,
+    "coverage_complete": true,
+    "equality": "exact element equality with equal_nan=True; no numeric tolerance",
+    "expected_comparisons": 481,
+    "scope": "paired rollout data only; direct observer before/after retains full arrays",
+    "status": "pass"
+  },
+  "paired_tail_difference_events": 0,
+  "native_analytic_accuracy": {
+    "controls_export_fidelity_status": false,
+    "coverage_complete": true,
+    "max_error_m": 0.00029090909090907953,
+    "samples": 1578,
+    "status": "fail",
+    "tolerance_m": 2e-06
+  },
+  "native_analytic_failure_count": 6,
+  "invariance": {
+    "between_samples_mutation": "undetected as documented; boundary status complete, substeps_checked false",
+    "first_changed_tick": 1,
+    "flex_and_plugin_rejection": "Covered only by existing numeric unit tests, not native plugin/flex fixtures.",
+    "native_heightfield": "unsupported; binding incomplete",
+    "plugin_field": "API checked; no plugin loaded",
+    "sampled_mutation_then_reversion": "incomplete",
+    "status": "pass"
+  },
+  "overhead": {
+    "alternating_baseline_order": true,
+    "clock": "perf_counter_ns",
+    "domains": [
+      {
+        "body_count": 35,
+        "existing_recorder_refresh": {
+          "max": 10.637,
+          "mean": 1.3616050000000002,
+          "median": 1.3205,
+          "min": 0.967,
+          "p95": 1.6624999999999996,
+          "samples": 200,
+          "unit": "microseconds"
+        },
+        "exported_mesh_vertices": 256,
+        "fixed_geoms": 32,
+        "mesh_geoms": 8,
+        "paired_total_minus_baseline": {
+          "max": 559.413,
+          "mean": 541.1519999999999,
+          "median": 544.0165,
+          "min": 512.608,
+          "p95": 550.7321499999999,
+          "samples": 200,
+          "unit": "microseconds"
+        },
+        "refresh_plus_sample": {
+          "max": 563.261,
+          "mean": 542.513605,
+          "median": 545.3165,
+          "min": 513.605,
+          "p95": 552.35255,
+          "samples": 200,
+          "unit": "microseconds"
+        },
+        "sample_only": {
+          "max": 561.64,
+          "mean": 541.207545,
+          "median": 544.0765,
+          "min": 512.625,
+          "p95": 550.8199999999999,
+          "samples": 200,
+          "unit": "microseconds"
+        },
+        "startup_capture_microseconds": 1271.543
+      },
+      {
+        "body_count": 515,
+        "existing_recorder_refresh": {
+          "max": 17.763,
+          "mean": 10.830330000000002,
+          "median": 9.9865,
+          "min": 7.517,
+          "p95": 16.673199999999998,
+          "samples": 100,
+          "unit": "microseconds"
+        },
+        "exported_mesh_vertices": 4096,
+        "fixed_geoms": 512,
+        "mesh_geoms": 128,
+        "paired_total_minus_baseline": {
+          "max": 12704.347,
+          "mean": 9215.862819999998,
+          "median": 8966.861,
+          "min": 8556.731,
+          "p95": 12383.7446,
+          "samples": 100,
+          "unit": "microseconds"
+        },
+        "refresh_plus_sample": {
+          "max": 12721.623,
+          "mean": 9226.69315,
+          "median": 8980.122,
+          "min": 8564.248,
+          "p95": 12391.68055,
+          "samples": 100,
+          "unit": "microseconds"
+        },
+        "sample_only": {
+          "max": 12692.825,
+          "mean": 9215.60379,
+          "median": 8968.137999999999,
+          "min": 8556.081,
+          "p95": 12383.1494,
+          "samples": 100,
+          "unit": "microseconds"
+        },
+        "startup_capture_microseconds": 15582.337
+      }
+    ],
+    "gc_enabled": true,
+    "performance_pass_threshold": null,
+    "scope": "Synthetic stationary domains only; no native stepping timed, no claim about real scene distribution or deadlines.",
+    "status": "measured",
+    "warmup_ticks": 10
+  },
+  "active_observer": false,
+  "full_server_qualified": false,
+  "task_certificate": false,
+  "limits": [
+    "No task scenes, active sources, frozen releases, current qualification declarations or F outcomes read.",
+    "A synthetic manifest binds exactly three staged source files; it is not a deployable release or full-release verification.",
+    "Only recorded tick boundaries are observed; transient and substep geometry changes are not covered.",
+    "Native distance comparison is sampled sphere probes; it is not a proof over all shape pairs or arbitrary coordinates.",
+    "No full runtime, policy, wall-clock deadline, GPU or F qualification is implied.",
+    "Export fidelity does not certify native signed-distance analytic accuracy; its unchanged 2 um diagnostic is separate and can fail.",
+    "Earlier qualification failures remain failures; this is a separately scoped synthetic question.",
+    "Paired rollout equality excludes only validated unused allocation tails of iM_colind/iM/iLD, retaining differences as diagnostics. Direct observer checks still compare their full arrays.",
+    "maxuse_threadstack cached Python values are compared; its native allocation counter is not observed. No exhaustive native-memory equality is claimed."
+  ]
+}
