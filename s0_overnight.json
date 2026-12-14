@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T08:02:33.017925+00:00",
+  "updated_utc": "2026-12-14T08:19:29.067605+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -24,7 +24,7 @@
     }
   },
   "active_predictor": null,
-  "predictor_status": "m7 trained and calibrated on current identity; static prequalification proves it cannot meet the unchanged rejection-decision gate. Inactive, F unknown;165 qualification references remain unmeasured.",
+  "predictor_status": "m8 completed one five-seed fit and is sealed, unqualified and inactive. Static bounds no longer prove rejection impossible; in-sample calibration remains weak. All 165 qualification references untouched; active F unknown.",
   "checks": [
     {
       "scope": "model identity, grouped split and qualification plus predictor admission",
@@ -638,24 +638,24 @@
     "The 7.994 mm bare-coverage gap is a zero-step point witness, not a rollout collision bound.",
     "Native scripted evidence covers one nominal empty-hand episode and one cube push; no general reliability or contact-force envelope.",
     "Slide, press, scripted grasp, loaded hold/carry and supported placement are not qualified by these two episodes.",
-    "No new F fit or qualified current predictor yet; grouped split and admission software are not a fitted predictor.",
     "The 12/16 and 3/4 results are nominal full-reference tracking outcomes, not independent grasp, stable placement, in-hand rotation or task certificates.",
     "Initialized controls have no preceding acquisition and are excluded from the ground-start F cohort.",
     "All acquisition carry references preserve object-in-wrist pose; no in-hand acquisition success is claimed.",
-    "No complete current-checkpoint Daily50 solution claimed."
+    "No complete current-checkpoint Daily50 solution claimed.",
+    "Current F candidates remain inactive until the unchanged independent qualification gate passes; B07 nominal tracking labels do not certify task success or a delivered turn."
   ],
   "previous_publication": {
-    "commit": "f25edb8241c8308a9343b1e884f187e56ffd9d48",
-    "deployment_id": 49238484837,
+    "commit": "fc9c6b19f8e073ada89e38ea2c6672a46ce9bbef",
+    "deployment_id": 49240632464,
     "live_verified": true,
-    "files_verified": 15
+    "files_verified": 47
   },
   "implementation": {
     "grouped_split": "installed; mesh, source and sweep families stay isolated across declared partitions",
     "cohort_readiness_and_qualification": "installed; the pilot is not sufficient to fit or promote F",
     "full_window_contact_gate": "installed; endpoint contact cannot erase an earlier sampled-window contact loss",
     "pickup_status": "unknown F is UNVALIDATED and needs real rehearsal; known collision/arm refusals still apply",
-    "new_F_fit": false,
+    "new_F_fit": true,
     "new_F_promoted": false,
     "perception_refresh_fixes": "configured routing, dense-provider compatibility, look failure propagation and explicit dry-world runtime release are fixed",
     "historical_contract": "r14 and r15_link64 segment/perception files verified byte-identical; historical profile contract preserved"
@@ -1552,7 +1552,7 @@
       "details": "search_harness/t01_hammer_nail_p16.html",
       "previous_readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
     },
-    "completed_current_checkpoint_task_attempts": 3,
+    "completed_current_checkpoint_task_attempts": 4,
     "t21_preflight": {
       "status": "SHUT",
       "task_version": 5,
@@ -1562,6 +1562,16 @@
       "task_motion": false,
       "receipt": "s0_overnight_assets/link64_20261214/t21_pickup_preflight.json",
       "cause": "covered-hand clearance refusal; shared approach/binder audit pending"
+    },
+    "t06_p13": {
+      "state": "NO_PLAN",
+      "audit_ok": true,
+      "native_work": false,
+      "scene_execution": false,
+      "cause": "shared paired-turn interface capped at 480 degrees; task requests 1080 degrees and 3 mm axial feed",
+      "task_feasibility": "unmeasured",
+      "page": "search_harness/t06_hinge_screw_p13.html",
+      "receipt": "s0_overnight_assets/link64_20261214/t06_p13_refusal.json"
     }
   },
   "current_release_checks": [
@@ -1718,6 +1728,21 @@
       "original_slide_effect_verified": null,
       "verified_contact_skills_added": 0,
       "policy_work": 0
+    },
+    "grasp_observation_diagnostic": {
+      "label": "r16_grasp_observe_pa04_01",
+      "ticks": 554,
+      "backend_qualified": true,
+      "policy_drove_ticks": 0,
+      "verified_skills": [],
+      "original_grasp_unchanged": true,
+      "held": "unknown",
+      "fresh_hand_points": 0,
+      "final_hand_visibility_pct": 0,
+      "original_place_visible_points": 318,
+      "hold_or_set_down_executed": false,
+      "readout": "s0_overnight_assets/link64_20261214/grasp_observation/readout.json",
+      "summary": "s0_overnight_assets/link64_20261214/grasp_observation/readout.md"
     }
   },
   "b05_continuous_readout": {
@@ -2548,5 +2573,76 @@
     "prior_roles_preserved": true,
     "readout": "s0_overnight_assets/link64_20261214/b07_preparation_review.md",
     "admission_review": "s0_overnight_assets/link64_20261214/b07_admission_review.json"
+  },
+  "b07_completed": {
+    "native_counts": {
+      "references": 58,
+      "groups": 2,
+      "successes": 57,
+      "failures": 1,
+      "unknown": 0
+    },
+    "development_counts": {
+      "fit": {
+        "references": 174,
+        "groups": 6,
+        "successes": 124,
+        "failures": 50
+      },
+      "stop": {
+        "references": 58,
+        "groups": 2,
+        "successes": 32,
+        "failures": 26
+      },
+      "calibration": {
+        "references": 75,
+        "groups": 3,
+        "successes": 52,
+        "failures": 23
+      },
+      "qualification": {
+        "references": 0,
+        "groups": 0,
+        "successes": 0,
+        "failures": 0
+      }
+    },
+    "frozen_sha256": "d390c516aa75b860b75db165d0090c64f0021a7c1e72cf8a16ed700d3ef54c45",
+    "qualification_unmeasured": 165,
+    "raw_references": 314,
+    "included": 307,
+    "explicit_provenance_exclusions": 7,
+    "prior_roles_and_original_raw_bytes_preserved": true,
+    "pre_turn_losses_added": 0,
+    "labels": "nominal ground-start tracking to end within 50 mm / 45 degrees; sticky failure",
+    "delivery_and_contact_are_separate_measurements": true,
+    "readout": "s0_overnight_assets/link64_20261214/b07/public_readout.json",
+    "summary": "s0_overnight_assets/link64_20261214/b07/READOUT.md",
+    "receipt": "s0_overnight_assets/link64_20261214/b07/COMPLETION_RECEIPT.json"
+  },
+  "b07_m8_sealed_candidate": {
+    "model_sha256": "6f2c8751e698c24c38cf789ae1ba7d1c2d3158749bebf853075e8cf9c6e85dfc",
+    "member_count": 5,
+    "active": false,
+    "qualified": false,
+    "qualification_used": false,
+    "development_references": 307,
+    "calibration_diagnostics_in_sample": {
+      "auroc": 0.64,
+      "accepted_accuracy_pct": 78.0,
+      "accepted_decisions": 41,
+      "rejected_accuracy_pct": 33.3,
+      "rejected_decisions": 6,
+      "max_bin_gap": 0.317
+    },
+    "conservative_map_range": [
+      0.21666666666666667,
+      1
+    ],
+    "range_obstruction_established": false,
+    "candidate_seal": "s0_overnight_assets/link64_20261214/m8/candidate_seal.json",
+    "readout": "s0_overnight_assets/link64_20261214/m8/SEALED_READOUT.md",
+    "checker_limitation": "first static check required equal outputs at duplicate knots; corrected static check preserves original knots; no model or threshold change"
   }
 }

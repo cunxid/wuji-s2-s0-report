@@ -1,0 +1,45 @@
+{
+  "approved_manifest_sha256": "588b7fb37efec719b91ab7de7fc04fdebffe4a6fd03a6c2cf8f18655226632aa",
+  "archive": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/attic/grasp_observation_before_20261214T080954Z",
+  "absolute_lock": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/.chain.lock",
+  "installed_files": [
+    {
+      "candidate": "/tmp/link64-grasp-observation/files/gap/link64_scripted_qualification/profile.json",
+      "target": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/profile.json",
+      "base": "/tmp/link64-grasp-observation/base/gap/link64_scripted_qualification/profile.json",
+      "base_sha256": "a54bd70bd6661eefb3ee9d836e3e414b096c62ef6dd7283574f7f0d4e219f7c5",
+      "candidate_sha256": "42e622ba54e7127c828d58157c7fe59c50c1ac3c475f13a33262f0125b85bdc7"
+    },
+    {
+      "candidate": "/tmp/link64-grasp-observation/files/gap/link64_scripted_qualification/qualify.py",
+      "target": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/qualify.py",
+      "base": "/tmp/link64-grasp-observation/base/gap/link64_scripted_qualification/qualify.py",
+      "base_sha256": "b955a346d29f62db081f1c1d5df67c62c4990d8b11e767cac7b7815b4035bfd9",
+      "candidate_sha256": "8f7997a0deb6ee66ee02e993c6355bde15158d58c07eb1982246a71aee24c9b3"
+    },
+    {
+      "candidate": "/tmp/link64-grasp-observation/files/runner/tests/test_scripted_visibility_recovery.py",
+      "target": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/tests/test_scripted_visibility_recovery.py",
+      "base": "/tmp/link64-grasp-observation/base/runner/tests/test_scripted_visibility_recovery.py",
+      "base_sha256": "21c273819ac2e870b71aa2656423b091f3d62a7f8967ee42683457ff5c165156",
+      "candidate_sha256": "a7baa589c93a83aee1dc395ebac23a695bcde29783243c0a76b2e91736454bbd"
+    }
+  ],
+  "tests_returncode": 0,
+  "test_command": [
+    "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+    "-c",
+    "import sys,json\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nimport s2.dexharness.cap.contracts as C\nprint('contracts='+str(Path(C.__file__).resolve()),flush=True)\nimport pytest\nstatus=pytest.main(['-q','-p','no:cacheprovider','--confcutdir='+str(Path(sys.argv[2]).parent),sys.argv[2]])\nnative=[n for n in sys.modules if n.split('.')[0] in ('mujoco','torch','handson_bridge','mujoco_warp')]\nprint('native_imports='+json.dumps(native),flush=True)\nraise SystemExit(status if not native else 99)\n",
+    "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/tests/test_scripted_visibility_recovery.py"
+  ],
+  "test_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "SCRIPTED_RECOVERY_ROOT": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet"
+  },
+  "native_run_started": false,
+  "timestamp_utc": "20261214T080954Z"
+}

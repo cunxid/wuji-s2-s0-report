@@ -1,3 +1,13 @@
+# Latest update · 2026-12-14T08:19:29.067605+00:00
+
+m8 completed one five-seed fit and remains sealed, inactive and unqualified. Its map range permits rejection scores, but calibration diagnostics remain weak (AUROC 0.64; rejection accuracy 33.3% over six decisions). No independent qualification was run.
+
+B07 completed once: 57/58 nominal tracking references passed. The 307-reference development set is fully accounted for; all 165 qualification references remain untouched. Delivery/contact metrics are separate from labels; no new task certificate is claimed. The long-cylinder ±90° requests delivered 86.8–93.9° at the endpoint; ±120° delivered 118.7–123.8°. The batch adds no pickup failures.
+
+t06 p13: The fresh planner returned NO_PLAN because the shared paired-turn interface allowed at most 480 degrees, while the public objective asks for 1,080 degrees and 3 mm axial feed. Standard p13 completed once; audit passed, with no search, S0 rehearsal or task-scene execution. This is a representation refusal, not evidence that S0 cannot perform the task. A general multi-turn fix is being validated.
+
+No-S0 grasp observation: 554 ticks, zero S0 work. The original location was visible, but current hand visibility was zero; held remains unknown. No hold or set-down ran.
+
 Current no-S0 observation recovery: the corrected strict rise (435 ticks) still hid the target; clear_view (489 ticks) recovered one fresh object. Original slide effect remains unknown, zero S0 work, no new verified contact skill. [Three-attempt readout](s0_overnight_assets/link64_20261214/scripted_recovery/SUMMARY.md) · [Camera observations](s0_overnight_assets/link64_20261214/scripted_recovery/observations.png).
 
 [Open p15’s four-stage 3D page and full recorded S0 video](daily50_run/t01_hammer_nail_p15/index.html). Candidate1/copy0; all15metrics retained. Actual hammer mesh and21covers. Failed rehearsal; no task-scene video.
