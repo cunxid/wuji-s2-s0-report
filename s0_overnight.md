@@ -1,3 +1,23 @@
+# Latest completed measurements · 2026-12-14T17:15:57.383715+00:00
+
+Shape-sorter v6 p14 completed once in the standard harness: counted, audited judged FAIL. Its search scored 47 candidates; one rehearsal job measured 15 copies across three bundles. All 15 copies failed full-reference tracking; 10/15 held through let-go. The declared turn was delivered in 5/5, 0/5 and 5/5 copies. Selected bundle 1 ran in one task scene for 1,419 ticks. Public runner feedback reports a -68° turn relative to the palm against -60° requested, with continuous contact at sampled ticks and wrist displacement rounded to 0.1 mm during the turn.
+
+The selected release form was sink. The last finger left 92 rows after release, while the wrist stayed still through 208 rows after release. The runner's legacy label taken_along_by_the_leaving_hand reports a 40.8 mm object rise before final finger separation (rows 742–749), but the wrist was still during that event. The helper does not establish continuous contact over the release interval, and these measurements do not establish that wrist departure caused the rise. The object's own middle ended 2,013.8 mm beside the final keypoint. A holding ring-finger tip penetrated the table by 4.0 mm, so the runner reports not solid. The public turn values are rounded and contact is sampled-tick evidence. The three-pass release-fix loop p12–p14 is exhausted without a certified task; a subsequent fresh task has not launched. No independent task certificate or task solution is claimed.
+
+[Standard pass page](search_harness/t17_shape_sorter_p14.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p14/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t17_p14/feedback.md) · [Release and turn observations](s0_overnight_assets/link64_20261214/t17_p14/release_turn_observations.json).
+
+**68 completed harness attempts, 11 task-scene episodes, 0 certified current-version solutions; 15 completed attempts on the current checkpoint.**
+
+## P12 actual recorded S0 motion — reconstructed display — counted FAIL
+
+This replay reconstructs the actual p12 scene record: 616 decoded frames at 25 fps and 1280 × 720, covering 24.6 seconds of source motion. Mapping checks covered all 1,231 recorded rows; maximum mapped visual residual was 0.00864 mm. The run remains counted FAIL, with no task certificate.
+
+Display meshes use separate convex hulls after snapping points to a 2.5 mm grid: 43 hand visual components, including 21 covers. Fixture bounds are wireframe only; hole/interior geometry and original camera scenery are omitted. The overview limits fine finger detail. Rendering added no physics steps or policy inference and establishes no new task success.
+
+[Video](s0_overnight_assets/link64_20261214/t17_p12_replay/scene_replay.mp4) · [Start/middle/end frames](s0_overnight_assets/link64_20261214/t17_p12_replay/contact_sheet.jpg) · [Reconstruction receipt](s0_overnight_assets/link64_20261214/t17_p12_replay/render_receipt.json) · [Media validation](s0_overnight_assets/link64_20261214/t17_p12_replay/media_validation.json) · [P12 standard pass](search_harness/t17_shape_sorter_p12.html).
+
+Earlier snapshots remain below.
+
 # Synthetic export fidelity · scoped pass
 
 The amended synthetic export-fidelity fixture passed: 1,890 native geometry parity queries, 240 ticks with four substeps each, and all 481 paired-state checks. Direct observer before/after checks retained full arrays; the invariance checks completed and overhead was measured in synthetic stationary domains. This run recorded zero unused-tail difference events.
