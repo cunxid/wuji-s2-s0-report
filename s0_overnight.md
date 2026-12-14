@@ -1,3 +1,33 @@
+## Hammer perception source review: provisional hypothesis
+
+The hammer-observation source review is a provisional hypothesis, not a confirmed cause. It found that the r16 stride-32 provider receipt matches the reviewed frozen source, the six numbered depth boxes are unchanged, segmentation masks cannot create standalone depth owners, and approved visible samples are above the height cutoff and outside the in-hand radius. Exact XY-component/furniture rejection, the actual session workspace and grown robot-depth mask, and the live segmentation service code/request provenance remain unresolved. The next proposed step is an exact public-observation capture and reproduction of the six boxes with the unchanged provider before any behavior edit. No active change, native call or service call occurred in this source review.
+
+[Public source readout](s0_overnight_assets/link64_20261214/t05_perception_path_review/public_readout.json).
+
+## Moving/bound observer draft: 74 software checks
+
+The moving/bound observer v2 draft passed 74 dependency-free or mocked software checks, with zero failures/errors and no forbidden imports; root verified 52 draft hashes. These checks did not execute native code, test a native lifecycle or measure policy behavior. Saved original native-snapshot replay was excluded and no archived native input was opened. This software-only receipt adds no geometry accuracy, runtime, task, policy or physical qualification; earlier native and analytic evidence retains its original scope.
+
+[Public source readout](s0_overnight_assets/link64_20261214/geometry_moving_bound_v2_pure/public_readout.json).
+
+# Paperweight p5 · counted audited FAIL
+
+Paperweight v3 p5 completed once and was counted/audited FAIL: 34 candidates, two bundles, twenty S0 bench copies and one 1,522-tick scene. Across the original and corrected rehearsals, all 20 copies tracked the full reference, held through let-go and delivered the declared 90° turn, with contact continuous at sampled turn ticks. The selected bundle 1 corrected copy had 5/5 tracking and hold outcomes, but the scene lost hold at row 171 during contact and delivered 0° of the declared 90° turn relative to the palm.
+
+These tracking totals do not mean all bench candidates were physically admitted. Bundle 2 was refused for holding through the support: a holding finger was more than 2 mm below the infinite rehearsal ground plane in 5/5 original and 5/5 corrected copies. Median deepest values were 2.6 mm and 2.5 mm respectively. That support-admission evidence is distinct from finite-scene feasibility and from the selected bundle 1 result.
+
+In the scene, hold was absent at the end of the declared turn and full-window contact was not established; wrist movement was rounded to 0.1 mm. The final finger contact was row 181, reported as 628 rows before planned release. The object's own middle ended 138.9 mm away in XY, with errors (-36.1, -134.1, -10.0) mm against the last keypoint; the plan's XY tolerance was 90 × 15 mm. The separate body-origin error was 125.2 mm and is not substituted for the own-middle measurement. No current-version solution or general in-hand-turn capability is certified, and no p5 replay is included in this update.
+
+Runner solid=true means no holding link crossed its flagged 2 mm threshold; measured holding penetration was 0.0 mm. It is not an exhaustive clearance certificate: a non-holding middle fingertip still penetrated the table by 2.2 mm, which the public feedback records as a physics flag.
+
+The public scene-effects summary records eight hinged poster parts moving transiently as far as 12.2° from their starting angle, then returning to that angle. The hand contacted those parts; the paperweight was reported to touch only the hand and its original table support. This does not establish the intended mechanism effect.
+
+Planner time was 131 seconds and the reported search took 30.6 seconds. These are separately scoped intervals, not a combined runtime.
+
+[Standard pass page](search_harness/t27_paperweight_p5.html) · [Public readout](s0_overnight_assets/link64_20261214/t27_p5/public_readout.json) · [Original feedback](s0_overnight_assets/link64_20261214/t27_p5/feedback.md).
+
+**73 completed attempts, 13 task scenes, zero certified current solutions; 20 current-checkpoint attempts.**
+
 ## Original press record: transient object contact confirmed
 
 A later read-only projection of the original 151-row no-S0 press record confirms distal-index contact with the target object. Positive normal-constraint samples were recorded at rows 104–122. The peak single normal constraint was 5.460551 N at row 105; at row 112, the maximum was 2.817939 N. The bounded index-versus-table projection contained zero recorded entries.
