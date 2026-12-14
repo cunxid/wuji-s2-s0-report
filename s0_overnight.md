@@ -1,3 +1,45 @@
+## No-S0 firm-floor probe: physical retention failed
+
+An isolated no-S0 firm-floor derivative executed the atomic pickup for 310 ticks. Its online result remained held=unknown and verified=null: five gripping fingers, 107 support-connected points and zero unsupported object points did not verify retention. The fixed gates withheld later hold, carry and placement; no skill was verified.
+
+A separate later public record comparison confirms failed physical retention. All 11 compared per-tick arrays and named contact entries matched the parent rest-refresh run through row 259. The predicted two-target floor was observed exactly at row 260. Both runs peaked 29.783 mm above the first recorded height at row 252 and returned to table contact at row 277; the firm-floor run last recorded hand contact at row 274 versus parent row 275. It descended 29.500 mm during the final 50-row rest, with palm displacement at most 0.059 mm and unchanged palm commands.
+
+The physical finding remains separate from the original online held=unknown and verified=null, which are preserved unchanged. One run per condition and equality of the named arrays do not establish exhaustive simulator-state equality, uninterrupted contact, a general causal mechanism or general grasp capability. All S0 build, bind, inference and reference-write counters, plus policy-drive flags, were zero. The active runtime was unchanged. Seven build/import/test/manifest gates and both post-native checks passed, within their packaging and identity scope.
+
+[Original online readout](s0_overnight_assets/link64_20261214/scripted_firm_floor/public_readout.json) · [Later physical record comparison](s0_overnight_assets/link64_20261214/scripted_firm_floor/public_record_readout.json).
+
+## Qualification pair boundary: source checks passed
+
+The qualification pair-boundary source fix was installed and passed 19/19 synthetic checks after a failing regression. The ordinary minimum remains three candidates; the qualification comparison permits two. Acceptance criteria, existing models, reports and consumed sets are unchanged. M9 was not rerun or promoted, its rejection remains, and active F remains unknown. These checks add no predictor or task qualification.
+
+[Installation receipt](s0_overnight_assets/link64_20261214/qualification_two_candidate/installation_receipt.json).
+
+## Corrected full Server observer fixture passed within scope
+
+A separate corrected bimanual-v2 authored, unbound Server observer/export/copy fixture passed. It checked 241 paired state boundaries across two model comparisons; all 18 public record arrays matched over 240 rows. The observer lifecycle passed construct, 240 samples and finish (242 checks), with five authored primitive guards and four export/copy/Step cases. Both releases matched their manifests before and after; all S0 counters were zero and no policy modules loaded.
+
+This qualifies only the corrected authored Server observer/export/copy fixture. It does not activate the observer or certify a task, policy, physical behavior, native analytic accuracy or a deadline. Producer sampling took a median 0.264 ms and maximum 0.655 ms in this instrumented fixture only. Record equality and invariance were checked at recorded tick boundaries, not every substep. Earlier analytic distance failures remain: 6/1,578 comparisons, maximum 0.291 mm, at the unchanged threshold. Prior synthetic evidence and the original full Server failure are retained.
+
+The original failed full Server fixture now has durable bounded error evidence: its legacy separate-arm includes lacked tianji_stand and the complete bimanual joint set. The real hello robot-model equivalence gate refused that authored fixture before the observed run began. This diagnoses the fixture, not the checkpoint or an S0 tracking failure. The original ApiError and failed attempt remain preserved below.
+
+[Corrected fixture public readout](s0_overnight_assets/link64_20261214/geometry_fullserver_rig_v2/public_readout.json) · [Original fixture source diagnosis](s0_overnight_assets/link64_20261214/geometry_fullserver/source_diagnosis.json) · [Bounded error projection](s0_overnight_assets/link64_20261214/geometry_fullserver/error_projection.json).
+
+# Calendar cube p7 · counted audited FAIL
+
+Calendar-cube v5 p7 completed once and was counted/audited FAIL: 24 candidates, one bundle, ten S0 bench copies and one 3,697-tick scene. All ten bench copies delivered the declared -90° turn at about -87°, with contact continuous at sampled turn ticks, but only 4/10 held through release and tracked the full reference. The scene delivered about -86° relative to the palm, with wrist travel rounded to 0.0 mm and continuous contact at sampled turn ticks; the object was held at the end of that turn.
+
+The later carry lost hold at row 585. The object was dropped 18.1 mm and ended 77.0 mm from the placement target in XY (4 mm tolerance), with height error -22.6 mm. A holding finger penetrated calendar_tray by 13.3 mm, exceeding 2 mm for 30 ticks (0.60 s), so the run was not solid. The maximum for any hand part, holding or not, was separately 27.2 mm. These partial turn observations do not establish a retained grasp through placement, general reorientation capability, or a task certificate. Historical v3 PASS results remain separate from current v5.
+
+The final finger left 107 rows after the release row; the wrist stayed within 1 mm for 58 rows. The object rose 19.0 mm before final finger separation (rows 670–717); the cause is not established. Sampled contact continuity during the declared turn does not prove continuous contact throughout the release interval. The set-down-corrected variant was selected after another rehearsal; its median bench end error was 7.6 mm versus 1.3 mm before correction.
+
+A separate later push used three strokes over 1,192 rows. It moved the cube 16.7 mm and turned it another 94°, with eight recorded contact ticks; the requested face remained 18.5 mm short of its endpoint (10 mm tolerance). The final whole-object turn of 178° includes this later push and is not the declared in-hand turn. No p7 scene replay is included in this update.
+
+Planner time was 246 seconds; search time was 46.0 seconds. The public pass records 139.4 seconds in the runner. These are separately scoped intervals, not a combined runtime.
+
+[Standard pass page](search_harness/t21_calendar_cube_p7.html) · [Public readout](s0_overnight_assets/link64_20261214/t21_p7/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t21_p7/feedback.md).
+
+**70 completed attempts, 12 task scenes, zero certified current solutions; 17 current-checkpoint attempts.**
+
 ## No-S0 rest refresh: physical retention failed
 
 An isolated no-S0 rest-target refresh ran 310 ticks and failed physical retention. All 11 compared public per-tick arrays matched the baseline through row 259; all 20 finger targets changed once at row 260, while object-hand contact was still recorded. The derivative last recorded hand contact was row 275 and table contact resumed at row 277, versus rows 290 and 292 in the baseline. Palm commands stayed identical; measured derivative palm displacement during rest was at most 0.071 mm.
