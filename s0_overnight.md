@@ -1,3 +1,71 @@
+# T05 initial-view capture and unchanged depth replay
+
+The t05 current-runtime initial-view capture completed and closed normally, with no task motion. Nineteen mocked checks and one real codec check passed. Offline replay with unchanged depth processing reproduced the exact six historical boxes and their order. The trace contains eight XY components: six accepted, one below the minimum point count, and one oversized component rejected at 71,491 points / 744 cells with a 0.383 × 0.701 m footprint.
+
+Exact pixel membership of the unnumbered hammer has not yet been projected, so the oversized component is not identified as the hammer. No perception filter, mask/service weights or restart changed. This is capture/replay evidence, not task success, policy capability or collision-geometry qualification; it does not qualify the separately generated mesh poses discussed in the t27 source audit. Task counts and no-S0 qualifications are unchanged.
+
+[Public capture readout](s0_overnight_assets/link64_20261214/t05_public_capture_v2/public_readout.json).
+
+# Paperweight p5 public divergence follow-up
+
+The p5 public record projection places the physical object 24.67 mm and 137.03° from its bundle reference at bundle row 0 (record tick 276), before the first recorded finger contact at bundle row 73 (record tick 349). The first available post-step sample was already 7.989 mm and 36.946° from reference row 0. The first sampled motion beyond the diagnostic 5 mm-or-5° threshold occurred at record tick 18 while policy_drove was false: 1.224 mm and 5.136° from the first recorded sample. These are body-origin measurements, distinct from the own-middle placement error reported for the pass.
+
+A separate public startup/contact projection covers record ticks 0–149 before the first execute command: the target moved 14.458677 mm and 63.646936° from the first to last sample, with zero sampled S0-driven ticks. Its only recorded target-body contact was with the table, positive in all 150 ticks. The following 126-tick free-approach and 73-tick bundle-before-finger-contact windows likewise recorded only table contacts. These are sampled active-solver body-pair contacts for the explicitly named target, not proof of continuous contact, applied force or a physical cause.
+
+Source-derived row mapping was validated against the commanded palm over all 1,052 bundle rows; maximum command discrepancies were 0.4874 mm and 0.2694°. The source establishes post-step states and commands used during each tick; a policy cursor is unavailable. Contact samples do not prove retained grasp. The projection has no pre-settle state, support-clearance measurement or raw bench arrays. The physical cause is unresolved; this does not establish a generic defect or physical impossibility, and bench reset success does not establish acquisition in this scene.
+
+A separate source-only audit found that the p5 bundle copied its initial object pose from saved LOOK object 6. That LOOK records a December 13 run-folder path under r14 and lacks explicit runtime_release, perception_config and perception_scene fields. The recorded path does not independently verify old runtime bytes. Execution takes a fresh observation and associates/binds the object, but retains the saved bundle anchor and rows; the inspected path has no explicit full object-position-and-orientation start-parity gate. The bench object was the penta60h7 target asset; cyl60 names the grasp recording, not the bench object shape.
+
+The sealed producer addendum separates the camera receipt from mesh.pose: gt_look.py independently compiles scene.xml, settles that model for 0.5 seconds, derives mesh poses, and attaches them to numbered camera objects by nearest-middle association within 40 mm. It does not take those poses from the camera session’s public record or apply the selected frozen runtime’s startup/hand/contact configuration. A camera run-folder path or current runtime label therefore cannot certify the mesh pose; simply remaking a LOOK with the same producer does not establish current-runtime geometry. An exactly bound current-runtime public pose at the observation boundary, or an explicit unresolved status, is still needed. This source distinction does not prove why the object drifted.
+
+The C runtime label identifies the selected checking code, not the archived observation runtime. The public clearance cache is mutable and supplies no immutable as-run p5 world receipt, so that historical world identity remains unresolved. These are current-source findings, not proof that every file was identical during p5. They establish a provenance gap, not a cause of the measured mismatch, an S0 capability defect or task impossibility. The proposed source repair remains uninstalled. These t27 provenance receipts do not qualify geometry migration. The separate t05 initial-view capture does not qualify mesh poses; bound/native integrations are not represented as passed.
+
+[Public readout](s0_overnight_assets/link64_20261214/t27_p5_divergence/public_readout.json) · [Bounded projection](s0_overnight_assets/link64_20261214/t27_p5_divergence/projection.json) · [Startup/contact projection](s0_overnight_assets/link64_20261214/t27_p5_prefix_contacts/public_readout.json) · [Sealed saved-LOOK source audit](s0_overnight_assets/link64_20261214/t27_saved_look_audit/REVIEW.md) · [Mesh-pose producer addendum](s0_overnight_assets/link64_20261214/t27_saved_look_audit/MESH_POSE_ADDENDUM.md).
+
+# Moving-unbound observer fixture
+
+The authored moving-unbound Server observer/export/copy fixture passed its scoped checks over 240 ticks: 241 paired native boundaries, 92 paired operation states, 18 equal public arrays, and 242 direct observer checks (construct, 240 samples, finish). All four copy cases returned their expected complete, incomplete or unknown status with valid seals. Differing unused sparse tails remain in the evidence: 177 native-boundary and nine operation-state events. Both release manifests were unchanged afterward.
+
+This was an observer-only fixture with no S0 policy loaded or driven. The six native analytic errors in 1,578 comparisons remain unchanged (maximum 0.291 mm). The receipt does not cover bound tracking, detach/rebind, substep invariance, latency qualification or standard execute-record integration. No activation, physical/task certificate, policy qualification or change to no-S0 skill qualification is claimed.
+
+[Public fixture receipt](s0_overnight_assets/link64_20261214/geometry_moving_unbound_v2/public_readout.json).
+
+# Paperweight loop p5–p7 completed
+
+The three-new-pass paperweight loop p5–p7 is complete with no certified current-version solution. P5 and p7 remain counted/audited FAIL; p6 spent no task scene. No additional pass or task run is implied by this report.
+
+**75 completed harness attempts; 14 task-scene episodes; 0 certified current-version solutions. Current-checkpoint attempts: 22.**
+
+## Pass 7: counted audited FAIL
+
+Paperweight v3 p7 completed once and was counted/audited FAIL: 29 candidates, three bundles, 30 original/corrected bench copies and one 1,543-tick scene. Selected bundle 2 corrected tracked and held in 5/5 copies, stayed within the 15 mm bench placement tolerance throughout and at the end in 5/5, and ended a median 2.0301 mm from its target. The scene lost hold at row 235 during contact and did not deliver the declared 90° turn.
+
+The scene ended with the object’s own middle 119.3 mm away in XY and -10.1 mm vertically from the last keypoint; its separate body-origin XY error was 107.3 mm. The final finger contact was row 229, reported as 637 rows before planned release. The declared relative-palm turn was rounded to 0°/90°, with no hold at its end or established full-window contact; wrist movement was rounded to 0.1 mm.
+
+Bundles 1 and 3 were refused for holding through the rehearsal support in every original and corrected copy (5/5 each variant; median depths 8.4 mm and 7.9 mm). Aggregate tracking was 26/30 and hold through let-go 28/30; these totals do not admit all candidates physically. This support check concerns the infinite rehearsal ground plane, not finite-scene feasibility.
+
+Runner solid=true reports no flagged fixed-object hand penetration by its measured threshold (0.0 mm recorded). It does not certify exhaustive clearance, physical validity or task success. Public feedback also records direct hand contact with eight hinged poster parts, up to 1193.5 N; that motion does not establish the paperweight’s intended mechanism effect.
+
+A turn attempted after tracking was lost does not test rotation from a maintained grasp. These results do not establish a generic capability defect, physical impossibility or what motions S0 was trained on.
+
+Planner time was 165 seconds; the reported search took 40.4 seconds. These are separately scoped intervals. Operator timing records that this once-only pass began before the deadline and completed after it; it was allowed to finish without a mid-pass stop.
+
+[Standard pass](search_harness/t27_paperweight_p7.html) · [Public readout](s0_overnight_assets/link64_20261214/t27_p7/public_readout.json) · [Original feedback](s0_overnight_assets/link64_20261214/t27_p7/feedback.md).
+
+## Pass 6: rehearsal refused; no scene
+
+Paperweight v3 p6 completed once: 42 candidates, 3 bundles and 15 S0 bench copies. Full-reference tracking, hold through let-go and delivered declared turns were each 0/15; no task scene was launched. The public runner audit passed, counted=false and the judged word is null. This is a completed harness attempt, with no new task-scene episode or certificate.
+
+Bundle 1 first lost tracking in lift/carry (rows 291–300); bundle 2 in carry (row 411); bundle 3 in lift (row 262).
+
+Support admission remained unknown for bundles 1 and 3. Bundle 2 reported no holding finger more than 2 mm under the rehearsal support; this is not full finite-scene clearance evidence.
+
+A turn attempted after tracking was lost does not test rotation from a maintained grasp. These results do not establish a generic capability defect, physical impossibility or what motions S0 was trained on.
+
+Planner time was 148 seconds; the reported search took 36.8 seconds. These are separately scoped intervals.
+
+[Standard pass](search_harness/t27_paperweight_p6.html) · [Public readout](s0_overnight_assets/link64_20261214/t27_p6/public_readout.json) · [Original feedback](s0_overnight_assets/link64_20261214/t27_p6/feedback.md).
+
 ## Hammer perception source review: provisional hypothesis
 
 The hammer-observation source review is a provisional hypothesis, not a confirmed cause. It found that the r16 stride-32 provider receipt matches the reviewed frozen source, the six numbered depth boxes are unchanged, segmentation masks cannot create standalone depth owners, and approved visible samples are above the height cutoff and outside the in-hand radius. Exact XY-component/furniture rejection, the actual session workspace and grown robot-depth mask, and the live segmentation service code/request provenance remain unresolved. The next proposed step is an exact public-observation capture and reproduction of the six boxes with the unchanged provider before any behavior edit. No active change, native call or service call occurred in this source review.
