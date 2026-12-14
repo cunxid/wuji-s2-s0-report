@@ -1,0 +1,144 @@
+{
+  "schema": "hold_pair_clean_object_endpoint_measurement:1",
+  "source_pins_sha256": "20c8e7e85aee5ca12b7a602c546798e4846c814d2f1b3dd610070650ddf70f06",
+  "row_convention": "control tick k is recorded row k-1; tick 0 is stored separately in *_start",
+  "conditions": [
+    {
+      "condition": "renew_api_hold_once",
+      "label": "Existing API target renewal",
+      "status": "measured",
+      "public_palm_delta_world_m": [
+        -4.7184516149822997e-07,
+        1.1162319379365293e-06,
+        -1.0496773441559526e-06
+      ],
+      "public_palm_translation_mm": 0.0016032573475687315,
+      "api_verification_applicable": true,
+      "clean_view": "/tmp/link64-hold-ablation-clean-20261214/renew_api_hold_once",
+      "clean_record_sha256": "5fa39998f60ae114361723e362dcb5969d8280912b826e17f0012f14a8c8a358",
+      "projection_receipt_sha256": "56de552d645face49a9ff88ff58a4d555bddcbd301027118b13d4cac9df71fe4",
+      "original_record_sha256_from_public_receipt": "efc29db30946339aaa3896e0c72ee2361cc23453da7433f6b910ebbfe6195ea4",
+      "object_body": "object",
+      "resolved_body_index": 71,
+      "before_tick": 275,
+      "after_tick": 325,
+      "before_record_row": 274,
+      "after_record_row": 324,
+      "before_body_center_world_m": [
+        -0.3913052976131439,
+        -0.38890352845191956,
+        0.9471341967582703
+      ],
+      "after_body_center_world_m": [
+        -0.39930132031440735,
+        -0.38262420892715454,
+        0.9452773928642273
+      ],
+      "delta_world_m": [
+        -0.007996022701263428,
+        0.006279319524765015,
+        -0.0018568038940429688
+      ],
+      "delta_world_mm": [
+        -7.996022701263428,
+        6.279319524765015,
+        -1.8568038940429688
+      ],
+      "translation_m": 0.010335083620084956,
+      "translation_mm": 10.335083620084955
+    },
+    {
+      "condition": "preserve_adapter_hold_once",
+      "label": "Unchanged-command adapter dwell",
+      "status": "measured",
+      "public_palm_delta_world_m": [
+        -1.5445862483476347e-07,
+        1.4293394723363662e-06,
+        -8.776877047367293e-07
+      ],
+      "public_palm_translation_mm": 0.0016844003386994066,
+      "api_verification_applicable": false,
+      "clean_view": "/tmp/link64-hold-ablation-clean-20261214/preserve_adapter_hold_once",
+      "clean_record_sha256": "9aaa3142ac087778c3d73e6715f12f4a5a151590ef2ce8eff56a995c5bacbf87",
+      "projection_receipt_sha256": "c1a0d1c8a30c809027d172acc8ee4f3e1a5a4499aaac13c7c4d9d7863a7e8987",
+      "original_record_sha256_from_public_receipt": "f73587037c3375007a773200417f0d9162ab35b50b7f169f61cb7906c6b32d5f",
+      "object_body": "object",
+      "resolved_body_index": 71,
+      "before_tick": 275,
+      "after_tick": 325,
+      "before_record_row": 274,
+      "after_record_row": 324,
+      "before_body_center_world_m": [
+        -0.3913052976131439,
+        -0.38890352845191956,
+        0.9471341967582703
+      ],
+      "after_body_center_world_m": [
+        -0.39544588327407837,
+        -0.38656511902809143,
+        0.9446138143539429
+      ],
+      "delta_world_m": [
+        -0.004140585660934448,
+        0.002338409423828125,
+        -0.0025203824043273926
+      ],
+      "delta_world_mm": [
+        -4.140585660934448,
+        2.338409423828125,
+        -2.5203824043273926
+      ],
+      "translation_m": 0.005381908185116806,
+      "translation_mm": 5.381908185116806
+    }
+  ],
+  "original_record_arrays_read": false,
+  "archive_members_enumerated": false,
+  "physics_steps": 0,
+  "skill_promoted": false,
+  "task_claim": null,
+  "scope": "One episode per behavior; body-center endpoints only. Arm target renewal, planning and API verification also differ. No isolated finger causality, reliability, continuous-contact or retention claim.",
+  "approved_public_context": {
+    "prefix_public_robot_state_identical": true,
+    "prefix_public_in_hand_identical": true,
+    "conditions": [
+      {
+        "condition": "renew_api_hold_once",
+        "actual_steps": 50,
+        "observed_tick_delta": 50,
+        "command_changes": 20,
+        "fresh_depth_points_before": 308,
+        "fresh_depth_points_after": 285,
+        "palm_translation_mm": 0.0016032573475687315,
+        "measured_joint_motion_l2_rad": 0.2681372899112314,
+        "native_api_verified": true,
+        "object_displacement_pending": true
+      },
+      {
+        "condition": "preserve_adapter_hold_once",
+        "actual_steps": 50,
+        "observed_tick_delta": 50,
+        "command_changes": 0,
+        "fresh_depth_points_before": 308,
+        "fresh_depth_points_after": 293,
+        "palm_translation_mm": 0.0016844003386994066,
+        "measured_joint_motion_l2_rad": 0.06274680097823768,
+        "native_api_verified": null,
+        "object_displacement_pending": true
+      }
+    ],
+    "all_policy_counters_zero": true,
+    "observed_fresh_loaded_endpoints": true,
+    "limits": [
+      "One fresh episode per behavior; selected development only.",
+      "Arm-command renewal, planning and API verification differ too.",
+      "Endpoint equality is not a continuous contact or retention proof."
+    ]
+  },
+  "public_context_note": "Public snapshot parity is at tick 275 only; context object_displacement_pending flags are preserved historical source values, superseded only by successful per-condition measurements below.",
+  "public_tick275_snapshot_comparison": {
+    "robot_state_identical": true,
+    "in_hand_identical": true
+  },
+  "status": "two_object_endpoint_measurements_available"
+}

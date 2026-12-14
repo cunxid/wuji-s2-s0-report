@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-14T20:48:02.481237+00:00",
+  "state": "passed",
+  "activated": false,
+  "source_candidate": "/tmp/l64rel.47lskb4o/candidate",
+  "commands": [
+    {
+      "label": "verify-qualified-candidate",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/tmp/l64rel.47lskb4o",
+        "verify",
+        "candidate"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "make-durable-release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/home/jimmy/workspace/gmt-qrel",
+        "make",
+        "r17_link64_depth_owner",
+        "--pinned",
+        "--code-from",
+        "builder",
+        "--note",
+        "qualified two-provider derivative; default LiveSession initial world and normal tail-close passed; activation pending"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "verify-durable-release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "--releases",
+        "/home/jimmy/workspace/gmt-qrel",
+        "verify",
+        "r17_link64_depth_owner"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "verify-base-after",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/jimmy/workspace/wuji-rl-gmt/s2/harness/release.py",
+        "verify",
+        "r16_link64_coverplan"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "available_ram_mib": 21366,
+  "release_root": "/home/jimmy/workspace/gmt-qrel/r17_link64_depth_owner",
+  "release_name": "r17_link64_depth_owner",
+  "release_digest": "2cf3797f3642a672b5b5127f77b50db046cf99c875736dabeaf629bc23a40c13",
+  "frozen_entries_identical_to_qualified_candidate": 443,
+  "manifest_sha256": "2964ba6a144d1d3d1c3245a8fefc55b3217b4fa9e907607ba4990151cfde31f4",
+  "finished_utc": "2026-12-14T20:48:03.519946+00:00"
+}
