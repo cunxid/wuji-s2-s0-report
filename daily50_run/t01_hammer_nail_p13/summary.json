@@ -281,5 +281,115 @@
     "video": "s0_replay.mp4",
     "video_kind": "recorded_controller_replay",
     "new_simulation": false
+  },
+  "runtime_control": {
+    "counted": false,
+    "scene_executed": false,
+    "asset": "physics_check/comparison.json",
+    "results": [
+      {
+        "name": "c1",
+        "rows": 911,
+        "successes": 5,
+        "runs": 5,
+        "first_lost_step": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lost_cause": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "held_to_release": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wrist_pos_err_mm_max": [
+          1.6,
+          1.599,
+          1.611,
+          1.597,
+          1.609
+        ]
+      },
+      {
+        "name": "c2",
+        "rows": 814,
+        "successes": 5,
+        "runs": 5,
+        "first_lost_step": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lost_cause": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "held_to_release": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wrist_pos_err_mm_max": [
+          1.608,
+          1.605,
+          1.599,
+          1.622,
+          1.591
+        ]
+      },
+      {
+        "name": "c3",
+        "rows": 839,
+        "successes": 3,
+        "runs": 5,
+        "first_lost_step": [
+          -1,
+          -1,
+          -1,
+          408,
+          413
+        ],
+        "lost_cause": [
+          null,
+          null,
+          null,
+          "rotation",
+          "rotation"
+        ],
+        "held_to_release": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "wrist_pos_err_mm_max": [
+          1.589,
+          1.591,
+          1.591,
+          1.587,
+          1.591
+        ]
+      }
+    ],
+    "interpretation": "Exact p9 references c1,c2 retain 5/5 success under current approved S0/runtime. c3 stays variable (old2/5,new3/5). This strongly disfavors a general physics/controller/checkpoint regression as the cause of current p13 failure; it does not certify every simulator configuration, task-scene execution, or reference. No physics settings tuned."
   }
 }

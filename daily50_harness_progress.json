@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-13T23:19:55.868181+00:00",
+  "updated_at_utc": "2026-12-14T00:00:31.139044+00:00",
   "scope": "Blind operator completed attempts that match the current task version. Historical and unknown-provenance attempts are excluded.",
   "evidence_boundary": "Selected task_state/results_for audit fields and existing public feedback/search reports/rehearsal summaries only. No judged/private records.",
   "bench_job_definition": "Distinct executed rehearsal jobs with completed public run evidence, including set-down correction jobs. Completed counts are summed per attempt; initialized interrupted jobs and active measurements are reported separately. A job is not a scene episode or a certified success.",
@@ -8074,9 +8074,44 @@
       "certification_count": 0,
       "receipt": "gap/t01_p13_s0_diagnostic_20261213T231650Z/completion_receipt.json",
       "receipt_sha256": "2ce31a70f91e6bd06227e2326f526623e00076f7d4d626a369db9a933c28b644"
+    },
+    {
+      "kind": "runtime_regression_control",
+      "task": "t01_hammer_nail",
+      "source_pass": 9,
+      "source_reference_origin": "historical_p9",
+      "label": "t01_p9_matched_runtime_control_20261213T235811Z",
+      "stage": "controls_reproduced",
+      "counted": false,
+      "bench_jobs": 1,
+      "bench_runs": 15,
+      "successes": 13,
+      "per_reference_results": [
+        {
+          "name": "c1",
+          "runs": 5,
+          "successes": 5
+        },
+        {
+          "name": "c2",
+          "runs": 5,
+          "successes": 5
+        },
+        {
+          "name": "c3",
+          "runs": 5,
+          "successes": 3
+        }
+      ],
+      "protocol": "copies",
+      "seed": 42,
+      "scene_count": 0,
+      "certification_count": 0,
+      "receipt": "gap/t01_p9_matched_runtime_control_20261213T235811Z/comparison.json",
+      "receipt_sha256": "df7193063d51d1f84b70cc23b97a069ea5101ec2498a21c789288190507e177d"
     }
   ],
   "task_s0_diagnostics_definition": "Explicitly labelled controller-only measurements; excluded from completed numbered-attempt, planned, rehearsal, scene and certification totals above.",
   "source": "s2/outputs/harness_round/s0skill/tracknet/blind_current_progress.json",
-  "source_sha256": "7e3771f0bfe2c35f1126e65f9d301a23c403e2faad13310eb27070fbd2a7f956"
+  "source_sha256": "7f31901c476808154ca1cfd9ec1eee52d228800452242115b183b1452704b6c9"
 }
