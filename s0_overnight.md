@@ -1,10 +1,38 @@
+# T26 loop closed; native observation, passive-button and fixed-cube measurements
+
+T26 can-rack version 5, pass 7 completed once as an audited harness-only no-bundle refusal: nine final records, two arm-reach refusals and seven clearance refusals. No S0 rehearsal or task scene ran; counted=false and the judged word is null. All three admitted numbers, p5–p7, are now closed after one standard run each. Next number 8 was not admitted, the original shared deadline was not reset, and no task was certified. Search refusal does not establish an S0 tracking failure or physical impossibility.
+
+P7’s public search detail reports 44 records and 108.12 active seconds across three scripts: 41.55, 33.65 and 32.92 seconds, each below the documented 60-second per-search budget. The final script produced nine records. Structured candidate/search/S2 fields remain null; the runner reports 3.4 seconds. Reported search intervals and runner time are not combined into total wall-clock time.
+
+A later public p6 detail separates its 18 final records into 12 arm-only screens and six full clearance checks; all six full candidates had C=0 and F unknown. Arm-only screens were not admissible bundles. The final active search was 35.56 seconds; the report totals 42 records and 74.01 active seconds across scripts, each reported script below 60 seconds. This adds source detail to the preserved original summary, without inferring measured tracking. P5’s earlier 95.83-second / 60-second budget violation remains unchanged.
+
+Completed totals: 81 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 28 current-checkpoint attempts.
+
+A mixed-source native initial-observation diagnostic passed with normal AKP 3350 settings and 21 training covers. Its only native requests were hello, one observe and close, all at tick 0; all S0 runtime counters and flags remained zero/false. The six original depth objects were preserved exactly in geometry, cloud and order, and the candidate returned ten depth objects. Baseline and candidate robot masks matched. This extends the earlier saved-capture replay with one real native initial observation.
+
+Providers remain inactive. This diagnostic does not qualify a complete release, the LiveSession lifecycle, world/collision behavior, semantic identification, policy execution or task capability. Service provenance remains limited to on-disk sources and service status/PID/backend paths; it does not attest in-memory code or weights.
+
+One predeclared no-S0 passive-button diagnostic completed 339 recorded ticks: 200 ticks for eight null observations followed by one 139-tick press. The matched backend used 21 covers and zero policy-driven ticks. Between the public before and held-endpoint observations, the moving marker shifted downward by 3.628879 mm relative to the fixed reference, exceeding the predeclared 1 mm empirical uncertainty envelope; the fixed reference delta was 0 mm.
+
+This is one public RGB-D before/held-endpoint measurement on one passive mechanism. The empirical envelope is not a confidence interval. The 25-tick press stay maps to rows [314,339), but contact retention remains unmeasured. API verified remains null, verified_skills is empty and no skill is promoted. No task, reliability, release, durable retention or general press qualification is claimed.
+
+The predeclared 30/50/70 mm cube sequence completed once per condition, with no retries. The 30 mm approach was refused at 0.555907 mm flange/table clearance against the 5 mm requirement, before motion. The 50 mm condition recorded 325 ticks: closing remained unknown, then the existing 40 mm lift and one-second hold each returned API verified=true; fresh in-hand points were 308 after lift and 285 after hold, with five loaded fingers. The 70 mm approach was refused at 4.920853 mm palm/object clearance against 5 mm, before motion.
+
+All three conditions had clean runtime/recording integrity, 21 covers and zero S0 activity. The zero-tick refusals have backend_qualified=false because that gate requires positive ticks; they are not simulator faults. These are observation-only diagnostics, verified_skills remains empty and no skill is promoted. Geometry, mass and visibility differ, so the study does not establish an aperture cause, carry/release capability, task success or reliability. No new motion video is included: press and 50 mm replay are pending matching-runtime-geometry review; the refused 30/70 mm conditions have no recorded motion to replay.
+
+The grasp-domain source suite passed 28 pure tests; its three byte-identical scene copies passed source closure with 58 files each. Four scratch fixture sources compiled successfully in a separate raw-model check with no stepping or policy load; that compilation alone did not qualify cover injection or runtime physics. Eight search-budget characterization checks passed, followed by a documentation-only installation. Runtime budget enforcement was not added, and the earlier budget violation is not reclassified.
+
+The latest p5/p6 report publication receipt records successful deployment 49382256651 and 21/21 exact live-file matches for commit 5c143a1. The preceding report’s separate workflow-head attribution mismatch remains preserved as historical evidence.
+
+[Task-loop evidence](s0_overnight.html#t26-loop-closed) · [Native initial observation](s0_overnight.html#native-initial-perception) · [Passive-button evidence](s0_overnight.html#passive-button-measurement) · [Fixed cube study](s0_overnight.html#grasp-domain-completed) · [Source checks and compilation](s0_overnight.html#source-checks-and-compile).
+
 # T26 p6 complete; final fresh p7 launch
 
 T26 can-rack version 5, pass 6 completed once as an audited harness-only no-bundle refusal. The public summary reports 18 candidates, with six C=0 and zero I=0; it does not assign causes to the remaining candidates. No S0 rehearsal or task scene ran. Counted=false and the judged word is null. No S0 tracking failure or physical-impossibility conclusion follows.
 
 Structured candidate-count, search-duration and S2-duration fields remain null. The 18-candidate count comes from the public refusal text; 3.4 seconds is runner time only. P5’s separate 95.83-second intermediate search against its 60-second budget, final 42.99-second search and six final clearance refusals remain preserved below.
 
-At 2026-12-14 20:11:19.899298 UTC, fresh standard p7 launched with the fixed brief, current LOOK, fresh sealed public feedback and local-only publication. P7 is the final fresh number in the root’s three-number allowance. The command setting is --max-passes 1 with a 614-second remaining cap; the original shared admission deadline remains 20:21:34.453933 UTC. This is a dated launch only: no completed p7 result is included or counted.
+At 2026-12-14 20:11:19.899298 UTC, fresh standard p7 launched with the fixed brief, current LOOK, fresh sealed public feedback and local-only publication. P7 is the final fresh number in the root’s three-number allowance. The command setting is --max-passes 1 with a 614-second remaining cap; the original shared admission deadline remains 20:21:34.453933 UTC. That dated launch preceded p7 completion; its completed result and loop closure are now linked above.
 
 Completed totals: 80 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 27 current-checkpoint attempts.
 

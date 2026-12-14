@@ -1,0 +1,161 @@
+{
+  "utc": "2026-12-14T20:19:34.523557+00:00",
+  "exit_code": 0,
+  "wall_seconds": 7.100347500992939,
+  "passed": true,
+  "state": "passed_mixed_source_native_perception_diagnostic",
+  "scope": "mixed-source native initial-observation DexApi/perception diagnostic",
+  "packet_seal_sha256": "630ab52ac6d1d392891ad2a8042f93aace73304b99ba562bb04206d53f76b647",
+  "result_dir": "/tmp/link64-depth-native-perception-qualification-20261214-01",
+  "gate_sha256": "586b7b6a2df66ea3e6ccd8a7897c64b6035a488f85cd2831c71dc4f5a1f7f8ea",
+  "phase_at_cleanup": "perception",
+  "failure": null,
+  "cleanup_errors": [],
+  "native_requests": [
+    {
+      "request": {
+        "op": "hello",
+        "version": 1,
+        "client": "cap",
+        "seq": 1
+      },
+      "reply": {
+        "op": "hello",
+        "version": 1,
+        "seq": 1,
+        "ok": true,
+        "tick": 0
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "version": 1,
+        "cameras": [
+          "head"
+        ],
+        "rgb": true,
+        "seq": 2
+      },
+      "reply": {
+        "op": "observe",
+        "version": 1,
+        "seq": 2,
+        "ok": true,
+        "tick": 0
+      }
+    },
+    {
+      "request": {
+        "op": "close",
+        "version": 1,
+        "seq": 3
+      },
+      "reply": {
+        "op": "close",
+        "version": 1,
+        "seq": 3,
+        "ok": true,
+        "tick": 0,
+        "run_dir": "/tmp/link64-depth-native-perception-qualification-20261214-01/native"
+      }
+    }
+  ],
+  "cleanup": {
+    "owned_process_started": true,
+    "owned_pid": 3815874,
+    "owned_process_exit_code": 0,
+    "adapter_tick": 0,
+    "requests": {
+      "hello": {
+        "requests": 1,
+        "seconds": 0.2522035660222173
+      },
+      "observe": {
+        "requests": 1,
+        "seconds": 1.0549293980002403
+      },
+      "close": {
+        "requests": 1,
+        "seconds": 0.03897063690237701
+      }
+    }
+  },
+  "hello": {
+    "runtime_observed": {
+      "arm_servo": "implicit",
+      "arm_kp": 3350.0,
+      "policy_engine": "v25",
+      "s0_physics": "train+step",
+      "timestep_s": 0.005,
+      "substeps_per_tick": 4,
+      "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f"
+    },
+    "robot_model_equivalent": true,
+    "policy_runtime": {
+      "engine_present_at_start": false,
+      "build_calls": 0,
+      "bind_calls": 0,
+      "inference_calls": 0,
+      "reference_write_calls": 0,
+      "reference_rows": 0,
+      "engine_present": false,
+      "bound": false
+    },
+    "cover_geoms_count": 21,
+    "cover_geoms_sha256": "32ad0a7ec335b5d387f2fcfd59350a4ffe4acebce61b350f265cc1b060474925",
+    "s0_contact_evidence": "explicit pinned launch environment only; omitted by public hello"
+  },
+  "depth": {
+    "original_count": 6,
+    "count": 10,
+    "original_exact_geometry_cloud_order": true,
+    "original_to_candidate_number": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      9
+    ]
+  },
+  "robot_filter": {
+    "baseline_candidate_masks_exact": true,
+    "mask": {
+      "dtype": "bool",
+      "shape": [
+        480,
+        848
+      ],
+      "sha256": "20e81f89ced3141e55cb53e2719c4e3b6fc91789d826216a9b4df8327362e1be"
+    },
+    "excluded_pixels": 2076,
+    "robot_volume": null,
+    "scope": "locate/localize keep camera robot-depth and palm-group filters; no world/collision claim"
+  },
+  "api_counters": {
+    "observe": 1,
+    "state": 0,
+    "task": 0,
+    "world": 0,
+    "locate": 2,
+    "in_hand": 0,
+    "grasp": 0,
+    "atlas": 0,
+    "bind": 0,
+    "clip": 0,
+    "ik": 0,
+    "plan": 0,
+    "ledger": 0,
+    "reference_check": 0,
+    "execute": 0
+  },
+  "planner_calls": [],
+  "providers_activated": false,
+  "full_release_qualified": false,
+  "LiveSession_lifecycle_qualified": false,
+  "policy_execution_qualified": false,
+  "task_capability_qualified": false,
+  "semantic_identification_qualified": false,
+  "service_provenance_limit": "on-disk sources and service status/PID/backend paths, no in-memory code/weight attestation"
+}
