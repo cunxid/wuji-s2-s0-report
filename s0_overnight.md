@@ -1,3 +1,55 @@
+[Exact bounded dated STATUS snapshot](s0_overnight_assets/link64_20261214/t48_report_status_snapshot/status_snapshot.md) · [Snapshot provenance](s0_overnight_assets/link64_20261214/t48_report_status_snapshot/receipt.json). Draft 0.3 remains its original dated plan snapshot.
+
+# Development composition completed; placement was imprecise
+
+One fresh 50 mm development episode completed all seven unchanged gated stages over 716 recorded ticks, with 21 covers and zero S0 policy activity. Its qualifier reports observed_placement, based on API-verified release and one unique fresh object inside the existing public landing region. The original close remained unknown; this is a selected development episode with an empty verified-skills list, not a promoted skill.
+
+Placement was imprecise. The palm moved +29.726 mm in the requested carry direction, with 0.311 mm pose error, but the final public object displacement was only [+4.316, −5.664, +0.002] mm. The final object was 26.301 mm from the requested support position; the existing 81.519 mm landing radius accepted it. This does not demonstrate precise 30 mm object transport.
+
+The guarded descent stopped 18.142 mm short on arm torque, not target-labelled support contact. The final in-hand view was unknown/occluded even though the release API returned verified. Endpoint depth/load observations do not establish continuous retention or force closure, and one selected episode does not establish reliability, generalization or task success. No native retry or skill promotion is included.
+
+716 frames at 50 fps, 14.32 seconds. Actual recorded development motion, reconstructed afterward; 21 collision covers materialized in hidden group 4. Full decode and four sampled-frame visual reviews passed. Final cube visibility does not establish precise placement, continuous retention or reliability; no new physics, policy, skill or task claim.
+
+A separately approved sanitized recorded-body-pose projection measures final object displacement [+5.285, −5.548, 0.000] mm and 25.392 mm XY error from the public requested support. This is a different measurement source from the earlier camera estimate (26.301 mm error); both show imprecise placement. The table reports differences between measured phase endpoints, without inferring contact cause, continuous retention or force closure.
+
+A second content-free engineering disclosure records a source-range overrun in an approved generic lifecycle method. No task/judged payload, judge-helper body, record array or execution was accessed. The reviewer stopped shared-source reads and remained outside planner/verifier work. At the 20:38:15 UTC handoff, replay installation and perception-candidate integration remained pending.
+
+[Recorded composition video and phase-endpoint table](s0_overnight.html#no-s0-composition) · [Exact pose measurement](s0_overnight_assets/link64_20261214/scripted_cube050_composition_native/public_recorded_pose_measurement.json) · [Content-free lifecycle scope note](s0_overnight_assets/link64_20261214/perception_lifecycle_review_scope/public_readout.json).
+
+[Composition measurements, original gates and limitations](s0_overnight.html#no-s0-composition).
+
+# Recorded no-S0 development replays
+
+These displays reconstruct actual recorded states in matching native scene geometry. The 21 runtime collision covers were materialized in their normal hidden group 4 while ordinary native visual groups were shown. Full-file decode and sampled-frame visual reviews passed; no new physics steps, policy execution, task result or skill promotion were added. The initial press decode helper failed because ffprobe was absent from PATH; the corrected review used the existing bundled FFmpeg, without repeating the episode or render.
+
+The small mechanism is partly occluded by the hand. The earlier 3.628879 mm relative endpoint measurement comes from public RGB-D evidence; this video does not independently establish that quantitative displacement, contact retention or a press skill.
+
+This is the completed 50 mm development episode: closure remained unknown, followed by API-verified lift and a one-second active firm hold with fresh endpoint geometry. It is not a passive-rest, carry, release, atomic-grasp or reliability certificate. The 30 and 70 mm approaches were refused before movement and have no recorded-motion video.
+
+[Press and 50 mm recorded-motion players, exact receipts and reviewed contact sheets](s0_overnight.html#no-s0-recorded-development).
+
+# T48 p9 completed; operator closure, replay source checks and active-hold scope
+
+T48 wheel-chock version 4, p9 completed once as an audited harness-only no-bundle refusal: 20 final records, 18 arm-reach refusals and two clearance refusals. No S0 rehearsal or task scene ran; counted=false and judged=null. This establishes neither an S0 tracking failure nor physical impossibility.
+
+The operator closed this loop after one completed attempt to prioritize generic integration and scripted-skill/video work. The three-number allowance was a ceiling; p10 was not admitted. Closure occurred before the original 20:50:06 UTC shared deadline, without resetting it. The driver exited 1 after 347.268495 seconds; the public runner reports 3.8 seconds. Structured candidate/search/S2 and planner-call counts remain null; these clocks are not interchangeable.
+
+Completed totals: 82 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 29 current-checkpoint attempts.
+
+Dated launch — 14 December 2026, 20:25:06 UTC: fresh t48 wheel-chock version 4, p9 started with the existing fixed brief and current public source. The shared 1,500-second loop deadline is 20:50:06 UTC, with at most three new numbers beginning at p9 (p9–p11). The command sets --max-passes 1 and local-only reporting. This original launch is retained as dated history; the completed p9 result and operator closure are reported above.
+
+The fresh normal-runtime observation returned 11 objects with recorded initial geometry, AKP 3350, implicit arm servo and v25 policy-engine identity; the frozen release remained unchanged. A generic lift/setback world probe found one mapped numbered thing (#4), with I=0.6773 and 128 feasible grasps among 504; the other ten numbers had no mapped mesh. The no-commit dry source retained the binder grasp refusal and moved=false. Eight public files were sealed and the source qualified, without executing a task plan. Planner-call count is null in the public receipt, not a measured zero. Source qualification does not establish an accepted grasp, trajectory or task result.
+
+Covered replay preparation passed two pure source tests. A separate source contract checked 43 hand-mesh sources and 21 declared covers using XML declarations and opaque hashes only. Those source checks alone did not materialize or qualify a native model. The later root-reviewed recorded-state replay receipts and players are linked above; earlier published videos remain unchanged.
+
+The completed 50 mm diagnostic now has an exact public phase projection: closure at tick 212 still had held=unknown and zero fresh object points; after lift at tick 275, depth supplied 308 points and held=yes; after the one-second active hold at tick 325, depth supplied 285 points and held=yes. The hold commanded firm/squeeze=1 over 50 ticks, with maximum measured finger motion 0.107992 rad. This is fresh loaded geometry at the endpoint of active hold, not passive-rest or atomic-grasp certification. It does not authorize continuation in a new episode: every later episode needs its own fresh prefix and downstream gates.
+
+Engineering scope disclosure: a source reviewer’s fixed display ranges extended into adjacent generic helper/property bodies beyond the authorized constructors. The reviewer disclosed the overrun and narrowed extraction by definitions. No payload, task/judged content or application execution was accessed; no detailed content is reproduced here. This was engineering review, not blind-planner or verifier work.
+
+The preceding t26-loop/native-diagnostics report is verified live: commit 461bc43, successful Pages deployment 49384405581 and 33/33 exact published files, checked at 20:29:29 UTC. Earlier failures and attribution limitations remain preserved in dated history.
+
+[Completed t48 p9 and operator closure](s0_overnight.html#t48-p9-completed) · [Historical t48 launch and source receipts](s0_overnight.html#t48-current-p9) · [Replay preparation and 50 mm phase projection](s0_overnight.html#covered-replay-source) · [Engineering disclosure and byte publication receipt](s0_overnight.html#engineering-scope-note-2026-12-14).
+
 # T26 loop closed; native observation, passive-button and fixed-cube measurements
 
 T26 can-rack version 5, pass 7 completed once as an audited harness-only no-bundle refusal: nine final records, two arm-reach refusals and seven clearance refusals. No S0 rehearsal or task scene ran; counted=false and the judged word is null. All three admitted numbers, p5–p7, are now closed after one standard run each. Next number 8 was not admitted, the original shared deadline was not reset, and no task was certified. Search refusal does not establish an S0 tracking failure or physical impossibility.
@@ -18,7 +70,7 @@ This is one public RGB-D before/held-endpoint measurement on one passive mechani
 
 The predeclared 30/50/70 mm cube sequence completed once per condition, with no retries. The 30 mm approach was refused at 0.555907 mm flange/table clearance against the 5 mm requirement, before motion. The 50 mm condition recorded 325 ticks: closing remained unknown, then the existing 40 mm lift and one-second hold each returned API verified=true; fresh in-hand points were 308 after lift and 285 after hold, with five loaded fingers. The 70 mm approach was refused at 4.920853 mm palm/object clearance against 5 mm, before motion.
 
-All three conditions had clean runtime/recording integrity, 21 covers and zero S0 activity. The zero-tick refusals have backend_qualified=false because that gate requires positive ticks; they are not simulator faults. These are observation-only diagnostics, verified_skills remains empty and no skill is promoted. Geometry, mass and visibility differ, so the study does not establish an aperture cause, carry/release capability, task success or reliability. No new motion video is included: press and 50 mm replay are pending matching-runtime-geometry review; the refused 30/70 mm conditions have no recorded motion to replay.
+All three conditions had clean runtime/recording integrity, 21 covers and zero S0 activity. The zero-tick refusals have backend_qualified=false because that gate requires positive ticks; they are not simulator faults. These are observation-only diagnostics, verified_skills remains empty and no skill is promoted. Geometry, mass and visibility differ, so the study does not establish an aperture cause, carry/release capability, task success or reliability. At that snapshot, press and 50 mm replay were pending matching-runtime-geometry review; the later validated recorded-state displays are linked above. The refused 30/70 mm conditions have no recorded motion to replay.
 
 The grasp-domain source suite passed 28 pure tests; its three byte-identical scene copies passed source closure with 58 files each. Four scratch fixture sources compiled successfully in a separate raw-model check with no stepping or policy load; that compilation alone did not qualify cover injection or runtime physics. Eight search-budget characterization checks passed, followed by a documentation-only installation. Runtime budget enforcement was not added, and the earlier budget violation is not reclassified.
 
