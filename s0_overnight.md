@@ -1,3 +1,33 @@
+# Atomic pickup follow-up · physical retention failed
+
+A separate post-run public pose/contact readout shows physical retention failed in this atomic pickup: the object rose 29.783 mm, then descended 29.395 mm during the final 50-row internal rest while the palm moved at most 0.043 mm. The last object-hand contact was at row 290; object-table contact was recorded at rows 292–309. The original API result remains held unknown and unverified. No later carry ran, no new physics was executed, and this does not isolate a cause or certify a general skill.
+
+[Public pose/contact readout](s0_overnight_assets/link64_20261214/atomic_squeeze2/record_readout.json) · [Unchanged API readout](s0_overnight_assets/link64_20261214/atomic_squeeze2/public_readout.json).
+
+# Geometry observer · sparse-state diagnostic
+
+A focused diagnostic reproduced the rollout-tick-12 differences only at unused allocation index 6 in iM_colind, iM and iLD; all six active sparse entries agreed within a capacity of seven. Direct full observer before/after comparisons had passed up to this cross-rollout failure. This does not reclassify the original qualification failure, complete the 240-tick qualification, or activate the observer.
+
+[Diagnostic public readout](s0_overnight_assets/link64_20261214/sparse_state_diagnostic/public_readout.json). No task certificate.
+
+# Atomic scripted pickup · grasp unverified
+
+The atomic scripted squeeze-2 pickup ran 310 ticks, including its 40 mm lift and 50-tick internal rest. The API returned ok and reported four gripping fingers (five loaded fingertips), but held remained unknown: perception found 238 support-connected points and zero fresh unsupported in-hand points. No pickup was verified, and no subsequent active hold, refresh, carry or placement ran. All S0 counters and policy-drive flags were zero; no skill was certified. The atomic API changes target-cloud exclusion and lift/rest timing, so this is not an isolated squeeze comparison with the split probes.
+
+[Public diagnostic readout](s0_overnight_assets/link64_20261214/atomic_squeeze2/public_readout.json). Non-numbered diagnostic; daily50 totals are unchanged.
+
+# Latest completed measurements · 2026-12-14T16:59:41.736493+00:00
+
+Shape-sorter v6 p12 completed once in the standard harness: counted, audited judged FAIL. Its search scored 51 candidates; one rehearsal job measured 15 copies across three bundles. Full-reference tracking was 4/15 and holding through let-go was 11/15; the declared turn was delivered in 5/5, 5/5 and 0/5 copies. Bundle 1 ran in one task scene for 1,231 ticks. Public runner feedback reports a -66° turn relative to the palm against -60° requested, continuous contact at recorded ticks and 0.1 mm wrist displacement during the turn.
+
+The last finger left 86 rows after the release row while the wrist remained still through 170 rows. Placement failed: the object’s own middle ended 830 mm beside the final keypoint. Pickup used up to 5.8 mm of holding-finger penetration into the fixed table, so the run is not solid. These public runner measurements are not an independent certificate; no task solution is certified.
+
+[Standard pass page](search_harness/t17_shape_sorter_p12.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p12/public_readout.json) · [Runner feedback](s0_overnight_assets/link64_20261214/t17_p12/feedback.md).
+
+**66 completed harness attempts, 9 task-scene episodes, 0 certified current-version solutions; 13 completed attempts on the current checkpoint.**
+
+Earlier snapshots remain below.
+
 ### Stronger scripted grasp: lift refused
 
 One fixed squeeze-2 experiment closed for 213 ticks, loading all five fingertips. Lift planning then refused a finger path near a remembered part of the target: 4.139 mm clearance against a 4.181 mm required margin. No lift, hold or carry ran, so this does not test stronger-grip carry retention. All S0 counters and policy-drive flags stayed zero; no skill was certified.

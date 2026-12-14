@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-14T16:59:12.520490+00:00",
+  "status": "diagnostic_supports_unused_allocation_tail_mismatch",
+  "first_failure": {
+    "context": "rollout tick 12",
+    "different_fields": [
+      "iM_colind",
+      "iM",
+      "iLD"
+    ],
+    "exact_equal": false,
+    "fields_after": 188,
+    "fields_before": 188,
+    "focused_differences": {
+      "iLD": {
+        "active_indices": [],
+        "allocation_tail_indices": [
+          6
+        ],
+        "classification": "stable_sparse_layout"
+      },
+      "iM": {
+        "active_indices": [],
+        "allocation_tail_indices": [
+          6
+        ],
+        "classification": "stable_sparse_layout"
+      },
+      "iM_colind": {
+        "active_indices": [],
+        "allocation_tail_indices": [
+          6
+        ],
+        "classification": "stable_sparse_layout"
+      }
+    },
+    "index": 70,
+    "missing_fields": [],
+    "phase": "rollout",
+    "snapshots": {
+      "first_failure_after.npz": {
+        "sha256": "7009096db29b8084c7b837e1ce1191818a8dd141e93563455d3bb657229286a4",
+        "size_bytes": 58028
+      },
+      "first_failure_before.npz": {
+        "sha256": "bbcfa7d1e36403609010cbddfe6dcd30be6bc3218570e217268ae59471237e84",
+        "size_bytes": 58028
+      }
+    },
+    "sparse_after": {
+      "active": true,
+      "iM_colind_allocation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+      ],
+      "invalid_active_column_indices": [],
+      "layout": {
+        "capacity": 7,
+        "island_adr": [
+          0
+        ],
+        "island_nv": [
+          6
+        ],
+        "rowadr": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rownnz": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tail": 1,
+        "used": 6
+      },
+      "nC": 7,
+      "nidof": 6,
+      "nisland": 1,
+      "nv": 7,
+      "time": 0.2600000000000001
+    },
+    "sparse_before": {
+      "active": true,
+      "iM_colind_allocation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        -343597384
+      ],
+      "invalid_active_column_indices": [],
+      "layout": {
+        "capacity": 7,
+        "island_adr": [
+          0
+        ],
+        "island_nv": [
+          6
+        ],
+        "rowadr": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rownnz": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tail": 1,
+        "used": 6
+      },
+      "nC": 7,
+      "nidof": 6,
+      "nisland": 1,
+      "nv": 7,
+      "time": 0.2600000000000001
+    }
+  },
+  "qualification": false,
+  "native_observer_activated": false,
+  "limits": [
+    "This diagnostic reproduces differences in allocated but unused index6 while six active sparse entries agree.",
+    "Full direct observer before/after comparisons passed until this cross-rollout failure.",
+    "No original failure reclassified, no full240tick qualification yet."
+  ]
+}
