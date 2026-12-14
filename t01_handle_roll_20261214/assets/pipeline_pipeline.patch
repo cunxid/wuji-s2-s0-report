@@ -1,0 +1,1414 @@
+--- a/s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py
++++ b/s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py
+@@ -56,7 +56,7 @@
+ 
+ KIND = "turn_in_hand"
+ TURN_FIELDS = frozenset(("kind", "between", "about", "about_own", "degrees", "cycles",
+-                        "experimental_free_turn", "what", "wrist", "pivot_own", "feed_per_turn_m"))
++                        "experimental_free_turn", "what", "wrist", "pivot_own", "feed_per_turn_m", "geometry"))
+ # HISTORICAL STATIC RANGE (retired checkpoint, object mode, things held free in the air; probes p8, p8b, p11): degrees a cycle, cycles, seconds a
+ # cycle. p8: 20 to 120 deg a 2 s cycle x 4 cycles on cube42 and sphere60 (share 0.97 to 1.02, held 336/336); p11 (the
+ # scene's own generator, a 54 mm cube, 18 recordings, 6 axes): 45 and 90 deg a cycle, 1 and 2 cycles.
+@@ -86,6 +86,147 @@
+ 
+ def _names(kps):
+     return [str(k.get("name") or "K%d" % (i + 1)) for i, k in enumerate(kps)]
++
++
++def _geometry_spec(value):
++    """Explicit physical geometry; a declared axis is never inferred from the mesh bounds."""
++    vectors = ("axis_own", "point_own_m", "working_face_own", "face_start_world", "face_end_world")
++    limits = {"max_axis_direction_deg": (2.0, 45.0), "max_axis_line_drift_mm": (2.0, 100.0),
++              "max_face_error_deg": (5.0, 45.0)}
++    fields = {"kind", "preserve_face_until", *vectors, *limits}
++    if not isinstance(value, dict) or value.get("kind") != "axial_roll":
++        raise ValueError("turn geometry requires kind axial_roll and explicit physical axis/face geometry")
++    if set(value) - fields:
++        raise ValueError("unsupported axial_roll geometry field(s): " + ", ".join(sorted(str(k) for k in set(value) - fields)))
++    number = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(float(x))
++    out = {"kind": "axial_roll"}
++    for key in vectors:
++        v = value.get(key)
++        if not (isinstance(v, (list, tuple)) and len(v) == 3 and all(number(x) for x in v)):
++            raise ValueError("axial_roll geometry.%s must be an explicit finite 3-vector" % key)
++        v = np.asarray(v, float)
++        if key != "point_own_m":
++            scale = float(np.max(np.abs(v)))
++            if scale == 0.0:
++                raise ValueError("axial_roll geometry.%s must be nonzero" % key)
++            v = v / scale
++            v = v / np.linalg.norm(v)
++        out[key] = v.tolist()
++    for key, (default, maximum) in limits.items():
++        v = value.get(key, default)
++        if not number(v) or not 0.0 < float(v) <= maximum:
++            raise ValueError("axial_roll geometry.%s must be a finite number in (0, %g]" % (key, maximum))
++        out[key] = float(v)
++    if "preserve_face_until" in value:
++        if value["preserve_face_until"] != "release":
++            raise ValueError('axial_roll geometry.preserve_face_until must be "release" when supplied')
++        out["preserve_face_until"] = "release"
++    return out
++
++
++def geometry_reference(reference, rows, geometry, axis_thing, sk, *, world_from_plan_q=(1., 0., 0., 0.)):
++    """Validate every final dense turn row, including entry; reference geometry, not native delivery.
++
++    Physical axis: point_own_m + t * axis_own in the mesh frame. Line drift is the
++    perpendicular displacement of that point from its entry world line; axial feed
++    is allowed. Direction drift is measured separately. Wrist-relative metrics are
++    reported, but world invariance is the declared constraint. Face targets are in
++    plan world, rotated explicitly for the bench. Optional retention ends before release.
++    """
++    g = _geometry_spec(geometry)
++    poses = []
++    for key in ("thing", "wrist"):
++        x = np.asarray(reference[key])
++        if x.ndim != 2 or x.shape[1] != 7 or x.dtype.kind not in "fiu" or not np.isfinite(x).all():
++            raise ValueError("axial_roll %s must contain finite numeric (rows, 7) poses" % key)
++        x = x.astype(float, copy=True)
++        scale = np.max(np.abs(x[:, 3:]), axis=1, keepdims=True)
++        if np.any(scale == 0):
++            raise ValueError("axial_roll pose quaternions must be nonzero")
++        q = x[:, 3:] / scale
++        x[:, 3:] = q / np.linalg.norm(q, axis=1, keepdims=True)
++        poses.append(x)
++    thing, wrist = poses
++    if thing.shape != wrist.shape:
++        raise ValueError("axial_roll thing/wrist rows must match")
++    integer = lambda v: isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_))
++    if not (isinstance(rows, (list, tuple)) and len(rows) == 2 and all(integer(v) for v in rows)
++            and 1 <= rows[0] <= rows[1] < len(thing)):
++        raise ValueError("axial_roll needs integer turn bounds and a preceding entry row")
++    first, last = map(int, rows)
++    entry = first - 1
++    end = last
++    if g.get("preserve_face_until") == "release":
++        release = reference.get("release_row")
++        if not integer(release) or not last < release < len(thing):
++            raise ValueError("axial_roll face retention needs a release row after the turn")
++        end = int(release) - 1
++    qframe = np.asarray(world_from_plan_q)
++    axis = np.asarray(axis_thing)
++    if (qframe.shape != (4,) or axis.shape != (3,) or qframe.dtype.kind not in "fiu" or axis.dtype.kind not in "fiu"
++            or not np.isfinite(qframe).all() or not np.isfinite(axis).all()
++            or np.linalg.norm(qframe) < 1e-9 or np.linalg.norm(axis) < 1e-9):
++        raise ValueError("axial_roll needs finite nonzero frame quaternion and declared axis")
++    qframe = sk.qnorm(qframe.astype(float))
++    axis = axis.astype(float) / np.linalg.norm(axis)
++    angle = lambda a, b: np.degrees(np.arccos(np.clip(np.sum(a * b, axis=-1), -1., 1.)))
++    direction = sk.qrot(thing[entry:last + 1, 3:], np.asarray(g["axis_own"]))
++    point = thing[entry:last + 1, :3] + sk.qrot(thing[entry:last + 1, 3:], np.asarray(g["point_own_m"]))
++    relative_direction = sk.qrot(sk.qconj(wrist[entry:last + 1, 3:]), direction)
++    relative_point = sk.qrot(sk.qconj(wrist[entry:last + 1, 3:]), point - wrist[entry:last + 1, :3])
++
++    def line_metrics(d, p):
++        angles = angle(d, d[0])
++        delta = p - p[0]
++        drift = 1000.0 * np.linalg.norm(delta - (delta @ d[0])[:, None] * d[0], axis=1)
++        if not np.isfinite(angles).all() or not np.isfinite(drift).all():
++            raise ValueError("axial_roll line measurements must be finite")
++        i, j = int(np.argmax(angles)), int(np.argmax(drift))
++        return {"max_axis_direction_deg": float(angles[i]), "axis_direction_row": entry + i,
++                "max_axis_line_drift_mm": float(drift[j]), "axis_line_drift_row": entry + j,
++                "entry_axis_direction": d[0].tolist(), "entry_axis_point_m": p[0].tolist()}
++
++    world, relative = line_metrics(direction, point), line_metrics(relative_direction, relative_point)
++    declared_error = float(np.degrees(np.arccos(np.clip(abs(float(axis @ np.asarray(g["axis_own"]))), 0., 1.))))
++    face = sk.qrot(thing[entry:end + 1, 3:], np.asarray(g["working_face_own"]))
++    want_start = sk.qrot(qframe, np.asarray(g["face_start_world"]))
++    want_end = sk.qrot(qframe, np.asarray(g["face_end_world"]))
++    start_error = float(angle(face[0], want_start))
++    end_error = float(angle(face[last - entry], want_end))
++    retained = angle(face[last - entry:], want_end)
++    retained_error = float(np.max(retained))
++    errors = []
++    for label, actual, allowed in (
++            ("declared axis differs from physical axis", declared_error, g["max_axis_direction_deg"]),
++            ("world axis direction drift", world["max_axis_direction_deg"], g["max_axis_direction_deg"]),
++            ("world physical axis line drift", world["max_axis_line_drift_mm"], g["max_axis_line_drift_mm"]),
++            ("working face at turn start", start_error, g["max_face_error_deg"]),
++            ("working face at turn end", end_error, g["max_face_error_deg"]),
++            ("working face after turn", retained_error, g["max_face_error_deg"])):
++        if not math.isfinite(actual) or actual > allowed + 1e-7:
++            errors.append("%s %.6g exceeds %.6g" % (label, actual, allowed))
++    return {"ok": not errors, "errors": errors, "rows": [entry, last], "samples": last - entry + 1,
++            "world": world, "wrist_relative": relative, "declared_axis_error_deg": declared_error,
++            "face_start_error_deg": start_error, "face_end_error_deg": end_error,
++            "face_retained_rows": [last, end], "face_retained_max_error_deg": retained_error,
++            "face_retained_worst_row": last + int(np.argmax(retained)),
++            "world_from_plan_q": qframe.tolist()}
++
++
++def geometry_check(scene, bench, rec, sk, *, bench_from_plan_q):
++    """Reference-only admission; no declaration leaves the motion's semantics unverified."""
++    g = rec.get("geometry")
++    if g is None:
++        return {"status": "unverified", "kind": None,
++                "is": "No physical axis/working-face geometry declared; arbitrary turn vectors do not establish semantic correctness."}
++    reports = {name: geometry_reference(ref, rec[key], g, rec["axis_thing"], sk, world_from_plan_q=q)
++               for name, ref, key, q in (("scene", scene, "rows", (1., 0., 0., 0.)),
++                                         ("bench", bench, "bench_rows", bench_from_plan_q))}
++    errors = [name + ": " + error for name, report in reports.items() for error in report["errors"]]
++    if errors:
++        raise ValueError("axial_roll geometry: " + "; ".join(errors))
++    return {"status": "verified_reference", "kind": "axial_roll", **reports,
++            "is": "Explicit geometry checked on final dense mesh-object/S0-wrist references; native same-run turn, contact and tracking admission still required."}
+ 
+ 
+ def spec(call):
+@@ -166,6 +307,11 @@
+     out = {"at": i + 1, "between": [bt[0], bt[1]], "about": [float(v) for v in a / np.linalg.norm(a)], "about_is": "world" if own is None else "own",
+            "degrees": float(deg), "cycles": int(cyc),
+            "degrees_per_cycle": float(deg) / cyc, "seconds_per_cycle": float(RANGE["seconds_per_cycle"])}
++    if "geometry" in m:
++        try:
++            out["geometry"] = _geometry_spec(m["geometry"])
++        except ValueError as exc:
++            return None, str(exc)
+     if experimental:
+         out["experimental_free_turn"] = True
+     if paired is not None:
+@@ -345,6 +491,8 @@
+            "profile": "motion_gen.turn_angle_rows(stroke_profile): %d rows still, %d cycle(s) of %g s (a stroke over the first %.2f of the cycle), %d rows still"
+                       % (MG.PAD, sp["cycles"], sp["seconds_per_cycle"], MG.STROKE, MG.PAD),
+            "range": {"degrees_per_cycle": list(RANGE["degrees_per_cycle"]), "cycles": list(RANGE["cycles"]), "measured_by": "atlas/MOTION_KINDS.md, the card turn_steps"}}
++    if sp.get("geometry") is not None:
++        rec["geometry"] = sp["geometry"]
+     if sp.get("paired") is not None:
+         rec.update(paired=dict(sp["paired"]), pivot_thing=np.asarray(mid_b if sp["paired"]["pivot_own"] is None else sp["paired"]["pivot_own"], float).tolist(),
+                    wrist="declared paired " + sp["paired"]["wrist"] + " profile; motion_gen.build_turn_steps, no finger command",
+--- a/s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md
++++ b/s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md
+@@ -302,9 +302,27 @@
+   with at most 90 degrees a cycle). This historical syntax permits 20 to 480 degrees; it is not a current-S0
+   capability claim. Explicit paired references use the repeated-stroke contract below.
+ - The motion accepts only `kind`, `between`, one of `about` / `about_own`, `degrees`, `cycles`,
+-  `experimental_free_turn`, `wrist`, `pivot_own`, `feed_per_turn_m`, and descriptive `what`.
++  `experimental_free_turn`, `wrist`, `pivot_own`, `feed_per_turn_m`, `geometry`, and descriptive `what`.
+   Unsupported or misspelled fields are refused.
+   `what` describes the intention; it does not add motion mechanics or contact permission.
++- OPTIONAL GEOMETRIC INTENT: `"geometry": {"kind": "axial_roll", "axis_own": [0, 0, 1],
++  "point_own_m": [0, 0, 0], "working_face_own": [0, 1, 0], "face_start_world": [0, 0, -1],
++  "face_end_world": [1, 0, 0]}` declares a physical axis line and required working-face normals.
++  All five vectors are mandatory, finite, and in the stated mesh/plan-world frames; direction vectors must
++  be nonzero. They must come from the public geometry, not a bounding-box assumption. This contract validates
++  the chosen axis, pivot and carry heading; it does not change them or infer a functional axis from the mesh middle.
++  The example targets are compatible only with a suitable starting attitude, signed angle and pivot.
++  `max_axis_direction_deg`, `max_axis_line_drift_mm`, `max_face_error_deg` default to 2 degrees, 2 mm and
++  5 degrees. Explicit tolerances must be positive finite numbers, at most 45 degrees or 100 mm; booleans are refused.
++  The final dense scene AND bench references must preserve the physical axis direction in the world and keep
++  its declared point on the entry axis line through every turn row, including the preceding entry and inclusive
++  last row. Translation along that line is allowed. The declared turn axis must be parallel to the physical axis;
++  the working face must align with both required normals at entry/end. World targets use the bench's bind rotation.
++  Optional `"preserve_face_until": "release"` also requires the final face direction through the last held row;
++  omit it when a later action intentionally changes the attitude. Contradictions refuse the candidate build.
++  Without `geometry`, legacy turns remain permitted and visibly **geometry unverified**: arbitrary vectors and
++  descriptive `what` do not establish semantic correctness. Geometry passing proves only the generated reference;
++  the same-run native turn, contact, tracking-loss and composed-action admission conditions still apply.
+ - PAIRED REFERENCE (unvalidated for current S0): add `"wrist": "ratchet"` to use the existing
+   `motion_gen.build_turn_steps` profile. During each 2 s cycle the object and wrist turn together
+   for the first 0.7 s; the object then holds its angle while the wrist returns over 1.0–1.6 s.
+--- a/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md
+@@ -209,6 +209,12 @@
+ - `score["actions"]`: the rows, the thing's peak speed, acceleration and turn rate, `arrives_with_m_s`, `reaches_mm_from_to`,
+   `outside_the_probed_range`. `untested` is ALWAYS true with an action: the model never saw one (its data stops at 0.5 m/s and 4 m/s2; a
+   strike arriving with 0.4 m/s asks 19 m/s2, a shake of 20 mm at 2.5 Hz 6 m/s2). F is a guess there; the rehearsal decides.
++- `motion.geometry.kind: "axial_roll"` opts into the explicit physical axis/working-face contract in
++  `S2_PLAN.md`. `score["turn_in_hand"]["geometry_validation"]` and `tn.brief(score)["turn_geometry"]`
++  report final dense scene/bench checks, their row bounds, world direction/line drift, diagnostic wrist-relative
++  drift, and required face alignment. Contradictory geometry refuses the build before arm/predictor scoring.
++  An undeclared contract is visibly `unverified`, without changing legacy admission. Reference verification
++  neither identifies the physical axis independently nor qualifies S0 delivery; native rehearsal remains required.
+ - `score["turn_in_hand"]["material_point_sweep"]` reports dense reference geometry for each declared turn,
+   separately for final `scene` and `bench` rows. The point is the **S0 wrist origin on the preceding row**,
+   mapped into the mesh object's frame and then held fixed there (`point_own_m`, `point_source`). It is a proxy,
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_axial_roll_geometry.py
+@@ -0,0 +1,229 @@
++"""Generic final-reference axial-roll integration; synthetic inputs, no scene/native jobs."""
++import copy
++from contextlib import contextmanager
++import importlib.util
++import json
++from pathlib import Path
++import sys
++from unittest.mock import patch
++
++import numpy as np
++import pytest
++
++sys.dont_write_bytecode = True
++ROOT = Path(__file__).resolve().parents[2]
++LIVE = Path('/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet')
++for folder in ('runner', 'motion', 'place'):
++    sys.path.insert(0, str(LIVE / folder))
++
++
++def load(name, path):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++SCT = load('axial_geometry_scene_turn', ROOT / 'motion/scene_turn.py')
++SCT._MEASURE = load('axial_geometry_turn_measure', LIVE / 'motion/measure.py')
++tn = load('axial_geometry_tn', ROOT / 'search/tn.py')
++with patch.dict(sys.modules, {'measure': load('axial_geometry_measure', LIVE / 'motion/measure.py')}):
++    integration = load('axial_geometry_score_fixture', LIVE / 'search/tests/test_turn_material_sweep.py')
++paired = integration.paired
++OB, PG, sk = paired.OB, paired.PG, paired.sk
++tn.TN = LIVE
++tn._M.update(OB=OB, PG=PG, sk=sk, SCT=SCT, COUPLED=integration.coupled)
++integration.tn = tn
++
++
++def geometry(**changes):
++    return dict(kind='axial_roll', axis_own=[0., 0., 1.], point_own_m=[0., 0., 0.],
++                working_face_own=[0., 1., 0.], face_start_world=[0., 0., -1.],
++                face_end_world=[1., 0., 0.], **changes)
++
++
++@contextmanager
++def fixture(folder, *, carry='correct', motion=None):
++    original = paired.fixture
++
++    def axial_fixture(**fields):
++        ref, _, _, call = original(**fields)
++        # A synthetic asymmetric head offsets the bbox middle from the local-z physical line.
++        middle = np.array([.016, 0., 0.])
++        q = paired.quat([1., 0., 0.], -90.)
++        if carry == 'incompatible':
++            q = sk.qmul(paired.quat([0., 0., 1.], -90.), q)
++        old = ref['thing'].copy()
++        ref['thing'][:, 3:] = sk.qmul(q, sk.qconj(sk.qnorm(ref['X'][3:])))
++        local = sk.pmul(np.c_[-sk.qrot(sk.qconj(old[:, 3:]), old[:, :3]), sk.qconj(old[:, 3:])], ref['palm'])
++        ref['palm'] = sk.pmul(ref['thing'], local)
++        K = tn._thing_middle_rows(ref, middle)[[0, 30, 100, 260, 379]]
++        call['keypoints'] = [dict(name=f'K{i + 1}', x=v[0], y=v[1], z=v[2]) for i, v in enumerate(K)]
++        call['motion'].update(about_own=[0., 0., 1.], degrees=-90., cycles=1,
++                              wrist='still', pivot_own=[0., 0., 0.], geometry=geometry())
++        call['motion'].update(motion or {})
++        return ref, middle, K, call
++
++    with patch.object(paired, 'fixture', side_effect=axial_fixture), integration.score_fixture(folder) as result:
++        yield result
++
++
++@pytest.mark.parametrize('change', [
++    {'kind': 'other'}, {'extra': 1}, {'point_own_m': None}, {'axis_own': [0., 0., 0.]},
++    {'face_start_world': [0., False, 1.]}, {'working_face_own': [0., np.nan, 1.]},
++    {'face_end_world': [0., np.inf, 1.]}, {'max_axis_direction_deg': True},
++    {'max_axis_direction_deg': 46.}, {'max_axis_line_drift_mm': 0.},
++    {'max_axis_line_drift_mm': 101.}, {'max_face_error_deg': -1.},
++    {'max_face_error_deg': np.inf}, {'preserve_face_until': False},
++])
++def test_strict_geometry_parser_refuses_before_build(change, tmp_path):
++    with fixture(tmp_path) as (context, plan, _, _):
++        plan['calls'][0]['motion']['geometry'].update(change)
++        with patch.object(context, '_forms', side_effect=AssertionError('invalid geometry reached builder')):
++            result = context._score_cpu(plan, {'middle': 'recorded'})
++    assert not result['ok'] and 'geometry' in result['why']
++    assert 'reached builder' not in result['why']
++
++
++def test_explicit_geometry_requires_every_physical_vector(tmp_path):
++    with fixture(tmp_path) as (context, plan, _, _):
++        for field in ('axis_own', 'point_own_m', 'working_face_own', 'face_start_world', 'face_end_world'):
++            missing = copy.deepcopy(plan)
++            del missing['calls'][0]['motion']['geometry'][field]
++            result = context._score_cpu(missing, {'middle': 'recorded'})
++            assert not result['ok'] and field in result['why']
++        for invalid in (None, 'axial_roll', [], True):
++            malformed = copy.deepcopy(plan)
++            malformed['calls'][0]['motion']['geometry'] = invalid
++            result = context._score_cpu(malformed, {'middle': 'recorded'})
++            assert not result['ok'] and 'geometry' in result['why']
++
++
++@pytest.mark.parametrize('motion,carry,error', [
++    ({'about_own': [1., 0., 0.]}, 'correct', 'declared axis differs from physical axis'),
++    ({'pivot_own': [.016, 0., 0.]}, 'correct', 'physical axis line drift'),
++    ({}, 'incompatible', 'working face at turn end'),
++    ({'geometry': dict(geometry(), face_start_world=[0., 0., 1.])}, 'correct', 'working face at turn start'),
++])
++def test_production_candidate_refuses_semantic_contradiction(tmp_path, motion, carry, error):
++    with fixture(tmp_path, carry=carry, motion=motion) as (context, plan, _, _):
++        result = context._score_cpu(plan, {'middle': 'recorded'})
++    assert not result['ok'], result
++    assert result['where'] == 'the final dense turn geometry' and error in result['why']
++
++
++def test_bbox_default_pivot_is_not_silently_physical_axis(tmp_path):
++    with fixture(tmp_path) as (context, plan, _, _):
++        for field in ('wrist', 'pivot_own'):
++            plan['calls'][0]['motion'].pop(field)
++        result = context._score_cpu(plan, {'middle': 'recorded'})
++    assert not result['ok']
++    assert '22.6274' in result['why'] and 'physical axis line drift' in result['why']
++
++
++@pytest.mark.parametrize('mode,feed', [('still', 0.), ('ratchet', .008)])
++def test_correct_roll_final_dense_score_brief_bundle_and_identity(tmp_path, mode, feed):
++    with fixture(tmp_path, motion={'wrist': mode, 'feed_per_turn_m': feed}) as (context, plan, _, finals):
++        raw = context._score_cpu(plan, {'middle': 'recorded', 'grasp_time_scale': 1.5})
++        assert raw['ok'], raw
++        report = raw['turn_in_hand']['geometry_validation']
++        assert report['status'] == 'verified_reference'
++        for name, reference, key in zip(('scene', 'bench'), finals[-1], ('rows', 'bench_rows')):
++            item, rows = report[name], raw['turn_in_hand'][key]
++            assert item['rows'] == [rows[0] - 1, rows[1]]
++            assert item['samples'] == rows[1] - rows[0] + 2 and item['samples'] > 100
++            assert item['world']['max_axis_direction_deg'] < 1e-4
++            assert item['world']['max_axis_line_drift_mm'] < 1e-4
++            assert item['wrist_relative']['max_axis_direction_deg'] < 1e-4
++            assert item['face_start_error_deg'] < 1e-4 and item['face_end_error_deg'] < 1e-4
++        np.testing.assert_allclose(report['scene']['world']['entry_axis_direction'], [0., 1., 0.], atol=1e-7)
++        np.testing.assert_allclose(report['bench']['world']['entry_axis_direction'],
++                                   sk.qrot(sk.qconj(integration.BIND_QUATERNION), np.array([0., 1., 0.])), atol=1e-7)
++        score = context._finish(raw)
++        assert score['F'] is None and score['requires_rehearsal'] is True and score['untested'] is True
++        assert tn.brief(score)['turn_geometry'] == report
++        assert any(r['kind'] == 'turn_geometry' and 'native same-run' in r['says'] for r in score['reasons'])
++        bundle = Path(context.save(plan, score, tmp_path / 'bundle'))
++        stored = json.loads((bundle / 'bundle.json').read_text())
++        assert stored['rows']['turn_in_hand']['geometry_validation'] == report
++        assert stored['scores']['turn_in_hand']['geometry_validation'] == report
++        changed = copy.deepcopy(plan)
++        changed['calls'][0]['motion']['geometry']['max_face_error_deg'] = 6.
++        with pytest.raises(ValueError, match='not the one that was scored'):
++            context.save(changed, score, tmp_path / 'changed')
++        assert not (tmp_path / 'changed').exists()
++
++
++@pytest.mark.parametrize('form', ['scene', 'bench'])
++def test_dense_interior_damage_and_invalid_wrist_refuse(tmp_path, form):
++    with fixture(tmp_path) as (context, plan, _, _):
++        original = context._refs
++        def corrupt(*args):
++            refs = list(original(*args))
++            ref = copy.deepcopy(refs[form == 'bench'])
++            rows = np.flatnonzero(np.diff(ref['thing'][:, 3], prepend=ref['thing'][0, 3]) != 0)
++            row = int(rows[len(rows) // 2])
++            ref['thing'][row, :3] += [.03, .03, .03]
++            refs[form == 'bench'] = ref
++            return tuple(refs)
++        with patch.object(context, '_refs', side_effect=corrupt):
++            result = context._score_cpu(plan, {'middle': 'recorded', 'grasp_time_scale': 1.5})
++        assert not result['ok'] and f'{form}:' in result['why'] and 'physical axis line drift' in result['why']
++        def invalid_wrist(*args):
++            refs = list(original(*args))
++            refs[form == 'bench']['wrist'][1, 3:] = 0.
++            return tuple(refs)
++        with patch.object(context, '_refs', side_effect=invalid_wrist):
++            result = context._score_cpu(plan, {'middle': 'recorded'})
++        assert not result['ok'] and 'nonzero' in result['why']
++
++
++def test_optional_downstream_face_retention_uses_final_dense_rows(tmp_path):
++    with fixture(tmp_path) as (context, plan, _, _):
++        original = context._refs
++        def late_face_loss(*args):
++            refs = original(*args)
++            for ref in refs:
++                row = int(ref['release_row']) - 2
++                q = paired.quat([0., 0., 1.], 20.)
++                for field in ('thing', 'wrist'):
++                    ref[field][row, 3:] = sk.qmul(q, ref[field][row, 3:])
++            return refs
++        with patch.object(context, '_refs', side_effect=late_face_loss):
++            ordinary = context._score_cpu(plan, {'middle': 'recorded'})
++            assert ordinary['ok'], ordinary
++            plan['calls'][0]['motion']['geometry']['preserve_face_until'] = 'release'
++            retained = context._score_cpu(plan, {'middle': 'recorded'})
++        assert not retained['ok'] and 'working face after turn' in retained['why']
++
++
++def test_legacy_geometry_unverified_visible_without_new_admission(tmp_path):
++    with fixture(tmp_path, motion={'about_own': [1., 0., 0.]}) as (context, plan, _, _):
++        plan['calls'][0]['motion'].pop('geometry')
++        raw = context._score_cpu(plan, {'middle': 'recorded'})
++        assert raw['ok'], raw
++        score = context._finish(raw)
++    assert tn.brief(score)['turn_geometry']['status'] == 'unverified'
++    assert any(r['kind'] == 'turn_geometry' and 'semantic correctness' in r['says'] for r in score['reasons'])
++    assert score['F'] is None and score['requires_rehearsal'] is True
++
++
++@pytest.mark.parametrize('form', ['scene', 'bench'])
++def test_interior_axis_attitude_loss_and_inclusive_last_row_refuse(tmp_path, form):
++    with fixture(tmp_path) as (context, plan, _, _):
++        clean = context._score_cpu(plan, {'middle': 'recorded'})
++        assert clean['ok'], clean
++        rows = clean['turn_in_hand']['rows' if form == 'scene' else 'bench_rows']
++        original = context._refs
++        for row in (rows[0] + 77, rows[1]):
++            def tilted(*args):
++                refs = original(*args)
++                ref = refs[form == 'bench']
++                q = paired.quat([1., 0., 0.], 10.)
++                for field in ('thing', 'wrist'):
++                    ref[field][row, 3:] = sk.qmul(q, ref[field][row, 3:])
++                return refs
++            with patch.object(context, '_refs', side_effect=tilted):
++                bad = context._score_cpu(plan, {'middle': 'recorded'})
++            assert not bad['ok'] and f'{form}:' in bad['why']
++            assert 'world axis direction drift' in bad['why']
+--- a/s2/outputs/harness_round/s0skill/tracknet/search/tn.py
++++ b/s2/outputs/harness_round/s0skill/tracknet/search/tn.py
+@@ -544,6 +544,7 @@
+             "keypoints_not_met": [{k: x[k] for k in ("keypoint", "nearest_mm")} for x in (score.get("keypoints") or []) if not x["met"]] or None,
+             "job_is_the_action": True if (score.get("place") or {}).get("set_down_wanted") is False else None,
+             "actions": [{k: a.get(k) for k in ("kind", "at", "rows", "thing_peak_speed_m_s", "thing_peak_acc_m_s2", "thing_peak_turn_rate_deg_s")} for a in (score.get("actions") or [])] or None,
++            "turn_geometry": copy.deepcopy((score.get("turn_in_hand") or {}).get("geometry_validation")),
+             "turn_material_point_sweep": copy.deepcopy((score.get("turn_in_hand") or {}).get("material_point_sweep")),
+             "grasp": (score.get("grasp") or {}).get("id") or "%s @ %s deg" % (str((score.get("grasp") or {}).get("recording")).split("/")[-1][:40], (score.get("grasp") or {}).get("psi_deg")),
+             "wrist_offset_mm": ({k[:-2]: round(1000.0 * float(v), 1) for k, v in ((score.get("grasp") or {}).get("wrist_offset") or {}).items()
+@@ -1800,6 +1801,18 @@
+             t0 = time.perf_counter()
+             S, R = self._refs(ref_s, ref_b)
+             sec["build_scene"], sec["build_bench"] = tb[0], tb[1] + (time.perf_counter() - t0)
++            tr_ = handed.get("turn_in_hand")
++            if tr_ is not None:
++                SCT = _turn_mod()
++                add_b = len(R["thing"]) - len(ref_b["thing"])
++                tr_["bench_rows"] = [int(v) + add_b for v in tr_["flat_copy_rows"]]
++                where = "the final dense turn geometry"
++                bench_q = (1., 0., 0., 0.)
++                if tr_.get("geometry") is not None:
++                    TD, _ = OB.helpers()
++                    _, bind_q = TD.bind_transform(OB.recording(ref_b["clip_path"])["path"], ref_b["anchor"], float(ref_b["psi_rad"]))
++                    bench_q = sk.qconj(sk.qnorm(bind_q))
++                tr_["geometry_validation"] = SCT.geometry_check(S, R, tr_, sk, bench_from_plan_q=bench_q)
+             # --- what the rows do
+             where = "the kinematics"
+             t0 = time.perf_counter()
+@@ -1817,7 +1830,6 @@
+                      "moves_mm": _r(Ks["fixed"]["moves_mm"], 2), "turns_deg": _r(Ks["fixed"]["turns_deg"], 2), "allowed_mm": RIGID_MM, "allowed_deg": RIGID_DEG,
+                      "row": Ks["fixed"]["row"], "recorded_turn_in_the_hand_on_the_carry": recorded_turn,
+                      "flat_ground_copy": {"moves_mm": _r(Kb["fixed"]["moves_mm"], 2), "turns_deg": _r(Kb["fixed"]["turns_deg"], 2)}}
+-            tr_ = handed.get("turn_in_hand")
+             if tr_ is not None:
+                 # THE DECLARED TURN IN THE HAND is the wrist rule's one exception on the built rows: before the window and after it the wrist is fixed against
+                 # the thing as always (two relative poses, each held to 3 mm and 2 deg); inside it the wrist is still in the world; and the two relative poses
+@@ -1919,6 +1931,8 @@
+                 h.update(np.ascontiguousarray(np.round(np.asarray(x, float), 6).astype(np.float32)).tobytes())
+             if tr_ is not None and tr_.get("paired") is not None:
+                 h.update(json.dumps(tr_["paired"], sort_keys=True, separators=(",", ":")).encode())
++            if tr_ is not None and tr_.get("geometry") is not None:
++                h.update(json.dumps(tr_["geometry"], sort_keys=True, separators=(",", ":")).encode())
+             rec = OB.recording(spec)
+             T_s = int(len(ref_s["thing"]))
+             budget = None
+@@ -2320,6 +2334,10 @@
+                             "try": ["the rehearsal MEASURES the turn (its share of the asked angle about the asked axis, the hold) and drops a bundle that does not deliver it: "
+                                     "send three bundles of DIFFERENT recordings", "the recordings differ much in which axis they can turn the thing about: score every recording"]})
+             res["untested"] = True
++        geometry = (res.get("turn_in_hand") or {}).get("geometry_validation")
++        if geometry is not None:
++            reasons.append({"about": "geometry", "kind": "turn_geometry", "says": geometry["is"],
++                            "status": geometry["status"]})
+         sweep = (res.get("turn_in_hand") or {}).get("material_point_sweep")
+         if sweep is not None:
+             parts = []
+@@ -2523,8 +2541,18 @@
+         paired = (_handed.get("turn_in_hand") or {}).get("paired")
+         if paired is not None:
+             h.update(json.dumps(paired, sort_keys=True, separators=(",", ":")).encode())
++        turn_geometry = (_handed.get("turn_in_hand") or {}).get("geometry")
++        if turn_geometry is not None:
++            h.update(json.dumps(turn_geometry, sort_keys=True, separators=(",", ":")).encode())
+         if h.hexdigest()[:16] != score.get("traj_sha"):
+             raise ValueError("the trajectory built for the bundle is not the one that was scored (hash %s against %s): the plan or the options changed" % (h.hexdigest()[:16], score.get("traj_sha")))
++        if turn_geometry is not None:
++            turn_record = _handed["turn_in_hand"]
++            add_b = len(R["thing"]) - len(ref_b["thing"])
++            turn_record["bench_rows"] = [int(v) + add_b for v in turn_record["flat_copy_rows"]]
++            TD, _ = OB.helpers()
++            _, bind_q = TD.bind_transform(OB.recording(ref_b["clip_path"])["path"], ref_b["anchor"], float(ref_b["psi_rad"]))
++            _turn_mod().geometry_check(S, R, turn_record, sk, bench_from_plan_q=sk.qconj(sk.qnorm(bind_q)))
+         path = Path(path)
+         path.mkdir(parents=True, exist_ok=True)
+         names = list(sk.PHASES)
+--- a/s2/outputs/harness_round/s0skill/atlas/rotation_scan.py
++++ b/s2/outputs/harness_round/s0skill/atlas/rotation_scan.py
+@@ -1,73 +1,217 @@
+ #!/usr/bin/env python3
+-"""rotation_scan: what the recorded clips on this machine teach about turning a thing IN THE HAND.
+-
+-    pixi run python rotation_scan.py        -> atlas/rotation_library.json
+-
+-For every recorded clip (data/forge_releases/v9001/*/trajectories/*/*/*.npz): how far the thing is turned about each of its
+-own axes while the wrist turns little (the fingers do it), in stretches of steady turning. A stretch = at least 1.5 s in
+-which the thing's turn rate about one own axis stays over 15 deg/s and the wrist turns less than a third as far. Per
+-stretch: the frames, the own axis, the direction, the degrees, the mean rate, how far the wrist turned, whether the thing
+-is off the ground, and the grasp at its first frame (the palm in the thing's frame, the 20 finger angles): the pose a
+-generated turn has to start from. Nothing is simulated; no task is read.
++"""Discover recorded object-relative turns; no policy or simulation evidence.
++
++Pose-only candidate extraction for atlas/rotation_scan.py. Output keeps the existing stretches
++schema used by offline_build.twirl_entry, adding explicit geometry/classification
++and demonstration-only fields. Import has no catalog scan or write side effect.
+ """
+-import glob
++from pathlib import Path
++import argparse
++import hashlib
++import math
++import os
++import resource
++import sys
++import tempfile
+ import json
+-import struct
+-from pathlib import Path
+-
++import time
++import zipfile
+ import numpy as np
+ 
+-REPO = Path("/home/jimmy/workspace/wuji-rl-gmt")
+-ROOT = REPO / "data/forge_releases/v9001"
+-OUT = Path(__file__).resolve().parent / "rotation_library.json"
+-
+-
+-def rot(q):
+-    w, x, y, z = q / np.linalg.norm(q)
+-    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+-                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+-
+-
+-def rotvec(R):
+-    c = np.clip((np.trace(R) - 1) / 2, -1, 1)
+-    a = np.arccos(c)
+-    if a < 1e-9:
+-        return np.zeros(3)
+-    return a / (2 * np.sin(a)) * np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
+-
+-
+-def extents(stl):
+-    raw = stl.read_bytes()
+-    n = struct.unpack("<I", raw[80:84])[0]
+-    tri = np.frombuffer(raw, dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), count=n, offset=84)
+-    v = tri["v"].reshape(-1, 3)
+-    return (v.max(0) - v.min(0)).astype(float)
+-
+-
+-lib = []
+-for f in sorted(glob.glob(str(ROOT / "*/trajectories/*/*/*.npz"))):
+-    p = Path(f)
+-    supplier, group, asset = p.parts[-5], p.parts[-3], p.parts[-2]
++REPO = Path('/home/jimmy/workspace/wuji-rl-gmt')
++ROOT = REPO / 'data/forge_releases/v9001'
++OUT = Path(__file__).resolve().parent / 'rotation_library_pose_candidates.json'
++HISTORICAL = REPO / 's2/outputs/harness_round/s0skill/atlas/rotation_library.json'
++DEFAULTS = dict(fps=50.0, smooth_s=0.5, rate_min_deg_s=15.0, bout_min_s=1.5,
++                turn_min_deg=60.0, target_turn_deg=90.0,
++                palm_axis_max_deg=15.0, world_axis_max_deg=20.0,
++                relative_origin_max_mm=25.0, step_max_deg=30.0)
++
++
++def validate_settings(settings):
++    unknown = set(settings) - set(DEFAULTS)
++    if unknown:
++        raise ValueError('unknown discovery settings: ' + ', '.join(sorted(unknown)))
++    cfg = dict(DEFAULTS, **settings)
++    for key, value in cfg.items():
++        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
++            raise ValueError(f'{key} must be finite and positive')
++    for key in ('palm_axis_max_deg', 'world_axis_max_deg', 'step_max_deg'):
++        if cfg[key] >= 180:
++            raise ValueError(f'{key} must be less than 180 degrees')
++    if cfg['target_turn_deg'] < cfg['turn_min_deg']:
++        raise ValueError('target_turn_deg must be at least turn_min_deg')
++    if not all(math.isfinite(cfg['fps']*cfg[k]) for k in ('smooth_s', 'bout_min_s')):
++        raise ValueError('sampling durations overflow')
++    return cfg
++
++
++def file_pin(path):
++    path = Path(path).resolve()
++    before = path.stat()
++    digest = hashlib.sha256()
++    with path.open('rb') as stream:
++        for block in iter(lambda: stream.read(1024*1024), b''):
++            digest.update(block)
++    after = path.stat()
++    if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
++        raise ValueError(f'source changed while hashing: {path}')
++    return {'path': str(path), 'sha256': digest.hexdigest(), 'bytes': after.st_size,
++            'mtime_ns': after.st_mtime_ns}
++
++
++def memory_available_kib():
++    for line in Path('/proc/meminfo').read_text().splitlines():
++        if line.startswith('MemAvailable:'):
++            return int(line.split()[1])
++    raise RuntimeError('MemAvailable is unavailable; cannot establish resource guard')
++
++
++def resource_guard():
++    available = memory_available_kib()
++    if available < 14*1024*1024:
++        raise RuntimeError(f'resource_stop: MemAvailable={available} KiB is below 14 GiB')
++    return available
++
++
++def _atomic_json(path, payload):
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    name = None
+     try:
+-        z = np.load(f, allow_pickle=True)
+-        O, Wr = np.asarray(z["object_pose_w"], float), np.asarray(z["wrist_pose_w"], float)
+-        Q = np.asarray(z["reference_qpos"], float)[:, -20:] if "reference_qpos" in z.files else None
+-    except Exception:
+-        continue
+-    n = len(O)
+-    if n < 100:
+-        continue
+-    R = np.array([rot(q) for q in O[:, 3:]])
+-    Rw = np.array([rot(q) for q in Wr[:, 3:]])
+-    step = np.array([rotvec(R[i].T @ R[i + 1]) for i in range(n - 1)])          # the thing's turn per frame, in its own frame (rad)
+-    wstep = np.array([np.linalg.norm(rotvec(Rw[i].T @ Rw[i + 1])) for i in range(n - 1)])
+-    stl = ROOT / supplier / "assets" / asset / "mesh.stl"
+-    ext = extents(stl) if stl.is_file() else None
+-    z0 = float(np.percentile(O[:, 2], 2))
+-    for ax in range(3):
+-        rate = np.degrees(step[:, ax]) * 50.0                                    # deg/s about this own axis
+-        smooth = np.convolve(rate, np.ones(25) / 25.0, mode="same")
+-        on = np.abs(smooth) > 15.0
++        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
++                                         prefix='.'+path.name+'.', suffix='.tmp', delete=False) as stream:
++            name = stream.name
++            json.dump(payload, stream, indent=2, allow_nan=False)
++            stream.write('\n')
++            stream.flush()
++            os.fsync(stream.fileno())
++        # Hard-link publication is atomic and refuses replacing any existing output.
++        os.link(name, path)
++    finally:
++        if name is not None:
++            Path(name).unlink(missing_ok=True)
++
++
++def qnorm(q):
++    q = np.asarray(q, dtype=np.float64)
++    norm = np.linalg.norm(q, axis=-1, keepdims=True)
++    if not np.isfinite(q).all() or np.any(norm < 1e-12):
++        raise ValueError('finite nonzero quaternion required')
++    return q / norm
++
++
++def qconj(q):
++    return np.asarray(q) * [1, -1, -1, -1]
++
++
++def qmul(a, b):
++    aw, ax, ay, az = np.moveaxis(a, -1, 0)
++    bw, bx, by, bz = np.moveaxis(b, -1, 0)
++    return np.stack([aw*bw-ax*bx-ay*by-az*bz, aw*bx+ax*bw+ay*bz-az*by,
++                     aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw], axis=-1)
++
++
++def qrot(q, v):
++    v = np.asarray(v, dtype=float)
++    qv = np.concatenate([np.zeros(v.shape[:-1] + (1,)), v], axis=-1)
++    return qmul(qmul(q, qv), qconj(q))[..., 1:]
++
++
++def rotation_vectors_deg(q):
++    """Shortest relative quaternion rotation; invariant to either input sign."""
++    q = qnorm(q)
++    q = np.where(q[..., :1] < 0, -q, q)
++    norm = np.linalg.norm(q[..., 1:], axis=-1)
++    angle = np.degrees(2*np.arctan2(norm, np.clip(q[..., 0], 0, 1)))
++    return q[..., 1:] * np.divide(angle, norm, out=np.zeros_like(angle), where=norm > 1e-12)[..., None]
++
++
++def inputs(object_pose, wrist_pose):
++    o, w = np.asarray(object_pose, float), np.asarray(wrist_pose, float)
++    if o.shape != w.shape or o.ndim != 2 or o.shape[1] != 7 or len(o) < 2:
++        raise ValueError('object/wrist poses must have matching (T,7) shape, T >= 2')
++    if not np.isfinite(o).all() or not np.isfinite(w).all():
++        raise ValueError('pose must be finite')
++    oq, wq = qnorm(o[:, 3:]), qnorm(w[:, 3:])
++    rel = qnorm(qmul(qconj(wq), oq))
++    pos = qrot(qconj(wq), o[:, :3]-w[:, :3])
++    return o, w, oq, wq, rel, pos
++
++
++def _twist(rel, axis, first, last):
++    d = qmul(qconj(rel[first]), rel[first:last+1])
++    # Axis-invariance admission below keeps this away from swing/twist singularity.
++    return np.degrees(np.unwrap(2*np.arctan2(d[:, axis+1], d[:, 0])))
++
++
++def _angle_from_first(v):
++    return float(np.degrees(np.arccos(np.clip(v @ v[0], -1, 1))).max())
++
++
++def _assess(data, first, last, axis, cfg):
++    o, w, oq, wq, rel, pos = data
++    unit = np.eye(3)[axis]
++    sl = slice(first, last+1)
++    twist = _twist(rel, axis, first, last)
++    step = rotation_vectors_deg(qmul(qconj(rel[first:last]), rel[first+1:last+1]))
++    wrist_steps = rotation_vectors_deg(qmul(qconj(wq[first:last]), wq[first+1:last+1]))
++    metrics = dict(frames=[int(first), int(last)], own_axis='xyz'[axis],
++                   signed_relative_twist_deg=float(twist[-1]),
++                   palm_axis_max_deviation_deg=_angle_from_first(qrot(rel[sl], unit)),
++                   world_axis_max_deviation_deg=_angle_from_first(qrot(oq[sl], unit)),
++                   relative_origin_max_displacement_mm=float(np.linalg.norm(pos[sl]-pos[first], axis=1).max()*1000),
++                   max_adjacent_relative_deg=float(np.linalg.norm(step, axis=1).max(initial=0)),
++                   wrist_path_deg=float(np.linalg.norm(wrist_steps, axis=1).sum()),
++                   wrist_max_orientation_change_deg=float(np.linalg.norm(rotation_vectors_deg(qmul(qconj(wq[first]),wq[sl])),axis=1).max()))
++    tests = {'relative_turn': abs(metrics['signed_relative_twist_deg']) >= cfg['turn_min_deg'],
++             'palm_axis_invariant': metrics['palm_axis_max_deviation_deg'] <= cfg['palm_axis_max_deg'],
++             'world_axis_invariant': metrics['world_axis_max_deviation_deg'] <= cfg['world_axis_max_deg'],
++             'relative_origin_stable': metrics['relative_origin_max_displacement_mm'] <= cfg['relative_origin_max_mm'],
++             'continuous_relative_orientation': metrics['max_adjacent_relative_deg'] <= cfg['step_max_deg']}
++    metrics['geometry_checks'] = tests
++    metrics['geometry_candidate'] = all(tests.values())
++    return metrics
++
++
++def assess_window(object_pose, wrist_pose, first, last, axis, **settings):
++    cfg = validate_settings(settings)
++    data = inputs(object_pose, wrist_pose)
++    if not isinstance(axis, (int, np.integer)) or axis not in range(3):
++        raise ValueError('axis must be an integer in 0..2')
++    if not all(isinstance(x, (int, np.integer)) for x in (first, last)) or not 0 <= first < last < len(data[0]):
++        raise ValueError('window must satisfy 0 <= first < last < T')
++    return _assess(data, first, last, axis, cfg)
++
++
++def scan_clip(object_pose, wrist_pose, *, extents_m=None, interaction=None, **settings):
++    """Return geometric recorded-turn candidates. No file reads/writes, no policy claim.
++
++    The smoothed RELATIVE rate finds a sustained bout. Its first target-size turn is
++    checked densely for axis invariance and origin stability. Pauses shorter than
++    the smoothing interval remain represented in the original dense poses; no pose
++    smoothing/resampling is applied. Wrist path is diagnostic, never an admission
++    ratio. Extent-based classification is geometric, not a semantic tool-axis guess.
++    """
++    cfg = validate_settings(settings)
++    data = inputs(object_pose, wrist_pose)
++    o, w, oq, wq, rel, pos = data
++    fps = float(cfg['fps'])
++    if fps <= 0 or cfg['target_turn_deg'] < cfg['turn_min_deg']:
++        raise ValueError('positive fps and target_turn_deg >= turn_min_deg required')
++    steps = rotation_vectors_deg(qmul(qconj(rel[:-1]), rel[1:]))
++    width = min(len(steps), max(1, int(round(cfg['smooth_s']*fps))))
++    min_bout = max(1, int(round(cfg['bout_min_s']*fps)))
++    if extents_m is not None:
++        extents_m = np.asarray(extents_m, float)
++        if extents_m.shape != (3,) or not np.isfinite(extents_m).all() or np.any(extents_m <= 0):
++            raise ValueError('extents_m must contain three finite positive values')
++    long_axis = None if extents_m is None else int(np.argmax(extents_m))
++    flags = None if interaction is None else np.asarray(interaction, bool).reshape(len(o))
++    out = []
++    for axis in range(3):
++        smooth = np.convolve(steps[:, axis]*fps, np.ones(width)/width, mode='same')
++        on = np.abs(smooth) > cfg['rate_min_deg_s']
+         i = 0
+         while i < len(on):
+             if not on[i]:
+@@ -76,37 +220,171 @@
+             j = i
+             while j < len(on) and on[j] and np.sign(smooth[j]) == np.sign(smooth[i]):
+                 j += 1
+-            if j - i >= 75:
+-                deg = float(np.degrees(step[i:j, ax].sum()))
+-                wdeg = float(np.degrees(wstep[i:j].sum()))
+-                if abs(deg) >= 60 and wdeg < abs(deg) / 3.0:
+-                    Ro = R[i]
+-                    lib.append({"clip": "/".join([supplier, group, asset, p.stem]), "asset": asset, "frames": [int(i), int(j)], "own_axis": "xyz"[ax],
+-                                "long_axis": None if ext is None else "xyz"[int(np.argmax(ext))], "size_mm": None if ext is None else [round(1000 * float(v)) for v in ext],
+-                                "turned_deg": round(deg), "seconds": round((j - i) / 50.0, 1), "mean_rate_deg_s": round(abs(deg) / ((j - i) / 50.0)),
+-                                "wrist_turned_deg": round(wdeg), "axis_to_up_deg": round(float(np.degrees(np.arccos(np.clip(Ro[2, ax], -1, 1))))),
+-                                "thing_height_over_its_lowest_mm": round(1000 * float(O[i, 2] - z0)), "clip_starts_in_the_hand": bool(O[0, 2] - z0 > 0.03),
+-                                "entry": {"palm_in_thing_pos": [round(float(v), 4) for v in Ro.T @ (Wr[i, :3] - O[i, :3])],
+-                                          "palm_in_thing_quat": None, "fingers": None if Q is None else [round(float(v), 3) for v in Q[i]]}})
++            if j-i >= min_bout:
++                twist = _twist(rel, axis, i, j)
++                sign = np.sign(smooth[i])
++                reached = np.flatnonzero(sign*twist >= cfg['target_turn_deg'])
++                end = i+int(reached[0]) if len(reached) else j
++                if end > i:
++                    candidate = _assess(data, i, end, axis, cfg)
++                    if candidate['geometry_candidate']:
++                        candidate.update(bout_frames=[i,j], long_axis=None if long_axis is None else 'xyz'[long_axis],
++                            rotation_class=('axis_unspecified' if long_axis is None else
++                                            'geometric_long_axis_roll' if axis == long_axis else 'transverse_reorientation'),
++                            axis_classification_source='largest mesh extent; working-axis semantics require planner declaration',
++                            source_interaction_all_true=None if flags is None else bool(flags[i:end+1].all()),
++                            evidence_kind='recorded_pose_geometry', current_policy_capability='unvalidated',
++                            grasp_status='unvalidated_from_pose_stream',
++                            source_interaction_role='annotation_only_not_verified_contact',
++                            held_start_viability='unknown', may_start_probe_at_candidate_frame=False,
++                            requires_original_pickup_prefix=True)
++                        out.append(candidate)
+             i = j
+-# stretches of one clip about one axis in one direction that follow each other are one twirl: merge when the gap is under 1 s
+-lib.sort(key=lambda e: (e["clip"], e["own_axis"], e["frames"][0]))
+-merged = []
+-for e in lib:
+-    m = merged[-1] if merged else None
+-    if m and m["clip"] == e["clip"] and m["own_axis"] == e["own_axis"] and np.sign(m["turned_deg"]) == np.sign(e["turned_deg"]) and e["frames"][0] - m["frames"][1] < 50:
+-        m["frames"][1] = e["frames"][1]
+-        m["turned_deg"] += e["turned_deg"]; m["wrist_turned_deg"] += e["wrist_turned_deg"]
+-        m["seconds"] = round((m["frames"][1] - m["frames"][0]) / 50.0, 1); m["mean_rate_deg_s"] = round(abs(m["turned_deg"]) / max(m["seconds"], 0.1))
+-    else:
+-        merged.append(e)
+-merged.sort(key=lambda e: -abs(e["turned_deg"]))
+-OUT.write_text(json.dumps({"what": __doc__.split("\n\n")[0], "made": __import__("time").strftime("%Y-%m-%d %H:%M"), "stretches": merged}, indent=1))
+-print(len(merged), "stretches in", len({e["clip"] for e in merged}), "clips; written", OUT)
+-by = {}
+-for e in merged:
+-    by.setdefault(e["asset"], []).append(e)
+-for asset, es in sorted(by.items(), key=lambda kv: -max(abs(x["turned_deg"]) for x in kv[1]))[:30]:
+-    b = max(es, key=lambda x: abs(x["turned_deg"]))
+-    print(f"  {asset:34s} best {b['turned_deg']:6d} deg about own {b['own_axis']} (long {b['long_axis']}), {b['mean_rate_deg_s']:3d} deg/s, wrist {b['wrist_turned_deg']:4d} deg, "
+-          f"axis to up {b['axis_to_up_deg']:3d}, {'starts in the hand' if b['clip_starts_in_the_hand'] else 'from the table'}; {len(es)} stretch(es)")
++    return out
++
++
++def extents(stl):
++    raw = Path(stl).read_bytes()
++    n = int.from_bytes(raw[80:84], 'little')
++    tri = np.frombuffer(raw, dtype=np.dtype([('n','<f4',3),('v','<f4',(3,3)),('a','<u2')]), count=n, offset=84)
++    v = tri['v'].reshape(-1,3)
++    return v.max(0)-v.min(0)
++
++
++def catalog_entries(path, *, fps_source='default_harness_50_hz_convention', return_source=False, **settings):
++    """Existing forge reader/catalog path, allowlisted recording arrays only."""
++    path = Path(path).resolve()
++    if not path.is_file() or path.suffix.lower() != '.npz':
++        raise ValueError('recording must be an existing .npz file')
++    source_pin = file_pin(path)
++    cfg = validate_settings(settings)
++    parts = path.with_suffix('').parts
++    k = parts.index('trajectories')
++    if k < 1 or len(parts) != k+4:
++        raise ValueError('recording must have supplier/trajectories/group/asset/clip.npz shape')
++    supplier, group, asset, name = parts[k-1], parts[k+1], parts[k+2], parts[k+3]
++    with path.open('rb') as stream, np.load(stream, allow_pickle=False) as z:
++        o = np.asarray(z['object_pose_w'], float)
++        w = np.asarray(z['wrist_pose_w'], float)
++        fingers = np.asarray(z['reference_qpos'], float)[:, -20:]
++        flags = np.asarray(z['has_interaction'], bool) if 'has_interaction' in z.files else None
++    if fingers.ndim != 2 or len(fingers) != len(o) or fingers.shape[1] != 20 or not np.isfinite(fingers).all():
++        raise ValueError('reference_qpos must have matching finite rows and at least 20 joint columns')
++    if flags is not None and flags.size != len(o):
++        raise ValueError('has_interaction must match the pose row count')
++    mesh = Path(*parts[:k])/'assets'/asset/'mesh.stl'
++    asset_json = mesh.with_name('asset.json')
++    mesh_pin = file_pin(mesh) if mesh.is_file() else None
++    asset_pin = file_pin(asset_json) if asset_json.is_file() else None
++    source_info = dict(source_pin, asset=asset, supplier=supplier, group=group, frames=len(o),
++                       fps=cfg['fps'], fps_source=fps_source, mesh=mesh_pin, asset_config=asset_pin)
++    size = extents(mesh) if mesh.is_file() else None
++    candidates = scan_clip(o, w, extents_m=size, interaction=flags, **cfg)
++    data = inputs(o,w)
++    fps = float(settings.get('fps',DEFAULTS['fps']))
++    z0 = float(np.percentile(o[:,2],2))
++    for c in candidates:
++        a,b=c['frames'];oq,wq=data[2],data[3];axis='xyz'.index(c['own_axis'])
++        c.update(clip='/'.join([supplier,group,asset,name]),asset=asset,
++                 source_clip=source_pin, source_clip_sha256=source_pin['sha256'],
++                 fps=cfg['fps'], fps_source=fps_source,
++                 asset_mesh_sha256=None if mesh_pin is None else mesh_pin['sha256'],
++                 asset_config_sha256=None if asset_pin is None else asset_pin['sha256'],
++                 asset_sources={'mesh':mesh_pin,'asset_config':asset_pin},
++                 size_mm=None if size is None else np.round(size*1000).astype(int).tolist(),
++                 turned_deg=round(c['signed_relative_twist_deg']), seconds=round((b-a)/fps,3),
++                 mean_rate_deg_s=round(abs(c['signed_relative_twist_deg'])/((b-a)/fps),3),
++                 wrist_turned_deg=round(c['wrist_path_deg']),
++                 axis_to_up_deg=float(np.degrees(np.arccos(np.clip(qrot(oq[a],np.eye(3)[axis])[2],-1,1)))),
++                 thing_height_over_its_lowest_mm=round(1000*(o[a,2]-z0)),
++                 clip_starts_in_the_hand=bool(o[0,2]-z0>.03),
++                 clip_starts_in_the_hand_source='legacy object-height heuristic; not grasp verification',
++                 entry={'palm_in_thing_pos':qrot(qconj(oq[a]),w[a,:3]-o[a,:3]).tolist(),
++                        'palm_in_thing_quat':qmul(qconj(oq[a]),wq[a]).tolist(),
++                        'fingers':fingers[a].tolist()})
++    after = path.stat()
++    if (source_pin['bytes'], source_pin['mtime_ns']) != (after.st_size, after.st_mtime_ns):
++        raise ValueError('source recording changed during scan')
++    source_info['candidate_count'] = len(candidates)
++    return (candidates, source_info) if return_source else candidates
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--clip', action='append', type=Path, help='exact forge recording; repeatable; default all v9001 clips')
++    parser.add_argument('--out', type=Path, default=OUT, help='new JSON path; existing files are never replaced')
++    for key, value in DEFAULTS.items():
++        parser.add_argument('--'+key.replace('_','-'), type=float, default=value)
++    args = parser.parse_args(argv)
++    try:
++        cfg = validate_settings({key:getattr(args,key) for key in DEFAULTS})
++    except ValueError as exc:
++        parser.error(str(exc))
++    output = args.out.expanduser().resolve()
++    if output == HISTORICAL.resolve():
++        parser.error('historical rotation_library.json is immutable; use a new pose-candidate output')
++    if output.suffix.lower() != '.json' or output.exists():
++        parser.error('--out must be a new .json path; no existing output is replaced')
++    files = sorted({p.expanduser().resolve() for p in args.clip}) if args.clip else sorted(ROOT.glob('*/trajectories/*/*/*.npz'))
++    if not files:
++        parser.error('no source recordings selected')
++    if any(not p.is_file() or p.suffix.lower() != '.npz' for p in files):
++        parser.error('every --clip must identify an existing .npz file')
++    supplied = sys.argv[1:] if argv is None else argv
++    fps_source = 'explicit_cli_fps' if any(x == '--fps' or str(x).startswith('--fps=') for x in supplied) else 'default_harness_50_hz_convention'
++    started = time.monotonic()
++    try:
++        before = resource_guard()
++    except RuntimeError as exc:
++        parser.exit(3, str(exc)+"\n")
++    historical_pin = file_pin(HISTORICAL)
++    entries, sources, errors = [], [], []
++    stopped = None
++    min_available = before
++    for index, path in enumerate(files):
++        try:
++            min_available = min(min_available, resource_guard())
++        except RuntimeError as exc:
++            stopped = str(exc)
++            break
++        try:
++            found, source = catalog_entries(path, fps_source=fps_source, return_source=True, **cfg)
++            entries.extend(found)
++            source['status'] = 'read'
++            sources.append(source)
++        except (ValueError, KeyError, OSError, IndexError, zipfile.BadZipFile) as exc:
++            error = {'path':str(path),'error_type':type(exc).__name__,'error':str(exc)}
++            try:
++                error['source_pin'] = file_pin(path)
++            except (OSError,ValueError) as pin_error:
++                error['source_pin_error'] = str(pin_error)
++            errors.append(error)
++            sources.append(dict(error,status='error'))
++        if (index+1) % 100 == 0:
++            print(f'{index+1}/{len(files)} recordings, {len(entries)} candidates, {len(errors)} errors', file=sys.stderr, flush=True)
++    entries.sort(key=lambda x:(x['clip'],x['own_axis'],x['frames'][0]))
++    class_counts = {key:sum(x['rotation_class']==key for x in entries) for key in sorted({x['rotation_class'] for x in entries})}
++    after_pin = file_pin(HISTORICAL)
++    historical_unchanged = after_pin['sha256'] == historical_pin['sha256']
++    complete = stopped is None and len(sources) == len(files)
++    payload = {'what':'Recorded relative-turn candidates; no policy capability measurement',
++        'made':time.strftime('%Y-%m-%d %H:%M:%S'), 'extractor':'relative-axis-geometry-v2',
++        'extractor_source':file_pin(Path(__file__)), 'settings':cfg, 'fps_source':fps_source,
++        'input_scope':'explicit clips' if args.clip else str(ROOT), 'selected_paths':[str(p) for p in files],
++        'current_policy_capability':'unvalidated', 'complete':complete,
++        'semantic_notice':'largest mesh extent is geometric; planner must declare the working axis; interaction/recipe boundaries do not verify grasp',
++        'stretches':entries, 'sources':sources, 'read_errors':errors,
++        'summary':{'selected_clips':len(files),'processed_clips':len(sources),'read_clips':len(sources)-len(errors),
++                   'error_clips':len(errors),'candidate_clips':len({x['clip'] for x in entries}),
++                   'candidate_stretches':len(entries),'class_counts':class_counts},
++        'resource_guard':{'minimum_available_kib':min_available,'required_available_kib':14*1024*1024,
++                          'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++                          'elapsed_s':time.monotonic()-started,'sequential':True,'stop':stopped},
++        'historical_catalog':historical_pin, 'historical_catalog_unchanged':historical_unchanged}
++    _atomic_json(output,payload)
++    print(json.dumps(dict(payload['summary'],complete=complete,out=str(output),errors=len(errors))))
++    return 3 if stopped else 1 if errors or not historical_unchanged else 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- a/s2/outputs/harness_round/s0skill/v3/s0_skill_v3.py
++++ b/s2/outputs/harness_round/s0skill/v3/s0_skill_v3.py
+@@ -100,6 +100,68 @@
+ sys.path.insert(0, str(W / "atlas"))
+ import s0_atlas as STORE                 # noqa: E402  the capability store's reader (one import, no numpy)
+ import s0_look as LK                     # noqa: E402  what the skill reads from its view and S2's fields
++
++
++def read_rotation_library():
++    """Read the default historical catalog or an explicitly pinned pose-candidate catalog.
++
++    Selection is reference discovery only. It never verifies grasp, replaces the
++    required acquisition prefix, or establishes current S0 capability.
++    """
++    requested = os.environ.get("TN_ROTATION_LIBRARY")
++    expected = os.environ.get("TN_ROTATION_LIBRARY_SHA256")
++    if expected and not requested:
++        raise ValueError("TN_ROTATION_LIBRARY_SHA256 requires TN_ROTATION_LIBRARY")
++    path = Path(requested).expanduser() if requested else W / "atlas/rotation_library.json"
++    if not path.is_absolute():
++        path = REPO / path
++    path = path.resolve()
++    raw = path.read_bytes()
++    digest = hashlib.sha256(raw).hexdigest()
++    if requested and (not expected or not re.fullmatch(r"[0-9a-fA-F]{64}", expected) or digest != expected.lower()):
++        raise ValueError("explicit TN_ROTATION_LIBRARY requires its matching TN_ROTATION_LIBRARY_SHA256")
++    payload = json.loads(raw)
++    if not isinstance(payload, dict) or not isinstance(payload.get("stretches"), list):
++        raise ValueError("rotation library must contain a stretches list")
++    if requested and payload.get("complete") is False:
++        raise ValueError("explicit pose-candidate rotation library is incomplete")
++    if requested and payload.get("extractor"):
++        fps = (payload.get("settings") or {}).get("fps")
++        if not isinstance(fps, (int, float)) or not math.isfinite(fps) or abs(fps - 1.0 / DT) > 1e-9:
++            raise ValueError("pose-candidate library fps must match the existing 50 Hz reference runtime")
++    for row in payload["stretches"]:
++        frames = row.get("frames") if isinstance(row, dict) else None
++        if requested and payload.get("extractor") and isinstance(row, dict):
++            source_sha = row.get("source_clip_sha256")
++            if (not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", source_sha)
++                    or row.get("fps") != 1.0 / DT):
++                raise ValueError("pose-candidate entry needs a source clip SHA and matching fps")
++        if (not isinstance(row, dict) or row.get("own_axis") not in ("x", "y", "z")
++                or not isinstance(row.get("clip"), str) or len(row["clip"].split("/")) != 4
++                or any(part in ("", ".", "..") for part in row["clip"].split("/"))
++                or not isinstance(frames, list) or len(frames) != 2
++                or any(isinstance(n, bool) or not isinstance(n, int) for n in frames)
++                or not 0 <= frames[0] < frames[1] or not isinstance(row.get("clip_starts_in_the_hand"), bool)):
++            raise ValueError("rotation library contains an invalid clip/axis/frame entry")
++    identity = {"path": str(path), "sha256": digest, "explicit": bool(requested),
++                "extractor": payload.get("extractor"), "current_policy_capability": "unvalidated"}
++    return payload, identity
++
++
++def verify_rotation_library_source(rows, clip, clip_path, mesh_path):
++    """Verify declared raw-source pins for the selected clip; legacy rows have none."""
++    selected = [row for row in rows if row["clip"] == clip]
++    sources = (("source_clip_sha256", Path(clip_path)),
++               ("asset_mesh_sha256", Path(mesh_path)),
++               ("asset_config_sha256", Path(mesh_path).with_name("asset.json")))
++    for field, path in sources:
++        expected = {row[field].lower() for row in selected if isinstance(row.get(field), str)}
++        if not expected:
++            continue
++        if len(expected) != 1 or any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in expected):
++            raise ValueError(f"inconsistent {field} in rotation library for {clip}")
++        if hashlib.sha256(path.read_bytes()).hexdigest() != next(iter(expected)):
++            raise ValueError(f"rotation library source drift: {field} for {clip}")
+ 
+ # ---------------------------------------------------------------- THE FREE CHECK'S CRITERIA (fixed 2026-11-26 before the five runs; not touched after)
+ # One randomised bench job (training's randomisation) per candidate reference; the deciding count per kind of landing.
+@@ -3622,7 +3684,9 @@
+         if RULES.get("spin") is not None and RULES["spin"].get("by") != "wrist":      # f40: a turn by the wrist keeps the carry's own grasps
+             picks_r = []
+             try:
+-                ROT_ = json.loads((W / "atlas/rotation_library.json").read_text())["stretches"]
++                rotation_payload_, rotation_identity_ = read_rotation_library()
++                check["rotation_library"] = rotation_identity_
++                ROT_ = rotation_payload_["stretches"]
+                 PACK_ = json.loads((REPO / "data/recipes_local/hoi_pack_v1/index.json").read_text())["clips"]
+                 by_clip = {}
+                 for r_ in ROT_:
+@@ -3634,6 +3698,7 @@
+                     recipe = REPO / "data/recipes_local/hoi_pack_v1" / str(PACK_[clip_full]["recipe"])
+                     if not recipe.is_file() or not path.is_file():
+                         continue
++                    verify_rotation_library_source(ROT_, clip_full, path, V9001 / sup_ / "assets" / asset / "mesh.stl")
+                     with np.load(path, allow_pickle=False) as z:
+                         cw_ = np.asarray(z["wrist_pose_w"], np.float32).astype(np.float64)
+                         co_ = np.asarray(z["object_pose_w"], np.float32).astype(np.float64)
+@@ -3669,6 +3734,8 @@
+                     way = float(np.linalg.norm(co_[int(ents[0]), :3] - co_[0, :3]))        # how far the clip takes the thing before it twirls
+                     picks_r.append((round(miss, 4), int(ents[0]), clip_full, path, recipe, asset, grp, clipname, fr_, pts, way, co_[0].copy()))
+             except Exception:
++                if os.environ.get("TN_ROTATION_LIBRARY"):
++                    raise
+                 tried.append({"rotation_library": "exception", "trace": traceback.format_exc()[-500:]})
+             picks_r.sort(key=lambda r_: ((r_[1] - int(r_[8]["f_cut"])) // 50, round(r_[10] / 0.10), r_[0]))   # the shortest way from the grasp to the twirl first (by seconds of the clip, then by 10 cm the thing is taken), then size
+             check["turn_in_hand"] = {"asked": RULES["spin"], "clips_that_fit": [{"clip": r_[2], "size_miss_mm": round(1000 * r_[0], 1), "twirl_entry_frame": r_[1],
+--- a/s2/outputs/harness_round/s0skill/tracknet/gen/offline_build.py
++++ b/s2/outputs/harness_round/s0skill/tracknet/gen/offline_build.py
+@@ -377,10 +377,15 @@
+     by the program's own selection for a turn in the hand (s0_skill_v3.py f16 / f19), or None."""
+     sk = load_skill()
+     try:
+-        rot = json.loads((W / "atlas/rotation_library.json").read_text())["stretches"]
++        rotation_payload, rotation_identity = sk.read_rotation_library()
++        rot = rotation_payload["stretches"]
++        rec["rotation_library_identity"] = rotation_identity
+     except Exception:
++        if os.environ.get("TN_ROTATION_LIBRARY"):
++            raise
+         return None
+     full = rec["bench_name"]
++    sk.verify_rotation_library_source(rot, full, rec["path"], rec["mesh_stl"])
+     ents = [(int(r["frames"][0]), "xyz".index(str(r["own_axis"]))) for r in rot if not r["clip_starts_in_the_hand"] and r["clip"] == full]
+     if not ents or "error" in rec["fr"]:
+         return None
+@@ -656,6 +661,8 @@
+     inputs = {"clip": clip, "frames": dict(frames), "start": dict(start), "keys": keys, "landing_mid": np.asarray(lm, float), "rules": dict(rules_),
+               "turn": turn_c, "raise_m": float(raise_m), "settle": settle, "hold_bias": hold_bias, "clip_path": rec["path"], "anchor": anchor,
+               "psi_rad": psi, "clip_id": rec["clip_id"], "object_class": rec["asset"], "keypoints": KP, "spin": RULES.get("spin"), "d_palm": D_PALM}
++    if RULES.get("spin") is not None and RULES["spin"].get("by") != "wrist" and rec.get("rotation_library_identity"):
++        inputs["rotation_library"] = copy.deepcopy(rec["rotation_library_identity"])
+     X = pmul(pinv(clip["co"][0]), pose)                     # the thing's mesh frame in the recording's object frame, at the start
+     return _ref(ref, info, inputs=inputs, clip_path=rec["path"], anchor=anchor, psi_rad=psi, d_palm=D_PALM, X=X, asset=str(asset),
+                 object_pose=pose, look={k_: (v_.tolist() if hasattr(v_, "tolist") else v_) for k_, v_ in look.items()},
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/atlas/tests/test_rotation_scan.py
+@@ -0,0 +1,87 @@
++from pathlib import Path
++import importlib.util
++import unittest
++import contextlib
++import io
++import hashlib
++import numpy as np
++import sys
++sys.dont_write_bytecode=True
++p=Path(__file__).resolve().parents[1]/'rotation_scan.py'
++s=importlib.util.spec_from_file_location('staged_rotation_scan',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++
++def quat(axis,angle):
++    h=np.deg2rad(angle)/2
++    return np.column_stack([np.cos(h),np.sin(h)[:,None]*np.eye(3)[axis]])
++
++def fixture(axis=2, noisy=False, wrist_only=False):
++    n=301;t=np.arange(n)/50
++    deg=120*np.clip((t-1)/3,0,1)
++    wq=quat(0,2.5*np.sin(2*np.pi*7*t)) if noisy else quat(0,np.zeros(n))
++    rq=quat(axis,deg)
++    oq=wq if wrist_only else m.qmul(wq,rq)
++    w=np.column_stack([np.zeros(n),np.zeros(n),np.full(n,.3),wq])
++    relative_origin=np.array([.03,.01,.04])
++    o=np.column_stack([w[:,:3]+m.qrot(wq,relative_origin),oq])
++    return o,w
++
++class GeometryDiscovery(unittest.TestCase):
++    def test_wrist_only_rotation_rejected(self):
++        o,w=fixture(wrist_only=True)
++        # A large rigid wrist+object turn, rather than a still scene.
++        q=quat(2,np.linspace(0,140,len(w)));w[:,3:]=q;o[:,3:]=q
++        o[:,:3]=w[:,:3]+m.qrot(q,[.03,.01,.04])
++        self.assertEqual(m.scan_clip(o,w,extents_m=[.02,.06,.2]),[])
++    def test_transverse_tumble_classified_differently(self):
++        o,w=fixture(axis=0);found=m.scan_clip(o,w,extents_m=[.02,.06,.2])
++        self.assertTrue(found)
++        self.assertTrue(all(x['rotation_class']=='transverse_reorientation' for x in found))
++        self.assertTrue(all(x['own_axis']=='x' for x in found))
++    def test_quaternion_signs_do_not_change_discovery(self):
++        o,w=fixture();before=m.scan_clip(o,w,extents_m=[.02,.06,.2])
++        rng=np.random.default_rng(904);o[:,3:]*=rng.choice([-1,1],len(o))[:,None];w[:,3:]*=rng.choice([-1,1],len(w))[:,None]
++        after=m.scan_clip(o,w,extents_m=[.02,.06,.2])
++        self.assertEqual([(x['frames'],x['own_axis']) for x in before],[(x['frames'],x['own_axis']) for x in after])
++        self.assertAlmostEqual(before[0]['signed_relative_twist_deg'],after[0]['signed_relative_twist_deg'],places=9)
++    def test_noisy_wrist_preserves_actual_relative_roll(self):
++        o,w=fixture(noisy=True);found=m.scan_clip(o,w,extents_m=[.02,.06,.2])
++        self.assertTrue(found);x=found[0]
++        self.assertEqual(x['rotation_class'],'geometric_long_axis_roll')
++        self.assertGreater(x['wrist_path_deg'],abs(x['signed_relative_twist_deg'])/3)
++        self.assertLess(x['world_axis_max_deviation_deg'],6)
++        self.assertEqual(x['current_policy_capability'],'unvalidated')
++    def test_grip_translation_change_is_not_stable_axial_roll(self):
++        o,w=fixture();o[:,0]+=np.linspace(0,.3,len(o))
++        self.assertEqual(m.scan_clip(o,w,extents_m=[.02,.06,.2]),[])
++    def test_early_pregrasp_pose_geometry_is_not_a_viable_held_start(self):
++        o,w=fixture()
++        # The wrist remains half a metre away while the object rotates. An all-true
++        # legacy interaction annotation must not turn this into a verified grasp.
++        w[:,0] += .5
++        found=m.scan_clip(o,w,extents_m=[.02,.06,.2],interaction=np.ones(len(o),bool))
++        self.assertTrue(found)
++        for x in found:
++            self.assertEqual(x['grasp_status'],'unvalidated_from_pose_stream')
++            self.assertEqual(x['held_start_viability'],'unknown')
++            self.assertFalse(x['may_start_probe_at_candidate_frame'])
++            self.assertTrue(x['requires_original_pickup_prefix'])
++            self.assertEqual(x['current_policy_capability'],'unvalidated')
++    def test_historical_catalog_cannot_be_overwritten(self):
++        before=hashlib.sha256(m.HISTORICAL.read_bytes()).hexdigest()
++        with contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit) as caught:
++                m.main(['--out',str(m.HISTORICAL)])
++        self.assertEqual(caught.exception.code,2)
++        self.assertEqual(before,hashlib.sha256(m.HISTORICAL.read_bytes()).hexdigest())
++    def test_exact_recording_finds_reviewed_window(self):
++        path=m.ROOT/'local_mocap/trajectories/teleopall_hammerS_local_mocap/hammerS_local_mocap/hammerS_20261023_210635_60s.npz'
++        found=m.catalog_entries(path)
++        chosen=[x for x in found if x['frames']==[308,401] and x['own_axis']=='z']
++        self.assertEqual(len(chosen),1);x=chosen[0]
++        self.assertAlmostEqual(x['signed_relative_twist_deg'],-90.22803191897835,places=5)
++        self.assertLess(x['palm_axis_max_deviation_deg'],7)
++        self.assertLess(x['world_axis_max_deviation_deg'],9)
++        self.assertEqual(x['rotation_class'],'geometric_long_axis_roll')
++        self.assertEqual(x['evidence_kind'],'recorded_pose_geometry')
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/atlas/tests/test_rotation_cli.py
+@@ -0,0 +1,43 @@
++from pathlib import Path
++import contextlib,hashlib,importlib.util,io,json,os,tempfile,unittest
++import numpy as np
++BASE=Path(__file__).resolve().parents[1]
++s=importlib.util.spec_from_file_location('rotation_cli_under_test',BASE/'rotation_scan.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++class CliValidation(unittest.TestCase):
++    def test_invalid_numeric_settings_refused(self):
++        o=np.tile([0,0,0,1,0,0,0],(20,1))
++        for kw in [{'fps':0},{'fps':float('nan')},{'smooth_s':-1},{'world_axis_max_deg':180},{'turn_min_deg':100,'target_turn_deg':90},{'misspelled':1}]:
++            with self.subTest(kw=kw),self.assertRaises(ValueError):m.scan_clip(o,o,**kw)
++    def test_existing_output_not_replaced(self):
++        with tempfile.TemporaryDirectory(dir=os.environ.get('TN_ROTATION_TEST_TMP')) as tmp:
++            p=Path(tmp)/'out.json';p.write_text('frozen');before=p.read_bytes()
++            with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit) as exc:m.main(['--out',str(p)])
++            self.assertEqual(exc.exception.code,2);self.assertEqual(p.read_bytes(),before)
++    def test_exact_entry_has_required_provenance(self):
++        p=m.ROOT/'local_mocap/trajectories/teleopall_hammerS_local_mocap/hammerS_local_mocap/hammerS_20261023_210635_60s.npz'
++        found,source=m.catalog_entries(p,return_source=True)
++        row=next(x for x in found if x['frames']==[308,401])
++        self.assertEqual(row['source_clip_sha256'],hashlib.sha256(p.read_bytes()).hexdigest())
++        self.assertEqual(row['fps'],50);self.assertEqual(row['fps_source'],'default_harness_50_hz_convention')
++        self.assertEqual(len(row['asset_mesh_sha256']),64);self.assertEqual(len(row['asset_config_sha256']),64)
++        self.assertEqual(source['candidate_count'],len(found))
++    def test_corrupt_zip_is_reported_as_a_source_error(self):
++        with tempfile.TemporaryDirectory(dir=os.environ.get('TN_ROTATION_TEST_TMP')) as tmp:
++            clip=Path(tmp)/'supplier/trajectories/group/asset/broken.npz';clip.parent.mkdir(parents=True)
++            clip.write_bytes(b'PK\x03\x04broken archive')
++            out=Path(tmp)/'errors.json'
++            with contextlib.redirect_stdout(io.StringIO()):code=m.main(['--clip',str(clip),'--out',str(out)])
++            self.assertEqual(code,1);d=json.loads(out.read_text())
++            self.assertEqual(d['summary']['error_clips'],1)
++            self.assertEqual(d['read_errors'][0]['source_pin']['sha256'],hashlib.sha256(clip.read_bytes()).hexdigest())
++    def test_cli_records_exact_bad_source_pin_and_nonzero_exit(self):
++        with tempfile.TemporaryDirectory(dir=os.environ.get('TN_ROTATION_TEST_TMP')) as tmp:
++            clip=Path(tmp)/'supplier/trajectories/group/asset/bad.npz';clip.parent.mkdir(parents=True)
++            np.savez(clip,object_pose_w=np.zeros((20,7)))
++            out=Path(tmp)/'errors.json'
++            with contextlib.redirect_stdout(io.StringIO()):code=m.main(['--clip',str(clip),'--out',str(out)])
++            self.assertEqual(code,1);d=json.loads(out.read_text())
++            self.assertEqual(d['summary']['error_clips'],1);self.assertEqual(d['summary']['processed_clips'],1)
++            self.assertEqual(d['read_errors'][0]['source_pin']['sha256'],hashlib.sha256(clip.read_bytes()).hexdigest())
++            self.assertTrue(d['historical_catalog_unchanged'])
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/atlas/tests/test_rotation_integration.py
+@@ -0,0 +1,87 @@
++from pathlib import Path
++import ast,contextlib,hashlib,io,json,math,os,re,sys,tempfile,types,unittest
++from unittest.mock import patch
++import numpy as np
++sys.dont_write_bytecode=True
++BASE=Path(__file__).resolve().parents[1]
++SRC=BASE.parent/'v3/s0_skill_v3.py'
++OB=BASE.parent/'tracknet/gen/offline_build.py'
++REPO=Path('/home/jimmy/workspace/wuji-rl-gmt')
++W=REPO/'s2/outputs/harness_round/s0skill'
++
++def functions(path,names,ns):
++    tree=ast.parse(path.read_text())
++    nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in names]
++    assert len(nodes)==len(names)
++    exec(compile(ast.Module(body=nodes,type_ignores=[]),str(path),'exec'),ns)
++
++class OptIn(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory(dir=os.environ.get('TN_ROTATION_TEST_TMP'))
++        self.root=Path(self.temp.name)
++        self.ns=dict(Path=Path,os=os,hashlib=hashlib,json=json,re=re,math=math,DT=.02,W=W,REPO=REPO)
++        functions(SRC,{'read_rotation_library','verify_rotation_library_source'},self.ns)
++        self.env=patch.dict(os.environ,{},clear=False);self.env.start()
++        os.environ.pop('TN_ROTATION_LIBRARY',None);os.environ.pop('TN_ROTATION_LIBRARY_SHA256',None)
++    def tearDown(self):self.env.stop();self.temp.cleanup()
++    def library(self,rows=None,fps=50,complete=True):
++        p=self.root/'candidates.json'
++        d={'settings':{'fps':fps},'complete':complete,'stretches':rows or []}
++        if rows is None:d['extractor']='relative-axis-geometry-v2'
++        p.write_text(json.dumps(d));sha=hashlib.sha256(p.read_bytes()).hexdigest()
++        os.environ['TN_ROTATION_LIBRARY']=str(p);os.environ['TN_ROTATION_LIBRARY_SHA256']=sha
++        return p
++    def test_default_uses_exact_historical_library(self):
++        payload,identity=self.ns['read_rotation_library']()
++        self.assertEqual(identity['path'],str(W/'atlas/rotation_library.json'))
++        self.assertFalse(identity['explicit']);self.assertGreater(len(payload['stretches']),0)
++    def test_explicit_pin_is_required_and_enforced(self):
++        p=self.library();os.environ.pop('TN_ROTATION_LIBRARY_SHA256')
++        with self.assertRaises(ValueError):self.ns['read_rotation_library']()
++        os.environ['TN_ROTATION_LIBRARY_SHA256']='0'*64
++        with self.assertRaises(ValueError):self.ns['read_rotation_library']()
++        os.environ['TN_ROTATION_LIBRARY_SHA256']=hashlib.sha256(p.read_bytes()).hexdigest()
++        _,identity=self.ns['read_rotation_library']();self.assertTrue(identity['explicit'])
++    def test_wrong_rate_and_incomplete_scan_refused(self):
++        self.library(fps=100)
++        with self.assertRaises(ValueError):self.ns['read_rotation_library']()
++        self.library(complete=False)
++        with self.assertRaises(ValueError):self.ns['read_rotation_library']()
++    def test_candidate_entries_require_source_pin_and_runtime_rate(self):
++        row={'clip':'s/g/a/c','own_axis':'z','frames':[20,25],'clip_starts_in_the_hand':False}
++        p=self.library([row]);d=json.loads(p.read_text());d['extractor']='relative-axis-geometry-v2'
++        p.write_text(json.dumps(d));os.environ['TN_ROTATION_LIBRARY_SHA256']=hashlib.sha256(p.read_bytes()).hexdigest()
++        with self.assertRaises(ValueError):self.ns['read_rotation_library']()
++    def test_declared_selected_source_drift_is_refused(self):
++        clip=self.root/'source.npz';clip.write_bytes(b'fixture clip')
++        mesh=self.root/'mesh.stl';mesh.write_bytes(b'fixture mesh')
++        asset=self.root/'asset.json';asset.write_text('{}')
++        row={'clip':'s/g/a/c','source_clip_sha256':hashlib.sha256(clip.read_bytes()).hexdigest(),
++             'asset_mesh_sha256':hashlib.sha256(mesh.read_bytes()).hexdigest(),
++             'asset_config_sha256':hashlib.sha256(asset.read_bytes()).hexdigest()}
++        verify=self.ns['verify_rotation_library_source'];verify([row],'s/g/a/c',clip,mesh)
++        mesh.write_bytes(b'changed fixture mesh')
++        with self.assertRaisesRegex(ValueError,'source drift'):verify([row],'s/g/a/c',clip,mesh)
++    def test_actual_twirl_reader_uses_optin_and_skips_pre_cut_entry(self):
++        rows=[{'clip':'s/g/a/c','own_axis':'z','frames':[n,n+5],'clip_starts_in_the_hand':False} for n in [2,20]]
++        self.library(rows)
++        # Execute the actual function body without importing native/store modules.
++        def qconj(q):return np.asarray(q)*[1,-1,-1,-1]
++        def qrot(q,v):
++            # Identity object poses in this fixture, so no native math dependency.
++            assert np.allclose(np.abs(q[0]),1);return np.asarray(v)
++        sk=types.SimpleNamespace(read_rotation_library=self.ns['read_rotation_library'],
++            verify_rotation_library_source=self.ns['verify_rotation_library_source'],qconj=qconj,qrot=qrot)
++        ns=dict(load_skill=lambda:sk,np=np,os=os,math=math)
++        functions(OB,{'twirl_entry'},ns)
++        co=np.tile([0,0,0,1,0,0,0],(40,1))
++        rec={'bench_name':'s/g/a/c','fr':{'f_cut':10},'co':co,'path':str(self.root/'unused.npz'),'mesh_stl':str(self.root/'unused.stl')}
++        result=ns['twirl_entry'](rec,{'about':[0,0,1],'where':'in_air'},[],0)
++        self.assertEqual(result,20)
++        self.assertTrue(rec['rotation_library_identity']['explicit'])
++        self.assertEqual(rec['rotation_library_identity']['current_policy_capability'],'unvalidated')
++    def test_carry_exclusion_still_reads_historical_file(self):
++        text=SRC.read_text()
++        self.assertIn('rot_clips_ = {str(r_["clip"]).split("/", 1)[1] for r_ in json.loads((W / "atlas/rotation_library.json").read_text())["stretches"]',text)
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/s2/outputs/harness_round/s0skill/atlas/ROTATION_DISCOVERY.md
+@@ -0,0 +1,35 @@
++Recorded turn discovery uses palm-relative orientation and dense axis/origin stability to find pose candidates. It does not measure grasp, contact delivery, or current S0 capability. The historical `rotation_library.json` remains immutable.
++
++Run the existing extractor CLI to a new output path:
++
++```bash
++pixi run python s2/outputs/harness_round/s0skill/atlas/rotation_scan.py --out /tmp/rotation_candidates_new.json
++sha256sum /tmp/rotation_candidates_new.json
++```
++
++The default reads all locally available `data/forge_releases/v9001/*/trajectories/*/*/*.npz` files sequentially. Repeat `--clip` to restrict the input. Only named wrist, object, finger and interaction arrays are loaded. Each entry records the source recording SHA, mesh SHA, asset configuration SHA, fps and fps provenance; the catalog also records every processed source and error. Exit 0 means the selected scan completed without read errors, exit 1 reports source errors, and exit 3 reports a resource stop. Invalid arguments exit 2. Existing JSON outputs and the historical catalog cannot be overwritten. Writes are atomic.
++
++The CLI checks `MemAvailable >= 14 GiB` before starting and before each recording. It starts no worker, simulator or policy. `--fps` defaults to the existing 50 Hz reference convention; source timing metadata is not read. Numeric filter options are finite and positive, with bounded axis-deviation angles. The current reference consumer accepts candidate catalogs only at 50 Hz. Geometry filters are review criteria, not controller capability limits.
++
++The relative-rate detector locates sustained signed rotation bouts. It checks the first target-size turn in each bout against palm/world axis drift, relative-origin drift and adjacent orientation continuity. It reports wrist path length but does not use its noisy cumulative value as a rejection ratio. Largest mesh extent supplies a geometric candidate axis only. A handle, shaft or functional working axis and line must still be explicitly resolved from public geometry by the planner.
++
++A candidate entry cannot establish an already-held initial state. `grasp_status` remains `unvalidated_from_pose_stream`, `held_start_viability` remains `unknown`, and `may_start_probe_at_candidate_frame` is false. Source interaction flags, recipe boundaries and the legacy object-height start heuristic do not certify grasp. Retain the original acquisition sequence before the entry and use the normal native admission and measurement path.
++
++Recorded-turn consumers may explicitly select a new catalog using both its path and SHA:
++
++```bash
++export TN_ROTATION_LIBRARY=/tmp/rotation_candidates_new.json
++export TN_ROTATION_LIBRARY_SHA256="<the catalog's 64-character SHA-256>"
++```
++
++Without these variables, the default catalog is unchanged. With the opt-in, `s0_skill_v3.read_rotation_library()` verifies the pinned catalog and its schema/rate. Selected recording, mesh and asset pins are checked before reuse. Invalid or changed explicit inputs fail instead of falling back. The scene's turn selection records the library identity in `check.rotation_library`; the offline builder records it in `inputs.rotation_library` when it uses a recorded turn. The separate historical exclusion list for ordinary carry still reads the historical catalog.
++
++The existing `offline_build.twirl_entry` chooses a matching own-axis entry after the acquisition cut. The existing v3 `SPIN_ENTRY` / `clip_of` logic then extends the recorded acquisition to that entry before the generated carry/turn. The v3 path keeps its current clip-registry membership and geometry checks. The opt-in changes candidate selection only; it adds no execution shortcut or policy qualification.
++
++Run the focused pose/CLI/reader tests after installation:
++
++```bash
++PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error pixi run python -m unittest discover -s s2/outputs/harness_round/s0skill/atlas/tests -p 'test_rotation_*.py'
++```
++
++These checks cover wrist-only rejection, transverse classification, quaternion signs, noisy wrist motion, relative-origin drift, pregrasp ambiguity, immutable outputs, malformed sources, argument validation, source provenance, pinned selection, source drift, frame-rate matching, and the actual twirl-entry reader. They do not run a policy or scene. The default detector is not exhaustive: fragmented bouts or motions outside its declared geometry filters can be absent from the candidate catalog despite existing in recordings.

@@ -1,0 +1,1959 @@
+{
+  "utc": "2026-12-14T23:00:28.558524+00:00",
+  "stage": "confirmation",
+  "run_id": "study_t01_handle_roll_20261214_confirmation",
+  "native_record_sha256": "576fef946ef3ee8a21363f41773bd7ab20f81f17202311323fcd562f6fd22610",
+  "analysis_script_sha256": "9caf70ca3e7322d394a36a9e0ab781ebca141a229c4117f1b8492e4ff8000539",
+  "native_keys_read": [
+    "names",
+    "rows",
+    "offset",
+    "ref_thing",
+    "ref_wrist",
+    "obj",
+    "palm",
+    "q",
+    "finger_joint_names",
+    "contact_found",
+    "contact_dist",
+    "pos_err_mm",
+    "ori_err_deg",
+    "success",
+    "first_lost_step"
+  ],
+  "items": [
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 0,
+      "perturbation": {},
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -84.0
+        ],
+        "turned_deg_median": -84.0,
+        "share_each": [
+          0.93
+        ],
+        "share_median": 0.93,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          8.3
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -84.0
+          ],
+          "share_each": [
+            0.93
+          ],
+          "attitude_error_at_the_end_deg": [
+            8.3
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -84.0 of -90.0 deg (share 0.93); final relative attitude error 8.3 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -86.60203868616097,
+      "absolute_final_signed_turn_error": 3.3979609157419617,
+      "final_relative_orientation_error_deg": 15.066304490338773,
+      "actual_signed_turn_last_native_tracked_deg": -86.60203868616097,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 10.432112693786621,
+      "final_object_orientation_error_deg": 15.073238532177804,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.8101637363433838,
+        0.11796170473098755,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.77770233154297,
+      "object_lift_at_anchor_mm": 105.03924560546875,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run0/series.npz",
+      "series_sha256": "39688087bae4da57a467e7a8c054b0bb8cef36b70d3e873c6f90f03468be2e64",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 31.450474730514387,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 1,
+      "perturbation": {
+        "toward_palm_mm": -1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": false,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -71.2
+        ],
+        "turned_deg_median": -71.2,
+        "share_each": [
+          0.79
+        ],
+        "share_median": 0.79,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          7.7
+        ],
+        "delivered": [
+          false
+        ],
+        "runs": 1,
+        "runs_delivered": 0,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -71.2
+          ],
+          "share_each": [
+            0.79
+          ],
+          "attitude_error_at_the_end_deg": [
+            7.7
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            false
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -71.2 of -90.0 deg (share 0.79); final relative attitude error 7.7 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            0.997506
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -71.78771600813855,
+      "absolute_final_signed_turn_error": 18.212283593764383,
+      "final_relative_orientation_error_deg": 14.010948599417379,
+      "actual_signed_turn_last_native_tracked_deg": -71.78771600813855,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 2.592094659805298,
+      "final_object_orientation_error_deg": 14.005029355357594,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.8093121647834778,
+        0.11919652670621872,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.922786712646484,
+      "object_lift_at_anchor_mm": 105.16246032714844,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run1/series.npz",
+      "series_sha256": "52e37b75dac04568a92425fbb8ef8dd8da00ecb6985eabb127b2a2c4c4443e01",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 27.307592318990224,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 2,
+      "perturbation": {
+        "toward_palm_mm": 1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -86.8
+        ],
+        "turned_deg_median": -86.8,
+        "share_each": [
+          0.96
+        ],
+        "share_median": 0.96,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          11.7
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -86.8
+          ],
+          "share_each": [
+            0.96
+          ],
+          "attitude_error_at_the_end_deg": [
+            11.7
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -86.8 of -90.0 deg (share 0.96); final relative attitude error 11.7 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -89.5657453609345,
+      "absolute_final_signed_turn_error": 0.43425424096842846,
+      "final_relative_orientation_error_deg": 15.617293190016353,
+      "actual_signed_turn_last_native_tracked_deg": -89.5657453609345,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 12.537683486938477,
+      "final_object_orientation_error_deg": 15.62609023065162,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 48,
+      "initial_object_pose": [
+        0.8110153079032898,
+        0.11672688275575638,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.66838836669922,
+      "object_lift_at_anchor_mm": 104.90196990966797,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run2/series.npz",
+      "series_sha256": "eb19155b027fe7640e24cc8c2f9499a4eef86da561f2e7f85d376512baf4c1ca",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 22.225126814842636,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 3,
+      "perturbation": {
+        "sideways_mm": -1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": false,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -70.2
+        ],
+        "turned_deg_median": -70.2,
+        "share_each": [
+          0.78
+        ],
+        "share_median": 0.78,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          6.9
+        ],
+        "delivered": [
+          false
+        ],
+        "runs": 1,
+        "runs_delivered": 0,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -70.2
+          ],
+          "share_each": [
+            0.78
+          ],
+          "attitude_error_at_the_end_deg": [
+            6.9
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            false
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -70.2 of -90.0 deg (share 0.78); final relative attitude error 6.9 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -72.9110599294972,
+      "absolute_final_signed_turn_error": 17.08893967240573,
+      "final_relative_orientation_error_deg": 12.703586897463342,
+      "actual_signed_turn_last_native_tracked_deg": -72.9110599294972,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 7.7148308753967285,
+      "final_object_orientation_error_deg": 12.697306762655368,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.808928906917572,
+        0.11711011081933975,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.53181838989258,
+      "object_lift_at_anchor_mm": 104.11893463134766,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run3/series.npz",
+      "series_sha256": "84358b7ddcc64eb82bb7cad47cd3c8d81b770f1ca94ebdae5e5165dacfdae364",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 25.138095191315706,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 4,
+      "perturbation": {
+        "sideways_mm": 1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -76.9
+        ],
+        "turned_deg_median": -76.9,
+        "share_each": [
+          0.85
+        ],
+        "share_median": 0.85,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          6.6
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -76.9
+          ],
+          "share_each": [
+            0.85
+          ],
+          "attitude_error_at_the_end_deg": [
+            6.6
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -76.9 of -90.0 deg (share 0.85); final relative attitude error 6.6 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -79.2570448171522,
+      "absolute_final_signed_turn_error": 10.742954784750722,
+      "final_relative_orientation_error_deg": 13.528740117352688,
+      "actual_signed_turn_last_native_tracked_deg": -79.2570448171522,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 3.3159611225128174,
+      "final_object_orientation_error_deg": 13.528265606266379,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 49,
+      "initial_object_pose": [
+        0.8113985657691956,
+        0.11881329864263535,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 44.69706726074219,
+      "object_lift_at_anchor_mm": 104.52251434326172,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run4/series.npz",
+      "series_sha256": "09247631a608bdcb08725603faa270d178ef1503d40e457e3c6c90e27fdc2f9a",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 28.528051583059394,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_fixed_wrist_06s",
+      "family": "fixed_wrist",
+      "duration_s": 6,
+      "run": 5,
+      "perturbation": {
+        "yaw_deg": 1.0
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -86.4
+        ],
+        "turned_deg_median": -86.4,
+        "share_each": [
+          0.96
+        ],
+        "share_median": 0.96,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          9.6
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -86.4
+          ],
+          "share_each": [
+            0.96
+          ],
+          "attitude_error_at_the_end_deg": [
+            9.6
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            0.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -86.4 of -90.0 deg (share 0.96); final relative attitude error 9.6 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            841
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 842,
+      "motion_rows": [
+        492,
+        791
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -86.42146528489157,
+      "absolute_final_signed_turn_error": 3.5785343170113606,
+      "final_relative_orientation_error_deg": 14.237128848171583,
+      "actual_signed_turn_last_native_tracked_deg": -86.42146528489157,
+      "last_native_tracked_row": 841,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 11.351462364196777,
+      "final_object_orientation_error_deg": 14.24472287881691,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 46,
+      "initial_object_pose": [
+        0.8101637363433838,
+        0.11796170473098755,
+        0.011339707300066948,
+        -0.6882677674293518,
+        -0.1669098138809204,
+        0.6865059733390808,
+        -0.16473641991615295
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 44.80221939086914,
+      "object_lift_at_anchor_mm": 105.09151458740234,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_fixed_wrist_06s__run5/series.npz",
+      "series_sha256": "6b9e418641e54e0a0af44ab279fd886b2382bfb56a33d5265b1e02d68fe839ec",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz",
+      "reference_sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "actual_handle_world_max_deviation_deg": 41.52395392287833,
+      "reference_handle_world_max_deviation_deg": 4.517745487845102e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 0,
+      "perturbation": {},
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -86.6
+        ],
+        "turned_deg_median": -86.6,
+        "share_each": [
+          0.96
+        ],
+        "share_median": 0.96,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          13.8
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -86.4
+          ],
+          "share_each": [
+            0.96
+          ],
+          "attitude_error_at_the_end_deg": [
+            13.8
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -86.4 of -90.0 deg (share 0.96); final relative attitude error 13.8 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            0.998573
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -94.63080518688928,
+      "absolute_final_signed_turn_error": 4.630805584986348,
+      "final_relative_orientation_error_deg": 17.345364300420563,
+      "actual_signed_turn_last_native_tracked_deg": -94.63080518688928,
+      "last_native_tracked_row": 1141,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 14.862754821777344,
+      "final_object_orientation_error_deg": 17.35601771745397,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.8101637363433838,
+        0.11796170473098755,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.370601654052734,
+      "object_lift_at_anchor_mm": 103.92777252197266,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run0/series.npz",
+      "series_sha256": "61bf845b497f39788cfa704cd5b3fd2e388a274441e9c467e975b1c3ac87cfdb",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 23.97088472973176,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 1,
+      "perturbation": {
+        "toward_palm_mm": -1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -89.8
+        ],
+        "turned_deg_median": -89.8,
+        "share_each": [
+          1.0
+        ],
+        "share_median": 1.0,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          13.8
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -89.6
+          ],
+          "share_each": [
+            1.0
+          ],
+          "attitude_error_at_the_end_deg": [
+            13.8
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -89.6 of -90.0 deg (share 1.0); final relative attitude error 13.8 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            0.998573
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -92.51971729515,
+      "absolute_final_signed_turn_error": 2.519717693247074,
+      "final_relative_orientation_error_deg": 17.074968778516972,
+      "actual_signed_turn_last_native_tracked_deg": -92.51971729515,
+      "last_native_tracked_row": 1141,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 14.688677787780762,
+      "final_object_orientation_error_deg": 17.085630864657073,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.8093121647834778,
+        0.11919652670621872,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.869293212890625,
+      "object_lift_at_anchor_mm": 105.03058624267578,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run1/series.npz",
+      "series_sha256": "f3250bec6d9ddfe36088264c796c39a7ce03d3b66725f2a8670a4907a844556d",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 32.26162824642737,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 2,
+      "perturbation": {
+        "toward_palm_mm": 1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": false,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -88.5
+        ],
+        "turned_deg_median": -88.5,
+        "share_each": [
+          0.98
+        ],
+        "share_median": 0.98,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          13.9
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -88.4
+          ],
+          "share_each": [
+            0.98
+          ],
+          "attitude_error_at_the_end_deg": [
+            13.9
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -88.4 of -90.0 deg (share 0.98); final relative attitude error 13.9 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": 24.654611587524414,
+      "first_native_failure_orientation_deg": 47.11417007446289,
+      "first_native_failure_contact_fingers": 2,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": false,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": 878,
+      "first_native_failure_time_s": 17.56,
+      "native_failure_after_motion_start_s": 7.72,
+      "first_native_failure_phase": "cycle 2 dwell",
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": 878,
+      "first_failure_phase": "cycle 2 dwell",
+      "motion_fraction_before_native_failure": 0.6433333333333333,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -91.16151208454984,
+      "absolute_final_signed_turn_error": 1.1615124826469128,
+      "final_relative_orientation_error_deg": 15.951788899374721,
+      "actual_signed_turn_last_native_tracked_deg": -89.27931009369344,
+      "last_native_tracked_row": 877,
+      "reference_signed_turn_last_native_tracked_deg": -59.999997140364925,
+      "final_object_position_error_mm": 14.82923412322998,
+      "final_object_orientation_error_deg": 15.962034938411675,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 48,
+      "initial_object_pose": [
+        0.8110153079032898,
+        0.11672688275575638,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.96520233154297,
+      "object_lift_at_anchor_mm": 105.14570617675781,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run2/series.npz",
+      "series_sha256": "aa899ce565858b0b296b676eb6f39b7803fc57f96105bad4dfbadd5be76498f1",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 33.3680948557013,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 3,
+      "perturbation": {
+        "sideways_mm": -1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": true,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -90.0
+        ],
+        "turned_deg_median": -90.0,
+        "share_each": [
+          1.0
+        ],
+        "share_median": 1.0,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          14.1
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -89.9
+          ],
+          "share_each": [
+            1.0
+          ],
+          "attitude_error_at_the_end_deg": [
+            14.1
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -89.9 of -90.0 deg (share 1.0); final relative attitude error 14.1 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": true,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -93.06922405716925,
+      "absolute_final_signed_turn_error": 3.0692244552663226,
+      "final_relative_orientation_error_deg": 17.757758039578647,
+      "actual_signed_turn_last_native_tracked_deg": -93.06922405716925,
+      "last_native_tracked_row": 1141,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 15.495701789855957,
+      "final_object_orientation_error_deg": 17.768482229316408,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 47,
+      "initial_object_pose": [
+        0.808928906917572,
+        0.11711011081933975,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.31602096557617,
+      "object_lift_at_anchor_mm": 104.97042083740234,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run3/series.npz",
+      "series_sha256": "53389f467342cc9f4fd1c8726013e4f3ca25f02a1fabeec4d7509cef6b55afa0",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 29.72181551583805,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 4,
+      "perturbation": {
+        "sideways_mm": 1.5
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": false,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -68.3
+        ],
+        "turned_deg_median": -68.3,
+        "share_each": [
+          0.76
+        ],
+        "share_median": 0.76,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          6.8
+        ],
+        "delivered": [
+          false
+        ],
+        "runs": 1,
+        "runs_delivered": 0,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -69.1
+          ],
+          "share_each": [
+            0.77
+          ],
+          "attitude_error_at_the_end_deg": [
+            6.8
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            false
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -69.1 of -90.0 deg (share 0.77); final relative attitude error 6.8 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            1.0
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": null,
+      "first_native_failure_orientation_deg": null,
+      "first_native_failure_contact_fingers": null,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": true,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": null,
+      "first_native_failure_time_s": null,
+      "native_failure_after_motion_start_s": null,
+      "first_native_failure_phase": null,
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": null,
+      "first_failure_phase": null,
+      "motion_fraction_before_native_failure": 1.0,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -75.78951687052877,
+      "absolute_final_signed_turn_error": 14.210482731374157,
+      "final_relative_orientation_error_deg": 10.799392818011833,
+      "actual_signed_turn_last_native_tracked_deg": -75.78951687052877,
+      "last_native_tracked_row": 1141,
+      "reference_signed_turn_last_native_tracked_deg": -89.99999960190293,
+      "final_object_position_error_mm": 11.186704635620117,
+      "final_object_orientation_error_deg": 10.794277337960057,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 49,
+      "initial_object_pose": [
+        0.8113985657691956,
+        0.11881329864263535,
+        0.011339707300066948,
+        -0.6896791458129883,
+        -0.1609126329421997,
+        0.6879364252090454,
+        -0.15872396528720856
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 44.758052825927734,
+      "object_lift_at_anchor_mm": 103.80523681640625,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run4/series.npz",
+      "series_sha256": "0688c65f2d0e64778d0d46e230e419f2e133556e353eff0c535b254adbc694ba",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 32.04677157804606,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    },
+    {
+      "name": "t01_handle_assisted_wrist_12s",
+      "family": "assisted_wrist",
+      "duration_s": 12,
+      "run": 5,
+      "perturbation": {
+        "yaw_deg": 1.0
+      },
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_thing_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_scope": "same existing pickup prefix; correct-axis isolation, not corrected scene approach",
+      "production_delivered_with_native_tracking": false,
+      "production_turn_evidence": {
+        "commanded_deg": -90.0,
+        "turned_deg_each": [
+          -92.4
+        ],
+        "turned_deg_median": -92.4,
+        "share_each": [
+          1.03
+        ],
+        "share_median": 1.03,
+        "entered_holding": 1,
+        "held_at_the_window_end": [
+          true
+        ],
+        "attitude_error_at_the_end_deg": [
+          15.8
+        ],
+        "delivered": [
+          true
+        ],
+        "runs": 1,
+        "runs_delivered": 1,
+        "relative_to_palm": {
+          "schema": "palm_relative_turn_v1",
+          "frame": "object relative to palm; conj(palm_wxyz) * object_wxyz",
+          "commanded_deg": -90.0,
+          "turned_deg_each": [
+            -92.6
+          ],
+          "share_each": [
+            1.03
+          ],
+          "attitude_error_at_the_end_deg": [
+            15.8
+          ],
+          "wrist_world_orientation_excursion_deg_each": [
+            30.0
+          ],
+          "measured_each": [
+            true
+          ],
+          "delivered_each": [
+            true
+          ],
+          "error_each": [
+            null
+          ],
+          "says": "relative to palm: each run turned -92.6 of -90.0 deg (share 1.03); final relative attitude error 15.8 deg"
+        },
+        "full_window_contact": {
+          "schema": "full_window_contact_v1",
+          "rows": [
+            441,
+            1141
+          ],
+          "measured_each": [
+            true
+          ],
+          "continuous_each": [
+            true
+          ],
+          "contact_fraction_each": [
+            1.0
+          ],
+          "multi_contact_fraction_each": [
+            0.998573
+          ],
+          "longest_no_contact_rows_each": [
+            0
+          ],
+          "required_contacts": 2,
+          "multi_contact_fraction_min": 0.8
+        },
+        "delivered_is": "in both world and palm-relative coordinates, a run's turn about the declared axis is 0.80 to 1.20 of the reference turn and its final attitude error is within 20 deg; contact is reported on every sampled row from before the turn to its end, with at least two fingers on 80% of those rows and over the last 0.5 s. This does not establish force closure or contact between ticks."
+      },
+      "first_native_failure_position_mm": 20.37721061706543,
+      "first_native_failure_orientation_deg": 49.03175735473633,
+      "first_native_failure_contact_fingers": 4,
+      "last_tracked_row_is_before_turn_anchor": false,
+      "rows": 1142,
+      "motion_rows": [
+        492,
+        1091
+      ],
+      "anchor_row": 491,
+      "native_success": false,
+      "delivered_while_tracked_and_contact_retained": false,
+      "prefix_tracking_and_contact_valid": true,
+      "first_native_failure_row": 913,
+      "first_native_failure_time_s": 18.26,
+      "native_failure_after_motion_start_s": 8.42,
+      "first_native_failure_phase": "cycle 3 advance",
+      "first_sustained_contact_loss_row": null,
+      "first_sustained_contact_loss_phase": null,
+      "first_failure_row": 913,
+      "first_failure_phase": "cycle 3 advance",
+      "motion_fraction_before_native_failure": 0.7016666666666667,
+      "target_final_signed_turn_deg": -89.99999960190293,
+      "actual_final_signed_turn_deg": -95.86744867483314,
+      "absolute_final_signed_turn_error": 5.867449072930214,
+      "final_relative_orientation_error_deg": 18.86798732258249,
+      "actual_signed_turn_last_native_tracked_deg": -92.69623655078736,
+      "last_native_tracked_row": 912,
+      "reference_signed_turn_last_native_tracked_deg": -59.999999745996206,
+      "final_object_position_error_mm": 15.671873092651367,
+      "final_object_orientation_error_deg": 18.879000870404727,
+      "final_finger_contact": true,
+      "motion_contact_fraction": 1.0,
+      "maximum_zero_contact_gap_rows": 0,
+      "prefix_maximum_zero_contact_gap_rows": 0,
+      "zero_contact_intervals_rows_inclusive": [],
+      "initial_contact": false,
+      "first_finger_contact_row": 46,
+      "initial_object_pose": [
+        0.8101637363433838,
+        0.11796170473098755,
+        0.011339707300066948,
+        -0.6882677674293518,
+        -0.1669098138809204,
+        0.6865059733390808,
+        -0.16473641991615295
+      ],
+      "initial_palm_pose": [
+        0.8810456991195679,
+        0.015182167291641235,
+        0.1602897047996521,
+        0.25517651438713074,
+        -0.561423122882843,
+        0.5474348664283752,
+        0.5656890273094177
+      ],
+      "object_lift_at_row100_mm": 42.79562759399414,
+      "object_lift_at_anchor_mm": 104.03628540039062,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/measurements_confirmation/t01_handle_assisted_wrist_12s__run5/series.npz",
+      "series_sha256": "cde66ca27bbbf655c8a0b5b328bb5bb6af6e7a77386ad5c1c8e99187730c9f70",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz",
+      "reference_sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "actual_handle_world_max_deviation_deg": 26.2801004317485,
+      "reference_handle_world_max_deviation_deg": 5.399738656763834e-06,
+      "metric_note": "Geometric pose errors shown separately from native failure rule; post-failure motion is observed but not successful delivery."
+    }
+  ],
+  "task_success_claim": false,
+  "F_training_permitted": false,
+  "contact_gap_definition": "Five consecutive 50Hz rows without any finger-subtree contact; contact alone is not a stable-grasp certificate.",
+  "signed_turn_definition": "Twist component about declared frozen anchor object axis (mesh +z for this study) of q_relative(anchor)^-1 q_relative(t); unwrap through time. Full relative quaternion error also supplied.",
+  "measurements_note": "Pose arrays retain all rows after native failure. Row0 is measured reset state; native error metrics start at row1."
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "python": "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HARNESS_TEST_SOURCE": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet"
+  },
+  "new_test_result": "28 passed in 2.96s",
+  "regression_result": "101 passed, 156 subtests passed in 14.33s",
+  "regression_command": ".pixi/envs/default/bin/python -m pytest -q -p no:cacheprovider /tmp/t01-handle-roll-contract-20261214/validation/s2/outputs/harness_round/s0skill/tracknet s2/outputs/harness_round/s0skill/tracknet/runner/tests/test_turn_action_gate.py",
+  "validation_layout": "Copied staged scene_turn.py and tn.py plus generic test sources; unchanged motion_gen/measure/coupled are symlinked to live source. conftest binds the existing material-sweep fixture to staged scene_turn, because that fixture otherwise explicitly imports its LIVE path. Same-run chooser suite is unchanged live source; no task/session/native data is used.",
+  "staging_setup_failures": [
+    "Initial test-directory creation and shallow validation root fixed under /tmp.",
+    "Existing coupled bare measure import resolved to place/measure; synthetic fixture binds motion/measure explicitly.",
+    "Existing material-sweep fixture initially mixed staged tn with live scene_turn; validation conftest injects staged scene_turn."
+  ],
+  "live_edits": false,
+  "native_jobs": false,
+  "publish": false,
+  "forbidden_reads": false,
+  "tested_files_sha256": {
+    "s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py": "8bff57c30b6f3180320fcd6c727595c82661875fc80da7f4d16e8dda02840e94",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md": "9a19c9f8e4b4cc7448aa8aff19d067205ebd608907f14ba0fd5734f5629c985d",
+    "s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md": "cad40388117aa55cda1bbec2161ab569d8b064ac4f2b771e49a20011dac6f8b4",
+    "s2/outputs/harness_round/s0skill/tracknet/search/tests/test_axial_roll_geometry.py": "cb9183063f0023e31436d32740f1308de30818559cb1f54d9a76fa581eeed407",
+    "s2/outputs/harness_round/s0skill/tracknet/search/tn.py": "02d480f3bb399eb25a1e78b333fac40a2f64a5105808911d039f9f8dfc12b14b"
+  },
+  "patch_check": "git apply --check changes.patch: exit 0",
+  "source_pin_recheck": "all four modified live source/document files unchanged"
+}

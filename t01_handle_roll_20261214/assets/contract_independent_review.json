@@ -1,0 +1,511 @@
+{
+  "utc": "2026-12-14T23:03:28.892962+00:00",
+  "scope": "Independent read-only staged-source review plus pure in-memory geometry fixtures; no install, environment construction or physics.",
+  "review_admitted": true,
+  "critical_issues": [],
+  "file_pins": [
+    {
+      "path": "/tmp/t01-handle-roll-contract-20261214/files/s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py",
+      "expected_sha256": "8bff57c30b6f3180320fcd6c727595c82661875fc80da7f4d16e8dda02840e94",
+      "actual_sha256": "8bff57c30b6f3180320fcd6c727595c82661875fc80da7f4d16e8dda02840e94",
+      "match": true
+    },
+    {
+      "path": "/tmp/t01-handle-roll-contract-20261214/files/s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md",
+      "expected_sha256": "9a19c9f8e4b4cc7448aa8aff19d067205ebd608907f14ba0fd5734f5629c985d",
+      "actual_sha256": "9a19c9f8e4b4cc7448aa8aff19d067205ebd608907f14ba0fd5734f5629c985d",
+      "match": true
+    },
+    {
+      "path": "/tmp/t01-handle-roll-contract-20261214/files/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md",
+      "expected_sha256": "cad40388117aa55cda1bbec2161ab569d8b064ac4f2b771e49a20011dac6f8b4",
+      "actual_sha256": "cad40388117aa55cda1bbec2161ab569d8b064ac4f2b771e49a20011dac6f8b4",
+      "match": true
+    },
+    {
+      "path": "/tmp/t01-handle-roll-contract-20261214/files/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_axial_roll_geometry.py",
+      "expected_sha256": "cb9183063f0023e31436d32740f1308de30818559cb1f54d9a76fa581eeed407",
+      "actual_sha256": "cb9183063f0023e31436d32740f1308de30818559cb1f54d9a76fa581eeed407",
+      "match": true
+    },
+    {
+      "path": "/tmp/t01-handle-roll-contract-20261214/files/s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "expected_sha256": "02d480f3bb399eb25a1e78b333fac40a2f64a5105808911d039f9f8dfc12b14b",
+      "actual_sha256": "02d480f3bb399eb25a1e78b333fac40a2f64a5105808911d039f9f8dfc12b14b",
+      "match": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "ideal_dense_axial_roll_accepted",
+      "expected_ok": true,
+      "passed": true,
+      "result": {
+        "ok": true,
+        "errors": [],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            -0.19999999999999998,
+            -0.2,
+            -0.2
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 0.0,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "entry_row_mutation_rejected",
+      "expected_ok": false,
+      "passed": true,
+      "result": {
+        "ok": false,
+        "errors": [
+          "world axis direction drift 20 exceeds 2",
+          "working face at turn start 20 exceeds 5"
+        ],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 20.00000000000005,
+          "axis_direction_row": 31,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            0.9396926207859083,
+            0.34202014332566877
+          ],
+          "entry_axis_point_m": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 20.00000000000005,
+          "axis_direction_row": 31,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            0.9396926207859083,
+            0.34202014332566877
+          ],
+          "entry_axis_point_m": [
+            -0.19999999999999998,
+            -0.2,
+            -0.2
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 20.00000000000001,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 0.0,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "inclusive_last_roll_row_line_drift_rejected",
+      "expected_ok": false,
+      "passed": true,
+      "result": {
+        "ok": false,
+        "errors": [
+          "world physical axis line drift 10 exceeds 2"
+        ],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 9.999999999999995,
+          "axis_line_drift_row": 80,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 9.99999999999998,
+          "axis_line_drift_row": 80,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            -0.19999999999999998,
+            -0.2,
+            -0.2
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 0.0,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "last_held_row_face_mutation_rejected",
+      "expected_ok": false,
+      "passed": true,
+      "result": {
+        "ok": false,
+        "errors": [
+          "working face after turn 20 exceeds 5"
+        ],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            -0.19999999999999998,
+            -0.2,
+            -0.2
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 20.000000000000032,
+        "face_retained_worst_row": 98,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "noncommuting_bench_transform_with_correct_frame_accepted",
+      "expected_ok": true,
+      "passed": true,
+      "result": {
+        "ok": true,
+        "errors": [],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.4787793334710982e-06,
+          "axis_direction_row": 25,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            -0.7350240886697461,
+            0.609923155196477,
+            0.296198132726024
+          ],
+          "entry_axis_point_m": [
+            0.4773135236418877,
+            -0.09155253414013619,
+            0.5533789309500168
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 0.0,
+          "axis_direction_row": 10,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            2.7755575615628914e-17,
+            1.0000000000000002,
+            1.942890293094024e-16
+          ],
+          "entry_axis_point_m": [
+            -0.20000000000000007,
+            -0.2,
+            -0.2000000000000001
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 0.0,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          0.8785122060499202,
+          0.24479231586341085,
+          -0.1821479657299012,
+          0.3675801198323837
+        ]
+      }
+    },
+    {
+      "name": "transformed_bench_with_wrong_frame_rejected",
+      "expected_ok": false,
+      "passed": true,
+      "result": {
+        "ok": false,
+        "errors": [
+          "working face at turn start 35.5313 exceeds 5",
+          "working face at turn end 48.4392 exceeds 5",
+          "working face after turn 48.4392 exceeds 5"
+        ],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.4787793334710982e-06,
+          "axis_direction_row": 25,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            -0.7350240886697461,
+            0.609923155196477,
+            0.296198132726024
+          ],
+          "entry_axis_point_m": [
+            0.4773135236418877,
+            -0.09155253414013619,
+            0.5533789309500168
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 0.0,
+          "axis_direction_row": 10,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            2.7755575615628914e-17,
+            1.0000000000000002,
+            1.942890293094024e-16
+          ],
+          "entry_axis_point_m": [
+            -0.20000000000000007,
+            -0.2,
+            -0.2000000000000001
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 35.53134776280421,
+        "face_end_error_deg": 48.43923742984066,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 48.43923742984066,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "cross_axis_declaration_rejected",
+      "expected_ok": false,
+      "passed": true,
+      "result": {
+        "ok": false,
+        "errors": [
+          "declared axis differs from physical axis 90 exceeds 2"
+        ],
+        "rows": [
+          10,
+          80
+        ],
+        "samples": 71,
+        "world": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 1.2074182697257333e-06,
+          "axis_direction_row": 21,
+          "max_axis_line_drift_mm": 0.0,
+          "axis_line_drift_row": 10,
+          "entry_axis_direction": [
+            0.0,
+            1.0,
+            2.220446049250313e-16
+          ],
+          "entry_axis_point_m": [
+            -0.19999999999999998,
+            -0.2,
+            -0.2
+          ]
+        },
+        "declared_axis_error_deg": 90.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0,
+        "face_retained_rows": [
+          80,
+          98
+        ],
+        "face_retained_max_error_deg": 0.0,
+        "face_retained_worst_row": 80,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "source_integration_review": {
+    "parse": "Explicit finite physical axis, centerline point, working-face normal and start/end world target directions; strict fields/tolerances.",
+    "final_dense_checks": "search/tn.py _score_cpu checks final scene and bench references after forms/refs shaping; bench targets rotate by conjugate of actual bind quaternion.",
+    "entry_end_seals": "geometry_reference uses entry=first-1 and inclusive last, so endpoint-only or entry-row mutations do not bypass admission.",
+    "save_seal": "Geometry contributes to trajectory signature; save rebuilds and checks signature and reruns geometry_check before output-directory creation/writes.",
+    "retention_seal": "Optional preserve_face_until=release checks last roll row through release_row-1 inclusive.",
+    "legacy": "Missing geometry returns explicit unverified status; arbitrary legacy turn vectors are not relabeled physically verified.",
+    "native": "Source reference geometry status does not replace same-run native tracking, palm-relative/world turn or contact gates."
+  },
+  "author_test_receipt": {
+    "path": "/tmp/t01-handle-roll-contract-20261214/test_receipt.json",
+    "sha256": "3c6b525ab706e7bfb33ce131ebfcc33da5c40a13f2c48d59b4b2ef143d6839be",
+    "reported_new_tests": "28 passed in 2.96s",
+    "reported_regressions": "101 passed, 156 subtests passed in 14.33s",
+    "independently_rerun_by_this_review": false
+  },
+  "pins": {
+    "manifest_sha256": "12bb1660bc7d585a882c32331902b42d0f743027dc9fd233765dae64e92bcf63",
+    "patch_sha256": "2b254c784f0e1287bc05b8a4343ebae2ca9324b0d77b7eeff6e1c697def4d95a",
+    "review_script_sha256": "5e8ce3606132d25eb1730c8382022ce90ab152125a559ac607da11f7f0ffb80d"
+  },
+  "limits": [
+    "Physical axis and face vectors are explicit caller declarations; the contract does not extract or authenticate them against an asset mesh.",
+    "Working face normal is validated; face center, action-anchor contact and strike trajectory are outside this contract.",
+    "release_row here means first released row, so retention excludes it. A terminal-survival sentinel used by scratch diagnostics requires separate interpretation.",
+    "World shaft direction and line-point drift are reference geometry constraints; realized native shaft stability requires failure-latched actual-series metrics."
+  ],
+  "native_jobs_started": 0,
+  "physics_steps": 0,
+  "live_edits": false,
+  "forbidden_content_read": false
+}
