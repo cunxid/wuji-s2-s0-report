@@ -1,3 +1,13 @@
+# Latest completed attempt · 2026-12-14T09:27:08.399369+00:00
+
+Shape-sorter v6 p9 completed once in the standard harness and received a counted, audited judged FAIL. The search scored 57 candidates; one rehearsal job ran 15 copies, followed by one task-scene episode of 1,094 ticks. Bundles 1 and 3 each delivered the declared −60° turn relative to the palm in 5/5 copies and held through release in 5/5; bundle 2 lost the object before release in 5/5. Full-reference tracking remained 0/15, reported separately.
+
+The chosen scene execution held the object through release, but its first rest was 1,400.4 mm horizontally from the last keypoint, outside the plan’s 2 mm tolerance. This is not a task solution. The runner’s through-measure reports zero fixed penetration. That measure is not an exact independent geometry certificate. No solved claim or new certificate is made.
+
+[Standard pass page](search_harness/t17_shape_sorter_p9.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p9/public_readout.json) · [Failed-pass feedback](s0_overnight_assets/link64_20261214/t17_p9/feedback.md).
+
+**63 completed harness attempts, 7 task-scene episodes, 0 certified current-version solutions; 10 completed attempts on the current checkpoint.** Earlier snapshots remain below.
+
 # Latest completed diagnostics · 2026-12-14T09:16:46.987842+00:00
 
 Battery-cover p8 stopped at NO_PLAN: the interface can represent the requested repeated turn, but the skill contract still excludes an in-hand turn against a resisting thread. The standard pass completed once with zero searched bundles, rehearsal copies or task-scene episodes. This is a capability-contract refusal, not a newly measured S0 tracking failure.
