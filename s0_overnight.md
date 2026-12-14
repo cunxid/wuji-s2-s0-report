@@ -1,3 +1,25 @@
+# Latest completed measurements · 2026-12-14T16:36:02.150301+00:00
+
+Shape-sorter v6 p10 completed once in the standard harness and received a counted, audited judged FAIL. The final search scored 65 candidates; one rehearsal job ran 15 copies, followed by one task-scene episode of 1,096 ticks. The declared relative turn was delivered in 4/5, 5/5 and 0/5 copies across the three bundles; holding through release was 5/5, 5/5 and 0/5. Full-reference tracking remained 0/15.
+
+In the chosen scene, the object turned about −58° of the requested −60° relative to the palm, with contact across the sampled turn window and holding at its end. During release, the leaving hand took the object about 104 mm upward again. Its own middle ended 135.4 mm horizontally from the last keypoint, outside the 2 mm tolerance; no stable rest was detected before the run ended. This is not a task solution. The runner reports zero fixed penetration by its through-measure. That measure is not an exact independent geometry certificate. No solved claim or new certificate is made.
+
+[Standard pass page](search_harness/t17_shape_sorter_p10.html) · [Public readout](s0_overnight_assets/link64_20261214/t17_p10/public_readout.json) · [Failed-pass feedback](s0_overnight_assets/link64_20261214/t17_p10/feedback.md).
+
+**64 completed harness attempts, 8 task-scene episodes, 0 certified current-version solutions; 11 completed attempts on the current checkpoint.**
+
+The no-S0 segmented-carry probe stopped after its first +10 mm leg. From tick 313 to 344, the palm moved 9.928854 mm in world X and ended 0.088223 mm from the waypoint, within the unchanged 20 mm pose tolerance. The move API nevertheless returned grasp_slip and held=no: only two fingers met the grip predicate, with zero fresh unsupported object points and 363 support-connected points in the hand volume. No later target renewal, carry leg, descent, set-down or release ran.
+
+The independent audit reproduced the endpoint motion, finger-load facts and saved-depth grouping using the recorded public support plane. All 344 policy-drive samples and all five S0 counters were zero; frozen runtime hashes matched. The separate same-tick in-hand estimate returned held=unknown and no estimate. Endpoint evidence does not locate the loss in time or establish its cause, continuous retention, a full 30 mm carry or placement. No skill is certified.
+
+[Independent carry audit](s0_overnight_assets/link64_20261214/carry_segments/independent_audit.md) · [Audit data](s0_overnight_assets/link64_20261214/carry_segments/independent_audit.json).
+
+B08 attempt02 completed 240 measurements: two separately reset copies of 120 unique references from six existing source groups. All measurements returned status ok; 179 completed the full reference without failure and 61 recorded sticky tracking failures. By block, complete-reference successes were acquisition 86/96, transport 33/48 and turn 60/96; no losses occurred before attachment. These are reference-tracking measurements, separate from task solutions and turn-delivery qualification; the repeated copies do not establish generalization to new sources.
+
+Development admission is complete for 427 references: 214 fit, 98 stop and 115 calibration. The frozen declaration contains 592 references; the 165 qualification references and their identity remain unchanged, and prior raw data and exclusions are preserved. The optional generator-rule fix and full prefix guard remain in place. No new fit, qualification measurement or F activation has occurred. F remains unknown. [Native summary](s0_overnight_assets/link64_20261214/b08_attempt02/native_summary.json) · [Exact public measurement readout](s0_overnight_assets/link64_20261214/b08_attempt02/native_public_readout.json) · [Admission receipt](s0_overnight_assets/link64_20261214/b08_attempt02/admission_complete.json).
+
+Earlier snapshots remain below.
+
 # Latest completed attempt · 2026-12-14T09:27:08.399369+00:00
 
 Shape-sorter v6 p9 completed once in the standard harness and received a counted, audited judged FAIL. The search scored 57 candidates; one rehearsal job ran 15 copies, followed by one task-scene episode of 1,094 ticks. Bundles 1 and 3 each delivered the declared −60° turn relative to the palm in 5/5 copies and held through release in 5/5; bundle 2 lost the object before release in 5/5. Full-reference tracking remained 0/15, reported separately.
