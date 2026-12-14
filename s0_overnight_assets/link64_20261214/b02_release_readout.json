@@ -1,0 +1,6340 @@
+{
+  "run_id": "link64_diag_b02_20261214T064121Z_release",
+  "summary": {
+    "items": 12,
+    "items_run": 12,
+    "items_rejected": 0,
+    "rollouts": 12,
+    "successes": 3,
+    "success_rate": 0.25,
+    "items_all_runs_succeed": 3,
+    "items_no_run_succeeds": 9
+  },
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r15_link64",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "seconds": {
+    "release_and_bank": 4.81,
+    "environment": 2.11,
+    "rollout": 16.22,
+    "prepare": 6.92,
+    "run": 16.22,
+    "total": 23.19
+  },
+  "buffers": {
+    "peak_broadphase_pairs": 292,
+    "peak_contacts": 127,
+    "peak_constraint_rows_in_a_world": 76,
+    "nconmax": 120,
+    "njmax": 600,
+    "capacity_pairs_and_contacts": 1440,
+    "overflow": false
+  },
+  "allowed_record_arrays_read": [
+    "names",
+    "offset",
+    "obj",
+    "palm",
+    "pos_err_mm",
+    "ori_err_deg",
+    "contact_found",
+    "contact_dist"
+  ],
+  "rows": [
+    {
+      "name": "l64_b02_cube42_yaw_positive_acq_repeat",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 278,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 206,
+      "first_contact_row": 27,
+      "last_contact_row": 324,
+      "final_pos_err_mm": 32.281,
+      "final_ori_err_deg": 96.497,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        0.03687938040644118,
+        0.018704881089253843,
+        0.9991446535533657
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 318.8981,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": 325.429,
+      "relative_rotation_error_final_deg": 96.5142,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_yaw_positive_acq_repeat.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.4375,
+            "max": 4.9621,
+            "mean": 4.0641,
+            "last": 3.7789
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6471
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.7371,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.7371
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4614,
+            "max": 0.8592,
+            "mean": 0.6234,
+            "last": 0.4614
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.7631,
+            "max": 5.1366,
+            "mean": 3.297,
+            "last": 2.9822
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.2917,
+            "max": 8.004,
+            "mean": 3.4986,
+            "last": 7.5466
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.3286,
+            "mean": 2.792,
+            "last": 2.4466
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 7.9101,
+            "mean": 3.5399,
+            "last": 7.4569
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.3794,
+            "mean": 2.805,
+            "last": 2.4666
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1932,
+            "max": 0.5571,
+            "mean": 0.3972,
+            "last": 0.2
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0127,
+            "max": 0.2176,
+            "mean": 0.0854,
+            "last": 0.084
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.3418,
+            "max": -0.1689,
+            "mean": -1.7589,
+            "last": -1.7246
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -1.3624,
+            "max": 1.8821,
+            "mean": -0.3249,
+            "last": -0.0923
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.418,
+            "max": 7.261,
+            "mean": 6.0826,
+            "last": 6.2004
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.6836,
+            "max": 3.3987,
+            "mean": 2.6709,
+            "last": 2.7926
+          },
+          "object_position_error_mm": {
+            "min": 5.3701,
+            "max": 7.3408,
+            "mean": 6.1237,
+            "last": 6.1033
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6554,
+            "max": 3.3761,
+            "mean": 2.6543,
+            "last": 2.7521
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0439,
+            "max": 0.1795,
+            "mean": 0.1395,
+            "last": 0.1205
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0286,
+            "max": 0.0709,
+            "mean": 0.0421,
+            "last": 0.0407
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.291,
+            "max": -0.0153,
+            "mean": -1.3042,
+            "last": -0.6724
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 185,
+          "observed_rows": 133,
+          "signed_turn_deg": {
+            "min": -4.2231,
+            "max": 3.2091,
+            "mean": 1.2587,
+            "last": 0.414
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.9833,
+            "max": 8.9298,
+            "mean": 7.0351,
+            "last": 5.5007
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.3484,
+            "max": 5.6868,
+            "mean": 2.7323,
+            "last": 2.0485
+          },
+          "object_position_error_mm": {
+            "min": 4.4111,
+            "max": 8.8888,
+            "mean": 6.8485,
+            "last": 5.2142
+          },
+          "object_rotation_error_deg": {
+            "min": 0.3557,
+            "max": 5.6656,
+            "mean": 2.7619,
+            "last": 2.0651
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0465,
+            "max": 0.9353,
+            "mean": 0.6699,
+            "last": 0.4855
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0101,
+            "max": 0.1268,
+            "mean": 0.0612,
+            "last": 0.0236
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2715,
+            "max": -0.0257,
+            "mean": -1.3306,
+            "last": -1.6211
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 186,
+          "last_row": 205,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": 0.0255,
+            "max": 0.3995,
+            "mean": 0.2312,
+            "last": 0.0255
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.6854,
+            "max": 5.4616,
+            "mean": 4.9093,
+            "last": 4.7822
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.8881,
+            "max": 2.5733,
+            "mean": 2.3182,
+            "last": 2.2815
+          },
+          "object_position_error_mm": {
+            "min": 4.4401,
+            "max": 5.1774,
+            "mean": 4.6575,
+            "last": 4.5185
+          },
+          "object_rotation_error_deg": {
+            "min": 1.9042,
+            "max": 2.5864,
+            "mean": 2.3323,
+            "last": 2.2977
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4757,
+            "max": 0.4815,
+            "mean": 0.4788,
+            "last": 0.4776
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0233,
+            "max": 0.0238,
+            "mean": 0.0235,
+            "last": 0.0235
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.2812,
+            "max": -0.0125,
+            "mean": -1.0221,
+            "last": -1.9238
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 206,
+          "last_row": 295,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -1.7305,
+            "max": 30.4786,
+            "mean": 6.6609,
+            "last": 18.0792
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.69,
+            "max": 60.5539,
+            "mean": 27.2025,
+            "last": 60.4691
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6228,
+            "max": 40.9428,
+            "mean": 11.5805,
+            "last": 32.0112
+          },
+          "object_position_error_mm": {
+            "min": 4.4226,
+            "max": 60.126,
+            "mean": 26.9242,
+            "last": 59.9408
+          },
+          "object_rotation_error_deg": {
+            "min": 0.6259,
+            "max": 40.9545,
+            "mean": 11.5896,
+            "last": 32.0305
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1188,
+            "max": 0.4803,
+            "mean": 0.2826,
+            "last": 0.4793
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0056,
+            "max": 0.0237,
+            "mean": 0.0152,
+            "last": 0.0227
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.8965,
+            "max": -0.012,
+            "mean": -1.1192,
+            "last": -1.9443
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 296,
+          "last_row": 343,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": 18.7201,
+            "max": 319.0806,
+            "mean": 158.1774,
+            "last": 318.8956
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 31.8315,
+            "max": 128.3996,
+            "mean": 77.4231,
+            "last": 32.4293
+          },
+          "relative_rotation_error_deg": {
+            "min": 32.6044,
+            "max": 177.3055,
+            "mean": 100.4234,
+            "last": 96.6225
+          },
+          "object_position_error_mm": {
+            "min": 31.7807,
+            "max": 128.3687,
+            "mean": 77.3235,
+            "last": 32.2067
+          },
+          "object_rotation_error_deg": {
+            "min": 32.6235,
+            "max": 177.2989,
+            "mean": 100.4237,
+            "last": 96.6061
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0254,
+            "max": 0.4549,
+            "mean": 0.1258,
+            "last": 0.434
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0075,
+            "max": 0.0225,
+            "mean": 0.013,
+            "last": 0.0208
+          },
+          "contact_fraction_any_finger": 0.6042,
+          "max_consecutive_no_contact_rows": 19,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.3047,
+            "max": -0.013,
+            "mean": -1.1693,
+            "last": -0.5098
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 344,
+          "last_row": 368,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 318.8972,
+            "max": 318.899,
+            "mean": 318.8983,
+            "last": 318.8981
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 32.4745,
+            "max": 32.5312,
+            "mean": 32.5203,
+            "last": 32.5312
+          },
+          "relative_rotation_error_deg": {
+            "min": 96.514,
+            "max": 96.5696,
+            "mean": 96.5189,
+            "last": 96.5142
+          },
+          "object_position_error_mm": {
+            "min": 32.2423,
+            "max": 32.2807,
+            "mean": 32.2774,
+            "last": 32.2807
+          },
+          "object_rotation_error_deg": {
+            "min": 96.4972,
+            "max": 96.5523,
+            "mean": 96.5018,
+            "last": 96.4972
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4494,
+            "max": 0.4553,
+            "mean": 0.452,
+            "last": 0.4511
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0219,
+            "max": 0.0224,
+            "mean": 0.0222,
+            "last": 0.0221
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_cube42_yaw_positive_acq_dwell_1000ms",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 306,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 236,
+      "first_contact_row": 27,
+      "last_contact_row": 354,
+      "final_pos_err_mm": 74.936,
+      "final_ori_err_deg": 154.527,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        0.03726369089705144,
+        0.019008739423433785,
+        0.9991246594726116
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": -218.2451,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": -220.4425,
+      "relative_rotation_error_final_deg": 154.5398,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_yaw_positive_acq_dwell_1000ms.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.5375,
+            "max": 5.0622,
+            "mean": 4.1642,
+            "last": 3.879
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6471
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.7371,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.7371
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4615,
+            "max": 0.8592,
+            "mean": 0.6234,
+            "last": 0.4615
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.885,
+            "max": 5.1917,
+            "mean": 3.4095,
+            "last": 3.1952
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.2916,
+            "max": 8.1615,
+            "mean": 3.5588,
+            "last": 7.8714
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.2894,
+            "mean": 2.7883,
+            "last": 2.5967
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 8.0724,
+            "mean": 3.6012,
+            "last": 7.7862
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.3401,
+            "mean": 2.8019,
+            "last": 2.6216
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1939,
+            "max": 0.5568,
+            "mean": 0.3975,
+            "last": 0.1939
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0127,
+            "max": 0.2176,
+            "mean": 0.0854,
+            "last": 0.084
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.332,
+            "max": -0.3845,
+            "mean": -1.7741,
+            "last": -1.5596
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -0.9739,
+            "max": 2.628,
+            "mean": 0.0604,
+            "last": -0.1875
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.6597,
+            "max": 7.9206,
+            "mean": 6.4445,
+            "last": 6.4548
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.8966,
+            "max": 3.3554,
+            "mean": 2.4659,
+            "last": 2.5872
+          },
+          "object_position_error_mm": {
+            "min": 5.7491,
+            "max": 7.9995,
+            "mean": 6.4851,
+            "last": 6.3659
+          },
+          "object_rotation_error_deg": {
+            "min": 1.8698,
+            "max": 3.3433,
+            "mean": 2.4506,
+            "last": 2.5465
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0374,
+            "max": 0.1787,
+            "mean": 0.1394,
+            "last": 0.1219
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.029,
+            "max": 0.071,
+            "mean": 0.0422,
+            "last": 0.0407
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2344,
+            "max": -0.0898,
+            "mean": -1.299,
+            "last": -0.2949
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 185,
+          "observed_rows": 133,
+          "signed_turn_deg": {
+            "min": -3.8023,
+            "max": 3.2299,
+            "mean": 1.3305,
+            "last": 0.4215
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.0439,
+            "max": 8.9498,
+            "mean": 7.0728,
+            "last": 5.615
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.3624,
+            "max": 5.3953,
+            "mean": 2.6351,
+            "last": 2.0416
+          },
+          "object_position_error_mm": {
+            "min": 4.4164,
+            "max": 8.897,
+            "mean": 6.8803,
+            "last": 5.3235
+          },
+          "object_rotation_error_deg": {
+            "min": 0.3645,
+            "max": 5.3781,
+            "mean": 2.6656,
+            "last": 2.0596
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0545,
+            "max": 0.932,
+            "mean": 0.6699,
+            "last": 0.4858
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0097,
+            "max": 0.1268,
+            "mean": 0.0612,
+            "last": 0.0236
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2598,
+            "max": -0.0196,
+            "mean": -1.3215,
+            "last": -1.5605
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 186,
+          "last_row": 235,
+          "observed_rows": 50,
+          "signed_turn_deg": {
+            "min": -0.0556,
+            "max": 2.0975,
+            "mean": 0.4726,
+            "last": 2.0975
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.451,
+            "max": 5.588,
+            "mean": 4.8899,
+            "last": 4.7772
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.6676,
+            "max": 2.8504,
+            "mean": 2.3277,
+            "last": 2.5463
+          },
+          "object_position_error_mm": {
+            "min": 4.1718,
+            "max": 5.2988,
+            "mean": 4.6294,
+            "last": 4.5382
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6865,
+            "max": 2.8643,
+            "mean": 2.3434,
+            "last": 2.5572
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4718,
+            "max": 0.4866,
+            "mean": 0.4786,
+            "last": 0.4866
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0229,
+            "max": 0.024,
+            "mean": 0.0235,
+            "last": 0.024
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.3203,
+            "max": -0.012,
+            "mean": -1.0258,
+            "last": -1.9307
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 236,
+          "last_row": 325,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": 0.6941,
+            "max": 21.1278,
+            "mean": 6.9029,
+            "last": 21.1278
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.6432,
+            "max": 61.912,
+            "mean": 27.7491,
+            "last": 61.1204
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.8174,
+            "max": 35.2372,
+            "mean": 11.4508,
+            "last": 35.2372
+          },
+          "object_position_error_mm": {
+            "min": 4.4014,
+            "max": 61.4725,
+            "mean": 27.4774,
+            "last": 60.5616
+          },
+          "object_rotation_error_deg": {
+            "min": 0.8305,
+            "max": 35.2552,
+            "mean": 11.4585,
+            "last": 35.2552
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1074,
+            "max": 0.5055,
+            "mean": 0.2823,
+            "last": 0.5055
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0056,
+            "max": 0.0241,
+            "mean": 0.0152,
+            "last": 0.0241
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.0312,
+            "max": -0.0278,
+            "mean": -1.07,
+            "last": -1.2188
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 326,
+          "last_row": 373,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": -247.6249,
+            "max": 124.1088,
+            "mean": -4.1661,
+            "last": -247.2916
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 55.5672,
+            "max": 120.4155,
+            "mean": 89.4106,
+            "last": 89.499
+          },
+          "relative_rotation_error_deg": {
+            "min": 41.3012,
+            "max": 176.0025,
+            "mean": 100.088,
+            "last": 135.0996
+          },
+          "object_position_error_mm": {
+            "min": 55.5021,
+            "max": 120.4407,
+            "mean": 89.3083,
+            "last": 89.3162
+          },
+          "object_rotation_error_deg": {
+            "min": 41.3181,
+            "max": 176.0012,
+            "mean": 100.0912,
+            "last": 135.0889
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0194,
+            "max": 0.4616,
+            "mean": 0.1331,
+            "last": 0.4311
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0079,
+            "max": 0.0223,
+            "mean": 0.0132,
+            "last": 0.0205
+          },
+          "contact_fraction_any_finger": 0.6042,
+          "max_consecutive_no_contact_rows": 19,
+          "contact_signed_distance_mm_at_found": {
+            "min": -4.3516,
+            "max": -0.2913,
+            "mean": -1.182,
+            "last": -0.363
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 374,
+          "last_row": 398,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": -243.7873,
+            "max": -213.0713,
+            "mean": -220.3741,
+            "last": -218.2451
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 73.1406,
+            "max": 87.6141,
+            "mean": 76.1432,
+            "last": 75.104
+          },
+          "relative_rotation_error_deg": {
+            "min": 137.5815,
+            "max": 157.9643,
+            "mean": 153.1186,
+            "last": 154.5398
+          },
+          "object_position_error_mm": {
+            "min": 72.9767,
+            "max": 87.4182,
+            "mean": 75.9714,
+            "last": 74.9361
+          },
+          "object_rotation_error_deg": {
+            "min": 137.5697,
+            "max": 157.9508,
+            "mean": 153.1058,
+            "last": 154.5275
+          },
+          "wrist_position_error_mm": {
+            "min": 0.448,
+            "max": 0.4539,
+            "mean": 0.4515,
+            "last": 0.4514
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0217,
+            "max": 0.0223,
+            "mean": 0.0221,
+            "last": 0.0221
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_cube42_yaw_positive_acq_release_leave_150pct",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 310,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 206,
+      "first_contact_row": 27,
+      "last_contact_row": 367,
+      "final_pos_err_mm": 77.199,
+      "final_ori_err_deg": 134.523,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        0.03459177009512907,
+        0.01596746353140088,
+        0.9992739612088668
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 111.5661,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": 113.9157,
+      "relative_rotation_error_final_deg": 134.5383,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_yaw_positive_acq_release_leave_150pct.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.1817,
+            "max": 4.7055,
+            "mean": 3.808,
+            "last": 3.5219
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6467
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.737,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.737
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4614,
+            "max": 0.8592,
+            "mean": 0.6234,
+            "last": 0.4614
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.5215,
+            "max": 4.9225,
+            "mean": 3.1288,
+            "last": 3.084
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.291,
+            "max": 8.0556,
+            "mean": 3.5079,
+            "last": 7.5871
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.3674,
+            "mean": 2.855,
+            "last": 2.7643
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 7.9654,
+            "mean": 3.5494,
+            "last": 7.4997
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.4186,
+            "mean": 2.8674,
+            "last": 2.7788
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1966,
+            "max": 0.5564,
+            "mean": 0.3975,
+            "last": 0.198
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0127,
+            "max": 0.2176,
+            "mean": 0.0855,
+            "last": 0.084
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2793,
+            "max": -0.3916,
+            "mean": -1.7696,
+            "last": -1.6387
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -1.1108,
+            "max": 2.2374,
+            "mean": -0.15,
+            "last": -0.2434
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.6113,
+            "max": 7.5819,
+            "mean": 6.3029,
+            "last": 6.5718
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.5747,
+            "max": 3.169,
+            "mean": 2.4263,
+            "last": 2.7027
+          },
+          "object_position_error_mm": {
+            "min": 5.5644,
+            "max": 7.6628,
+            "mean": 6.3421,
+            "last": 6.4832
+          },
+          "object_rotation_error_deg": {
+            "min": 1.5448,
+            "max": 3.1398,
+            "mean": 2.4088,
+            "last": 2.6623
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0429,
+            "max": 0.1759,
+            "mean": 0.1389,
+            "last": 0.1189
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0289,
+            "max": 0.0708,
+            "mean": 0.0421,
+            "last": 0.0406
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.3887,
+            "max": -0.0312,
+            "mean": -1.3065,
+            "last": -0.5024
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 185,
+          "observed_rows": 133,
+          "signed_turn_deg": {
+            "min": -4.2849,
+            "max": 3.0005,
+            "mean": 1.0626,
+            "last": 0.3486
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.0648,
+            "max": 9.0231,
+            "mean": 7.0723,
+            "last": 5.5863
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.4585,
+            "max": 5.4589,
+            "mean": 2.6502,
+            "last": 2.0788
+          },
+          "object_position_error_mm": {
+            "min": 4.458,
+            "max": 8.9879,
+            "mean": 6.8828,
+            "last": 5.3089
+          },
+          "object_rotation_error_deg": {
+            "min": 0.466,
+            "max": 5.4364,
+            "mean": 2.6805,
+            "last": 2.0957
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0525,
+            "max": 0.932,
+            "mean": 0.67,
+            "last": 0.4864
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0102,
+            "max": 0.1268,
+            "mean": 0.0612,
+            "last": 0.0237
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.4141,
+            "max": -0.0325,
+            "mean": -1.3323,
+            "last": -1.7666
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 186,
+          "last_row": 205,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": -0.1968,
+            "max": 0.4876,
+            "mean": 0.1479,
+            "last": -0.0534
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.7904,
+            "max": 5.5322,
+            "mean": 5.0034,
+            "last": 4.8456
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.9964,
+            "max": 2.7167,
+            "mean": 2.3937,
+            "last": 1.9964
+          },
+          "object_position_error_mm": {
+            "min": 4.5476,
+            "max": 5.2561,
+            "mean": 4.754,
+            "last": 4.583
+          },
+          "object_rotation_error_deg": {
+            "min": 2.0137,
+            "max": 2.7292,
+            "mean": 2.4079,
+            "last": 2.0137
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4748,
+            "max": 0.4807,
+            "mean": 0.4787,
+            "last": 0.4781
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0232,
+            "max": 0.0237,
+            "mean": 0.0235,
+            "last": 0.0235
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.3047,
+            "max": -0.0156,
+            "mean": -1.0272,
+            "last": -1.707
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 206,
+          "last_row": 340,
+          "observed_rows": 135,
+          "signed_turn_deg": {
+            "min": -2.9479,
+            "max": 81.8423,
+            "mean": 11.226,
+            "last": 67.7173
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.5468,
+            "max": 65.7879,
+            "mean": 27.1385,
+            "last": 60.7889
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6424,
+            "max": 86.3476,
+            "mean": 16.7086,
+            "last": 73.5696
+          },
+          "object_position_error_mm": {
+            "min": 4.2761,
+            "max": 65.378,
+            "mean": 26.843,
+            "last": 60.3454
+          },
+          "object_rotation_error_deg": {
+            "min": 0.6597,
+            "max": 86.3577,
+            "mean": 16.7179,
+            "last": 73.5857
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1298,
+            "max": 0.5142,
+            "mean": 0.3043,
+            "last": 0.4701
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0052,
+            "max": 0.0254,
+            "mean": 0.0158,
+            "last": 0.0234
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2539,
+            "max": -0.0111,
+            "mean": -1.0701,
+            "last": -0.8569
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 341,
+          "last_row": 412,
+          "observed_rows": 72,
+          "signed_turn_deg": {
+            "min": 41.8865,
+            "max": 149.4626,
+            "mean": 94.0634,
+            "last": 111.5666
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 38.3032,
+            "max": 94.328,
+            "mean": 71.8926,
+            "last": 77.3502
+          },
+          "relative_rotation_error_deg": {
+            "min": 51.5587,
+            "max": 175.3603,
+            "mean": 116.3637,
+            "last": 134.5388
+          },
+          "object_position_error_mm": {
+            "min": 38.1466,
+            "max": 94.1342,
+            "mean": 71.7291,
+            "last": 77.1987
+          },
+          "object_rotation_error_deg": {
+            "min": 51.5684,
+            "max": 175.3739,
+            "mean": 116.3609,
+            "last": 134.5231
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1423,
+            "max": 0.4567,
+            "mean": 0.2271,
+            "last": 0.4519
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0119,
+            "max": 0.0236,
+            "mean": 0.0161,
+            "last": 0.0222
+          },
+          "contact_fraction_any_finger": 0.375,
+          "max_consecutive_no_contact_rows": 45,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.0156,
+            "max": -0.1208,
+            "mean": -1.5854,
+            "last": -0.2139
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 413,
+          "last_row": 437,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 111.5661,
+            "max": 111.5676,
+            "mean": 111.5665,
+            "last": 111.5661
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 77.3454,
+            "max": 77.3584,
+            "mean": 77.3489,
+            "last": 77.3457
+          },
+          "relative_rotation_error_deg": {
+            "min": 134.5383,
+            "max": 134.5392,
+            "mean": 134.5386,
+            "last": 134.5383
+          },
+          "object_position_error_mm": {
+            "min": 77.1987,
+            "max": 77.1987,
+            "mean": 77.1987,
+            "last": 77.1987
+          },
+          "object_rotation_error_deg": {
+            "min": 134.5231,
+            "max": 134.5231,
+            "mean": 134.5231,
+            "last": 134.5231
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4512,
+            "max": 0.4542,
+            "mean": 0.4529,
+            "last": 0.4524
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0219,
+            "max": 0.0223,
+            "mean": 0.0222,
+            "last": 0.0221
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_cube42_tip_back_acq_repeat",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 383,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 312,
+      "first_contact_row": 27,
+      "last_contact_row": 419,
+      "final_pos_err_mm": 56.494,
+      "final_ori_err_deg": 180.0,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        0.009465193494010619,
+        0.006086345508380931,
+        0.9999366812506049
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": -140.0267,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": -250.8991,
+      "relative_rotation_error_final_deg": 179.9846,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_tip_back_acq_repeat.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.9171,
+            "max": 5.4402,
+            "mean": 4.545,
+            "last": 4.2659
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6472
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.7371,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.7371
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4616,
+            "max": 0.8592,
+            "mean": 0.6234,
+            "last": 0.4616
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.4471,
+            "max": 5.5231,
+            "mean": 3.9303,
+            "last": 4.6076
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.2919,
+            "max": 8.0588,
+            "mean": 3.2565,
+            "last": 7.7687
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.103,
+            "mean": 3.09,
+            "last": 3.5377
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 8.016,
+            "mean": 3.2837,
+            "last": 7.6774
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.0996,
+            "mean": 3.1033,
+            "last": 3.5503
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1909,
+            "max": 0.556,
+            "mean": 0.3995,
+            "last": 0.2037
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0129,
+            "max": 0.2176,
+            "mean": 0.0856,
+            "last": 0.0841
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.6191,
+            "max": -0.2874,
+            "mean": -1.9118,
+            "last": -1.2305
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -0.4815,
+            "max": 4.3929,
+            "mean": 1.558,
+            "last": 0.0596
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.7362,
+            "max": 7.7915,
+            "mean": 6.0881,
+            "last": 5.5571
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.9713,
+            "max": 3.0034,
+            "mean": 2.2549,
+            "last": 0.9713
+          },
+          "object_position_error_mm": {
+            "min": 4.7985,
+            "max": 7.8748,
+            "mean": 6.1345,
+            "last": 5.5205
+          },
+          "object_rotation_error_deg": {
+            "min": 0.9749,
+            "max": 2.9819,
+            "mean": 2.2416,
+            "last": 0.9749
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0291,
+            "max": 0.1793,
+            "mean": 0.1383,
+            "last": 0.1281
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0289,
+            "max": 0.0715,
+            "mean": 0.0424,
+            "last": 0.041
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.8926,
+            "max": -0.2578,
+            "mean": -1.245,
+            "last": -0.5454
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 291,
+          "observed_rows": 239,
+          "signed_turn_deg": {
+            "min": -1.8372,
+            "max": 3.2785,
+            "mean": 0.6776,
+            "last": 0.8754
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.0417,
+            "max": 6.6133,
+            "mean": 5.1268,
+            "last": 4.1238
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0097,
+            "max": 3.7425,
+            "mean": 2.5916,
+            "last": 2.9137
+          },
+          "object_position_error_mm": {
+            "min": 3.639,
+            "max": 6.4545,
+            "mean": 4.843,
+            "last": 3.8147
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0151,
+            "max": 3.7502,
+            "mean": 2.5979,
+            "last": 2.9307
+          },
+          "wrist_position_error_mm": {
+            "min": 0.2294,
+            "max": 0.7055,
+            "mean": 0.5289,
+            "last": 0.4882
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0148,
+            "max": 0.1389,
+            "mean": 0.0539,
+            "last": 0.0236
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.0605,
+            "max": -0.01,
+            "mean": -1.1198,
+            "last": -1.8799
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 292,
+          "last_row": 311,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": 0.6624,
+            "max": 3.0025,
+            "mean": 1.9888,
+            "last": 2.5088
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.0827,
+            "max": 5.6182,
+            "mean": 5.0016,
+            "last": 4.9843
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0793,
+            "max": 3.1783,
+            "mean": 2.3935,
+            "last": 3.0168
+          },
+          "object_position_error_mm": {
+            "min": 3.7894,
+            "max": 5.3765,
+            "mean": 4.742,
+            "last": 4.7401
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0995,
+            "max": 3.1899,
+            "mean": 2.4097,
+            "last": 3.0302
+          },
+          "wrist_position_error_mm": {
+            "min": 0.471,
+            "max": 0.4824,
+            "mean": 0.4788,
+            "last": 0.4794
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0228,
+            "max": 0.0237,
+            "mean": 0.0234,
+            "last": 0.0234
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.2871,
+            "max": -0.0128,
+            "mean": -0.9785,
+            "last": -1.1143
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 312,
+          "last_row": 401,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -1.7458,
+            "max": 54.2882,
+            "mean": 8.5284,
+            "last": 48.2541
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.0845,
+            "max": 61.5203,
+            "mean": 26.473,
+            "last": 59.3336
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.7824,
+            "max": 62.991,
+            "mean": 14.4236,
+            "last": 58.1791
+          },
+          "object_position_error_mm": {
+            "min": 4.8349,
+            "max": 61.0947,
+            "mean": 26.2042,
+            "last": 58.8054
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7897,
+            "max": 63.0046,
+            "mean": 14.4324,
+            "last": 58.1929
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0952,
+            "max": 0.5066,
+            "mean": 0.2813,
+            "last": 0.5066
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0057,
+            "max": 0.0242,
+            "mean": 0.0148,
+            "last": 0.0242
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.9297,
+            "max": -0.0368,
+            "mean": -1.1113,
+            "last": -1.8105
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 402,
+          "last_row": 449,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": -25.5131,
+            "max": 125.8459,
+            "mean": 28.8381,
+            "last": -15.1442
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 35.7609,
+            "max": 90.7474,
+            "mean": 55.1195,
+            "last": 43.6851
+          },
+          "relative_rotation_error_deg": {
+            "min": 60.6926,
+            "max": 143.0555,
+            "mean": 113.7283,
+            "last": 143.0555
+          },
+          "object_position_error_mm": {
+            "min": 35.7342,
+            "max": 90.6562,
+            "mean": 55.0109,
+            "last": 43.3658
+          },
+          "object_rotation_error_deg": {
+            "min": 60.6943,
+            "max": 143.0706,
+            "mean": 113.7356,
+            "last": 143.0706
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0166,
+            "max": 0.4664,
+            "mean": 0.1141,
+            "last": 0.4384
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0078,
+            "max": 0.0231,
+            "mean": 0.0127,
+            "last": 0.0212
+          },
+          "contact_fraction_any_finger": 0.375,
+          "max_consecutive_no_contact_rows": 30,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.8086,
+            "max": -0.2847,
+            "mean": -1.4386,
+            "last": -1.0635
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 450,
+          "last_row": 474,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": -243.7528,
+            "max": -3.1708,
+            "mean": -114.1629,
+            "last": -140.0267
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 44.7909,
+            "max": 58.1846,
+            "mean": 55.1087,
+            "last": 56.6882
+          },
+          "relative_rotation_error_deg": {
+            "min": 145.7885,
+            "max": 179.9846,
+            "mean": 174.7795,
+            "last": 179.9846
+          },
+          "object_position_error_mm": {
+            "min": 44.4649,
+            "max": 58.0032,
+            "mean": 54.896,
+            "last": 56.4938
+          },
+          "object_rotation_error_deg": {
+            "min": 145.8046,
+            "max": 179.9995,
+            "mean": 174.791,
+            "last": 179.9995
+          },
+          "wrist_position_error_mm": {
+            "min": 0.45,
+            "max": 0.4597,
+            "mean": 0.4531,
+            "last": 0.452
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0217,
+            "max": 0.0227,
+            "mean": 0.0221,
+            "last": 0.0219
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_cube42_tip_back_acq_dwell_1000ms",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 411,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 342,
+      "first_contact_row": 27,
+      "last_contact_row": 462,
+      "final_pos_err_mm": 46.88,
+      "final_ori_err_deg": 179.974,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.008011393918355257,
+        0.0014935767898341117,
+        0.9999667928465713
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": -595.3371,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": -247.4156,
+      "relative_rotation_error_final_deg": 179.9893,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_tip_back_acq_dwell_1000ms.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.8966,
+            "max": 5.4202,
+            "mean": 4.5263,
+            "last": 4.2539
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6474
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.737,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.737
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4631,
+            "max": 0.8592,
+            "mean": 0.6235,
+            "last": 0.4631
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.0661,
+            "max": 5.6885,
+            "mean": 3.962,
+            "last": 4.3398
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.293,
+            "max": 7.7179,
+            "mean": 3.216,
+            "last": 7.5309
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.049,
+            "mean": 3.0727,
+            "last": 3.1999
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 7.6367,
+            "mean": 3.2474,
+            "last": 7.44
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.0461,
+            "mean": 3.0855,
+            "last": 3.2092
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1951,
+            "max": 0.5557,
+            "mean": 0.4001,
+            "last": 0.2067
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0128,
+            "max": 0.2176,
+            "mean": 0.0856,
+            "last": 0.084
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -4.1406,
+            "max": -0.2634,
+            "mean": -1.9188,
+            "last": -1.2881
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -0.1853,
+            "max": 4.513,
+            "mean": 2.0881,
+            "last": 0.104
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.5559,
+            "max": 7.644,
+            "mean": 6.1154,
+            "last": 5.1219
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.8557,
+            "max": 3.2159,
+            "mean": 2.4996,
+            "last": 2.1701
+          },
+          "object_position_error_mm": {
+            "min": 4.6405,
+            "max": 7.7225,
+            "mean": 6.1683,
+            "last": 5.0989
+          },
+          "object_rotation_error_deg": {
+            "min": 1.8319,
+            "max": 3.2383,
+            "mean": 2.4924,
+            "last": 2.2019
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0368,
+            "max": 0.1834,
+            "mean": 0.1392,
+            "last": 0.1307
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0294,
+            "max": 0.0717,
+            "mean": 0.0426,
+            "last": 0.0412
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.7227,
+            "max": -0.2158,
+            "mean": -1.3342,
+            "last": -1.0283
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 291,
+          "observed_rows": 239,
+          "signed_turn_deg": {
+            "min": -2.1624,
+            "max": 3.9176,
+            "mean": 0.5715,
+            "last": 0.7991
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.0376,
+            "max": 6.7675,
+            "mean": 5.1357,
+            "last": 4.2304
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.8928,
+            "max": 3.9177,
+            "mean": 2.6232,
+            "last": 3.0438
+          },
+          "object_position_error_mm": {
+            "min": 3.6174,
+            "max": 6.5615,
+            "mean": 4.8476,
+            "last": 3.9165
+          },
+          "object_rotation_error_deg": {
+            "min": 0.8973,
+            "max": 3.9243,
+            "mean": 2.6301,
+            "last": 3.0615
+          },
+          "wrist_position_error_mm": {
+            "min": 0.2269,
+            "max": 0.7056,
+            "mean": 0.5289,
+            "last": 0.4898
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.015,
+            "max": 0.1391,
+            "mean": 0.0539,
+            "last": 0.0236
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9453,
+            "max": -0.0121,
+            "mean": -1.1226,
+            "last": -1.6904
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 292,
+          "last_row": 341,
+          "observed_rows": 50,
+          "signed_turn_deg": {
+            "min": 0.6018,
+            "max": 2.5089,
+            "mean": 1.7507,
+            "last": 1.6343
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.2247,
+            "max": 5.8089,
+            "mean": 5.3792,
+            "last": 5.6378
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.618,
+            "max": 3.0913,
+            "mean": 2.3621,
+            "last": 1.7967
+          },
+          "object_position_error_mm": {
+            "min": 3.9202,
+            "max": 5.5665,
+            "mean": 5.1034,
+            "last": 5.3372
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6382,
+            "max": 3.1033,
+            "mean": 2.3786,
+            "last": 1.8131
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4717,
+            "max": 0.4842,
+            "mean": 0.4784,
+            "last": 0.4757
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0228,
+            "max": 0.0238,
+            "mean": 0.0233,
+            "last": 0.0231
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.2852,
+            "max": -0.0243,
+            "mean": -0.9945,
+            "last": -1.3857
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 342,
+          "last_row": 431,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -0.2975,
+            "max": 16.6301,
+            "mean": 5.8891,
+            "last": 16.6301
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.2976,
+            "max": 62.2433,
+            "mean": 27.7195,
+            "last": 60.9959
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6219,
+            "max": 31.9456,
+            "mean": 11.1577,
+            "last": 31.8942
+          },
+          "object_position_error_mm": {
+            "min": 5.0526,
+            "max": 61.8159,
+            "mean": 27.4496,
+            "last": 60.4754
+          },
+          "object_rotation_error_deg": {
+            "min": 0.6309,
+            "max": 31.9654,
+            "mean": 11.1658,
+            "last": 31.9135
+          },
+          "wrist_position_error_mm": {
+            "min": 0.116,
+            "max": 0.4823,
+            "mean": 0.2821,
+            "last": 0.4758
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0056,
+            "max": 0.0236,
+            "mean": 0.0151,
+            "last": 0.0222
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.2559,
+            "max": -0.0248,
+            "mean": -1.091,
+            "last": -1.3232
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 432,
+          "last_row": 479,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": -592.6576,
+            "max": 120.8672,
+            "mean": -37.8024,
+            "last": -592.6576
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 34.7071,
+            "max": 120.6466,
+            "mean": 79.9142,
+            "last": 47.0774
+          },
+          "relative_rotation_error_deg": {
+            "min": 35.8264,
+            "max": 179.9592,
+            "mean": 113.1564,
+            "last": 179.9592
+          },
+          "object_position_error_mm": {
+            "min": 34.5427,
+            "max": 120.5505,
+            "mean": 79.8084,
+            "last": 46.8679
+          },
+          "object_rotation_error_deg": {
+            "min": 35.8451,
+            "max": 179.944,
+            "mean": 113.1601,
+            "last": 179.944
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0221,
+            "max": 0.4846,
+            "mean": 0.127,
+            "last": 0.429
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0084,
+            "max": 0.024,
+            "mean": 0.0129,
+            "last": 0.0202
+          },
+          "contact_fraction_any_finger": 0.6458,
+          "max_consecutive_no_contact_rows": 17,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.1406,
+            "max": -0.1199,
+            "mean": -1.1457,
+            "last": -0.137
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 480,
+          "last_row": 504,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": -595.3732,
+            "max": -594.0384,
+            "mean": -595.2504,
+            "last": -595.3371
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 47.0958,
+            "max": 47.1172,
+            "mean": 47.113,
+            "last": 47.1168
+          },
+          "relative_rotation_error_deg": {
+            "min": 179.9745,
+            "max": 179.9898,
+            "mean": 179.9884,
+            "last": 179.9893
+          },
+          "object_position_error_mm": {
+            "min": 46.8736,
+            "max": 46.8799,
+            "mean": 46.8793,
+            "last": 46.8799
+          },
+          "object_rotation_error_deg": {
+            "min": 179.9583,
+            "max": 179.9738,
+            "mean": 179.9725,
+            "last": 179.9738
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4463,
+            "max": 0.4537,
+            "mean": 0.4515,
+            "last": 0.451
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0214,
+            "max": 0.0221,
+            "mean": 0.0219,
+            "last": 0.0219
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_cube42_tip_back_acq_release_leave_150pct",
+      "asset": "cube42_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 415,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 312,
+      "first_contact_row": 27,
+      "last_contact_row": 485,
+      "final_pos_err_mm": 55.478,
+      "final_ori_err_deg": 92.346,
+      "at_rest_end": true,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        0.00884584406382653,
+        0.0035433014727091657,
+        0.9999545969980201
+      ],
+      "requested_anchor_row": 53,
+      "anchor_row": 53,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 336.4095,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": 341.0581,
+      "relative_rotation_error_final_deg": 92.3614,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_cube42_tip_back_acq_release_leave_150pct.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": 3.8716,
+            "max": 5.3936,
+            "mean": 4.4989,
+            "last": 4.2178
+          },
+          "target_signed_turn_deg": {
+            "min": 2.8676,
+            "max": 4.4575,
+            "mean": 3.5424,
+            "last": 3.2931
+          },
+          "relative_translation_error_mm": {
+            "min": 0.3435,
+            "max": 0.8662,
+            "mean": 0.5311,
+            "last": 0.6474
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.737,
+            "max": 1.6908,
+            "mean": 1.0215,
+            "last": 0.737
+          },
+          "object_position_error_mm": {
+            "min": 0.665,
+            "max": 1.075,
+            "mean": 0.762,
+            "last": 0.6756
+          },
+          "object_rotation_error_deg": {
+            "min": 0.7613,
+            "max": 1.6303,
+            "mean": 1.0636,
+            "last": 0.8973
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4631,
+            "max": 0.8592,
+            "mean": 0.6235,
+            "last": 0.4631
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0403,
+            "max": 0.1724,
+            "mean": 0.105,
+            "last": 0.1724
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 43,
+          "observed_rows": 29,
+          "signed_turn_deg": {
+            "min": 1.3806,
+            "max": 5.5565,
+            "mean": 3.9143,
+            "last": 4.8182
+          },
+          "target_signed_turn_deg": {
+            "min": -1.6086,
+            "max": 3.6279,
+            "mean": 0.7931,
+            "last": 0.2028
+          },
+          "relative_translation_error_mm": {
+            "min": 0.2928,
+            "max": 8.0835,
+            "mean": 3.2584,
+            "last": 7.777
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.6184,
+            "max": 6.0546,
+            "mean": 3.0797,
+            "last": 3.79
+          },
+          "object_position_error_mm": {
+            "min": 0.6304,
+            "max": 8.0598,
+            "mean": 3.2855,
+            "last": 7.6845
+          },
+          "object_rotation_error_deg": {
+            "min": 0.4889,
+            "max": 6.0519,
+            "mean": 3.0932,
+            "last": 3.801
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1912,
+            "max": 0.5567,
+            "mean": 0.3993,
+            "last": 0.204
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0128,
+            "max": 0.2176,
+            "mean": 0.0856,
+            "last": 0.084
+          },
+          "contact_fraction_any_finger": 0.5862,
+          "max_consecutive_no_contact_rows": 12,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.5312,
+            "max": -0.3657,
+            "mean": -1.8698,
+            "last": -1.2354
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 44,
+          "last_row": 52,
+          "observed_rows": 9,
+          "signed_turn_deg": {
+            "min": -0.284,
+            "max": 4.4996,
+            "mean": 1.7047,
+            "last": 0.1442
+          },
+          "target_signed_turn_deg": {
+            "min": -0.1037,
+            "max": 0.4991,
+            "mean": 0.2175,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.7059,
+            "max": 7.7752,
+            "mean": 6.0765,
+            "last": 5.571
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0237,
+            "max": 3.1632,
+            "mean": 2.3227,
+            "last": 1.0237
+          },
+          "object_position_error_mm": {
+            "min": 4.7739,
+            "max": 7.8574,
+            "mean": 6.1237,
+            "last": 5.5392
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0441,
+            "max": 3.1414,
+            "mean": 2.3106,
+            "last": 1.0441
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0296,
+            "max": 0.18,
+            "mean": 0.1385,
+            "last": 0.1303
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0289,
+            "max": 0.0716,
+            "mean": 0.0425,
+            "last": 0.0411
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9355,
+            "max": -0.2517,
+            "mean": -1.3002,
+            "last": -0.3931
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 53,
+          "last_row": 291,
+          "observed_rows": 239,
+          "signed_turn_deg": {
+            "min": -2.0104,
+            "max": 3.4724,
+            "mean": 0.5524,
+            "last": 0.6357
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.1692,
+            "max": 6.6219,
+            "mean": 5.1396,
+            "last": 4.2139
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.901,
+            "max": 3.8093,
+            "mean": 2.5835,
+            "last": 2.9923
+          },
+          "object_position_error_mm": {
+            "min": 3.8403,
+            "max": 6.4643,
+            "mean": 4.8615,
+            "last": 3.9183
+          },
+          "object_rotation_error_deg": {
+            "min": 0.903,
+            "max": 3.8161,
+            "mean": 2.5899,
+            "last": 3.011
+          },
+          "wrist_position_error_mm": {
+            "min": 0.2301,
+            "max": 0.7058,
+            "mean": 0.5289,
+            "last": 0.4898
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.015,
+            "max": 0.1391,
+            "mean": 0.0539,
+            "last": 0.0237
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.0586,
+            "max": -0.0184,
+            "mean": -1.1175,
+            "last": -1.5898
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 292,
+          "last_row": 311,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": 0.5627,
+            "max": 1.7295,
+            "mean": 1.1836,
+            "last": 1.004
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 4.2642,
+            "max": 5.4268,
+            "mean": 5.0734,
+            "last": 5.0172
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.6192,
+            "max": 2.8803,
+            "mean": 2.1782,
+            "last": 2.5161
+          },
+          "object_position_error_mm": {
+            "min": 3.9765,
+            "max": 5.1649,
+            "mean": 4.7887,
+            "last": 4.7363
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6404,
+            "max": 2.9007,
+            "mean": 2.1963,
+            "last": 2.5346
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4718,
+            "max": 0.4841,
+            "mean": 0.4788,
+            "last": 0.4799
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0227,
+            "max": 0.0238,
+            "mean": 0.0234,
+            "last": 0.0234
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.2168,
+            "max": -0.0257,
+            "mean": -0.9395,
+            "last": -1.0781
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 312,
+          "last_row": 446,
+          "observed_rows": 135,
+          "signed_turn_deg": {
+            "min": -2.1497,
+            "max": 56.6833,
+            "mean": 8.9672,
+            "last": 55.4071
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 5.1546,
+            "max": 64.7157,
+            "mean": 27.6851,
+            "last": 59.7963
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.8721,
+            "max": 70.4691,
+            "mean": 14.9429,
+            "last": 65.2558
+          },
+          "object_position_error_mm": {
+            "min": 4.8796,
+            "max": 64.2451,
+            "mean": 27.3951,
+            "last": 59.3344
+          },
+          "object_rotation_error_deg": {
+            "min": 0.8742,
+            "max": 70.4827,
+            "mean": 14.9526,
+            "last": 65.2685
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1234,
+            "max": 0.4808,
+            "mean": 0.3028,
+            "last": 0.4462
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0049,
+            "max": 0.0235,
+            "mean": 0.0156,
+            "last": 0.0208
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9121,
+            "max": -0.0135,
+            "mean": -1.0744,
+            "last": -0.9282
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 447,
+          "last_row": 518,
+          "observed_rows": 72,
+          "signed_turn_deg": {
+            "min": 47.6592,
+            "max": 342.3258,
+            "mean": 183.1608,
+            "last": 336.4095
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 54.5297,
+            "max": 122.4307,
+            "mean": 75.5568,
+            "last": 55.5425
+          },
+          "relative_rotation_error_deg": {
+            "min": 55.7237,
+            "max": 173.6321,
+            "mean": 86.4547,
+            "last": 92.3616
+          },
+          "object_position_error_mm": {
+            "min": 54.5228,
+            "max": 122.2734,
+            "mean": 75.4057,
+            "last": 55.4781
+          },
+          "object_rotation_error_deg": {
+            "min": 55.732,
+            "max": 173.6395,
+            "mean": 86.4535,
+            "last": 92.3465
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1477,
+            "max": 0.4553,
+            "mean": 0.2312,
+            "last": 0.4508
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0113,
+            "max": 0.0225,
+            "mean": 0.0158,
+            "last": 0.0219
+          },
+          "contact_fraction_any_finger": 0.5417,
+          "max_consecutive_no_contact_rows": 33,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9121,
+            "max": -0.1986,
+            "mean": -1.4636,
+            "last": -2.9121
+          }
+        },
+        {
+          "phase": "tail",
+          "first_row": 519,
+          "last_row": 543,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 336.4095,
+            "max": 336.4101,
+            "mean": 336.4097,
+            "last": 336.4095
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 55.5368,
+            "max": 55.5465,
+            "mean": 55.5436,
+            "last": 55.5465
+          },
+          "relative_rotation_error_deg": {
+            "min": 92.3607,
+            "max": 92.3616,
+            "mean": 92.3614,
+            "last": 92.3614
+          },
+          "object_position_error_mm": {
+            "min": 55.4781,
+            "max": 55.4781,
+            "mean": 55.4781,
+            "last": 55.4781
+          },
+          "object_rotation_error_deg": {
+            "min": 92.3465,
+            "max": 92.3465,
+            "mean": 92.3465,
+            "last": 92.3465
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4469,
+            "max": 0.455,
+            "mean": 0.4527,
+            "last": 0.4543
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0214,
+            "max": 0.0222,
+            "mean": 0.022,
+            "last": 0.0221
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_yaw_positive_acq_repeat",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 462,
+      "first_lost_phase": "leave",
+      "first_lost_segment": "leave",
+      "lost_cause": "rotation",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 361,
+      "first_contact_row": 130,
+      "last_contact_row": 430,
+      "final_pos_err_mm": 46.697,
+      "final_ori_err_deg": 68.919,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.04529622399853213,
+        0.046852066009747416,
+        0.9978743087193367
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 68.757,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": 70.7967,
+      "relative_rotation_error_final_deg": 68.9052,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_yaw_positive_acq_repeat.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.7197,
+            "max": 3.0036,
+            "mean": 1.2662,
+            "last": 2.9585
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -7.3651,
+            "max": 3.9895,
+            "mean": -1.1744,
+            "last": -0.1752
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 4.1185,
+            "max": 8.7116,
+            "mean": 5.2333,
+            "last": 8.0805
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.8344,
+            "max": 7.0737,
+            "mean": 5.0006,
+            "last": 4.8943
+          },
+          "object_position_error_mm": {
+            "min": 4.5119,
+            "max": 8.6208,
+            "mean": 5.4633,
+            "last": 7.9121
+          },
+          "object_rotation_error_deg": {
+            "min": 2.8226,
+            "max": 7.0574,
+            "mean": 5.0005,
+            "last": 4.8783
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3804,
+            "max": 0.8581,
+            "mean": 0.5636,
+            "last": 0.3872
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0073,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3446,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5508,
+            "max": -0.0225,
+            "mean": -1.2359,
+            "last": -0.4221
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": -0.1714,
+            "max": 0.1975,
+            "mean": -0.011,
+            "last": 0.0363
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.7844,
+            "max": 8.3263,
+            "mean": 8.151,
+            "last": 7.8546
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.3142,
+            "max": 5.0681,
+            "mean": 4.1042,
+            "last": 3.6689
+          },
+          "object_position_error_mm": {
+            "min": 7.5517,
+            "max": 8.3772,
+            "mean": 8.0913,
+            "last": 7.7534
+          },
+          "object_rotation_error_deg": {
+            "min": 3.2988,
+            "max": 5.0722,
+            "mean": 4.1021,
+            "last": 3.6667
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1146,
+            "max": 0.4368,
+            "mean": 0.2601,
+            "last": 0.1758
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0052,
+            "max": 0.0942,
+            "mean": 0.0483,
+            "last": 0.0436
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5723,
+            "max": -0.1674,
+            "mean": -1.2199,
+            "last": -0.8901
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 340,
+          "observed_rows": 134,
+          "signed_turn_deg": {
+            "min": -2.0532,
+            "max": 2.5278,
+            "mean": 0.1059,
+            "last": -0.387
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.8788,
+            "max": 11.4187,
+            "mean": 9.0155,
+            "last": 7.1603
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.1062,
+            "max": 5.4305,
+            "mean": 3.9948,
+            "last": 3.9807
+          },
+          "object_position_error_mm": {
+            "min": 6.5355,
+            "max": 11.2408,
+            "mean": 8.8562,
+            "last": 6.9864
+          },
+          "object_rotation_error_deg": {
+            "min": 2.0398,
+            "max": 5.4368,
+            "mean": 3.9733,
+            "last": 3.9897
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0543,
+            "max": 0.9446,
+            "mean": 0.6741,
+            "last": 0.4981
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0105,
+            "max": 0.1218,
+            "mean": 0.0606,
+            "last": 0.0245
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.4004,
+            "max": -0.0247,
+            "mean": -1.1708,
+            "last": -0.5215
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 341,
+          "last_row": 360,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": -0.7365,
+            "max": 0.0336,
+            "mean": -0.4382,
+            "last": -0.4194
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.6563,
+            "max": 7.6132,
+            "mean": 7.0103,
+            "last": 7.0937
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.4778,
+            "max": 3.9003,
+            "mean": 3.2134,
+            "last": 2.9173
+          },
+          "object_position_error_mm": {
+            "min": 6.4069,
+            "max": 7.4101,
+            "mean": 6.7912,
+            "last": 6.8682
+          },
+          "object_rotation_error_deg": {
+            "min": 2.4859,
+            "max": 3.9076,
+            "mean": 3.2195,
+            "last": 2.9197
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4805,
+            "max": 0.5041,
+            "mean": 0.4934,
+            "last": 0.4899
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0238,
+            "max": 0.0257,
+            "mean": 0.0248,
+            "last": 0.0246
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5781,
+            "max": -0.0259,
+            "mean": -1.1321,
+            "last": -1.0156
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 361,
+          "last_row": 450,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -4.2661,
+            "max": 31.4572,
+            "mean": 3.4512,
+            "last": 31.4572
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.1308,
+            "max": 42.186,
+            "mean": 24.3432,
+            "last": 41.1925
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.1962,
+            "max": 31.7643,
+            "mean": 10.1844,
+            "last": 31.7643
+          },
+          "object_position_error_mm": {
+            "min": 6.9182,
+            "max": 42.0374,
+            "mean": 24.0946,
+            "last": 41.081
+          },
+          "object_rotation_error_deg": {
+            "min": 1.1882,
+            "max": 31.7757,
+            "mean": 10.1787,
+            "last": 31.7757
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0657,
+            "max": 0.4987,
+            "mean": 0.3454,
+            "last": 0.4543
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0093,
+            "max": 0.0252,
+            "mean": 0.0195,
+            "last": 0.022
+          },
+          "contact_fraction_any_finger": 0.7667,
+          "max_consecutive_no_contact_rows": 20,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.5938,
+            "max": -0.017,
+            "mean": -1.111,
+            "last": -1.8994
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 451,
+          "last_row": 498,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": 32.7522,
+            "max": 71.3946,
+            "mean": 56.0376,
+            "last": 71.3946
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 41.3181,
+            "max": 47.3083,
+            "mean": 44.6011,
+            "last": 47.3083
+          },
+          "relative_rotation_error_deg": {
+            "min": 33.0427,
+            "max": 71.5346,
+            "mean": 56.2246,
+            "last": 71.5346
+          },
+          "object_position_error_mm": {
+            "min": 41.2149,
+            "max": 47.2115,
+            "mean": 44.5831,
+            "last": 47.2115
+          },
+          "object_rotation_error_deg": {
+            "min": 33.0544,
+            "max": 71.5486,
+            "mean": 56.2322,
+            "last": 71.5486
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0199,
+            "max": 0.4397,
+            "mean": 0.0975,
+            "last": 0.4397
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0102,
+            "max": 0.0217,
+            "mean": 0.0126,
+            "last": 0.0213
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 48,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 499,
+          "last_row": 523,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 65.8509,
+            "max": 71.4108,
+            "mean": 69.1198,
+            "last": 68.757
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 46.262,
+            "max": 47.3157,
+            "mean": 46.8771,
+            "last": 46.7961
+          },
+          "relative_rotation_error_deg": {
+            "min": 66.0092,
+            "max": 71.5509,
+            "mean": 69.2676,
+            "last": 68.9052
+          },
+          "object_position_error_mm": {
+            "min": 46.1642,
+            "max": 47.2152,
+            "mean": 46.7782,
+            "last": 46.6971
+          },
+          "object_rotation_error_deg": {
+            "min": 66.0234,
+            "max": 71.5655,
+            "mean": 69.282,
+            "last": 68.9193
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4489,
+            "max": 0.4593,
+            "mean": 0.4537,
+            "last": 0.4489
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0217,
+            "max": 0.0226,
+            "mean": 0.0221,
+            "last": 0.0217
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_yaw_positive_acq_dwell_1000ms",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "first_lost_segment": null,
+      "lost_cause": null,
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 391,
+      "first_contact_row": 130,
+      "last_contact_row": 460,
+      "final_pos_err_mm": 39.554,
+      "final_ori_err_deg": 20.109,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.0114833730895207,
+        0.022529656813118696,
+        0.9996802222242723
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 17.5611,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": 18.3782,
+      "relative_rotation_error_final_deg": 20.1028,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_yaw_positive_acq_dwell_1000ms.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.9401,
+            "max": 2.8053,
+            "mean": 1.0802,
+            "last": 2.7672
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -8.0233,
+            "max": 3.8336,
+            "mean": -1.0196,
+            "last": -0.2598
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 3.8307,
+            "max": 8.6545,
+            "mean": 5.2559,
+            "last": 8.0141
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.1033,
+            "max": 7.2961,
+            "mean": 4.3861,
+            "last": 3.5054
+          },
+          "object_position_error_mm": {
+            "min": 4.239,
+            "max": 8.5762,
+            "mean": 5.4929,
+            "last": 7.8376
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0818,
+            "max": 7.3153,
+            "mean": 4.3874,
+            "last": 3.4935
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3764,
+            "max": 0.8579,
+            "mean": 0.5636,
+            "last": 0.3882
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0068,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3446,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.6133,
+            "max": -0.0497,
+            "mean": -1.2878,
+            "last": -0.5801
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": -0.3104,
+            "max": 0.1737,
+            "mean": -0.1284,
+            "last": 0.0572
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.8473,
+            "max": 8.6495,
+            "mean": 8.3532,
+            "last": 7.9716
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.1553,
+            "max": 3.5361,
+            "mean": 2.2014,
+            "last": 1.3968
+          },
+          "object_position_error_mm": {
+            "min": 7.5812,
+            "max": 8.556,
+            "mean": 8.2895,
+            "last": 7.8715
+          },
+          "object_rotation_error_deg": {
+            "min": 1.1853,
+            "max": 3.5402,
+            "mean": 2.2124,
+            "last": 1.4077
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1165,
+            "max": 0.436,
+            "mean": 0.2601,
+            "last": 0.1747
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0056,
+            "max": 0.0942,
+            "mean": 0.0483,
+            "last": 0.0436
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5801,
+            "max": -0.177,
+            "mean": -1.2722,
+            "last": -1.0703
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 340,
+          "observed_rows": 134,
+          "signed_turn_deg": {
+            "min": -2.6527,
+            "max": 1.7804,
+            "mean": -0.3488,
+            "last": -0.471
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.1539,
+            "max": 10.5957,
+            "mean": 8.5925,
+            "last": 7.1769
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.9841,
+            "max": 6.8158,
+            "mean": 3.7141,
+            "last": 2.8782
+          },
+          "object_position_error_mm": {
+            "min": 6.857,
+            "max": 10.4679,
+            "mean": 8.4277,
+            "last": 6.9067
+          },
+          "object_rotation_error_deg": {
+            "min": 0.979,
+            "max": 6.8,
+            "mean": 3.6852,
+            "last": 2.8816
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0568,
+            "max": 0.9543,
+            "mean": 0.6742,
+            "last": 0.5075
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0107,
+            "max": 0.1218,
+            "mean": 0.0607,
+            "last": 0.0253
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.7539,
+            "max": -0.0181,
+            "mean": -1.1813,
+            "last": -0.7378
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 341,
+          "last_row": 390,
+          "observed_rows": 50,
+          "signed_turn_deg": {
+            "min": -1.377,
+            "max": -0.3607,
+            "mean": -0.8013,
+            "last": -1.2263
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.4578,
+            "max": 7.3664,
+            "mean": 6.9635,
+            "last": 7.2396
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.8714,
+            "max": 4.8083,
+            "mean": 3.973,
+            "last": 4.2187
+          },
+          "object_position_error_mm": {
+            "min": 6.2304,
+            "max": 7.181,
+            "mean": 6.7375,
+            "last": 7.0718
+          },
+          "object_rotation_error_deg": {
+            "min": 2.8749,
+            "max": 4.816,
+            "mean": 3.9771,
+            "last": 4.2202
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4854,
+            "max": 0.5019,
+            "mean": 0.493,
+            "last": 0.4988
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0242,
+            "max": 0.0255,
+            "mean": 0.0248,
+            "last": 0.0253
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5332,
+            "max": -0.0583,
+            "mean": -1.1704,
+            "last": -0.5698
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 391,
+          "last_row": 480,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -5.0192,
+            "max": 19.0037,
+            "mean": 2.1048,
+            "last": 17.879
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.6903,
+            "max": 41.4388,
+            "mean": 24.3009,
+            "last": 39.6737
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.1895,
+            "max": 31.294,
+            "mean": 10.2593,
+            "last": 20.3679
+          },
+          "object_position_error_mm": {
+            "min": 6.4594,
+            "max": 41.3671,
+            "mean": 24.0543,
+            "last": 39.5681
+          },
+          "object_rotation_error_deg": {
+            "min": 1.1755,
+            "max": 31.3002,
+            "mean": 10.2537,
+            "last": 20.3739
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0667,
+            "max": 0.5004,
+            "mean": 0.3454,
+            "last": 0.4502
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0095,
+            "max": 0.0254,
+            "mean": 0.0195,
+            "last": 0.0218
+          },
+          "contact_fraction_any_finger": 0.7778,
+          "max_consecutive_no_contact_rows": 20,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.4707,
+            "max": -0.0199,
+            "mean": -1.1485,
+            "last": -1.5879
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 481,
+          "last_row": 528,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": 16.659,
+            "max": 18.306,
+            "mean": 17.5109,
+            "last": 17.4741
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 39.4888,
+            "max": 39.6946,
+            "mean": 39.5504,
+            "last": 39.6178
+          },
+          "relative_rotation_error_deg": {
+            "min": 19.3584,
+            "max": 20.7158,
+            "mean": 20.0582,
+            "last": 20.0295
+          },
+          "object_position_error_mm": {
+            "min": 39.4767,
+            "max": 39.6047,
+            "mean": 39.5438,
+            "last": 39.5448
+          },
+          "object_rotation_error_deg": {
+            "min": 19.3619,
+            "max": 20.7186,
+            "mean": 20.0615,
+            "last": 20.0354
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0222,
+            "max": 0.4404,
+            "mean": 0.0977,
+            "last": 0.4404
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0103,
+            "max": 0.0217,
+            "mean": 0.0126,
+            "last": 0.0214
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 48,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 529,
+          "last_row": 553,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 17.4448,
+            "max": 17.5872,
+            "mean": 17.5384,
+            "last": 17.5611
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 39.6179,
+            "max": 39.6315,
+            "mean": 39.6259,
+            "last": 39.6296
+          },
+          "relative_rotation_error_deg": {
+            "min": 20.0059,
+            "max": 20.125,
+            "mean": 20.084,
+            "last": 20.1028
+          },
+          "object_position_error_mm": {
+            "min": 39.5427,
+            "max": 39.5551,
+            "mean": 39.5506,
+            "last": 39.5537
+          },
+          "object_rotation_error_deg": {
+            "min": 20.012,
+            "max": 20.131,
+            "mean": 20.09,
+            "last": 20.1085
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4482,
+            "max": 0.4595,
+            "mean": 0.4537,
+            "last": 0.4482
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0216,
+            "max": 0.0226,
+            "mean": 0.0221,
+            "last": 0.0216
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_yaw_positive_acq_release_leave_150pct",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 472,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "position",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 361,
+      "first_contact_row": 130,
+      "last_contact_row": 467,
+      "final_pos_err_mm": 56.931,
+      "final_ori_err_deg": 12.885,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.02787911333362402,
+        0.04288414209784946,
+        0.9986909959523333
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 3.9667,
+      "signed_turn_target_final_deg": -0.0,
+      "signed_turn_from_reset_final_deg": 3.7386,
+      "relative_rotation_error_final_deg": 12.8908,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_yaw_positive_acq_release_leave_150pct.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.493,
+            "max": 3.2412,
+            "mean": 1.506,
+            "last": 3.203
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -7.297,
+            "max": 4.267,
+            "mean": -0.743,
+            "last": 0.15
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 4.0662,
+            "max": 8.9007,
+            "mean": 5.2898,
+            "last": 8.1582
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.4487,
+            "max": 7.1152,
+            "mean": 4.7805,
+            "last": 4.1808
+          },
+          "object_position_error_mm": {
+            "min": 4.4563,
+            "max": 8.8269,
+            "mean": 5.522,
+            "last": 7.9827
+          },
+          "object_rotation_error_deg": {
+            "min": 2.427,
+            "max": 7.1344,
+            "mean": 4.7808,
+            "last": 4.168
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3822,
+            "max": 0.8581,
+            "mean": 0.5636,
+            "last": 0.3879
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0075,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3503,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.6289,
+            "max": -0.0299,
+            "mean": -1.2911,
+            "last": -0.5005
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": 0.1252,
+            "max": 0.4621,
+            "mean": 0.2874,
+            "last": 0.1645
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.9292,
+            "max": 8.5223,
+            "mean": 8.3641,
+            "last": 8.1888
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.9547,
+            "max": 4.3663,
+            "mean": 3.6597,
+            "last": 3.013
+          },
+          "object_position_error_mm": {
+            "min": 7.6645,
+            "max": 8.572,
+            "mean": 8.2978,
+            "last": 8.081
+          },
+          "object_rotation_error_deg": {
+            "min": 2.9628,
+            "max": 4.3822,
+            "mean": 3.6664,
+            "last": 3.0094
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1152,
+            "max": 0.4368,
+            "mean": 0.26,
+            "last": 0.1721
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0056,
+            "max": 0.0942,
+            "mean": 0.0483,
+            "last": 0.0435
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5371,
+            "max": -0.1102,
+            "mean": -1.1229,
+            "last": -0.9868
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 340,
+          "observed_rows": 134,
+          "signed_turn_deg": {
+            "min": -1.93,
+            "max": 2.8252,
+            "mean": 0.3914,
+            "last": 0.0302
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.6007,
+            "max": 11.4231,
+            "mean": 8.9732,
+            "last": 6.8486
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.6686,
+            "max": 5.6652,
+            "mean": 3.8938,
+            "last": 3.614
+          },
+          "object_position_error_mm": {
+            "min": 6.3583,
+            "max": 11.2678,
+            "mean": 8.8137,
+            "last": 6.6076
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6057,
+            "max": 5.6698,
+            "mean": 3.8732,
+            "last": 3.6197
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0532,
+            "max": 0.954,
+            "mean": 0.6743,
+            "last": 0.5006
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0108,
+            "max": 0.1222,
+            "mean": 0.0606,
+            "last": 0.0248
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.9258,
+            "max": -0.0397,
+            "mean": -1.1732,
+            "last": -0.6279
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 341,
+          "last_row": 360,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": -0.7849,
+            "max": 0.319,
+            "mean": -0.0228,
+            "last": -0.7849
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.6634,
+            "max": 8.0949,
+            "mean": 7.0606,
+            "last": 7.9695
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.3828,
+            "max": 5.0296,
+            "mean": 4.2227,
+            "last": 3.6472
+          },
+          "object_position_error_mm": {
+            "min": 6.441,
+            "max": 7.8894,
+            "mean": 6.8402,
+            "last": 7.7815
+          },
+          "object_rotation_error_deg": {
+            "min": 3.3805,
+            "max": 5.0366,
+            "mean": 4.2286,
+            "last": 3.6423
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4821,
+            "max": 0.5055,
+            "mean": 0.4932,
+            "last": 0.5055
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0238,
+            "max": 0.0258,
+            "mean": 0.0248,
+            "last": 0.0258
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5098,
+            "max": -0.0439,
+            "mean": -1.2177,
+            "last": -0.7612
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 361,
+          "last_row": 495,
+          "observed_rows": 135,
+          "signed_turn_deg": {
+            "min": -7.5081,
+            "max": 5.5808,
+            "mean": -0.7185,
+            "last": 4.9509
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.3933,
+            "max": 58.8954,
+            "mean": 28.4826,
+            "last": 57.074
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.3149,
+            "max": 41.6316,
+            "mean": 10.5938,
+            "last": 13.0611
+          },
+          "object_position_error_mm": {
+            "min": 7.1516,
+            "max": 58.8726,
+            "mean": 28.212,
+            "last": 57.0117
+          },
+          "object_rotation_error_deg": {
+            "min": 1.3104,
+            "max": 41.6393,
+            "mean": 10.5873,
+            "last": 13.0564
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1923,
+            "max": 0.5033,
+            "mean": 0.3898,
+            "last": 0.4377
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0141,
+            "max": 0.0255,
+            "mean": 0.0207,
+            "last": 0.0218
+          },
+          "contact_fraction_any_finger": 0.7926,
+          "max_consecutive_no_contact_rows": 28,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.5898,
+            "max": -0.0182,
+            "mean": -1.2117,
+            "last": -1.6836
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 496,
+          "last_row": 567,
+          "observed_rows": 72,
+          "signed_turn_deg": {
+            "min": 3.1456,
+            "max": 4.8873,
+            "mean": 4.0116,
+            "last": 3.9539
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 56.8761,
+            "max": 57.064,
+            "mean": 56.9392,
+            "last": 56.9579
+          },
+          "relative_rotation_error_deg": {
+            "min": 12.8105,
+            "max": 13.0427,
+            "mean": 12.9006,
+            "last": 12.8857
+          },
+          "object_position_error_mm": {
+            "min": 56.8431,
+            "max": 57.0068,
+            "mean": 56.9284,
+            "last": 56.9276
+          },
+          "object_rotation_error_deg": {
+            "min": 12.8052,
+            "max": 13.0381,
+            "mean": 12.8966,
+            "last": 12.8801
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1658,
+            "max": 0.4558,
+            "mean": 0.2166,
+            "last": 0.4531
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0143,
+            "max": 0.0224,
+            "mean": 0.0158,
+            "last": 0.022
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 72,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 568,
+          "last_row": 592,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 3.7915,
+            "max": 4.0844,
+            "mean": 3.9393,
+            "last": 3.9667
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": -0.0,
+            "mean": -0.0,
+            "last": -0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 56.9448,
+            "max": 56.97,
+            "mean": 56.958,
+            "last": 56.9619
+          },
+          "relative_rotation_error_deg": {
+            "min": 12.8643,
+            "max": 12.9042,
+            "mean": 12.885,
+            "last": 12.8908
+          },
+          "object_position_error_mm": {
+            "min": 56.9146,
+            "max": 56.9397,
+            "mean": 56.9277,
+            "last": 56.9309
+          },
+          "object_rotation_error_deg": {
+            "min": 12.8585,
+            "max": 12.8987,
+            "mean": 12.8793,
+            "last": 12.8852
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4477,
+            "max": 0.4572,
+            "mean": 0.4535,
+            "last": 0.448
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0215,
+            "max": 0.0223,
+            "mean": 0.022,
+            "last": 0.0215
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_tip_back_acq_repeat",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "first_lost_segment": null,
+      "lost_cause": null,
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 469,
+      "first_contact_row": 130,
+      "last_contact_row": 537,
+      "final_pos_err_mm": 37.684,
+      "final_ori_err_deg": 5.857,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.05492359737466591,
+        0.03564083440603853,
+        0.9978542625926229
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 1.0906,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": 2.4092,
+      "relative_rotation_error_final_deg": 5.8673,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_tip_back_acq_repeat.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.0531,
+            "max": 3.6648,
+            "mean": 1.9329,
+            "last": 3.6108
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -7.0498,
+            "max": 4.6023,
+            "mean": -0.5778,
+            "last": 0.6117
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 4.1238,
+            "max": 8.8994,
+            "mean": 5.2455,
+            "last": 7.7323
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.1186,
+            "max": 8.229,
+            "mean": 5.0321,
+            "last": 4.8202
+          },
+          "object_position_error_mm": {
+            "min": 4.5401,
+            "max": 8.8229,
+            "mean": 5.4797,
+            "last": 7.5792
+          },
+          "object_rotation_error_deg": {
+            "min": 2.0948,
+            "max": 8.2495,
+            "mean": 5.0318,
+            "last": 4.8034
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3806,
+            "max": 0.858,
+            "mean": 0.5637,
+            "last": 0.3874
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0076,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3503,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5566,
+            "max": -0.0201,
+            "mean": -1.2188,
+            "last": -0.4893
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": 0.0566,
+            "max": 0.5981,
+            "mean": 0.2987,
+            "last": 0.0566
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.524,
+            "max": 8.1835,
+            "mean": 7.9422,
+            "last": 7.7311
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.4771,
+            "max": 4.9515,
+            "mean": 4.2519,
+            "last": 3.7231
+          },
+          "object_position_error_mm": {
+            "min": 7.2819,
+            "max": 8.2301,
+            "mean": 7.886,
+            "last": 7.6471
+          },
+          "object_rotation_error_deg": {
+            "min": 3.4581,
+            "max": 4.9559,
+            "mean": 4.2442,
+            "last": 3.7142
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1141,
+            "max": 0.4356,
+            "mean": 0.2593,
+            "last": 0.1754
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0055,
+            "max": 0.0942,
+            "mean": 0.0483,
+            "last": 0.0436
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5312,
+            "max": -0.0679,
+            "mean": -1.2005,
+            "last": -0.8896
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 448,
+          "observed_rows": 242,
+          "signed_turn_deg": {
+            "min": -1.5544,
+            "max": 1.1413,
+            "mean": -0.0819,
+            "last": 0.2444
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.8187,
+            "max": 10.1612,
+            "mean": 8.5684,
+            "last": 7.1323
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.596,
+            "max": 5.579,
+            "mean": 3.903,
+            "last": 4.4
+          },
+          "object_position_error_mm": {
+            "min": 6.4771,
+            "max": 10.1439,
+            "mean": 8.42,
+            "last": 6.9396
+          },
+          "object_rotation_error_deg": {
+            "min": 1.5525,
+            "max": 5.5848,
+            "mean": 3.9087,
+            "last": 4.4066
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1659,
+            "max": 0.7311,
+            "mean": 0.533,
+            "last": 0.5042
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0172,
+            "max": 0.1387,
+            "mean": 0.0566,
+            "last": 0.0255
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.8613,
+            "max": -0.0111,
+            "mean": -1.1644,
+            "last": -0.7192
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 449,
+          "last_row": 468,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": -0.6688,
+            "max": 0.465,
+            "mean": -0.0846,
+            "last": 0.3831
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.8874,
+            "max": 8.0398,
+            "mean": 7.2599,
+            "last": 6.8874
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.2436,
+            "max": 5.01,
+            "mean": 3.9851,
+            "last": 3.2965
+          },
+          "object_position_error_mm": {
+            "min": 6.6749,
+            "max": 7.8433,
+            "mean": 7.0444,
+            "last": 6.6749
+          },
+          "object_rotation_error_deg": {
+            "min": 3.2406,
+            "max": 5.0175,
+            "mean": 3.9869,
+            "last": 3.2994
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4817,
+            "max": 0.5056,
+            "mean": 0.4932,
+            "last": 0.5002
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0237,
+            "max": 0.0256,
+            "mean": 0.0246,
+            "last": 0.0252
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5625,
+            "max": -0.0356,
+            "mean": -1.2035,
+            "last": -0.9233
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 469,
+          "last_row": 558,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -4.085,
+            "max": 9.1275,
+            "mean": -0.0867,
+            "last": 1.8791
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.9083,
+            "max": 40.6187,
+            "mean": 23.9628,
+            "last": 37.7488
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.0417,
+            "max": 30.7517,
+            "mean": 7.3758,
+            "last": 6.0417
+          },
+          "object_position_error_mm": {
+            "min": 6.6968,
+            "max": 40.4803,
+            "mean": 23.7202,
+            "last": 37.6384
+          },
+          "object_rotation_error_deg": {
+            "min": 2.0426,
+            "max": 30.7591,
+            "mean": 7.369,
+            "last": 6.033
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0598,
+            "max": 0.4985,
+            "mean": 0.3439,
+            "last": 0.4495
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.009,
+            "max": 0.025,
+            "mean": 0.0192,
+            "last": 0.0216
+          },
+          "contact_fraction_any_finger": 0.7556,
+          "max_consecutive_no_contact_rows": 21,
+          "contact_signed_distance_mm_at_found": {
+            "min": -3.4492,
+            "max": -0.0225,
+            "mean": -1.1308,
+            "last": -2.3691
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 559,
+          "last_row": 606,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": 0.0135,
+            "max": 2.0214,
+            "mean": 1.1035,
+            "last": 0.7484
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 37.6318,
+            "max": 37.7957,
+            "mean": 37.6858,
+            "last": 37.7732
+          },
+          "relative_rotation_error_deg": {
+            "min": 5.7527,
+            "max": 6.0756,
+            "mean": 5.8748,
+            "last": 5.8212
+          },
+          "object_position_error_mm": {
+            "min": 37.6368,
+            "max": 37.7278,
+            "mean": 37.6791,
+            "last": 37.6981
+          },
+          "object_rotation_error_deg": {
+            "min": 5.7429,
+            "max": 6.0717,
+            "mean": 5.8686,
+            "last": 5.81
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0223,
+            "max": 0.4392,
+            "mean": 0.0977,
+            "last": 0.4392
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0101,
+            "max": 0.0214,
+            "mean": 0.0125,
+            "last": 0.0211
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 48,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 607,
+          "last_row": 631,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 0.6424,
+            "max": 1.5004,
+            "mean": 1.0839,
+            "last": 1.0906
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 37.7418,
+            "max": 37.7818,
+            "mean": 37.7617,
+            "last": 37.7612
+          },
+          "relative_rotation_error_deg": {
+            "min": 5.8061,
+            "max": 5.9448,
+            "mean": 5.8681,
+            "last": 5.8673
+          },
+          "object_position_error_mm": {
+            "min": 37.6636,
+            "max": 37.7044,
+            "mean": 37.6839,
+            "last": 37.6838
+          },
+          "object_rotation_error_deg": {
+            "min": 5.794,
+            "max": 5.9354,
+            "mean": 5.8574,
+            "last": 5.8568
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4494,
+            "max": 0.4588,
+            "mean": 0.4538,
+            "last": 0.4494
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0215,
+            "max": 0.0224,
+            "mean": 0.0219,
+            "last": 0.0215
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_tip_back_acq_dwell_1000ms",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "first_lost_segment": null,
+      "lost_cause": null,
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 499,
+      "first_contact_row": 130,
+      "last_contact_row": 562,
+      "final_pos_err_mm": 33.049,
+      "final_ori_err_deg": 17.383,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.026626951379803265,
+        0.017665659176893417,
+        0.9994893345834478
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 16.6784,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": 18.2594,
+      "relative_rotation_error_final_deg": 17.3744,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_tip_back_acq_dwell_1000ms.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.499,
+            "max": 3.2374,
+            "mean": 1.5145,
+            "last": 3.1901
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -7.5747,
+            "max": 4.2166,
+            "mean": -0.6896,
+            "last": 0.4241
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 3.9201,
+            "max": 8.8738,
+            "mean": 5.1903,
+            "last": 7.2582
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.8578,
+            "max": 7.1357,
+            "mean": 4.2903,
+            "last": 3.4906
+          },
+          "object_position_error_mm": {
+            "min": 4.2893,
+            "max": 8.8126,
+            "mean": 5.431,
+            "last": 7.0953
+          },
+          "object_rotation_error_deg": {
+            "min": 0.8392,
+            "max": 7.1547,
+            "mean": 4.2912,
+            "last": 3.4765
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3756,
+            "max": 0.8583,
+            "mean": 0.5636,
+            "last": 0.3876
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0069,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3503,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.584,
+            "max": -0.0449,
+            "mean": -1.3154,
+            "last": -0.606
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": 0.0024,
+            "max": 0.3973,
+            "mean": 0.1885,
+            "last": 0.0024
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.0358,
+            "max": 7.8183,
+            "mean": 7.5717,
+            "last": 7.3452
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.7127,
+            "max": 3.6139,
+            "mean": 2.6185,
+            "last": 1.8437
+          },
+          "object_position_error_mm": {
+            "min": 6.7853,
+            "max": 7.8218,
+            "mean": 7.5107,
+            "last": 7.26
+          },
+          "object_rotation_error_deg": {
+            "min": 1.6958,
+            "max": 3.6184,
+            "mean": 2.614,
+            "last": 1.8403
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1151,
+            "max": 0.4349,
+            "mean": 0.2593,
+            "last": 0.1736
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0055,
+            "max": 0.0943,
+            "mean": 0.0483,
+            "last": 0.0435
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5625,
+            "max": -0.047,
+            "mean": -1.2453,
+            "last": -0.918
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 448,
+          "observed_rows": 242,
+          "signed_turn_deg": {
+            "min": -1.8467,
+            "max": 0.675,
+            "mean": -0.6122,
+            "last": -0.2691
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.7778,
+            "max": 10.0834,
+            "mean": 8.4951,
+            "last": 6.8808
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.2694,
+            "max": 5.4156,
+            "mean": 3.6948,
+            "last": 3.5167
+          },
+          "object_position_error_mm": {
+            "min": 6.4866,
+            "max": 10.0097,
+            "mean": 8.3452,
+            "last": 6.6359
+          },
+          "object_rotation_error_deg": {
+            "min": 1.3044,
+            "max": 5.4098,
+            "mean": 3.7014,
+            "last": 3.5219
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1655,
+            "max": 0.7324,
+            "mean": 0.5331,
+            "last": 0.499
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0178,
+            "max": 0.1388,
+            "mean": 0.0566,
+            "last": 0.0251
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9902,
+            "max": -0.0169,
+            "mean": -1.1892,
+            "last": -0.9648
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 449,
+          "last_row": 498,
+          "observed_rows": 50,
+          "signed_turn_deg": {
+            "min": -1.1199,
+            "max": 0.1725,
+            "mean": -0.5116,
+            "last": -0.5247
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.5757,
+            "max": 7.6718,
+            "mean": 7.0008,
+            "last": 6.8731
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.506,
+            "max": 4.7865,
+            "mean": 4.1132,
+            "last": 4.553
+          },
+          "object_position_error_mm": {
+            "min": 6.3355,
+            "max": 7.4814,
+            "mean": 6.7816,
+            "last": 6.6555
+          },
+          "object_rotation_error_deg": {
+            "min": 3.5084,
+            "max": 4.7938,
+            "mean": 4.117,
+            "last": 4.5569
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4829,
+            "max": 0.5039,
+            "mean": 0.4935,
+            "last": 0.4942
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0238,
+            "max": 0.0254,
+            "mean": 0.0247,
+            "last": 0.0247
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5762,
+            "max": -0.0321,
+            "mean": -1.1651,
+            "last": -0.6216
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 499,
+          "last_row": 588,
+          "observed_rows": 90,
+          "signed_turn_deg": {
+            "min": -4.2773,
+            "max": 18.7949,
+            "mean": 2.3831,
+            "last": 18.1061
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.9471,
+            "max": 40.8535,
+            "mean": 22.5599,
+            "last": 33.1303
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.4848,
+            "max": 27.0844,
+            "mean": 8.153,
+            "last": 18.7552
+          },
+          "object_position_error_mm": {
+            "min": 6.7385,
+            "max": 40.6975,
+            "mean": 22.3198,
+            "last": 32.9974
+          },
+          "object_rotation_error_deg": {
+            "min": 1.4898,
+            "max": 27.094,
+            "mean": 8.1479,
+            "last": 18.7645
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0863,
+            "max": 0.5026,
+            "mean": 0.3442,
+            "last": 0.4491
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0097,
+            "max": 0.0253,
+            "mean": 0.0192,
+            "last": 0.0216
+          },
+          "contact_fraction_any_finger": 0.7111,
+          "max_consecutive_no_contact_rows": 26,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.4668,
+            "max": -0.024,
+            "mean": -1.1294,
+            "last": -0.049
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 589,
+          "last_row": 636,
+          "observed_rows": 48,
+          "signed_turn_deg": {
+            "min": 13.2697,
+            "max": 17.5896,
+            "mean": 15.447,
+            "last": 14.7109
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 33.0145,
+            "max": 33.2078,
+            "mean": 33.0987,
+            "last": 33.2078
+          },
+          "relative_rotation_error_deg": {
+            "min": 14.1013,
+            "max": 18.2545,
+            "mean": 16.188,
+            "last": 15.4782
+          },
+          "object_position_error_mm": {
+            "min": 33.0111,
+            "max": 33.1724,
+            "mean": 33.0866,
+            "last": 33.1132
+          },
+          "object_rotation_error_deg": {
+            "min": 14.1045,
+            "max": 18.2636,
+            "mean": 16.1927,
+            "last": 15.4864
+          },
+          "wrist_position_error_mm": {
+            "min": 0.0185,
+            "max": 0.4405,
+            "mean": 0.0979,
+            "last": 0.4405
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0099,
+            "max": 0.0218,
+            "mean": 0.0125,
+            "last": 0.0212
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 48,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 637,
+          "last_row": 661,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 14.8176,
+            "max": 16.7356,
+            "mean": 15.7668,
+            "last": 16.6784
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 33.1446,
+            "max": 33.2073,
+            "mean": 33.1748,
+            "last": 33.1478
+          },
+          "relative_rotation_error_deg": {
+            "min": 15.5802,
+            "max": 17.4297,
+            "mean": 16.4958,
+            "last": 17.3744
+          },
+          "object_position_error_mm": {
+            "min": 33.0454,
+            "max": 33.1093,
+            "mean": 33.0766,
+            "last": 33.0488
+          },
+          "object_rotation_error_deg": {
+            "min": 15.5889,
+            "max": 17.4389,
+            "mean": 16.5045,
+            "last": 17.3833
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4486,
+            "max": 0.4599,
+            "mean": 0.4539,
+            "last": 0.4486
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0215,
+            "max": 0.0225,
+            "mean": 0.0219,
+            "last": 0.0215
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b02_dengpao55_tip_back_acq_release_leave_150pct",
+      "asset": "dengpao55_local_mocap",
+      "native_status": "ok",
+      "initialization": "ground_start_acquisition",
+      "native_success": false,
+      "first_lost_row": 583,
+      "first_lost_phase": "release_reverse",
+      "first_lost_segment": "release_reverse",
+      "lost_cause": "rotation",
+      "native_end": "reference_end",
+      "held_to_release": true,
+      "release_row": 469,
+      "first_contact_row": 130,
+      "last_contact_row": 567,
+      "final_pos_err_mm": 53.303,
+      "final_ori_err_deg": 105.831,
+      "at_rest_end": false,
+      "requested_axis_in_reference_anchor_object": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signed_axis_in_actual_anchor_object": [
+        -0.025977374048591857,
+        0.026066003976420567,
+        0.9993226403290586
+      ],
+      "requested_anchor_row": 207,
+      "anchor_row": 207,
+      "anchor_observed": true,
+      "signed_turn_final_deg": 106.1325,
+      "signed_turn_target_final_deg": 0.0,
+      "signed_turn_from_reset_final_deg": 107.7793,
+      "relative_rotation_error_final_deg": 105.8167,
+      "series_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/link64_probe_campaign/diagnostics_b02/release_series/l64_b02_dengpao55_tip_back_acq_release_leave_150pct.npz",
+      "segments": [
+        {
+          "phase": "approach_clip",
+          "first_row": 1,
+          "last_row": 14,
+          "observed_rows": 14,
+          "signed_turn_deg": {
+            "min": -2.3514,
+            "max": 3.385,
+            "mean": 1.658,
+            "last": 3.3412
+          },
+          "target_signed_turn_deg": {
+            "min": -2.6839,
+            "max": -1.4455,
+            "mean": -2.1111,
+            "last": -1.4455
+          },
+          "relative_translation_error_mm": {
+            "min": 1.3976,
+            "max": 5.9718,
+            "mean": 4.9315,
+            "last": 5.0814
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.0737,
+            "max": 6.5571,
+            "mean": 5.7743,
+            "last": 6.3038
+          },
+          "object_position_error_mm": {
+            "min": 1.7964,
+            "max": 6.2838,
+            "mean": 5.162,
+            "last": 5.2019
+          },
+          "object_rotation_error_deg": {
+            "min": 1.0407,
+            "max": 6.5519,
+            "mean": 5.7859,
+            "last": 6.3045
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4559,
+            "max": 0.6974,
+            "mean": 0.541,
+            "last": 0.5802
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0309,
+            "max": 0.1097,
+            "mean": 0.0725,
+            "last": 0.0651
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 14,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "contact",
+          "first_row": 15,
+          "last_row": 191,
+          "observed_rows": 177,
+          "signed_turn_deg": {
+            "min": -7.3764,
+            "max": 4.381,
+            "mean": -0.6501,
+            "last": 0.1859
+          },
+          "target_signed_turn_deg": {
+            "min": -4.1989,
+            "max": 2.0391,
+            "mean": -1.194,
+            "last": 0.6494
+          },
+          "relative_translation_error_mm": {
+            "min": 3.8683,
+            "max": 8.8291,
+            "mean": 5.241,
+            "last": 7.8026
+          },
+          "relative_rotation_error_deg": {
+            "min": 1.4931,
+            "max": 7.1732,
+            "mean": 4.5408,
+            "last": 3.9395
+          },
+          "object_position_error_mm": {
+            "min": 4.262,
+            "max": 8.7614,
+            "mean": 5.4757,
+            "last": 7.6303
+          },
+          "object_rotation_error_deg": {
+            "min": 1.4783,
+            "max": 7.1923,
+            "mean": 4.5411,
+            "last": 3.9264
+          },
+          "wrist_position_error_mm": {
+            "min": 0.3806,
+            "max": 0.858,
+            "mean": 0.5637,
+            "last": 0.3894
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0069,
+            "max": 0.2056,
+            "mean": 0.051,
+            "last": 0.034
+          },
+          "contact_fraction_any_finger": 0.3503,
+          "max_consecutive_no_contact_rows": 115,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.623,
+            "max": -0.0293,
+            "mean": -1.2723,
+            "last": -0.5415
+          }
+        },
+        {
+          "phase": "clip_lift",
+          "first_row": 192,
+          "last_row": 206,
+          "observed_rows": 15,
+          "signed_turn_deg": {
+            "min": 0.1007,
+            "max": 0.5351,
+            "mean": 0.2628,
+            "last": 0.1007
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.7051,
+            "mean": 0.3734,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.6132,
+            "max": 8.2753,
+            "mean": 8.039,
+            "last": 7.8696
+          },
+          "relative_rotation_error_deg": {
+            "min": 2.0486,
+            "max": 4.0185,
+            "mean": 3.0609,
+            "last": 2.133
+          },
+          "object_position_error_mm": {
+            "min": 7.3515,
+            "max": 8.2452,
+            "mean": 7.9754,
+            "last": 7.7787
+          },
+          "object_rotation_error_deg": {
+            "min": 2.0502,
+            "max": 4.0227,
+            "mean": 3.0658,
+            "last": 2.1279
+          },
+          "wrist_position_error_mm": {
+            "min": 0.116,
+            "max": 0.435,
+            "mean": 0.2595,
+            "last": 0.1748
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0055,
+            "max": 0.0941,
+            "mean": 0.0483,
+            "last": 0.0436
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5566,
+            "max": -0.0485,
+            "mean": -1.1858,
+            "last": -0.873
+          }
+        },
+        {
+          "phase": "loaded_curve",
+          "first_row": 207,
+          "last_row": 448,
+          "observed_rows": 242,
+          "signed_turn_deg": {
+            "min": -2.1053,
+            "max": 0.8742,
+            "mean": -0.2807,
+            "last": 0.0482
+          },
+          "target_signed_turn_deg": {
+            "min": -0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.2422,
+            "max": 9.8981,
+            "mean": 8.4835,
+            "last": 7.3245
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.9289,
+            "max": 5.4383,
+            "mean": 3.5545,
+            "last": 4.363
+          },
+          "object_position_error_mm": {
+            "min": 6.9678,
+            "max": 9.9079,
+            "mean": 8.3304,
+            "last": 7.105
+          },
+          "object_rotation_error_deg": {
+            "min": 0.896,
+            "max": 5.4481,
+            "mean": 3.5626,
+            "last": 4.3694
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1656,
+            "max": 0.7339,
+            "mean": 0.533,
+            "last": 0.4964
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0177,
+            "max": 0.1387,
+            "mean": 0.0566,
+            "last": 0.0249
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.9004,
+            "max": -0.0191,
+            "mean": -1.1997,
+            "last": -0.5078
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 449,
+          "last_row": 468,
+          "observed_rows": 20,
+          "signed_turn_deg": {
+            "min": -1.0547,
+            "max": 0.4136,
+            "mean": -0.4129,
+            "last": -0.4369
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 7.0113,
+            "max": 8.1749,
+            "mean": 7.5086,
+            "last": 7.0113
+          },
+          "relative_rotation_error_deg": {
+            "min": 3.3527,
+            "max": 5.2651,
+            "mean": 4.4665,
+            "last": 3.3527
+          },
+          "object_position_error_mm": {
+            "min": 6.7706,
+            "max": 7.9909,
+            "mean": 7.2972,
+            "last": 6.7706
+          },
+          "object_rotation_error_deg": {
+            "min": 3.3484,
+            "max": 5.2702,
+            "mean": 4.468,
+            "last": 3.3484
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4834,
+            "max": 0.5066,
+            "mean": 0.4929,
+            "last": 0.4885
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0238,
+            "max": 0.0257,
+            "mean": 0.0246,
+            "last": 0.0243
+          },
+          "contact_fraction_any_finger": 1.0,
+          "max_consecutive_no_contact_rows": 0,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.5352,
+            "max": -0.0914,
+            "mean": -1.2085,
+            "last": -1.2373
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 469,
+          "last_row": 603,
+          "observed_rows": 135,
+          "signed_turn_deg": {
+            "min": -4.1026,
+            "max": 74.0397,
+            "mean": 11.565,
+            "last": 74.0397
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 6.9023,
+            "max": 45.5189,
+            "mean": 24.8856,
+            "last": 45.5189
+          },
+          "relative_rotation_error_deg": {
+            "min": 0.701,
+            "max": 73.8261,
+            "mean": 16.8385,
+            "last": 73.8261
+          },
+          "object_position_error_mm": {
+            "min": 6.6828,
+            "max": 45.4106,
+            "mean": 24.6201,
+            "last": 45.4106
+          },
+          "object_rotation_error_deg": {
+            "min": 0.6861,
+            "max": 73.8389,
+            "mean": 16.8317,
+            "last": 73.8389
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1799,
+            "max": 0.509,
+            "mean": 0.3888,
+            "last": 0.4412
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0108,
+            "max": 0.0259,
+            "mean": 0.0205,
+            "last": 0.022
+          },
+          "contact_fraction_any_finger": 0.7037,
+          "max_consecutive_no_contact_rows": 36,
+          "contact_signed_distance_mm_at_found": {
+            "min": -2.4629,
+            "max": -0.0242,
+            "mean": -1.217,
+            "last": -0.2656
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 604,
+          "last_row": 675,
+          "observed_rows": 72,
+          "signed_turn_deg": {
+            "min": 75.3114,
+            "max": 106.8763,
+            "mean": 98.5774,
+            "last": 104.6132
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 45.793,
+            "max": 53.5329,
+            "mean": 51.4133,
+            "last": 53.0022
+          },
+          "relative_rotation_error_deg": {
+            "min": 75.0908,
+            "max": 106.5596,
+            "mean": 98.2768,
+            "last": 104.2989
+          },
+          "object_position_error_mm": {
+            "min": 45.6957,
+            "max": 53.4946,
+            "mean": 51.3647,
+            "last": 52.9032
+          },
+          "object_rotation_error_deg": {
+            "min": 75.1033,
+            "max": 106.5689,
+            "mean": 98.2867,
+            "last": 104.3132
+          },
+          "wrist_position_error_mm": {
+            "min": 0.1633,
+            "max": 0.4563,
+            "mean": 0.2168,
+            "last": 0.4533
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0139,
+            "max": 0.0223,
+            "mean": 0.0156,
+            "last": 0.0219
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 72,
+          "contact_signed_distance_mm_at_found": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 676,
+          "last_row": 700,
+          "observed_rows": 25,
+          "signed_turn_deg": {
+            "min": 104.4525,
+            "max": 106.2445,
+            "mean": 105.3463,
+            "last": 106.1325
+          },
+          "target_signed_turn_deg": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "last": 0.0
+          },
+          "relative_translation_error_mm": {
+            "min": 52.9559,
+            "max": 53.4276,
+            "mean": 53.1918,
+            "last": 53.4026
+          },
+          "relative_rotation_error_deg": {
+            "min": 104.1381,
+            "max": 105.9286,
+            "mean": 105.0312,
+            "last": 105.8167
+          },
+          "object_position_error_mm": {
+            "min": 52.8563,
+            "max": 53.3289,
+            "mean": 53.093,
+            "last": 53.3029
+          },
+          "object_rotation_error_deg": {
+            "min": 104.1525,
+            "max": 105.943,
+            "mean": 105.0455,
+            "last": 105.8306
+          },
+          "wrist_position_error_mm": {
+            "min": 0.4489,
+            "max": 0.4557,
+            "mean": 0.4535,
+            "last": 0.4489
+          },
+          "wrist_rotation_error_deg": {
+            "min": 0.0215,
+            "max": 0.0221,
+            "mean": 0.0219,
+            "last": 0.0215
+          },
+          "contact_fraction_any_finger": 0.0,
+          "max_consecutive_no_contact_rows": 25,
+          "contact_signed_distance_mm_at_found": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Native success is the complete-reference sticky 50mm/45degree criterion; final recovery does not undo a failure.",
+    "Signed angles use measured object-in-measured-palm orientation; the declared reference axis is transformed into the actual anchor object's frame before swing-twist projection. Full quaternion error is reported alongside it.",
+    "Held-turn anchor is the last pre-motion pad row; release anchor is the first loaded carry row. Reference and measured series use the same row; fallback is marked if the anchor was unobserved.",
+    "Contact distances are signed sensor values only where contact_found>0; they do not measure all scene penetration. Contact presence is not stable-grasp proof.",
+    "Requested30degree held turns can pass the native45degree limit without following the turn; inspect the signed measured/target series and static controls.",
+    "All B02 probes are excluded F diagnostics. Initialized tests restore poses/joints with zero velocities, not acquisition or controller history. No task/robustness qualification."
+  ]
+}

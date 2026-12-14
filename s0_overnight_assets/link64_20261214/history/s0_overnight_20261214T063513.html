@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overnight S0 harness work</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#172333;background:#fcfcfb;max-width:1200px;margin:28px auto;padding:0 20px}a{color:#2056a8}h1{font-size:30px;line-height:1.2}h2{font-size:22px}section{margin:32px 0;padding-top:12px;border-top:1px solid #dbe1e8}video{display:block;width:100%;height:auto;background:#101925;border-radius:10px}code{overflow-wrap:anywhere;background:#edf1f5;padding:2px 5px;border-radius:4px}.lead{padding:16px 20px;background:#edf5ff;border-left:4px solid #2965a3;border-radius:8px}.pass{font-size:14px;color:#126537;background:#e5f4eb;padding:5px 10px;border-radius:20px;margin-left:12px}.metrics{font-size:17px}.muted{color:#596777}li{margin:6px 0}summary{cursor:pointer}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #2965a3;outline-offset:4px}
+
+table{border-collapse:collapse;width:100%;margin:20px 0}th,td{border:1px solid #dbe1e8;padding:12px;vertical-align:top;text-align:left}th{background:#edf1f5}small.source{display:block;margin-top:8px;color:#596777;font-size:12px}small.source code{background:transparent;padding:0}.table-wrap{overflow-x:auto}.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.flow li{padding:10px 14px;background:#edf5ff;border:1px solid #c9d6e6;border-radius:8px}@media(max-width:650px){table{min-width:700px}}</style></head><body><nav><a href="index.html#s0-overnight">← Main inspection page</a></nav><main><h1>Overnight S0 harness work</h1>
+<p>Updated 2026-12-14T06:35:13.941512+00:00. <strong>Active: implementation and new measurements are underway.</strong> The checkpoint stays frozen. Benchmark requirements stay as designed.</p>
+<h2>What changed</h2>
+<p>The retired predictor is no longer active. Search now reports F as <strong>unknown</strong> and uses deterministic clearance and arm checks to order candidates for an actual S0 rehearsal. Unknown does not become a fabricated probability. Historical weights, labels and records are preserved under their original identities.</p>
+<p>New data, training and promotion paths require matching checkpoint, source, hand geometry, stepping, command mode and measurement protocol. A model cannot become active unless all acceptance gates pass and a qualification receipt matches its actual artifacts. Fresh Link64 labels go into a separate cohort. The source-family split and final qualification protocol are still being completed before training.</p>
+<h2>Measured no-S0 result</h2>
+<p>The native <strong>empty_hand_02</strong> episode ran <strong>166 recorded control ticks (3.32 seconds)</strong> with zero policy builds, binds, inference calls or reference writes. It used the trained covered hand (21 active cover geometries) and 4 × 5 ms stepping. This is instrumented live runtime derived from r15_link64; it is not an unchanged frozen release.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Recorded result</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open hand in place</td>
+<td>Hand open</td>
+<td>No held object, so release/landing remains unknown</td>
+</tr>
+<tr>
+<td>Hold posture</td>
+<td>Targets held</td>
+<td>Empty hand; no retention claim</td>
+</tr>
+<tr>
+<td>Retreat 3 cm</td>
+<td>Verified; 0.133 mm endpoint error</td>
+<td>One nominal start posture</td>
+</tr>
+<tr>
+<td>Return reach</td>
+<td>Verified; 0.112 mm endpoint error</td>
+<td>One return path</td>
+</tr>
+</tbody>
+</table></div>
+<p>This qualifies the unbound control path and those two small motions. Push, slide, press, grasp, loaded hold, carry and supported placement remain unqualified. Video rendering is next; the native flight record is already retained.</p>
+<p>The earlier <strong>empty_hand_01</strong> failed before movement because the new provenance field was rejected by the public wire schema. Closing it exposed a zero-tick recorder defect. Both shared-code defects were fixed and tested; that failed attempt remains preserved.</p>
+<h2>Fresh S0 probes</h2>
+<p>The first frozen batch has <strong>16 ground-start acquisition references</strong>: cube, actual hammer, screwdriver and bulb, each with four carry variants. Four initialized-grasp controls are separate diagnostics. Five sphere references are reserved for untouched qualification. Each reference has one nominal copy; duplicate copies are not counted as robustness evidence.</p>
+<p>The first development batch is running under the scene lock; outcomes are pending in this publication. These are acquisition and rigid-carry tests. They do not yet demonstrate in-hand rotation or a task solution. The next batches depend on the measured failure phases.</p>
+<h2>Software checks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictor admission</td>
+<td>7 passed</td>
+<td>Stale/missing F is explicit; rehearsal is required</td>
+</tr>
+<tr>
+<td>Dataset identity and model qualification</td>
+<td>38 passed</td>
+<td>Mixed provenance and unqualified promotion are refused</td>
+</tr>
+<tr>
+<td>Existing shard compatibility</td>
+<td>5/5 passed</td>
+<td>Historical read-only data remains usable</td>
+</tr>
+<tr>
+<td>Scripted backend, skills and wire</td>
+<td>74 passed</td>
+<td>Contract/counter/recording behavior, separate from native evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Current work queue</h2>
+<ol>
+<li>Inspect the fresh S0 acquisition batch and run separate initialized controls where informative.</li>
+<li>Qualify scripted contact and grasp/placement skills, and publish actual recordings.</li>
+<li>Generalize synchronized wrist/object motion; measure held reorientation and continuous transitions.</li>
+<li>Train and calibrate a new F only on fresh, properly split labels; keep it inactive if qualification fails.</li>
+<li>Run fresh blind planners through continuous task attempts, starting with the real hammer, and independently verify any success.</li>
+</ol>
+<p><strong>No new F has been trained and no current-checkpoint Daily50 task pass is claimed.</strong> The work remains active.</p>
+<p><a href="s0_overnight.json">Machine-readable status and native measurements</a> · <a href="s0_harness_plan.html">Accepted implementation plan</a> · <a href="s0_latest_tests.html">Latest S0 reference videos</a> · <a href="daily50_trials.html">Task board</a></p></main></body></html>

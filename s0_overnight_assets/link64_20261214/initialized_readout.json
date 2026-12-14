@@ -1,0 +1,654 @@
+{
+  "run_id": "link64_nominal_b01_20261214T063056Z_development_initialized_diag",
+  "summary": {
+    "items": 4,
+    "items_run": 4,
+    "items_rejected": 0,
+    "rollouts": 4,
+    "successes": 3,
+    "success_rate": 0.75,
+    "items_all_runs_succeed": 3,
+    "items_no_run_succeeds": 1
+  },
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r15_link64",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "seconds": {
+    "release_and_bank": 3.71,
+    "environment": 1.36,
+    "rollout": 7.38,
+    "prepare": 5.07,
+    "run": 7.38,
+    "total": 12.47
+  },
+  "allowed_record_arrays_read": [
+    "names",
+    "offset",
+    "obj",
+    "palm",
+    "ref_thing",
+    "ref_wrist",
+    "pos_err_mm",
+    "ori_err_deg",
+    "contact_found",
+    "contact_dist"
+  ],
+  "rows": [
+    {
+      "name": "l64_b01_cube42_level_initialized",
+      "asset": "cube42_local_mocap",
+      "initialization": "reference_initialized_grasp",
+      "predictor_cohort_eligible": false,
+      "paired_acquisition": "l64_b01_cube42_level_acq",
+      "parent_first_row": 44,
+      "success": false,
+      "first_lost_row": 44,
+      "first_lost_phase": "loaded_curve",
+      "lost_cause": "rotation",
+      "release_row": 221,
+      "held_to_release": false,
+      "last_contact_row": 242,
+      "final_pos_err_mm": 15.217,
+      "final_ori_err_deg": 4.548,
+      "at_rest_end": true,
+      "wrist_pos_err_mm_max": 0.77,
+      "phases": [
+        {
+          "phase": "loaded_curve",
+          "first_row": 1,
+          "last_row": 200,
+          "object_pos_err_mm": {
+            "mean": 9.9127,
+            "max": 26.8535
+          },
+          "object_ori_err_deg": {
+            "mean": 9.3663,
+            "max": 58.0307
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.5264,
+            "max": 0.77
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0251,
+            "max": 0.0351
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -6.7461,
+            "median": -0.9463,
+            "max": -0.0146
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 201,
+          "last_row": 220,
+          "object_pos_err_mm": {
+            "mean": 3.5618,
+            "max": 4.7971
+          },
+          "object_ori_err_deg": {
+            "mean": 4.5884,
+            "max": 5.4143
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4673,
+            "max": 0.4794
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0227,
+            "max": 0.0235
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -2.3945,
+            "median": -0.7158,
+            "max": -0.0164
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 221,
+          "last_row": 310,
+          "object_pos_err_mm": {
+            "mean": 13.3857,
+            "max": 15.217
+          },
+          "object_ori_err_deg": {
+            "mean": 4.74,
+            "max": 6.9789
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.3283,
+            "max": 0.4774
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0186,
+            "max": 0.0236
+          },
+          "any_finger_contact_fraction": 0.2444,
+          "found_contact_signed_dist_mm": {
+            "min": -1.085,
+            "median": -0.1494,
+            "max": -0.0126
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 311,
+          "last_row": 358,
+          "object_pos_err_mm": {
+            "mean": 15.217,
+            "max": 15.2171
+          },
+          "object_ori_err_deg": {
+            "mean": 4.5478,
+            "max": 4.5478
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.0973,
+            "max": 0.4404
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0127,
+            "max": 0.0221
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 359,
+          "last_row": 383,
+          "object_pos_err_mm": {
+            "mean": 15.217,
+            "max": 15.217
+          },
+          "object_ori_err_deg": {
+            "mean": 4.5478,
+            "max": 4.5478
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4538,
+            "max": 0.4599
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0221,
+            "max": 0.0226
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b01_hammerL_level_initialized",
+      "asset": "hammerL_local_mocap",
+      "initialization": "reference_initialized_grasp",
+      "predictor_cohort_eligible": false,
+      "paired_acquisition": "l64_b01_hammerL_level_acq",
+      "parent_first_row": 165,
+      "success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "lost_cause": null,
+      "release_row": 217,
+      "held_to_release": true,
+      "last_contact_row": 272,
+      "final_pos_err_mm": 6.839,
+      "final_ori_err_deg": 3.129,
+      "at_rest_end": true,
+      "wrist_pos_err_mm_max": 0.859,
+      "phases": [
+        {
+          "phase": "loaded_curve",
+          "first_row": 1,
+          "last_row": 196,
+          "object_pos_err_mm": {
+            "mean": 7.1214,
+            "max": 13.9609
+          },
+          "object_ori_err_deg": {
+            "mean": 9.1249,
+            "max": 17.2326
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.5869,
+            "max": 0.8595
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0272,
+            "max": 0.0362
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -4.9766,
+            "median": -0.6738,
+            "max": -0.011
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 197,
+          "last_row": 216,
+          "object_pos_err_mm": {
+            "mean": 5.1131,
+            "max": 6.9071
+          },
+          "object_ori_err_deg": {
+            "mean": 7.8809,
+            "max": 9.6152
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.5348,
+            "max": 0.5532
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0249,
+            "max": 0.026
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -1.1895,
+            "median": -0.4199,
+            "max": -0.0185
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 217,
+          "last_row": 306,
+          "object_pos_err_mm": {
+            "mean": 6.7995,
+            "max": 11.4205
+          },
+          "object_ori_err_deg": {
+            "mean": 4.0079,
+            "max": 9.8101
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.3437,
+            "max": 0.5393
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0187,
+            "max": 0.0254
+          },
+          "any_finger_contact_fraction": 0.2778,
+          "found_contact_signed_dist_mm": {
+            "min": -0.6787,
+            "median": -0.3948,
+            "max": -0.0146
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 307,
+          "last_row": 354,
+          "object_pos_err_mm": {
+            "mean": 6.8387,
+            "max": 6.8388
+          },
+          "object_ori_err_deg": {
+            "mean": 3.1286,
+            "max": 3.1286
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.0971,
+            "max": 0.4404
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0126,
+            "max": 0.0221
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 355,
+          "last_row": 379,
+          "object_pos_err_mm": {
+            "mean": 6.8388,
+            "max": 6.8388
+          },
+          "object_ori_err_deg": {
+            "mean": 3.1286,
+            "max": 3.1286
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4535,
+            "max": 0.4593
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0221,
+            "max": 0.0226
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b01_screw_level_initialized",
+      "asset": "screw_local_mocap",
+      "initialization": "reference_initialized_grasp",
+      "predictor_cohort_eligible": false,
+      "paired_acquisition": "l64_b01_screw_level_acq",
+      "parent_first_row": 92,
+      "success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "lost_cause": null,
+      "release_row": 219,
+      "held_to_release": true,
+      "last_contact_row": 248,
+      "final_pos_err_mm": 14.329,
+      "final_ori_err_deg": 1.752,
+      "at_rest_end": true,
+      "wrist_pos_err_mm_max": 0.808,
+      "phases": [
+        {
+          "phase": "loaded_curve",
+          "first_row": 1,
+          "last_row": 198,
+          "object_pos_err_mm": {
+            "mean": 5.0222,
+            "max": 9.7545
+          },
+          "object_ori_err_deg": {
+            "mean": 11.0782,
+            "max": 36.1411
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.5283,
+            "max": 0.8083
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0288,
+            "max": 0.041
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -3.6934,
+            "median": -1.3047,
+            "max": -0.0139
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 199,
+          "last_row": 218,
+          "object_pos_err_mm": {
+            "mean": 5.7527,
+            "max": 6.9987
+          },
+          "object_ori_err_deg": {
+            "mean": 6.2662,
+            "max": 7.9781
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4784,
+            "max": 0.486
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0214,
+            "max": 0.0223
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -2.082,
+            "median": -0.833,
+            "max": -0.13
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 219,
+          "last_row": 308,
+          "object_pos_err_mm": {
+            "mean": 13.7744,
+            "max": 18.63
+          },
+          "object_ori_err_deg": {
+            "mean": 3.9813,
+            "max": 10.7676
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.3319,
+            "max": 0.4851
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0176,
+            "max": 0.0224
+          },
+          "any_finger_contact_fraction": 0.3333,
+          "found_contact_signed_dist_mm": {
+            "min": -2.0059,
+            "median": -0.7632,
+            "max": -0.0275
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 309,
+          "last_row": 356,
+          "object_pos_err_mm": {
+            "mean": 14.3285,
+            "max": 14.3286
+          },
+          "object_ori_err_deg": {
+            "mean": 1.752,
+            "max": 1.752
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.0963,
+            "max": 0.4392
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.012,
+            "max": 0.0212
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 357,
+          "last_row": 381,
+          "object_pos_err_mm": {
+            "mean": 14.3286,
+            "max": 14.3286
+          },
+          "object_ori_err_deg": {
+            "mean": 1.752,
+            "max": 1.752
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4536,
+            "max": 0.4596
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0214,
+            "max": 0.0218
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        }
+      ]
+    },
+    {
+      "name": "l64_b01_dengpao55_level_initialized",
+      "asset": "dengpao55_local_mocap",
+      "initialization": "reference_initialized_grasp",
+      "predictor_cohort_eligible": false,
+      "paired_acquisition": "l64_b01_dengpao55_level_acq",
+      "parent_first_row": 201,
+      "success": true,
+      "first_lost_row": -1,
+      "first_lost_phase": null,
+      "lost_cause": null,
+      "release_row": 216,
+      "held_to_release": true,
+      "last_contact_row": 278,
+      "final_pos_err_mm": 32.798,
+      "final_ori_err_deg": 14.071,
+      "at_rest_end": false,
+      "wrist_pos_err_mm_max": 0.805,
+      "phases": [
+        {
+          "phase": "loaded_curve",
+          "first_row": 1,
+          "last_row": 195,
+          "object_pos_err_mm": {
+            "mean": 7.0079,
+            "max": 9.0436
+          },
+          "object_ori_err_deg": {
+            "mean": 3.922,
+            "max": 6.3971
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.5395,
+            "max": 0.805
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0288,
+            "max": 0.037
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -2.9688,
+            "median": -1.0234,
+            "max": -0.029
+          }
+        },
+        {
+          "phase": "landing_dwell",
+          "first_row": 196,
+          "last_row": 215,
+          "object_pos_err_mm": {
+            "mean": 7.2733,
+            "max": 8.0882
+          },
+          "object_ori_err_deg": {
+            "mean": 4.5049,
+            "max": 5.449
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4936,
+            "max": 0.5078
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0247,
+            "max": 0.0258
+          },
+          "any_finger_contact_fraction": 1.0,
+          "found_contact_signed_dist_mm": {
+            "min": -2.6113,
+            "median": -0.9937,
+            "max": -0.0722
+          }
+        },
+        {
+          "phase": "release_reverse",
+          "first_row": 216,
+          "last_row": 305,
+          "object_pos_err_mm": {
+            "mean": 22.5738,
+            "max": 41.8949
+          },
+          "object_ori_err_deg": {
+            "mean": 7.9462,
+            "max": 24.7198
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.3458,
+            "max": 0.5163
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0195,
+            "max": 0.0266
+          },
+          "any_finger_contact_fraction": 0.7,
+          "found_contact_signed_dist_mm": {
+            "min": -6.207,
+            "median": -1.0039,
+            "max": -0.0129
+          }
+        },
+        {
+          "phase": "leave",
+          "first_row": 306,
+          "last_row": 353,
+          "object_pos_err_mm": {
+            "mean": 32.795,
+            "max": 32.9181
+          },
+          "object_ori_err_deg": {
+            "mean": 14.0431,
+            "max": 15.2679
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.0977,
+            "max": 0.4377
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0125,
+            "max": 0.0218
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        },
+        {
+          "phase": "tail",
+          "first_row": 354,
+          "last_row": 378,
+          "object_pos_err_mm": {
+            "mean": 32.8045,
+            "max": 32.8403
+          },
+          "object_ori_err_deg": {
+            "mean": 13.9924,
+            "max": 14.3147
+          },
+          "wrist_pos_err_mm": {
+            "mean": 0.4531,
+            "max": 0.4583
+          },
+          "wrist_rot_err_deg": {
+            "mean": 0.0219,
+            "max": 0.0224
+          },
+          "any_finger_contact_fraction": 0.0,
+          "found_contact_signed_dist_mm": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Reset controls start at reference poses and finger joints with zero velocities; no preceding acquisition is simulated.",
+    "A native pass means the full reference stays within sticky 50 mm / 45 degree criteria, not stable placement or task success.",
+    "contact_dist is signed sensor distance for contact_found entries only; it is not all-scene penetration.",
+    "release_reverse is the generator phase name; these references request set_down_sink.",
+    "No commanded in-hand turn, robustness or qualification claim; all four controls excluded from F import."
+  ]
+}

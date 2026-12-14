@@ -1,51 +1,92 @@
 # Overnight S0 harness work
 
-Updated 2026-12-14T06:35:13.941512+00:00. **Active: implementation and new measurements are underway.** The checkpoint stays frozen. Benchmark requirements stay as designed.
+Updated 2026-12-14T06:55:15.429772+00:00. **Active: implementation and new measurements are underway.** S0 remains frozen and benchmark requirements are unchanged. [Previous report snapshot](s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T063513.html).
 
 ## What changed
 
-The retired predictor is no longer active. Search now reports F as **unknown** and uses deterministic clearance and arm checks to order candidates for an actual S0 rehearsal. Unknown does not become a fabricated probability. Historical weights, labels and records are preserved under their original identities.
+The retired F predictor remains inactive. Search reports F as **unknown**, uses deterministic clearance and arm checks, and requires an actual S0 rehearsal. The accepted grouped-split and qualification plan is now installed: mesh, source and sweep families stay in their declared partitions; data-readiness and promotion checks refuse an insufficient or mismatched cohort. **No new F has been fitted or promoted.** Historical weights, labels and evidence retain their original identities.
 
-New data, training and promotion paths require matching checkpoint, source, hand geometry, stepping, command mode and measurement protocol. A model cannot become active unless all acceptance gates pass and a qualification receipt matches its actual artifacts. Fresh Link64 labels go into a separate cohort. The source-family split and final qualification protocol are still being completed before training.
+Turn verification now checks contact throughout the sampled turn window: regained contact at the end cannot erase an earlier loss. Pickup checks with unknown F remain **UNVALIDATED** and require rehearsal; known collision and arm-feasibility refusals still apply. These are software gate fixes, not new physical skill results.
 
-## Measured no-S0 result
+## Measured no-S0 controls
 
-The native **empty_hand_02** episode ran **166 recorded control ticks (3.32 seconds)** with zero policy builds, binds, inference calls or reference writes. It used the trained covered hand (21 active cover geometries) and 4 × 5 ms stepping. This is instrumented live runtime derived from r15_link64; it is not an unchanged frozen release.
+Two separate native episodes used the trained covered hand (**21 active cover geometries**) and **4 × 5 ms stepping**, with no policy engine or binding and **zero policy builds, binds, inference calls, reference writes/rows or policy-driven ticks**. This is instrumented live runtime derived from r15_link64, not an unchanged frozen release.
 
-| Stage | Recorded result | Scope |
+| Episode / stage | Recorded result | Scope |
 |---|---|---|
-| Open hand in place | Hand open | No held object, so release/landing remains unknown |
+| empty_hand_02 | 166 ticks / 3.32 s | Nominal empty-hand control |
+| Open hand in place | Hand open | No held object; release/landing unknown |
 | Hold posture | Targets held | Empty hand; no retention claim |
 | Retreat 3 cm | Verified; 0.133 mm endpoint error | One nominal start posture |
 | Return reach | Verified; 0.112 mm endpoint error | One return path |
+| push_pa04_01 | 395 ticks / 7.90 s; **15.63 mm measured progress** after a 30 mm commanded stroke | One cube push; 10 mm verification threshold, no torque-guard stop |
 
-This qualifies the unbound control path and those two small motions. Push, slide, press, grasp, loaded hold, carry and supported placement remain unqualified. Video rendering is next; the native flight record is already retained.
+The push used the existing generic cube arena. Public head depth found exactly one object, estimated at 47.59 × 47.30 × 43.71 mm. Its estimated shift was [14.1, 3.5, −0.6] mm. The result qualifies that nominal push control; it does not establish a general success rate or force envelope. Slide, press, scripted grasp, loaded hold/carry and supported placement remain unqualified by these episodes.
 
-The earlier **empty_hand_01** failed before movement because the new provenance field was rejected by the public wire schema. Closing it exposed a zero-tick recorder defect. Both shared-code defects were fixed and tested; that failed attempt remains preserved.
+[Empty-hand native measurements](s0_overnight_assets/link64_20261214/empty_hand_02.json) · [Push native measurements](s0_overnight_assets/link64_20261214/push_pa04_01.json)
+
+The earlier **empty_hand_01** failed before movement because the new provenance field was rejected by the public wire schema. Closing it exposed a zero-tick recorder defect. Both defects were fixed and tested; the failed attempt remains preserved.
+
+## Actual-record replay
+
+<video controls preload="metadata" playsinline poster="s0_overnight_assets/link64_20261214/replay_contact_sheet.png" aria-label="Recorded native empty-hand and cube-push qualification replay"><source src="s0_overnight_assets/link64_20261214/scripted_qualification_replay.mp4" type="video/mp4">Download the recorded replay using the link below.</video>
+
+**561 recorded ticks, 50 fps, 11.22 seconds.** The two episodes are labelled separately, with captions outside the original head-camera image. This video replays the actual recorded joint/body states through the existing renderer; **it performs no new physics and makes no task-pass claim**. It uses matching public scene geometry and omits private mechanism appearance channels.
+
+**Visibility limit:** the head camera sees little of the empty-hand motion itself, mostly its shadow. Its native joint and endpoint measurements remain the skill evidence. The push hand and cube are visible. Both replay scene hashes matched; body-position checks differed by less than 6 × 10⁻⁸ m. The push start/end image comparisons had mean RGB differences 0.6092 / 0.6474 on a 0–255 scale.
+
+[Download MP4](s0_overnight_assets/link64_20261214/scripted_qualification_replay.mp4) · [Replay receipt and input/output hashes](s0_overnight_assets/link64_20261214/replay.json) · [Contact sheet](s0_overnight_assets/link64_20261214/replay_contact_sheet.png)
+
+MP4 SHA256: `d02b754bfa0e0e11fdc3eff5293a0a14314e63197fac87a89594f8d0647a7aa7`.
 
 ## Fresh S0 probes
 
-The first frozen batch has **16 ground-start acquisition references**: cube, actual hammer, screwdriver and bulb, each with four carry variants. Four initialized-grasp controls are separate diagnostics. Five sphere references are reserved for untouched qualification. Each reference has one nominal copy; duplicate copies are not counted as robustness evidence.
+The first nominal **acquisition-and-carry cohort completed 12/16 full-reference tracking checks** under the existing sticky **50 mm / 45°** rule. It used cube, actual hammer, screwdriver and bulb meshes, each with four carry variants and one nominal copy. **All four losses began after the release phase started** (three during release, one during withdrawal). Staying within the tracking thresholds until release is not independent proof of a grasp or stable placement; a later recovery does not turn a failed full-reference check into a pass.
 
-The first development batch is running under the scene lock; outcomes are pending in this publication. These are acquisition and rigid-carry tests. They do not yet demonstrate in-hand rotation or a task solution. The next batches depend on the measured failure phases.
+The **separately initialized controls completed 3/4 tracking checks**. They begin at recorded grasp poses without simulating the preceding acquisition, and **all four are excluded from the ground-start F cohort**. The cube control lost the rotation threshold during carry; hammer, screwdriver and bulb completed their full references. These outcomes are not acquisition demonstrations.
+
+All generated carries keep the object-to-wrist transform fixed. **No in-hand acquisition or rotation success is claimed.** These are nominal tracking tests, not robustness trials or Daily50 task results. Five sphere references remain reserved for untouched qualification; this pilot alone cannot qualify a new F.
+
+The balanced follow-up **B04 declaration is frozen: 232 references across 14 source groups**. Its roles are fit 64/4 groups, early stopping 32/2, calibration 36/3, and qualification 100/5. **B04 is transport-only:** the loaded wrist and object move rigidly together. These are declared measurements only; no B04 outcomes or new F fit are available. Any model fit remains exploratory until ground-start in-hand coverage exists. [Frozen declaration](s0_overnight_assets/link64_20261214/test_frozen_b04.json).
+
+[Acquisition summary and retained losses](s0_overnight_assets/link64_20261214/native_initial_readout.json) · [Public phase readout](s0_overnight_assets/link64_20261214/phase_readout.json) · [Initialized-control readout](s0_overnight_assets/link64_20261214/initialized_readout.json)
+
+## Bounded S0 follow-ups
+
+The release follow-up completed **3/12 native tracking checks**; all nine losses began after declared release. An unchanged bulb repeat passed after its pilot failed, so longer dwell has not established a reproducible repair. None of the bulb variants finished at rest.
+
+The nine measured-state hold/turn controls completed **9/9 native checks**, but the commanded turns were only ±30°, below the native 45° failure threshold. Measured signed object-in-palm turns were cube +21.36/−24.65°, hammer +40.19/−13.86°, and screwdriver +36.90/−15.73°. The screwdriver static control drifted +15.90°. Contact was present at every measured row. **These are partial, uneven turn responses, not nine qualified turns or continuous acquisition-to-turn solutions.** They remain excluded from F.
+
+[Diagnostic interpretation and paired controls](s0_overnight_assets/link64_20261214/b02_READOUT.md) · [Release measurements](s0_overnight_assets/link64_20261214/b02_release_readout.json) · [Held-turn measurements](s0_overnight_assets/link64_20261214/b02_held_turn_readout.json)
 
 ## Software checks
 
-| Check | Result | What it establishes |
+| Check | Completed result | What it establishes |
 |---|---|---|
-| Predictor admission | 7 passed | Stale/missing F is explicit; rehearsal is required |
-| Dataset identity and model qualification | 38 passed | Mixed provenance and unqualified promotion are refused |
-| Existing shard compatibility | 5/5 passed | Historical read-only data remains usable |
-| Scripted backend, skills and wire | 74 passed | Contract/counter/recording behavior, separate from native evidence |
+| Model identity, grouped split and qualification + predictor admission | **83 passed: 76 model + 7 predictor** | Cohort/split/admission contracts; no F fit |
+| Scripted backend, skills, wire and public replay evidence | **78 passed** | Counter, recording and interface behavior; separate from native outcomes |
+| Full-window contact evidence | **13 passed + 4 subtests** | Earlier contact loss cannot be hidden by end contact |
+| Pickup status | **10 passed** | Unknown F is not advertised as holdable; existing geometry/arm gates remain |
+| Configured perception and look failure propagation | **26 passed + 17 subtests** | Compatibility routing and failures are checked; frozen historical perception files remain unchanged |
+| Paired wrist/object reference and existing admission regressions | **62 passed + 27 subtests; 14 exact legacy comparisons** | Ratchet/pivot/feed reference construction and saved poses; includes overlapping contact/admission checks, not native capability |
+| Look/world launchers | **2 shell syntax checks passed** | Launcher syntax only |
+
+These are completed CPU/software checks, not extra native trials; they were not rerun to generate this page. The previous report retains its earlier check counts, including the 5/5 historical-shard compatibility check.
 
 ## Current work queue
 
-1. Inspect the fresh S0 acquisition batch and run separate initialized controls where informative.
-2. Qualify scripted contact and grasp/placement skills, and publish actual recordings.
-3. Generalize synchronized wrist/object motion; measure held reorientation and continuous transitions.
-4. Train and calibrate a new F only on fresh, properly split labels; keep it inactive if qualification fails.
-5. Run fresh blind planners through continuous task attempts, starting with the real hammer, and independently verify any success.
+The configured-perception compatibility path, look failure propagation and explicit runtime-release selection are fixed. Frozen r14/r15_link64 perception files and the historical profile contract remain unchanged. An additional overstrict status check caused a failed refresh attempt; its diagnostic is preserved, the check is fixed, and a regression was added. A **t01 zero-tick look/world refresh completed; pass 14 has not begun**. The refreshed head observation has 13 numbered objects and one recorded planner world. The dry planner accepted the rows in 6 calls with no movement. Pickup is UNVALIDATED: reachable, clear candidates still need an actual S0 rehearsal. These setup checks are not a task pass.
 
-**No new F has been trained and no current-checkpoint Daily50 task pass is claimed.** The work remains active.
+A further audit found **planner/physics hand geometry still differs**: physics uses the selected covered hand, while the scene and offline clearance planner compile the bare robot-only rig. The current equivalence check compares against the pre-replacement rig geometry. Conservative containment has not been established. A shared correction is being prepared; counted passes and B04 native collection wait for the resulting runtime identity.
 
-[Machine-readable status and native measurements](s0_overnight.json) · [Accepted implementation plan](s0_harness_plan.html) · [Latest S0 reference videos](s0_latest_tests.html) · [Task board](daily50_trials.html)
+The synchronized wrist/object reference builder is installed and tested. It can express a wrist ratchet, an object-frame pivot and axial feed while retaining existing turn/contact gates. Actual ratchet performance and millimetre-scale feed/engagement remain unvalidated.
+
+1. Align and verify the planner hand geometry, then run a fresh blind t01 pass. Earlier passes remain preserved.
+2. Continue separately labelled scripted slide, press and grasp/placement probes.
+3. Use the measured release-phase losses to choose bounded S0 follow-ups; keep initialized diagnostics separate.
+4. Measure true held reorientation and continuous transitions, then fit/calibrate F only when the grouped cohort is ready.
+5. Attempt continuous tasks with fresh blind planners and independently verify any success.
+
+**No new F fit and no current-checkpoint Daily50 task pass are claimed.**
+
+[Machine-readable status and measurements](s0_overnight.json) · [Accepted implementation plan](s0_harness_plan.html) · [Latest S0 reference videos](s0_latest_tests.html) · [Task board](daily50_trials.html)
