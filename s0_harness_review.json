@@ -1,0 +1,129 @@
+{
+  "updated_at": "2026-12-14T05:04:43.888768+00:00",
+  "state": "architecture_review_complete_proposal_only",
+  "review_page": "s0_harness_review.html",
+  "implementation_changed": false,
+  "experiments_run": 0,
+  "task_judging_code_read": false,
+  "current_checkpoint": "s0/checkpoints/s0_link64_v25/model_39999.pt",
+  "current_checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+  "predictor_training_checkpoint_sha256": "039315c21b8f20b28cb3992a9efb39cf0c2c9958112d55506ce2043dbd693d62",
+  "current_release": "r15_link64",
+  "full_task_validated": false,
+  "recommendation": "Reuse the S0 runtime and evidence tools; make coordinated wrist/object references and measured stage execution the agent interface.",
+  "priorities": [
+    "First make the active planner brief, model compatibility checks and runner admission agree. Unknown capability should request measurement rather than acquire a misleading F value.",
+    "Expose a short observe \u2192 propose/build \u2192 check \u2192 rehearse \u2192 execute \u2192 inspect loop using the existing session. The agent plans stages; S0 keeps running the low-level control. Maintain the wrist/object look-ahead and residual history across stages.",
+    "Generalize the existing dense reference representation to paired wrist/object motion. Include the tool\u2019s engagement point, rotation axis, timing and allowed contact window. A screwdriver needs engagement and axial feed, not just a free-air turn about its center.",
+    "Use a small Link64 probe suite before another broad task campaign: pickup, held rotation, combined wrist/object motion, supported release, then a loaded tool action. Distinguish failures of acquisition, arm tracking, S0 retention, contact work and task intent.",
+    "Use t01 as the first end-to-end vertical slice: acquire the actual hammer, verify hold, turn within the grasp, verify the relative orientation, perform the strike, verify the public nail motion, then release. Retain one continuous scene record and mark each phase. Separate initialized tests are diagnostics, not that solution.",
+    "Promote successful motions to a compact skill record with policy/runtime identity, object and grasp, initial-state range, reference parameters, tested perturbations, outcomes and failure modes. Recalibrate or retrain F only after enough new-policy measurements justify it, with independent holdouts."
+  ],
+  "sources": {
+    "planner": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/S2_TASK.md",
+      "line": 61,
+      "sha256": "64510e3f989fb18f9d62093cd7599de88cd35f14c066144df5223ebc5f253852"
+    },
+    "plan_contract": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md",
+      "line": 38,
+      "sha256": "19a08a2018038cd8d0e74f34b9309e3d43f3ccda3d9b6072f9ed76400d4133e0"
+    },
+    "turn_contract": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md",
+      "line": 267,
+      "sha256": "19a08a2018038cd8d0e74f34b9309e3d43f3ccda3d9b6072f9ed76400d4133e0"
+    },
+    "search": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 2239,
+      "sha256": "64d5c42daae7f613ca5e73315f7f48ffcbe6b738fe1b6d50075477ecfd6c0d77"
+    },
+    "model_card": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/current/MODEL_CARD.md",
+      "line": 1,
+      "sha256": "55ac55d5cb0c73c32bc9b89540e453277f9a1e0bbe26291a960a3fcd7a210c5c"
+    },
+    "model_required": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/steps.py",
+      "line": 571,
+      "sha256": "ad5ac78da1da924d8cbc4ea20c5ca1817a5d2efaea5f6b17ce4ad2a9750f1d72"
+    },
+    "runner": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/run_pass.sh",
+      "line": 109,
+      "sha256": "9928d543bea26699cd15139fda824dfc4270eccfd5c634ee4fb9b008da4c3132"
+    },
+    "rehearsal": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/rehearse_hand.py",
+      "line": 11,
+      "sha256": "7697562c3facec9f5a54eeb01afe3e4289c3d9e902ec80ae435d153da6ab9650"
+    },
+    "spread": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/gt/gt_bench.py",
+      "line": 68,
+      "sha256": "396269d2d9ecaab61d078b3a52d9847fd1ba5022163c6b5cb3cc7399b3dc469d"
+    },
+    "choice": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/steps.py",
+      "line": 1061,
+      "sha256": "ad5ac78da1da924d8cbc4ea20c5ca1817a5d2efaea5f6b17ce4ad2a9750f1d72"
+    },
+    "turn_measure": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py",
+      "line": 446,
+      "sha256": "f651a4a92d49648eea2a0f9f31afd1f027594ef1b5f980dd0a525129b32eb6f0"
+    },
+    "executor": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/harness/prog/s0_exec_bundle.py",
+      "line": 144,
+      "sha256": "130c4855776b8c76bd61a6fe5424f2504d4eb99919b1348f5947a3bdaddb6d41"
+    },
+    "generator_import": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/gen/offline_build.py",
+      "line": 122,
+      "sha256": "c00db3440832443b31201bbc110f047015cfda08556d2a1bdd9e047c7d59ee33"
+    },
+    "feedback": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/feedback.py",
+      "line": 1,
+      "sha256": "671906059f3d17199de39c53497dacc16beb1d46377b9a5d8729c8818de893ab"
+    },
+    "verifier": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/VERIFIER.md",
+      "line": 63,
+      "sha256": "dd7e5408f67a596bd367e609a7ba09e06924118b3e27cfd118e489d2ada98aa2"
+    },
+    "adapter": {
+      "path": "s0/deployment/v25.py",
+      "line": 77,
+      "sha256": "6730843d4996207ee9edee920a55c21bd36dbc1f39e38c073b7209738f0f0931"
+    },
+    "session": {
+      "path": "handson_bridge/skill_server.py",
+      "line": 381,
+      "sha256": "262c73c3f7c636a7d5ace9e61ffa3a1209e646d310ba7f37fca6286e8d026b4f"
+    },
+    "guards": {
+      "path": "handson_bridge/skill_server.py",
+      "line": 1449,
+      "sha256": "262c73c3f7c636a7d5ace9e61ffa3a1209e646d310ba7f37fca6286e8d026b4f"
+    },
+    "contact": {
+      "path": "handson_bridge/s0_physics.py",
+      "line": 306,
+      "sha256": "8b9709bc0fc9f9794de85bb2c7641b3e0744ce1fda5f55e9fe67f1b1927985e7"
+    },
+    "future": {
+      "path": "s0/v25/source/src/wuji_mjlab/supermimic/future.py",
+      "line": 22,
+      "sha256": "0ad64258de64b75f0790ce535b15a4a691687be1ee7b2a15e727c860b0f6ae60"
+    },
+    "old_release_recipe": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/place/LETGO.md",
+      "line": 42,
+      "sha256": "4a292922fe3ad4f0ba34e7b5deb915fe89c1ddf97224a861511799c8d431a5c2"
+    }
+  }
+}
