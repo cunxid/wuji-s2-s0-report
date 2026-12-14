@@ -1,3 +1,15 @@
+# T28 p7: retention failed before the declared turn
+
+T28 can-bin version 3, pass 7 completed as an audited harness-only rehearsal refusal. All five S0 rehearsal copies lost tracking at rows 196–207: two during lift and three during carry, before the declared turn window at rows 332–531. Full tracking and hold through release were each 0/5; the requested 90° turn was delivered in 0/5, with hold at turn end also 0/5. This candidate failed acquisition/carry retention before the turn, so it does not isolate S0 rotation ability from a maintained grasp. Task-scene execution was blocked; counted=false, the judged word is null, and no task-scene video exists. This is not proof that no executable trajectory exists.
+
+The public status reports 12 candidates, a 43.1-second search, 318 seconds for S2 and 41.2 seconds for the runner. These are separately scoped reported intervals, not an added wall-clock total. No p7 rerun is included.
+
+At 2026-12-14 19:42:38.544953 UTC, fresh standard pass 8 was launched with the existing fixed brief and local-only publication. The command uses --max-passes 1 and a 528-second remaining cap under the unchanged shared admission deadline of 19:51:26.598964 UTC; the root’s three-new-number allowance is unchanged. This update includes the dated launch receipt only. P8 has no completed result in this report and is excluded from completed totals.
+
+Completed totals: 77 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 24 current-checkpoint attempts.
+
+[Exact public status, rehearsal detail and next launch](s0_overnight.html#t28-p7-current).
+
 # T28 p6 completed; fresh p7 launched
 
 T28 can-bin version 3, pass 6 completed as an audited harness-only no-bundle attempt. The final sweep had 15 candidates: nine with I=0 and six with C=0; the planner reported 33 candidates across two sweeps (18 earlier plus 15 final). F remained unknown. No S0 rehearsal or task scene ran; counted=false, the judged word is null, and no task-scene video exists. This search result is not proof of physical impossibility or an S0 tracking failure.
