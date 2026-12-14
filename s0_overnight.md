@@ -1,3 +1,43 @@
+## Original press record: transient object contact confirmed
+
+A later read-only projection of the original 151-row no-S0 press record confirms distal-index contact with the target object. Positive normal-constraint samples were recorded at rows 104–122. The peak single normal constraint was 5.460551 N at row 105; at row 112, the maximum was 2.817939 N. The bounded index-versus-table projection contained zero recorded entries.
+
+The earlier terminal force and zero arm-guard stops did not describe this transient object contact. The reported maximum is one normal constraint sample, not net finger force or impulse. Recorded body pairs do not establish exact colliding geometry or uninterrupted contact. Servo-load observability and task/mechanism effect remain unverified, and the press is not qualified. This reuses the original record without new simulation; it is separate from the two-posture model-only FK result and does not change task counts.
+
+[Public contact summary](s0_overnight_assets/link64_20261214/press_recorded_contact/public_summary.json) · [Bounded public contact evidence](s0_overnight_assets/link64_20261214/press_recorded_contact/public_contact_readout.json).
+
+## Fresh hammer observation: six numbers unchanged
+
+One fresh r16_link64_coverplan look with points_stride=32 completed and did not recover a hammer number. All six numbered objects were exactly unchanged. Root inspected the marked image: the hammer is visible but unnumbered. The nearest numbered-object center is 0.606579 m from the historical public hammer mesh middle, outside the 0.040 m association gate.
+
+This was an observation-only, zero-control-tick request; the owner recorded 46.2 seconds for the look. No new ground-truth augmentation, dry source, search, task-pass rerun or subsequent numbered pass was created. The distance uses the existing public mesh middle. The omission's cause and physical infeasibility are not established; generic perception source diagnosis remains pending. Counts stay 72 attempts, 12 task scenes, zero certified current solutions and 19 current-checkpoint attempts.
+
+![Fresh marked head observation; visible hammer unnumbered](s0_overnight_assets/link64_20261214/t05_observation_profile32/head_marked.jpg)
+
+Fresh marked head observation only: six numbered objects are unchanged and the visible hammer has no number. This image is not a policy rollout or physical-task validation.
+
+[Public observation readout](s0_overnight_assets/link64_20261214/t05_observation_profile32/public_readout.json).
+
+## Press model geometry: sampled offset hypothesis not supported
+
+A two-posture, model-only forward-kinematics diagnostic completed for the recorded press posture at row 112. The distal active collision support was 4.8641 mm below the public estimated top for the commanded posture and 3.6831 mm below it for the observed posture; both support vertices were inside the public estimated footprint. The observed support was 0.5956 mm shallower than the legacy fingertip estimate.
+
+This sampled geometry does not support a large vertical fingertip-offset miss for that posture. The public estimated top and footprint are not true contact or force evidence, and this is not a press-skill qualification. The diagnostic compiled one model and made two kinematics calls, with zero physics steps and zero policy calls. The original import failure remains retained and the active runtime is unchanged. No new physical or task success is inferred.
+
+[Public model-only readout](s0_overnight_assets/link64_20261214/press_fk_v2/public_readout.json) · [FK receipt](s0_overnight_assets/link64_20261214/press_fk_v2/fk_receipt.json).
+
+# Hang hammer p6 · NO_PLAN, fresh observation unchanged
+
+Hang-hammer v5 p6 completed the standard runner once with NO_PLAN. S2 reported that the current public look left the visible hammer unnumbered: ctx.thing(0..5) supplied no hammer mesh, so it could not construct the required numbered transport and grasp search. No search, selected bundle, S0 rehearsal or task scene ran.
+
+The public runner audit passed, but the attempt is not counted as a scene execution and has no judged word, solidity measurement or task certificate. A fresh public observation review completed with all six numbered objects exactly unchanged; the visible hammer remains unnumbered. Generic perception source diagnosis is pending. This is a planning refusal about the available numbered observation, not evidence that the physical task is impossible or that S0 failed a rollout. Historical PASS results at p3 and p4 remain retained and do not certify current v5. No task-scene video exists for p6; earlier videos retain their own task and pass labels.
+
+The public structured planner duration, search duration and candidate count are null. They remain unknown; no elapsed runtime or candidate total is inferred from this refusal.
+
+[Standard pass page](search_harness/t05_hang_hammer_p6.html) · [Public readout](s0_overnight_assets/link64_20261214/t05_p6/public_readout.json) · [Original feedback](s0_overnight_assets/link64_20261214/t05_p6/feedback.md).
+
+**72 completed attempts, 12 task scenes, zero certified current solutions; 19 current-checkpoint attempts.**
+
 ## P7 actual recorded S0 motion — reconstructed display — counted FAIL
 
 This reconstructs the actual calendar-cube v5 p7 scene record. All 1,849 video frames decoded at 25 fps and 1280 × 720; the MP4 lasts 73.96 seconds and spans 73.92 seconds between its first and last source timestamps. Every one of the 3,697 recorded rows was pose-checked; the display samples every second row. The run remains counted FAIL, with later hold loss, a placement miss and holding-finger penetration.
