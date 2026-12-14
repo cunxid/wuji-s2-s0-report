@@ -1,0 +1,36 @@
+test_actual_effects_exception_print_is_gated (__main__.FeedbackTests.test_actual_effects_exception_print_is_gated) ... ok
+test_actual_start_and_resume_refuse_changed_selection_before_write (__main__.FeedbackTests.test_actual_start_and_resume_refuse_changed_selection_before_write) ... ERROR
+test_actual_writer_return_gates_all_text (__main__.FeedbackTests.test_actual_writer_return_gates_all_text) ... ok
+test_clean_bytes_and_whole_text_withholding (__main__.FeedbackTests.test_clean_bytes_and_whole_text_withholding) ... ok
+test_clean_view_and_historical_bytes_unchanged (__main__.FeedbackTests.test_clean_view_and_historical_bytes_unchanged) ... ok
+test_executed_launcher_fragment_refuses_before_planner (__main__.FeedbackTests.test_executed_launcher_fragment_refuses_before_planner) ... ok
+test_flagged_history_is_never_forwarded (__main__.FeedbackTests.test_flagged_history_is_never_forwarded) ... ok
+test_main_standard_print_write_and_copy_are_gated (__main__.FeedbackTests.test_main_standard_print_write_and_copy_are_gated) ... ok
+test_old_or_unknown_source_version_withheld (__main__.FeedbackTests.test_old_or_unknown_source_version_withheld) ... ok
+test_pass_selection_guard_calls_feedback_before_execution (__main__.FeedbackTests.test_pass_selection_guard_calls_feedback_before_execution) ... ok
+test_reject_self_or_foreign_handoff_and_invalid_tokens (__main__.FeedbackTests.test_reject_self_or_foreign_handoff_and_invalid_tokens) ... ok
+test_reject_started_pass_and_view_inside_history (__main__.FeedbackTests.test_reject_started_pass_and_view_inside_history) ... ok
+test_scratch_print_and_write_are_gated (__main__.FeedbackTests.test_scratch_print_and_write_are_gated) ... ok
+test_selection_is_opt_in_and_fixed_for_pass (__main__.FeedbackTests.test_selection_is_opt_in_and_fixed_for_pass) ... ok
+test_show_cli_infers_sealed_version_but_rejects_mismatch_and_drift (__main__.FeedbackTests.test_show_cli_infers_sealed_version_but_rejects_mismatch_and_drift) ... ok
+test_source_handoff_view_and_ledger_tamper_refused (__main__.FeedbackTests.test_source_handoff_view_and_ledger_tamper_refused) ... ok
+test_standard_double_registration_preserves_same_version_only (__main__.FeedbackTests.test_standard_double_registration_preserves_same_version_only) ... ok
+test_standard_launcher_checks_explicit_view_after_registration (__main__.FeedbackTests.test_standard_launcher_checks_explicit_view_after_registration) ... ok
+test_supplement_preserves_whole_withholding_notice (__main__.FeedbackTests.test_supplement_preserves_whole_withholding_notice) ... ok
+test_target_version_and_task_mismatch_refused (__main__.FeedbackTests.test_target_version_and_task_mismatch_refused) ... ok
+
+======================================================================
+ERROR: test_actual_start_and_resume_refuse_changed_selection_before_write (__main__.FeedbackTests.test_actual_start_and_resume_refuse_changed_selection_before_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/tests/test_public_feedback.py", line 293, in test_actual_start_and_resume_refuse_changed_selection_before_write
+    start(self.task, self.label, options)
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/steps.py", line 224, in step_start
+    runtime_identity = L.pass_runtime_identity(K)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'pass_runtime_identity'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.469s
+
+FAILED (errors=1)

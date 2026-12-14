@@ -1,3 +1,17 @@
+# T28 p6 completed; fresh p7 launched
+
+T28 can-bin version 3, pass 6 completed as an audited harness-only no-bundle attempt. The final sweep had 15 candidates: nine with I=0 and six with C=0; the planner reported 33 candidates across two sweeps (18 earlier plus 15 final). F remained unknown. No S0 rehearsal or task scene ran; counted=false, the judged word is null, and no task-scene video exists. This search result is not proof of physical impossibility or an S0 tracking failure.
+
+A separate harness handoff defect required an operator-supplied feedback version that the fixed launcher did not supply. The public-feedback CLI repair now infers the sealed version when omitted. Its focused test passed nine scenarios. The first full suite passed 19/20, with an extracted step_start fixture missing L.pass_runtime_identity; that failure and its raw log are retained. After the fixture amendment, the full suite passed 20/20 and installation was finalized. P6 was not rerun, the frozen release was unchanged, and the shared deadline was not reset. This defect is not established as the cause of the no-bundle result.
+
+At 2026-12-14 19:34:44.390 UTC, fresh standard pass 7 was launched with the existing fixed brief and local-only publication. The command uses --max-passes 1, a 1,002-second remaining cap and the original shared admission deadline; the root’s three-new-number allowance is unchanged. The coordinator confirmed planning had started. Only this dated launch receipt is included; no final p7 result is included or added to completed totals.
+
+The no-S0 press-stay pure source check passed. Its public receipt records native_executed=false and active_profile_changed=false. No native press-stay run or press qualification is added.
+
+Completed totals: 76 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 23 current-checkpoint attempts.
+
+[Exact public results, retained failure and launch receipts](s0_overnight.html#t28-p6-current).
+
 # T28 public source and dated pass launch
 
 At 2026-12-14 19:26:26 UTC, the standard launcher started t28_can_bin version 3, pass 6, using the fresh public source and the existing fixed brief. The coordinator reported this pass RUNNING for this update. The launcher uses the exact --max-passes 1 setting within a shared 1,500-second loop admission budget and the root’s three-new-number allowance, with local-only report publication. This page includes the launch and loop-start receipts only; no final pass result, task-scene result or task video is included.
