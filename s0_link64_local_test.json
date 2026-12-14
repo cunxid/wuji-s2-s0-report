@@ -1,0 +1,257 @@
+{
+  "completed_utc": "2026-12-14T04:06:13.269858+00:00",
+  "state": "local_validation_passed_harness_migration_pending",
+  "checkpoint": "s0/checkpoints/s0_link64_v25/model_39999.pt",
+  "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "mujoco": "3.8.0",
+    "mujoco-warp": "3.8.0.2",
+    "mjlab": "1.4.0",
+    "numpy": "2.4.4",
+    "rsl-rl-lib": "5.0.1+wuji1"
+  },
+  "clip_uid": "local_mocap/capture_20261009_notable/cube40L250C_local_mocap/cube40L250C__20261009T101028Z__f0-3241",
+  "robot": "WH120 right hand with the released soft-cover geometry",
+  "control_dt_seconds": 0.02,
+  "offline": [
+    {
+      "profile": "s0_link64_v25_m39999__full",
+      "iteration": 39999,
+      "raw_action_max_abs_error": {
+        "batch": 1.33514404296875e-05,
+        "single": 0.0
+      },
+      "atol": {
+        "single": 1e-05,
+        "batch": 5e-05
+      },
+      "passed": true
+    },
+    {
+      "profile": "s0_link64_v25_m39999__object",
+      "iteration": 39999,
+      "raw_action_max_abs_error": {
+        "batch": 1.1444091796875e-05,
+        "single": 0.0
+      },
+      "atol": {
+        "single": 1e-05,
+        "batch": 5e-05
+      },
+      "passed": true
+    }
+  ],
+  "cpu_rollout_audit": [
+    {
+      "profile": "s0_link64_v25_m39999__full",
+      "checks": {
+        "golden": {
+          "ticks": 110,
+          "reset_tick_indices": [
+            0,
+            100
+          ],
+          "done_count": 0,
+          "finite": true,
+          "mode_mask_and_last_action": "passed"
+        },
+        "fresh": {
+          "ticks": 110,
+          "reset_tick_indices": [
+            0,
+            100
+          ],
+          "done_count": 0,
+          "finite": true,
+          "mode_mask_and_last_action": "passed"
+        }
+      },
+      "fresh_vs_golden_max_abs_error": {
+        "obs__policy": 0.0,
+        "obs__object_representation": 0.0,
+        "raw_action": 0.0,
+        "residual_state_after": 0.0,
+        "command_after_bias": 0.0,
+        "qpos": 0.0
+      },
+      "comparison_atol": 1e-05,
+      "passed": true,
+      "scope": "One reference clip, 100 ticks plus reset and 10 ticks; not task success evaluation."
+    },
+    {
+      "profile": "s0_link64_v25_m39999__object",
+      "checks": {
+        "golden": {
+          "ticks": 110,
+          "reset_tick_indices": [
+            0,
+            100
+          ],
+          "done_count": 0,
+          "finite": true,
+          "mode_mask_and_last_action": "passed"
+        },
+        "fresh": {
+          "ticks": 110,
+          "reset_tick_indices": [
+            0,
+            100
+          ],
+          "done_count": 0,
+          "finite": true,
+          "mode_mask_and_last_action": "passed"
+        }
+      },
+      "fresh_vs_golden_max_abs_error": {
+        "obs__policy": 0.0,
+        "obs__object_representation": 0.0,
+        "raw_action": 0.0,
+        "residual_state_after": 0.0,
+        "command_after_bias": 0.0,
+        "qpos": 0.0
+      },
+      "comparison_atol": 1e-05,
+      "passed": true,
+      "scope": "One reference clip, 100 ticks plus reset and 10 ticks; not task success evaluation."
+    }
+  ],
+  "gpu_full_clip": [
+    {
+      "mode": "full",
+      "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS",
+      "source_commit": "b2b36032599848697fd06c114a17ef9f4ffe9f75",
+      "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+      "backend": "cuda:0",
+      "soft_cover": true,
+      "wall_seconds": 29.337757047032937,
+      "peak_torch_allocated_bytes": 166737920,
+      "finished_utc": "2026-12-14T04:05:17.250223+00:00",
+      "evaluation": {
+        "train_iteration": 39999,
+        "summary": {
+          "success_rate": 1.0,
+          "success_count": 1,
+          "failure_count": 0
+        },
+        "success": {
+          "hand_mpjpe_palm_mm": 2.8601863384246826,
+          "fingertip_mpjpe_palm_mm": 6.603010654449463,
+          "joint_pos_error_rad": 0.10319764912128448,
+          "object_position_error_mm": 7.433017730712891,
+          "object_orientation_error_deg": 4.808294296264648,
+          "action_rate_sq": 0.12020443379878998,
+          "action_acc_sq": 0.11522706598043442,
+          "joint_vel_rms_rad_s": 0.5199894309043884,
+          "joint_acc_rms_rad_s2": 27.391942977905273,
+          "joint_travel_rad_s": 0.39829111099243164,
+          "ref_joint_travel_rad_s": 0.18064185976982117,
+          "joint_vel_reversals_hz": 6.681694984436035,
+          "ref_joint_vel_reversals_hz": 1.9127591848373413
+        },
+        "failure": {
+          "hand_mpjpe_palm_mm": null,
+          "fingertip_mpjpe_palm_mm": null,
+          "joint_pos_error_rad": null,
+          "object_position_error_mm": null,
+          "object_orientation_error_deg": null,
+          "action_rate_sq": null,
+          "action_acc_sq": null,
+          "joint_vel_rms_rad_s": null,
+          "joint_acc_rms_rad_s2": null,
+          "joint_travel_rad_s": null,
+          "ref_joint_travel_rad_s": null,
+          "joint_vel_reversals_hz": null,
+          "ref_joint_vel_reversals_hz": null
+        }
+      }
+    },
+    {
+      "mode": "object",
+      "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+      "source_commit": "b2b36032599848697fd06c114a17ef9f4ffe9f75",
+      "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+      "backend": "cuda:0",
+      "soft_cover": true,
+      "wall_seconds": 25.15758380293846,
+      "peak_torch_allocated_bytes": 169851392,
+      "finished_utc": "2026-12-14T04:05:42.431146+00:00",
+      "evaluation": {
+        "train_iteration": 39999,
+        "summary": {
+          "success_rate": 1.0,
+          "success_count": 1,
+          "failure_count": 0
+        },
+        "success": {
+          "hand_mpjpe_palm_mm": 3.371004819869995,
+          "fingertip_mpjpe_palm_mm": 7.757620334625244,
+          "joint_pos_error_rad": 0.13531258702278137,
+          "object_position_error_mm": 7.893867492675781,
+          "object_orientation_error_deg": 5.339938163757324,
+          "action_rate_sq": 0.13474850356578827,
+          "action_acc_sq": 0.1264067441225052,
+          "joint_vel_rms_rad_s": 0.5580419301986694,
+          "joint_acc_rms_rad_s2": 28.086078643798828,
+          "joint_travel_rad_s": 0.42541220784187317,
+          "ref_joint_travel_rad_s": 0.18064185976982117,
+          "joint_vel_reversals_hz": 6.7921552658081055,
+          "ref_joint_vel_reversals_hz": 1.9127591848373413
+        },
+        "failure": {
+          "hand_mpjpe_palm_mm": null,
+          "fingertip_mpjpe_palm_mm": null,
+          "joint_pos_error_rad": null,
+          "object_position_error_mm": null,
+          "object_orientation_error_deg": null,
+          "action_rate_sq": null,
+          "action_acc_sq": null,
+          "joint_vel_rms_rad_s": null,
+          "joint_acc_rms_rad_s2": null,
+          "joint_travel_rad_s": null,
+          "ref_joint_travel_rad_s": null,
+          "joint_vel_reversals_hz": null,
+          "ref_joint_vel_reversals_hz": null
+        }
+      }
+    }
+  ],
+  "evaluation_protocol": {
+    "position_threshold_mm": 50.0,
+    "rotation_threshold_deg": 45.0,
+    "success_rule": "complete_reference_without_failure",
+    "implementation": "Matching release TrackingMetricAccumulator and evaluate(), unchanged"
+  },
+  "inputs": [
+    {
+      "path": "s0/checkpoints/s0_link64_v25/model_39999.pt",
+      "sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e"
+    },
+    {
+      "path": "s0/configs/v25-cube40L250C-oneclip.recipe.json",
+      "sha256": "e70ec909e4c2cee7295580725eee2aae2a25837324cc7079d58e9e4118b37e9b"
+    },
+    {
+      "path": "s0/data/forge_releases/v25/local_mocap/trajectories/capture_20261009_notable/cube40L250C_local_mocap/cube40L250C__20261009T101028Z__f0-3241.npz",
+      "sha256": "5099c54e2b8280a8b97e9d161cba18b1af77aac52945e994c2786f845fa2badb"
+    },
+    {
+      "path": "s0/data/forge_releases/v25/local_mocap/assets/cube40L250C_local_mocap/mesh.stl",
+      "sha256": "1169d6f8f34c514c3fe00653bbf4d2ce1f26a111e90ab56fd0219230c80fa324"
+    }
+  ],
+  "nonfatal_warnings": [
+    "Offline policy import emitted an automatic task-registration circular-import warning; strict inference passed and both native task imports succeeded.",
+    "The unchanged release recorder emitted a NumPy __array__ copy-keyword deprecation warning."
+  ],
+  "current_daily50_harness_migrated": false,
+  "daily50_or_t01_pass_claimed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "One available published reference clip, one full-clip run per mode; not a broad success-rate study.",
+    "The current daily50 execution path still targets the retired November runtime; this validation used the matching release in an isolated export."
+  ],
+  "runtime_source_commit": "b2b36032599848697fd06c114a17ef9f4ffe9f75",
+  "runtime_export_sha256": "d5aad27f1a9a880300ccc379caeb13c0ae9d56facf677e40421c4f333182bed6",
+  "runtime_branch": "origin/feat/mixed-s0"
+}

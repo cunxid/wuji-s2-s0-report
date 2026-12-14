@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-14T03:57:14.340290+00:00",
-  "state": "checkpoint_replaced_runtime_pending",
+  "updated_utc": "2026-12-14T04:06:48.384477+00:00",
+  "state": "local_validation_passed_harness_migration_pending",
   "target_checkpoint": "checkpoints/s0_link64_v25/model_39999.pt",
   "target_published_utc": "2026-12-03T06:48:33Z",
   "target_revision": "21297969ca7b741bff20d91bf8ba4d816fdab4ae",
@@ -10,19 +10,19 @@
   "cleanup_regular_files": 31,
   "cleanup_symlinks": 1,
   "cleanup_regular_bytes": 4074007627,
-  "reason": "Checkpoint replacement and old-weight cleanup completed. Existing harness code still targets the retired November actor and observation layout.",
-  "next_step": "Integrate matching Link64 observation/network code, validate strict checkpoint loading, then run a separately identified S0 rollout.",
+  "reason": "Strict loading, golden-observation replay, both 110-step CPU physics/reset checks, and one full GPU reference clip per mode passed in the matching released environment.",
+  "next_step": "Integrate the tested release observation/network and soft-cover hand model into the daily50 execution path before testing a daily50 task.",
   "current_local_checkpoint": "checkpoints/s0_link64_v25/model_39999.pt",
   "current_harness_changed": false,
-  "new_controller_compatibility_verified": false,
+  "new_controller_compatibility_verified": true,
   "sha256_verified": true,
   "size_verified": true,
   "cleanup_verified": true,
   "previous_local_checkpoint": "checkpoints/auto3_cfpm_mixed_v25/model_39999.pt",
   "remaining_s0_policy_files": 1,
   "remaining_archived_training_weights": 0,
-  "new_controller_inference_tested": false,
-  "new_controller_rollout_tested": false,
+  "new_controller_inference_tested": true,
+  "new_controller_rollout_tested": true,
   "compatibility_evidence": {
     "new_actor_surface_config": [
       64,
@@ -44,11 +44,18 @@
     "CPU weights_only=True checkpoint inspection",
     "Every cleanup target identity verified before deletion",
     "All 32 old paths absent",
-    "Latest-only downloader rerun verified the single remaining checkpoint"
+    "Latest-only downloader rerun verified the single remaining checkpoint",
+    "Strict actor loading and recorded-observation replay passed in both modes",
+    "Both 110-step CPU physics/reset traces exactly match published golden outputs",
+    "Full GPU reference clip completed successfully in Full and Object-only modes"
   ],
   "git_history_rewritten": false,
   "remote_hf_files_deleted": false,
   "unrelated_model_weights_preserved": true,
   "benchmark_data_preserved": true,
-  "local_receipt": "s0/provenance/checkpoint-replacement-20261214.json"
+  "local_receipt": "s0/provenance/checkpoint-replacement-20261214.json",
+  "compatibility_scope": "Matching December 3 release runtime in an isolated export; current daily50 harness is not migrated.",
+  "current_daily50_harness_migrated": false,
+  "local_validation_report": "s0_link64_local_test.json",
+  "local_validation_source_commit": "b2b36032599848697fd06c114a17ef9f4ffe9f75"
 }
