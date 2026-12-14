@@ -1,0 +1,112 @@
+{
+  "record": "/tmp/l64-ps1-20261214/native_press_stay_attempt01/record.npz",
+  "record_sha256": "16445b10aa8216e4b93637d4f3cbabf3a7854023a2e6ad5d2566f069cf8c9d65",
+  "qualification": "/tmp/l64-ps1-20261214/native_press_stay_attempt01/qualification.json",
+  "qualification_sha256": "be0affff57bb2691a82f2426fca07cbc6f72d0205d77147b13cd3abf72bd45f5",
+  "qualifier_driver_sha256": "b226d92e1e6b165e2850d69a8cf5f5b9940f990dfa981ae476732515cce245a5",
+  "qualifier_profile_sha256": "cbba3e28c9071e8db471fba484c5e7ef1f2adc94700089ff99a9cf40f9ed8829",
+  "script_sha256": "a04dd57ff3f9b89c52b88b6f707649b41dec775dfb3143b1c861934ca4c4da82",
+  "exact_array_allowlist": [
+    "body_names",
+    "time",
+    "c_tick",
+    "c_body1",
+    "c_body2",
+    "c_substeps",
+    "c_force_max",
+    "c_force_mean",
+    "c_dist_min"
+  ],
+  "record_rows": 139,
+  "completed_record_rows_half_open": [
+    114,
+    139
+  ],
+  "body_mapping": {
+    "right_finger2_link1": 20,
+    "right_finger2_link2": 21,
+    "right_finger2_link3": 22,
+    "right_finger2_link4": 23,
+    "object": 71,
+    "table": 70
+  },
+  "array_contracts": {
+    "body_names": {
+      "shape": [
+        72
+      ],
+      "dtype": "<U25"
+    },
+    "time": {
+      "shape": [
+        139
+      ],
+      "dtype": "float64"
+    },
+    "c_tick": {
+      "shape": [
+        585
+      ],
+      "dtype": "int32"
+    },
+    "c_body1": {
+      "shape": [
+        585
+      ],
+      "dtype": "int32"
+    },
+    "c_body2": {
+      "shape": [
+        585
+      ],
+      "dtype": "int32"
+    },
+    "c_substeps": {
+      "shape": [
+        585
+      ],
+      "dtype": "int16"
+    },
+    "c_force_max": {
+      "shape": [
+        585
+      ],
+      "dtype": "float32"
+    },
+    "c_force_mean": {
+      "shape": [
+        585
+      ],
+      "dtype": "float32"
+    },
+    "c_dist_min": {
+      "shape": [
+        585
+      ],
+      "dtype": "float32"
+    }
+  },
+  "checks": {
+    "opaque_record_and_public_qualification_hashes_match": true,
+    "public_dwell_mapping_revalidated": true,
+    "unique_requested_body_names": true,
+    "time_and_contact_values_finite": true,
+    "time_spacing_0_02_s": true,
+    "contact_tick_and_body_ids_in_range": true,
+    "contact_counts_positive": true,
+    "all_25_dwell_rows_included": true
+  },
+  "semantics": [
+    "c_tick is the zero-based completed control tick, indexing time.",
+    "Only contacts with efc_address >= 0 and at least one recorder-eligible body were retained.",
+    "Each record aggregates an ordered body pair; selection here is symmetric without coalescing records.",
+    "c_substeps counts contact-constraint samples across physics substeps, not unique substeps.",
+    "Force max and mean use contact-frame normal force; mean is per constraint sample.",
+    "Distance is minimum signed separation across samples; its sample need not match peak force.",
+    "No geom IDs/names, exact intra-tick timing, force vector, net force, or impulse are recoverable.",
+    "A consecutive row run does not establish uninterrupted substep contact.",
+    "These simulator diagnostics do not establish robot-servo load observability or press verification."
+  ],
+  "output": "/tmp/l64-ps1-20261214/contact_projection01/public_contact_readout.json",
+  "output_sha256": "d01f7a57deb9c10473bcb4ef8b6ea6ebbd1c8627828c30f79c2a673f56671618"
+}

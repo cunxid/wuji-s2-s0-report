@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T19:44:01.885306+00:00",
+  "updated_utc": "2026-12-14T19:51:05.426179+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -1599,16 +1599,23 @@
     "blind_task_work": {
       "task": "t28_can_bin",
       "task_version": 3,
-      "completed_pass": 7,
-      "next_pass": 8,
-      "next_state": "launched_pending_completed_result",
+      "completed_pass": 8,
+      "loop_state": "closed",
+      "admitted_passes": [
+        6,
+        7,
+        8
+      ],
+      "next_pass": null,
+      "pass9_launched": false,
+      "shared_deadline_reset": false,
       "counted_judged_word": null,
       "qualified_task_success": false,
-      "completed_result": "T28 can-bin version 3, pass 7 completed as an audited harness-only rehearsal refusal. All five S0 rehearsal copies lost tracking at rows 196\u2013207: two during lift and three during carry, before the declared turn window at rows 332\u2013531. Full tracking and hold through release were each 0/5; the requested 90\u00b0 turn was delivered in 0/5, with hold at turn end also 0/5. This candidate failed acquisition/carry retention before the turn, so it does not isolate S0 rotation ability from a maintained grasp. Task-scene execution was blocked; counted=false, the judged word is null, and no task-scene video exists. This is not proof that no executable trajectory exists.",
-      "readout": "s0_overnight_assets/link64_20261214/t28_p7/public_readout.json",
-      "details": "search_harness/t28_can_bin_p7.html"
+      "completed_result": "T28 can-bin version 3, pass 8 completed once as an audited harness-only no-bundle refusal. The public refusal reports 12 candidates: seven with I=0 and five with C=0. No S0 rehearsal or task scene ran; counted=false and the judged word is null. This search result does not establish physical impossibility or an S0 tracking failure.",
+      "readout": "s0_overnight_assets/link64_20261214/t28_p8/public_readout.json",
+      "details": "search_harness/t28_can_bin_p8.html"
     },
-    "completed_current_checkpoint_task_attempts": 24,
+    "completed_current_checkpoint_task_attempts": 25,
     "t21_preflight": {
       "status": "SHUT",
       "task_version": 5,
@@ -3347,12 +3354,14 @@
     },
     "harness_plan_02": {
       "version": "0.2",
-      "source": "s0_harness_plan_current.md",
+      "source": "s0_harness_plan_draft_0.2.md",
       "source_sha256": "89442e699152a94ecafd4b589670a8c86b5eebe022393b626181f3f0d9bca1e5",
       "archived_initial_version": "0.1",
       "archived_page": "s0_harness_plan.html",
       "planned_work_is_not_qualification": true,
-      "summary": "Current plan draft 0.2 is now available as an exact source copy. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence."
+      "summary": "Current plan draft 0.2 is now available as an exact source copy. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence.",
+      "status": "archived",
+      "original_published_path": "s0_harness_plan_current.md"
     },
     "software_candidates_pending": {
       "depth_recovery_initial_tests_passed": 3,
@@ -3773,6 +3782,18 @@
         "completed_result": "T28 can-bin version 3, pass 6 completed as an audited harness-only no-bundle attempt. The final sweep had 15 candidates: nine with I=0 and six with C=0; the planner reported 33 candidates across two sweeps (18 earlier plus 15 final). F remained unknown. No S0 rehearsal or task scene ran; counted=false, the judged word is null, and no task-scene video exists. This search result is not proof of physical impossibility or an S0 tracking failure.",
         "readout": "s0_overnight_assets/link64_20261214/t28_p6/public_readout.json",
         "details": "search_harness/t28_can_bin_p6.html"
+      },
+      {
+        "task": "t28_can_bin",
+        "task_version": 3,
+        "completed_pass": 7,
+        "next_pass": 8,
+        "next_state": "launched_pending_completed_result",
+        "counted_judged_word": null,
+        "qualified_task_success": false,
+        "completed_result": "T28 can-bin version 3, pass 7 completed as an audited harness-only rehearsal refusal. All five S0 rehearsal copies lost tracking at rows 196\u2013207: two during lift and three during carry, before the declared turn window at rows 332\u2013531. Full tracking and hold through release were each 0/5; the requested 90\u00b0 turn was delivered in 0/5, with hold at turn end also 0/5. This candidate failed acquisition/carry retention before the turn, so it does not isolate S0 rotation ability from a maintained grasp. Task-scene execution was blocked; counted=false, the judged word is null, and no task-scene video exists. This is not proof that no executable trajectory exists.",
+        "readout": "s0_overnight_assets/link64_20261214/t28_p7/public_readout.json",
+        "details": "search_harness/t28_can_bin_p7.html"
       }
     ],
     "public_feedback_show_version_repair": {
@@ -3878,6 +3899,116 @@
       "added_to_completed_totals": false,
       "summary": "At 2026-12-14 19:42:38.544953 UTC, fresh standard pass 8 was launched with the existing fixed brief and local-only publication. The command uses --max-passes 1 and a 528-second remaining cap under the unchanged shared admission deadline of 19:51:26.598964 UTC; the root\u2019s three-new-number allowance is unchanged. This update includes the dated launch receipt only. P8 has no completed result in this report and is excluded from completed totals.",
       "launch_receipt": "s0_overnight_assets/link64_20261214/t28_current_launch_p8/run_command.json"
+    },
+    "t28_p8": {
+      "task": "t28_can_bin",
+      "task_version": 3,
+      "pass": 8,
+      "state": "audited_no_bundle",
+      "counted": false,
+      "judged_word": null,
+      "audit_ok": true,
+      "certified": false,
+      "harness_only": true,
+      "candidates_reported_in_refusal": 12,
+      "I_zero": 7,
+      "C_zero": 5,
+      "structured_candidate_count": null,
+      "bench_copies": 0,
+      "scene_sessions": 0,
+      "search_seconds": null,
+      "s2_seconds": null,
+      "runner_seconds": 2.7,
+      "F": null,
+      "task_scene_video": null,
+      "public_result": "no bundle: S2's search found no executable candidate among 12 (I = 0 for 7, C = 0 for 5)",
+      "summary": "T28 can-bin version 3, pass 8 completed once as an audited harness-only no-bundle refusal. The public refusal reports 12 candidates: seven with I=0 and five with C=0. No S0 rehearsal or task scene ran; counted=false and the judged word is null. This search result does not establish physical impossibility or an S0 tracking failure.",
+      "clock_scope": "The public structured candidate-count, search-duration and S2-duration fields remain null. The 12-candidate total comes from the public refusal text. The runner reports 2.7 seconds; it is not treated as total elapsed work.",
+      "page": "search_harness/t28_can_bin_p8.html",
+      "readout": "s0_overnight_assets/link64_20261214/t28_p8/public_readout.json",
+      "physical_infeasibility_established": false,
+      "s0_tracking_failure_established": false,
+      "rerun_included": false
+    },
+    "t28_v3_loop_closed": {
+      "state": "closed",
+      "receipt": "s0_overnight_assets/link64_20261214/t28_current_runtime_loop/loop_closed.json",
+      "passes": [
+        6,
+        7,
+        8
+      ],
+      "closed_utc": "2026-12-14T19:48:44.874794+00:00",
+      "shared_admission_deadline_unix": 1797277886.598964,
+      "deadline_reset": false,
+      "next_attempt_launched": false,
+      "summary": "The three admitted new numbers, passes 6\u20138, are closed after one standard run each. The loop-closure receipt is dated 2026-12-14 19:48:44.874794 UTC and retains the original 19:51:26.598964 UTC admission deadline. No pass 9 or budget reset is included. P6 and p8 found no bundle; p7 lost acquisition/carry retention before its turn window. No current-version task was certified."
+    },
+    "scripted_press_stay_native": {
+      "state": "backend_qualified_sampled_dwell_contact_observed",
+      "ticks": 139,
+      "policy_drove_ticks": 0,
+      "all_s0_counters_zero": true,
+      "verified": null,
+      "verified_skills": [],
+      "active_profile_changed": false,
+      "mapped_rows_half_open": [
+        114,
+        139
+      ],
+      "dwell_samples": 25,
+      "positive_index_target_samples": 25,
+      "index_table_entries": 0,
+      "peak_single_constraint_normal_force_n": 2.62253737449646,
+      "target_shift_mm": 0.4706538005117756,
+      "target_changed": false,
+      "terminal_fingertip_force_n": 0.5929052150461693,
+      "mechanism_effect_qualified": false,
+      "continuous_substep_contact_established": false,
+      "net_force_or_impulse_established": false,
+      "servo_load_observability_established": false,
+      "press_qualified": false,
+      "carry_qualified": false,
+      "summary": "The separate no-S0 press-stay diagnostic completed 139 recorded ticks on the qualified unbound backend. Policy-driven ticks and all initial/final S0 counters were zero. A separately reviewed public projection maps the completed dwell to rows [114,139): all 25 samples have distal-index/object positive normal-constraint contact, with no index/table entry in that window. The peak single normal constraint was 2.622537 N. The native observation reports target shift 0.470654 mm, target_changed=false and terminal fingertip force 0.592905 N.",
+      "limits": "The 25 completed 20 ms dwell ticks represent a 0.5-second action; their sample timestamps span 0.48 seconds. Per-row contact does not prove uninterrupted substep contact, net force or impulse, robot-servo load observability, mechanism effect, grasp retention or carry. The skill remains verified=null, verified_skills is empty, and no profile or skill was activated. Backend qualification and sampled contact are separate from physical press qualification.",
+      "readout": "s0_overnight_assets/link64_20261214/scripted_press_stay_native/public_readout.json",
+      "contact_readout": "s0_overnight_assets/link64_20261214/scripted_press_stay_contact/public_readout.json",
+      "public_projection": "s0_overnight_assets/link64_20261214/scripted_press_stay_contact/public_contact_readout.json",
+      "projection_receipt": "s0_overnight_assets/link64_20261214/scripted_press_stay_contact/projection_receipt.json",
+      "pure_projector_check": "s0_overnight_assets/link64_20261214/scripted_press_stay_contact_source/public_readout.json"
+    },
+    "historical_harness_plan_records": [
+      {
+        "version": "0.2",
+        "source": "s0_harness_plan_current.md",
+        "source_sha256": "89442e699152a94ecafd4b589670a8c86b5eebe022393b626181f3f0d9bca1e5",
+        "archived_initial_version": "0.1",
+        "archived_page": "s0_harness_plan.html",
+        "planned_work_is_not_qualification": true,
+        "summary": "Current plan draft 0.2 is now available as an exact source copy. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence."
+      }
+    ],
+    "harness_plan_03": {
+      "version": "0.3",
+      "state": "installed_documentation_snapshot",
+      "installed_utc": "2026-12-14T19:48:44.924483+00:00",
+      "display": "s0_harness_plan_current.md",
+      "exact_source": "s0_overnight_assets/link64_20261214/harness_plan_03/S0_AGENT_HARNESS_PLAN.source.txt",
+      "source_sha256": "9751846cda18d9b83869f3055b0254390f7abf70c1bd9bf9fa3567e7cf9b5a3b",
+      "archive_02": "s0_harness_plan_draft_0.2.md",
+      "archive_02_sha256": "89442e699152a94ecafd4b589670a8c86b5eebe022393b626181f3f0d9bca1e5",
+      "archive_01": "s0_harness_plan.html",
+      "installation_receipt": "s0_overnight_assets/link64_20261214/harness_plan_03/installation_receipt.json",
+      "pending_native_text_is_pre_run_snapshot": true,
+      "planned_work_is_not_qualification": true,
+      "summary": "Draft 0.3 was installed as documentation immediately before the press-stay run. It records the completed observation repair, m9 rejection with F still unknown, bounded task breadth and measured no-S0 development. Its pending-native press text is a dated pre-run snapshot, superseded for current evidence by the completed result above. Draft 0.2 is archived byte-for-byte; embedded and published draft 0.1 history remains retained."
+    },
+    "retention_engineering_source_scope": {
+      "classification": "judged-side class-declaration snippets exposed during engineering search",
+      "reviewer_blindness_claimed": false,
+      "task_planner_or_verifier": false,
+      "summary": "Engineering source-scope disclosure: a separate reviewer\u2019s overbroad source search exposed judged-side class-declaration snippets. The public scope note reports no further file reads or use of benchmark logic and no raw record-array reads. No blindness claim is made for that reviewer; the reviewer was isolated from fresh task planners and verifiers, and subsequent work was restricted to exact shared-source and public-receipt paths. This disclosure is not a task hint or task certificate.",
+      "source": "s0_overnight_assets/link64_20261214/retention_source_review_scope_detail.json"
     }
   },
   "current_release_checks": [

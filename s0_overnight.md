@@ -1,3 +1,23 @@
+# T28 p8 complete: three-pass loop closed
+
+T28 can-bin version 3, pass 8 completed once as an audited harness-only no-bundle refusal. The public refusal reports 12 candidates: seven with I=0 and five with C=0. No S0 rehearsal or task scene ran; counted=false and the judged word is null. This search result does not establish physical impossibility or an S0 tracking failure.
+
+The public structured candidate-count, search-duration and S2-duration fields remain null. The 12-candidate total comes from the public refusal text. The runner reports 2.7 seconds; it is not treated as total elapsed work.
+
+The three admitted new numbers, passes 6–8, are closed after one standard run each. The loop-closure receipt is dated 2026-12-14 19:48:44.874794 UTC and retains the original 19:51:26.598964 UTC admission deadline. No pass 9 or budget reset is included. P6 and p8 found no bundle; p7 lost acquisition/carry retention before its turn window. No current-version task was certified.
+
+Completed totals: 78 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 25 current-checkpoint attempts.
+
+The separate no-S0 press-stay diagnostic completed 139 recorded ticks on the qualified unbound backend. Policy-driven ticks and all initial/final S0 counters were zero. A separately reviewed public projection maps the completed dwell to rows [114,139): all 25 samples have distal-index/object positive normal-constraint contact, with no index/table entry in that window. The peak single normal constraint was 2.622537 N. The native observation reports target shift 0.470654 mm, target_changed=false and terminal fingertip force 0.592905 N.
+
+The 25 completed 20 ms dwell ticks represent a 0.5-second action; their sample timestamps span 0.48 seconds. Per-row contact does not prove uninterrupted substep contact, net force or impulse, robot-servo load observability, mechanism effect, grasp retention or carry. The skill remains verified=null, verified_skills is empty, and no profile or skill was activated. Backend qualification and sampled contact are separate from physical press qualification.
+
+Draft 0.3 was installed as documentation immediately before the press-stay run. It records the completed observation repair, m9 rejection with F still unknown, bounded task breadth and measured no-S0 development. Its pending-native press text is a dated pre-run snapshot, superseded for current evidence by the completed result above. Draft 0.2 is archived byte-for-byte; embedded and published draft 0.1 history remains retained.
+
+Engineering source-scope disclosure: a separate reviewer’s overbroad source search exposed judged-side class-declaration snippets. The public scope note reports no further file reads or use of benchmark logic and no raw record-array reads. No blindness claim is made for that reviewer; the reviewer was isolated from fresh task planners and verifiers, and subsequent work was restricted to exact shared-source and public-receipt paths. This disclosure is not a task hint or task certificate.
+
+[Public results and provenance](s0_overnight.html#t28-loop-closed) · [Press dwell evidence](s0_overnight.html#press-stay-recorded) · [Draft 0.3 display](s0_harness_plan_current.md) · [Exact archived draft 0.2](s0_harness_plan_draft_0.2.md).
+
 # T28 p7: retention failed before the declared turn
 
 T28 can-bin version 3, pass 7 completed as an audited harness-only rehearsal refusal. All five S0 rehearsal copies lost tracking at rows 196–207: two during lift and three during carry, before the declared turn window at rows 332–531. Full tracking and hold through release were each 0/5; the requested 90° turn was delivered in 0/5, with hold at turn end also 0/5. This candidate failed acquisition/carry retention before the turn, so it does not isolate S0 rotation ability from a maintained grasp. Task-scene execution was blocked; counted=false, the judged word is null, and no task-scene video exists. This is not proof that no executable trajectory exists.
@@ -70,13 +90,13 @@ Counts remain 75 completed harness attempts, 14 task scenes, zero certified curr
 
 [Exact software and replay evidence](s0_overnight.html#current-observation-recovery).
 
-# Current plan and source candidates
+# Archived plan 0.2 and then-pending source candidates
 
-Current plan draft 0.2 is now available as an exact source copy. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence.
+Draft 0.2 was published as an exact source copy and is now archived. It prioritizes observation provenance, shared perception recovery, bounded fresh task attempts and measured no-S0 development; F remains unknown after m9 rejection. Its embedded draft 0.1 and the original report page are archived history, including their earlier pending-work statements. Plan text records intended work, not completed qualification; the replay above is the later completed media evidence.
 
 The staged shared depth-recovery candidate passed three of four initial software tests; the exact-cloud assertion failure at line 156 remains in the original log. A focused follow-up confirmed exact agreement with unchanged cloud thinning and all seven provider fields, with no tolerance: the raw-point difference was 2.7756 × 10⁻¹⁷ m from existing mean rounding. A test-oracle-only amendment is pending; no production change is reported. The separate 16-file current-LOOK provenance candidate passed all 13 synthetic tests. Root reports that independent static review still found source-completion and receipt-propagation gaps under repair. Neither candidate is installed or qualified; synthetic checks do not qualify runtime observation, tasks or scripted skills.
 
-[Current draft 0.2](s0_harness_plan_current.md) · [Archived draft 0.1](s0_harness_plan.html) · [Software evidence](s0_overnight.html#current-plan-and-candidates).
+[Archived draft 0.2](s0_harness_plan_draft_0.2.md) · [Archived draft 0.1](s0_harness_plan.html) · [Software evidence](s0_overnight.html#current-plan-and-candidates).
 
 # Actual recorded paperweight p7 replay
 
