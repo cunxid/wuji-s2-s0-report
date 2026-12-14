@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-14T21:49:16.113230+00:00",
+  "state": "proposed_not_launched",
+  "one_changed_factor": "rotation pivot only",
+  "evidence": {
+    "hold_controls_native_pass": 3,
+    "screen_turns_native_pass": 0,
+    "confirmation_turns_native_pass": 0,
+    "turn_rollouts_with_prefix_retained": 18,
+    "pivot_proxy": {
+      "proxy": "reference palm origin at row441 expressed in object frame; not a measured contact point",
+      "palm_origin_in_object_m": [
+        0.10067813002611477,
+        -0.10918456610049274,
+        -0.020510937462470305
+      ],
+      "pivot_in_object_m": [
+        3.757886588573456e-06,
+        -0.015953626483678818,
+        0.05243736132979393
+      ],
+      "proxy_perpendicular_radius_mm": 118.37847100938355,
+      "proxy_material_point_chord_at_30deg_mm": 61.27720565469017,
+      "proxy_material_point_chord_at_90deg_mm": 167.41243919446043,
+      "interpretation": "Large geometric sweep under fixed wrist, and during assisted wrist return while object stays. This is a plausible mechanical hypothesis only; actual contact locations, forces and counterfactual response are unmeasured."
+    }
+  },
+  "suggested_first_comparison": {
+    "baseline": "fixed_wrist_06s unchanged original pivot",
+    "variant": "Same fixed-wrist6s reference; shift pivot components perpendicular to object+x halfway toward row441 reference palm-origin proxy; component along axis stays unchanged.",
+    "original_pivot_object_m": [
+      3.757886588573456e-06,
+      -0.015953626483678818,
+      0.05243736132979393
+    ],
+    "candidate_pivot_object_m": [
+      3.757886588573456e-06,
+      -0.06256909629208578,
+      0.015963211933661813
+    ],
+    "interpolation_fraction": 0.5,
+    "predicted_proxy_chord_at30deg_mm": 30.638602827345085,
+    "kept_fixed": [
+      "checkpoint/runtime/hand/object mesh and physics",
+      "complete original acquisition prefix",
+      "object-local+x axis",
+      "3x30degrees total90",
+      "6seconds active timing +1second pre/post hold",
+      "fixed wrist reference",
+      "object mode; reference finger channels unchanged"
+    ]
+  },
+  "limits": [
+    "Palm origin is a geometric proxy, not measured fingertip contact centroid.",
+    "Changing the pivot necessarily changes object translation; that is the intended single manipulated variable.",
+    "The proposed pivot is a hypothesis to test, not a predicted solution.",
+    "No causal conclusion or task-impossibility claim follows from these failures.",
+    "No new rollout or F training is admitted by this result artifact."
+  ]
+}
