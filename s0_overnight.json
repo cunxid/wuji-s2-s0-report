@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T19:01:13.311408+00:00",
+  "updated_utc": "2026-12-14T19:12:18.772622+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -3381,6 +3381,118 @@
         "source completion",
         "receipt propagation"
       ]
+    },
+    "depth_recovery_candidate_replay": {
+      "state": "geometry_preserved_pixel_ownership_blocks_activation",
+      "focused_tests_passed": 4,
+      "focused_tests_total": 4,
+      "original_count": 6,
+      "candidate_count": 10,
+      "original_geometry_cloud_relative_order_preserved": true,
+      "original_to_new_numbers": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9
+      ],
+      "added_numbers": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "wrong_owner_pixels_before": 0,
+      "wrong_owner_pixels_after": 869,
+      "positive_z_gap_pixel_groups": [
+        118,
+        751
+      ],
+      "ownership_reference": "raw depth-group pixel membership; not semantic object truth",
+      "segmentation_service_called": false,
+      "installed": false,
+      "qualified": false,
+      "summary": "The recovery v2 test-oracle amendment passed all four focused tests; the original 3/4 result and exact-thinning follow-up remain preserved below. Replaying the same saved observation produced ten objects while preserving the original six objects\u2019 exact geometry, point clouds and relative order. Normal sorting changed their numbers to 2, 3, 4, 6, 7 and 9; four additions occupied 0, 1, 5 and 8.",
+      "limits": "The earlier 2D view-owner mapping assigned 869 pixels to the wrong recovered group across positive vertical gaps: 118 and 751 pixels in two groups sharing XY columns; that failure is preserved. A separate 3D ownership amendment passed four focused tests and replayed this same saved observation with every accepted raw-group pixel correctly owned, zero wrong pixels and zero unowned pixels. The original full image changed by zero pixels, and the recovered full image changed by exactly 869 pixels; prior candidate geometry and the earlier 2D result were reproduced exactly. The reference is raw depth-group pixel membership, not semantic object truth. This is one saved observation, with no segmentation service, localize, dynamic recall, native scene, policy, physical skill or task qualification. The perception candidate is not activated.",
+      "readout": "s0_overnight_assets/link64_20261214/depth_recovery_candidate_replay/public_readout.json"
+    },
+    "depth_owner_3d_replay": {
+      "state": "single_saved_observation_ownership_passed_unactivated",
+      "focused_tests_passed": 4,
+      "candidate_count": 10,
+      "prior_geometry_and_2d_result_exact": true,
+      "all_raw_groups_correct": true,
+      "wrong_owner_pixels": 0,
+      "unowned_pixels": 0,
+      "original_full_image_changed_pixels": 0,
+      "recovered_full_image_changed_pixels": 869,
+      "activated": false,
+      "semantic_truth_established": false,
+      "native_qualified": false,
+      "task_qualified": false,
+      "readout": "s0_overnight_assets/link64_20261214/depth_owner_3d_replay/public_readout.json"
+    },
+    "current_observation_amendment_checks": {
+      "state": "source_installed_two_pre_session_refusals_no_live_observation",
+      "workflow_tests_passed": 22,
+      "real_frozen_codec_tests_passed": 1,
+      "legacy_tests_passed": 16,
+      "legacy_tests_total": 19,
+      "legacy_failures": 1,
+      "legacy_errors": 2,
+      "legacy_fixture_missing_field": "_last_info",
+      "legacy_fixture_update_pending": false,
+      "corrected_legacy_fixture_tests_passed": 19,
+      "installed_paths": 21,
+      "installed_tests_passed": 22,
+      "native_observation_result_added": false,
+      "runtime_qualified": false,
+      "summary": "The current-observation workflow amendment passed 22 synthetic tests, and one test passed with the real frozen serializer/decoder contracts. The original legacy capture suite retained 16/19 passing checks, with one failure and two errors showing the fake factory\u2019s missing _last_info. The corrected fixture then passed all 19 checks. The observation-source workflow was installed across 21 paths and its installed suite passed all 22 checks; source installation and software checks do not qualify a live observation. The first fresh t26 capture refused before opening a session because source closure did not support six standard cubemap texture face attributes. The release was unchanged and no task evidence was added. The generic cubemap correction was then installed in two paths; three focused checks and the installed 23-test suite passed. The second fresh t26 attempt also refused before opening a session: an included arm mesh was incorrectly resolved relative to the main scene and could not be found. Both refusals and unchanged-release receipts are retained. The shared include/asset resolver correction remains pending. Neither attempt yielded a live observation or new task evidence; no further native result is claimed.",
+      "cubemap_installed_paths": 2,
+      "cubemap_focused_tests_passed": 3,
+      "cubemap_installed_tests_passed": 23,
+      "final_refusal_results_added": true,
+      "live_observation_completed": false,
+      "pre_session_refusals": 2,
+      "resolver_correction_pending": true
+    },
+    "t26_current_observation_first": {
+      "state": "pre_session_source_asset_admission_refusal",
+      "counted": false,
+      "scene_session_started": false,
+      "exit_code": 1,
+      "unsupported_attributes": [
+        "fileright",
+        "fileleft",
+        "fileup",
+        "filedown",
+        "filefront",
+        "fileback"
+      ],
+      "release_unchanged": true,
+      "task_evidence_added": false,
+      "readout": "s0_overnight_assets/link64_20261214/t26_current_observation_first/public_readout.json"
+    },
+    "t26_current_observation_second": {
+      "state": "pre_session_include_asset_resolution_refusal",
+      "counted": false,
+      "scene_session_started": false,
+      "exit_code": 1,
+      "failed_relative_asset": "tianji_arm/meshes/desktop_base.stl",
+      "release_unchanged": true,
+      "task_evidence_added": false,
+      "readout": "s0_overnight_assets/link64_20261214/t26_current_observation_second/public_readout.json"
+    },
+    "source_discovery_scope": {
+      "kind": "overbroad_filename_discovery",
+      "scope": "source engineer and root operator; no task planner",
+      "payload_or_private_content_opened": false,
+      "archive_enumeration_or_arrays_opened": false,
+      "subsequent_reads_narrowed": true,
+      "failure_ledger_event_retained": true,
+      "summary": "Source-read scope disclosure: a separate source engineer and the root operator performed overbroad filename-only discovery during engineering work, not task planning. The public note records that no payload/private content, archive enumeration or arrays were opened; subsequent reads were narrowed to explicit known shared source/test paths. The filename-listing event remains in the failure ledger.",
+      "readout": "s0_overnight_assets/link64_20261214/source_discovery_scope/public_note.json"
     }
   },
   "current_release_checks": [
