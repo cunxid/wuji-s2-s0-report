@@ -1,3 +1,31 @@
+# T26 p6 complete; final fresh p7 launch
+
+T26 can-rack version 5, pass 6 completed once as an audited harness-only no-bundle refusal. The public summary reports 18 candidates, with six C=0 and zero I=0; it does not assign causes to the remaining candidates. No S0 rehearsal or task scene ran. Counted=false and the judged word is null. No S0 tracking failure or physical-impossibility conclusion follows.
+
+Structured candidate-count, search-duration and S2-duration fields remain null. The 18-candidate count comes from the public refusal text; 3.4 seconds is runner time only. P5’s separate 95.83-second intermediate search against its 60-second budget, final 42.99-second search and six final clearance refusals remain preserved below.
+
+At 2026-12-14 20:11:19.899298 UTC, fresh standard p7 launched with the fixed brief, current LOOK, fresh sealed public feedback and local-only publication. P7 is the final fresh number in the root’s three-number allowance. The command setting is --max-passes 1 with a 614-second remaining cap; the original shared admission deadline remains 20:21:34.453933 UTC. This is a dated launch only: no completed p7 result is included or counted.
+
+Completed totals: 80 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 27 current-checkpoint attempts.
+
+Separate engineering source checks passed: eight pure native-perception preparation tests; three independent synthetic generic-press check scripts; and source closure over 59 files using the existing public MJCF resolver. No native run or model compilation occurred in these checks, the covered-hand fixture runtime is not qualified, perception providers remain inactive and no skill was promoted. These receipts add no task result or physical qualification.
+
+[Completed p6 and dated final p7 launch](s0_overnight.html#t26-p6-current) · [Bounded source-check receipts](s0_overnight.html#source-checks-2010).
+
+# T26 p5 complete: no bundle and preserved search-budget violation
+
+T26 can-rack version 5, pass 5 completed once as an audited harness-only no-bundle refusal. Its final search found no executable candidate among six: all six had C=0 and none had I=0. No S0 rehearsal or task scene ran; counted=false and the judged word is null. This is a search/admission result, not an S0 tracking failure or proof of physical impossibility.
+
+The public search detail reports 118 candidates across three script runs (36, 76 and 6). The intermediate search used 95.83 active seconds against a stated 60-second budget; that budget violation is preserved. The final search used 42.99 active seconds and refused all six candidates for clearance. These are distinct reported search intervals, not a combined wall-clock total. The structured public status keeps candidate count, search time and S2 time null; its 3.4 seconds is runner time only.
+
+At 2026-12-14 20:04:52.664367 UTC, fresh standard p6 launched with the fixed brief, current LOOK, a fresh sealed public feedback view and local-only publication. The command setting is --max-passes 1 with a 1,001-second remaining cap. The original shared deadline remains 20:21:34.453933 UTC and the root allowance remains three new numbers within one 1,500-second loop budget. That dated launch snapshot preceded p6 completion; the completed result is now linked above, while the original launch receipt remains preserved.
+
+Completed totals: 79 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 26 current-checkpoint attempts.
+
+The preceding normal-perception/t26 report’s 28 manifest files were fetched successfully and matched the pushed commit byte-for-byte. The observed successful Pages workflow reported the earlier 2091ef8 head rather than the expected 02574c1 head. Published-byte verification passed, but workflow attribution remains unqualified; the metadata is not used to attribute deployed content.
+
+[Completed p5 evidence and dated p6 launch](s0_overnight.html#t26-p5-current) · [Published-byte and workflow-attribution scope](s0_overnight.html#publication-bytes-workflow-scope).
+
 # Normal-capture service diagnostic and dated t26 p5 launch
 
 The earlier AKP 700 saved-capture diagnostic passed the real public API/service path. A fresh normal AKP 3350 capture then completed with six numbered objects and same-run recorded initial geometry; no task plan ran. Four synthetic capture-binding checks passed, followed by the unchanged depth-recovery/3D-owner overlay passing the real API/service path on that saved normal capture.
@@ -8,7 +36,7 @@ This is saved native-origin capture replay with fake protocol session metadata. 
 
 T26 can-rack version 5 now has a qualified eight-file public world source. The no-commit probe retained binder_evaluation_refuses_the_bundles_grasp, moved=false and an unknown planner-call count. It did not execute a task plan. Source qualification is not an accepted grasp, trajectory, clearance certificate or task result; the earlier unqualified source attempts remain preserved.
 
-At 2026-12-14 19:56:34.454091 UTC, fresh standard t26 p5 launched with the existing fixed brief, current normal LOOK, a fresh sealed public feedback view and local-only publication. The command setting is --max-passes 1. The loop has one shared 1,500-second admission budget and at most three new numbers, with deadline 20:21:34.453933 UTC. This dated launch has no completed p5 result in this report; it is excluded from completed totals.
+At 2026-12-14 19:56:34.454091 UTC, fresh standard t26 p5 launched with the existing fixed brief, current normal LOOK, a fresh sealed public feedback view and local-only publication. The command setting is --max-passes 1. The loop has one shared 1,500-second admission budget and at most three new numbers, with deadline 20:21:34.453933 UTC. At that launch snapshot, no completed p5 result was available; its completed result is now linked above.
 
 Completed totals remain 78 harness attempts, 14 task-scene episodes, zero certified current-version solutions and 25 current-checkpoint attempts.
 
