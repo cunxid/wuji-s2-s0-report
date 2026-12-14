@@ -22,7 +22,13 @@ The earlier bare-model coverage gap of **7.994 mm** was a **zero-step point witn
 
 ## Fresh blind planning and executor maintenance
 
-**Fresh blind `t01_r16_p14` planning is in progress against current version 8.** This is planning status, not a passed task or a new successful S0 rollout.
+The standard p15 pass completed once on task version 8 with frozen Link64/r16. All three candidates passed clearance and arm screening. Candidates 1 and 2 acquired the hammer and entered the 90° turn in all ten nominal copies, with 102.54–104.83 mm lift; they first lost orientation tracking during the turn (rows 533–572 and 544–609, within window 441–841). Candidate 3 lost position at row 155 before acquisition. No candidate delivered the maintained-contact turn: 0/15 reached the end or held through release. The runner refused scene execution; audit passed. These are three sets of five same-seed copies, not independent robustness trials. This establishes failure of these references, not task impossibility.
+
+[Detailed p15 page](search_harness/t01_hammer_nail_p15.html) · [All candidates and source hashes](s0_overnight_assets/link64_20261214/t01_p15_public_readout.json). Fresh p16 is queued; recorded S0 playback and four-stage view are being prepared.
+
+Previous p14: The standard p14 pass on version 8 completed once under Link64/r16: one candidate passed clearance and arm screening, then all five nominal S0 copies lost position tracking at row 151, before the first strike or turn. No finger-object contact was detected on rows 1–151. Wrist error stayed below 0.916 mm / 0.226°, while the object remained within 0.436 mm of its initial position. The runner refused scene execution; audit passed and no task success is claimed. These are same-seed copies, not five independent robustness trials. The evidence identifies missing acquisition for this reference; its cause is unresolved.
+
+[Detailed p14 page](search_harness/t01_hammer_nail_p14.html) · [Public native readout and hashes](s0_overnight_assets/link64_20261214/t01_p14_public_readout.json). The four-stage view and recorded controller video are being prepared; no task-scene video exists.
 
 A separate antipodal-rotation fix changed two mutable executor program files and added regression coverage; **15 tests passed**. The frozen r16 release, physics/native payload and sealed m7 model are unchanged. [Installed executor-fix receipt](s0_overnight_assets/link64_20261214/r16_executor_antipodal_installed.json).
 
@@ -44,6 +50,12 @@ Both episodes loaded the frozen `r16_link64_coverplan` modules and covered robot
 The push's separate perceived target translation was **14.571 mm**, with reported components **[14.1, 3.5, −0.6] mm**. This is a different measurement from the API progress above. These episodes do not qualify slide, press, scripted grasp, loaded carry or supported placement, and do not establish an S0 in-hand turn or a task success.
 
 [Fresh empty-hand receipt](s0_overnight_assets/link64_20261214/r16_empty_hand_01.json) · [Fresh push receipt](s0_overnight_assets/link64_20261214/r16_push_pa04_01.json). The replay below remains the earlier r15 recording; no r16 replay is claimed.
+
+## Current r16 contact controls
+
+Three further no-S0 controls completed once: slide 403 ticks, press 151, grasp 310. All 864 ticks used the immutable covered runtime with zero policy work. None added a verified contact skill. Slide verification was occluded; the press registered zero guard touches and no verified change; the grasp had load but insufficient visibility to verify that the target was held. The gate withheld holding and set-down. The earlier empty-hand and cube-push results remain separate.
+
+[Exact outcomes and provenance](s0_overnight_assets/link64_20261214/r16_contact_controls.json) · [Readout and limits](s0_overnight_assets/link64_20261214/r16_contact_controls.md).
 
 ## B06: development evidence and frozen F split
 
@@ -210,3 +222,6 @@ The synchronized wrist/object reference builder is installed and tested. It can 
 **No new F fit and no current-checkpoint Daily50 task pass are claimed.**
 
 [Machine-readable status and measurements](s0_overnight.json) · [Accepted implementation plan](s0_harness_plan.html) · [Latest S0 reference videos](s0_latest_tests.html) · [Task board](daily50_trials.html)
+
+
+Observation recovery tooling: A separate one-shot slide visibility diagnostic stopped after the original 403-tick slide because the diagnostic constructed a public Pose without its required frame. No reveal moved, and no slide effect was certified. The failed record is preserved; the constructor and its test double are being corrected. [Preserved error record](s0_overnight_assets/link64_20261214/r16_slide_reobserve_error.json).

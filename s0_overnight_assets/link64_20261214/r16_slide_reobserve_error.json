@@ -1,0 +1,292 @@
+{
+  "schema": "scripted_qualification:1",
+  "identity": {
+    "profile": "link64_r16_coverplan_scripted_v1",
+    "profile_sha256": "5c58efbd5f410416ca045fadeaffa456b42bd0c7a24440bf271182731ae5a5c4",
+    "driver_sha256": "e42352ec4c294ebb613f6a2d45c4ba28833b7bbb55e0768743b8b90fd0d481ca",
+    "scene": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/probe_arena/pa04_cube42/scene.xml",
+    "scene_sha256": "0947ad4133071924cd81ada45006d0714a17cb15fc4cc73a8d4cca8c1c3f4cc1",
+    "runtime_release": "r16_link64_coverplan",
+    "release_root": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan",
+    "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+    "sources": {
+      "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+      "handson_bridge/skill_server.py": "00c06b6921c91ae493874100857cbc495938912c88f1f1d0702b7ff96d36e4f2",
+      "handson_bridge/s0_physics.py": "09661d4acb66270b36d8c23335a2bfb750acbf63f66e5704b75c929730a414a5",
+      "handson_bridge/robot_model.xml": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f",
+      "s2/dexharness/cap/contracts.py": "2c3cc4c93c79f14ad38ed22e0dbe2ca101066f744b4954a0674f06181fb6e14e",
+      "s2/dexharness/cap/api.py": "ac6e8a1d15c8227e297cb001ece028870065ffe70997737fecd2a6cc5e7a7ec5",
+      "s2/dexharness/cap/run.py": "bd19073f6b299ab7a6d2d0cc2741f2e013feb54b0c7548fcd6b92f838cb37bec",
+      "s2/dexharness/cap/adapters/cosim.py": "8f9e4f4c79fbe4b70ed1cfde0b8fbd3381a66e9682cb8977ed02157bf7abfc98",
+      "s2/dexharness/cap/providers/collision.py": "a92c9c1e9e116079abd0b052fe536abdc94d3bfbafbf7efde555a16ef2bb29f7",
+      "s2/dexharness/cap/providers/planner.py": "6cd9116b6abb82cba05fb7b11a899b2d2366ca323edbde9eec3ff84c8e9f4d54",
+      "s2/dexharness/cap/providers/perception.py": "fbd799a7503f4b37dfdac5ef043b4b63f43e7f4cb67f60ddf4e3b929a7b9349d",
+      "s2/dexharness/cap/providers/segment.py": "82f96db105598babb99b1dde7c76913ca0008cbe386183e2848acd56609eefde"
+    },
+    "source_paths": {
+      "handson_bridge/cosim.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/handson_bridge/cosim.py",
+      "handson_bridge/skill_server.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/handson_bridge/skill_server.py",
+      "handson_bridge/s0_physics.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/handson_bridge/s0_physics.py",
+      "handson_bridge/robot_model.xml": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/handson_bridge/robot_model.xml",
+      "s2/dexharness/cap/contracts.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/contracts.py",
+      "s2/dexharness/cap/api.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/api.py",
+      "s2/dexharness/cap/run.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/run.py",
+      "s2/dexharness/cap/adapters/cosim.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/adapters/cosim.py",
+      "s2/dexharness/cap/providers/collision.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/collision.py",
+      "s2/dexharness/cap/providers/planner.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/planner.py",
+      "s2/dexharness/cap/providers/perception.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/perception.py",
+      "s2/dexharness/cap/providers/segment.py": "/home/jimmy/workspace/wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/segment.py"
+    },
+    "backend": "unbound_scripted",
+    "checkpoint": null,
+    "resources_before": {
+      "ram_available_mib": 21544,
+      "gpu_free_mib": 27423
+    },
+    "reobserve_unknown": true
+  },
+  "probe": "slide",
+  "backend_qualified": true,
+  "stages": [
+    {
+      "skill": "slide",
+      "preconditions": {
+        "observation_tick": 0,
+        "controller": "unbound_scripted"
+      },
+      "expected_effect": "visible object shifts along world +x",
+      "ok": true,
+      "verified": null,
+      "measurement": {
+        "commanded_m": 0.03,
+        "guards": 1,
+        "stroke_stopped_on_guard": false,
+        "guard_threshold": 0.3,
+        "stroke_travel_m": 0.03,
+        "change_camera": "head",
+        "change_radius_m": 0.06,
+        "change_comparable_fraction": 0.0,
+        "depth_changed_fraction": null,
+        "depth_change_median_mm": null,
+        "depth_change_p90_mm": null,
+        "colour_changed_fraction": null,
+        "colour_change_mean": null,
+        "picture_brightness_change": 0.6058034019039269,
+        "target_shift_mm": null,
+        "target_shift_xyz_mm": null,
+        "target_changed": null,
+        "change_why_unknown": "only 0% of the target's surroundings can be compared: the arm hides the rest"
+      },
+      "failure_reason": null,
+      "diagnostics": {
+        "call": "0001-slide",
+        "arm": "right",
+        "observation_tick": 0,
+        "observation_age_ticks": 0,
+        "cameras": [
+          "head"
+        ],
+        "holding": false,
+        "segments": [
+          "slide/hover",
+          "slide/approach",
+          "slide/stroke",
+          "slide/back",
+          "slide/rise"
+        ],
+        "world_digest": "127fc6ad40b3c8f22a650d94b1623681571cef9120aaada42efd805df4fc349a",
+        "unseen_fraction_swept": 0.18947777130654242,
+        "stage": "done",
+        "planner_calls": 1,
+        "execute_calls": 1,
+        "skill_wall_s": 2.1118291369639337,
+        "thresholds_provisional": true,
+        "plan_id": "plan-000001-3f921832",
+        "planner": "tianji_planner/1",
+        "rows": 403,
+        "latency_ticks": 0,
+        "capability": {
+          "row": "empty",
+          "evidence": "measured",
+          "palm_lin_m_s": 0.4,
+          "palm_acc_m_s2": 2.5,
+          "palm_ang_rad_s": 1.5,
+          "tilt_max_deg": 170.0,
+          "strike_speed_m_s": 0.25,
+          "strike_speed_max_m_s": 0.8,
+          "unmeasured": [
+            "strike_speed_m_s",
+            "strike_speed_max_m_s",
+            "strike_acc_m_s2"
+          ],
+          "limited_by": "capability_row"
+        },
+        "touch": "object",
+        "face": "fist_side",
+        "touch_height_m": 0.9450822207423428,
+        "fist_low_z": 0.9003322207423429,
+        "fist_top_z": 0.9898322207423428,
+        "target_top_z": 0.9340594176605577,
+        "under_stroke_z": 0.8903322207423429,
+        "height_raised_m": 0.03287930499308611,
+        "height_by": "target",
+        "start_from": "above",
+        "fist_face_offset_palm": [
+          0.026249999999999996,
+          0.0481,
+          0.052099999999999994
+        ],
+        "hand_side": "thumb",
+        "fist_yaw_offset_deg": 12.0,
+        "hover_back_m": 0.0,
+        "hover_up_m": 0.12,
+        "seeds_tried": 7,
+        "hand_posture_by": "direct",
+        "target_changed": null,
+        "target_moved": null,
+        "target_shift_mm": null,
+        "target_shift_xyz_mm": null,
+        "depth_changed_fraction": null,
+        "depth_change_p90_mm": null,
+        "colour_changed_fraction": null,
+        "change_comparable_fraction": 0.0,
+        "change_why_unknown": "only 0% of the target's surroundings can be compared: the arm hides the rest",
+        "stroke_travel_m": 0.03,
+        "stroke_stopped_on_guard": false
+      }
+    }
+  ],
+  "physical_validation": "native scene; skill outcomes are the public measurements below",
+  "benchmark_task_claim": null,
+  "calls": [
+    {
+      "n": 1,
+      "call": "get_observation",
+      "at_s": 0.0,
+      "s": 0.592,
+      "ok": true,
+      "tick": 0
+    },
+    {
+      "n": 2,
+      "call": "locate_objects",
+      "at_s": 0.64,
+      "s": 0.072,
+      "ok": true,
+      "items": 1
+    },
+    {
+      "n": 3,
+      "call": "slide",
+      "at_s": 0.71,
+      "s": 2.112,
+      "ok": true,
+      "ticks_executed": 403,
+      "rows": 403
+    },
+    {
+      "n": 4,
+      "call": "get_observation",
+      "at_s": 2.82,
+      "s": 0.014,
+      "ok": true,
+      "tick": 403
+    }
+  ],
+  "initial_policy_runtime": {
+    "engine_present_at_start": false,
+    "build_calls": 0,
+    "bind_calls": 0,
+    "inference_calls": 0,
+    "reference_write_calls": 0,
+    "reference_rows": 0,
+    "engine_present": false,
+    "bound": false
+  },
+  "runtime_physics": {
+    "s0_physics": "train+step",
+    "s0_contact": "table",
+    "timestep_s": 0.005,
+    "substeps_per_tick": 4,
+    "right_training_cover_geoms": [
+      "s0train_right_softcover_adductorpollicis",
+      "s0train_right_softcover_hypothenar",
+      "s0train_right_softcover_indexfingermiddle",
+      "s0train_right_softcover_indexfingerproximalabd",
+      "s0train_right_softcover_indexpalm",
+      "s0train_right_softcover_middlefingermiddle",
+      "s0train_right_softcover_middlefingerproximalabd",
+      "s0train_right_softcover_middlepalm",
+      "s0train_right_softcover_midpalm",
+      "s0train_right_softcover_palmindex",
+      "s0train_right_softcover_palmmiddle",
+      "s0train_right_softcover_palmring",
+      "s0train_right_softcover_pinkymiddle",
+      "s0train_right_softcover_pinkyproximal",
+      "s0train_right_softcover_pinkyproximalabd",
+      "s0train_right_softcover_ringfingermiddle",
+      "s0train_right_softcover_ringfingerproximalabd",
+      "s0train_right_softcover_ringpalm",
+      "s0train_right_softcover_thenar",
+      "s0train_right_softcover_thumbmiddle",
+      "s0train_right_softcover_thumbpalm"
+    ]
+  },
+  "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f",
+  "perception": {
+    "source": "public head depth",
+    "tick": 0,
+    "count": 1,
+    "objects": [
+      {
+        "center": [
+          -0.3599573217706831,
+          -0.40952474173565123,
+          0.9122029157492567
+        ],
+        "size": [
+          0.047588334207101846,
+          0.04729905515457139,
+          0.043713003822601904
+        ],
+        "top_z": 0.9340594176605577
+      }
+    ]
+  },
+  "target": {
+    "source": "public head depth",
+    "center": [
+      -0.3599573217706831,
+      -0.40952474173565123,
+      0.9122029157492567
+    ],
+    "size": [
+      0.047588334207101846,
+      0.04729905515457139,
+      0.043713003822601904
+    ]
+  },
+  "visibility_recovery": {
+    "original_stage": 0,
+    "reason": "only 0% of the target's surroundings can be compared: the arm hides the rest",
+    "distance_m": 0.03,
+    "original_verification_unchanged": true,
+    "effect_verification": null,
+    "effect_scope": "fresh public object measurements only; no reclassification of the slide"
+  },
+  "error": "TypeError: Pose.__init__() missing 1 required positional argument: 'frame'",
+  "final_policy_runtime": {
+    "engine_present_at_start": false,
+    "build_calls": 0,
+    "bind_calls": 0,
+    "inference_calls": 0,
+    "reference_write_calls": 0,
+    "reference_rows": 0,
+    "engine_present": false,
+    "bound": false
+  },
+  "ticks": 403,
+  "recorded_ticks": 403,
+  "policy_drove_ticks": 0,
+  "verified_skills": []
+}

@@ -1,110 +1,31 @@
 {
-  "updated_at_utc": "2026-12-14T01:25:24+00:00",
+  "updated_at_utc": "2026-12-14T07:48:43.279635+00:00",
   "canonical_inspection_url": "https://cunxid.github.io/wuji-s2-s0-report/index.html",
-  "experiments": "blocked",
-  "current_work": "single-task harness pass",
+  "experiments": "active",
+  "current_work": "overnight current-checkpoint skills and task attempts",
   "latest_pass": {
     "task": "t01_hammer_nail",
-    "pass": 13,
+    "pass": 15,
     "task_version": 8,
-    "state": "blocked",
-    "message": "Feasibility diagnosis complete: current S0 demonstrated a sampled support-clear hammer pickup/lift in a historical control and about 90 degrees of in-hand rotation in a separate initialized-grasp test. These are different grasp states, not a continuous task solution. Current-scene pickup adaptations and the original pass-13 reference still fail. 90 new diagnostic copies, three actual-controller videos and full measurements are linked. No full t01 scene success or impossibility proof is claimed.",
-    "page": "daily50_run/t01_hammer_nail_p13/index.html",
-    "updated_at_utc": "2026-12-14T01:24:26.187531+00:00",
-    "plan_written": true,
-    "selected_bundles": 0,
-    "candidates": 10,
-    "bench_jobs": 0,
+    "state": "not_executed",
+    "message": "The standard p15 pass completed once on task version 8 with frozen Link64/r16. All three candidates passed clearance and arm screening. Candidates 1 and 2 acquired the hammer and entered the 90\u00b0 turn in all ten nominal copies, with 102.54\u2013104.83 mm lift; they first lost orientation tracking during the turn (rows 533\u2013572 and 544\u2013609, within window 441\u2013841). Candidate 3 lost position at row 155 before acquisition. No candidate delivered the maintained-contact turn: 0/15 reached the end or held through release. The runner refused scene execution; audit passed. These are three sets of five same-seed copies, not independent robustness trials. This establishes failure of these references, not task impossibility.",
+    "page": "search_harness/t01_hammer_nail_p15.html",
+    "updated_at_utc": "2026-12-14T07:48:43.279635+00:00",
+    "selected_bundles": 3,
+    "candidates": 16,
+    "bench_jobs": 1,
+    "bench_runs": 15,
     "scene_sessions": 0,
     "certified": false,
     "judged_word": null,
-    "s0_diagnostic": {
-      "state": "tracking_failed",
-      "job": "rptest_t01_p13_s0_diagnostic_20261213T231650Z",
-      "bench_jobs": 1,
-      "copies": 5,
-      "successes": 0,
-      "controller_steps_per_copy": 1124,
-      "first_lost_step": [
-        146,
-        146,
-        146,
-        146,
-        146
-      ],
-      "first_lost_seconds": 2.92,
-      "protocol": "copies",
-      "seed": 42,
-      "counted_task_pass": false,
-      "task_scene_executed": false,
-      "video": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/s0_replay.mp4",
-      "viewer": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/view.html",
-      "summary": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/summary.json"
-    },
-    "totals": {
-      "tasks": 43,
-      "attempts": 53,
-      "planned": 10,
-      "rehearsed_attempts": 10,
-      "bench_jobs": 16,
-      "bench_runs": 165,
-      "scene_count": 5,
-      "certification_count": 0
-    },
-    "generated_reference": {
-      "state": "rejected_candidate_diagnostic_reference",
-      "keypoints": 6,
-      "rows": 1125,
-      "hz": 50,
-      "object_turn_degrees": 90,
-      "wrist_motion_during_turn": "stationary",
-      "paired_keypoints": "daily50_run/t01_hammer_nail_p13/generated_keypoints.json",
-      "dense_viewer": "daily50_run/t01_hammer_nail_p13/dense/view.html#run=generated&row=496",
-      "counted_task_pass": false,
-      "new_simulation": false
-    },
-    "runtime_regression_control": {
-      "kind": "matched_historical_reference_control",
-      "counted_task_pass": false,
-      "scene_executed": false,
-      "bench_jobs": 1,
-      "copies": 15,
-      "successes": 13,
-      "earlier_successes": 12,
-      "per_reference_successes": [
-        5,
-        5,
-        3
-      ],
-      "earlier_per_reference_successes": [
-        5,
-        5,
-        2
-      ],
-      "comparison": "daily50_run/t01_hammer_nail_p13/physics_check/comparison.json",
-      "video": "daily50_run/t01_hammer_nail_p13/physics_check/s0_diagnostic/s0_replay.mp4",
-      "page": "daily50_run/t01_hammer_nail_p13/index.html#physics-check"
-    },
-    "feasibility_study": {
-      "state": "bounded_diagnosis_complete",
-      "counted_task_pass": false,
-      "task_scene_executed": false,
-      "bench_jobs": 6,
-      "copies": 90,
-      "stock_tracking_successes": 32,
-      "initialized_grasp_turn_measured": true,
-      "page": "daily50_run/t01_hammer_nail_p13/index.html#feasibility-check",
-      "summary": "daily50_run/t01_hammer_nail_p13/feasibility_check/summary.json",
-      "video": "daily50_run/t01_hammer_nail_p13/feasibility_check/initialized_turn_minus90/s0_diagnostic/s0_replay.mp4",
-      "historical_sampled_support_clear_acquisition_demonstrated": true,
-      "current_scene_valid_pickup_demonstrated": false
-    }
+    "audit_ok": true,
+    "public_readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
   },
   "illustrations_ready": 50,
   "task_count": 50,
   "redesigned_settings": 42,
   "weak_natural_turn_fits": 8,
-  "completed_harness_attempts": 53,
+  "completed_harness_attempts": 55,
   "task_scene_episodes": 5,
   "certified_current_version_solutions": 0,
   "timed_wrist_comparisons": 0,
@@ -473,7 +394,7 @@
     {
       "task": "t37_box_cutter",
       "version": 9,
-      "title": "Cut the parcel’s three H-tape seams",
+      "title": "Cut the parcel\u2019s three H-tape seams",
       "ready": true,
       "page": "daily50_solutions/t37_box_cutter/index.html",
       "weak_natural_turn_fit": false,
@@ -610,5 +531,129 @@
       "kinematic_illustration": true,
       "policy_success_claimed": false
     }
-  ]
+  ],
+  "historical_latest_passes": [
+    {
+      "task": "t01_hammer_nail",
+      "pass": 13,
+      "task_version": 8,
+      "state": "blocked",
+      "message": "Feasibility diagnosis complete: current S0 demonstrated a sampled support-clear hammer pickup/lift in a historical control and about 90 degrees of in-hand rotation in a separate initialized-grasp test. These are different grasp states, not a continuous task solution. Current-scene pickup adaptations and the original pass-13 reference still fail. 90 new diagnostic copies, three actual-controller videos and full measurements are linked. No full t01 scene success or impossibility proof is claimed.",
+      "page": "daily50_run/t01_hammer_nail_p13/index.html",
+      "updated_at_utc": "2026-12-14T01:24:26.187531+00:00",
+      "plan_written": true,
+      "selected_bundles": 0,
+      "candidates": 10,
+      "bench_jobs": 0,
+      "scene_sessions": 0,
+      "certified": false,
+      "judged_word": null,
+      "s0_diagnostic": {
+        "state": "tracking_failed",
+        "job": "rptest_t01_p13_s0_diagnostic_20261213T231650Z",
+        "bench_jobs": 1,
+        "copies": 5,
+        "successes": 0,
+        "controller_steps_per_copy": 1124,
+        "first_lost_step": [
+          146,
+          146,
+          146,
+          146,
+          146
+        ],
+        "first_lost_seconds": 2.92,
+        "protocol": "copies",
+        "seed": 42,
+        "counted_task_pass": false,
+        "task_scene_executed": false,
+        "video": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/s0_replay.mp4",
+        "viewer": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/view.html",
+        "summary": "daily50_run/t01_hammer_nail_p13/s0_diagnostic/summary.json"
+      },
+      "totals": {
+        "tasks": 43,
+        "attempts": 53,
+        "planned": 10,
+        "rehearsed_attempts": 10,
+        "bench_jobs": 16,
+        "bench_runs": 165,
+        "scene_count": 5,
+        "certification_count": 0
+      },
+      "generated_reference": {
+        "state": "rejected_candidate_diagnostic_reference",
+        "keypoints": 6,
+        "rows": 1125,
+        "hz": 50,
+        "object_turn_degrees": 90,
+        "wrist_motion_during_turn": "stationary",
+        "paired_keypoints": "daily50_run/t01_hammer_nail_p13/generated_keypoints.json",
+        "dense_viewer": "daily50_run/t01_hammer_nail_p13/dense/view.html#run=generated&row=496",
+        "counted_task_pass": false,
+        "new_simulation": false
+      },
+      "runtime_regression_control": {
+        "kind": "matched_historical_reference_control",
+        "counted_task_pass": false,
+        "scene_executed": false,
+        "bench_jobs": 1,
+        "copies": 15,
+        "successes": 13,
+        "earlier_successes": 12,
+        "per_reference_successes": [
+          5,
+          5,
+          3
+        ],
+        "earlier_per_reference_successes": [
+          5,
+          5,
+          2
+        ],
+        "comparison": "daily50_run/t01_hammer_nail_p13/physics_check/comparison.json",
+        "video": "daily50_run/t01_hammer_nail_p13/physics_check/s0_diagnostic/s0_replay.mp4",
+        "page": "daily50_run/t01_hammer_nail_p13/index.html#physics-check"
+      },
+      "feasibility_study": {
+        "state": "bounded_diagnosis_complete",
+        "counted_task_pass": false,
+        "task_scene_executed": false,
+        "bench_jobs": 6,
+        "copies": 90,
+        "stock_tracking_successes": 32,
+        "initialized_grasp_turn_measured": true,
+        "page": "daily50_run/t01_hammer_nail_p13/index.html#feasibility-check",
+        "summary": "daily50_run/t01_hammer_nail_p13/feasibility_check/summary.json",
+        "video": "daily50_run/t01_hammer_nail_p13/feasibility_check/initialized_turn_minus90/s0_diagnostic/s0_replay.mp4",
+        "historical_sampled_support_clear_acquisition_demonstrated": true,
+        "current_scene_valid_pickup_demonstrated": false
+      }
+    },
+    {
+      "task": "t01_hammer_nail",
+      "pass": 14,
+      "task_version": 8,
+      "state": "not_executed",
+      "message": "The standard p14 pass on version 8 completed once under Link64/r16: one candidate passed clearance and arm screening, then all five nominal S0 copies lost position tracking at row 151, before the first strike or turn. No finger-object contact was detected on rows 1\u2013151. Wrist error stayed below 0.916 mm / 0.226\u00b0, while the object remained within 0.436 mm of its initial position. The runner refused scene execution; audit passed and no task success is claimed. These are same-seed copies, not five independent robustness trials. The evidence identifies missing acquisition for this reference; its cause is unresolved.",
+      "page": "search_harness/t01_hammer_nail_p14.html",
+      "updated_at_utc": "2026-12-14T07:43:27.728771+00:00",
+      "selected_bundles": 1,
+      "candidates": 13,
+      "bench_jobs": 1,
+      "bench_runs": 5,
+      "scene_sessions": 0,
+      "certified": false,
+      "judged_word": null,
+      "audit_ok": true,
+      "public_readout": "s0_overnight_assets/link64_20261214/t01_p14_public_readout.json"
+    }
+  ],
+  "current_attempt": {
+    "task": "t01_hammer_nail",
+    "pass": 16,
+    "task_version": 8,
+    "state": "queued_not_started",
+    "runtime": "r16_link64_coverplan"
+  }
 }

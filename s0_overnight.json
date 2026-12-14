@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T07:33:53.080109+00:00",
+  "updated_utc": "2026-12-14T07:48:43.279635+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -24,7 +24,7 @@
     }
   },
   "active_predictor": null,
-  "predictor_status": "unvalidated on r16; fresh probing, training, calibration and untouched qualification required; deterministic C/I screening plus mandatory real rehearsal",
+  "predictor_status": "m7 trained and calibrated on current identity; static prequalification proves it cannot meet the unchanged rejection-decision gate. Inactive, F unknown;165 qualification references remain unmeasured.",
   "checks": [
     {
       "scope": "model identity, grouped split and qualification plus predictor admission",
@@ -612,7 +612,7 @@
       "initialized_readout.json": "s0_overnight_assets/link64_20261214/initialized_readout.json"
     }
   },
-  "new_predictor_trained": false,
+  "new_predictor_trained": true,
   "new_current_checkpoint_daily50_passes": 0,
   "source_sha256": {
     "s2/outputs/harness_round/s0skill/tracknet/gap/link64_scripted_qualification/runs/empty_hand_02/qualification.json": "20d6f6a77ea57efc71c30d6f27835ea3946c929d9e82b69ec4c1b31eb155c779",
@@ -645,47 +645,10 @@
     "No complete current-checkpoint Daily50 solution claimed."
   ],
   "previous_publication": {
-    "updated_utc": "2026-12-14T06:55:15.429772+00:00",
-    "html": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.html",
-    "json": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.json",
-    "markdown": "s0_overnight_assets/link64_20261214/history/s0_overnight_20261214T065515.md",
-    "checks": [
-      {
-        "scope": "model identity, grouped split and qualification plus predictor admission",
-        "passed": 83,
-        "components": {
-          "model": 76,
-          "predictor_admission": 7
-        },
-        "evidence": "completed CPU checks reported by implementation owner; not rerun for this report"
-      },
-      {
-        "scope": "scripted backend, skill contracts, wire and public replay evidence",
-        "passed": 78,
-        "evidence": "completed focused CPU checks; separate from the native episodes"
-      },
-      {
-        "scope": "full-window contact evidence",
-        "passed": 13,
-        "additional_subtests": 4,
-        "evidence": "completed synthetic regression checks reported by implementation owner"
-      },
-      {
-        "scope": "pickup status with unknown F",
-        "passed": 10,
-        "evidence": "completed canned-score checks reported by implementation owner"
-      },
-      {
-        "scope": "configured perception compatibility and look failure propagation",
-        "passed": 26,
-        "additional_subtests": 17,
-        "evidence": "completed existing perception and five new regression checks reported by implementation owner"
-      },
-      {
-        "scope": "look/world launchers",
-        "shell_syntax_checks_passed": 2
-      }
-    ]
+    "commit": "cb6d2a076eccd13227e6608b75db8b97c2f612e7",
+    "deployment_id": 49236690596,
+    "live_verified": true,
+    "files_verified": 37
   },
   "implementation": {
     "grouped_split": "installed; mesh, source and sweep families stay isolated across declared partitions",
@@ -1002,19 +965,23 @@
   "t01_refresh": {
     "status": "zero_tick_look_world_refresh_completed",
     "previous_blocker": "stale run_case configured-perception release guard; compatibility fixes now installed",
-    "next": "align planner collision geometry before fresh blind pass14",
-    "pass_14_started": false,
+    "next": "fresh blind pass16 from standard feedback",
+    "pass_14_started": true,
     "new_scene_outcome": null,
     "preserved_failure": "An overly strict state=open check rejected a successful synchronous session/run_folder response; diagnostic retained, guard fixed and regression added.",
-    "review_before_publish": false,
+    "review_before_publish": true,
     "numbered_objects": 13,
     "recorded_planner_worlds": 1,
     "dry_planner_accepted": true,
     "dry_planner_calls": 6,
     "moved": false,
     "pickup": "UNVALIDATED",
-    "next_counted_pass": 14,
-    "task_pass_claim": false
+    "next_counted_pass": 16,
+    "task_pass_claim": false,
+    "completed_passes": [
+      14,
+      15
+    ]
   },
   "next_probe_batch": {
     "batch": "B04",
@@ -1129,12 +1096,12 @@
     "activation_receipt_sha256": "e2c1664c715fca83b3f43a33a4d6a0e207e76e6a49f6e81143dccbe8f4dacbef",
     "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
     "s0_frozen": true,
-    "fresh_native_no_s0_controls_completed": 2,
+    "fresh_native_no_s0_controls_completed": 5,
     "new_f_qualified": false,
     "new_predictor_trained": true,
     "counted_daily50_successes": 0,
     "e_contract": {
-      "expression": "E = C × I × F",
+      "expression": "E = C \u00d7 I \u00d7 F",
       "C": "collision clearance",
       "I": "arm and trajectory feasibility",
       "F": "S0 reference-tracking feasibility; unknown"
@@ -1152,7 +1119,7 @@
       "readout_sha256": "4e0ec43bd708e04833a5416277d1ad74b982f5f00a7f25a54db89db66eb81acd",
       "public_summary": "s0_overnight_assets/link64_20261214/b05_PUBLIC_READOUT.md",
       "interpretation": "s0_overnight_assets/link64_20261214/b05_READOUT.md",
-      "video_status": "three full-reference comparisons rendered, inspected and staged; current covered hand; no new physics",
+      "video_status": "published and all video/report file hashes verified on canonical site",
       "video_selected": [
         "l64_b05_hammerL_hold",
         "l64_b05_hammerL_still_plus30",
@@ -1551,12 +1518,12 @@
     },
     "active_f_status": "unknown; sealed m7 fails mathematical prequalification and remains exploratory, unqualified and inactive",
     "fresh_blind_planning": {
-      "pass": "t01_r16_p14",
-      "status": "planning_in_progress",
+      "pass": "t01_r16_p15",
+      "status": "completed_rehearsal_refused",
       "current_version": 8,
       "task_pass_claim": false,
       "successful_native_rollout_claim": false,
-      "source": "coordinator update before report publication"
+      "source": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json"
     },
     "executor_antipodal_fix": {
       "mutable_program_files_changed": 2,
@@ -1571,7 +1538,19 @@
         "source_path": "/home/jimmy/workspace/wuji-rl-gmt/s0/verification/link64-executor-antipodal-20261214/installed.json",
         "sha256": "818895293117fb79795de087097514833999211a09bd8fadfbf4ed23d8cbe957"
       }
-    }
+    },
+    "blind_task_work": {
+      "task": "t01_hammer_nail",
+      "completed_pass": 15,
+      "next_pass": 16,
+      "next_state": "queued_not_started",
+      "completed_result": "acquisition succeeded for two candidates; all failed the maintained-contact turn; no scene execution",
+      "qualified_task_success": false,
+      "readout": "s0_overnight_assets/link64_20261214/t01_p15_public_readout.json",
+      "details": "search_harness/t01_hammer_nail_p15.html",
+      "previous_readout": "s0_overnight_assets/link64_20261214/t01_p14_public_readout.json"
+    },
+    "completed_current_checkpoint_task_attempts": 2
   },
   "current_release_checks": [
     {
@@ -1589,7 +1568,7 @@
     }
   ],
   "current_no_s0_controls": {
-    "scope": "two nominal frozen-r16 scripted controls; separate from S0/F capability and benchmark task success",
+    "scope": "five nominal frozen-r16 scripted controls; empty-hand and push verified, slide/press/grasp effects unverified; no task success",
     "release": "r16_link64_coverplan",
     "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
     "robot_model_sha256": "ab16a255f6cd69b68b2d34674b19f0a921a2bd39ce47254ce2c03362f6a6221f",
@@ -1679,7 +1658,23 @@
       "supported placement",
       "general reliability",
       "force envelope"
-    ]
+    ],
+    "contact_followups": {
+      "receipt": "s0_overnight_assets/link64_20261214/r16_contact_controls.json",
+      "ticks": 864,
+      "verified_contact_skills_added": 0,
+      "policy_work": 0
+    },
+    "visibility_recovery_diagnostic": {
+      "episode": "r16_slide_reobserve_pa04_01",
+      "status": "tooling_error",
+      "ticks": 403,
+      "summary": "A separate one-shot slide visibility diagnostic stopped after the original 403-tick slide because the diagnostic constructed a public Pose without its required frame. No reveal moved, and no slide effect was certified. The failed record is preserved; the constructor and its test double are being corrected.",
+      "receipt": "s0_overnight_assets/link64_20261214/r16_slide_reobserve_error.json",
+      "sha256": "8d5f32508df3c44fef0f7677e3dce602bad8edbf5673a94691eefc0f822ac429",
+      "skill_certified": false,
+      "reveal_executed": false
+    }
   },
   "b05_continuous_readout": {
     "runtime_identity_sha256": "92910591758e7a057a7143a354772c87b0f0893e6c2c66a691338f9db38fd6cb",
