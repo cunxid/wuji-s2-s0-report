@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-14T09:03:46.063677+00:00",
+  "updated_utc": "2026-12-14T09:16:46.987842+00:00",
   "status": "active",
   "objective": "Rebuild current-S0 feasibility evidence, qualify scripted skills, and solve redesigned Daily50 tasks with measured reusable skills.",
   "runtime_identity": {
@@ -705,6 +705,13 @@
       "frozen_runtime_changed": false,
       "receipt": "s0_overnight_assets/link64_20261214/carry_place/installed.json",
       "source_proof": "s0_overnight_assets/link64_20261214/carry_place/source_proof.json"
+    },
+    "certificate_validity_and_carry_refresh": {
+      "state": "installed",
+      "renderer_tests": 7,
+      "carry_tests": 191,
+      "frozen_runtime_changed": false,
+      "receipt": "s0_overnight_assets/link64_20261214/renderer_carry_refresh/installed.json"
     }
   },
   "scripted_push_native": {
@@ -1144,7 +1151,7 @@
     "activation_receipt_sha256": "e2c1664c715fca83b3f43a33a4d6a0e207e76e6a49f6e81143dccbe8f4dacbef",
     "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
     "s0_frozen": true,
-    "fresh_native_no_s0_controls_completed": 5,
+    "fresh_native_no_s0_controls_completed": 6,
     "new_f_qualified": false,
     "new_predictor_trained": true,
     "counted_daily50_successes": 0,
@@ -1590,39 +1597,17 @@
       }
     },
     "blind_task_work": {
-      "task": "t46_table_leg",
-      "completed_pass": 11,
+      "task": "t07_battery_cover",
+      "completed_pass": 8,
       "next_pass": null,
-      "next_state": "completed_with_invalid_certificate",
-      "counted_judged_word": "PASS",
+      "next_state": "contract_capability_block",
+      "counted_judged_word": null,
       "qualified_task_success": false,
-      "completed_result": "Table-leg p11 completed once in 343.7 s and received a counted, audited judged PASS. One task-scene episode ran for 4,996 ticks (99.9 s). Runner public scene measurements report 1,080\u00b0 rotation and 6.0 mm axial feed. All 25 flat-bench copies failed full-reference tracking; their turn/holding measurements remain separate from the actual scene result. The selected corrected candidate 2 passed its maintained-turn gate in 4/5 copies, with pickup support admitted (0.8 mm median deepest holding-finger depth). The independent certificate is invalid: its reviewer disclosed exposure to another agent\u2019s operational text, and exact fixed-surface clearance could not be established. The recorded physical effect is not refuted, but this is not a solved certificate.",
-      "readout": "s0_overnight_assets/link64_20261214/t46_p11/public_readout.json",
-      "details": "search_harness/t46_table_leg_p11.html",
-      "independent_certificate": {
-        "verdict_as_written": "PASS, verified",
-        "verdict_valid": false,
-        "scope": "Provisional physical-effect finding only; invalid/incomplete review, not a solved certificate.",
-        "certified_solution_claim": false,
-        "other_agent_operational_text_exposure": true,
-        "exact_fixed_surface_clearance": "unknown",
-        "recorded_thread_turn_deg": 1080.0007825882235,
-        "recorded_thread_feed_mm": 6.002552556122563,
-        "missing_contact_ticks_grasp_through_release": 0,
-        "contact_sampling_hz": 50,
-        "physical_effect_refuted": false,
-        "seal_hashes_checked": 100,
-        "seal_hashes_requested": 100,
-        "sealed_files": 86,
-        "byte_integrity_only": true,
-        "runtime_authentication": "unknown",
-        "rerun_or_reverification_performed": false,
-        "json": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.json",
-        "report": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.md",
-        "sha256": "663fd5b35aef08379dbdfa89df341a426970ed83b5d98031f3a39d59f1780947"
-      }
+      "completed_result": "Battery-cover p8 stopped at NO_PLAN: the interface can represent the requested repeated turn, but the skill contract still excludes an in-hand turn against a resisting thread. The standard pass completed once with zero searched bundles, rehearsal copies or task-scene episodes. This is a capability-contract refusal, not a newly measured S0 tracking failure.",
+      "readout": "s0_overnight_assets/link64_20261214/t07_p8/public_readout.json",
+      "details": "search_harness/t07_battery_cover_p8.html"
     },
-    "completed_current_checkpoint_task_attempts": 8,
+    "completed_current_checkpoint_task_attempts": 9,
     "t21_preflight": {
       "status": "SHUT",
       "task_version": 5,
@@ -1735,6 +1720,20 @@
         "report": "s0_overnight_assets/link64_20261214/t46_p11/p11_verify.md",
         "sha256": "663fd5b35aef08379dbdfa89df341a426970ed83b5d98031f3a39d59f1780947"
       }
+    },
+    "t07_p8": {
+      "state": "completed_contract_refusal",
+      "task_version": 9,
+      "pass": 8,
+      "counted": false,
+      "judged_word": null,
+      "audit_ok": true,
+      "scene_sessions": 0,
+      "bench_copies": 0,
+      "certified": false,
+      "readout": "s0_overnight_assets/link64_20261214/t07_p8/public_readout.json",
+      "page": "search_harness/t07_battery_cover_p8.html",
+      "summary": "Battery-cover p8 stopped at NO_PLAN: the interface can represent the requested repeated turn, but the skill contract still excludes an in-hand turn against a resisting thread. The standard pass completed once with zero searched bundles, rehearsal copies or task-scene episodes. This is a capability-contract refusal, not a newly measured S0 tracking failure."
     }
   },
   "current_release_checks": [
@@ -1947,6 +1946,7 @@
       ]
     },
     "grasp_diagnostic_chronology_newest_first": [
+      "carry_refresh_diagnostic",
       "carry_place_diagnostic",
       "grasp_active_hold_diagnostic",
       "grasp_phase_diagnostic",
@@ -2043,6 +2043,43 @@
       "source_proof": "s0_overnight_assets/link64_20261214/carry_place/source_proof.json",
       "before_image": "s0_overnight_assets/link64_20261214/carry_place/head_00312.png",
       "after_image": "s0_overnight_assets/link64_20261214/carry_place/head_00356.png"
+    },
+    "carry_refresh_diagnostic": {
+      "ticks": 357,
+      "phase_ticks": [
+        213,
+        49,
+        50,
+        1,
+        44
+      ],
+      "target_refresh_ticks": 1,
+      "target_refresh_verified": true,
+      "requested_carry_mm": 30,
+      "palm_endpoint_error_mm": 0.314467424983522,
+      "within_pose_tolerance": true,
+      "carry_skill_verified": false,
+      "carry_skill_held": "no",
+      "same_tick_estimate_held": "unknown",
+      "same_tick_estimate_ok": false,
+      "failure_code": "grasp_slip",
+      "fresh_unsupported_held_points": 0,
+      "support_connected_points": 297,
+      "grip_loaded": false,
+      "gripping_fingers": 2,
+      "descent_executed": false,
+      "release_executed": false,
+      "composition_completed": false,
+      "verified_skills": [],
+      "policy_drove_ticks": 0,
+      "s0_invocation_counters_zero": 5,
+      "source_hashes_rechecked_by_root": 13,
+      "summary": "A one-tick (20 ms) refresh renewed the existing firm finger targets before the same 30 mm carry. The refresh passed its endpoint gate with 285 fresh held points and five gripping fingers. The carry reached the palm goal within 0.315 mm, but returned grasp_slip: grip load was lost, no fresh unsupported held points remained, and 297 hand-volume points were support-connected. The routine stopped before lowering or releasing. No carry/place skill is certified.",
+      "limits": "The move reports held=no; the separate same-tick in-hand estimate fails and reports held=unknown. Saved prefix state and depth match carry01; small RGB differences are documented. All 357 policy-drive samples and five S0 counters are zero. The audit establishes endpoint evidence, not the physical cause or time of loss. Both renewed targets and an extra 20 ms changed, so this is not a causal effect estimate.",
+      "readout": "s0_overnight_assets/link64_20261214/carry_refresh/independent_readout.json",
+      "report": "s0_overnight_assets/link64_20261214/carry_refresh/independent_readout.md",
+      "manifest": "s0_overnight_assets/link64_20261214/carry_refresh/independent_manifest.json",
+      "runtime_rehash": "s0_overnight_assets/link64_20261214/carry_refresh/independent_receipt.json"
     }
   },
   "b05_continuous_readout": {

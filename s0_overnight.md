@@ -1,3 +1,13 @@
+# Latest completed diagnostics · 2026-12-14T09:16:46.987842+00:00
+
+Battery-cover p8 stopped at NO_PLAN: the interface can represent the requested repeated turn, but the skill contract still excludes an in-hand turn against a resisting thread. The standard pass completed once with zero searched bundles, rehearsal copies or task-scene episodes. This is a capability-contract refusal, not a newly measured S0 tracking failure.
+
+[Standard pass page](search_harness/t07_battery_cover_p8.html). **62 completed harness attempts, 6 task-scene episodes, 0 certified current-version solutions.**
+
+A one-tick (20 ms) refresh renewed the existing firm finger targets before the same 30 mm carry. The refresh passed its endpoint gate with 285 fresh held points and five gripping fingers. The carry reached the palm goal within 0.315 mm, but returned grasp_slip: grip load was lost, no fresh unsupported held points remained, and 297 hand-volume points were support-connected. The routine stopped before lowering or releasing. No carry/place skill is certified. The move reports held=no; the separate same-tick in-hand estimate fails and reports held=unknown. Saved prefix state and depth match carry01; small RGB differences are documented. All 357 policy-drive samples and five S0 counters are zero. The audit establishes endpoint evidence, not the physical cause or time of loss. Both renewed targets and an extra 20 ms changed, so this is not a causal effect estimate.
+
+[Independent audit](s0_overnight_assets/link64_20261214/carry_refresh/independent_readout.md).
+
 # Latest task-scene result · 2026-12-14T09:00:09.953517+00:00
 
 Table-leg p11 completed once in 343.7 s and received a counted, audited judged PASS. One task-scene episode ran for 4,996 ticks (99.9 s). Runner public scene measurements report 1,080° rotation and 6.0 mm axial feed. All 25 flat-bench copies failed full-reference tracking; their turn/holding measurements remain separate from the actual scene result. The selected corrected candidate 2 passed its maintained-turn gate in 4/5 copies, with pickup support admitted (0.8 mm median deepest holding-finger depth). The independent certificate is invalid: its reviewer disclosed exposure to another agent’s operational text, and exact fixed-surface clearance could not be established. The recorded physical effect is not refuted, but this is not a solved certificate.
