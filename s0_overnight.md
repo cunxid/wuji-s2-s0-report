@@ -1,3 +1,19 @@
+# T26 current observation and initial geometry
+
+After the include-context resolver fix passed five focused and 25 installed checks, t26’s third observation attempt opened a normal capture session. Its initial public view was at tick 0 / time 0, and observed runtime fields matched the normal launch; normal close used 300 ticks. Capture completed, but geometry production rejected two spellings of the same canonical run path (release symlink versus workspace path). That exit-1 binding failure and the earlier two pre-session refusals remain preserved. No task plan ran.
+
+A one-line canonical run-path correction and persistent regression were installed; one focused check and all 26 installed tests passed. A fresh derived output then produced recorded-initial-pose geometry for six numbered objects and four loose bodies, with sealed initial-pose and joint output hashes. It reused the unchanged successful capture, opened no new scene session and left the frozen release unchanged. This establishes the bounded capture/projection result, not task execution, physical capability or a qualified clearance world.
+
+A generic public-number probe produced lift-8-cm/set-back bundles for numbers 1, 2 and 3. Their reported I values were 0.0653, 0.5497 and 0.0, with 6/36, 2/36 and 0/36 feasible grasps respectively. Number 0 had no library mesh, and numbers 4/5 had no mapped mesh. These are source-preparation observations, not task plans or physical-infeasibility findings.
+
+The first dry-source invocation returned outer-shell status 0 but produced no public source receipt, so it did not qualify a source. The coordinator recorded a child exit 1 before session creation from a premature RUNNER_LOOK_DIR override; this detail is an execution note, not a field in that first public readout. Two fresh invocations then used the already-generated number-1 and number-2 bundles from the same current LOOK with no commit. Both opened the normal runtime, refused the bundle grasp before planner execution, and reported moved=false and source_qualified=false: the required initial locate plus planner-world source was incomplete. No t26 task plan ran, no source was qualified for clearance or execution, and no further t26 generic retry is included.
+
+The combined recovery/3D-owner candidate’s first existing-regression wrapper passed 16 of 17 calls. The remaining call reached planner → collision → MuJoCo and was blocked by the wrapper’s no-native import guard. Its import receipt also flags an unexpected parent-package path; whether that spelling resolves to the expected frozen package remains pending review. Both wrapper failures are retained; a corrected wrapper is pending. The perception candidates remain inactive, with no new service, native-runtime, skill or task qualification.
+
+Totals remain 75 completed harness attempts, 14 task-scene episodes, zero certified current-version solutions and 22 current-checkpoint attempts. Observation-only sessions are separate from counted task scenes.
+
+[Exact capture, installation and regression receipts](s0_overnight.html#t26-observation-projection).
+
 # Current-observation and depth-recovery checks
 
 The recovery v2 test-oracle amendment passed all four focused tests; the original 3/4 result and exact-thinning follow-up remain preserved below. Replaying the same saved observation produced ten objects while preserving the original six objects’ exact geometry, point clouds and relative order. Normal sorting changed their numbers to 2, 3, 4, 6, 7 and 9; four additions occupied 0, 1, 5 and 8.

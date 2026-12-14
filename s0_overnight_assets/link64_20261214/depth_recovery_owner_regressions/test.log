@@ -1,0 +1,29 @@
+...............F.                                                        [100%]
+=================================== FAILURES ===================================
+_ test_the_world_lists_the_located_objects_by_the_number_s2_sees_and_the_viewpoint _
+
+    def test_the_world_lists_the_located_objects_by_the_number_s2_sees_and_the_viewpoint():
+        """A planner refusal names the object in the way by its number on S2's marked picture: perception leaves the
+        located objects' boxes (and where the camera stands) in the world's stats, numbered as ``locate`` numbers them."""
+>       from s2.dexharness.cap.providers.planner import scene_object_of
+
+../wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/tests/test_perception.py:2139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/planner.py:203: in <module>
+    from .collision import (
+../wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/providers/collision.py:88: in <module>
+    import mujoco
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <__main__.NoNative object at 0x7805e0d517d0>, fullname = 'mujoco'
+path = None, target = None
+
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split(".")[0] in {"mujoco", "mujoco_warp", "torch", "handson"}:
+>           raise ImportError("native/policy import outside analytic suite: " + fullname)
+E           ImportError: native/policy import outside analytic suite: mujoco
+
+/tmp/link64-depth-recovery-owner-overlay-20261214/run_regressions.py:55: ImportError
+=========================== short test summary info ============================
+FAILED ../wuji-rl-gmt-releases/r16_link64_coverplan/s2/dexharness/cap/tests/test_perception.py::test_the_world_lists_the_located_objects_by_the_number_s2_sees_and_the_viewpoint
+1 failed, 16 passed in 5.89s
