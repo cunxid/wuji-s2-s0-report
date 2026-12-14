@@ -1,0 +1,308 @@
+{
+  "kind": "s0_feasibility_study",
+  "counted_task_pass": false,
+  "scene_executed": false,
+  "state": "in_progress",
+  "updated_at_utc": "2026-12-14T01:17:05.679750+00:00",
+  "headline": "S0 delivered about 90 degrees of in-hand rotation from an initialized grasp; a valid pickup is still unresolved.",
+  "interpretation": "In five copies, the negative axial turn delivered 91.3-94.9 degrees relative to the palm, with wrist rotation below 0.028 degrees and finger contact at all 241 recorded samples, including the final one-second hold. The hammer remained above the support. This is approximate axial reorientation: off-axis swing during motion reached 13.3-16.4 degrees and mesh-center drift reached 10.4-16.3 mm. Post-turn axial error stayed within 4.93 degrees; maximum full orientation error during the authored turn window ranged from 22.6 to 34.7 degrees, and maximum object-to-palm position error from 14.9 to 17.4 mm. The opposite direction lost tracking in every copy. The successful turn starts from an elevated recorded grasp with velocities reset; its source pickup was inadmissible because fingers crossed the support. We have not demonstrated a complete redesigned-task solution.",
+  "limits": "All five-copy groups use seed 42; these are protocol copies, not independent randomized trials. Contacts are sampled at 50 Hz, exclude palm contact and forces, and have the runtime sensor timing within a 5 ms physics substep. Support overlap is estimated from recorded collision-mesh states; finger joints are recorded at reduced precision. The bench disables hand-ground contacts, so tracking success alone does not establish support admissibility. Initialized-grasp evidence cannot certify acquisition. No task-scene execution or physical-impossibility proof is claimed.",
+  "trials": [
+    {
+      "label": "Generated g01, original pickup",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": 8.9,
+      "result": "Lifted with sustained sampled finger contact, but holding fingers crossed the support: rejected.",
+      "job": "rptest_t01_feasibility_pickup_clear_20261214T005543Z",
+      "item": "c1"
+    },
+    {
+      "label": "Generated w07, alternate grasp",
+      "runs": 5,
+      "tracked": 2,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": 20.1,
+      "result": "All copies reached release; holding fingers crossed the support: rejected. Three copies lost tracking after release.",
+      "job": "rptest_t01_feasibility_pickup_clear_20261214T005543Z",
+      "item": "c2"
+    },
+    {
+      "label": "Generated g01, grasp raise 16 mm",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No pickup: no finger contact during the requested hold. Zero holding-depth measurement is vacuous.",
+      "job": "rptest_t01_feasibility_pickup_height_20261214T005826Z",
+      "item": "c1"
+    },
+    {
+      "label": "Generated g01, grasp raise 20 mm",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No pickup: no finger contact during the requested hold. Zero holding-depth measurement is vacuous.",
+      "job": "rptest_t01_feasibility_pickup_height_20261214T005826Z",
+      "item": "c2"
+    },
+    {
+      "label": "Generated g01, grasp raise 24 mm",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No pickup: no finger contact during the requested hold. Zero holding-depth measurement is vacuous.",
+      "job": "rptest_t01_feasibility_pickup_height_20261214T005826Z",
+      "item": "c3"
+    },
+    {
+      "label": "Generated g01, palm tilt 5 degrees",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 4.8,
+      "result": "Some transient lift, but no copy retained the grasp; holding fingers also crossed the support.",
+      "job": "rptest_t01_feasibility_pickup_tilt_20261214T010231Z",
+      "item": "c1"
+    },
+    {
+      "label": "Generated g01, palm tilt 10 degrees",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No retained pickup; at most one sampled contact.",
+      "job": "rptest_t01_feasibility_pickup_tilt_20261214T010231Z",
+      "item": "c2"
+    },
+    {
+      "label": "Generated g01, palm tilt 15 degrees",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": 0.0,
+      "result": "No retained pickup; at most one sampled contact.",
+      "job": "rptest_t01_feasibility_pickup_tilt_20261214T010231Z",
+      "item": "c3"
+    },
+    {
+      "label": "Original synchronized mocap g00",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": null,
+      "result": "No sustained acquisition. Contact begins shortly before position tracking fails. Raw reference has no generated pickup phase; full-record support measurements are in the evidence.",
+      "job": "rptest_t01_feasibility_raw_controls_20261214T010657Z",
+      "item": "raw_g00"
+    },
+    {
+      "label": "Original synchronized mocap g01",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": null,
+      "result": "No sustained acquisition. Contact begins shortly before position tracking fails. Raw reference has no generated pickup phase; full-record support measurements are in the evidence.",
+      "job": "rptest_t01_feasibility_raw_controls_20261214T010657Z",
+      "item": "raw_g01"
+    },
+    {
+      "label": "Repeated generated g01 control",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": null,
+      "result": "Tracking reproduced; this reference already failed the pickup support check. The new phase-free measurement does not assign a pickup window.",
+      "job": "rptest_t01_feasibility_raw_controls_20261214T010657Z",
+      "item": "generated_g01_control"
+    },
+    {
+      "label": "Initialized elevated grasp: hold still",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": null,
+      "result": "Pose tracking retained. One final sample in each copy has no reported finger contact; palm contact is not measured. No pickup performed.",
+      "job": "rptest_t01_feasibility_isolated_turn_20261214T011133Z",
+      "item": "hold_control"
+    },
+    {
+      "label": "Initialized elevated grasp: +90 degrees",
+      "runs": 5,
+      "tracked": 0,
+      "held_to_release": 0,
+      "pickup_holding_depth_mm_max": null,
+      "result": "All copies lost tracking and developed contact gaps. A good final axial angle in one copy did not establish retained grasp.",
+      "job": "rptest_t01_feasibility_isolated_turn_20261214T011133Z",
+      "item": "turn_plus90"
+    },
+    {
+      "label": "Initialized elevated grasp: -90 degrees",
+      "runs": 5,
+      "tracked": 5,
+      "held_to_release": 5,
+      "pickup_holding_depth_mm_max": null,
+      "result": "Delivered 91.3-94.9 degrees of axial reorientation with 241/241 contact samples per copy and no support overlap. Conditional on the initialized grasp; no pickup or task execution.",
+      "job": "rptest_t01_feasibility_isolated_turn_20261214T011133Z",
+      "item": "turn_minus90"
+    }
+  ],
+  "replays": [
+    {
+      "slug": "initialized_turn_minus90",
+      "title": "Measured in-hand turn from an initialized elevated grasp",
+      "caption": "Actual S0, turn_minus90, copy 0, shown without rerunning physics. Requested -90 degrees; measured final axial turn -91.30 degrees. Wrist rotation stays below 0.028 degrees. All five copies and their full-window errors are retained in the evidence. The video begins already holding the hammer; the source pickup failed the support check."
+    },
+    {
+      "slug": "pickup_rejected",
+      "title": "Why 5/5 tracking does not certify a usable pickup",
+      "caption": "Actual S0, generated g01 pickup, copy 0. The hammer lifts and all five copies pass stock tracking, but holding fingers overlap the support by approximately 8.9 mm during pickup. This reference is rejected by the existing support check."
+    }
+  ],
+  "receipts": [
+    {
+      "label": "t01_feasibility_pickup_clear_20261214T005543Z",
+      "job": "rptest_t01_feasibility_pickup_clear_20261214T005543Z",
+      "runs": 10,
+      "record_sha256": "43f26f4a696c4143f60d57d028861be3d092be6d24e9bd9b535eb2c060a084b8",
+      "source": "gap/t01_feasibility_pickup_clear_20261214T005543Z",
+      "hashes": {
+        "plan.json": "fa57100233108279cae27890b25ee888a81d2e33a77e60c76a2da68b49bbd3ef",
+        "search.py": "755090936fe87d2bff8ba5cec7740e6bc6c84b5d517bddc69546ff86249cc7ca",
+        "chosen.json": "5a8cec42b395a2f576ea3758eee29b1efaafe654e1c963409a6dae9a0d987b39",
+        "prelaunch.json": "c42c0a7eea13f3abd6cb43470bddf581ea3436ca2bfb645c11d028f858e32d73",
+        "rehearsal.json": "416c9fdf9c1d2768683b8d61eac306d843e8f24c4fab7933d3fd29bfbc96e125",
+        "public_motion_metrics.json": "97a8ff6975cf33685a74eaede8cfd9d2c59535f4ca98ef301fe9731c9288cfe8",
+        "under_support.json": "b62b124ac6aaeca28a5f36e1999f3f3f225c2f11e52c8cc5a97969121ebdbb47"
+      }
+    },
+    {
+      "label": "t01_feasibility_pickup_height_20261214T005826Z",
+      "job": "rptest_t01_feasibility_pickup_height_20261214T005826Z",
+      "runs": 15,
+      "record_sha256": "620c23e3e9eb26b09fb7e5746aa6e0d89fdd495b8fe0b440d0a1522352fb1c25",
+      "source": "gap/t01_feasibility_pickup_height_20261214T005826Z",
+      "hashes": {
+        "plan.json": "60db6624f80457848432c1bb7ca4ade3f47be0b0c5fd3251d010b3ab27f94e31",
+        "search.py": "cbe785800548cd7e809c2dc7192ab01bf81758ff925f947750ff22bf649b5570",
+        "chosen.json": "fa182ca932ece17d51c73742a7dfbf9bfa926bcc284e1effd5020721130ba099",
+        "prelaunch.json": "0f1f971f03d02ab5a0dd51124c153711c0b9cd214be741eb180eb93aaae49fa4",
+        "rehearsal.json": "becaabe749b338751c84198835a28ac6f630c2fa9ca77f2ba0b386f2d3a9a0cc",
+        "public_motion_metrics.json": "2835b742d20e948639bedbad62fc9bc49ab98998c513d3f99ad091aa97b6d6b1",
+        "under_support.json": "35fc4f15fd845a6a0097bb016e053e7e2c378b97f8d579e1f4cee724ac440239"
+      }
+    },
+    {
+      "label": "t01_feasibility_pickup_tilt_20261214T010231Z",
+      "job": "rptest_t01_feasibility_pickup_tilt_20261214T010231Z",
+      "runs": 15,
+      "record_sha256": "2619ab680db0fc0eae5ff02cb059fa139b38fc2a42aea1274dab574e10c0259a",
+      "source": "gap/t01_feasibility_pickup_tilt_20261214T010231Z",
+      "hashes": {
+        "plan.json": "25dd9bee6bada7dd5645cc97c020ec0436304dc60971daf01a0688a217ffffc1",
+        "search.py": "20ea2bb92dc7351b33ac769640ecc413c280b5e76ae11c47bf76f168acb3b376",
+        "chosen.json": "e60b5fab93b502fc2f1055691badebcf837587ec99cc91f17d4374f2333ebf25",
+        "prelaunch.json": "0c13dbef418dfe5449c9a3eeecf17f0330af2b6674a4349d38691fd72c0ac1f3",
+        "rehearsal.json": "e559d057e4cf5150c8cafbeec7a35a727bec2562bd7de0c243e64c78a81f976d",
+        "public_motion_metrics.json": "c11e7b1e5947efa597ea74748cd34b25090581ffacb02bd5961ac3cda3bd0e88",
+        "under_support.json": "30e1c53f54e1aacc9e3e745ee7d43c8f588ea76452c53a7af23463110734a4ce"
+      }
+    },
+    {
+      "label": "t01_feasibility_raw_controls_20261214T010657Z",
+      "job": "rptest_t01_feasibility_raw_controls_20261214T010657Z",
+      "runs": 15,
+      "record_sha256": "b50e426d1ac44053f1f30188f957364f0603bcd35cab3b165219daf946848e0e",
+      "source": "gap/t01_feasibility_raw_controls_20261214T010657Z",
+      "hashes": {
+        "prelaunch.json": "bf351a64df0987edc76d9f8fbc94e8c2cfdb229c732ebd9d763415fe7aa6a918",
+        "manifest.json": "e33643d960262a5c3e341981b3ab0a6ed7026a012c82b52385067d64c65d9be1",
+        "reference_equality.json": "504f3c1a9a0443c790416c94df8c7dc449d21390ca406acaf37513f7a461bdff",
+        "independent_input_review.json": "7de63d7d54f81575183e90991b472e2802baedf47645bd9b8c2827732d9b2dfe",
+        "public_direct_metrics.json": "2722407eae8ca2609487a76c563488a8b5b6029c0d3717edd9d79dc5b10512fb",
+        "result_summary.json": "5ffb7412b7e4874e1ed6a0952faa77dd7be5777e32fcf5b372fff025a476044e",
+        "accounting_receipt.json": "c87fa21697919ec741085a76a42cdc263eb9f7a49eb7f592794f75ab92ffa83a"
+      }
+    },
+    {
+      "label": "t01_feasibility_isolated_turn_20261214T011133Z",
+      "job": "rptest_t01_feasibility_isolated_turn_20261214T011133Z",
+      "runs": 15,
+      "record_sha256": "7962ae60ddc54367adf5c2a18c9e901f13228985a2f81ed12d87610ecd9b7ad1",
+      "source": "gap/t01_feasibility_isolated_turn_20261214T011133Z",
+      "hashes": {
+        "plan.json": "9424c8e4fbd8b166989a2788a95ed09927a95db9adfb5d419459572110fbb558",
+        "manifest.json": "478aa1ce2961132ae6d733a5e2c8f2b61376ede317172b2b0d83a8272626560d",
+        "windows.json": "38779afc8d1e5f606f792b0b341be59d3e8d348fcfe8137dfe33f2a72b25b40a",
+        "initial_state.npz": "ae64fbf7a179afe6b1993dad498f68a9dc79737d840e94ef93e1208b27232b9e",
+        "reference_comparison.json": "38f8562d08a2ed582e9493a49b5e97493fd4946a4c08d6d1b26c061be07b56fe",
+        "prelaunch.json": "7355e1eb0ca0da5cdb0f736f70138ff0619b4e56b185647b9790629e5bebdabb",
+        "public_window_metrics.json": "51518ce9fd7f0c7f0e08d21be5555c25be6294aa5ed892b7c035c5e79f6343a8",
+        "result_summary.json": "998dd5daa277e7bfe1e98945b7b47c3078dd9e12f5b35d3ab8d7e4b88adb0f67",
+        "accounting_receipt.json": "579cec0ad646c40f649c8f31933a5bacb91bffe4846fcecfe22e1d8ea558592e"
+      }
+    }
+  ],
+  "evidence": [
+    "generated_pickup_evidence.json",
+    "raw_control_evidence.json",
+    "raw_control_summary.json",
+    "isolated_turn_evidence.json",
+    "isolated_turn_summary.json",
+    "experiment_inventory.json",
+    "isolated_geometry_contact_review.json",
+    "isolated_input_review.json"
+  ],
+  "decision": {
+    "exact_p13_reference": "rejected by existing scene-clearance checks and failed current S0 execution",
+    "working_current_task_reference": "not demonstrated",
+    "physical_impossibility": "not established",
+    "isolated_in_hand_rotation": "negative axial turn demonstrated numerically from initialized elevated grasp; positive direction failed"
+  },
+  "physics_findings": {
+    "hand_ground_contacts_enabled": false,
+    "hand_object_contacts_enabled": true,
+    "object_ground_contacts_enabled": true,
+    "settings_changed": false,
+    "source": [
+      "config/wh120/env_cfgs/base_env_cfg.py:50",
+      "assets/robots/wh120/single_hand_floating_cfg.py:57-71",
+      "mjlab/terrains/terrain_entity.py:255-260",
+      "assets/mesh_object.py:91-92"
+    ]
+  },
+  "isolated_turn": {
+    "initialized_grasp": true,
+    "source_pickup_admissible": false,
+    "reset_velocities_zero": true,
+    "actual_axial_turn_degrees": [
+      -91.29897293876913,
+      -94.92145958259626,
+      -92.88704754880959,
+      -94.85399457773929,
+      -93.01198392047625
+    ],
+    "contact_samples_per_copy": [
+      241,
+      241,
+      241,
+      241,
+      241
+    ],
+    "samples_per_copy": 241,
+    "wrist_rotation_max_degrees": 0.02756022885105488,
+    "post_turn_seconds": 1,
+    "physical_time_seconds": 4.8,
+    "full_pose_error_is_not_axial_error": true,
+    "independent_review": "isolated_geometry_contact_review.json",
+    "axis_thing": [
+      0,
+      0,
+      1
+    ],
+    "anchor_row": 90
+  },
+  "inventory_sha256": "74be36ed24449aaa84154cc73d0f8789dfec7118812baeee543bd3dafc5febfb"
+}
