@@ -1,18 +1,54 @@
 {
-  "updated_utc": "2026-12-14T03:52:56.521670+00:00",
-  "state": "blocked_authentication",
+  "updated_utc": "2026-12-14T03:57:14.340290+00:00",
+  "state": "checkpoint_replaced_runtime_pending",
   "target_checkpoint": "checkpoints/s0_link64_v25/model_39999.pt",
   "target_published_utc": "2026-12-03T06:48:33Z",
   "target_revision": "21297969ca7b741bff20d91bf8ba4d816fdab4ae",
   "target_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
-  "downloaded": false,
-  "deleted_old_checkpoints": false,
+  "downloaded": true,
+  "deleted_old_checkpoints": true,
   "cleanup_regular_files": 31,
   "cleanup_symlinks": 1,
   "cleanup_regular_bytes": 4074007627,
-  "reason": "Hugging Face weight download requires authentication; request returned HTTP 401. No HF login is configured in this session.",
-  "next_step": "Authenticate with hf auth login and obtain access to the model repository. Verify the new checkpoint before deleting prior S0 weights.",
-  "current_local_checkpoint": "checkpoints/auto3_cfpm_mixed_v25/model_39999.pt",
+  "reason": "Checkpoint replacement and old-weight cleanup completed. Existing harness code still targets the retired November actor and observation layout.",
+  "next_step": "Integrate matching Link64 observation/network code, validate strict checkpoint loading, then run a separately identified S0 rollout.",
+  "current_local_checkpoint": "checkpoints/s0_link64_v25/model_39999.pt",
   "current_harness_changed": false,
-  "new_controller_compatibility_verified": false
+  "new_controller_compatibility_verified": false,
+  "sha256_verified": true,
+  "size_verified": true,
+  "cleanup_verified": true,
+  "previous_local_checkpoint": "checkpoints/auto3_cfpm_mixed_v25/model_39999.pt",
+  "remaining_s0_policy_files": 1,
+  "remaining_archived_training_weights": 0,
+  "new_controller_inference_tested": false,
+  "new_controller_rollout_tested": false,
+  "compatibility_evidence": {
+    "new_actor_surface_config": [
+      64,
+      27,
+      "linksimple"
+    ],
+    "new_encoder_first_weight_shape": [
+      64,
+      26
+    ],
+    "old_encoder_first_weight_shape": [
+      64,
+      22
+    ],
+    "new_token_encoder": true
+  },
+  "validation": [
+    "Pinned size and SHA256 match",
+    "CPU weights_only=True checkpoint inspection",
+    "Every cleanup target identity verified before deletion",
+    "All 32 old paths absent",
+    "Latest-only downloader rerun verified the single remaining checkpoint"
+  ],
+  "git_history_rewritten": false,
+  "remote_hf_files_deleted": false,
+  "unrelated_model_weights_preserved": true,
+  "benchmark_data_preserved": true,
+  "local_receipt": "s0/provenance/checkpoint-replacement-20261214.json"
 }
