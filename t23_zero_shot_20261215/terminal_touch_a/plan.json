@@ -1,0 +1,222 @@
+{
+  "instruction": "Put the milk carton into the microwave and close the door. Tip it through the low opening, then stand it upright on the turntable before closing the door.",
+  "why": "Carry the carton horizontally through the low opening, then stand it upright on the currently exposed turntable. After set-down, make one guarded touch on the visible sliding pad; its relation to door closure and subsequent tray motion is an unverified hypothesis.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 1,
+        "what": "milk carton",
+        "shape": "block",
+        "mesh": {
+          "body": "carton",
+          "asset": "cubeh7_local_mocap",
+          "file": "gt/carton.stl",
+          "pose": [
+            -0.26000040769577026,
+            -0.42000091075897217,
+            1.0169984102249146,
+            0.7070931196212769,
+            0.707120418548584,
+            -2.3690015495958505e-06,
+            5.388857971411198e-06
+          ],
+          "extents_m": [
+            0.05400000140070914,
+            0.05400000140070914,
+            0.07000000029802321
+          ],
+          "long_axis_world": [
+            4.270933616303582e-06,
+            -0.999999965424375,
+            -3.8606489147634706e-05
+          ],
+          "middle_in_its_frame": [
+            0.0,
+            0.0,
+            0.00800000037997961
+          ],
+          "middle": [
+            -0.2600003735282986,
+            -0.428000911132917,
+            1.0169981013729763
+          ],
+          "aabb_middle_world": [
+            -0.26000037352829974,
+            -0.42800091086234676,
+            1.0169981013729867
+          ],
+          "lowest_z": 0.9899964541539044,
+          "stands_status": "unmeasured"
+        }
+      },
+      "repeat": 1,
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.2600003735282986,
+          "y": -0.428000911132917,
+          "z": 1.0169981013729763,
+          "axis": [
+            4.270933616303582e-06,
+            -0.999999965424375,
+            -3.8606489147634706e-05
+          ],
+          "what": "observed horizontal carton"
+        },
+        {
+          "name": "K2",
+          "x": -0.2600003735282986,
+          "y": -0.428000911132917,
+          "z": 1.09,
+          "axis": [
+            4.270933616303582e-06,
+            -0.999999965424375,
+            -3.8606489147634706e-05
+          ],
+          "what": "lift clear of stand",
+          "free_height": true
+        },
+        {
+          "name": "K3",
+          "x": -0.145,
+          "y": -0.22,
+          "z": 1.026,
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "what": "horizontal at mouth, explicit stroke passes low lip and returns"
+        },
+        {
+          "name": "K4",
+          "x": -0.195,
+          "y": -0.22,
+          "z": 1.105,
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "what": "lift over extended turntable",
+          "free_height": true,
+          "final_region": true
+        },
+        {
+          "name": "K5",
+          "x": -0.195,
+          "y": -0.22,
+          "z": 1.105,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "what": "stand upright clear of support",
+          "free_height": true,
+          "final_region": true,
+          "upright": true
+        },
+        {
+          "name": "K6",
+          "x": -0.195,
+          "y": -0.22,
+          "z": 1.054,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "what": "25 mm above rest",
+          "final_region": true,
+          "upright": true
+        },
+        {
+          "name": "K7",
+          "x": -0.195,
+          "y": -0.22,
+          "z": 1.029,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "what": "upright at rest on turntable",
+          "final_region": true,
+          "upright": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "press",
+          "at": 3,
+          "to": [
+            -0.025,
+            -0.22,
+            1.026
+          ],
+          "speed_m_s": 0.08,
+          "hold_s": 0.3
+        }
+      ],
+      "place": {
+        "what": "on the exposed microwave turntable",
+        "support_z": 0.994,
+        "set_down": true,
+        "through": false,
+        "tolerance_mm": 20,
+        "tolerance_from": "54 mm square footprint fits within the observed central turntable support; restrict middle to 20 mm of (-0.195,-0.22).",
+        "attitude_matters": true,
+        "may_touch": [
+          {
+            "what": "observed extended turntable",
+            "center": [
+              -0.19499957517924946,
+              -0.21999999999999997,
+              0.987
+            ],
+            "size": [
+              0.21804334458242597,
+              0.21804355351064997,
+              0.014000001999999956
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "skill": "scripted_touch",
+      "at_world": [
+        -0.4,
+        -0.535,
+        0.9175
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "travel_m": 0.06,
+      "retreat_m": 0.06,
+      "guard": 0.3
+    }
+  ],
+  "free": {
+    "grasp": "all public usable construction grasps",
+    "acquisition": "along -0.03..0.02 m, side -0.03..0.03 m, raise 0..0.03 m with settle false; independently vary",
+    "height_delta": "-0.01..0.04 m for K2/K4/K5 only",
+    "upright_heading": "-180..180 degrees after the horizontal passage; compare with acquired posture",
+    "placement": "dx and dy each -0.01..0.01 m within 20 mm radius, same for K4..K7",
+    "timing": "carry speed 0.06..0.16 m/s; grasp scale 1.0..2.2"
+  },
+  "assumed": [
+    "Carton own +z is its upright axis from mesh and labelled appearance; direction changes from world -y to +z. No shaft, physical in-hand pivot, or axial working face applies.",
+    "The observed opening lies between floor z=0.980 and lip underside z=1.056; horizontal 54 mm height permits nominal 1.026 m middle, but hand/flange clearance remains to be checked.",
+    "The full horizontal insertion and return precede upright set-down on the observed extended support. This does not establish that the later upright carton will clear the low lip when the tray moves.",
+    "The pad working surface is the x=-0.400 face with outward normal -x; its measured slide axis is +x. Visible linkage suggests closure, but no public causal coupling from pad to door is known.",
+    "Door hinge is at (-0.105,-0.070,0.940), axis -z. Closing decreases its 95.1-degree opening and couples to inward tray translation. Terminal pad touch does not certify that motion.",
+    "The fixed terminal point has no target-motion detection or correspondence certificate. Empty-hand handoff and fresh measured-state IK/collision check are pending; initial S0 admission applies only to transport.",
+    "Acquisition, stable upright release, retention, target contact and complete task success remain unknown; no current qualified F or compatible pinned recipe."
+  ]
+}
