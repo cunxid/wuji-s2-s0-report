@@ -1,0 +1,1145 @@
+{
+  "status": "pass",
+  "manifest_sha256": "ab884e66c361281c006942f03262204c7c52820cf436fd3f68d41e9346902814",
+  "patch_sha256": "d4c46b43fa4a5a7af2ac2ba2436bf490181e24dc6c218c0e1f7ebe61dcb7e79b",
+  "baseline_positive": {
+    "accepted": false,
+    "type": "ValueError",
+    "error": "no uniquely associated occupied geometry in work body"
+  },
+  "exact_cases": [
+    {
+      "name": "exact_nested_aggregate_admitted",
+      "accepted": true
+    },
+    {
+      "name": "foreign_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 3"
+    },
+    {
+      "name": "unlisted_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 3"
+    },
+    {
+      "name": "same_owner_nonworking_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "contact exceeds declared tool working feature"
+    },
+    {
+      "name": "all_owned_rows_support_refused",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "name": "support_collision_with_valid_other_owned_row",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 3"
+    },
+    {
+      "name": "exit_bridge_keeps_strict_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 4 box 0"
+    },
+    {
+      "name": "entry_bridge_keeps_strict_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 0"
+    },
+    {
+      "name": "penetration",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool contact exceeds declared penetration"
+    },
+    {
+      "name": "work_patch",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool contact exceeds declared work patch"
+    },
+    {
+      "name": "foreign_translation_midpoint_collision",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 1 box 1"
+    },
+    {
+      "name": "missing_box_ids",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "bool_geom_id",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "float_geom_id",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "negative_geom_id",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "duplicate_geom_id",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "wrong_row_count",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact partition"
+    },
+    {
+      "name": "outside_partition_collision",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact partition"
+    },
+    {
+      "name": "excluded_partition_collision",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact partition"
+    },
+    {
+      "name": "excluded_shape",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid excluded contact boxes"
+    },
+    {
+      "name": "unknown_owned_id",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact ownership"
+    },
+    {
+      "name": "empty_owned_ids",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact ownership"
+    },
+    {
+      "name": "duplicate_owned_ids",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact geometry IDs"
+    },
+    {
+      "name": "foreign_owner_claim",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact ownership"
+    },
+    {
+      "name": "duplicate_body_ref",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: ambiguous contact ownership"
+    },
+    {
+      "name": "duplicate_number",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "missing/ambiguous public work body"
+    },
+    {
+      "name": "boolean_number",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "public body number must be an integer"
+    },
+    {
+      "name": "negative_number",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact owner"
+    },
+    {
+      "name": "target_missing",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "missing/ambiguous public work body"
+    },
+    {
+      "name": "stale_target",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "name": "stale_foreign",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact owner is not current geometry"
+    },
+    {
+      "name": "foreign_source_kind",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact owner is not current geometry"
+    },
+    {
+      "name": "low_bounds_mismatch",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact owner bounds differ"
+    },
+    {
+      "name": "high_bounds_mismatch",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact owner bounds differ"
+    },
+    {
+      "name": "snapshot_invalid",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact geometry identity missing"
+    },
+    {
+      "name": "compiled_hash_invalid",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: contact geometry identity missing"
+    },
+    {
+      "name": "body_hash_invalid",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact body reference"
+    },
+    {
+      "name": "body_ref_fields_invalid",
+      "accepted": false,
+      "type": "GeometryRefusal",
+      "error": "public_body_geometry: invalid contact body reference"
+    },
+    {
+      "name": "box_nonfinite",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "finite public occupied boxes required"
+    },
+    {
+      "name": "box_zero_volume",
+      "accepted": false,
+      "type": "ValueError",
+      "error": "finite public occupied boxes required"
+    }
+  ],
+  "depth_differential": [
+    {
+      "case": 0,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 1,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 2,
+      "accepted": true
+    },
+    {
+      "case": 3,
+      "accepted": true
+    },
+    {
+      "case": 4,
+      "accepted": true
+    },
+    {
+      "case": 5,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 6,
+      "accepted": true
+    },
+    {
+      "case": 7,
+      "accepted": true
+    },
+    {
+      "case": 8,
+      "accepted": true
+    },
+    {
+      "case": 9,
+      "accepted": true
+    },
+    {
+      "case": 10,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 11,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 12,
+      "accepted": true
+    },
+    {
+      "case": 13,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 14,
+      "accepted": true
+    },
+    {
+      "case": 15,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 16,
+      "accepted": true
+    },
+    {
+      "case": 17,
+      "accepted": true
+    },
+    {
+      "case": 18,
+      "accepted": true
+    },
+    {
+      "case": 19,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 20,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 21,
+      "accepted": true
+    },
+    {
+      "case": 22,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 23,
+      "accepted": true
+    },
+    {
+      "case": 24,
+      "accepted": true
+    },
+    {
+      "case": 25,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 26,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 27,
+      "accepted": true
+    },
+    {
+      "case": 28,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 29,
+      "accepted": true
+    },
+    {
+      "case": 30,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 31,
+      "accepted": true
+    },
+    {
+      "case": 32,
+      "accepted": true
+    },
+    {
+      "case": 33,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 34,
+      "accepted": true
+    },
+    {
+      "case": 35,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 36,
+      "accepted": true
+    },
+    {
+      "case": 37,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 38,
+      "accepted": true
+    },
+    {
+      "case": 39,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 40,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 41,
+      "accepted": true
+    },
+    {
+      "case": 42,
+      "accepted": true
+    },
+    {
+      "case": 43,
+      "accepted": true
+    },
+    {
+      "case": 44,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 45,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 46,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 47,
+      "accepted": true
+    },
+    {
+      "case": 48,
+      "accepted": true
+    },
+    {
+      "case": 49,
+      "accepted": true
+    },
+    {
+      "case": 50,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 51,
+      "accepted": true
+    },
+    {
+      "case": 52,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 53,
+      "accepted": true
+    },
+    {
+      "case": 54,
+      "accepted": true
+    },
+    {
+      "case": 55,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 56,
+      "accepted": true
+    },
+    {
+      "case": 57,
+      "accepted": true
+    },
+    {
+      "case": 58,
+      "accepted": true
+    },
+    {
+      "case": 59,
+      "accepted": true
+    },
+    {
+      "case": 60,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 61,
+      "accepted": true
+    },
+    {
+      "case": 62,
+      "accepted": true
+    },
+    {
+      "case": 63,
+      "accepted": true
+    },
+    {
+      "case": 64,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 65,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 66,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 67,
+      "accepted": true
+    },
+    {
+      "case": 68,
+      "accepted": true
+    },
+    {
+      "case": 69,
+      "accepted": true
+    },
+    {
+      "case": 70,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 71,
+      "accepted": true
+    },
+    {
+      "case": 72,
+      "accepted": true
+    },
+    {
+      "case": 73,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 74,
+      "accepted": true
+    },
+    {
+      "case": 75,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 76,
+      "accepted": true
+    },
+    {
+      "case": 77,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 78,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 79,
+      "accepted": true
+    },
+    {
+      "case": 80,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 81,
+      "accepted": true
+    },
+    {
+      "case": 82,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 83,
+      "accepted": true
+    },
+    {
+      "case": 84,
+      "accepted": true
+    },
+    {
+      "case": 85,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 86,
+      "accepted": true
+    },
+    {
+      "case": 87,
+      "accepted": true
+    },
+    {
+      "case": 88,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 89,
+      "accepted": true
+    },
+    {
+      "case": 90,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 91,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 92,
+      "accepted": true
+    },
+    {
+      "case": 93,
+      "accepted": true
+    },
+    {
+      "case": 94,
+      "accepted": true
+    },
+    {
+      "case": 95,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 96,
+      "accepted": true
+    },
+    {
+      "case": 97,
+      "accepted": true
+    },
+    {
+      "case": 98,
+      "accepted": true
+    },
+    {
+      "case": 99,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 100,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 101,
+      "accepted": true
+    },
+    {
+      "case": 102,
+      "accepted": true
+    },
+    {
+      "case": 103,
+      "accepted": true
+    },
+    {
+      "case": 104,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 105,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 106,
+      "accepted": true
+    },
+    {
+      "case": 107,
+      "accepted": true
+    },
+    {
+      "case": 108,
+      "accepted": true
+    },
+    {
+      "case": 109,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 110,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 111,
+      "accepted": true
+    },
+    {
+      "case": 112,
+      "accepted": true
+    },
+    {
+      "case": 113,
+      "accepted": true
+    },
+    {
+      "case": 114,
+      "accepted": true
+    },
+    {
+      "case": 115,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 116,
+      "accepted": true
+    },
+    {
+      "case": 117,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 118,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 119,
+      "accepted": true
+    },
+    {
+      "case": 120,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 121,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 122,
+      "accepted": true
+    },
+    {
+      "case": 123,
+      "accepted": true
+    },
+    {
+      "case": 124,
+      "accepted": true
+    },
+    {
+      "case": 125,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 126,
+      "accepted": true
+    },
+    {
+      "case": 127,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 128,
+      "accepted": true
+    },
+    {
+      "case": 129,
+      "accepted": true
+    },
+    {
+      "case": 130,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 131,
+      "accepted": true
+    },
+    {
+      "case": 132,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 133,
+      "accepted": true
+    },
+    {
+      "case": 134,
+      "accepted": true
+    },
+    {
+      "case": 135,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 136,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 137,
+      "accepted": true
+    },
+    {
+      "case": 138,
+      "accepted": true
+    },
+    {
+      "case": 139,
+      "accepted": true
+    },
+    {
+      "case": 140,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 141,
+      "accepted": true
+    },
+    {
+      "case": 142,
+      "accepted": true
+    },
+    {
+      "case": 143,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 144,
+      "accepted": true
+    },
+    {
+      "case": 145,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 146,
+      "accepted": true
+    },
+    {
+      "case": 147,
+      "accepted": true
+    },
+    {
+      "case": 148,
+      "accepted": true
+    },
+    {
+      "case": 149,
+      "accepted": true
+    },
+    {
+      "case": 150,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 151,
+      "accepted": true
+    },
+    {
+      "case": 152,
+      "accepted": true
+    },
+    {
+      "case": 153,
+      "accepted": true
+    },
+    {
+      "case": 154,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 155,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 156,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 157,
+      "accepted": true
+    },
+    {
+      "case": 158,
+      "accepted": true
+    },
+    {
+      "case": 159,
+      "accepted": true
+    },
+    {
+      "case": 160,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 161,
+      "accepted": true
+    },
+    {
+      "case": 162,
+      "accepted": true
+    },
+    {
+      "case": 163,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 164,
+      "accepted": true
+    },
+    {
+      "case": 165,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 166,
+      "accepted": true
+    },
+    {
+      "case": 167,
+      "accepted": true
+    },
+    {
+      "case": 168,
+      "accepted": true
+    },
+    {
+      "case": 169,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "work body must have current observed geometry"
+    },
+    {
+      "case": 170,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 171,
+      "accepted": true
+    },
+    {
+      "case": 172,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 173,
+      "accepted": true
+    },
+    {
+      "case": 174,
+      "accepted": true
+    },
+    {
+      "case": 175,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "tool/world clearance outside local contact at interval 0 box 1"
+    },
+    {
+      "case": 176,
+      "accepted": false,
+      "type": "ValueError",
+      "error": "no uniquely associated occupied geometry in work body"
+    },
+    {
+      "case": 177,
+      "accepted": true
+    },
+    {
+      "case": 178,
+      "accepted": true
+    },
+    {
+      "case": 179,
+      "accepted": true
+    }
+  ],
+  "new_regressions": 7,
+  "existing_regressions": 33,
+  "repository_reads": [
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/clear/clear_score.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/harness/prog/s0_exec_bundle.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/motion_gen.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/test_terminal_release.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/test_work_contact.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/work_contact.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/public_body_geometry.py",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search/tn.py"
+  ],
+  "blocked_repository_reads": [],
+  "source_hashes": {
+    "clear/clear_score.py": "f17730711aa6f567a11d75de60216f66d2821a8178cf166929ce3a8a0ec1cbb0",
+    "harness/prog/s0_exec_bundle.py": "f14f7bbe192fbc6667b2fda282736996ea222a091a7d1dc15e66c8457d561eae",
+    "motion/motion_gen.py": "58b81df335b69a6ac180fefaafbc657fd6617096b38f3bb8ba083d5597908dfa",
+    "motion/scene_turn.py": "2ca0022e17a328cb2a2bed85f4defb69fe1333500205fa1bad61902891b1352b",
+    "motion/test_terminal_release.py": "81a50795b0ede1543af80adbbda5b6cf0b80daf1b6b9c85abc0b29801daadea6",
+    "motion/test_work_contact.py": "c524b8a2c4e5a55420c84016435e35059b14856f96c06e9eac36ba94affe505f",
+    "motion/work_contact.py": "152f3f1a07f067691e5d299876ba977b4320572a2b2017661cf59221d8625ae0",
+    "runner/public_body_geometry.py": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+    "search/tn.py": "36bb3e85446595aa4fc4327c31a652110757f6ac70c3eededb60102ad7f7f91e"
+  },
+  "no_native_imports": true,
+  "no_scene_or_rollout": true
+}

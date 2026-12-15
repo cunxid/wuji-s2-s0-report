@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "imports": [
+    {
+      "caller": "search/tn.py",
+      "line": 49,
+      "executed": "sys.path.insert(0, str(TN / 'runner'))",
+      "helper": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/public_body_geometry.py",
+      "helper_sha256": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+      "guard_pass": true
+    },
+    {
+      "caller": "clear/clear_score.py",
+      "line": 56,
+      "executed": "sys.path.insert(0, str(TN / 'runner'))",
+      "helper": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/public_body_geometry.py",
+      "helper_sha256": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+      "guard_pass": true
+    },
+    {
+      "caller": "harness/prog/s0_exec_bundle.py",
+      "line": 2604,
+      "executed": "sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'runner'))",
+      "helper": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/public_body_geometry.py",
+      "helper_sha256": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+      "guard_pass": true
+    }
+  ],
+  "isolated_cli": {
+    "arguments": [
+      "-I",
+      "-B",
+      "motion/work_contact.py",
+      "synthetic_bundle.json",
+      "synthetic_windows.json"
+    ],
+    "returncode": 0,
+    "windows": [
+      {
+        "hi": 5,
+        "lo": 0,
+        "number": [
+          9
+        ]
+      }
+    ]
+  },
+  "source_seals": {
+    "guard": "runner/lib.py:TOOLS",
+    "helper": "runner/zero_shot.py:protocol_tools",
+    "freeze_check": "runner/zero_shot.py:verify whole tools map equality",
+    "producer": "runner/observation_identity.py:body_geometry producer SHA comparison"
+  },
+  "source_hashes": {
+    "clear/clear_score.py": "f17730711aa6f567a11d75de60216f66d2821a8178cf166929ce3a8a0ec1cbb0",
+    "harness/prog/s0_exec_bundle.py": "f14f7bbe192fbc6667b2fda282736996ea222a091a7d1dc15e66c8457d561eae",
+    "motion/test_work_contact.py": "c524b8a2c4e5a55420c84016435e35059b14856f96c06e9eac36ba94affe505f",
+    "runner/lib.py": "65c6f59c951028578171b95d5017d4faa8fe044449d84852a05c5845e0c2ba34",
+    "runner/observation_identity.py": "ba05e35a5426088e8831f347e7eace0e63e56001933cb4bca9d5d92e290d5ef8",
+    "runner/public_body_geometry.py": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+    "runner/zero_shot.py": "235bd0eafa92c3446e5bfe1bf365623a88cdf51216187f992db36d07f9bdd738",
+    "search/tn.py": "36bb3e85446595aa4fc4327c31a652110757f6ac70c3eededb60102ad7f7f91e"
+  },
+  "no_native_imports": true,
+  "no_scene_or_rollout": true
+}
