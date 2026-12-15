@@ -1,0 +1,175 @@
+{
+  "instruction": "Crack the walnut with the hammer. Roll the hammer a quarter turn in your fingers on the way to the nut, so the flat striking face comes down on the walnut.",
+  "why": "Acquire the hammer, roll +90 degrees about its physical handle centerline so its flat face points down, then deliver two descending blows on the walnut and release on free table.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "hammer",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "hammer",
+          "asset": "hammerS_local_mocap",
+          "file": "gt/hammer.stl",
+          "pose": [
+            -0.420212060213089,
+            -0.44954127073287964,
+            0.9015545845031738,
+            0.48333123326301575,
+            -0.5161285400390625,
+            -0.48332032561302185,
+            -0.5161430835723877
+          ],
+          "extents_m": [
+            0.023190941508249095,
+            0.11724328178527664,
+            0.20499793103314934
+          ],
+          "long_axis_world": [
+            0.06558473427170419,
+            0.9978469739888709,
+            2.5556773628920837e-05
+          ],
+          "middle": [
+            -0.4267729876333843,
+            -0.3968938557552481,
+            0.9015573207567673
+          ],
+          "lowest_z": 0.8899620580130292,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 9.1
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 0.9015573207567673,
+          "what": "mesh middle at pickup"
+        },
+        {
+          "name": "K2",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 1.1015573207567673,
+          "what": "vertical lift clear of table"
+        },
+        {
+          "name": "K3",
+          "x": -0.405,
+          "y": -0.345,
+          "z": 1.1015573207567673,
+          "what": "free-air handle-axis roll"
+        },
+        {
+          "name": "K4",
+          "x": -0.2967055689869787,
+          "y": -0.2715219701380116,
+          "z": 1.0676718538218604,
+          "what": "flat face above walnut for strike"
+        },
+        {
+          "name": "K5",
+          "x": -0.47177298763338427,
+          "y": -0.4218938557552481,
+          "z": 1.0626651096365505,
+          "what": "above free tabletop exit"
+        },
+        {
+          "name": "K6",
+          "x": -0.47177298763338427,
+          "y": -0.4218938557552481,
+          "z": 0.9426651096365506,
+          "what": "ordinary release onto free table"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 90,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            0.9978470034824982,
+            -0.06558473628189396,
+            2.798871673259651e-06
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ],
+          "preserve_face_until": "release"
+        }
+      },
+      "actions": [
+        {
+          "kind": "strike",
+          "at": 4,
+          "to": [
+            -0.2967055689869787,
+            -0.2715219701380116,
+            0.9826718538218604
+          ],
+          "speed_m_s": 0.4,
+          "repeat": 2,
+          "may_contact": {
+            "number": 3,
+            "what": "walnut on nutboard"
+          }
+        }
+      ],
+      "place": {
+        "what": "free table beside original hammer position",
+        "support_z": 0.89,
+        "through": false,
+        "tolerance_mm": 60,
+        "tolerance_from": "free tabletop around pickup, away from nutboard",
+        "attitude_matters": false
+      }
+    }
+  ],
+  "free": {
+    "carry lift": "0.18 to 0.23 m",
+    "strike lateral correction": "within 15 mm in x/y to compensate generated anchor miss",
+    "recipe": "the two compatible pinned +90 degree recipes",
+    "grasp": "recipe-bound recording; minimum fitting error pose"
+  },
+  "assumed": [
+    "Scene acquisition and the new suffix are unmeasured; bench recipes are adaptation seeds.",
+    "Shaft direction remains the observed horizontal direction; own +z through the handle origin is the physical axis, own +y is the flat face normal.",
+    "The named walnut contact permits a strike, but adequate impact and shell fracture remain unknown.",
+    "Final resting stability and executed finger support clearance remain unknown; no rehearsal is allowed."
+  ]
+}
