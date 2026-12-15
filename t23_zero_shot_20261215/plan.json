@@ -1,0 +1,20 @@
+{
+  "instruction": "Put the milk carton into the microwave and close the door. Tip it through the low opening, then stand it upright on the turntable before closing the door.",
+  "why": "The complete goal requires acquisition, tipped passage, upright placement, and subsequent door closure. No complete frozen direct-route call sequence was identified; this is a demand record, not an executable partial transport.",
+  "calls": [],
+  "free": {},
+  "assumed": [
+    "The carton is body carton, public number 1; its sealed appearance establishes local +z as its top direction.",
+    "There is no physical shaft to preserve. The carton top direction must change from approximately world -y to world +z.",
+    "The observed door hinge closes from 95.1 degrees toward 0 degrees about world [0,0,-1] through [-0.105,-0.07,0.94].",
+    "The tray and door are coupled, but the tray's current runtime constraint activation is unknown; no unobserved release mechanism or automatic door closure is assumed.",
+    "The direct route has no frozen free-hand push after placement. A carried-object action cannot be treated as an independently moving free hand after release."
+  ],
+  "required_stages": [
+    {"stage": "acquire", "thing_number": 1, "mesh_middle_world": [-0.2600003735282986,-0.428000911132917,1.0169981013729763]},
+    {"stage": "tip_through_opening", "top_axis_own": [0,0,1], "lip_body_number": 12, "lip_lower_z": 1.056},
+    {"stage": "stand_upright_on_turntable", "top_axis_world": [0,0,1], "support_body_number": 7, "observed_support_z": 0.994},
+    {"stage": "close_door_after_upright_placement", "body_number": 8, "joint": "mw_door_hinge", "target_degrees": 0, "frozen_direct_call": null}
+  ],
+  "status": "NO_PLAN"
+}
