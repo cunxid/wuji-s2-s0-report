@@ -1,0 +1,87 @@
+{
+  "created_at": "2026-12-15T01:24:13.362881+00:00",
+  "status": "staged_only; all live source hashes unchanged",
+  "files": [
+    {
+      "relative_path": "motion/scene_turn.py",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/motion/scene_turn.py",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/scene_turn.py",
+      "before_sha256": "8bff57c30b6f3180320fcd6c727595c82661875fc80da7f4d16e8dda02840e94",
+      "after_sha256": "73ed3c1e075fd65e1cb428567a212654d59c0305b21b12fda7f2057c81114986"
+    },
+    {
+      "relative_path": "search/tn.py",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/search/tn.py",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "before_sha256": "2d17f98fb3cc6d1d4476caf524dea015bdfd5fcf37d8f154299e72b585519c04",
+      "after_sha256": "8320ed93b88906ecb4fe0c31f06e5baf20780b10dc1194274860effa38d6698e"
+    },
+    {
+      "relative_path": "runner/S2_PLAN.md",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/runner/S2_PLAN.md",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md",
+      "before_sha256": "a7d966ab4a8d70d77b3febf859e76d6ab282f1a418651e0b475fb825b160bd4c",
+      "after_sha256": "16f1d2a8354df4796aac589e80b21bb6b951740fdc47d49fba7e5f260f8cd222"
+    },
+    {
+      "relative_path": "search/S2_SEARCH.md",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/search/S2_SEARCH.md",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search/S2_SEARCH.md",
+      "before_sha256": "48f7a7f08d5304efc5d2c9d7063ef25d2217b3ea7df4c7f1722c1b75b507fd5a",
+      "after_sha256": "bb7e1b11d0f4b0fadb62924fed2912feab28171a262c72936e8b73424fe87df8"
+    },
+    {
+      "relative_path": "runner/tests/test_turn_spec.py",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/runner/tests/test_turn_spec.py",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/tests/test_turn_spec.py",
+      "before_sha256": "16c25b545babe68084efe1c3a9b4100118a6c4b46f1f8cc4b5fa549006abf9b5",
+      "after_sha256": "9b19d26d7471e890a5589b765c380f827b719fd12709664c806fe2a03270fbd2"
+    },
+    {
+      "relative_path": "motion/test_turn_profile_interface.py",
+      "staged": "/tmp/t01-turn-interface-20261215/staged/motion/test_turn_profile_interface.py",
+      "destination": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/test_turn_profile_interface.py",
+      "before_sha256": null,
+      "after_sha256": "5c76d2e13744756d0d10c6a877bb823036596565e82c1b40477bfb64c362e83a"
+    }
+  ],
+  "tests": {
+    "combined": "203 passed, 160 subtests passed in 21.96s",
+    "log": "/tmp/t01-turn-interface-20261215/combined_test.log",
+    "legacy_byte_equivalence": "/tmp/t01-turn-interface-20261215/legacy_fixtures.json",
+    "record_parser_replay": "/tmp/t01-turn-interface-20261215/record_parser_replay.json"
+  },
+  "defects": [
+    {
+      "kind": "scratch_test_overlay",
+      "phase": "initial_test_collection",
+      "result": "6 tests and 16 subtests passed; 34 new tests errored at fixture setup",
+      "cause": "Shallow /tmp staged path cannot satisfy existing tn.py TN.parents[4] repository-root lookup. No production code executed past import for the new fixtures.",
+      "fix": "Moved unchanged staged tree under overlay/s2/outputs/harness_round/s0skill/tracknet and kept staged as a symlink. No live code change."
+    },
+    {
+      "kind": "scratch_test_overlay",
+      "phase": "first_combined_suite",
+      "result": "22 passed +140 subtests, then stopped on missing staged runner/solid.py",
+      "cause": "Combined test fixture reads unchanged runner files relative to its own staged location.",
+      "fix": "Added read-only symlinks for unchanged runner/solid.py and runner/steps.py. No live code edit."
+    },
+    {
+      "kind": "scratch_compatibility_assert",
+      "phase": "stored_plan_parser_replay",
+      "cause": "Initial exact tuple comparison treated updated refusal help text as a behavioral change.",
+      "result": "8 invalid legacy declarations remain rejected; all 83 acceptance decisions and accepted normalized specs are preserved.",
+      "fix": "Separate acceptance/normalized-spec preservation from documented refusal-help changes; no production code change."
+    }
+  ],
+  "archive_required": "Before replacement, root should retire every existing file in this manifest under s0skill/attic with its original hash; new test has no prior file. Do not copy staged fixture support files/symlinks.",
+  "dependencies": [
+    "motion/handoff.py and motion/reference_handoff.py are documented as development tools; root installs their independent changes."
+  ],
+  "limitations": [
+    "No native simulator or scene launched by this agent.",
+    "Interface choices are construction limits, not qualified current-S0 capability.",
+    "Existing flat measure import-order limitation remains; combined suite used established working order."
+  ],
+  "privacy": "No task.json, rule.py, task_snapshot, evaluation, judged output, or forbidden record channels were read. A broad initial text search included old as_run generic executor source copies; no task judge code was opened."
+}

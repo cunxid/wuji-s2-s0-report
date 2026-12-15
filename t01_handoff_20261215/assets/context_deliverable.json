@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-15T01:22:01.875676+00:00",
+  "status": "staged_and_verified",
+  "live_files_changed": false,
+  "install_files": [
+    {
+      "staged": "/tmp/t01-handoff-context-20261215/motion/reference_handoff.py",
+      "relative_live": "motion/reference_handoff.py",
+      "sha256": "7cece8a36da135341919424856b5ffc6312345257007f8efe73a51e2474d71e3",
+      "new_file": true
+    },
+    {
+      "staged": "/tmp/t01-handoff-context-20261215/motion/test_reference_handoff.py",
+      "relative_live": "motion/test_reference_handoff.py",
+      "sha256": "7c69a3cf5396578337dfa77fc56106e0a6d96467988e98192703ea8d0b170c0f",
+      "new_file": true
+    }
+  ],
+  "artifacts": {
+    "motion/reference_handoff.py": "7cece8a36da135341919424856b5ffc6312345257007f8efe73a51e2474d71e3",
+    "motion/test_reference_handoff.py": "7c69a3cf5396578337dfa77fc56106e0a6d96467988e98192703ea8d0b170c0f",
+    "replay.py": "f7a4ede5c601c6a4b4b83cf5331e2f884eb916b2dbcdc770beb1f028c572f7ed",
+    "replay_new.py": "d49d5cebdb8467616ac6b9929a2da2deb16bf9763b4e43647fdbcc7cf36ccaca",
+    "REVIEW.md": "27bae74db1ad6ef78329c9c0fc5c4b6e2b452420f03dfac26c747c92603412a2",
+    "replay.json": "57c34df0bbc10c40c75f65fad1a93438af801808c69b2972f0a6f38b6e151601",
+    "new_replay.json": "65968e9a99ebb1c052d8a5ccec8b2551eaeffc1c7b52e5366390382a5a74814c"
+  },
+  "validation": {
+    "unit_tests": {
+      "passed": 12,
+      "failed": 0,
+      "command": "env PYTHONDONTWRITEBYTECODE=1 /home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python -m pytest -q -p no:cacheprovider /tmp/t01-handoff-context-20261215/motion/test_reference_handoff.py"
+    },
+    "old_reference_comparisons": 14,
+    "new_reference_guards_passed": 13,
+    "native_jobs_launched": 0
+  },
+  "failure_log_items": [
+    {
+      "kind": "search_scope_slip",
+      "detail": "One broad rg query returned one generic s2/dexharness/scoring/verdict.py reference-sanity snippet. No task criterion, task.json, private outputs, record m_*/hook_* channels or scene_hook metadata read. Subsequent reads restricted."
+    }
+  ],
+  "limitations": [
+    "Offline reference-context guard only; no online continue/hold/abort was executed.",
+    "No controller or scene-wire modifications.",
+    "Matching references do not make nominal native copies bitwise deterministic."
+  ]
+}

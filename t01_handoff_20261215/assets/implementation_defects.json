@@ -1,0 +1,48 @@
+[
+  {
+    "source": "/tmp/t01-turn-interface-20261215/failures.json",
+    "data": [
+      {
+        "kind": "scratch_test_overlay",
+        "phase": "initial_test_collection",
+        "result": "6 tests and 16 subtests passed; 34 new tests errored at fixture setup",
+        "cause": "Shallow /tmp staged path cannot satisfy existing tn.py TN.parents[4] repository-root lookup. No production code executed past import for the new fixtures.",
+        "fix": "Moved unchanged staged tree under overlay/s2/outputs/harness_round/s0skill/tracknet and kept staged as a symlink. No live code change."
+      },
+      {
+        "kind": "scratch_test_overlay",
+        "phase": "first_combined_suite",
+        "result": "22 passed +140 subtests, then stopped on missing staged runner/solid.py",
+        "cause": "Combined test fixture reads unchanged runner files relative to its own staged location.",
+        "fix": "Added read-only symlinks for unchanged runner/solid.py and runner/steps.py. No live code edit."
+      },
+      {
+        "kind": "scratch_compatibility_assert",
+        "phase": "stored_plan_parser_replay",
+        "cause": "Initial exact tuple comparison treated updated refusal help text as a behavioral change.",
+        "result": "8 invalid legacy declarations remain rejected; all 83 acceptance decisions and accepted normalized specs are preserved.",
+        "fix": "Separate acceptance/normalized-spec preservation from documented refusal-help changes; no production code change."
+      }
+    ]
+  },
+  {
+    "source": "/tmp/t01-observed-handoff-20261215/defects.json",
+    "data": [
+      {
+        "kind": "scratch_test_fixture",
+        "description": "First unit-test invocation used a one-axis SciPy Euler array shape unsupported by the installed version; corrected to (rows,1). No runtime or native rerun.",
+        "resolved": true
+      },
+      {
+        "kind": "reference_planning_clearance",
+        "description": "New row72 androw92 turn references crossed the support plane despite intact shaft-axis geometry. Detected after screen/confirmation; original gates retained; generic fullwindow support-clearance helper+CLI staged.",
+        "resolved": "Measurement/preflight available; new lifted trajectory not generated or validated in this study."
+      },
+      {
+        "kind": "installation_guard",
+        "description": "Manifest assembly found an existing live motion/HANDOFF.md and stopped before writing a manifest or any live file. The independent staged documentation was renamed OBSERVED_HANDOFF.md; no existing document is replaced.",
+        "resolved": true
+      }
+    ]
+  }
+]
