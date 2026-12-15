@@ -246,14 +246,14 @@
       "interpretation": "saved development bench reference versus measured S0 comparison; no task-success or generalization claim"
     }
   },
-  "updated_at_utc": "2026-12-15T15:35:32.947626+00:00",
+  "updated_at_utc": "2026-12-15T15:43:28.101344+00:00",
   "next_work": {
-    "priority": "完成 t26 FIRST 的一次性规划与准入检查；尚无 S0 执行。",
+    "priority": "t27 FIRST 新盲规划进行中；最新关闭为 t26 NOT_EXECUTED。",
     "t07_development_reserved": true,
     "t07_development_started": true,
     "new_matrix_scheduled": false,
     "refit_scheduled": false,
-    "basis": "t26 fresh first planner is active; latest closed attempt t25 remains NOT_EXECUTED and t24 remains the latest actual S0 video.",
+    "basis": "Coordinator-confirmed t27 reservation and start at 15:42:54.202103 UTC; t26 remains independently reviewed and closed. t24 remains the latest actual S0 video.",
     "t07_development_state": "closed_abstention",
     "t08_preparation_next": false,
     "t08_native_executions": 0,
@@ -365,10 +365,15 @@
     "t25_s0_executions": 0,
     "t26_observation_preparation": false,
     "t26_first_attempt_reserved": true,
-    "t26_planner_active": true,
+    "t26_planner_active": false,
     "t26_native_executions": 0,
     "t26_observation_ready": true,
-    "t26_first_state": "planning_active"
+    "t26_first_state": "not_executed",
+    "t27_first_attempt_reserved": true,
+    "t27_planner_active": true,
+    "t27_native_executions": 0,
+    "t27_observation_preparation_planned": false,
+    "t27_first_state": "planning_active"
   },
   "acquisition_experience": {
     "state": "installed_compiled_and_generation_verified",
@@ -2944,7 +2949,7 @@
     }
   },
   "current_planning_memory": {
-    "state": "immutable_memory_bound_to_active_t26_first_attempt",
+    "state": "immutable_memory_bound_to_active_t27_first_attempt",
     "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
     "manifest_sha256": "e15f452e5cfb2db6bb1682e4fc9dff4c01e769857f0d95ae7d5941692166d974",
     "configurations": 109,
@@ -3002,12 +3007,26 @@
       "benefit_demonstrated": false
     },
     "last_closed_first_binding": {
-      "task": "t25_fish_food",
+      "task": "t26_can_rack",
       "label": "first",
       "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
-      "queries": 3,
+      "queries": 2,
       "recipe_ids": [],
       "evidence_ids": []
+    },
+    "t26_retrieval": {
+      "queries": 2,
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
+    },
+    "active_first_binding": {
+      "label": "first",
+      "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
+      "precommit_sha256": "afd9ba804ef38e310e71d1dc5636fd2a0f986297f7da71058a7cd3abcdbb6709",
+      "planner_started_utc": "2026-12-15T15:42:54.202103+00:00",
+      "retrieval_or_benefit_claimed": false,
+      "task": "t27_paperweight"
     }
   },
   "observer_refresh_qualification": {
@@ -4348,14 +4367,14 @@
     "task": "t26_can_rack",
     "kind": "first_attempt",
     "label": "first",
-    "state": "planning_active",
+    "state": "not_executed",
     "first_attempt_reserved": true,
-    "planner_active": true,
+    "planner_active": false,
     "fresh_blind_planner": true,
     "planner_started_utc": "2026-12-15T15:34:42.167458+00:00",
     "planning_deadline_utc": "2026-12-15T15:44:42.167458+00:00",
     "observation_ready": true,
-    "source_hold_active": true,
+    "source_hold_active": false,
     "held_protocol_tools": 69,
     "held_public_observation_files": 16,
     "held_memory_files": 8,
@@ -4363,6 +4382,140 @@
     "native_task_execution_result": null,
     "F": null,
     "memory_digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
-    "status_basis": "Coordinator start/hold status only; active planner outputs not inspected and no execution result claimed."
+    "status_basis": "Closed public run result, original exporter, own search report and measured accounting; no native execution or chosen dense reference. Independent public closure review and coordinator-confirmed hold release.",
+    "finished": "2026-12-15 10:40:10",
+    "closure_completed_utc": "2026-12-15T15:40:10+00:00",
+    "candidates": 13,
+    "arm_infeasible_candidates": 9,
+    "clearance_refused_candidates": 4,
+    "chosen_count": 0,
+    "chosen_empty": true,
+    "candidate_rehearsals": 0,
+    "generated_reference": null,
+    "video": null,
+    "coverage_complete": false,
+    "independent_public_review": "passed",
+    "closure_page": "t26_zero_shot_20261215/closure.html",
+    "export_page": "t26_zero_shot_20261215/index.html",
+    "timing": {
+      "process_active_seconds": 55.226238321047276,
+      "measured_external_report_check_seconds": 0.006927236914634705,
+      "measured_sum_seconds": 55.23316555796191,
+      "earlier_external_preparation_seconds": null,
+      "is_lower_bound": true,
+      "exact_60_second_cap_certified": false,
+      "unmetered_external_allowance_is_measurement": false,
+      "exporter_attempt_wall_seconds": 328.0,
+      "scope": "Measured process plus report/check segment; earlier external preparation/cleanup not fully metered. Allowance is not retrospective measurement.",
+      "canonical_planning_wall_seconds": 298.832542,
+      "start_marker_delay_seconds": 12.832542,
+      "canonical_clock_reset": false,
+      "wall_scope": "Canonical planning interval is 298.832542 seconds; exporter reports a different start-to-finish interval of 328 seconds. Neither is active compute."
+    },
+    "experience_retrieval": {
+      "queries": 2,
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false,
+      "basis": "Own public search report; no compatible recipes or admitted evidence IDs returned."
+    },
+    "primary_refusals": {
+      "arm": {
+        "count": 9,
+        "phases": [
+          "approach",
+          "contact",
+          "carry"
+        ]
+      },
+      "binder": {
+        "count": 3,
+        "required_raise_mm": [
+          31.0,
+          59.4,
+          45.9
+        ],
+        "bound_mm": 30.0,
+        "external_body_identity": null
+      },
+      "scene_collision": {
+        "count": 1,
+        "body": "wrist flange",
+        "obstacle": "table",
+        "public_body_number": 5,
+        "geom_id": 184,
+        "phase": "contact",
+        "rows_short": [
+          35,
+          244
+        ],
+        "deepest_row": 165,
+        "overlap_mm": 10.31,
+        "missing_clearance_mm": 15.31
+      }
+    },
+    "coverage_limit": "Thirteen bounded samples; remaining acquisition, path, timing and placement combinations untested. No physical-impossibility claim.",
+    "source_sha256": {
+      "plan.json": "9d53a9c610b1596d08cfae33df32867d53da8365f76ac90a1a5392e8ee129eab",
+      "search_report.md": "9d2cbaf92d6e63b70a63f4856a7beb08346cfa5dd28e9cc7aa5af6880dd87da4",
+      "accounting.json": "177e83e20909e87aef93e3fac74d0371c75d3d8b09c2ff9e608057be16b54c23",
+      "accounting_external.json": "32d835a2503d099161fd89d3223797c4ae127e11066186cc42c9541e87ccd8f2",
+      "chosen.json": "5a712378f75361b4dad8751882e18a3d2d95d0ef18a7be272357cbbb2ccd7e8e",
+      "run/result.json": "0ea61303a5b66d2d8dd313f060bc1df66562843ded56539239f1f18aef8b310c"
+    },
+    "source_hold_released_utc": "2026-12-15T15:41:46.393970+00:00",
+    "independent_public_review_manifest_sha256": "f672a4cb899dd0f477e710b82d48428746a1ca1790f6834ec8bfce73bf31fea7",
+    "held_pins_unchanged": true
+  },
+  "phase_exclusion_diagnostics": {
+    "state": "installed_and_production_memory_load_verified",
+    "install_file_count": 3,
+    "focused_tests_passed": 91,
+    "independent_tests_passed": 10,
+    "candidate_manifest_sha256": "38a14ff9a2b58be5af01f50587287dfb9c5130d3a9b6a461c50cd1ff0a421113",
+    "review_manifest_sha256": "d12c34d1e7f152684bd469314734070f9126a5c78bf2bd2972eae234afa9a290",
+    "scope": "Explain optional phase-observation exclusion through existing unsupported/log fields; no applicability, numeric recipe, ordering or F change.",
+    "task_success_or_memory_benefit_claimed": false,
+    "installed_utc": "2026-12-15T15:41:46.394575+00:00",
+    "installation_after_source_hold_release": true,
+    "archive": "../attic/20261215_phase_exclusion_diagnostics",
+    "install_receipt_sha256": "1d6f6c549b8883b4a2c449d9e68f84b92fd176b0e2365ac234073999644587b4",
+    "postinstall_load_sha256": "22375532bd459b93d13da220ac10c1854540b020a2b2a833db10b67e12ab5a98",
+    "response_rule": "Ordinary response unsupported includes phase-exclusion reason only when it fits within 8 KB; existing saved-query unsupported always contains the reason.",
+    "memory_recompiled": false,
+    "memory_digest_unchanged": true,
+    "production_memory_load": {
+      "state": "passed",
+      "at_utc": "2026-12-15T15:41:58+00:00",
+      "seconds": 0.0501,
+      "records": 109,
+      "observations": 4,
+      "source_pins": 201,
+      "queries": 0,
+      "native_executions": 0,
+      "memory_digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
+      "basis": "Coordinator-confirmed normal production Memory load, not a task query or new memory compilation."
+    }
+  },
+  "t27": {
+    "kind": "first_attempt",
+    "label": "first",
+    "state": "planning_active",
+    "first_attempt_reserved": true,
+    "planner_active": true,
+    "fresh_blind_planner": true,
+    "planner_started_utc": "2026-12-15T15:42:54.202103+00:00",
+    "planning_deadline_utc": "2026-12-15T15:52:54.202103+00:00",
+    "source_hold_active": true,
+    "held_protocol_tools": 69,
+    "held_public_observation_files": 10,
+    "held_memory_files": 8,
+    "memory_digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
+    "native_executions": 0,
+    "native_task_execution_result": null,
+    "F": null,
+    "precommit_sha256": "afd9ba804ef38e310e71d1dc5636fd2a0f986297f7da71058a7cd3abcdbb6709",
+    "status_basis": "Coordinator-confirmed reservation/start and fixed pins; no active planner files or task implementation inspected by report staging.",
+    "task": "t27_paperweight"
   }
 }
