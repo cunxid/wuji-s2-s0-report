@@ -1,0 +1,236 @@
+{
+  "instruction": "Fit the bulb into the table lamp and screw it fully in until the lamp lights, about three full turns. Let go of the seated bulb and leave the lamp standing in place.",
+  "why": "Pick up the cap-up bulb, invert its physical shaft, engage the socket at its public joint anchor, then preserve that shaft direction during three positive threaded turns and release in the seated position.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 16,
+        "what": "new bulb beside the carton; cap is initially at local +z",
+        "shape": "bar_upright",
+        "mesh": {
+          "body": "bulb",
+          "asset": "cyl50h9_local_mocap",
+          "file": "gt/bulb.stl",
+          "pose": [
+            -0.37000012397766113,
+            -0.5099999904632568,
+            0.9299982786178589,
+            1.0,
+            -3.3737129001565336e-07,
+            -1.663279931563011e-06,
+            5.233168565155211e-08
+          ],
+          "extents_m": [
+            0.05000000074505806,
+            0.05000000074505806,
+            0.09000000103817707
+          ],
+          "long_axis_world": [
+            -3.3265598984364384e-06,
+            6.747424059468216e-07,
+            0.9999999999971225
+          ],
+          "middle": [
+            -0.3700000657628647,
+            -0.5100000022712485,
+            0.934998262735
+          ],
+          "lowest_z": 0.8899981943304963,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.3700000657628647,
+          "y": -0.5100000022712485,
+          "z": 0.934998262735,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.3700000657628647,
+          "y": -0.5100000022712485,
+          "z": 1.094998262735,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K3",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.1279000000000001,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K4",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.0379,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K5",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.02701,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K6",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.02701,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 1080,
+        "cycles": 12,
+        "wrist": "still",
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "pivot_own": [
+          0,
+          0,
+          0.05
+        ],
+        "feed_per_turn_m": 0.00363,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0.05
+          ],
+          "working_face_own": [
+            0,
+            0,
+            1
+          ],
+          "face_start_world": [
+            0,
+            0,
+            -1
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ],
+          "preserve_face_until": "release"
+        },
+        "may_contact": {
+          "number": 0,
+          "between": [
+            "K3",
+            "K5"
+          ],
+          "tool_box_own": [
+            0,
+            0,
+            0.035,
+            0.025,
+            0.025,
+            0.015
+          ],
+          "work_box_world": [
+            -0.32,
+            -0.2,
+            0.992,
+            0.026,
+            0.026,
+            0.02
+          ],
+          "normal_world": [
+            0,
+            0,
+            1
+          ],
+          "max_penetration_m": 0.01
+        },
+        "what": "Invert the bulb before engagement, then rotate +1080 degrees around its cap centerline pointing down; follow the public 3.63 mm/rev thread and release seated without reversing the turn"
+      },
+      "place": {
+        "what": "bulb cap seated in the lamp socket after three turns",
+        "support_z": 0.9820099999999999,
+        "through": false,
+        "tolerance_mm": 1.5,
+        "tolerance_from": "public lamp_mount lateral travel is \u00b11.5 mm; preserve centered cap/socket alignment",
+        "may_touch": [
+          {
+            "what": "lamp socket carriage",
+            "center": [
+              -0.32,
+              -0.2,
+              0.9923
+            ],
+            "size": [
+              0.021,
+              0.021,
+              0.0012
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all three offered recordings; yaw \u2212135 to +180 degrees in 45 degree steps",
+    "acquisition": "along \u22120.02 to +0.02 m, side \u22120.02 to +0.02 m, raise 0 to 0.04 m, settle false",
+    "carry": "lift 0.12 to 0.22 m; final heading \u2212180 to +180 degrees, cap remains down",
+    "turn": "still or ratchet wrist, strokes or still continuous, 12 or 18 cycles, period 2 to 6 s; fixed +1080 degrees and +0.00363 m per turn",
+    "placement": "centered at socket; max lateral error 1.5 mm"
+  },
+  "assumed": [
+    "Cap identification is from the marked/RGB observation and gt/bulb.stl taper from 25 mm body radius to 15 mm cap radius at local z=+0.05 m.",
+    "Public joint defaults expose thread kinematics but not runtime latch activation or force needs.",
+    "Lamp illumination, grasp acquisition, retained contact, loaded turn delivery and stable release are unknown until the frozen execution.",
+    "Local contact stage must admit seated release without withdrawing the bulb; a withdrawal/reinsertion surrogate would not preserve the public goal."
+  ]
+}

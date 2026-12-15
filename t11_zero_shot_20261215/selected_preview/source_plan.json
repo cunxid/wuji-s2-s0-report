@@ -1,0 +1,278 @@
+{
+  "instruction": "Spray glass cleaner on the mirror. No finger is needed on the trigger: the bottle sprays by itself while a hand holds it with its nozzle close to the mirror's glass and facing it. Lift, turn, and carry the bottle: grip the bottle where it stands (it stands firmly on its stand until the hand grips it, and its nozzle faces away from the mirror), lift it clear of the stand, turn it in your fingers to face the mirror, then bring it about 8 cm straight towards the mirror (the nozzle is then about 20 cm from the glass), hold it there for a moment, then put it down on the counter and let go of it; it may lie. Put it down a hand's width or more further in from the counter's edge on the robot's side than its stand is, not back on the stand: the stand is close to that edge. The bottle stands turned the wrong way round: before spraying, turn it round in your fingers \u2014 about half a turn \u2014 so the nozzle faces the mirror glass.",
+  "why": "Acquire the standing bottle, preserve its physical vertical shaft while turning its nozzle 180 degrees in the hand, advance 80 mm towards mirror and hold, then place at least a hand width inward from the stand.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 2,
+        "what": "spray bottle with green nozzle",
+        "shape": "bar_upright",
+        "mesh": {
+          "body": "spray_bottle",
+          "asset": "SprayBottle",
+          "file": "gt/spray_bottle.stl",
+          "pose": [
+            -0.4399999976158142,
+            0.20000000298023224,
+            1.0404900312423706,
+            -0.6087613105773926,
+            -3.031519372598268e-05,
+            -2.3261658498086035e-05,
+            0.7933534383773804
+          ],
+          "extents_m": [
+            0.09000000357627896,
+            0.0579999983310699,
+            0.23699999672376382
+          ],
+          "long_axis_world": [
+            -1.9779730928172305e-05,
+            -7.381886762970746e-05,
+            1.0000000099810007
+          ],
+          "middle": [
+            -0.4399987613825962,
+            0.19033173973033118,
+            1.0589902567297933
+          ],
+          "lowest_z": 0.9404878116516209,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 25.3
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4399987613825962,
+          "y": 0.19033173973033118,
+          "z": 1.0589902567297933,
+          "axis": [
+            -1.9779730928172305e-05,
+            -7.381886762970746e-05,
+            1.0000000099810007
+          ],
+          "heading_deg": 0,
+          "what": "observed bottle middle on its stand",
+          "wrist": [
+            -0.4704,
+            0.057,
+            1.0878,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        },
+        {
+          "name": "K2",
+          "x": -0.4399987613825962,
+          "y": 0.19033173973033118,
+          "z": 1.1339902567297933,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "lift clear of stand; rotate here",
+          "wrist": [
+            -0.4704,
+            0.057,
+            1.1628,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        },
+        {
+          "name": "K3",
+          "x": -0.4399987613825962,
+          "y": 0.1953317397303312,
+          "z": 1.1339902567297933,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "after in-hand half-turn; spray approach starts here",
+          "wrist": [
+            -0.4704,
+            0.062,
+            1.1628,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        },
+        {
+          "name": "K4",
+          "x": -0.28,
+          "y": 0.19,
+          "z": 1.1339902567297933,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "carry inward above the counter",
+          "wrist": [
+            -0.3104,
+            0.0567,
+            1.1628,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        },
+        {
+          "name": "K5",
+          "x": -0.28,
+          "y": 0.19,
+          "z": 1.0385,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "straight down over the rest place",
+          "wrist": [
+            -0.3104,
+            0.0567,
+            1.0673,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        },
+        {
+          "name": "K6",
+          "x": -0.28,
+          "y": 0.19,
+          "z": 1.0085,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "rest on counter at least 140 mm inward of stand within tolerance",
+          "wrist": [
+            -0.3104,
+            0.0567,
+            1.0373,
+            -0.4095,
+            -0.1382,
+            -0.6483,
+            -0.6268
+          ]
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K2",
+          "K3"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 180,
+        "cycles": 2,
+        "profile": "continuous",
+        "seconds_per_cycle": 3,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            1,
+            0,
+            0
+          ],
+          "face_start_world": [
+            -0.258819,
+            -0.965926,
+            0
+          ],
+          "face_end_world": [
+            0.258819,
+            0.965926,
+            0
+          ],
+          "max_face_error_deg": 5,
+          "preserve_face_until": "release"
+        },
+        "what": "Half-turn about the bottle body centerline; base ring is centered at own x=y=0; nozzle axis is own +x."
+      },
+      "actions": [
+        {
+          "kind": "press",
+          "at": 3,
+          "to": [
+            -0.4192932413825962,
+            0.27260581973033116,
+            1.1339902567297933
+          ],
+          "speed_m_s": 0.05,
+          "hold_s": 1.5,
+          "what": "Advance the held bottle 80 mm along its mirror-facing nozzle, hold for automatic spray, and withdraw.",
+          "rows": [
+            586,
+            960
+          ]
+        }
+      ],
+      "place": {
+        "what": "clear counter 160 mm further inward (+x) than stand",
+        "support_z": 0.89,
+        "through": false,
+        "tolerance_mm": 20,
+        "tolerance_from": "Public counter geometry is clear around (-0.28,0.19); 20 mm tolerance leaves at least 140 mm inward displacement from stand and at least 100 mm from nearby cloth.",
+        "attitude_matters": false
+      },
+      "hand": {
+        "clip": "batch04_20260905_2.99h/ell50x30_yuanke/session_001__Task3_2_1_022",
+        "grasp_psi_deg": -150.0
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all usable generator recordings; psi -150 to 180 degrees on a 30 degree grid",
+    "acquisition offsets": "along and side independently -30 to +30 mm; raise 0 to 40 mm, persistent; approach is recorded",
+    "carry height": "60 to 90 mm above initial mesh middle",
+    "turn timing": "continuous or strokes, 2 to 4 cycles, 2 to 6 seconds per cycle; total +180 degrees and fixed physical pivot",
+    "carry speed": "0.06 to 0.12 m/s; recorded acquisition scale 1.0 to 2.2",
+    "place": "dx and dy within +/- 10 mm around nominal, Euclidean displacement within 20 mm",
+    "turn-entry heading": "fixed initial observed nozzle direction; shaft remains vertical through spraying and release"
+  },
+  "assumed": [
+    "Nozzle +x is identified by the green cap image and the mesh forward head, physical body centerline passes through the centered bottom ring rather than the mesh bounding-box middle.",
+    "Holding and nozzle alignment activate automatic spray as the public instruction states; no trigger posture is required.",
+    "The stand releases under a successful grip as the public instruction states; activation mechanics are not known.",
+    "No compatible measured scene recipe was retrieved; acquisition, retained in-hand turn, spraying and stable release remain unvalidated."
+  ]
+}

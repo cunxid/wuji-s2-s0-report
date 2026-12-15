@@ -1,0 +1,208 @@
+{
+  "instruction": "Spray glass cleaner on the mirror. No finger is needed on the trigger: the bottle sprays by itself while a hand holds it with its nozzle close to the mirror's glass and facing it. Lift, turn, and carry the bottle: grip the bottle where it stands (it stands firmly on its stand until the hand grips it, and its nozzle faces away from the mirror), lift it clear of the stand, turn it in your fingers to face the mirror, then bring it about 8 cm straight towards the mirror (the nozzle is then about 20 cm from the glass), hold it there for a moment, then put it down on the counter and let go of it; it may lie. Put it down a hand's width or more further in from the counter's edge on the robot's side than its stand is, not back on the stand: the stand is close to that edge. The bottle stands turned the wrong way round: before spraying, turn it round in your fingers \u2014 about half a turn \u2014 so the nozzle faces the mirror glass.",
+  "why": "Acquire on stand, lift clear, reverse nozzle in fingers, approach mirror 8 cm and hold for automatic spray, return and release on counter inward of stand.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 2,
+        "what": "spray bottle, nozzle along mesh +x, physical bottle centerline mesh z through origin",
+        "shape": "bar_upright",
+        "mesh": {
+          "body": "spray_bottle",
+          "asset": "SprayBottle",
+          "file": "gt/spray_bottle.stl",
+          "pose": [
+            -0.4399999976158142,
+            0.20000000298023224,
+            1.0404900312423706,
+            -0.6087613105773926,
+            -3.031519372598268e-05,
+            -2.3261658498086035e-05,
+            0.7933534383773804
+          ],
+          "extents_m": [
+            0.09000000357627896,
+            0.0579999983310699,
+            0.23699999672376382
+          ],
+          "long_axis_world": [
+            -1.9779730928172305e-05,
+            -7.381886762970746e-05,
+            1.0000000099810007
+          ],
+          "middle": [
+            -0.4399987613825962,
+            0.19033173973033118,
+            1.0589902567297933
+          ],
+          "lowest_z": 0.9404878116516209,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 25.3
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4399987613825962,
+          "y": 0.19033173973033118,
+          "z": 1.0589902567297933,
+          "axis": [
+            -1.9779730928172305e-05,
+            -7.381886762970746e-05,
+            1.0000000099810007
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.4399987613825962,
+          "y": 0.19033173973033118,
+          "z": 1.1389902567297934,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K3",
+          "x": -0.43741056780806986,
+          "y": 0.19999099729418143,
+          "z": 1.1389902567297934,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K4",
+          "x": -0.28,
+          "y": 0.23,
+          "z": 1.1389902567297934,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K5",
+          "x": -0.28,
+          "y": 0.23,
+          "z": 1.0435024450781722,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K6",
+          "x": -0.28,
+          "y": 0.23,
+          "z": 1.0085024450781723,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K2",
+          "K3"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 180,
+        "cycles": 2,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "profile": "continuous",
+        "seconds_per_cycle": 2,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            1,
+            0,
+            0
+          ],
+          "face_start_world": [
+            -0.2588193574526332,
+            -0.9659257563850261,
+            -7.642292178216669e-05
+          ],
+          "face_end_world": [
+            0.2588193574526332,
+            0.9659257563850261,
+            7.642292178216669e-05
+          ],
+          "max_face_error_deg": 5
+        },
+        "what": "Half-turn about the vertical bottle shaft through the body centerline; nozzle reverses toward the mirror while shaft direction is preserved."
+      },
+      "actions": [
+        {
+          "kind": "press",
+          "at": 3,
+          "to": [
+            -0.4167050192118592,
+            0.2772650578049835,
+            1.1389902567297934
+          ],
+          "speed_m_s": 0.04,
+          "hold_s": 1.0
+        }
+      ],
+      "place": {
+        "what": "counter at least a hand width inward (+x) from the original stand",
+        "support_z": 0.89,
+        "through": false,
+        "tolerance_mm": 20,
+        "tolerance_from": "Nominal +160 mm inward from stand; 20 mm tolerance leaves at least 140 mm inward, on clear counter",
+        "attitude_matters": false
+      }
+    }
+  ],
+  "free": {
+    "grasp": "Any usable ctx.grasps(2) recording, offered yaw or local +/-30 degrees around that yaw, with normal full scoring; no compatible bound recipe was returned.",
+    "acquisition_relative": "along -0.04 to +0.02 m, side -0.025 to +0.025 m, raise 0 to 0.04 m, settle true/false; independent choices",
+    "lift": "0.06 to 0.10 m above observed middle",
+    "carry_heading": "-180 to +180 degrees before turn, constrained by fixed nozzle face geometry",
+    "turn": "180 degrees around physical bottle centerline; still wrist, 2 to 4 cycles; continuous or strokes; 1 to 4 seconds/cycle",
+    "place": "x -0.29 to -0.27, y 0.22 to 0.24 m, within nominal 20 mm tolerance; support 0.89 m",
+    "speed": "carry 0.04 to 0.12 m/s; mirror approach fixed 0.04 m/s with 1-second hold"
+  },
+  "assumed": [
+    "Bottle physical centerline is mesh z through body-frame origin, supported by the straight bottle body; nozzle working direction is mesh +x.",
+    "The approximate 8 cm approach and 20 cm nozzle-to-glass distance come from the public instruction and observation.",
+    "One automatic spray occurs while held near and facing glass; no trigger operation is needed.",
+    "All acquisition, retained turn, spray and stable release outcomes remain unknown before one scene execution."
+  ]
+}
