@@ -1,0 +1,210 @@
+{
+  "instruction": "Turn the triangle block in your fingers to align its profile, then post it fully through the matching hole.",
+  "why": "Acquire the red triangle, turn it -60 degrees about its own prism normal in the fingers while the wrist is still, carry its aligned profile above the upward triangle opening and release so it can pass fully below the lid. No shaft exists; preserve the prism normal parallel to world z. The turn pivot is the material mesh middle; the profile apex is local +y.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 1,
+        "what": "red triangle block",
+        "shape": "tri",
+        "mesh": {
+          "body": "block",
+          "asset": "tri60_local_mocap",
+          "file": "gt/block.stl",
+          "pose": [
+            -0.3850025236606598,
+            -0.45499879121780396,
+            0.9111940860748291,
+            0.866019606590271,
+            -7.700620699324645e-06,
+            -2.5707944587338716e-05,
+            0.500010073184967
+          ],
+          "extents_m": [
+            0.051961600780487165,
+            0.04499999899417172,
+            0.042399998754262924
+          ],
+          "long_axis_world": [
+            0.49997988511073277,
+            0.8660370541375698,
+            3.682639227666515e-05
+          ],
+          "middle_in_its_frame": [
+            2.0816681711721685e-17,
+            0.007499999414729086,
+            0.0
+          ],
+          "middle": [
+            -0.391497800839507,
+            -0.4512489424868384,
+            0.9111937932280652
+          ],
+          "aabb_middle_world": [
+            -0.3850028622567868,
+            -0.4624984895536896,
+            0.9111942716176289
+          ],
+          "lowest_z": 0.8899929146413762,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.391497800839507,
+          "y": -0.4512489424868384,
+          "z": 0.9111937932280652,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "observed material middle"
+        },
+        {
+          "name": "K2",
+          "x": -0.391497800839507,
+          "y": -0.4512489424868384,
+          "z": 1.14,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "straight lift clear"
+        },
+        {
+          "name": "K3",
+          "x": -0.36,
+          "y": -0.4,
+          "z": 1.14,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "turn entry"
+        },
+        {
+          "name": "K4",
+          "x": -0.36,
+          "y": -0.4,
+          "z": 1.14,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "turn exit"
+        },
+        {
+          "name": "K5",
+          "x": -0.3225,
+          "y": -0.285,
+          "z": 1.14,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "above triangle opening"
+        },
+        {
+          "name": "K6",
+          "x": -0.3225,
+          "y": -0.285,
+          "z": 1.05,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "release above upward opening"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": -60,
+        "cycles": 1,
+        "wrist": "still",
+        "profile": "continuous",
+        "seconds_per_cycle": 2,
+        "what": "Align the triangle profile by a real relative turn about its prism-normal axis; final local apex approximately world +y.",
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            2.0816681711721685e-17,
+            0.007499999414729086,
+            0.0
+          ],
+          "working_face_own": [
+            0,
+            -1,
+            0
+          ],
+          "face_start_world": [
+            0.8660254037844386,
+            -0.5,
+            0
+          ],
+          "face_end_world": [
+            0,
+            -1,
+            0
+          ],
+          "preserve_face_until": "release",
+          "max_axis_direction_deg": 2,
+          "max_axis_line_drift_mm": 2,
+          "max_face_error_deg": 3
+        }
+      },
+      "place": {
+        "what": "fully through the upward triangle aperture into the sorter",
+        "through": true,
+        "support_z": 0.898,
+        "tolerance_mm": 5,
+        "tolerance_from": "Conservative requested release accuracy within 5 mm of the matching triangle opening centre inferred from image, grid and top-panel parts; exact aperture mesh vertices are unavailable, so drop clearance remains conditional.",
+        "attitude_matters": true
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all documented usable recordings and yaw choices from ctx.grasps at 45 degree spacing; prioritize robot-facing clearance",
+    "acquisition offset": "along_m -0.025 to 0.015, side_m -0.025 to 0.025; independent of heading",
+    "grasp raise": "0 to 0.035 m with settle false or true",
+    "carry height": "1.10 to 1.20 world z",
+    "release middle": "1.025 to 1.08 world z; x=-0.3225, y=-0.285 fixed to aligned material midpoint",
+    "carrier heading": "0 only until dense goal review; no wrist substitution for the required relative turn",
+    "turn": "-60 degrees about physical mesh prism normal, continuous still wrist, one cycle of 2 seconds; fixed final base-face normal -y",
+    "timing": "v_carry_m_s 0.08 to 0.2; dwell_before_lift_s 0 to 0.5, grasp_time_scale 1 to 2.2"
+  },
+  "assumed": [
+    "Triangle opening is visually matched to the red block; parts 263-265 locate its top sector at (-0.3225,-0.2925), lid z approximately 0.990, floor z 0.898.",
+    "Final nominal object body origin is (-0.3225,-0.2925); its material bounds midpoint is 7.5 mm toward +y at the target orientation.",
+    "The exact fixed mesh aperture is not provided; conservative part boxes do not certify its opening. Final dense orientation and release must be reviewed and actual free fall and retention remain unknown.",
+    "No shaft or handle exists; prism-normal rotation changes the triangular profile direction without tilting its triangular faces.",
+    "No compatible pinned recipe was returned; both face_direction and acquire queries are retained."
+  ]
+}
