@@ -1,0 +1,50 @@
+{
+  "arrays_read": [
+    "time",
+    "body_names",
+    "xpos",
+    "xquat"
+  ],
+  "hammer_max_orientation_change_from_start_deg": 0.005470184718860473,
+  "hammer_max_upward_displacement_from_start_mm": 5.9604644775390625e-05,
+  "hand_hammer_contact_sample_times_s_from_start": [
+    7.320000000000152,
+    7.5400000000001866
+  ],
+  "contact_sample_count": 12,
+  "contact_sampling": "12 consecutive samples at50Hz; endpoint span0.22s",
+  "native_video": {
+    "file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/harness/runs/s0skill_v2_cases_t02_first_attempt_20261215_cnt/20261215T041128Z-df8acddb/episode.mp4",
+    "frames": 659,
+    "fps": 25.0,
+    "duration_s": 26.36,
+    "sampled_frames": [
+      0,
+      131,
+      171,
+      197,
+      263,
+      342,
+      441,
+      527,
+      658
+    ],
+    "observation": "The hand moves down toward the hammer, then rises/carries empty. The hammer remains on the table in all sampled frames. No successful impact is visible in these samples."
+  },
+  "first_failure": {
+    "stage": "acquisition/lift",
+    "reason": "Hammer never translates1mm or lifts meaningfully, hand contact is brief and weak, and hammer-walnut contact is absent.",
+    "native_report_from_operator": {
+      "first_lost_row": 161,
+      "held_to_let_go": false
+    },
+    "planned_turn_start_row": 203,
+    "exact_record_to_bundle_alignment_verified": false
+  },
+  "limits": [
+    "Native first_lost_row is the operator-provided public runner measurement, not independently remeasured here.",
+    "Reference-to-issued-palm discrepancy exceeds the helper strict0.05mm/0.05degree threshold; turn delivery and exact phase row assignment remain unmeasured.",
+    "Nine video samples corroborate public body/contact measurements; they do not certify every frame or fracture state.",
+    "No scoring criteria, private channels, raw outcomes, record metadata, snapshots or joint arrays were inspected."
+  ]
+}

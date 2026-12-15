@@ -1,0 +1,174 @@
+{
+  "instruction": "Crack the walnut with the hammer. Roll the hammer a quarter turn in your fingers on the way to the nut, so the flat striking face comes down on the walnut.",
+  "why": "Lift the hammer, roll it 90 degrees about its handle shaft in the fingers with a still wrist, strike the walnut with its flat face, and put it down clear of the board.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "hammer",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "hammer",
+          "asset": "hammerS_local_mocap",
+          "file": "gt/hammer.stl",
+          "pose": [
+            -0.420212060213089,
+            -0.44954127073287964,
+            0.9015545845031738,
+            0.48333123326301575,
+            -0.5161285400390625,
+            -0.48332032561302185,
+            -0.5161430835723877
+          ],
+          "extents_m": [
+            0.023190941508249095,
+            0.11724328178527664,
+            0.20499793103314934
+          ],
+          "long_axis_world": [
+            0.06558473427170419,
+            0.9978469739888709,
+            2.5556773628920837e-05
+          ],
+          "middle": [
+            -0.4267729876333843,
+            -0.3968938557552481,
+            0.9015573207567673
+          ],
+          "lowest_z": 0.8899620580130292,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 9.1
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 0.9015573207567673
+        },
+        {
+          "name": "K2",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 1.0715573207567672
+        },
+        {
+          "name": "K3",
+          "x": -0.29674950047441684,
+          "y": -0.27193276638813674,
+          "z": 1.13
+        },
+        {
+          "name": "K4",
+          "x": -0.29674950047441684,
+          "y": -0.27193276638813674,
+          "z": 1.0427122454516464
+        },
+        {
+          "name": "K5",
+          "x": -0.44,
+          "y": -0.4,
+          "z": 1.12
+        },
+        {
+          "name": "K6",
+          "x": -0.44,
+          "y": -0.4,
+          "z": 0.9015952627437382
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K2",
+          "K3"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 90,
+        "cycles": 1,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            0.9978470034824982,
+            -0.06558473628189396,
+            2.798871673259651e-06
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ],
+          "preserve_face_until": "release"
+        },
+        "what": "Quarter-turn about the mesh handle centerline; the flat positive-y head face turns downward."
+      },
+      "actions": [
+        {
+          "kind": "strike",
+          "at": 4,
+          "to": [
+            -0.3056651060744168,
+            -0.26215622598813676,
+            0.9736055802516463
+          ],
+          "speed_m_s": 0.4,
+          "repeat": 2,
+          "may_contact": {
+            "number": 3,
+            "what": "walnut on its board"
+          }
+        }
+      ],
+      "place": {
+        "what": "free table near the pickup",
+        "support_z": 0.89,
+        "through": false,
+        "tolerance_mm": 90,
+        "tolerance_from": "unscored task destination: clear table around pickup, away from walnut board",
+        "attitude_matters": false
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all usable recordings and their available turns",
+    "raise_m": "0 to 15 mm frozen",
+    "strike_endpoint": "offline generated face-point correction [-8.916,+9.777,-9.107] mm; aim 8 mm below walnut top",
+    "along_m": "-10 mm",
+    "carry_height": "170 mm above pickup",
+    "turn_timing": "2 seconds per 90-degree stroke"
+  },
+  "assumed": [
+    "Flat striking face identified from positive-y end of public hammer head mesh; shaft is local z through its handle centerline.",
+    "F is unknown; no policy rehearsal, support/contact qualification, impact-force calibration, or task success prediction is available.",
+    "The final resting attitude is not task-required; an ordinary support-aware landing is declared because the in-hand roll changes object height."
+  ]
+}
