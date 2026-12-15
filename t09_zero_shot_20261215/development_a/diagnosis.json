@@ -1,0 +1,112 @@
+{
+  "task": "t09_valve_key",
+  "label": "batch_clock_20261215_a",
+  "kind": "development",
+  "state": "closed_integrity_abstention",
+  "result_state": "not_executed",
+  "finished": "2026-12-15 03:31:42",
+  "native_executions": 0,
+  "candidate_rehearsals": 0,
+  "judged_word": null,
+  "chosen_count": 0,
+  "first_choice_sha256": null,
+  "integrity": {
+    "candidate_count": 2,
+    "original_candidate_rows_preserved": 2,
+    "public_input_isolation_compromised": true,
+    "incident": "recursive source search included runner and exposed another attempt candidate log",
+    "exposure_category": "another attempt parameters and offline geometry/arm/reference diagnostics",
+    "exact_command_disclosure": "search_report.md",
+    "complete_exposed_path_set": null,
+    "judge_or_private_file_opened": false,
+    "basis": "original planner incident disclosure; truncated search output was not investigated further",
+    "continued_search_after_incident": false,
+    "physical_failure_established": false
+  },
+  "candidates": [
+    {
+      "grasp": "g00.p-135",
+      "C": 0,
+      "I": 0.0804,
+      "F": null,
+      "refusal_kinds": [
+        "binder",
+        "keypoint_not_met",
+        "joint_limit"
+      ]
+    },
+    {
+      "grasp": "g02.p-090",
+      "C": null,
+      "I": 0.0,
+      "F": null,
+      "refusal_kinds": [
+        "reach"
+      ]
+    }
+  ],
+  "timing": {
+    "search_process": {
+      "startup_prep_s": 4.162412995006889,
+      "batches": [
+        {
+          "candidates": 2,
+          "active_s": 9.906840715091676,
+          "cumulative_active_s": 14.069253710098565
+        }
+      ],
+      "finish_s": 0.18691252684220672,
+      "external_review_excluded": true,
+      "active_total_s": 14.256166236940771,
+      "candidate_count": 2,
+      "wall_total_s": 86.41231551696546,
+      "budget_overrun_s": 0
+    },
+    "finalization": {
+      "report_self_check_active_s": 0.0011264481581747532,
+      "known_search_process_active_s": 14.256166236940771,
+      "other_external_active_s": null,
+      "complete_active_total_s": null,
+      "planning_wall_s": 220.65558,
+      "finished_utc": "2026-12-15T08:31:21.951512+00:00",
+      "deadline_utc": "2026-12-15T08:37:41Z",
+      "isolation_compromised": true
+    },
+    "attempt_reservation_to_close_wall_seconds": 250.0,
+    "complete_active_budget_accounting": false,
+    "interpretation": "14.256 s covers the measured search process only. External reading, authoring and review were not fully instrumented; the all-command active total remains unknown."
+  },
+  "source_sha256": {
+    "run/result.json": "eb1d5bd2b322eaae43a5ef4cdcb3924fa0374809eb8df4df1c069b330ab504cd",
+    "search_report.md": "487432c60dfcc4e6abdd700899be8cb68261320f3141b780306c6e463d4e5f18",
+    "NO_PLAN": "06a119e6844fa36508149868a2517ff3cdce1c6525ac06d7cf5f31fd19a4059b",
+    "plan.json": "0c0ee900b6a1aedf0c6e3b04ddafc3e2ff62495e9780f21ba693a2e2b127c5d0",
+    "chosen.json": "09acc6ac0c764eef6ecf56378afea7deab7c887ac7cb21465436fef4c580d70a",
+    "candidates.jsonl": "10561c0de68180c93765ade96bcc388932f5102668f86a758c1a7a8c7b6e35b2",
+    "time_accounting.json": "48968ffbb596eea59ffcaa6fad199ce4b1a705f5e52ab299064937a6160ad46d",
+    "finalization_accounting.json": "e9fc98d45ab48522f52158c6509c67b32e30248da0c66ab65c9c32879775d288",
+    "run/attempt.json": "5564a8cf791e23a899215ee4adb5a6f7a1c55c9c9e8b87120089ae2fb8aee97f",
+    "run/planner_started.json": "b2da2b96f0fcf19fc4346f27dc1d74d61601a979c8a4ea1a0a8444de162709bd"
+  },
+  "interpretation": "Two refused offline candidates and integrity closure; no selected bundle, native S0 failure or physical task-infeasibility finding.",
+  "post_closure_generic_contract_fix": {
+    "state": "installed_after_t09_development_closed_before_t10_planning",
+    "defect": "majority-vote diagnostic unobserved boxes were treated as exact obstacle occupancy and could falsely reject observed paths",
+    "change": "remove only the reporting-box hard-collision gate",
+    "preserved_checks": [
+      "occupied geometry",
+      "hidden geometry",
+      "bounded work patch",
+      "depth",
+      "flange"
+    ],
+    "work_contact_sha256": "06f17aa597e39f42f8f8891a0a2aef06a5f809328615128c4032394764b5ab2b",
+    "live_tests": 44,
+    "live_subtests": 49,
+    "independent_review": "no blocker reported",
+    "basis": "coordinator-confirmed source-only audit, installation and live regressions",
+    "task_specific_failure_attribution": false,
+    "t09_recomputed_or_retried": false,
+    "physical_feasibility_established": false
+  }
+}
