@@ -2008,8 +2008,54 @@
     "closure_file": "t17_zero_shot_20261215/closure.json",
     "closure_sha256": "b58d9c221dc5e71ff48b8b5131a19a55ad5d3257df16fb5a67d76b540e9efac4",
     "subsequent_attempt_reserved": false,
-    "next_step": "Generic static reference audit; no new task attempt reserved.",
-    "physical_or_S0_failure_established": false
+    "next_step": "Generic release-reference repair is staged/reviewing; no further task attempt reserved. Separate observer capture qualification completed.",
+    "physical_or_S0_failure_established": false,
+    "independent_reference_review": {
+      "report": {
+        "file": "t17_zero_shot_20261215/evidence/public_reference_review.md",
+        "sha256": "83272261cc584bd0cab9296bdfa027458cbdeb9be185354427b68071a4634b5e"
+      },
+      "measurements": {
+        "file": "t17_zero_shot_20261215/evidence/public_reference_measurements.json",
+        "sha256": "b87faf2cc0154af1ca2afb88b2600b2ec9059404475f37f1a6aeeaba21e4c384"
+      },
+      "release_event_clarification_file": "t17_zero_shot_20261215/release_event_clarification.json",
+      "scene_measurements": [
+        {
+          "bundle": "bundle_1",
+          "candidate": 12,
+          "release_onset": {
+            "row": 558,
+            "xy_error_mm": 8.763025758836337
+          },
+          "first_reference_interaction_false": {
+            "row": 580,
+            "xy_error_mm": 7.604956294508382
+          },
+          "tolerance_mm": 2.0,
+          "final_lowest_z_m": 0.8830000006228524,
+          "final_lowest_minus_support_mm": -14.999999377147578
+        },
+        {
+          "bundle": "bundle_2",
+          "candidate": 7,
+          "release_onset": {
+            "row": 464,
+            "xy_error_mm": 8.772434900085685
+          },
+          "first_reference_interaction_false": {
+            "row": 470,
+            "xy_error_mm": 8.504639398541569
+          },
+          "tolerance_mm": 2.0,
+          "final_lowest_z_m": 0.8830000006228523,
+          "final_lowest_minus_support_mm": -14.999999377147688
+        }
+      ],
+      "physical_measurement": false
+    },
+    "release_error_event": "release_reverse onset; later first interaction=false values also exceed 2 mm",
+    "terminal_sink_reference_interpretation": "Saved sink-reference endpoints are intentional release cues, not predicted landing, ignored support or observed physical interpenetration. Aperture clearance and physical task completion remain unknown."
   },
   "simulator_gt_collision_repair": {
     "state": "installed_observation_component_qualified_executor_and_physics_unknown",
@@ -2707,5 +2753,40 @@
     "precision_success_or_F_label": null,
     "full_current_scene_query_tested": false,
     "limits": "Separate continuous precision observation; no causal attribution, demonstrated remedy, F label or measured planning benefit. Full current-scene query was not exercised by the source-only validation."
+  },
+  "observer_refresh_qualification": {
+    "state": "separately_labelled_native_observation_qualification_passed",
+    "capture_result": {
+      "file": "simulator_gt_collision_20261215/observer_refresh/CAPTURE_RESULT.json",
+      "sha256": "c2e14d8542aaa793bd3c1bdd6b1ad165dd3d9820c72a0c0d0ab7544c42f66dc1"
+    },
+    "parity_receipt": {
+      "file": "simulator_gt_collision_20261215/observer_refresh/PARITY.json",
+      "sha256": "e5ff9c229ba21697a57c3cb9654aae987c625059df454be2139f1f06a2c6e115"
+    },
+    "successful_camera_observations": 2,
+    "exact_parity_fields": {
+      "schema": true,
+      "source_kind": true,
+      "domain": true,
+      "compiled_geometry_sha256": true,
+      "robot_model_sha256": true,
+      "robot_reach": true,
+      "planning_workspace": true,
+      "active_geom_ids": true,
+      "robot_geom_ids": true,
+      "geoms": true,
+      "bodies": true
+    },
+    "normal_close_ticks": 0,
+    "native_candidate_executions": 0,
+    "first_result_unchanged": true,
+    "timing": {
+      "same_task_capture_wall_seconds_before": 15.917462,
+      "same_task_capture_wall_seconds_after": 15.404709,
+      "interpretation": "none; single initialization-dominated capture, task execution unmeasured"
+    },
+    "physical_or_task_qualification": false,
+    "scope": "Observation only; no new task plan, candidate execution, physical tracking validation or S0 success."
   }
 }

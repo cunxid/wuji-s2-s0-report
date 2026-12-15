@@ -1,0 +1,1597 @@
+{
+  "scope": "Independent public-reference geometry only; no native execution, contact inference, or physical-success verdict.",
+  "result_projection": {
+    "state": "not_executed",
+    "native_executions": 0,
+    "judged_word": null
+  },
+  "chosen_count": 0,
+  "instruction": "Turn the triangle block in your fingers to align its profile, then post it fully through the matching hole.",
+  "array_allowlist": [
+    "thing",
+    "palm",
+    "wrist",
+    "fingers",
+    "has_interaction",
+    "frame",
+    "phase",
+    "release_row"
+  ],
+  "script_arrays_loaded": [
+    "thing",
+    "wrist",
+    "has_interaction",
+    "phase",
+    "release_row"
+  ],
+  "interactive_inspection_also_loaded": [
+    "thing",
+    "palm",
+    "wrist",
+    "fingers",
+    "has_interaction",
+    "frame",
+    "phase",
+    "release_row"
+  ],
+  "result_fields_projected": [
+    "state",
+    "native_executions",
+    "judged_word"
+  ],
+  "mesh": {
+    "file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t17_body_observation_20261215/look_current/gt/block.stl",
+    "middle_own_m": [
+      2.0816681711721685e-17,
+      0.007499999414729086,
+      0.0
+    ],
+    "actual_stl_bounds_m": [
+      [
+        -0.02598080039024353,
+        -0.014999999664723873,
+        -0.021199999377131462
+      ],
+      [
+        0.02598080039024353,
+        0.029999999329447746,
+        0.021199999377131462
+      ]
+    ],
+    "actual_stl_extents_mm": [
+      51.96160078048706,
+      44.99999899417162,
+      42.399998754262924
+    ]
+  },
+  "support": {
+    "contact_public_number": 14,
+    "body_ref": {
+      "body": "sorter",
+      "geometry_sha256": "8403e3c85a1d6a60c8259e3ba730a55e01ded2a0188006ba3bc7b7d0d4a6b91b"
+    },
+    "geom_id": 246,
+    "exact_box_bounds_m": [
+      [
+        -0.36500000000000005,
+        -0.333,
+        0.89
+      ],
+      [
+        -0.198,
+        -0.16799999999999998,
+        0.898
+      ]
+    ],
+    "top_z_m": 0.898,
+    "role": "nominal downstream support, not rim"
+  },
+  "aperture": {
+    "exact_clearance": "unknown",
+    "fixed_lid_geom_ids": [
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290
+    ],
+    "reason": "LOOK supplies fixed-lid mesh bounds and vertex digests, not the fixed-lid vertex payload. The allowed STL files contain only the loose block and cube."
+  },
+  "candidates": {
+    "bundle_1": {
+      "scene_target_m": [
+        -0.3225,
+        -0.2925,
+        1.036
+      ],
+      "through": true,
+      "tolerance_mm_unchanged": 2.0,
+      "declared_motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": -60,
+        "cycles": 1,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            -0.8660370533457012,
+            0.4999798533085287,
+            -3.904623952616067e-05
+          ],
+          "face_end_world": [
+            0,
+            1,
+            0
+          ],
+          "preserve_face_until": "release"
+        },
+        "what": "Turn profile in fingers while keeping triangular end faces horizontal; prism-normal axis through triangular centroid, no physical shaft."
+      },
+      "release_form": "sink",
+      "flat_frame": {
+        "target_m": [
+          0.17848619692023784,
+          0.030869047717451723,
+          0.138
+        ],
+        "nominal_support_z_m": 0.0,
+        "method": "XY rigid mapping independently recovered from paired row-0 mesh poses; flat target height is scene release height minus declared downstream support.",
+        "bench_to_scene_yaw_deg": 59.999999999999474,
+        "bench_to_scene_row0_offset_m": [
+          -0.38500971894673885,
+          -0.46250810461617026,
+          0.8898874879304709
+        ],
+        "bench_to_scene_final_offset_m": [
+          -0.3850097193562135,
+          -0.46250810597882763,
+          0.8978957901204935
+        ],
+        "note": "The scene and flat-copy row counts and release rows differ. Z offset changes between start and landing: no single rigid 3D transform or same-row correspondence is assumed."
+      },
+      "serialized_reference_hash_matches_bundle": {
+        "scene": true,
+        "bench": true
+      },
+      "references": {
+        "scene": {
+          "rows": 878,
+          "hz": 50,
+          "release_semantics": "release_row starts phase release_reverse; has_interaction remains true for a later interval and is only a nominal reference flag, not measured contact",
+          "phase_transitions": [
+            {
+              "row": 0,
+              "phase": 1,
+              "phase_name": "approach_clip"
+            },
+            {
+              "row": 15,
+              "phase": 2,
+              "phase_name": "contact"
+            },
+            {
+              "row": 138,
+              "phase": 3,
+              "phase_name": "clip_lift"
+            },
+            {
+              "row": 153,
+              "phase": 4,
+              "phase_name": "loaded_curve"
+            },
+            {
+              "row": 558,
+              "phase": 6,
+              "phase_name": "release_reverse"
+            },
+            {
+              "row": 805,
+              "phase": 7,
+              "phase_name": "leave"
+            },
+            {
+              "row": 853,
+              "phase": 8,
+              "phase_name": "tail"
+            }
+          ],
+          "row_measurements": {
+            "last_pre_release_row": {
+              "row": 557,
+              "time_s_at_50_hz": 11.14,
+              "phase": 4,
+              "phase_name": "loaded_curve",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.31816783023487744,
+                -0.2923356996766515,
+                1.0413185471628679
+              ],
+              "material_middle_m": [
+                -0.3181680045685814,
+                -0.2848357002640085,
+                1.0413185771435591
+              ],
+              "middle_error_xyz_mm": [
+                4.3319954314186,
+                7.6642997359914755,
+                5.3185771435591
+              ],
+              "middle_error_xy_mm": 8.803844322848436,
+              "middle_error_xyz_norm_mm": 10.285666613931248,
+              "lowest_z_m": 1.0201180493098525,
+              "highest_z_m": 1.0625189250931117,
+              "lowest_minus_support_mm": 122.11804930985248,
+              "wrist_xyz_m": [
+                -0.45943983237459224,
+                -0.31224904902754536,
+                1.0712135384801078
+              ]
+            },
+            "release_onset": {
+              "row": 558,
+              "time_s_at_50_hz": 11.16,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.3181879152848616,
+                -0.2923712348132718,
+                1.0405195911588836
+              ],
+              "material_middle_m": [
+                -0.3181880896185747,
+                -0.284871235400631,
+                1.0405196216718495
+              ],
+              "middle_error_xyz_mm": [
+                4.31191038142531,
+                7.628764599369009,
+                4.519621671849494
+              ],
+              "middle_error_xy_mm": 8.763025758836337,
+              "middle_error_xyz_norm_mm": 9.859898605294113,
+              "lowest_z_m": 1.0193190844560245,
+              "highest_z_m": 1.0617199758098719,
+              "lowest_minus_support_mm": 121.31908445602446,
+              "wrist_xyz_m": [
+                -0.45943983237459224,
+                -0.31224904902754536,
+                1.0712135384801078
+              ]
+            },
+            "last_interaction_true": {
+              "row": 579,
+              "time_s_at_50_hz": 11.58,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.31872743663837677,
+                -0.29332577370906326,
+                1.0237558832556541
+              ],
+              "material_middle_m": [
+                -0.3187276109723259,
+                -0.2858257742964783,
+                1.0237559253226551
+              ],
+              "middle_error_xyz_mm": [
+                3.772389027674128,
+                6.674225703521664,
+                -12.244074677344896
+              ],
+              "middle_error_xy_mm": 7.666564270758147,
+              "middle_error_xyz_norm_mm": 14.446230387961558,
+              "lowest_z_m": 1.0025551844506373,
+              "highest_z_m": 1.0449564137926572,
+              "lowest_minus_support_mm": 104.55518445063727,
+              "wrist_xyz_m": [
+                -0.45943983237459224,
+                -0.31224904902754536,
+                1.0712135384801078
+              ]
+            },
+            "first_interaction_false_after_hold": {
+              "row": 580,
+              "time_s_at_50_hz": 11.6,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.3187577512660708,
+                -0.29337940733735945,
+                1.0229582610119528
+              ],
+              "material_middle_m": [
+                -0.3187579256000333,
+                -0.2858794079247777,
+                1.0229583036408203
+              ],
+              "middle_error_xyz_mm": [
+                3.7420743999667105,
+                6.620592075222309,
+                -13.041696359179733
+              ],
+              "middle_error_xy_mm": 7.604956294508382,
+              "middle_error_xyz_norm_mm": 15.097059454291903,
+              "lowest_z_m": 1.0017575528651361,
+              "highest_z_m": 1.0441587986432896,
+              "lowest_minus_support_mm": 103.7575528651361,
+              "wrist_xyz_m": [
+                -0.45943983237459224,
+                -0.31224904902754536,
+                1.0712135384801078
+              ]
+            },
+            "final": {
+              "row": 877,
+              "time_s_at_50_hz": 17.54,
+              "phase": 8,
+              "phase_name": "tail",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.3224998256641128,
+                -0.29999999999740007,
+                0.9042015424427217
+              ],
+              "material_middle_m": [
+                -0.3224999999999864,
+                -0.2925000005852709,
+                0.9042016352137474
+              ],
+              "middle_error_xyz_mm": [
+                1.3600232051658168e-11,
+                -5.852709428211256e-07,
+                -131.79836478625262
+              ],
+              "middle_error_xy_mm": 5.852709429791433e-07,
+              "middle_error_xyz_norm_mm": 131.79836478625262,
+              "lowest_z_m": 0.8830000006228524,
+              "highest_z_m": 0.9254027131784671,
+              "lowest_minus_support_mm": -14.999999377147578,
+              "wrist_xyz_m": [
+                -0.45943983237459224,
+                -0.31224904902754536,
+                1.271213538480108
+              ]
+            }
+          },
+          "after_release_onset": {
+            "start_row": 558,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -4.31191038141171,
+                -7.628765184639952
+              ],
+              "net_xy_norm_mm": 8.763026268344785,
+              "xy_path_length_mm": 8.763026268349728,
+              "max_xy_excursion_mm": 8.763026268344785,
+              "net_z_mm": -136.31798645810213
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00000000000017
+            },
+            "first_xy_within_unchanged_tolerance_row": 659
+          },
+          "after_first_interaction_false": {
+            "start_row": 580,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -3.7420743999531103,
+                -6.6205926604932515
+              ],
+              "net_xy_norm_mm": 7.604956804016808,
+              "xy_path_length_mm": 7.60495680402161,
+              "max_xy_excursion_mm": 7.604956804016808,
+              "net_z_mm": -118.75666842707288
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00000000000017
+            },
+            "first_xy_within_unchanged_tolerance_row": 659
+          },
+          "turn": {
+            "entry_row": 240,
+            "exit_row": 440,
+            "object_relative_rotation_vector_deg": [
+              -1.0107359323496082e-16,
+              2.4769820634508666e-17,
+              -60.00000000001024
+            ],
+            "object_relative_to_wrist_rotation_vector_deg": [
+              -9.992007221626565e-15,
+              -3.3306690738755217e-15,
+              -60.000000000010225
+            ],
+            "wrist_max_translation_mm": 0.0,
+            "wrist_max_rotation_deg": 0.0,
+            "object_origin_max_translation_mm": 2.9428960648183163e-05,
+            "material_middle_net_translation_mm": [
+              6.495115412788133,
+              3.7501447480268735,
+              -2.57710452977733e-05
+            ],
+            "working_face_end_world": [
+              -2.3244461769029694e-05,
+              0.9999999997298478,
+              -4.0826795220361376e-13
+            ],
+            "working_face_end_error_deg": 0.001331808896960165,
+            "reference_interaction_true_all_turn_rows": true
+          },
+          "closest_xyz_to_release_target_after_turn": {
+            "row": 564,
+            "time_s_at_50_hz": 11.28,
+            "phase": 6,
+            "phase_name": "release_reverse",
+            "has_interaction": true,
+            "mesh_origin_m": [
+              -0.3183204373113979,
+              -0.2926056971612206,
+              1.0357271783764497
+            ],
+            "material_middle_m": [
+              -0.3183206116451695,
+              -0.28510569774859357,
+              1.0357272121250434
+            ],
+            "middle_error_xyz_mm": [
+              4.179388354830504,
+              7.394302251406415,
+              -0.27278787495665924
+            ],
+            "middle_error_xy_mm": 8.493703126766722,
+            "middle_error_xyz_norm_mm": 8.49808249138417,
+            "lowest_z_m": 1.0145266178766141,
+            "highest_z_m": 1.056927603881903,
+            "lowest_minus_support_mm": 116.52661787661411,
+            "wrist_xyz_m": [
+              -0.45943983237459224,
+              -0.31224904902754536,
+              1.0712135384801078
+            ]
+          },
+          "final_stl_world_bounds_m": [
+            [
+              -0.3484813845724788,
+              -0.31500086581677306,
+              0.8830000006228524
+            ],
+            [
+              -0.29651756941221347,
+              -0.2699997384198361,
+              0.9254027131784671
+            ]
+          ],
+          "final_stl_xy_wholly_within_floor_footprint": true,
+          "final_stl_vertical_overlap_with_floor_mm": 8.000000000000007
+        },
+        "bench": {
+          "rows": 880,
+          "hz": 50,
+          "release_semantics": "release_row starts phase release_reverse; has_interaction remains true for a later interval and is only a nominal reference flag, not measured contact",
+          "phase_transitions": [
+            {
+              "row": 0,
+              "phase": 1,
+              "phase_name": "approach_clip"
+            },
+            {
+              "row": 15,
+              "phase": 2,
+              "phase_name": "contact"
+            },
+            {
+              "row": 138,
+              "phase": 3,
+              "phase_name": "clip_lift"
+            },
+            {
+              "row": 153,
+              "phase": 4,
+              "phase_name": "loaded_curve"
+            },
+            {
+              "row": 559,
+              "phase": 6,
+              "phase_name": "release_reverse"
+            },
+            {
+              "row": 807,
+              "phase": 7,
+              "phase_name": "leave"
+            },
+            {
+              "row": 855,
+              "phase": 8,
+              "phase_name": "tail"
+            }
+          ],
+          "row_measurements": {
+            "last_pre_release_row": {
+              "row": 558,
+              "time_s_at_50_hz": 11.16,
+              "phase": 4,
+              "phase_name": "loaded_curve",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                0.18051283061504364,
+                0.02719685062766075,
+                0.1438533365726471
+              ],
+              "material_middle_m": [
+                0.1870079333609677,
+                0.030947001496618946,
+                0.14385336621437458
+              ],
+              "middle_error_xyz_mm": [
+                8.521736440729843,
+                0.07795377916722246,
+                5.853366214374573
+              ],
+              "middle_error_xy_mm": 8.52209297983479,
+              "middle_error_xyz_norm_mm": 10.33866358851719,
+              "lowest_z_m": 0.12265284435538017,
+              "highest_z_m": 0.16505371022299742,
+              "lowest_minus_support_mm": 122.65284435538017,
+              "wrist_xyz_m": [
+                0.09263136237859726,
+                0.13958531618118286,
+                0.17365220189094543
+              ]
+            },
+            "release_onset": {
+              "row": 559,
+              "time_s_at_50_hz": 11.18,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                0.18047551810741425,
+                0.027196509763598442,
+                0.14305420219898224
+              ],
+              "material_middle_m": [
+                0.186970620853332,
+                0.030946660632563322,
+                0.143054232372039
+              ],
+              "middle_error_xyz_mm": [
+                8.484423933094149,
+                0.07761291511159882,
+                5.054232372038975
+              ],
+              "middle_error_xy_mm": 8.484778915272507,
+              "middle_error_xyz_norm_mm": 9.876068960452818,
+              "lowest_z_m": 0.12185370114761626,
+              "highest_z_m": 0.16425458255811448,
+              "lowest_minus_support_mm": 121.85370114761626,
+              "wrist_xyz_m": [
+                0.09263136237859726,
+                0.13958531618118286,
+                0.17365220189094543
+              ]
+            },
+            "last_interaction_true": {
+              "row": 580,
+              "time_s_at_50_hz": 11.6,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                0.17944814264774323,
+                0.027187110856175423,
+                0.12628614902496338
+              ],
+              "material_middle_m": [
+                0.18594324539349621,
+                0.030937261725314975,
+                0.1262861907436099
+              ],
+              "middle_error_xyz_mm": [
+                7.457048473258371,
+                0.06821400786325219,
+                -11.713809256390123
+              ],
+              "middle_error_xy_mm": 7.457360463555035,
+              "middle_error_xyz_norm_mm": 13.88616406278151,
+              "lowest_z_m": 0.10508545601179185,
+              "highest_z_m": 0.14748667516353955,
+              "lowest_minus_support_mm": 105.08545601179185,
+              "wrist_xyz_m": [
+                0.09263136237859726,
+                0.13958531618118286,
+                0.17365220189094543
+              ]
+            },
+            "first_interaction_false_after_hold": {
+              "row": 581,
+              "time_s_at_50_hz": 11.62,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                0.17938952147960663,
+                0.027186574414372444,
+                0.1254882961511612
+              ],
+              "material_middle_m": [
+                0.18588462422535024,
+                0.03093672528352193,
+                0.12548833843179671
+              ],
+              "middle_error_xyz_mm": [
+                7.398427305112393,
+                0.0676775660702067,
+                -12.511661568203298
+              ],
+              "middle_error_xy_mm": 7.398736840973722,
+              "middle_error_xyz_norm_mm": 14.535576426108364,
+              "lowest_z_m": 0.10428759379410193,
+              "highest_z_m": 0.14668882938566893,
+              "lowest_minus_support_mm": 104.28759379410194,
+              "wrist_xyz_m": [
+                0.09263136237859726,
+                0.13958531618118286,
+                0.17365220189094543
+              ]
+            },
+            "final": {
+              "row": 879,
+              "time_s_at_50_hz": 17.58,
+              "phase": 8,
+              "phase_name": "tail",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                0.17199109494686127,
+                0.027118897065520287,
+                0.006305752322077751
+              ],
+              "material_middle_m": [
+                0.17848619769125146,
+                0.03086904793610472,
+                0.0063058450930986425
+              ],
+              "middle_error_xyz_mm": [
+                7.710136140648416e-07,
+                2.1865299848489173e-07,
+                -131.69415490690136
+              ],
+              "middle_error_xy_mm": 8.014181972102721e-07,
+              "middle_error_xyz_norm_mm": 131.69415490690136,
+              "lowest_z_m": -0.014895789497796429,
+              "highest_z_m": 0.0275069230578477,
+              "lowest_minus_support_mm": -14.895789497796429,
+              "wrist_xyz_m": [
+                0.09263136237859726,
+                0.13958531618118286,
+                0.37365221977233887
+              ]
+            }
+          },
+          "after_release_onset": {
+            "start_row": 559,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -8.484423162080535,
+                -0.07761269645860033
+              ],
+              "net_xy_norm_mm": 8.484778142291066,
+              "xy_path_length_mm": 8.4847781514482,
+              "max_xy_excursion_mm": 8.484778142291066,
+              "net_z_mm": -136.74838727894036
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00001525878906
+            },
+            "first_xy_within_unchanged_tolerance_row": 659
+          },
+          "after_first_interaction_false": {
+            "start_row": 581,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -7.398426534098778,
+                -0.06767734741720821
+              ],
+              "net_xy_norm_mm": 7.398736067992309,
+              "xy_path_length_mm": 7.398736077007307,
+              "max_xy_excursion_mm": 7.398736067992309,
+              "net_z_mm": -119.18249333869807
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00001525878906
+            },
+            "first_xy_within_unchanged_tolerance_row": 659
+          },
+          "turn": {
+            "entry_row": 240,
+            "exit_row": 440,
+            "object_relative_rotation_vector_deg": [
+              -1.0205281010025734e-16,
+              2.9403452213021815e-17,
+              -59.99999836605343
+            ],
+            "object_relative_to_wrist_rotation_vector_deg": [
+              -1.3322676261724244e-14,
+              3.330669065431061e-15,
+              -59.99999836605343
+            ],
+            "wrist_max_translation_mm": 0.0,
+            "wrist_max_rotation_deg": 0.0,
+            "object_origin_max_translation_mm": 6.078619117033668e-05,
+            "material_middle_net_translation_mm": [
+              6.495284530128681,
+              -3.749857857155401,
+              5.960463206333699e-05
+            ],
+            "working_face_end_world": [
+              0.8660137670601468,
+              0.5000201548560753,
+              -4.082679310024562e-13
+            ],
+            "working_face_end_error_deg": 0.0013334435680896846,
+            "reference_interaction_true_all_turn_rows": true
+          },
+          "closest_xyz_to_release_target_after_turn": {
+            "row": 566,
+            "time_s_at_50_hz": 11.32,
+            "phase": 6,
+            "phase_name": "release_reverse",
+            "has_interaction": true,
+            "mesh_origin_m": [
+              0.18018154799938202,
+              0.027193820104002953,
+              0.13746196031570435
+            ],
+            "material_middle_m": [
+              0.1866766507452517,
+              0.030943970973018785,
+              0.13746199426474098
+            ],
+            "middle_error_xyz_mm": [
+              8.190453825013849,
+              0.07492325556706161,
+              -0.5380057352590284
+            ],
+            "middle_error_xy_mm": 8.190796503021472,
+            "middle_error_xyz_norm_mm": 8.208446718172711,
+            "lowest_z_m": 0.11626139648318923,
+            "highest_z_m": 0.1586623883520653,
+            "lowest_minus_support_mm": 116.26139648318923,
+            "wrist_xyz_m": [
+              0.09263136237859726,
+              0.13958531618118286,
+              0.17365220189094543
+            ]
+          },
+          "final_stl_world_bounds_m": [
+            [
+              0.14600918418657474,
+              -0.002881963646073616,
+              -0.014895789497796429
+            ],
+            [
+              0.19797228810985149,
+              0.04212032914523116,
+              0.0275069230578477
+            ]
+          ]
+        }
+      }
+    },
+    "bundle_2": {
+      "scene_target_m": [
+        -0.3225,
+        -0.2925,
+        1.036
+      ],
+      "through": true,
+      "tolerance_mm_unchanged": 2.0,
+      "declared_motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": -60,
+        "cycles": 1,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            -0.8660370533457012,
+            0.4999798533085287,
+            -3.904623952616067e-05
+          ],
+          "face_end_world": [
+            0,
+            1,
+            0
+          ],
+          "preserve_face_until": "release"
+        },
+        "what": "Turn profile in fingers while keeping triangular end faces horizontal; prism-normal axis through triangular centroid, no physical shaft."
+      },
+      "release_form": "sink",
+      "flat_frame": {
+        "target_m": [
+          -0.062517845667075,
+          -0.17000605981354555,
+          0.138
+        ],
+        "nominal_support_z_m": 0.0,
+        "method": "XY rigid mapping independently recovered from paired row-0 mesh poses; flat target height is scene release height minus declared downstream support.",
+        "bench_to_scene_yaw_deg": -179.99999922797215,
+        "bench_to_scene_row0_offset_m": [
+          -0.38501784337845474,
+          -0.46250606065484556,
+          0.8898688579392384
+        ],
+        "bench_to_scene_final_offset_m": [
+          -0.3850178389784115,
+          -0.4625060596518886,
+          0.8978774905630651
+        ],
+        "note": "The scene and flat-copy row counts and release rows differ. Z offset changes between start and landing: no single rigid 3D transform or same-row correspondence is assumed."
+      },
+      "serialized_reference_hash_matches_bundle": {
+        "scene": true,
+        "bench": true
+      },
+      "references": {
+        "scene": {
+          "rows": 784,
+          "hz": 50,
+          "release_semantics": "release_row starts phase release_reverse; has_interaction remains true for a later interval and is only a nominal reference flag, not measured contact",
+          "phase_transitions": [
+            {
+              "row": 0,
+              "phase": 1,
+              "phase_name": "approach_clip"
+            },
+            {
+              "row": 15,
+              "phase": 2,
+              "phase_name": "contact"
+            },
+            {
+              "row": 54,
+              "phase": 4,
+              "phase_name": "loaded_curve"
+            },
+            {
+              "row": 464,
+              "phase": 6,
+              "phase_name": "release_reverse"
+            },
+            {
+              "row": 711,
+              "phase": 7,
+              "phase_name": "leave"
+            },
+            {
+              "row": 759,
+              "phase": 8,
+              "phase_name": "tail"
+            }
+          ],
+          "row_measurements": {
+            "last_pre_release_row": {
+              "row": 463,
+              "time_s_at_50_hz": 9.26,
+              "phase": 4,
+              "phase_name": "loaded_curve",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.3181632937665736,
+                -0.2923276735988879,
+                1.0415013909428465
+              ],
+              "material_middle_m": [
+                -0.31816346810027557,
+                -0.2848276741862444,
+                1.0415014208020468
+              ],
+              "middle_error_xyz_mm": [
+                4.336531899724438,
+                7.672325813755599,
+                5.501420802046741
+              ],
+              "middle_error_xy_mm": 8.81306373004009,
+              "middle_error_xyz_norm_mm": 10.389211863800872,
+              "lowest_z_m": 1.0203008951097952,
+              "highest_z_m": 1.0627017673390902,
+              "lowest_minus_support_mm": 122.30089510979514,
+              "wrist_xyz_m": [
+                -0.42231359784703804,
+                -0.29640127147944945,
+                1.1639992379655384
+              ]
+            },
+            "release_onset": {
+              "row": 464,
+              "time_s_at_50_hz": 9.28,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.31818328545648067,
+                -0.2923630435601207,
+                1.040702423367568
+              ],
+              "material_middle_m": [
+                -0.31818345979019164,
+                -0.28486304414747937,
+                1.0407024537585479
+              ],
+              "middle_error_xyz_mm": [
+                4.316540209808373,
+                7.636955852520611,
+                4.702453758547831
+              ],
+              "middle_error_xy_mm": 8.772434900085685,
+              "middle_error_xyz_norm_mm": 9.95332534520609,
+              "lowest_z_m": 1.019501918692905,
+              "highest_z_m": 1.0619028064783043,
+              "lowest_minus_support_mm": 121.50191869290505,
+              "wrist_xyz_m": [
+                -0.42231359784703804,
+                -0.29640127147944945,
+                1.1639992379655384
+              ]
+            },
+            "last_interaction_true": {
+              "row": 469,
+              "time_s_at_50_hz": 9.38,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.3182917155729636,
+                -0.29255488170890315,
+                1.0367085064060122
+              ],
+              "material_middle_m": [
+                -0.31829188990672264,
+                -0.2850548822962732,
+                1.0367085394864997
+              ],
+              "middle_error_xyz_mm": [
+                4.208110093277373,
+                7.4451177037268,
+                0.7085394864996264
+              ],
+              "middle_error_xy_mm": 8.552073911016503,
+              "middle_error_xyz_norm_mm": 8.581374970447236,
+              "lowest_z_m": 1.0155079570144014,
+              "highest_z_m": 1.0579089234756662,
+              "lowest_minus_support_mm": 117.50795701440143,
+              "wrist_xyz_m": [
+                -0.42231359784703804,
+                -0.29640127147944945,
+                1.1639992379655384
+              ]
+            },
+            "first_interaction_false_after_hold": {
+              "row": 470,
+              "time_s_at_50_hz": 9.4,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.3183150560469075,
+                -0.29259617644524005,
+                1.035909913965247
+              ],
+              "material_middle_m": [
+                -0.3183152303806768,
+                -0.2850961770326125,
+                1.0359099475892395
+              ],
+              "middle_error_xyz_mm": [
+                4.184769619323236,
+                7.403822967387508,
+                -0.09005241076054382
+              ],
+              "middle_error_xy_mm": 8.504639398541569,
+              "middle_error_xyz_norm_mm": 8.505116150641877,
+              "lowest_z_m": 1.0147093555370845,
+              "highest_z_m": 1.057110337897432,
+              "lowest_minus_support_mm": 116.7093555370845,
+              "wrist_xyz_m": [
+                -0.42231359784703804,
+                -0.29640127147944945,
+                1.1639992379655384
+              ]
+            },
+            "final": {
+              "row": 783,
+              "time_s_at_50_hz": 15.66,
+              "phase": 8,
+              "phase_name": "tail",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.3224998256641128,
+                -0.2999999999974,
+                0.9042015424427216
+              ],
+              "material_middle_m": [
+                -0.3224999999999864,
+                -0.29250000058527087,
+                0.9042016352137473
+              ],
+              "middle_error_xyz_mm": [
+                1.3600232051658168e-11,
+                -5.852708873099743e-07,
+                -131.79836478625273
+              ],
+              "middle_error_xy_mm": 5.85270887467992e-07,
+              "middle_error_xyz_norm_mm": 131.79836478625273,
+              "lowest_z_m": 0.8830000006228523,
+              "highest_z_m": 0.925402713178467,
+              "lowest_minus_support_mm": -14.999999377147688,
+              "wrist_xyz_m": [
+                -0.42231359784703804,
+                -0.29640127147944945,
+                1.3639992379655386
+              ]
+            }
+          },
+          "after_release_onset": {
+            "start_row": 464,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -4.3165402097947725,
+                -7.636956437791498
+              ],
+              "net_xy_norm_mm": 8.772435409594083,
+              "xy_path_length_mm": 8.772435409599087,
+              "max_xy_excursion_mm": 8.772435409594083,
+              "net_z_mm": -136.50081854480055
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00000000000017
+            },
+            "first_xy_within_unchanged_tolerance_row": 565
+          },
+          "after_first_interaction_false": {
+            "start_row": 470,
+            "object_material_middle": {
+              "net_xy_mm": [
+                -4.184769619309636,
+                -7.403823552658395
+              ],
+              "net_xy_norm_mm": 8.504639908049963,
+              "xy_path_length_mm": 8.504639908054932,
+              "max_xy_excursion_mm": 8.504639908049963,
+              "net_z_mm": -131.7083123754922
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 200.00000000000017
+            },
+            "first_xy_within_unchanged_tolerance_row": 565
+          },
+          "turn": {
+            "entry_row": 146,
+            "exit_row": 346,
+            "object_relative_rotation_vector_deg": [
+              -2.186842160031275e-17,
+              3.610092866365655e-17,
+              -60.00000000001024
+            ],
+            "object_relative_to_wrist_rotation_vector_deg": [
+              1.3322676295502093e-14,
+              1.4988010832439853e-14,
+              -60.00000000001024
+            ],
+            "wrist_max_translation_mm": 0.0,
+            "wrist_max_rotation_deg": 0.0,
+            "object_origin_max_translation_mm": 4.392792445963126e-05,
+            "material_middle_net_translation_mm": [
+              6.495102858037227,
+              3.750145021764517,
+              -4.352487703584984e-05
+            ],
+            "working_face_end_world": [
+              -2.3244461769029694e-05,
+              0.9999999997298478,
+              -4.08261013334912e-13
+            ],
+            "working_face_end_error_deg": 0.001331808896960165,
+            "reference_interaction_true_all_turn_rows": true
+          },
+          "closest_xyz_to_release_target_after_turn": {
+            "row": 471,
+            "time_s_at_50_hz": 9.42,
+            "phase": 6,
+            "phase_name": "release_reverse",
+            "has_interaction": false,
+            "mesh_origin_m": [
+              -0.318338888858704,
+              -0.2926383422413376,
+              1.0351113816048318
+            ],
+            "material_middle_m": [
+              -0.3183390631924836,
+              -0.28513834282871253,
+              1.0351114157740247
+            ],
+            "middle_error_xyz_mm": [
+              4.160936807516391,
+              7.36165717128745,
+              -0.8885842259753751
+            ],
+            "middle_error_xy_mm": 8.45620431539545,
+            "middle_error_xyz_norm_mm": 8.502762689288987,
+            "lowest_z_m": 1.0139108141119355,
+            "highest_z_m": 1.0563118124209496,
+            "lowest_minus_support_mm": 115.9108141119355,
+            "wrist_xyz_m": [
+              -0.42231359784703804,
+              -0.29640127147944945,
+              1.1639992379655384
+            ]
+          },
+          "final_stl_world_bounds_m": [
+            [
+              -0.3484813845724788,
+              -0.315000865816773,
+              0.8830000006228523
+            ],
+            [
+              -0.29651756941221347,
+              -0.26999973841983604,
+              0.925402713178467
+            ]
+          ],
+          "final_stl_xy_wholly_within_floor_footprint": true,
+          "final_stl_vertical_overlap_with_floor_mm": 8.000000000000007
+        },
+        "bench": {
+          "rows": 786,
+          "hz": 50,
+          "release_semantics": "release_row starts phase release_reverse; has_interaction remains true for a later interval and is only a nominal reference flag, not measured contact",
+          "phase_transitions": [
+            {
+              "row": 0,
+              "phase": 1,
+              "phase_name": "approach_clip"
+            },
+            {
+              "row": 15,
+              "phase": 2,
+              "phase_name": "contact"
+            },
+            {
+              "row": 54,
+              "phase": 4,
+              "phase_name": "loaded_curve"
+            },
+            {
+              "row": 466,
+              "phase": 6,
+              "phase_name": "release_reverse"
+            },
+            {
+              "row": 713,
+              "phase": 7,
+              "phase_name": "leave"
+            },
+            {
+              "row": 761,
+              "phase": 8,
+              "phase_name": "tail"
+            }
+          ],
+          "row_measurements": {
+            "last_pre_release_row": {
+              "row": 465,
+              "time_s_at_50_hz": 9.3,
+              "phase": 4,
+              "phase_name": "loaded_curve",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.06670204550027847,
+                -0.1699085831642151,
+                0.14346319437026978
+              ],
+              "material_middle_m": [
+                -0.06670187116657696,
+                -0.17740858257685838,
+                0.14346322428329555
+              ],
+              "middle_error_xyz_mm": [
+                -4.184025499501962,
+                -7.402522763312824,
+                5.463224283295542
+              ],
+              "middle_error_xy_mm": 8.503141339637203,
+              "middle_error_xyz_norm_mm": 10.106939804482723,
+              "lowest_z_m": 0.12226269764230474,
+              "highest_z_m": 0.16466357144612498,
+              "lowest_minus_support_mm": 122.26269764230474,
+              "wrist_xyz_m": [
+                0.03744826093316078,
+                -0.16583497822284698,
+                0.26599782705307007
+              ]
+            },
+            "release_onset": {
+              "row": 466,
+              "time_s_at_50_hz": 9.32,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.06668339669704437,
+                -0.16987557709217072,
+                0.1426640897989273
+              ],
+              "material_middle_m": [
+                -0.06668322236333381,
+                -0.17737557650481187,
+                0.14266412024440084
+              ],
+              "middle_error_xyz_mm": [
+                -4.165376696258813,
+                -7.369516691266314,
+                4.664120244400827
+              ],
+              "middle_error_xy_mm": 8.465231200893971,
+              "middle_error_xyz_norm_mm": 9.665099944585075,
+              "lowest_z_m": 0.12146358421823981,
+              "highest_z_m": 0.16386447359771392,
+              "lowest_minus_support_mm": 121.46358421823982,
+              "wrist_xyz_m": [
+                0.03744826093316078,
+                -0.16583497822284698,
+                0.26599782705307007
+              ]
+            },
+            "last_interaction_true": {
+              "row": 471,
+              "time_s_at_50_hz": 9.42,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": true,
+              "mesh_origin_m": [
+                -0.0665813460946083,
+                -0.16969501972198486,
+                0.1386694759130478
+              ],
+              "material_middle_m": [
+                -0.06658117176084954,
+                -0.17719501913461458,
+                0.13866950905130387
+              ],
+              "middle_error_xyz_mm": [
+                -4.06332609377455,
+                -7.188959321069027,
+                0.6695090513038626
+              ],
+              "middle_error_xy_mm": 8.2578299246433,
+              "middle_error_xyz_norm_mm": 8.284925916030401,
+              "lowest_z_m": 0.1174689255609589,
+              "highest_z_m": 0.159869893712105,
+              "lowest_minus_support_mm": 117.46892556095891,
+              "wrist_xyz_m": [
+                0.03744826093316078,
+                -0.16583497822284698,
+                0.26599782705307007
+              ]
+            },
+            "first_interaction_false_after_hold": {
+              "row": 472,
+              "time_s_at_50_hz": 9.44,
+              "phase": 6,
+              "phase_name": "release_reverse",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.0665593072772026,
+                -0.16965603828430176,
+                0.13787072896957397
+              ],
+              "material_middle_m": [
+                -0.06655913294343362,
+                -0.17715603769692906,
+                0.1378707626519756
+              ],
+              "middle_error_xyz_mm": [
+                -4.041287276358621,
+                -7.149977883383507,
+                -0.1292373480244191
+              ],
+              "middle_error_xy_mm": 8.213049773557408,
+              "middle_error_xyz_norm_mm": 8.214066524874008,
+              "lowest_z_m": 0.11667016957025741,
+              "highest_z_m": 0.1590711536392766,
+              "lowest_minus_support_mm": 116.67016957025741,
+              "wrist_xyz_m": [
+                0.03744826093316078,
+                -0.16583497822284698,
+                0.26599782705307007
+              ]
+            },
+            "final": {
+              "row": 785,
+              "time_s_at_50_hz": 15.7,
+              "phase": 8,
+              "phase_name": "tail",
+              "has_interaction": false,
+              "mesh_origin_m": [
+                -0.06251801550388336,
+                -0.16250605881214142,
+                0.006324051879346371
+              ],
+              "material_middle_m": [
+                -0.0625178411680111,
+                -0.17000605822427053,
+                0.006324144650374246
+              ],
+              "middle_error_xyz_mm": [
+                4.499063899210398e-06,
+                1.5892750171442316e-06,
+                -131.67585534962575
+              ],
+              "middle_error_xy_mm": 4.771516640366778e-06,
+              "middle_error_xyz_norm_mm": 131.67585534962583,
+              "lowest_z_m": -0.014877489940529422,
+              "highest_z_m": 0.02752522261509,
+              "lowest_minus_support_mm": -14.877489940529422,
+              "wrist_xyz_m": [
+                0.03744826093316078,
+                -0.16583497822284698,
+                0.4659978151321411
+              ]
+            }
+          },
+          "after_release_onset": {
+            "start_row": 466,
+            "object_material_middle": {
+              "net_xy_mm": [
+                4.165381195322712,
+                7.369518280541332
+              ],
+              "net_xy_norm_mm": 8.46523479825462,
+              "xy_path_length_mm": 8.465235115204857,
+              "max_xy_excursion_mm": 8.46523479825462,
+              "net_z_mm": -136.33997559402658
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 199.99998474121094
+            },
+            "first_xy_within_unchanged_tolerance_row": 566
+          },
+          "after_first_interaction_false": {
+            "start_row": 472,
+            "object_material_middle": {
+              "net_xy_mm": [
+                4.04129177542252,
+                7.149979472658524
+              ],
+              "net_xy_norm_mm": 8.213053370917297,
+              "xy_path_length_mm": 8.213053687201631,
+              "max_xy_excursion_mm": 8.213053370917297,
+              "net_z_mm": -131.54661800160133
+            },
+            "wrist": {
+              "net_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "net_xy_norm_mm": 0.0,
+              "xy_path_length_mm": 0.0,
+              "max_xy_excursion_mm": 0.0,
+              "net_z_mm": 199.99998474121094
+            },
+            "first_xy_within_unchanged_tolerance_row": 566
+          },
+          "turn": {
+            "entry_row": 146,
+            "exit_row": 346,
+            "object_relative_rotation_vector_deg": [
+              -1.975182488977045e-17,
+              3.7331092757168804e-17,
+              -60.000000000010246
+            ],
+            "object_relative_to_wrist_rotation_vector_deg": [
+              0.0,
+              1.6653345369377608e-15,
+              -60.00000000001024
+            ],
+            "wrist_max_translation_mm": 0.0,
+            "wrist_max_rotation_deg": 0.0,
+            "object_origin_max_translation_mm": 3.0722043447894976e-05,
+            "material_middle_net_translation_mm": [
+              -6.495102867596885,
+              -3.750143232968163,
+              -2.9802335099748944e-05
+            ],
+            "working_face_end_world": [
+              2.3244461769125145e-05,
+              -0.9999999997298478,
+              -4.082610133073388e-13
+            ],
+            "working_face_end_error_deg": 0.0013325806722183657,
+            "reference_interaction_true_all_turn_rows": true
+          },
+          "closest_xyz_to_release_target_after_turn": {
+            "row": 472,
+            "time_s_at_50_hz": 9.44,
+            "phase": 6,
+            "phase_name": "release_reverse",
+            "has_interaction": false,
+            "mesh_origin_m": [
+              -0.0665593072772026,
+              -0.16965603828430176,
+              0.13787072896957397
+            ],
+            "material_middle_m": [
+              -0.06655913294343362,
+              -0.17715603769692906,
+              0.1378707626519756
+            ],
+            "middle_error_xyz_mm": [
+              -4.041287276358621,
+              -7.149977883383507,
+              -0.1292373480244191
+            ],
+            "middle_error_xy_mm": 8.213049773557408,
+            "middle_error_xyz_norm_mm": 8.214066524874008,
+            "lowest_z_m": 0.11667016957025741,
+            "highest_z_m": 0.1590711536392766,
+            "lowest_minus_support_mm": 116.67016957025741,
+            "wrist_xyz_m": [
+              0.03744826093316078,
+              -0.16583497822284698,
+              0.26599782705307007
+            ]
+          },
+          "final_stl_world_bounds_m": [
+            [
+              -0.0885002717557819,
+              -0.19250632038971127,
+              -0.014877489940529422
+            ],
+            [
+              -0.03653645659551279,
+              -0.14750519299276718,
+              0.02752522261509
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
