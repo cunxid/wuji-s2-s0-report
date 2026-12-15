@@ -1,0 +1,212 @@
+{
+  "instruction": "Fit the bulb into the pendant lamp and screw it fully in until it lights, about three full turns. Let go and leave the bulb hanging still in the holder.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 6,
+        "what": "replacement bulb with threaded end on own +z",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "bulb",
+          "asset": "dengpao66h128",
+          "file": "gt/bulb.stl",
+          "pose": [
+            -0.30000001192092896,
+            -0.03999999910593033,
+            0.9834925532341003,
+            0.7068420052528381,
+            -0.7073714733123779,
+            -6.912875041136949e-19,
+            -6.907430124754819e-19
+          ],
+          "extents_m": [
+            0.06599999964237212,
+            0.06599999964237212,
+            0.12800000264643158
+          ],
+          "long_axis_world": [
+            -3.8286397883671114e-23,
+            0.9999997413095514,
+            -0.0007487808662709483
+          ],
+          "middle": [
+            -0.30000001192092896,
+            -0.026008987780609963,
+            0.9835037849477357
+          ],
+          "lowest_z": 0.9504813302364538,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 30.3
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.30000001192092896,
+          "y": -0.026008987780609963,
+          "z": 0.9835037849477357,
+          "axis": [
+            -3.8286397883671114e-23,
+            0.9999997413095514,
+            -0.0007487808662709483
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.30000001192092896,
+          "y": -0.026008987780609963,
+          "z": 1.0835037849477358,
+          "axis": [
+            -3.8286397883671114e-23,
+            0.9999997413095514,
+            -0.0007487808662709483
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K3",
+          "x": -0.3,
+          "y": 0.14,
+          "z": 1.0962,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K4",
+          "x": -0.3,
+          "y": 0.14,
+          "z": 1.1070900000000001,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K5",
+          "x": -0.3,
+          "y": 0.14,
+          "z": 1.1070900000000001,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 1080,
+        "cycles": 12,
+        "wrist": "still",
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "pivot_own": [
+          0,
+          0,
+          0.078
+        ],
+        "feed_per_turn_m": 0.00363,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0.078
+          ],
+          "working_face_own": [
+            0,
+            0,
+            1
+          ],
+          "face_start_world": [
+            0,
+            0,
+            1
+          ],
+          "face_end_world": [
+            0,
+            0,
+            1
+          ],
+          "preserve_face_until": "release"
+        },
+        "may_contact": {
+          "number": 4,
+          "between": [
+            "K2",
+            "K5"
+          ],
+          "terminal": "release",
+          "tool_box_own": [
+            0,
+            0,
+            0.0665,
+            0.015,
+            0.015,
+            0.0115
+          ],
+          "work_box_world": [
+            -0.3,
+            0.14,
+            1.165,
+            0.021,
+            0.021,
+            0.014
+          ],
+          "normal_world": [
+            0,
+            0,
+            -1
+          ],
+          "max_penetration_m": 0.01
+        },
+        "what": "Three positive full turns on the vertical thread axis with observed upward thread feed, then stationary seated release"
+      },
+      "place": {
+        "what": "bulb hanging in pendant after three turns and hand release",
+        "set_down": false,
+        "through": false,
+        "tolerance_mm": 3,
+        "tolerance_from": "3 mm radial centering around public pendant axis; seated depth must follow the 3.63 mm/turn thread",
+        "attitude_matters": true
+      }
+    }
+  ],
+  "why": "Acquire the lying bulb, rotate its thread direction from +y to +z, approach below the downward-opening pendant, engage, deliver positive 1080 degrees with 10.89 mm upward feed, release at that seat and withdraw the hand.",
+  "free": {
+    "grasp": "all 8 usable recordings/45 degree acquisition headings",
+    "acquisition_relative": "along -0.04 to 0.02 m; side -0.03 to 0.03 m; raise 0 to 0.04 m; settle false or true",
+    "carry": "lift 0.08 to 0.14 m; carrier heading -180 to 180 degrees; speed 0.004 to 0.12 m/s; carry pause 0.5 to 3 s at fraction 0.5 to 0.99",
+    "turn": "still wrist strokes or continuous; ratchet strokes; 12 cycles, 2 to 4 seconds/cycle; positive 1080 degrees and 3.63 mm/turn fixed",
+    "engagement": "entry mesh middle z 1.0932 to 1.0982 m; x/y fixed on observed axis; terminal feed endpoint follows entry"
+  },
+  "assumed": [
+    "The source constraint on the bulb stand can release during ordinary acquisition; its runtime status is unknown.",
+    "The observed thread coupling defines positive engagement direction and feed; geometric references do not establish physical engagement or light activation.",
+    "A terminal release can leave the correctly threaded bulb supported by the holder; unknown current S0 cannot certify acquisition, load, turn retention or stable exit.",
+    "The public work bounds and thread anchor locate the socket; unobserved interior and moving socket compliance remain uncertain."
+  ]
+}
