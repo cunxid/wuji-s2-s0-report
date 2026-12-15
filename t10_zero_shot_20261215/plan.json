@@ -1,0 +1,103 @@
+{
+  "instruction": "Mist the upper and lower leaves of the plant beside the window ledge. Change the bottle angle in your fingers to reach both groups, then set it down.",
+  "status": "NO_PLAN",
+  "why": "NO_PLAN: motion squeeze: misting upper and lower leaves requires actuation of the held spray bottle trigger; S2_PLAN.md lines 162-171 and 353-372 explicitly make this declaration-only and unavailable to the frozen direct route.",
+  "calls": [],
+  "observed_geometry": {
+    "carried_thing": {
+      "number": 4,
+      "what": "spray bottle",
+      "mesh": {
+        "body": "spray_bottle",
+        "asset": "SprayBottle",
+        "file": "gt/spray_bottle.stl",
+        "pose": [
+          -0.44000744819641113,
+          0.19999800622463226,
+          1.0404900312423706,
+          -0.13052599132061005,
+          -3.803157960646786e-05,
+          -5.006944320484763e-06,
+          0.9914448857307434
+        ],
+        "extents_m": [
+          0.09000000357627896,
+          0.05799999833106992,
+          0.23699999672376376
+        ],
+        "long_axis_world": [
+          -7.410535745235165e-05,
+          -1.985643793861225e-05,
+          0.9999999943804043
+        ],
+        "middle": [
+          -0.4496757480903215,
+          0.19999924725203855,
+          1.0589902573309262
+        ],
+        "lowest_z": 0.9404878046108273,
+        "stands_status": "unmeasured",
+        "middle_from_the_seen_middle_mm": 25.4
+      }
+    },
+    "target": {
+      "number": 0,
+      "what": "plant foliage beneath the window ledge; the public number combines plant and ledge",
+      "center": [
+        -0.3353,
+        0.4691,
+        1.059
+      ],
+      "size": [
+        0.2265,
+        0.2382,
+        0.338
+      ]
+    },
+    "mesh_local_bounds_m": [
+      [
+        -0.03500000387430191,
+        -0.028999999165534973,
+        -0.10000000149011612
+      ],
+      [
+        0.055000003427267075,
+        0.028999999165534973,
+        0.13699999451637268
+      ]
+    ],
+    "mesh_triangles": 1548,
+    "mesh_sha256": "61d9f42319d3722cb78974f732167d2b949e4dab434411ed46ac0880bcae883c",
+    "nominal_acquisition_middle_m": [
+      -0.4496757480903215,
+      0.19999924725203855,
+      1.0589902573309262
+    ],
+    "bottle_axis_world": [
+      -7.410535745235165e-05,
+      -1.985643793861225e-05,
+      0.9999999943804043
+    ],
+    "shaft_direction": "changed: tilt the bottle/nozzle toward upper and lower leaf groups, not a pure roll preserving its vertical axis",
+    "physical_axis_and_pivot": "Bottle-angle change is a pitch about a transverse line through a retained grip. The public observation does not locate that future grip pivot or separate exact leaf targets; no executable turn axis/pivot is invented.",
+    "working_face": "Nozzle outlet must point toward the leaf groups; precise body-local nozzle normal is not identified by a labelled public site. No numeric face-goal contract is claimed."
+  },
+  "required_effects": [
+    "acquire bottle",
+    "aim nozzle at upper foliage",
+    "squeeze held trigger to mist upper foliage",
+    "change bottle angle relative to fingers",
+    "aim and squeeze held trigger to mist lower foliage",
+    "set bottle down on a supported surface"
+  ],
+  "unsupported_motion": {
+    "kind": "squeeze",
+    "what": "operate spray trigger while retaining bottle"
+  },
+  "free": {},
+  "assumed": [
+    "Mist requires trigger actuation; mere rigid transport or in-hand turning is not a mist command.",
+    "Public default weld activation at runtime is unknown and is not used as an impossibility argument.",
+    "No acquisition, turn delivery, misting, retention, or stable exit prediction is qualified for current S0."
+  ]
+}
