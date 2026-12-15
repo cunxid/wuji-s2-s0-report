@@ -1,0 +1,926 @@
+{
+  "kind": "original_complete_generated_candidate",
+  "task_scene_execution_included": false,
+  "measured_success": null,
+  "reference_rows": 1387,
+  "dt": 0.02,
+  "new_simulation": false,
+  "policy_calls": 0,
+  "source_triangles": 77622,
+  "mesh_source": "actual observed body-local visual mesh; observed pose matches the generator mesh pose",
+  "phase_sequence": [
+    {
+      "phase": "approach_clip",
+      "r0": 0,
+      "r1": 14
+    },
+    {
+      "phase": "contact",
+      "r0": 15,
+      "r1": 126
+    },
+    {
+      "phase": "clip_lift",
+      "r0": 127,
+      "r1": 127
+    },
+    {
+      "phase": "loaded_curve",
+      "r0": 128,
+      "r1": 1223
+    },
+    {
+      "phase": "release_reverse",
+      "r0": 1224,
+      "r1": 1313
+    },
+    {
+      "phase": "leave",
+      "r0": 1314,
+      "r1": 1361
+    },
+    {
+      "phase": "tail",
+      "r0": 1362,
+      "r1": 1386
+    }
+  ],
+  "declared_action_windows": [
+    {
+      "r0": 271,
+      "r1": 394,
+      "label": "strike \u00b7 side nail"
+    },
+    {
+      "r0": 482,
+      "r1": 881,
+      "label": "Handle-axis roll \u00b7 90\u00b0"
+    },
+    {
+      "r0": 987,
+      "r1": 1116,
+      "label": "strike \u00b7 top nail and flat offcut"
+    }
+  ],
+  "declared_actions": [
+    {
+      "kind": "strike",
+      "at": 3,
+      "rows": [
+        271,
+        394
+      ],
+      "rows_added": 154,
+      "keypoint_from_the_stopped_row_mm": 0.76,
+      "may_contact": {
+        "number": 0,
+        "what": "side nail"
+      },
+      "thing_peak_speed_m_s": 0.328,
+      "thing_peak_acc_m_s2": 16.4,
+      "thing_peak_turn_rate_deg_s": 0.0,
+      "ends_at_its_keypoint_mm": 0.0,
+      "reaches_mm_from_to": 0.0,
+      "arrives_with_m_s": 0.328,
+      "outside_the_probed_range": [
+        "its acceleration 16 m/s2 (the probes: at most 4)"
+      ],
+      "flat_copy_rows": [
+        271,
+        394
+      ],
+      "flat_copy_keypoint_from_the_stopped_row_mm": 0.76,
+      "bench_rows": [
+        271,
+        394
+      ]
+    },
+    {
+      "kind": "strike",
+      "at": 5,
+      "rows": [
+        987,
+        1116
+      ],
+      "rows_added": 160,
+      "keypoint_from_the_stopped_row_mm": 17.57,
+      "may_contact": {
+        "number": 9,
+        "what": "top nail and flat offcut"
+      },
+      "thing_peak_speed_m_s": 0.335,
+      "thing_peak_acc_m_s2": 16.7,
+      "thing_peak_turn_rate_deg_s": 0.0,
+      "ends_at_its_keypoint_mm": 0.0,
+      "reaches_mm_from_to": 0.0,
+      "arrives_with_m_s": 0.335,
+      "outside_the_probed_range": [
+        "its acceleration 17 m/s2 (the probes: at most 4)"
+      ],
+      "flat_copy_rows": [
+        987,
+        1116
+      ],
+      "flat_copy_keypoint_from_the_stopped_row_mm": 17.57,
+      "bench_rows": [
+        987,
+        1116
+      ]
+    }
+  ],
+  "declared_turn": {
+    "kind": "turn_in_hand",
+    "at": 4,
+    "between": [
+      "K4",
+      "K5"
+    ],
+    "rows": [
+      482,
+      881
+    ],
+    "rows_added": 430,
+    "pad_rows": 50,
+    "cycles": 3,
+    "rows_per_cycle": 100,
+    "seconds_per_cycle": 2.0,
+    "turn_profile": "continuous",
+    "active_duration_s": 6.0,
+    "degrees_per_cycle": 30.0,
+    "degrees": 90.0,
+    "axis_thing": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "axis_thing_is": "the turn's axis in the thing's own mesh frame",
+    "axis_in_the_world_at_the_stopped_row": [
+      -0.0,
+      1.0,
+      2.9e-05
+    ],
+    "declared": {
+      "about": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "about_is": "own"
+    },
+    "keypoint_from_the_stopped_row_mm": 0.37,
+    "thing_peak_turn_rate_deg_s": 28.1,
+    "wrist": "declared paired still profile; motion_gen.build_turn_steps, no finger command",
+    "profile": "motion_gen.continuous_angle_rows: 50 rows still, one quintic turn over 6 s, 50 rows still",
+    "range": {
+      "degrees_per_cycle": [
+        20.0,
+        120.0
+      ],
+      "cycles": [
+        1,
+        99
+      ],
+      "max_window_rows": 10000,
+      "seconds_per_cycle": [
+        1.0,
+        18.0
+      ],
+      "scope": "bounded reference construction only; paired motion and axial-feed delivery are unvalidated for current S0"
+    },
+    "capability_status": "unvalidated for current S0; geometry, arm, support, world/palm-relative turn and contact gates still apply",
+    "geometry": {
+      "kind": "axial_roll",
+      "axis_own": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "point_own_m": [
+        0.0,
+        0.0,
+        0.052103916300491264
+      ],
+      "working_face_own": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "face_start_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "face_end_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "max_axis_direction_deg": 2.0,
+      "max_axis_line_drift_mm": 2.0,
+      "max_face_error_deg": 5.0
+    },
+    "paired": {
+      "wrist": "still",
+      "pivot_own": [
+        0.0,
+        0.0,
+        0.052103916300491264
+      ],
+      "feed_per_turn_m": 0.0
+    },
+    "pivot_thing": [
+      0.0,
+      0.0,
+      0.052103916300491264
+    ],
+    "contact_intent": "maintain hand contact throughout the sampled turn; no environmental contact permission",
+    "flat_copy_rows": [
+      482,
+      881
+    ],
+    "flat_copy_keypoint_from_the_stopped_row_mm": 0.37,
+    "lowest_point_under_the_middle_at_the_release_row_mm": {
+      "as_carried_without_the_turn": 58.62,
+      "turned": 11.6
+    },
+    "landing_adjustment": {
+      "scene": {
+        "shift_z_mm": -31.068800000000007,
+        "blend_rows": [
+          1166,
+          1216
+        ],
+        "protected_through_row": 1116,
+        "row_domain": "generator rows before optional grasp_time_scale resampling",
+        "scope": "reference landing geometry only; execution checks remain required"
+      },
+      "flat_copy": {
+        "shift_z_mm": -31.068800000000007,
+        "blend_rows": [
+          1166,
+          1216
+        ],
+        "protected_through_row": 1116,
+        "row_domain": "generator rows before optional grasp_time_scale resampling",
+        "scope": "reference landing geometry only; execution checks remain required"
+      }
+    },
+    "bench_rows": [
+      482,
+      881
+    ],
+    "geometry_validation": {
+      "status": "verified_reference",
+      "kind": "axial_roll",
+      "scene": {
+        "ok": true,
+        "errors": [],
+        "rows": [
+          481,
+          881
+        ],
+        "samples": 401,
+        "world": {
+          "max_axis_direction_deg": 4.676310850554341e-06,
+          "axis_direction_row": 645,
+          "max_axis_line_drift_mm": 5.9394581161821427e-05,
+          "axis_line_drift_row": 616,
+          "entry_axis_direction": [
+            -3.3306690738754696e-16,
+            0.9999999995791136,
+            2.9013328696314566e-05
+          ],
+          "entry_axis_point_m": [
+            -0.4541902622367879,
+            -0.34035416223012444,
+            1.1196572945195653
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 4.517745487845102e-06,
+          "axis_direction_row": 718,
+          "max_axis_line_drift_mm": 5.9394581132132596e-05,
+          "axis_line_drift_row": 616,
+          "entry_axis_direction": [
+            0.23267552042741396,
+            0.9638853162659323,
+            0.12956542471182858
+          ],
+          "entry_axis_point_m": [
+            0.07244358864681752,
+            0.03528738880754243,
+            0.15673475744506254
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0016614075392008157,
+        "face_retained_rows": [
+          881,
+          881
+        ],
+        "face_retained_max_error_deg": 0.0016614075392008157,
+        "face_retained_worst_row": 881,
+        "world_from_plan_q": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bench": {
+        "ok": true,
+        "errors": [],
+        "rows": [
+          481,
+          881
+        ],
+        "samples": 401,
+        "world": {
+          "max_axis_direction_deg": 4.9783130603797145e-06,
+          "axis_direction_row": 616,
+          "max_axis_line_drift_mm": 4.1915267518370447e-05,
+          "axis_line_drift_row": 820,
+          "entry_axis_direction": [
+            -0.9999999995791135,
+            -2.3551500761799993e-16,
+            2.901332869642559e-05
+          ],
+          "entry_axis_point_m": [
+            0.6835439316042207,
+            0.054196693769626256,
+            0.22973232300786786
+          ]
+        },
+        "wrist_relative": {
+          "max_axis_direction_deg": 4.436338000413295e-06,
+          "axis_direction_row": 616,
+          "max_axis_line_drift_mm": 4.191526752476127e-05,
+          "axis_line_drift_row": 820,
+          "entry_axis_direction": [
+            0.23267552042741396,
+            0.9638853162659323,
+            0.1295654247118287
+          ],
+          "entry_axis_point_m": [
+            0.07244358864681766,
+            0.03528738880754253,
+            0.1567347574450626
+          ]
+        },
+        "declared_axis_error_deg": 0.0,
+        "face_start_error_deg": 0.0,
+        "face_end_error_deg": 0.0016614075392008157,
+        "face_retained_rows": [
+          881,
+          881
+        ],
+        "face_retained_max_error_deg": 0.0016614075392008157,
+        "face_retained_worst_row": 881,
+        "world_from_plan_q": [
+          0.7071067811865476,
+          -0.0,
+          -0.0,
+          0.7071067811865475
+        ]
+      },
+      "is": "Explicit geometry checked on final dense mesh-object/S0-wrist references; native same-run turn, contact and tracking admission still required."
+    },
+    "material_point_sweep": {
+      "scene": {
+        "schema": "material_point_sweep_v1",
+        "valid": true,
+        "unknown_reason": null,
+        "point_source": "entry_s0_wrist_origin_proxy",
+        "point_is": "geometric material point; not a measured contact centroid",
+        "point_own_m": [
+          0.08741732714661936,
+          -0.13546663700190503,
+          -0.01907233472596842
+        ],
+        "point_frame": "object mesh local",
+        "frame": "S0 wrist local at each reference row",
+        "turn_rows": [
+          482,
+          881
+        ],
+        "rows": [
+          481,
+          881
+        ],
+        "entry_row": 481,
+        "exit_row": 881,
+        "samples": 401,
+        "dt_s": 0.02,
+        "duration_s": 8.0,
+        "entry_in_wrist_m": [
+          2.236681017732616e-17,
+          9.166401374912347e-18,
+          -1.0835891533419746e-16
+        ],
+        "exit_in_wrist_m": [
+          -0.09061963745855317,
+          -0.006236212608967867,
+          0.20912959344954568
+        ],
+        "max_displacement_mm": 228.00437692552347,
+        "max_displacement_row": 831,
+        "path_length_mm": 253.24860004762678,
+        "peak_speed_mm_s": 79.13793532264954,
+        "peak_speed_rows": [
+          680,
+          681
+        ],
+        "units": {
+          "point_own": "m",
+          "relative_position": "m",
+          "displacement": "mm",
+          "path_length": "mm",
+          "speed": "mm/s",
+          "time": "s",
+          "rows": "zero-based inclusive"
+        }
+      },
+      "bench": {
+        "schema": "material_point_sweep_v1",
+        "valid": true,
+        "unknown_reason": null,
+        "point_source": "entry_s0_wrist_origin_proxy",
+        "point_is": "geometric material point; not a measured contact centroid",
+        "point_own_m": [
+          0.08741732714661934,
+          -0.13546663700190503,
+          -0.01907233472596845
+        ],
+        "point_frame": "object mesh local",
+        "frame": "S0 wrist local at each reference row",
+        "turn_rows": [
+          482,
+          881
+        ],
+        "rows": [
+          481,
+          881
+        ],
+        "entry_row": 481,
+        "exit_row": 881,
+        "samples": 401,
+        "dt_s": 0.02,
+        "duration_s": 8.0,
+        "entry_in_wrist_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exit_in_wrist_m": [
+          -0.09061972357730201,
+          -0.006236185381742365,
+          0.2091295782977301
+        ],
+        "max_displacement_mm": 228.00439651096315,
+        "max_displacement_row": 831,
+        "path_length_mm": 253.2485822720911,
+        "peak_speed_mm_s": 79.13793532265217,
+        "peak_speed_rows": [
+          680,
+          681
+        ],
+        "units": {
+          "point_own": "m",
+          "relative_position": "m",
+          "displacement": "mm",
+          "path_length": "mm",
+          "speed": "mm/s",
+          "time": "s",
+          "rows": "zero-based inclusive"
+        }
+      },
+      "effective_pivot_own_m": [
+        0.0,
+        0.0,
+        0.052103916300491264
+      ],
+      "pivot_source": "explicit_pivot_own",
+      "is": "dense reference geometry of an entry S0 wrist-origin proxy, not a measured contact centroid or a success prediction; native rehearsal remains required"
+    },
+    "paired_keyframes": {
+      "scene": [
+        {
+          "row": 481,
+          "time_s": 9.62,
+          "phase": "entry",
+          "thing": [
+            -0.4541902622367879,
+            -0.39245807850868586,
+            1.1196557828115152,
+            0.5000072532795641,
+            -0.4999927466152142,
+            -0.4999927466152144,
+            -0.500007253279564
+          ],
+          "wrist": [
+            -0.5896568992386929,
+            -0.41153294949427327,
+            1.2070725565694254,
+            0.6299689227137029,
+            0.04907136063799267,
+            0.7649040079067658,
+            0.12511201648218725
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 0.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 0.0
+          }
+        },
+        {
+          "row": 531,
+          "time_s": 10.62,
+          "phase": "hold",
+          "thing": [
+            -0.4541902561754806,
+            -0.3924580813443967,
+            1.1196557284202056,
+            0.5000072568126223,
+            -0.4999927430820536,
+            -0.49999274308205355,
+            -0.5000072568126223
+          ],
+          "wrist": [
+            -0.5896568992386929,
+            -0.41153294949427327,
+            1.2070725565694254,
+            0.6299689227137029,
+            0.04907136063799267,
+            0.7649040079067658,
+            0.12511201648218725
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 0.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 0.0
+          }
+        },
+        {
+          "row": 681,
+          "time_s": 13.62,
+          "phase": "turn_midpoint",
+          "thing": [
+            -0.4541902559060039,
+            -0.3924580813713709,
+            1.1196557301787442,
+            0.6532909621613783,
+            -0.6532720078850607,
+            -0.27059410973132186,
+            -0.2706019775441329
+          ],
+          "wrist": [
+            -0.5896568992386929,
+            -0.41153294949427327,
+            1.2070725565694254,
+            0.6299689227137029,
+            0.04907136063799267,
+            0.7649040079067658,
+            0.12511201648218725
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 45.000001,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 45.000001
+          }
+        },
+        {
+          "row": 831,
+          "time_s": 16.62,
+          "phase": "turn_end",
+          "thing": [
+            -0.45419025425695747,
+            -0.3924580811891023,
+            1.1196557272231473,
+            0.7071170331113039,
+            -0.7070965291131525,
+            -1.8759408089430436e-16,
+            9.280770596475915e-17
+          ],
+          "wrist": [
+            -0.5896568992386929,
+            -0.41153294949427327,
+            1.2070725565694254,
+            0.6299689227137029,
+            0.04907136063799267,
+            0.7649040079067658,
+            0.12511201648218725
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 90.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 90.0
+          }
+        },
+        {
+          "row": 881,
+          "time_s": 17.62,
+          "phase": "exit",
+          "thing": [
+            -0.45419025425695747,
+            -0.3924580811891023,
+            1.1196557272231473,
+            0.7071170331113039,
+            -0.7070965291131525,
+            -1.8759408089430436e-16,
+            9.280770596475915e-17
+          ],
+          "wrist": [
+            -0.5896568992386929,
+            -0.41153294949427327,
+            1.2070725565694254,
+            0.6299689227137029,
+            0.04907136063799267,
+            0.7649040079067658,
+            0.12511201648218725
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 90.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 90.0
+          }
+        }
+      ],
+      "bench": [
+        {
+          "row": 481,
+          "time_s": 9.62,
+          "phase": "entry",
+          "thing": [
+            0.7356478478827821,
+            0.05419669376962627,
+            0.22973081129981787,
+            0.7071170388728787,
+            1.1102230246251565e-16,
+            -0.7070965233514105,
+            5.551115123125783e-17
+          ],
+          "wrist": [
+            0.7547227188683696,
+            -0.08126994323227876,
+            0.317147585057728,
+            0.3569877419251657,
+            -0.5061701190784673,
+            0.5755675028168179,
+            0.533922852450121
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 0.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 0.0
+          }
+        },
+        {
+          "row": 531,
+          "time_s": 10.62,
+          "phase": "hold",
+          "thing": [
+            0.7356478464781004,
+            0.05419670014430944,
+            0.22973084839216307,
+            0.7071170438693776,
+            -5.551115123125784e-17,
+            -0.7070965183547667,
+            -5.551115123125784e-17
+          ],
+          "wrist": [
+            0.7547227188683696,
+            -0.08126994323227876,
+            0.317147585057728,
+            0.3569877419251657,
+            -0.5061701190784673,
+            0.5755675028168179,
+            0.533922852450121
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 0.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 0.0
+          }
+        },
+        {
+          "row": 681,
+          "time_s": 13.62,
+          "phase": "turn_midpoint",
+          "thing": [
+            0.7356478465050746,
+            0.054196700413786214,
+            0.22973085015070172,
+            0.6532909627561411,
+            -0.27059413679472377,
+            -0.6532719966750326,
+            0.27060197610824854
+          ],
+          "wrist": [
+            0.7547227188683696,
+            -0.08126994323227876,
+            0.317147585057728,
+            0.3569877419251657,
+            -0.5061701190784673,
+            0.5755675028168179,
+            0.533922852450121
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 45.000001,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 45.000001
+          }
+        },
+        {
+          "row": 831,
+          "time_s": 16.62,
+          "phase": "turn_end",
+          "thing": [
+            0.735647846322806,
+            0.054196702062832725,
+            0.22973084719510484,
+            0.5000072492055154,
+            -0.49999275068938104,
+            -0.4999927506893812,
+            0.5000072492055155
+          ],
+          "wrist": [
+            0.7547227188683696,
+            -0.08126994323227876,
+            0.317147585057728,
+            0.3569877419251657,
+            -0.5061701190784673,
+            0.5755675028168179,
+            0.533922852450121
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 90.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 90.0
+          }
+        },
+        {
+          "row": 881,
+          "time_s": 17.62,
+          "phase": "exit",
+          "thing": [
+            0.735647846322806,
+            0.054196702062832725,
+            0.22973084719510484,
+            0.5000072492055154,
+            -0.49999275068938104,
+            -0.4999927506893812,
+            0.5000072492055155
+          ],
+          "wrist": [
+            0.7547227188683696,
+            -0.08126994323227876,
+            0.317147585057728,
+            0.3569877419251657,
+            -0.5061701190784673,
+            0.5755675028168179,
+            0.533922852450121
+          ],
+          "unwrapped_reference_deg": {
+            "thing": 90.0,
+            "wrist": 0.0,
+            "thing_relative_to_wrist": 90.0
+          }
+        }
+      ],
+      "frames": "mesh object and S0 wrist, xyz + wxyz; scene plan world, bench recording world; seconds from reference row zero"
+    }
+  },
+  "geometry_sources": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_natural_sequence_20261215/look_v9/look.json": "1bb7ae222a29acdaf0b1118b60b5048fabd3e577ff0f0e3e83571959c7194609",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_natural_sequence_20261215/look_v9/initial_pose.json": "07a24767a4e26bc80fa90c00d6795213d4ab672d966142e67d957d2cbe2440ca",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/base.stl": "cfeaae921871390c32503e873cd0bd3eabd27152ea3c1c3a2439af0071b26f9c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/desktop_base.stl": "ed73abdb432a6ce3e6ef26a86cb39b25cbc9fa911d37b0dd4bfb03bb473b0b78",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link1.stl": "066cabcf74f2b54ffc4d000691b25f9f600caa60738367e8eab6b09d0797e0fa",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link2.stl": "dc19e1951802f4d0c593811ec962d6b7bda24702b2857b9254afb8c4b49455a2",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link3.stl": "dca0411ae732ae1082a5e72b42a0d170ef7a30c78b7e0900180af9100621b677",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link4.stl": "f7c830917ff21e348f9e8f8af5e7fe49786cd38d5c6142d974601de1f0364c6b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link5.stl": "8c7ed370c73a49d9a7dec5f69f4f81fb304a1500e63abb6d5c5c2c065a74ae8e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link6.stl": "79ecb716352f83da7356a68ec1e53c4ce8b950bf6d48a72ae6e1b97d03d8f367",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link7.stl": "1b576875759db53bb9cf17372a82a02815cd4ce1ad783de8baf94247cb953ef7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link7_r.stl": "bd257a74d4ced298634380be1ecb4b601de20310c9d3e4c1da257c33b977e39b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_bimanual_v2.xml": "d1368cc1d719669b7bb3ac2f4bdb54e9db8197be98ab93d95996ce55e217425f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_left_v2.xml": "8fe78d6474544be93812d2939c693bda7a8aac2310553bfbb8b12dd9b6189a41",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_right_v2.xml": "831f7f1abdd0f5484014a13d269f08a281987eb7a49815988c6e424789d63dce",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wrist_fisheye/meshes/wrist_fisheye_flange_assembly.stl": "81007ca10b773904635bc1c2eccb35926330765517a73ee4161c3f8258d84a5d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_attachment/direct_adapter/meshes/Direct-Adapter-Mount-binary.stl": "7b2fbf1c998d424bb9023ed711e50a49e47c2da1d27043bfa69a198eb2b928c8",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_distal.STL": "88073f1d4223a746dea7aa271abe3a33db72baeb7bcc3c69fe5e67496898b603",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_middle.STL": "c7f8ca28f2fa973d4279acd49b07322053eb6dd8404a8f503f43ba8ee1a30c03",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_proximal.STL": "bf935ef489598daa56b49cb0ac6aeb5c9b2827ce8476803332f427eecee64c7a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_proximal_abd.STL": "49e25d1cf82ae9585cc0473783ed6a1c3253ac01b0c001c9d237c19980fe030e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_distal.STL": "e9fbb382b15a11b8f47ad7992722c387e2b917636a154623eb6717d210848ae3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_middle.STL": "1bbeb7aed7685f8cb37f94996bfb53d611f6db7ff3c8cc13e83a7f8d9d6048ab",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_proximal.STL": "8094b18da5c57109c90179116dc780c1ee984a957e0ef88cb09e50faa87bb931",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_proximal_abd.STL": "9c27f542865f96d5ca0b00e01e8004ecba0860040d8abbd10dc72c980f433a61",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_distal.STL": "cdaaf5601c0d8b3ac94da35e6e1ddc5ea21e1593e9a1d7e2988dd97d9a040745",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_middle.STL": "c19b3b46d170a87e08beb309307fcbcc11b89fc52061f6d8ad63a6692c0c33d5",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_proximal.STL": "df5bbe36bbd592c8913ea3c6c31af5cda0011f801de184815672b2fbe4f429b1",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_proximal_abd.STL": "af1e1a26483fac1b030b3bec7fe6a96b1705c8b1f1410095ecb6fb09751ad641",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_distal.STL": "9a6d8d6ff2baa590fce40ad8e29f3d133bb8ef718ef4cfbeb24c71c39512b49e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_middle.STL": "48f08ce36e752b1b8c922b93dfc2df9a30270250b8a9aeb62bad890d7f177a37",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_proximal.STL": "6379c0f29351b3a59fbc80cdab021a441710050bfc000aa83d315f91884a5204",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_proximal_abd.STL": "6190e180e0f58f745b709eb9feb6dd822affb69827a9f9ad9791d2fbf57b1534",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_distal.STL": "fc9ca88a403dedbe2afa8fd25fe1c622d986bc290cab2803cfd6806198e00e75",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_middle.STL": "33cafea989a21445ceb51fee5bc6777b23c6ded88183ad2103946108efdbc292",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_proximal.STL": "115227446584dd51e3ae77113063f97dc9e88cf4ce5db201eef2b81c17dd939c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_proximal_abd.STL": "3528478e63b18ee73b4170d03b6cf2df5bbf00f31bca2c1b03eccdfde0f5caa4",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_wrist.STL": "b37d7bbcb3c8888e7179f27e8c87e436358adad9cf30d7cb86bc46ee696a7ee8",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_distal.STL": "778ca04891678c9d124817cb66d74c5deb0d00bff78d927f15fa26a8a2585a1b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_middle.STL": "dc42d5c512f1d124fe7160f78e72c11161053e794036a80963a8f4a4492f01cf",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_proximal.STL": "0f924f11cf7ce9a431ca3f2395762e65cc44a036128a2ccb80638996b64c8a06",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_proximal_abd.STL": "f46cf96ed29ab98143a43eb4aee0cc727a739b8f2e104e54896f8d2c5570927c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_distal.STL": "e3097f0b48ccc87ea371b71a4fca9a94f09f84aff25a3fd0f757699eaeacf787",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_middle.STL": "f9294d81a3795fd63a55abf0c00ca43326a09b8e43b8308fc92135e0ae9fdb07",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_proximal.STL": "9b552c22b645272ed0f2a3728cbf3fd5c2cb9541c2d6970521e94394cf17bc29",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_proximal_abd.STL": "ff459d71637c3a5fddac62f85f86c485f273ab079092233a9a29d0affb9db502",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_distal.STL": "1ffc4d7591623a895d81de76c0db30af2199d64e4506371dd561829989461390",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_middle.STL": "12466b870cf8cc47aacdc02a535474d65bce3bf128840a8e471c4fede43d57ee",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_proximal.STL": "6a5696573c69e37467e3ba3b722d92ecd0078f0e18ae8e1e2c49ad118800ea8b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_proximal_abd.STL": "321e9e615166eab4cd87ad4bc8609a7c19944fd7200f957d11bb020fa255bb72",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_distal.STL": "8659910ddc8b5275576363946a337f13cd60cde3abdda091adf58a7948547be3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_middle.STL": "c7cbabcc9dfe6eba74af3255554757b4d18d49566711eb6717f7e656ac882002",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_proximal.STL": "650b7aac177e26a2d42cc7f14aee79d3e4a9d344e8de688e2b6fb18ba5bdf50b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_proximal_abd.STL": "1a90fcaa2aae3569d8343d4be31a489d630d302f3a0feebc531fc60a9dd2a2fb",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_distal.STL": "f19c6077ca17e52f2801593880684c0347370669e9661d47c163f0b56eea99e4",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_middle.STL": "d14ddc9d7ce2543ab14a59dd456eef8aaa5cebe0d4bafd61dd412a0b18938ddb",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_proximal.STL": "e5f4c7dbffeddf626e5d6c7883e10a6c1de0e2d8213a9122dba5ee29a488345f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_proximal_abd.STL": "d9e28b15b054ede554f23524c32f430fefa3622eb9fa10016c39fec10a2638e8",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_wrist.STL": "748cf6a16bc5bfedf9c7e2ee489459f726740680db1449221133be570f9ee505",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_00.stl": "75aec00da1e87325531ef5e6016f9e12737ddf593cef3e72ca0dd81f7378bc69",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_01.stl": "cfe59c4110de5acd9147f6cefec0f917e0ba24e8f85fb1d0b13e03be85c43f81",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_02.stl": "55fdd6334b1dedc72ec6c5c19e9b7bc74853465d29e70b11dc33188a1935252a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_03.stl": "c1b5942a9c96ceab65b92c89c6016626132f35d15f857465bee056f18500032d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_04.stl": "c389745079a88e274155f77224ab38001eba507c3f364108f8c31a6b690550d7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_05.stl": "647053a2d2a1da2f5b5cdcd0a94229d01b5d95d77de732a9c4efdcb30aed0439",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_06.stl": "bd53e1ac362ea22f2e70461b28d232a2637d73aa8b2afb20d87e698da7f31ae1",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_07.stl": "d074baedf073da01579ea1d6af2d6bf1ad65742ea7317a7ba9c1d66d64d9a496",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/visual_hires_handle.stl": "c6302b8496d40ce921d3c05b10880cf8395d8b1e3a851db0fe65636456a60dfd",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/visual_hires_head.stl": "7dd1cdd99de74b52706e724ec045fdd3df32baa28643aacee1feac3266f9e7b5",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_floor.obj": "9a704f1f24b1f8787490442e9f8004815ae39a3268896cf66cab5b085b45a34c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_pano.png": "d9e0b242206b1a7e9c8c6dfb3d1e14d53364fe525b157abbdd51354ed7870840",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_wall.obj": "a74388bf35cb4e6994cd36a23112144ead92fa63b1ca499050560a07bf0a5dcd",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_bench_vice_01_0.obj": "6e3302b6022748c78434b02811eec29f1be0b2b4584a65fb87159c8db9c26e75",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_bench_vice_01_0.png": "634e8afd46bf673b46f32f023c6c594bd422dcfbef0a89166e121b1d14d808a4",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_cleaner_tin_01_0.obj": "d43a4dcc586bfef306364382539adef675c7a8847627dd635a022bcd437d5c2f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_cleaner_tin_01_0.png": "7228d424de71d52e6e416ed1e488c74022ad32463abdc7b1ddb073091061e277",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_combination_wrench_0.obj": "09151eaaeaefbc2e03bddc3319a0ca033bc99b008a8eeef706776f798ea44cf7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_combination_wrench_0.png": "b70fd35c3e6261b6ec6eafab2391c153122a61c972415d67f9c0ff5b3ca000a7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_garden_gloves_01_0.obj": "bd6b9b5323a1f7f95e47a2e6ba1c05ae397945263e08f016c32c76f742a1610e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_garden_gloves_01_0.png": "ae440f5ed23188a1549cda13d60a3a5f1f292704c229356cdced7d0cdea1f576",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_hand_plane_no4_0.obj": "c9b321451934468976221766e971171de4e98aea8f6dbbd405bca8dbec49f35e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_hand_plane_no4_0.png": "722fed253af2350f70e615749267d1c921c902a3faba4663c955f9356852c04a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_handsaw_wood_0.obj": "26ca46b7183bde357629491184da52078fb442aa47b070325dc04d2c30dc2b9e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_handsaw_wood_0.png": "d9efc33e27bb3fee157d80a1f4f7fe9ef708e0bf14805aca2ff0520b4be69455",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_measuring_tape_01_0.obj": "d5b1ce6e9ccd2a341b50dd7864eae7ce33fa27814a588ff08cfd36956a1eb671",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_measuring_tape_01_0.png": "42afca6853e74d12d56550d5b33cdbcdfd0bd73d69ef710bc6365564fd8e82b5",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_metal_toolbox_0.obj": "1e577a4b3b193ba6b0b1bd072206d7310ab2f716c913287d64bcf85543baf4df",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_metal_toolbox_0.png": "7c1554afc7c3ef5c04057e64214149221d9a5e3f46f090855b4edbee5f965795",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_pliers_0.obj": "87011c057b6b6949e40a5f18351ca0fd9632489e6740516069a6ec349ab1146f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_pliers_0.png": "7d2af197856a3d17ff5365ac4e72dec6e6590f6fc4536ffa2638104d54419c24",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_back.png": "ed9d5026de53b236d30914c03b50bf55ebe6ef58c356e0e04cb2b6196fbfae23",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_down.png": "64c433c78e677b9ecf324c9b7815adeaa41f49f802067a17244e4c04d664bca2",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_front.png": "024abfccb8088b7f4dd5f91cb2874e9fb54fab8e568b7c7352f8540e2608f7ca",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_left.png": "140cced11c0cd94ce93b907d62f40b18bf54cb40c2ee93de09fb9fdfa4f07fc6",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_right.png": "4c1a4827c8f749cb5a93b880ae697ae08f847ca4d07891c01ee86a3d60eec780",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/sky_up.png": "fac65b581f9bff03b29f0d65baf05254fab76a24773a8e325301bb94fcfd09f8",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg1.obj": "9f7546cbaf7ee44dce2b894ef1ba3883973177ea78ebd928f2f9995ad346ee02",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg2.obj": "f65d469ed1c09435e28729faff39d82acd7dde6c9ca3e8108420ee4dfaec60ff",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg3.obj": "9b987b2be4b509c0299deb6df49b8a7917d6a8ce32d7a897f0457a984ffac34e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg4.obj": "d719e6c36dd71e243f6991bb145524f4e840bee165211a3d5bab71ad268a0127",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_long1.obj": "de489301717e5b1d5c524eaa5025c411b0a2bb5fecab591eb2db6052e9d5ff32",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_long2.obj": "bb584f40ee4754757380fa519a760349e810de4a09c2aaebf818826156c89a0e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_side1.obj": "f1cd5e50c7d639a0d4ad7b682aaaa6427e6bfdfd27ae05b47af4bf8ff87abe8e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_side2.obj": "298534b882d1a17a99a5ccf4b54680e3f88c8fab5e3b669920c2e30600ce2e03",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_shelf.obj": "1cdf8a8ee3e7171fc2517968c735922537ba6f5c64dca7993bbeaafdc976c44c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_long1.obj": "cb9e04462ba048eff14ea90b5194ced4d8520ab93259c4a978f082847748aefc",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_long2.obj": "fbe994e05b91377a706f60e97b8c9cbc71a8cf7f5999b195c007ce6998637a6f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_side1.obj": "b6ceafda24d3794094aacf67875219d34eac2e5584009c3557180158b22cfece",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_side2.obj": "01c302396ecb5d31a9a5744a125f61a89457f8c5629638d7a75e1210d689a315",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_top.obj": "7683096d935480f278780526839b418d6feda6f907efc79b3c81c56b4fc21b82",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_bench_top.png": "2a1796e1328fe6d5b3f9e9738f286b3f848cda8e3c7315631330022724b29449",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_floor_concrete.png": "d79ca7c180675adadd932d0daf4f36d71516dc4a89e036a47d790e42e7c84fbf",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_frame_steel.png": "266bc75f475f556183de2cf3e4abb9618801c99a768d339d8596f9cca4113844",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_shelf_ply.png": "ec288f8c05cd0bd1b2ea469806a9d8845d5be5ff2c654a9ffecb9f11bd98c2a7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_pine_offcut/pine_native.png": "22da35f6bcf9fdf2cc6234e17a48796989fdbbd3a2f9327f72a96a10535e3100",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_t01_wood_block/block.obj": "79e8c2306c395afb6b71c7715e79c7359c5251db3891b5b1ab6548f27a0f1454",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_t01_wood_block/block_albedo.png": "cf1a5fbb86786d70e27d5d5f8c2ad509d7088a663130faf7ca1088a0a96652b4",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/daily50/t01_hammer_nail/scene.xml": "1d8e2520232fef5c534301f8689aa9c24b8d036424ddf112ccaf111856dd4cf5"
+  },
+  "sources": {
+    "/tmp/t01-full-task-visuals-20261215/original_p17/bundle_1/bundle.json": "1a4bfb94e6042f84f8b686f6c7de53077e9566e28033ce36261e45d28b8f94bf",
+    "/tmp/t01-full-task-visuals-20261215/original_p17/bundle_1/scene.npz": "69617cc832c2cf33220e1be553a52ef9bf8b1d7d71f7019e713b57c87cfef352",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_natural_sequence_20261215/look_v9/look.json": "1bb7ae222a29acdaf0b1118b60b5048fabd3e577ff0f0e3e83571959c7194609",
+    "/tmp/t01-full-task-visuals-20261215/geometry_look_v9.json": "56de6c18de8b091efcb314be44ad18cfa4f333a0b1523060787aca0f4f30ff8d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_natural_sequence_20261215/look_v9/gt/hammer.stl": "f80020df469b1e8a743b228dcc37a7a7ca12164bc479f46f0a2af75e116f34bd",
+    "/tmp/t01-full-task-visuals-20261215/original_p17/plan.json": "3a7b07a0f5a6a85a5df48085f959c7807aa2f7a4f92ce2a01a170991d088561d",
+    "/tmp/t01-full-task-visuals-20261215/original_p17/search_report.md": "6b93bf621b5ac2675205c393ac9f7b0a7a99f039155b8f094a621ae8453e79f6",
+    "/tmp/t01-full-task-visuals-20261215/original_p17/s2_finished.txt": "12de04c6cc1b449946409c36a71053a71939d6cf8521bc57a287d1e4f50425a8",
+    "/tmp/t01-full-task-visuals-20261215/build.py": "2442a8917a936de592322c957b30d5492126dd9db26ff08d9113e57193d652d1",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/s2loop/trajectory_viewer.js": "e34d1b021ce3bcc41d3e896e249312cec8cd608f452b302599292d7fdbe92877"
+  }
+}
