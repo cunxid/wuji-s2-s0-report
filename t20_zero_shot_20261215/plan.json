@@ -1,0 +1,224 @@
+{
+  "instruction": "Fit the plug into the drain beneath the drying shelf so water collects in the basin. Turn it cap-up in your fingers as you reach beneath the shelf.",
+  "why": "Acquire the plug, carry over the basin lip from the open west side, turn the cap face upward in the fingers below the shelf, and seat the plug on the central drain so the basin can collect water. The plug has no shaft; its cylinder/cap direction changes from approximately +y to +z by a positive 90-degree diametric in-hand turn.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 1,
+        "what": "the cylindrical sink plug",
+        "shape": "block",
+        "mesh": {
+          "body": "plug",
+          "asset": "cyl60_local_mocap",
+          "file": "gt/plug.stl",
+          "pose": [
+            -0.3749998211860657,
+            -0.4249999225139618,
+            0.9379979968070984,
+            -0.707105815410614,
+            0.7071077823638916,
+            -1.3332708022062434e-06,
+            -2.915927325375378e-06
+          ],
+          "extents_m": [
+            0.05999999865889559,
+            0.0599999986588957,
+            0.04239999875426303
+          ],
+          "long_axis_world": [
+            -6.009270658652462e-06,
+            -2.7816987963730615e-06,
+            -1.0000000500554458
+          ],
+          "middle_in_its_frame": [
+            0.0,
+            0.0,
+            6.670839991507194e-10
+          ],
+          "middle": [
+            -0.3749998211860672,
+            -0.4249999218468778,
+            0.9379979968070965
+          ],
+          "aabb_middle_world": [
+            -0.3749998211860672,
+            -0.42499992184687774,
+            0.9379979968070965
+          ],
+          "lowest_z": 0.907997938395098,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.3749998211860672,
+          "y": -0.4249999218468778,
+          "z": 0.9379979968070965,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "observed plug middle; cap normal approximately +y"
+        },
+        {
+          "name": "K2",
+          "x": -0.375,
+          "y": -0.425,
+          "z": 1.08,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "clear the stand and basin lip"
+        },
+        {
+          "name": "K3",
+          "x": -0.515,
+          "y": -0.29,
+          "z": 1.08,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "over the open west side of the basin"
+        },
+        {
+          "name": "K4",
+          "x": -0.51,
+          "y": -0.17,
+          "z": 0.977,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "lower at the west edge outside the shelf"
+        },
+        {
+          "name": "K5",
+          "x": -0.455,
+          "y": -0.17,
+          "z": 0.965,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "reach below the shelf, before the in-hand cap-up turn"
+        },
+        {
+          "name": "K6",
+          "x": -0.455,
+          "y": -0.17,
+          "z": 0.965,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "complete the cap-up turn while wrist stays still"
+        },
+        {
+          "name": "K7",
+          "x": -0.4,
+          "y": -0.17,
+          "z": 0.965,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "carry the turned plug over the drain, then descend vertically"
+        },
+        {
+          "name": "K8",
+          "x": -0.4,
+          "y": -0.17,
+          "z": 0.9413,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "heading_deg": 0,
+          "what": "seat cap-up on the central drain grille"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K5",
+          "K6"
+        ],
+        "about_own": [
+          1,
+          0,
+          0
+        ],
+        "degrees": 90,
+        "cycles": 1,
+        "profile": "continuous",
+        "seconds_per_cycle": 4,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "what": "rotate the cylindrical plug about its central radial diameter so its +z cap face points up; no handle/shaft direction is asserted"
+      },
+      "place": {
+        "what": "central drain beneath the drying shelf",
+        "support_z": 0.9201,
+        "through": false,
+        "tolerance_mm": 3,
+        "tolerance_from": "provisional central grille radial span 33 mm versus plug radius 30 mm from public geometry; exact sealing fit is unobserved",
+        "attitude_matters": true,
+        "may_touch": [
+          {
+            "what": "basin central drain grille",
+            "center": [
+              -0.4,
+              -0.17,
+              0.91824
+            ],
+            "size": [
+              0.066,
+              0.066,
+              0.00473
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "free": {
+    "grasp": "any usable documented grasp; acquisition alternatives independent of carry options",
+    "grasp_offset": "along -0.02 to 0.02 m, side -0.02 to 0.02 m",
+    "raise_m": "0 to 0.03 m with settle false",
+    "west approach": "K3/K4 x -0.525 to -0.500 m; K3 y -0.30 to -0.25 m; K4 y -0.19 to -0.15 m",
+    "carry height": "K2/K3 z 1.06 to 1.12 m; K4 z .970 to .990 m",
+    "turn height": "K5/K6 z .958 to .970 m",
+    "turn timing": "continuous still-wrist 90 degrees, 1 to 3 cycles, 2 to 6 seconds per cycle",
+    "placement": "within 3 mm of (-.4,-.17,.9413); cap upward",
+    "speed": "carry 0.08 to 0.14 m/s; grasp_time_scale 1.0 to 2.2",
+    "turn position": "K5/K6 x -0.460 to -0.440 m, y -0.18 to -0.16 m while entering beneath the shelf"
+  },
+  "assumed": [
+    "The symmetric public plug mesh does not distinguish the two circular faces; +z is the nominal cap-face convention and semantic cap identity remains unverified.",
+    "The six symmetric central basin mesh parts identify the provisional drain center and support height. Only their conservative boxes are exposed; exact sealing and insertion clearance are unknown.",
+    "No qualified current-runtime acquisition, in-hand-turn, retention or stable release prediction is available."
+  ]
+}

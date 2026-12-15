@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "scope": "primitive-only body mesh availability; source-only staged candidate",
+  "live_root": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet",
+  "files": [
+    {
+      "path": "runner/runtime_look.py",
+      "before_sha256": "b4dced912e2fe93b4cf9bc0d8a7e3701f2f5e059ba4f043cbbc7f3410adacc37",
+      "after_sha256": "7c95971c211ff64455fbb85dc102d5ff5c8eef72d2e3077ddf989210d30ce4e7"
+    },
+    {
+      "path": "runner/profile_source.py",
+      "before_sha256": "ea18742b1f19829fe7924ab65bbfd471299f9def4026dc1a60bd10ee0c1de510",
+      "after_sha256": "54d2188290b1bef580a5af38a4fc36909e8e814b6421556cc29eb209fcec91ca"
+    },
+    {
+      "path": "runner/tests/test_body_profile_source.py",
+      "before_sha256": "112e24579a0c6de557db0b03c7b7f84af061222b347facb123f7d9fdcf10302c",
+      "after_sha256": "6e83b7d33c639b72d9eb7e57178e265f5422a97ff6308acb0e129deedb16c806"
+    },
+    {
+      "path": "runner/tests/test_runtime_mesh_catalog.py",
+      "before_sha256": null,
+      "after_sha256": "57dcc2a6f50a8b6d33d5b486d120f2fd39734b6d21928cba356b1573b0fea877"
+    }
+  ],
+  "artifacts_sha256": {
+    "baseline_hashes.json": "375fcf41f0d2ff62349ac2d75e273903596f857551e4956dfa9dd6cca167f890",
+    "source_hashes.json": "67f7420584d798d3d186a43fb260182d73e92a2b9926fc30223f66d0fa3ec6f2",
+    "change.patch": "ae782b09b8524b0b7e11950c06aed440d4faf87ce5ba84d6e1da6c76dd575c91",
+    "run_checks.py": "adfa6c4e97266caf48188709cb488256e8fda4034394d63b9c501bebf7674e87",
+    "test_output.txt": "e1ddf5c295b037eb6c3c7585fb094e38a4b7b3327fae3cce068cc486c417677b",
+    "evidence.json": "9534fd87f84ccf3af735b4413407e7f53b67c1f0b0eee47f0a122f212c13ba60",
+    "REPORT.md": "68ed3dc53104b572f62dbab94bc4380c8590f51e0c6555de0a099881b6390d5d"
+  },
+  "unchanged_dependencies_sha256": {
+    "runner/public_body_geometry.py": "eec7b3ba415aa0c813e833d6509fe83f7fa2e17077e70baf0cb10de4ce80d32e",
+    "runner/body_geometry_launch.py": "d2dbdc6a6700e49c8122748cfe0b6530cb5d3293fcb4129468a1c3116133a9f3",
+    "runner/body_geometry_provider.py": "c5394494ff23d6b06f9be1a65a1b76dd5e007a844d0269929edc93b29297bb4e",
+    "runner/observation_identity.py": "ba05e35a5426088e8831f347e7eace0e63e56001933cb4bca9d5d92e290d5ef8",
+    "runner/perception_config.py": "3ded8d373bda59e5a20ba531cfe1ad3fa74f9a897c2bc2673d1853d9a7126608",
+    "runner/tests/test_public_body_geometry.py": "e68ea84f6a0e27dc0049216b8deaf6632df97f5950aa40b4fdd29bde2ed140a5",
+    "runner/tests/test_body_geometry_provider.py": "680e546aa61808210dd7e534d3e493d85a0808d9a484fda6651ccf903dfef104",
+    "clear/clear_score.py": "f17730711aa6f567a11d75de60216f66d2821a8178cf166929ce3a8a0ec1cbb0",
+    "refuse/rf.py": "40da75a3862be48f7e55a547c7ed291eff9594f47d571a2b2a816aad69ea4245",
+    "refuse/precheck.py": "6e4bc34748711e4b1070fc21d53b55477e4e6f2fa8a8c5b3ce96281549d9f45f",
+    "search/tn.py": "36bb3e85446595aa4fc4327c31a652110757f6ac70c3eededb60102ad7f7f91e",
+    "search/observation.py": "9be6dd2fd8ed7c6b34b557abcb0f2937f913146383db4a162c18cc61c52747be",
+    "runner/lib.py": "65c6f59c951028578171b95d5017d4faa8fe044449d84852a05c5845e0c2ba34",
+    "runner/zero_shot.py": "235bd0eafa92c3446e5bfe1bf365623a88cdf51216187f992db36d07f9bdd738",
+    "runner/public_perception_capture.py": "0c66ab22600cfb8303242cbe76d877d1aab83f0aa14b1058dd8a6ec4ff0a42d3",
+    "search/experience.py": "869bd926e1d9430c69b5bb6b887d8112c776eac2564bb82767c9450a46b90dbd",
+    "runner/tests/test_body_contact_consumers.py": "6c15f17b8df69c0255a8c472e74eb0ca47936629034765ba50543309338ce725",
+    "../loop/gt_look.py": "d972273030e7e8be5872b02fffd2a26274bd50dfccc9a7b14d617c4ca0ee8978"
+  },
+  "verification": {
+    "kind": "synthetic_source_only",
+    "native_imported": false,
+    "cases": {
+      "baseline_mixed_runtime": "runtime_look catalog has no unique public body-local mesh",
+      "candidate_mixed_runtime": "both catalog rows retained; primitive mesh None",
+      "runtime_exact_parity": {
+        "ordinary_body_mesh_cases": 12,
+        "depth_cases": 12
+      },
+      "baseline_mixed_source": [
+        "body source located catalog/mesh pose differs",
+        "body source located catalog/mesh pose differs"
+      ],
+      "candidate_mixed_source": "both exact exclusion variants validate",
+      "ordinary_source_receipt_exact_parity": true
+    },
+    "tests": {
+      "run": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true
+    },
+    "live_sources_unchanged": 15
+  },
+  "no_live_mutation": true,
+  "no_capture_mutation": true,
+  "no_native_session": true,
+  "status": "sealed_for_independent_review"
+}

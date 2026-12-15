@@ -1,0 +1,366 @@
+{
+  "source_sha256": "798d08c8493524e36e03bbfebb7cdbc37a966baedc4f9db99cffa32c77c5bd5f",
+  "literal_fields": [
+    "params",
+    "ok",
+    "why",
+    "where",
+    "C",
+    "I",
+    "F",
+    "E",
+    "order",
+    "order_is",
+    "reasons",
+    "clear",
+    "grasp_time_scale",
+    "auto_slow",
+    "keypoints_not_met",
+    "actions",
+    "turn_geometry",
+    "turn_reference",
+    "turn_material_point_sweep",
+    "wrist_offset_mm",
+    "rows",
+    "wrist_fixed",
+    "wrist_motion",
+    "reason",
+    "posture",
+    "traj_sha",
+    "seconds",
+    "t"
+  ],
+  "rows": [
+    {
+      "params": {
+        "g": "g04.p+090",
+        "along": 0,
+        "side": 0,
+        "raise": 0
+      },
+      "ok": false,
+      "why": "ValueError: turn_in_hand K5: selected stop row 580 is 5.230767 mm from the entry anchor (allowed 2.0 mm)",
+      "where": "the generator",
+      "t": 3.551
+    },
+    {
+      "params": {
+        "g": "g04.p+090",
+        "along": 0,
+        "side": 0,
+        "raise": 0,
+        "turn_x": -0.455,
+        "anchor_revision": 2
+      },
+      "ok": true,
+      "C": 0,
+      "I": 0.7613,
+      "F": null,
+      "E": 0.0,
+      "order": 0.0,
+      "order_is": "C x I (no model: F is None)",
+      "reasons": [
+        {
+          "about": "clear",
+          "kind": "binder",
+          "says": "the binder refuses the grasp, judged on the bundle's own rows of the grasp stretch (the rows that are executed): the clip's wrist path would have to be raised 45.0 mm at frame 336 to keep the arm, flange and palm 5 mm clear; at most 30 mm are allowed (the frames named are ROWS of the path given: the rows that will be e"
+        },
+        {
+          "about": "plan",
+          "kind": "keypoint_not_met",
+          "row": 1058,
+          "says": "A KEYPOINT THAT IS NOT EXECUTED AS YOU WROTE IT: K7 is not reached in its turn: after the keypoint before it the thing's middle comes no nearer than 6.8 mm (row 1058). The generator passes by a keypoint that lies in the last keypoint's own column (within 10 mm beside it) and less than 5 mm over the landing: it takes it"
+        },
+        {
+          "about": "arm",
+          "kind": "joint_speed",
+          "phase": "contact",
+          "row": 225,
+          "joint": 5,
+          "says": "what holds I down: joint 5 turns 0.68 rad/s at row 225 (contact), 24 % of its limit"
+        },
+        {
+          "about": "s0",
+          "kind": "unvalidated",
+          "says": "No qualified prediction for this runtime. F is unknown; order uses deterministic C/I only."
+        },
+        {
+          "about": "geometry",
+          "kind": "turn_geometry",
+          "says": "No physical axis/working-face geometry declared; arbitrary turn vectors do not establish semantic correctness."
+        }
+      ],
+      "clear": {
+        "near_miss": false,
+        "planner_kind": "binder",
+        "binder_needs": {
+          "raise_needed_mm": 45.0,
+          "raise_allowed_mm": 30.0,
+          "recording_frame": 277
+        },
+        "planner_refusal": {
+          "segment_index": 1,
+          "segment": "the contact stretch",
+          "first_row_refused": 51,
+          "phase": "contact",
+          "phase_word": "contact",
+          "which_body": "the wrist flange",
+          "link": "attachment_right",
+          "found_mm": 4.63,
+          "asked_mm": 5.0,
+          "depth": {
+            "body": "the wrist flange",
+            "stretch": "the contact stretch",
+            "least_room_mm": -30.01,
+            "asked_mm": 5.0,
+            "at_row": 418,
+            "phase": "lift",
+            "needs_mm": 35.01,
+            "rows_short": [
+              51,
+              438
+            ],
+            "n_rows_short": 388,
+            "rows_inside_the_scene": [
+              59,
+              438
+            ],
+            "seconds": 0.206,
+            "is": "the refused body's room over the whole refused stretch on the first rung (the refusal's own millimetres are its FIRST row short of what is asked): needs_mm is how much room is missing where it is least"
+          },
+          "margin_mm": -0.37,
+          "nearest_scene_point": {
+            "box": "world_box_1",
+            "center": [
+              -0.15,
+              0.0,
+              0.87
+            ],
+            "half": [
+              0.4,
+              0.6,
+              0.02
+            ],
+            "thing_number": null,
+            "relation": "support",
+            "is_the_carried_things_old_place": false,
+            "nearest_to_the_palm": [
+              -0.5097,
+              -0.4822,
+              0.89
+            ],
+            "from_the_palm_mm": [
+              0.0,
+              0.0,
+              -90.6
+            ]
+          },
+          "scene_object": null,
+          "kind": "path_scene_collision",
+          "says": "in the contact stretch, row 51 (contact) the wrist flange (attachment_right) is 4.6 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.510, -0.482, 0.890); over the whole stretch its least room is -30.0 mm (row 418): 35.0 mm are missing, rows 51 to 438 are short"
+        },
+        "needs_mm_is": "required wrist raise, not a planner clearance shortfall",
+        "refused_by": "the binder, judged on the bundle's own rows of the grasp stretch (the rows that are executed): the bundle's options change it",
+        "would_refuse": "binder_evaluation_refuses_the_bundles_grasp",
+        "look_finds_the_thing_in": "None of None session looks",
+        "needs_mm": 45.0,
+        "flange": {
+          "clear": true,
+          "depth_mm": 0.0,
+          "nearest_mm": 22.4,
+          "rows": null,
+          "rows_inside": 0,
+          "worst_row": 836,
+          "phase": "carry",
+          "body": "the wrist flange (attachment_right)"
+        }
+      },
+      "grasp_time_scale": 1.6,
+      "auto_slow": null,
+      "keypoints_not_met": [
+        {
+          "keypoint": "K7",
+          "nearest_mm": 6.82
+        }
+      ],
+      "actions": null,
+      "turn_geometry": {
+        "status": "unverified",
+        "kind": null,
+        "is": "No physical axis/working-face geometry declared; arbitrary turn vectors do not establish semantic correctness."
+      },
+      "turn_reference": {
+        "turn_profile": "continuous",
+        "cycles": 1,
+        "seconds_per_cycle": 4.0,
+        "active_duration_s": 4.0
+      },
+      "turn_material_point_sweep": {
+        "scene": {
+          "schema": "material_point_sweep_v1",
+          "valid": true,
+          "unknown_reason": null,
+          "point_source": "entry_s0_wrist_origin_proxy",
+          "point_is": "geometric material point; not a measured contact centroid",
+          "point_own_m": [
+            -0.11130886935833641,
+            0.018865621083971197,
+            -0.03848597888327306
+          ],
+          "point_frame": "object mesh local",
+          "frame": "S0 wrist local at each reference row",
+          "turn_rows": [
+            712,
+            1011
+          ],
+          "rows": [
+            711,
+            1011
+          ],
+          "entry_row": 711,
+          "exit_row": 1011,
+          "samples": 301,
+          "dt_s": 0.02,
+          "duration_s": 6.0,
+          "entry_in_wrist_m": [
+            2.2942963958202412e-17,
+            1.5469782555654045e-17,
+            -2.1629170692149243e-18
+          ],
+          "exit_in_wrist_m": [
+            0.05749764924223364,
+            0.016183953776901183,
+            -0.010308420584327183
+          ],
+          "max_displacement_mm": 60.61487905769658,
+          "max_displacement_row": 961,
+          "path_length_mm": 67.32583614601594,
+          "peak_speed_mm_s": 31.556864285469,
+          "peak_speed_rows": [
+            860,
+            861
+          ],
+          "units": {
+            "point_own": "m",
+            "relative_position": "m",
+            "displacement": "mm",
+            "path_length": "mm",
+            "speed": "mm/s",
+            "time": "s",
+            "rows": "zero-based inclusive"
+          }
+        },
+        "bench": {
+          "schema": "material_point_sweep_v1",
+          "valid": true,
+          "unknown_reason": null,
+          "point_source": "entry_s0_wrist_origin_proxy",
+          "point_is": "geometric material point; not a measured contact centroid",
+          "point_own_m": [
+            -0.11130886935833634,
+            0.018865621083971176,
+            -0.038485978883273084
+          ],
+          "point_frame": "object mesh local",
+          "frame": "S0 wrist local at each reference row",
+          "turn_rows": [
+            712,
+            1011
+          ],
+          "rows": [
+            711,
+            1011
+          ],
+          "entry_row": 711,
+          "exit_row": 1011,
+          "samples": 301,
+          "dt_s": 0.02,
+          "duration_s": 6.0,
+          "entry_in_wrist_m": [
+            -1.3480517174055547e-17,
+            1.687766988892536e-17,
+            -2.227969676710331e-17
+          ],
+          "exit_in_wrist_m": [
+            0.057497662777441234,
+            0.01618393328959504,
+            -0.010308431870671068
+          ],
+          "max_displacement_mm": 60.6148883462032,
+          "max_displacement_row": 961,
+          "path_length_mm": 67.32584803260916,
+          "peak_speed_mm_s": 31.55686428546623,
+          "peak_speed_rows": [
+            860,
+            861
+          ],
+          "units": {
+            "point_own": "m",
+            "relative_position": "m",
+            "displacement": "mm",
+            "path_length": "mm",
+            "speed": "mm/s",
+            "time": "s",
+            "rows": "zero-based inclusive"
+          }
+        },
+        "effective_pivot_own_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_source": "explicit_pivot_own",
+        "is": "dense reference geometry of an entry S0 wrist-origin proxy, not a measured contact centroid or a success prediction; physical delivery is measured only by the one frozen scene execution"
+      },
+      "wrist_offset_mm": null,
+      "rows": 1242,
+      "wrist_fixed": true,
+      "wrist_motion": {
+        "scene": {
+          "rows": [
+            387,
+            1078
+          ],
+          "net_deg": 12.9075382433456,
+          "max_excursion_deg": 12.9075382433456,
+          "path_deg": 14.615747897952419,
+          "peak_rate_deg_s": 12.741774116311413
+        },
+        "bench": {
+          "rows": [
+            387,
+            1079
+          ],
+          "net_deg": 12.907538243345604,
+          "max_excursion_deg": 12.907538243345604,
+          "path_deg": 14.615747897951472,
+          "peak_rate_deg_s": 12.741774116311097
+        }
+      },
+      "reason": {
+        "about": "clear",
+        "kind": "binder",
+        "says": "the binder refuses the grasp, judged on the bundle's own rows of the grasp stretch (the rows that are executed): the clip's wrist path would have to be raised 45.0 mm at frame 336 to keep the arm, flange and palm 5 mm clear; at most 30 mm are allowed (the frames named are ROWS of the path given: the rows that will be executed, not the recording's own; its frame at each row is in clip_frames); the planner would refuse the rows too: in the contact stretch, row 51 (contact) the wrist flange (attachment_right) is 4.6 mm from the seen scene where 5.0 mm are asked; the scene box there is nearest the palm at (-0.510, -0.482, 0.890); over the whole stretch its least room is -30.0 mm (row 418): 35.0 mm are missing, rows 51 to 438 are short"
+      },
+      "posture": {
+        "fired": true,
+        "tried": 3,
+        "rank": 1,
+        "I_default": 0.7054,
+        "I": 0.7613
+      },
+      "traj_sha": "6eae00a7b88f0240",
+      "seconds": {
+        "build_scene": 0.2248,
+        "build_bench": 0.1245,
+        "kinematics": 0.0823,
+        "ik": 0.9254,
+        "clear": 14.7911,
+        "cpu_total": 16.3146,
+        "model": 0.0
+      },
+      "t": 22.981
+    }
+  ],
+  "excluded": "historical card/model/object-data fields; no change to original log"
+}

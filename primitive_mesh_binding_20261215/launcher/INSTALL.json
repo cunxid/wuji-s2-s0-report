@@ -1,0 +1,58 @@
+{
+  "status": "installed",
+  "utc": "2026-12-15T13:16:51.635977+00:00",
+  "manifest_sha256": "4d48369cd1767664052cb57f8fad17f9ff1be8d1a36feb004726be2e3d7f32ee",
+  "files": [
+    {
+      "path": "scripts/remake_look.sh",
+      "before_sha256": "6f62dea1462f385378c14c5bf4d45a7c4fc0cfdb055a156cecbda6772dc66f68",
+      "after_sha256": "dea47b07fdd58f1f33757b556207f5793ce8fb25ce891eba708412ecb2a01f52"
+    },
+    {
+      "path": "runner/tests/test_same_session_world_source.py",
+      "before_sha256": "208724ba0602c514a749efcefa7ba9712cf68ee01203442353c5ac655df01bba",
+      "after_sha256": "6d7378d2e723089c6afe7dd752bb8c69c5752e1f1f0b7574d71b31bc870fbc3a"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "before_sha256": "0efdcd89d471bccd31db95102e2ce818c98e998515c818792fa894c202c7e359",
+      "after_sha256": "30139faf7c203c053598613b380dbc05d64f39bcd46a5ff42cd2894a4bae4add"
+    }
+  ],
+  "checks": {
+    "status": "pass",
+    "kind": "stubbed_command_forwarding_only",
+    "tests": 2,
+    "current_mode_failure_subcases": 8,
+    "preflight_refusal_subcases": 8,
+    "historical_parity": [
+      {
+        "options": [],
+        "exact_before_after_parity": true
+      },
+      {
+        "options": [
+          "--drop-worlds"
+        ],
+        "exact_before_after_parity": true
+      }
+    ],
+    "historical_branch_bytes_unchanged": true,
+    "baseline_body_option_refusal": "current remake preserves old LOOKs/caches; omit --drop-worlds",
+    "bash_syntax": "pass",
+    "bytecode_suppression_asserted_in_all_three_current_commands": true,
+    "native_or_planner_import": false,
+    "live_mutation": false,
+    "real_scene_or_task_data_reads": false,
+    "live_before_sha256": {
+      "scripts/remake_look.sh": "6f62dea1462f385378c14c5bf4d45a7c4fc0cfdb055a156cecbda6772dc66f68",
+      "runner/tests/test_same_session_world_source.py": "208724ba0602c514a749efcefa7ba9712cf68ee01203442353c5ac655df01bba",
+      "docs/RUNBOOK.md": "0efdcd89d471bccd31db95102e2ce818c98e998515c818792fa894c202c7e359"
+    }
+  },
+  "post_install_exact_files": true,
+  "post_install_bash_syntax": true,
+  "t20_review_archived_sha256": "cb6e4381562f33e89ad9f7da4ec07ea64e3262ee547ff2f05669307b53204a3d",
+  "native_executions": 0,
+  "main_repository_commit_or_push": false
+}

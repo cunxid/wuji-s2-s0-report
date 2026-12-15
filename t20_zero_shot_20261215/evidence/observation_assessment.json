@@ -1,0 +1,86 @@
+{
+  "task": "t20_sink_plug",
+  "stage": "independent public observation only; awaiting frozen/closed artifact boundary",
+  "look": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t20_body_observation_meshfix_20261215/look_current",
+  "sha256": {
+    "look.json": "cea95f173c972fd3a6a8614512f9459f4640d26fa93597dc41a4a9d3985a450f",
+    "head_marked.jpg": "75c9c8e0ac197ed9f70b2a76049bafd92d7e943dcdd725bb26c473ef2b54a6df",
+    "head_rgb.jpg": "45bc28587ebecca54d170f8f0e887bd7f508fcbe9a9c1c76601a72c517ede34c",
+    "head_depth.jpg": "d2618b419dbb0345c124fbb07142cd810f6237c2ede9e84c373eb51cfa239a45",
+    "grid.json": "8690a04b718ad8714b3551759cfbfdd3f12b6ac25a96fb8c73ee1f7f4cc1fc46",
+    "joints.json": "61c90b32691be25fbbf05d01230cb6bd2eaa419b91dc5752036b701cfd4476c0",
+    "gt/plug.stl": "78f8188ebe0c91e771f11611c0a93cb4e5742231c640779b0be8f3cba7b72845"
+  },
+  "instruction": "Fit the plug into the drain beneath the drying shelf so water collects in the basin. Turn it cap-up in your fingers as you reach beneath the shelf.",
+  "tick_budget": 3500,
+  "observed_goal": [
+    "Acquire the loose plug, publicly numbered 1.",
+    "Turn the plug cap-up in the fingers while reaching beneath the drying shelf.",
+    "Fit and leave the plug at the basin drain so the basin can collect water; approaching the basin, touching a rim, or placing on the shelf alone is incomplete."
+  ],
+  "public_geometry": {
+    "plug_mesh_extents_m": [
+      0.05999999865889559,
+      0.0599999986588957,
+      0.04239999875426303
+    ],
+    "plug_initial_middle_m": [
+      -0.3749998211860672,
+      -0.4249999218468778,
+      0.9379979968070965
+    ],
+    "plug_cylinder_axis_own": [
+      0,
+      0,
+      1
+    ],
+    "plug_positive_axis_world": [
+      -2.2382225831608074e-06,
+      0.9999999999937036,
+      -2.7537692709350857e-06
+    ],
+    "plug_cap_sign": "The public collision mesh has symmetric end caps; the shaft/cylinder axis is clear, but a unique positive cap face is not visually distinguished by the inspected shape.",
+    "shelf_top_box_center_half_m": [
+      -0.38,
+      -0.14,
+      1.018,
+      0.095,
+      0.08,
+      0.006
+    ],
+    "shelf_underside_z_m": 1.012,
+    "shelf_support_box_center_half_m": [
+      -0.29000000000000004,
+      -0.14,
+      0.954,
+      0.006,
+      0.08,
+      0.064
+    ],
+    "basin_body_pose_m_wxyz": [
+      -0.4,
+      -0.17,
+      0.89,
+      1,
+      0,
+      0,
+      0
+    ],
+    "basin_contact_number": 28,
+    "shelf_contact_number": 33,
+    "drain_evidence": "The shelf occludes the central basin in the head images. The sealed basin collision catalog contains six small radial pieces around x=-0.4, y=-0.17 near z=0.91824; their conservative bounds are geometric evidence only, not a semantic drain/opening receipt or proof of sealing clearance.",
+    "joints": "No movable scene joints are exposed."
+  },
+  "frozen_review_scope": [
+    "Bind the selected exact files by SHA256 and compare plan to complete public instruction.",
+    "Read only named public dense object, palm/wrist, finger, phase and interaction arrays after root closes planning.",
+    "Check actual material mesh pose, chronological in-finger orientation change, under-shelf reach, intended seated endpoint and complete release/withdrawal suffix, without confusing nominal keypoints or release onset with observed physical events.",
+    "Keep physical acquisition, force/contact, retention, water collection, tracking and stable exit unknown before execution."
+  ],
+  "inspection_limits": [
+    "No developing attempt, planner script or candidate has been read.",
+    "No native session, policy/model run, planner search or source edit was performed.",
+    "No task, judge, evaluation, historical-card/cache, implementation or operator-evidence file was opened.",
+    "No child agent was used."
+  ]
+}
