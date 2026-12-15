@@ -1,0 +1,135 @@
+{
+  "state": "completed_owner_enabled_experimental_F",
+  "updated_at_utc": "2026-12-15T20:43:39.842679+00:00",
+  "source_clips": 5476,
+  "unique_payloads": 5461,
+  "pretraining_windows": 112134,
+  "pretraining_epochs": 6,
+  "source_unique_frames_covered": 7883548,
+  "probe_sources": 141,
+  "physical_meshes": 47,
+  "native_probes": 564,
+  "native_tracking_successes": 486,
+  "development_references": 504,
+  "development_windows": 25240,
+  "qualification_references": 60,
+  "qualification_windows": 2457,
+  "outcome_split_meshes": {
+    "fit": 33,
+    "stopping": 5,
+    "calibration": 4,
+    "qualification": 5
+  },
+  "model_sha256": "3e2b0e947ab278ed12e4b4178d7fb0586f49310c88deab47c6f11de68e94ee8a",
+  "F_status": "owner_enabled_experimental",
+  "F_default_enabled": true,
+  "scene_qualification": false,
+  "qualified": false,
+  "untested": true,
+  "assessment_heads": {
+    "acquisition": {
+      "observed": 431,
+      "positive": 337,
+      "negative": 94,
+      "nll": 0.8632523417472839,
+      "brier": 0.3249082863330841,
+      "auroc": 0.6604267946208725,
+      "ece10": 0.3729951965974821
+    },
+    "retention": {
+      "observed": 1805,
+      "positive": 1788,
+      "negative": 17,
+      "nll": 0.12453565746545792,
+      "brier": 0.01783924549818039,
+      "auroc": 0.6617647058823529,
+      "ece10": 0.08909507851191174
+    },
+    "relative_turn": {
+      "observed": 1545,
+      "positive": 1100,
+      "negative": 445,
+      "nll": 0.6300972700119019,
+      "brier": 0.20654617249965668,
+      "auroc": 0.6496884576098059,
+      "ece10": 0.10482039360938336
+    },
+    "native_tracking": {
+      "observed": 2285,
+      "positive": 2278,
+      "negative": 7,
+      "nll": 0.037739865481853485,
+      "brier": 0.0041155642829835415,
+      "auroc": 0.7675279066850621,
+      "ece10": 0.0251004695892334
+    }
+  },
+  "constant_control": {
+    "acquisition": {
+      "observed": 431,
+      "positive": 337,
+      "negative": 94,
+      "nll": 0.5390331226345985,
+      "brier": 0.17622243095443607,
+      "auroc": 0.5,
+      "ece10": 0.07544189691543579
+    },
+    "retention": {
+      "observed": 1805,
+      "positive": 1788,
+      "negative": 17,
+      "nll": 0.06103171354623302,
+      "brier": 0.00963346769371118,
+      "auroc": 0.5,
+      "ece10": 0.01743239164352417
+    },
+    "relative_turn": {
+      "observed": 1545,
+      "positive": 1100,
+      "negative": 445,
+      "nll": 0.6042608827757926,
+      "brier": 0.20674382760314228,
+      "auroc": 0.5,
+      "ece10": 0.040949344635009766
+    },
+    "native_tracking": {
+      "observed": 2285,
+      "positive": 2278,
+      "negative": 7,
+      "nll": 0.020790942265341863,
+      "brier": 0.0030540740639245015,
+      "auroc": 0.5,
+      "ece10": 3.88026237487793e-05
+    }
+  },
+  "choice": {
+    "groups": 15,
+    "meshes": 5,
+    "learned": 0.2,
+    "original": 0.06666666666666667,
+    "random_expectation": 0.1
+  },
+  "memory": {
+    "sha256": "9cecadb3e604f3a84953830bf4cb16ef01bb2367e524475447a707a255158ee9",
+    "recipes": 109,
+    "scene_observations": 5,
+    "demonstrations": 5476,
+    "measured_source_replays": 149,
+    "load_seconds": 0.25441398192197084
+  },
+  "no_rehearsal": true,
+  "task_native_executions": 0,
+  "S0_retrained": false,
+  "new_task_transfer_tested": false,
+  "tests_passed": 337,
+  "subtests_passed": 30,
+  "browser_render_tested": false,
+  "inspection_page": "v25_full_training_20261215/index.html",
+  "limits": [
+    "All source demonstrations visible in pretraining; only S0 outcomes held out by mesh",
+    "Calibration remains poor; descriptive choice improvement on five meshes is not qualification",
+    "Initial scene LOOK precedes arm approach; alignment and loaded task use unvalidated",
+    "Unverified physical mesh correspondence keeps F unknown",
+    "Task suffix adaptation and unseen task transfer are not established by memory ingestion"
+  ]
+}

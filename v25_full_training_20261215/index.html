@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V25 全量学习与 F · 实测结果</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1060px;margin:28px auto;padding:0 18px;color:#19202b}a{color:#2056a8}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}.status{padding:16px;border-left:4px solid #b87916;background:#fff6e5}.muted{color:#56606c;font-size:14px}code{overflow-wrap:anywhere}details{margin:20px 0}summary{cursor:pointer}</style></head><body>
+<p><a href="../index.html">返回最新状态</a></p><h1>V25 全量学习、S0 probing 和 F 接入</h1>
+<div class="status"><b>已完成并接入。F 已用于实验性排序，但模型还没有可靠校准。</b><br>5,476 条示范全部进入学习与经验；564 次真实 S0 probing 已完成。没有重新训练 S0，没有 task rehearsal。</div>
+<h2>具体用了多少数据</h2>
+<table><thead><tr><th>用途</th><th>数据量</th><th>怎么使用</th></tr></thead><tbody>
+<tr><td>示范预训练</td><td>5,476 条，5,461 条唯一内容</td><td>112,134 个腕部／物体成对窗口，完整训练 6 轮，全部 7,883,548 个唯一源帧进入上下文。</td></tr>
+<tr><td>S0 结果拟合</td><td>396 次／33 种 mesh</td><td>19,336 个窗口；18,375 个具有已观测标签的窗口进入三个模型。</td></tr>
+<tr><td>停止与校准</td><td>60 次／5 种 + 48 次／4 种 mesh</td><td>分别用于选训练轮次和校准；开发合计 25,240 个窗口。</td></tr>
+<tr><td>冻结后验证</td><td>60 次／5 种 mesh，2,457 个窗口</td><td>执行结果未参与拟合、停止或校准；15 组四选一。验证后没有调模型。</td></tr>
+</tbody></table>
+<p>Probing 覆盖 47 种物理 mesh、141 条完整源参考，每条执行原版、腕部局部 x +12 mm、y −25 mm、1.75 倍速度四种固定方案。全部腕部／物体运动和抓取上下文保留。示范是成功源动作；变体成败来自真实 S0，不会凭空标成成功。</p>
+<p class="muted">所有示范都用于表示学习，因此验证只声称“未见过这些 S0 执行结果”，不声称“没见过这些示范”。窗口高度相关，独立覆盖只有五种验证 mesh。<a href="coverage.json">逐项覆盖和训练记录</a>。</p>
+<h2>预测效果：有选优信号，校准仍弱</h2>
+<table><thead><tr><th>预测目标</th><th>已观测窗口</th><th>AUROC ↑</th><th>NLL ↓：模型 / 常量</th><th>Brier ↓：模型 / 常量</th></tr></thead><tbody><tr><td>抓取 ready</td><td>431（94 负例）</td><td>0.660</td><td>0.863 / 0.539</td><td>0.325 / 0.176</td></tr><tr><td>保持抓握</td><td>1805（17 负例）</td><td>0.662</td><td>0.125 / 0.061</td><td>0.018 / 0.010</td></tr><tr><td>掌相对转动</td><td>1545（445 负例）</td><td>0.650</td><td>0.630 / 0.604</td><td>0.207 / 0.207</td></tr><tr><td>宽松 tracking（辅助）</td><td>2285（7 负例）</td><td>0.768</td><td>0.038 / 0.021</td><td>0.004 / 0.003</td></tr></tbody></table>
+<p><b>四选一：新 F 选中 3/15 个通过严格物理窗口条件的参考，固定选原版为 1/15；随机期望为 10%。</b>这里要求已观察到 ready，且随后所有可评估的请求窗口都通过；初始 ready 前的条件式保持／转动窗口不计入。它不是任务首试成功率。</p>
+<p>三个物理头的 NLL 都差于简单常量基线；抓取校准尤其偏差较大。这个小验证集的选择收益不足以证明通用能力，不能把 F 当作完整任务成功概率。原始评估保持不变：<a href="assessment.json">全部预测指标、60 个参考与15组选优记录</a>。</p>
+<h2>现在的 harness 怎么走</h2>
+<p><b>观察 → 检索经验 → 生成腕部和物体轨迹 → C/I/F 离线排序 → 冻结一个选择 → S0 正式执行一次 → 将结果写入下一版经验。</b></p>
+<p>默认模型已指向新训练结果。F 使用实际观测到的 wrist/object pose、经过核对的 mesh，以及30行预测区间和111行参考上下文。F 为适用阶段的校准均值减去模型间分歧后的最小值，参与 C × I × F；状态明确为 <code>owner_enabled_experimental</code>，<code>qualified=false</code>。缺观测或 mesh 对应不成立时仍返回未知。</p>
+<p>一次新 t01 初始观测验证了真实接口：现有完整参考获得 F=0.1070，CPU 评分约 0.150 秒；默认模型到冻结来源校验也已串通。这次没有执行任务，也没有重新证明 t01 成功。<a href="integration.json">接口验证与限制</a>。</p>
+<p class="muted">场景初始观测发生在机械臂接近之前，参考启动时间尚未严格对齐；支撑高度由观测物体底面估计。带载操作、敲击与新任务迁移仍未验证。</p>
+<h2>经验确实进入生成前</h2>
+<p>新记忆包含全部 5,476 条示范，保留 109 条实测 recipe、5 条场景观察；141 条新 probing 源与此前12条回放合并为149条有测量的源记录。同物体／动作条件下优先返回做过 probing 的参考，连同四种变体的抓取、保持和转动结果；仍受8,000字节查询上限约束。</p>
+<p>已通过普通 query → instantiate 路径读回并生成完整成对参考；不是只写了一份报告。一次本地加载约 0.254 秒，示例查询 1.43 毫秒、返回 6217 字节。它证明记忆可取用，不代表新任务成功率已提高。<a href="experience_example.json">真实检索与实例化证据</a>。</p>
+<p class="muted">单次本地计时，未控制文件缓存。任意任务后缀自动拼接和首试迁移仍未完成验证；未测量的示范不会变成 S0 成功记录。</p>
+<h2>检查与原始材料</h2><p>337 个回归测试、30 个子测试通过。模型与评估规则在验证前冻结，旧结果与首次尝试记录保留，S0 checkpoint、物理设置和 V21 PPO recipe 未改变。</p>
+<p><a href="summary.json">本轮摘要 JSON</a> · <a href="../v25_demonstrations_20261215/index.html">完整数据目录、此前3D模板和实际S0对比视频</a></p>
+<p class="muted">页面静态链接与数据会核对；本轮未做浏览器交互实测。模型 SHA256：<code>3e2b0e947ab278ed12e4b4178d7fb0586f49310c88deab47c6f11de68e94ee8a</code>。更新于 2026-12-15T20:43:39.842679+00:00。</p></body></html>

@@ -1,0 +1,433 @@
+{
+  "id": "V25-0022",
+  "query_seconds": 0.0014299049507826567,
+  "instantiate_seconds": 0.0019841601606458426,
+  "response_bytes": 6217,
+  "frames": 1350,
+  "query": {
+    "schema": 1,
+    "query_id": "12f57a3d51c5f0d9a3bc04f1f18f210052a282e21ae328a69b4d33199d02ac4b",
+    "memory_digest": "b45339cbd20b3efb0a67d2fcfeb295f1488a612bec355ff72577fa3ac04a7001",
+    "mesh_binding": null,
+    "strategies": [
+      {
+        "strategy_id": "acquire_before_reorientation",
+        "revision": 1,
+        "text": "Preserve a complete acquisition-to-hold reference before reorientation. Native tracking alone does not establish a usable grasp. Observe support separation, retained finger contact and relative-pose stability; if acquisition fails, later turn outcomes are unobserved.",
+        "claim_kind": "measured controller behavior under cited conditions"
+      },
+      {
+        "strategy_id": "preserve_reference_context",
+        "revision": 1,
+        "text": "Keep the complete acquisition prefix and the future reference already visible to S0. Equal prefixes alone do not imply equal pickup behavior. Use one continuous controller session; a suffix handoff must preserve the prefix through the last observed target cursor plus 40 future rows. Do not replace observed current poses with reference row zero.",
+        "claim_kind": "measured reference-context sensitivity; not an isolated causal explanation"
+      }
+    ],
+    "recipes": [],
+    "failures": [],
+    "execution_evidence": "insufficient",
+    "scene_execution_validated": false,
+    "unsupported": [
+      "no measured compatible recipe; execution_evidence: insufficient",
+      "phase observation: effect kind is not face_direction"
+    ],
+    "omitted": {
+      "recipes": 0,
+      "failures": 0
+    },
+    "limits": "Similarity is not a success probability. Unloaded bench evidence does not establish scene acquisition or loaded use.",
+    "demonstrations": [
+      {
+        "id": "V25-0022",
+        "asset_key": "local_mocap/cyl35x200z50_local_mocap",
+        "frames": 1350,
+        "fps": 50,
+        "motion": {
+          "entry_condition": "preinteraction_prefix",
+          "first_interaction_row": 213,
+          "last_interaction_row": 1102,
+          "initial_object_in_wrist": [
+            0.16447361860938037,
+            0.16284403403058598,
+            0.35435582197837495,
+            0.5260833848447758,
+            -0.4260966379050495,
+            -0.49401337291550995,
+            -0.5455535855779137
+          ],
+          "max_relative_turn_deg_during_interaction": 179.96462469111816,
+          "reference_lift_from_initial_m": 0.21014521643519402,
+          "ground_pickup_verified": false,
+          "contact_measured": false
+        },
+        "demonstration_success": true,
+        "s0_acquired": null,
+        "s0_retained": null,
+        "s0_delivered_turn": null,
+        "claim": "positive source demonstration; exact mesh only; scene adaptation and S0 execution unmeasured",
+        "observed_source_replay": {
+          "id": "V25-0022",
+          "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd",
+          "initialization": "reference_reset_preinteraction_prefix",
+          "copies": 1,
+          "native_tracking": true,
+          "native_first_lost_step": -1,
+          "observed_ready_row": 537,
+          "physical_windows": {
+            "acquisition": {
+              "observed": 8,
+              "passed": 2,
+              "failed": 6
+            },
+            "retention": {
+              "observed": 18,
+              "passed": 18,
+              "failed": 0
+            },
+            "relative_turn": {
+              "observed": 8,
+              "passed": 7,
+              "failed": 1
+            },
+            "native_tracking": {
+              "observed": 45,
+              "passed": 45,
+              "failed": 0
+            }
+          },
+          "variants": [
+            {
+              "variant": "speed_175pct",
+              "name": "V25-0022__speed_175pct",
+              "outcome_role": "fit",
+              "observed_ready_row": 363,
+              "native_tracking": true,
+              "native_first_lost_step": -1,
+              "physical_windows": {
+                "acquisition": {
+                  "observed": 4,
+                  "passed": 0,
+                  "failed": 4
+                },
+                "retention": {
+                  "observed": 7,
+                  "passed": 7,
+                  "failed": 0
+                },
+                "relative_turn": {
+                  "observed": 5,
+                  "passed": 4,
+                  "failed": 1
+                },
+                "native_tracking": {
+                  "observed": 26,
+                  "passed": 26,
+                  "failed": 0
+                }
+              },
+              "reference_sha256": "d9acf4c01373279c4d3238acdde96b54b79a797bd507d3dd23e18717d8a0dd34",
+              "record_sha256": "3eb537cac9ecdc6452199f2ead8a3f22ddc3229c0fa4c23eabadd728682cc097",
+              "entry_condition": "preinteraction_prefix",
+              "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+            },
+            {
+              "variant": "original",
+              "name": "V25-0022__original",
+              "outcome_role": "fit",
+              "observed_ready_row": 537,
+              "native_tracking": true,
+              "native_first_lost_step": -1,
+              "physical_windows": {
+                "acquisition": {
+                  "observed": 8,
+                  "passed": 2,
+                  "failed": 6
+                },
+                "retention": {
+                  "observed": 18,
+                  "passed": 18,
+                  "failed": 0
+                },
+                "relative_turn": {
+                  "observed": 8,
+                  "passed": 7,
+                  "failed": 1
+                },
+                "native_tracking": {
+                  "observed": 45,
+                  "passed": 45,
+                  "failed": 0
+                }
+              },
+              "reference_sha256": "142f472ce7ded78348c0a37f983eb34bf6b71982adde87efa685deb8a9f4de60",
+              "record_sha256": "be3267d12a2bd9a779f33d5c9310b230725866e15bdc59e3cd31634c2fc9be96",
+              "entry_condition": "preinteraction_prefix",
+              "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+            },
+            {
+              "variant": "wrist_x12mm",
+              "name": "V25-0022__wrist_x12mm",
+              "outcome_role": "fit",
+              "observed_ready_row": 256,
+              "native_tracking": true,
+              "native_first_lost_step": -1,
+              "physical_windows": {
+                "acquisition": {
+                  "observed": 8,
+                  "passed": 5,
+                  "failed": 3
+                },
+                "retention": {
+                  "observed": 27,
+                  "passed": 27,
+                  "failed": 0
+                },
+                "relative_turn": {
+                  "observed": 16,
+                  "passed": 10,
+                  "failed": 6
+                },
+                "native_tracking": {
+                  "observed": 45,
+                  "passed": 45,
+                  "failed": 0
+                }
+              },
+              "reference_sha256": "bbd881608e1304b1b428fbbd33ef7930402d98041a92ba5213bfc2945f9534cc",
+              "record_sha256": "be3267d12a2bd9a779f33d5c9310b230725866e15bdc59e3cd31634c2fc9be96",
+              "entry_condition": "preinteraction_prefix",
+              "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+            },
+            {
+              "variant": "wrist_y_minus25mm",
+              "name": "V25-0022__wrist_y_minus25mm",
+              "outcome_role": "fit",
+              "observed_ready_row": 343,
+              "native_tracking": true,
+              "native_first_lost_step": -1,
+              "physical_windows": {
+                "acquisition": {
+                  "observed": 8,
+                  "passed": 1,
+                  "failed": 7
+                },
+                "retention": {
+                  "observed": 24,
+                  "passed": 24,
+                  "failed": 0
+                },
+                "relative_turn": {
+                  "observed": 13,
+                  "passed": 7,
+                  "failed": 6
+                },
+                "native_tracking": {
+                  "observed": 45,
+                  "passed": 45,
+                  "failed": 0
+                }
+              },
+              "reference_sha256": "a89c10ea46ebb34e1efd78ee6f075d9bae529c5f7a9784a5b67bd3c4d6a02588",
+              "record_sha256": "bc21e35c50671e9c583566ad4711cc4db64495c2d0306680ee628a708dab602a",
+              "entry_condition": "preinteraction_prefix",
+              "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+            }
+          ],
+          "task_success": null,
+          "execution_prediction": "unknown",
+          "limits": "One execution per full paired reference and variant; readiness after an already-held reset is not pickup certification. Compare measured phase counts before altering wrist offset or timing; no causal or scene-success guarantee. Assessment outcomes enter memory only after the frozen assessment is closed."
+        }
+      }
+    ]
+  },
+  "reference_proof": {
+    "id": "V25-0022",
+    "source_files": {
+      "/home/jimmy/workspace/wuji-rl-gmt/data/hoi_v25/data/v25/local_mocap/trajectories/capture0925_pick/cyl35x200z50_local_mocap/session_001__pick_cyl35x200z50__20260925T121959Z__f0-2070.npz": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd",
+      "/home/jimmy/workspace/wuji-rl-gmt/data/hoi_v25/data/v25/local_mocap/assets/cyl35x200z50_local_mocap/asset.json": "747e00fbfe42c1b9c0715191c3294d3e04fc9f8b2e30edaf8f564b42a03b476e",
+      "/home/jimmy/workspace/wuji-rl-gmt/data/hoi_v25/data/v25/local_mocap/assets/cyl35x200z50_local_mocap/mesh.stl": "1b6f2e97101193889d0b0ba497ce57e68f2ee847500b4d09d697a6c139c31a89",
+      "/home/jimmy/workspace/wuji-rl-gmt/data/hoi_v25/data/v25/object_representation_assets/local64/1b6f2e97101193889d0b0ba497ce57e68f2ee847500b4d09d697a6c139c31a89.npz": "8eb1fd80177fd668627df0410b0759aa7feb83ec861117c832085078642877cc"
+    },
+    "demonstration_success": true,
+    "s0_success": null,
+    "task_success": null,
+    "complete_reference_retained": true,
+    "world_from_source": null,
+    "adaptation_unmeasured": true,
+    "query_id": "12f57a3d51c5f0d9a3bc04f1f18f210052a282e21ae328a69b4d33199d02ac4b",
+    "mode": "demonstration_reference_instantiation",
+    "reference_sha256": "a4dda2fdb1f4a4f3e7475c74cb9f800bfa48d1052eeb11c1f6963bd3ac0d3567",
+    "observed_source_replay": {
+      "id": "V25-0022",
+      "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd",
+      "initialization": "reference_reset_preinteraction_prefix",
+      "copies": 1,
+      "native_tracking": true,
+      "native_first_lost_step": -1,
+      "observed_ready_row": 537,
+      "physical_windows": {
+        "acquisition": {
+          "observed": 8,
+          "passed": 2,
+          "failed": 6
+        },
+        "retention": {
+          "observed": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "relative_turn": {
+          "observed": 8,
+          "passed": 7,
+          "failed": 1
+        },
+        "native_tracking": {
+          "observed": 45,
+          "passed": 45,
+          "failed": 0
+        }
+      },
+      "variants": [
+        {
+          "variant": "speed_175pct",
+          "name": "V25-0022__speed_175pct",
+          "outcome_role": "fit",
+          "observed_ready_row": 363,
+          "native_tracking": true,
+          "native_first_lost_step": -1,
+          "physical_windows": {
+            "acquisition": {
+              "observed": 4,
+              "passed": 0,
+              "failed": 4
+            },
+            "retention": {
+              "observed": 7,
+              "passed": 7,
+              "failed": 0
+            },
+            "relative_turn": {
+              "observed": 5,
+              "passed": 4,
+              "failed": 1
+            },
+            "native_tracking": {
+              "observed": 26,
+              "passed": 26,
+              "failed": 0
+            }
+          },
+          "reference_sha256": "d9acf4c01373279c4d3238acdde96b54b79a797bd507d3dd23e18717d8a0dd34",
+          "record_sha256": "3eb537cac9ecdc6452199f2ead8a3f22ddc3229c0fa4c23eabadd728682cc097",
+          "entry_condition": "preinteraction_prefix",
+          "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+        },
+        {
+          "variant": "original",
+          "name": "V25-0022__original",
+          "outcome_role": "fit",
+          "observed_ready_row": 537,
+          "native_tracking": true,
+          "native_first_lost_step": -1,
+          "physical_windows": {
+            "acquisition": {
+              "observed": 8,
+              "passed": 2,
+              "failed": 6
+            },
+            "retention": {
+              "observed": 18,
+              "passed": 18,
+              "failed": 0
+            },
+            "relative_turn": {
+              "observed": 8,
+              "passed": 7,
+              "failed": 1
+            },
+            "native_tracking": {
+              "observed": 45,
+              "passed": 45,
+              "failed": 0
+            }
+          },
+          "reference_sha256": "142f472ce7ded78348c0a37f983eb34bf6b71982adde87efa685deb8a9f4de60",
+          "record_sha256": "be3267d12a2bd9a779f33d5c9310b230725866e15bdc59e3cd31634c2fc9be96",
+          "entry_condition": "preinteraction_prefix",
+          "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+        },
+        {
+          "variant": "wrist_x12mm",
+          "name": "V25-0022__wrist_x12mm",
+          "outcome_role": "fit",
+          "observed_ready_row": 256,
+          "native_tracking": true,
+          "native_first_lost_step": -1,
+          "physical_windows": {
+            "acquisition": {
+              "observed": 8,
+              "passed": 5,
+              "failed": 3
+            },
+            "retention": {
+              "observed": 27,
+              "passed": 27,
+              "failed": 0
+            },
+            "relative_turn": {
+              "observed": 16,
+              "passed": 10,
+              "failed": 6
+            },
+            "native_tracking": {
+              "observed": 45,
+              "passed": 45,
+              "failed": 0
+            }
+          },
+          "reference_sha256": "bbd881608e1304b1b428fbbd33ef7930402d98041a92ba5213bfc2945f9534cc",
+          "record_sha256": "be3267d12a2bd9a779f33d5c9310b230725866e15bdc59e3cd31634c2fc9be96",
+          "entry_condition": "preinteraction_prefix",
+          "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+        },
+        {
+          "variant": "wrist_y_minus25mm",
+          "name": "V25-0022__wrist_y_minus25mm",
+          "outcome_role": "fit",
+          "observed_ready_row": 343,
+          "native_tracking": true,
+          "native_first_lost_step": -1,
+          "physical_windows": {
+            "acquisition": {
+              "observed": 8,
+              "passed": 1,
+              "failed": 7
+            },
+            "retention": {
+              "observed": 24,
+              "passed": 24,
+              "failed": 0
+            },
+            "relative_turn": {
+              "observed": 13,
+              "passed": 7,
+              "failed": 6
+            },
+            "native_tracking": {
+              "observed": 45,
+              "passed": 45,
+              "failed": 0
+            }
+          },
+          "reference_sha256": "a89c10ea46ebb34e1efd78ee6f075d9bae529c5f7a9784a5b67bd3c4d6a02588",
+          "record_sha256": "bc21e35c50671e9c583566ad4711cc4db64495c2d0306680ee628a708dab602a",
+          "entry_condition": "preinteraction_prefix",
+          "source_sha256": "003d1e1cd1751fc6e44f54f241f0b8eeaf26c1ba50858c475d85fd28e49c83bd"
+        }
+      ],
+      "task_success": null,
+      "execution_prediction": "unknown",
+      "limits": "One execution per full paired reference and variant; readiness after an already-held reset is not pickup certification. Compare measured phase counts before altering wrist offset or timing; no causal or scene-success guarantee. Assessment outcomes enter memory only after the frozen assessment is closed."
+    }
+  }
+}

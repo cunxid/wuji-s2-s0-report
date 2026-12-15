@@ -1,0 +1,181 @@
+{
+  "source_clips": 5476,
+  "unique_clips": 5461,
+  "aliases": 15,
+  "epochs": 6,
+  "window_rule": "111rows, stride70, aligned final window; every source frame covered",
+  "normalization": "physical fit partition only",
+  "objective": "masked30-row paired-motion reconstruction",
+  "windows": 112134,
+  "every_window_epochs": 6,
+  "all_unique_source_frames_covered": true,
+  "unique_source_frames": 7883548,
+  "history": [
+    {
+      "epoch": 1,
+      "reconstruction_loss": 0.07690241650180167
+    },
+    {
+      "epoch": 2,
+      "reconstruction_loss": 0.02291335303765406
+    },
+    {
+      "epoch": 3,
+      "reconstruction_loss": 0.018027594213202987
+    },
+    {
+      "epoch": 4,
+      "reconstruction_loss": 0.015355866163981784
+    },
+    {
+      "epoch": 5,
+      "reconstruction_loss": 0.013675600903569599
+    },
+    {
+      "epoch": 6,
+      "reconstruction_loss": 0.012595813889736086
+    }
+  ],
+  "demonstration_catalogue_sha256": "d07da88aa3d4dc6092a4d0ccfcb5c0b75488f4e6e4f9dbe1171f0b27caaf6348",
+  "physical_outcome_counts": {
+    "calibration": {
+      "references": 48,
+      "meshes": 4,
+      "windows": 2388,
+      "heads": {
+        "acquisition": {
+          "observed": 366,
+          "positive": 141,
+          "negative": 225
+        },
+        "retention": {
+          "observed": 1255,
+          "positive": 1143,
+          "negative": 112
+        },
+        "relative_turn": {
+          "observed": 1135,
+          "positive": 851,
+          "negative": 284
+        },
+        "native_tracking": {
+          "observed": 1530,
+          "positive": 1515,
+          "negative": 15
+        }
+      }
+    },
+    "fit": {
+      "references": 396,
+      "meshes": 33,
+      "windows": 19336,
+      "heads": {
+        "acquisition": {
+          "observed": 2848,
+          "positive": 2012,
+          "negative": 836
+        },
+        "retention": {
+          "observed": 13184,
+          "positive": 12830,
+          "negative": 354
+        },
+        "relative_turn": {
+          "observed": 10861,
+          "positive": 7288,
+          "negative": 3573
+        },
+        "native_tracking": {
+          "observed": 17729,
+          "positive": 17674,
+          "negative": 55
+        }
+      }
+    },
+    "stop": {
+      "references": 60,
+      "meshes": 5,
+      "windows": 3516,
+      "heads": {
+        "acquisition": {
+          "observed": 1014,
+          "positive": 641,
+          "negative": 373
+        },
+        "retention": {
+          "observed": 2750,
+          "positive": 2681,
+          "negative": 69
+        },
+        "relative_turn": {
+          "observed": 2123,
+          "positive": 1554,
+          "negative": 569
+        },
+        "native_tracking": {
+          "observed": 3349,
+          "positive": 3345,
+          "negative": 4
+        }
+      }
+    }
+  },
+  "physical_training": [
+    {
+      "seed": 0,
+      "steps": 792,
+      "epochs": 11,
+      "selected": {
+        "epoch": 3,
+        "steps": 216,
+        "stop_nll": {
+          "acquisition": 0.6251506209373474,
+          "retention": 0.11090351641178131,
+          "relative_turn": 0.5390414595603943,
+          "native_tracking": 0.010767029598355293
+        },
+        "selection_loss": -0.05453333166923213
+      },
+      "training_windows": 18375,
+      "minimum_window_visits": 11
+    },
+    {
+      "seed": 1,
+      "steps": 720,
+      "epochs": 10,
+      "selected": {
+        "epoch": 2,
+        "steps": 144,
+        "stop_nll": {
+          "acquisition": 0.6566096544265747,
+          "retention": 0.11753863841295242,
+          "relative_turn": 0.5639442801475525,
+          "native_tracking": 0.010548456571996212
+        },
+        "selection_loss": 0.002031932403395734
+      },
+      "training_windows": 18375,
+      "minimum_window_visits": 10
+    },
+    {
+      "seed": 2,
+      "steps": 864,
+      "epochs": 12,
+      "selected": {
+        "epoch": 4,
+        "steps": 288,
+        "stop_nll": {
+          "acquisition": 0.6351521611213684,
+          "retention": 0.11519578844308853,
+          "relative_turn": 0.54913330078125,
+          "native_tracking": 0.008926442824304104
+        },
+        "selection_loss": -0.017941163374573164
+      },
+      "training_windows": 18375,
+      "minimum_window_visits": 12
+    }
+  ],
+  "model_sha256": "3e2b0e947ab278ed12e4b4178d7fb0586f49310c88deab47c6f11de68e94ee8a",
+  "qualification_outcomes_used_in_training": false
+}

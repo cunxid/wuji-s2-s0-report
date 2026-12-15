@@ -1,0 +1,895 @@
+{
+  "schema": "v25_full_assessment_v1",
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r16_link64_coverplan",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "model_sha256": "3e2b0e947ab278ed12e4b4178d7fb0586f49310c88deab47c6f11de68e94ee8a",
+  "cohort_sha256": "2b2c3e58d2858a2cd1e8db11d2ea171c0e34d2f93a5dc866e75f8ea4c77b53a0",
+  "protocol_sha256": "41293405e10b8fa0db11bac2a8cc1563dd6527b44fa839394316f6bdf46bfe05",
+  "heads": {
+    "acquisition": {
+      "observed": 431,
+      "positive": 337,
+      "negative": 94,
+      "nll": 0.8632523417472839,
+      "brier": 0.3249082863330841,
+      "auroc": 0.6604267946208725,
+      "ece10": 0.3729951965974821
+    },
+    "retention": {
+      "observed": 1805,
+      "positive": 1788,
+      "negative": 17,
+      "nll": 0.12453565746545792,
+      "brier": 0.01783924549818039,
+      "auroc": 0.6617647058823529,
+      "ece10": 0.08909507851191174
+    },
+    "relative_turn": {
+      "observed": 1545,
+      "positive": 1100,
+      "negative": 445,
+      "nll": 0.6300972700119019,
+      "brier": 0.20654617249965668,
+      "auroc": 0.6496884576098059,
+      "ece10": 0.10482039360938336
+    },
+    "native_tracking": {
+      "observed": 2285,
+      "positive": 2278,
+      "negative": 7,
+      "nll": 0.037739865481853485,
+      "brier": 0.0041155642829835415,
+      "auroc": 0.7675279066850621,
+      "ece10": 0.0251004695892334
+    }
+  },
+  "constant_control": {
+    "acquisition": {
+      "observed": 431,
+      "positive": 337,
+      "negative": 94,
+      "nll": 0.5390331226345985,
+      "brier": 0.17622243095443607,
+      "auroc": 0.5,
+      "ece10": 0.07544189691543579
+    },
+    "retention": {
+      "observed": 1805,
+      "positive": 1788,
+      "negative": 17,
+      "nll": 0.06103171354623302,
+      "brier": 0.00963346769371118,
+      "auroc": 0.5,
+      "ece10": 0.01743239164352417
+    },
+    "relative_turn": {
+      "observed": 1545,
+      "positive": 1100,
+      "negative": 445,
+      "nll": 0.6042608827757926,
+      "brier": 0.20674382760314228,
+      "auroc": 0.5,
+      "ece10": 0.040949344635009766
+    },
+    "native_tracking": {
+      "observed": 2285,
+      "positive": 2278,
+      "negative": 7,
+      "nll": 0.020790942265341863,
+      "brier": 0.0030540740639245015,
+      "auroc": 0.5,
+      "ece10": 3.88026237487793e-05
+    }
+  },
+  "choice": {
+    "groups": 15,
+    "meshes": 5,
+    "learned": 0.2,
+    "original": 0.06666666666666667,
+    "random_expectation": 0.1
+  },
+  "records": [
+    {
+      "name": "V25-3843__speed_175pct",
+      "source": "V25-3843",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "speed_175pct",
+      "F": 0.20194438099861145,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 8,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3861__speed_175pct",
+      "source": "V25-3861",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "speed_175pct",
+      "F": 0.1484971046447754,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 10,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3371__speed_175pct",
+      "source": "V25-3371",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "speed_175pct",
+      "F": 0.255595326423645,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 33,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3873__speed_175pct",
+      "source": "V25-3873",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "speed_175pct",
+      "F": 0.12012024223804474,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 15,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5335__speed_175pct",
+      "source": "V25-5335",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "speed_175pct",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 29,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3843__original",
+      "source": "V25-3843",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "original",
+      "F": 0.11378811299800873,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 17,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3843__wrist_x12mm",
+      "source": "V25-3843",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_x12mm",
+      "F": 0.11895306408405304,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 17,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3843__wrist_y_minus25mm",
+      "source": "V25-3843",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11919035017490387,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 17,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2880__speed_175pct",
+      "source": "V25-2880",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "speed_175pct",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 46,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3861__original",
+      "source": "V25-3861",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "original",
+      "F": 0.11483792960643768,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 18,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3861__wrist_x12mm",
+      "source": "V25-3861",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_x12mm",
+      "F": 0.12017330527305603,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 18,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3861__wrist_y_minus25mm",
+      "source": "V25-3861",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11980532109737396,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 18,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3378__speed_175pct",
+      "source": "V25-3378",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "speed_175pct",
+      "F": 0.5492687821388245,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 51,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2362__speed_175pct",
+      "source": "V25-2362",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "speed_175pct",
+      "F": 0.48411285877227783,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 34,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5124__speed_175pct",
+      "source": "V25-5124",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "speed_175pct",
+      "F": 0.2091538906097412,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 55,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3371__original",
+      "source": "V25-3371",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "original",
+      "F": 0.29088473320007324,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 52,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3371__wrist_x12mm",
+      "source": "V25-3371",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_x12mm",
+      "F": 0.2885739505290985,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 52,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3371__wrist_y_minus25mm",
+      "source": "V25-3371",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.28374528884887695,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 52,
+      "unobserved_intervals": 50
+    },
+    {
+      "name": "V25-1660__speed_175pct",
+      "source": "V25-1660",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "speed_175pct",
+      "F": 0.1569211781024933,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 60,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3873__original",
+      "source": "V25-3873",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "original",
+      "F": 0.11540177464485168,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 24,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3873__wrist_x12mm",
+      "source": "V25-3873",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_x12mm",
+      "F": 0.12238363921642303,
+      "physical_success": true,
+      "native_tracking": true,
+      "requested_intervals": 24,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3873__wrist_y_minus25mm",
+      "source": "V25-3873",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11905209720134735,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 24,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1637__speed_175pct",
+      "source": "V25-1637",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "speed_175pct",
+      "F": 0.5712845325469971,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 56,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5335__original",
+      "source": "V25-5335",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "original",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 50,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5335__wrist_x12mm",
+      "source": "V25-5335",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_x12mm",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 50,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5335__wrist_y_minus25mm",
+      "source": "V25-5335",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 50,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0622__speed_175pct",
+      "source": "V25-0622",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "speed_175pct",
+      "F": 0.262412965297699,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 71,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2352__speed_175pct",
+      "source": "V25-2352",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "speed_175pct",
+      "F": 0.5593283772468567,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 61,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2880__original",
+      "source": "V25-2880",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "original",
+      "F": 0.0003087148070335388,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 77,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2880__wrist_x12mm",
+      "source": "V25-2880",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_x12mm",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 77,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2880__wrist_y_minus25mm",
+      "source": "V25-2880",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 77,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0662__speed_175pct",
+      "source": "V25-0662",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "speed_175pct",
+      "F": 0.006609529256820679,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 81,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0859__speed_175pct",
+      "source": "V25-0859",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "speed_175pct",
+      "F": 0.1300772726535797,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 68,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3378__original",
+      "source": "V25-3378",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "original",
+      "F": 0.4504646062850952,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 85,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3378__wrist_x12mm",
+      "source": "V25-3378",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_x12mm",
+      "F": 0.45046156644821167,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 85,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-3378__wrist_y_minus25mm",
+      "source": "V25-3378",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.2868801951408386,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 85,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2362__original",
+      "source": "V25-2362",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "original",
+      "F": 0.5289837121963501,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 66,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2362__wrist_x12mm",
+      "source": "V25-2362",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_x12mm",
+      "F": 0.5273939371109009,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 66,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2362__wrist_y_minus25mm",
+      "source": "V25-2362",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.5300621390342712,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 66,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5124__original",
+      "source": "V25-5124",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "original",
+      "F": 0.146338552236557,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 103,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5124__wrist_x12mm",
+      "source": "V25-5124",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_x12mm",
+      "F": 0.14740070700645447,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 103,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-5124__wrist_y_minus25mm",
+      "source": "V25-5124",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.15005868673324585,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 103,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1660__original",
+      "source": "V25-1660",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "original",
+      "F": 0.17068183422088623,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 101,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1660__wrist_x12mm",
+      "source": "V25-1660",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_x12mm",
+      "F": 0.19830302894115448,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 101,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1660__wrist_y_minus25mm",
+      "source": "V25-1660",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.1504816710948944,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 101,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1637__original",
+      "source": "V25-1637",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "original",
+      "F": 0.1501959264278412,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 105,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1637__wrist_x12mm",
+      "source": "V25-1637",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_x12mm",
+      "F": 0.15061114728450775,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 105,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-1637__wrist_y_minus25mm",
+      "source": "V25-1637",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.14585305750370026,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 105,
+      "unobserved_intervals": 91
+    },
+    {
+      "name": "V25-0622__original",
+      "source": "V25-0622",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "original",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 138,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0622__wrist_x12mm",
+      "source": "V25-0622",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_x12mm",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 138,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0622__wrist_y_minus25mm",
+      "source": "V25-0622",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 138,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2352__original",
+      "source": "V25-2352",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "original",
+      "F": 0.5415046811103821,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 109,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2352__wrist_x12mm",
+      "source": "V25-2352",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_x12mm",
+      "F": 0.5203409790992737,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 109,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-2352__wrist_y_minus25mm",
+      "source": "V25-2352",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.4340994358062744,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 109,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0662__original",
+      "source": "V25-0662",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "original",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 137,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0662__wrist_x12mm",
+      "source": "V25-0662",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_x12mm",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 137,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0662__wrist_y_minus25mm",
+      "source": "V25-0662",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.0,
+      "physical_success": false,
+      "native_tracking": false,
+      "requested_intervals": 137,
+      "unobserved_intervals": 134
+    },
+    {
+      "name": "V25-0859__original",
+      "source": "V25-0859",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "original",
+      "F": 0.08622846007347107,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 120,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0859__wrist_x12mm",
+      "source": "V25-0859",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_x12mm",
+      "F": 0.10243698954582214,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 120,
+      "unobserved_intervals": 0
+    },
+    {
+      "name": "V25-0859__wrist_y_minus25mm",
+      "source": "V25-0859",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "variant": "wrist_y_minus25mm",
+      "F": 0.11502175033092499,
+      "physical_success": false,
+      "native_tracking": true,
+      "requested_intervals": 120,
+      "unobserved_intervals": 0
+    }
+  ],
+  "choices": [
+    {
+      "source": "V25-0622",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "chosen": "V25-0622__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-0662",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "chosen": "V25-0662__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-0859",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "chosen": "V25-0859__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-1637",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "chosen": "V25-1637__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-1660",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "chosen": "V25-1660__wrist_x12mm",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-2352",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "chosen": "V25-2352__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-2362",
+      "mesh_sha256": "273cf3352ab296eb34b8190a271d4f9dbb171db278e82f675088e6fc8e20d62e",
+      "chosen": "V25-2362__wrist_y_minus25mm",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-2880",
+      "mesh_sha256": "2ecf29e91acb422210c41e0bc1c5b3c82fb4cb9f351688282452292798bd33ba",
+      "chosen": "V25-2880__original",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-3371",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "chosen": "V25-3371__original",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.25
+    },
+    {
+      "source": "V25-3378",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "chosen": "V25-3378__speed_175pct",
+      "learned": true,
+      "original": false,
+      "random_expectation": 0.25
+    },
+    {
+      "source": "V25-3843",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "chosen": "V25-3843__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-3861",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "chosen": "V25-3861__speed_175pct",
+      "learned": true,
+      "original": true,
+      "random_expectation": 0.75
+    },
+    {
+      "source": "V25-3873",
+      "mesh_sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85",
+      "chosen": "V25-3873__wrist_x12mm",
+      "learned": true,
+      "original": false,
+      "random_expectation": 0.25
+    },
+    {
+      "source": "V25-5124",
+      "mesh_sha256": "2dd795514462d30d117b02e7e57975b0514e2ae39caaef2530ec4d4403dd0a3a",
+      "chosen": "V25-5124__speed_175pct",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    },
+    {
+      "source": "V25-5335",
+      "mesh_sha256": "c5b735fbbacb0472c8000696cef0f9cefb887e58e4641044b7d106a9283f2c18",
+      "chosen": "V25-5335__original",
+      "learned": false,
+      "original": false,
+      "random_expectation": 0.0
+    }
+  ],
+  "scene_qualification": false,
+  "scope": "fresh native outcomes on outcome-held-out meshes; all source demonstrations were available to representation learning; no task first-attempt or scene-startup claim"
+}
