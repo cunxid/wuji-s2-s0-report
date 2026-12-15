@@ -1,0 +1,243 @@
+{
+  "scope": "CPU synthetic tests only; every focused file starts a fresh Python process. No production edits by this agent.",
+  "checks": [
+    {
+      "name": "isolated_test_turn_action_gate",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "runner/tests/test_turn_action_gate.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_turn_action_gate.log"
+    },
+    {
+      "name": "isolated_test_support_admission",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "runner/tests/test_support_admission.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_support_admission.log"
+    },
+    {
+      "name": "isolated_test_material_point_sweep",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "motion/test_material_point_sweep.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_material_point_sweep.log"
+    },
+    {
+      "name": "isolated_test_turn_material_sweep",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "search/tests/test_turn_material_sweep.py"
+      ],
+      "returncode": 2,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_turn_material_sweep.log"
+    },
+    {
+      "name": "isolated_test_relative_turn",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "motion/test_relative_turn.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_relative_turn.log"
+    },
+    {
+      "name": "isolated_test_full_window_contact",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "motion/test_full_window_contact.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_full_window_contact.log"
+    },
+    {
+      "name": "isolated_test_paired_turn",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "motion/test_paired_turn.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_paired_turn.log"
+    },
+    {
+      "name": "isolated_test_turn_composition",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "motion/test_turn_composition.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_turn_composition.log"
+    },
+    {
+      "name": "isolated_test_axial_roll_geometry",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "search/tests/test_axial_roll_geometry.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_axial_roll_geometry.log"
+    },
+    {
+      "name": "isolated_test_wrist_motion",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "/tmp/t01-low-wrist-20261214/pipeline/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_wrist_motion.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/isolated_test_wrist_motion.log"
+    },
+    {
+      "name": "combined_established_order",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "runner/tests/test_turn_action_gate.py",
+        "runner/tests/test_support_admission.py",
+        "motion/test_material_point_sweep.py",
+        "search/tests/test_turn_material_sweep.py",
+        "motion/test_relative_turn.py",
+        "motion/test_full_window_contact.py",
+        "motion/test_paired_turn.py",
+        "motion/test_turn_composition.py",
+        "search/tests/test_axial_roll_geometry.py",
+        "/tmp/t01-low-wrist-20261214/pipeline/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_wrist_motion.py"
+      ],
+      "returncode": 0,
+      "log": "/tmp/t01-low-wrist-20261214/combined_established_order.log"
+    }
+  ],
+  "baseline_defect": {
+    "description": "Pre-existing axial-roll-first test order leaves measure bound to place/measure.py; two later files require motion.measure.signed_turn. Reproduces with new wrist test absent and with isolated wrist test first. Not repaired in this bounded patch.",
+    "without_new_test": {
+      "name": "baseline_collection_collision",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "search/tests/test_axial_roll_geometry.py",
+        "search/tests/test_turn_material_sweep.py",
+        "motion/test_material_point_sweep.py",
+        "runner/tests/test_turn_action_gate.py",
+        "runner/tests/test_support_admission.py"
+      ],
+      "returncode": 2,
+      "log": "/tmp/t01-low-wrist-20261214/baseline_collection_collision.log"
+    },
+    "with_isolated_new_test": {
+      "name": "wrist_first_collection_collision",
+      "command": [
+        "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--override-ini",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "/tmp/t01-low-wrist-20261214/pipeline/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_wrist_motion.py",
+        "search/tests/test_axial_roll_geometry.py",
+        "search/tests/test_turn_material_sweep.py",
+        "motion/test_material_point_sweep.py",
+        "runner/tests/test_turn_action_gate.py",
+        "runner/tests/test_support_admission.py"
+      ],
+      "returncode": 2,
+      "log": "/tmp/t01-low-wrist-20261214/wrist_first_collection_collision.log"
+    }
+  },
+  "original_new_test_defect": "Initial new test imported legacy fixtures at collection and leaked sys.path ordering. Repaired by deferring imports into a pytest fixture and restoring sys.path/sys.modules around each test; an intermediate path-only restoration was insufficient for runtime profile_source imports.",
+  "source_pins": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search/tn.py": "2d17f98fb3cc6d1d4476caf524dea015bdfd5fcf37d8f154299e72b585519c04",
+    "/tmp/t01-low-wrist-20261214/pipeline/s2/outputs/harness_round/s0skill/tracknet/search/tests/test_wrist_motion.py": "0b3980c3be859ee52f3104634443124767c8e16cde9140b5289ca38e9f2dee08"
+  },
+  "all_focused_and_established_checks_pass": false,
+  "known_focused_collection_defect": "test_turn_material_sweep.py also fails alone on the same pre-existing place.measure collision",
+  "bounded_checks_pass": true,
+  "verification_driver_note": "The initial aggregation assertion assumed every isolated legacy test would pass. It reported AssertionError after writing complete results because the existing standalone turn-material import defect reproduced. Driver aggregation now records this expected failure explicitly; original outputs and failed-test status are retained."
+}

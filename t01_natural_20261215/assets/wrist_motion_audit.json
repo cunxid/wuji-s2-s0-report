@@ -1,0 +1,5071 @@
+{
+  "scope": "Uncounted CPU geometry audit. Public references and sanitized pose arrays; no native rollout, renderer, scene, judge, or private channels opened.",
+  "metric_definition": {
+    "net_deg": "Shortest SO(3) distance from phase entry to exit; range 0..180 degrees.",
+    "max_excursion_deg": "Largest SO(3) distance from phase entry across every dense saved row.",
+    "path_deg": "Sum of shortest SO(3) increments between adjacent dense saved rows; captures reversals and loops.",
+    "phase_bounds": "Each noninitial phase includes the preceding entry row to assign every inter-row transition once.",
+    "twist": "Projected signed quaternion twist about the local axis at the anchor, unwrapped; not a substitute for full relative orientation error.",
+    "actual": "Measured palm/object series on flat bench; post-failure rows remain observed motion and do not imply delivery or success."
+  },
+  "acquisition": {
+    "attach_row": 61,
+    "attach_recorded_frame": 161,
+    "contact_end_row": 66,
+    "contact_end_recorded_frame": 166,
+    "recorded_lift_end_row": 72,
+    "recorded_lift_end_frame": 172,
+    "authored_carry_start_row": 73,
+    "authored_K2_row": 203,
+    "reference_handle_world_at_acquisition": [
+      0.15524815338864778,
+      0.9790035494604152,
+      -0.13209867907486206
+    ],
+    "reference_face_world_at_acquisition": [
+      0.9868088065806667,
+      -0.14747530669700476,
+      0.06677883773670179
+    ],
+    "actual_scene_handle_at_row72": [
+      0.23842450563933798,
+      0.9705851834877686,
+      -0.03343885022921453
+    ],
+    "actual_scene_face_at_row72": [
+      0.9698947305839598,
+      -0.23621468351497724,
+      0.05921853491422069
+    ],
+    "actual_contact_flags_at_row72": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "scope_note": "Rows 0..72 describe the inherited recorded pickup prefix. Row72 is a reference boundary, not proof of physical acquisition; the later natural-sequence study failed pickup despite preserving these rows exactly."
+  },
+  "old_pair": {
+    "thing_scene_to_bench_residual": {
+      "full_max_position_mm": 0.03365093594599761,
+      "full_max_rotation_deg": 0.009651825142170781,
+      "prefix204_max_position_mm": 6.85514534178192e-05,
+      "prefix204_max_rotation_deg": 4.156111382545921e-06
+    },
+    "wrist_scene_to_bench_residual": {
+      "full_max_position_mm": 0.03366622555637192,
+      "full_max_rotation_deg": 0.00964924524839317,
+      "prefix204_max_position_mm": 6.790563641066379e-05,
+      "prefix204_max_rotation_deg": 4.389348653062219e-06
+    },
+    "scene_phases": [
+      {
+        "name": "recorded_approach",
+        "rows_inclusive": [
+          0,
+          14
+        ],
+        "wrist": {
+          "net_deg": 6.699989825701024,
+          "max_excursion_deg": 6.699989825701024,
+          "path_deg": 7.690007968457859,
+          "peak_rate_deg_s": 46.5117881726312,
+          "max_translation_from_start_mm": 17.426865267939604,
+          "translation_path_mm": 18.649054571152487
+        },
+        "object": {
+          "net_deg": 0.1826087091574648,
+          "max_excursion_deg": 0.1826087091574648,
+          "path_deg": 1.2143389635818929,
+          "peak_rate_deg_s": 6.98293104839705,
+          "max_translation_from_start_mm": 0.28368196029308174,
+          "translation_path_mm": 2.208612507190997
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 6.532957673746599,
+          "max_excursion_deg": 6.532957673746599,
+          "path_deg": 7.512140145200034,
+          "peak_rate_deg_s": 43.98535920605802
+        }
+      },
+      {
+        "name": "recorded_contact",
+        "rows_inclusive": [
+          14,
+          66
+        ],
+        "wrist": {
+          "net_deg": 6.315401436881243,
+          "max_excursion_deg": 7.085922963503402,
+          "path_deg": 19.17951125300305,
+          "peak_rate_deg_s": 50.96759554542941,
+          "max_translation_from_start_mm": 34.336508116167415,
+          "translation_path_mm": 49.854636547084226
+        },
+        "object": {
+          "net_deg": 6.462286026528819,
+          "max_excursion_deg": 6.462286026528819,
+          "path_deg": 16.008328392886654,
+          "peak_rate_deg_s": 71.44905090226626,
+          "max_translation_from_start_mm": 13.907175960734314,
+          "translation_path_mm": 28.88391843878234
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 7.01762024795729,
+          "max_excursion_deg": 8.872954345724546,
+          "path_deg": 29.687709222334938,
+          "peak_rate_deg_s": 89.66305425619275
+        }
+      },
+      {
+        "name": "recorded_lift",
+        "rows_inclusive": [
+          66,
+          72
+        ],
+        "wrist": {
+          "net_deg": 0.5757206575644377,
+          "max_excursion_deg": 0.6947378130796259,
+          "path_deg": 1.9073893153889787,
+          "peak_rate_deg_s": 23.05989446006536,
+          "max_translation_from_start_mm": 5.657879188066166,
+          "translation_path_mm": 6.4505947954183585
+        },
+        "object": {
+          "net_deg": 3.9131382958572627,
+          "max_excursion_deg": 3.9131382958572627,
+          "path_deg": 4.053063674448908,
+          "peak_rate_deg_s": 49.71246856859657,
+          "max_translation_from_start_mm": 9.642993960116927,
+          "translation_path_mm": 9.697209346515402
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 4.413483798248969,
+          "max_excursion_deg": 4.413483798248969,
+          "path_deg": 4.71909932860064,
+          "peak_rate_deg_s": 67.56269543911888
+        }
+      },
+      {
+        "name": "authored_initial_carry",
+        "rows_inclusive": [
+          72,
+          203
+        ],
+        "wrist": {
+          "net_deg": 121.7303264595294,
+          "max_excursion_deg": 121.7303264595294,
+          "path_deg": 121.73032645952941,
+          "peak_rate_deg_s": 69.60786202024953,
+          "max_translation_from_start_mm": 192.7868579155956,
+          "translation_path_mm": 208.30196696583485
+        },
+        "object": {
+          "net_deg": 121.73032645952937,
+          "max_excursion_deg": 121.73032645952937,
+          "path_deg": 121.73032645952941,
+          "peak_rate_deg_s": 69.60786202024931,
+          "max_translation_from_start_mm": 313.16822886882505,
+          "translation_path_mm": 336.216173296848
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 2.0381003332958618e-14,
+          "max_excursion_deg": 3.78281529391409e-14,
+          "path_deg": 2.8079380714281856e-12,
+          "peak_rate_deg_s": 2.239219062301108e-12
+        }
+      },
+      {
+        "name": "top_action_and_withdraw",
+        "rows_inclusive": [
+          203,
+          441
+        ],
+        "wrist": {
+          "net_deg": 0.012510554812193753,
+          "max_excursion_deg": 0.013703358100289678,
+          "path_deg": 0.014901655763849941,
+          "peak_rate_deg_s": 0.6851679050144757,
+          "max_translation_from_start_mm": 119.33049184821017,
+          "translation_path_mm": 349.8958500911522
+        },
+        "object": {
+          "net_deg": 0.012510554812209147,
+          "max_excursion_deg": 0.013703358100317937,
+          "path_deg": 0.014901655763972677,
+          "peak_rate_deg_s": 0.685167905015468,
+          "max_translation_from_start_mm": 119.32690969214151,
+          "translation_path_mm": 349.91220296808524
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 2.584506483160764e-14,
+          "max_excursion_deg": 4.807959679596836e-14,
+          "path_deg": 3.9634293653284606e-13,
+          "peak_rate_deg_s": 2.2406303720211794e-12
+        }
+      },
+      {
+        "name": "old_transverse_axis_turn",
+        "rows_inclusive": [
+          441,
+          841
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.0,
+          "max_excursion_deg": 90.0,
+          "path_deg": 90.0,
+          "peak_rate_deg_s": 67.297245525773,
+          "max_translation_from_start_mm": 77.51380036283854,
+          "translation_path_mm": 86.09486598009246
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.0,
+          "max_excursion_deg": 90.0,
+          "path_deg": 90.0,
+          "peak_rate_deg_s": 67.29724552577288
+        }
+      },
+      {
+        "name": "old_carry_to_side",
+        "rows_inclusive": [
+          841,
+          959
+        ],
+        "wrist": {
+          "net_deg": 70.98367049656369,
+          "max_excursion_deg": 70.98367049656369,
+          "path_deg": 70.9836704965637,
+          "peak_rate_deg_s": 56.93595664015282,
+          "max_translation_from_start_mm": 152.3217871478687,
+          "translation_path_mm": 157.58584208656254
+        },
+        "object": {
+          "net_deg": 70.9836704965637,
+          "max_excursion_deg": 70.9836704965637,
+          "path_deg": 70.98367049656369,
+          "peak_rate_deg_s": 56.93595664015292,
+          "max_translation_from_start_mm": 205.20115857110954,
+          "translation_path_mm": 207.15738133401564
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 1.4228386644444815e-14,
+          "max_excursion_deg": 3.5933318561098486e-14,
+          "path_deg": 1.9277690666049345e-12,
+          "peak_rate_deg_s": 2.2874277030315507e-12
+        }
+      },
+      {
+        "name": "old_side_action",
+        "rows_inclusive": [
+          959,
+          1059
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 49.999999999999986,
+          "translation_path_mm": 199.99999999999994
+        },
+        "object": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 49.999999999999986,
+          "translation_path_mm": 199.99999999999994
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0
+        }
+      },
+      {
+        "name": "old_carry_to_rest",
+        "rows_inclusive": [
+          1059,
+          1153
+        ],
+        "wrist": {
+          "net_deg": 46.866101862702465,
+          "max_excursion_deg": 46.866101862702465,
+          "path_deg": 46.86610186270241,
+          "peak_rate_deg_s": 53.266912880745075,
+          "max_translation_from_start_mm": 134.8280852513918,
+          "translation_path_mm": 136.39403235004204
+        },
+        "object": {
+          "net_deg": 46.86610186270244,
+          "max_excursion_deg": 46.86610186270244,
+          "path_deg": 46.866101862702436,
+          "peak_rate_deg_s": 53.26691288074558,
+          "max_translation_from_start_mm": 103.546130460621,
+          "translation_path_mm": 109.0581694979501
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 1.0320064491232029e-14,
+          "max_excursion_deg": 4.941958351091714e-14,
+          "path_deg": 1.5297460410932826e-12,
+          "peak_rate_deg_s": 2.622017991845838e-12
+        }
+      },
+      {
+        "name": "old_release_and_leave",
+        "rows_inclusive": [
+          1153,
+          1396
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 199.99999999999994,
+          "translation_path_mm": 199.99999999999994
+        },
+        "object": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 40.000000000000036,
+          "translation_path_mm": 80.00000000000007
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0
+        }
+      }
+    ],
+    "scene_full": {
+      "rows_inclusive": [
+        0,
+        1396
+      ],
+      "wrist": {
+        "net_deg": 10.175046437124298,
+        "max_excursion_deg": 124.58732158909524,
+        "path_deg": 268.37190901140923,
+        "peak_rate_deg_s": 69.60786202024953,
+        "max_translation_from_start_mm": 211.71612992577963,
+        "translation_path_mm": 1327.1319774072467
+      },
+      "object": {
+        "net_deg": 90.118931050265,
+        "max_excursion_deg": 117.85734827652836,
+        "path_deg": 350.87073150547695,
+        "peak_rate_deg_s": 71.44905090226626,
+        "max_translation_from_start_mm": 314.7036147676451,
+        "translation_path_mm": 1409.2285333694804
+      },
+      "object_relative_to_wrist": {
+        "net_deg": 87.89572817925833,
+        "max_excursion_deg": 87.89572817925836,
+        "path_deg": 131.91894869614225,
+        "peak_rate_deg_s": 89.66305425619275
+      }
+    },
+    "bench_full": {
+      "rows_inclusive": [
+        0,
+        1396
+      ],
+      "wrist": {
+        "net_deg": 10.175046951308174,
+        "max_excursion_deg": 124.587321682049,
+        "path_deg": 268.37190891589165,
+        "peak_rate_deg_s": 69.607757962558,
+        "max_translation_from_start_mm": 211.71624755859375,
+        "translation_path_mm": 1327.16455078125
+      },
+      "object": {
+        "net_deg": 90.11892951498591,
+        "max_excursion_deg": 117.85734805141938,
+        "path_deg": 350.87071189069087,
+        "peak_rate_deg_s": 71.44915004696468,
+        "max_translation_from_start_mm": 314.70361328125,
+        "translation_path_mm": 1409.2515869140625
+      },
+      "object_relative_to_wrist": {
+        "net_deg": 87.89572704656791,
+        "max_excursion_deg": 87.8957346671379,
+        "path_deg": 131.92002757425166,
+        "peak_rate_deg_s": 89.66315100488264
+      }
+    }
+  },
+  "composed": [
+    {
+      "name": "t01_corrected_sequence_quintic6",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_quintic6/reference.npz",
+      "series": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/measurements_composed/t01_corrected_sequence_quintic6__run0/series.npz",
+      "reference_full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.92320728908072,
+          "max_excursion_deg": 124.57362345848223,
+          "path_deg": 240.52213581118752,
+          "peak_rate_deg_s": 84.352502700001,
+          "max_translation_from_start_mm": 393.0141417640291,
+          "translation_path_mm": 1389.497864179556
+        },
+        "object": {
+          "net_deg": 3.882005928302194,
+          "max_excursion_deg": 117.84369987126605,
+          "path_deg": 323.0209350027108,
+          "peak_rate_deg_s": 84.35250270000077,
+          "max_translation_from_start_mm": 311.62632476882715,
+          "translation_path_mm": 1406.323965725605
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470120321588,
+          "max_excursion_deg": 96.81470120321588,
+          "path_deg": 131.91937836869113,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "actual_full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.91030803598625,
+          "max_excursion_deg": 124.578547962814,
+          "path_deg": 244.60040820410777,
+          "peak_rate_deg_s": 84.3547119517835,
+          "max_translation_from_start_mm": 392.9555969238281,
+          "translation_path_mm": 1405.826416015625
+        },
+        "object": {
+          "net_deg": 19.187785788507075,
+          "max_excursion_deg": 121.60824576055795,
+          "path_deg": 1437.3229592725331,
+          "peak_rate_deg_s": 238.8123815449075,
+          "max_translation_from_start_mm": 314.6477966308594,
+          "translation_path_mm": 1742.60205078125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 114.40810073760656,
+          "max_excursion_deg": 114.40810073760656,
+          "path_deg": 1346.5869773381596,
+          "peak_rate_deg_s": 238.89671768668674
+        }
+      },
+      "reference_phases": [
+        {
+          "name": "recorded_approach",
+          "rows_inclusive": [
+            0,
+            14
+          ],
+          "wrist": {
+            "net_deg": 6.699989825701025,
+            "max_excursion_deg": 6.699989825701025,
+            "path_deg": 7.690007968457868,
+            "peak_rate_deg_s": 46.51178817263173,
+            "max_translation_from_start_mm": 17.42686526793958,
+            "translation_path_mm": 18.649054133463554
+          },
+          "object": {
+            "net_deg": 0.18260962524299063,
+            "max_excursion_deg": 0.18260962524299063,
+            "path_deg": 1.2143238350102465,
+            "peak_rate_deg_s": 6.982890246372795,
+            "max_translation_from_start_mm": 0.2836790913936239,
+            "translation_path_mm": 2.2085975330650425
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.53295592494533,
+            "max_excursion_deg": 6.53295592494533,
+            "path_deg": 7.512127842367613,
+            "peak_rate_deg_s": 43.985428188618314
+          }
+        },
+        {
+          "name": "recorded_contact",
+          "rows_inclusive": [
+            14,
+            66
+          ],
+          "wrist": {
+            "net_deg": 6.315401436881243,
+            "max_excursion_deg": 7.085922963503417,
+            "path_deg": 19.179511253003028,
+            "peak_rate_deg_s": 50.96759554542968,
+            "max_translation_from_start_mm": 34.33650797489783,
+            "translation_path_mm": 49.85463306842337
+          },
+          "object": {
+            "net_deg": 6.4622824987628285,
+            "max_excursion_deg": 6.4622824987628285,
+            "path_deg": 16.008322743897985,
+            "peak_rate_deg_s": 71.44915004696468,
+            "max_translation_from_start_mm": 13.907173658506519,
+            "translation_path_mm": 28.88388107312877
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 7.0176149293444565,
+            "max_excursion_deg": 8.872954467865357,
+            "path_deg": 29.68769991874511,
+            "peak_rate_deg_s": 89.66315100488264
+          }
+        },
+        {
+          "name": "recorded_lift",
+          "rows_inclusive": [
+            66,
+            72
+          ],
+          "wrist": {
+            "net_deg": 0.575720657564434,
+            "max_excursion_deg": 0.6947378130796215,
+            "path_deg": 1.9073893153889852,
+            "peak_rate_deg_s": 23.059894460065436,
+            "max_translation_from_start_mm": 5.657879746127628,
+            "translation_path_mm": 6.45059498824665
+          },
+          "object": {
+            "net_deg": 3.913138913125221,
+            "max_excursion_deg": 3.913138913125221,
+            "path_deg": 4.053064157901542,
+            "peak_rate_deg_s": 49.71241669713744,
+            "max_translation_from_start_mm": 9.64298425098154,
+            "translation_path_mm": 9.697201132623432
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.413484454714579,
+            "max_excursion_deg": 4.413484454714579,
+            "path_deg": 4.7190978099703,
+            "peak_rate_deg_s": 67.5626492999517
+          }
+        },
+        {
+          "name": "authored_initial_carry",
+          "rows_inclusive": [
+            72,
+            203
+          ],
+          "wrist": {
+            "net_deg": 121.73032601911164,
+            "max_excursion_deg": 121.73032601911164,
+            "path_deg": 121.73032601966099,
+            "peak_rate_deg_s": 69.607757962558,
+            "max_translation_from_start_mm": 192.7868676138965,
+            "translation_path_mm": 208.30199496220106
+          },
+          "object": {
+            "net_deg": 121.73032452993559,
+            "max_excursion_deg": 121.73032452993559,
+            "path_deg": 121.73032453115255,
+            "peak_rate_deg_s": 69.60791990916827,
+            "max_translation_from_start_mm": 313.1682256222568,
+            "translation_path_mm": 336.21618502491134
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 3.984569921793923e-06,
+            "max_excursion_deg": 7.283525109160751e-06,
+            "path_deg": 0.00045097517175892994,
+            "peak_rate_deg_s": 0.0003829857004722752
+          }
+        },
+        {
+          "name": "coupled_carry_heading_change_plus90_world_z_about_working_face",
+          "rows_inclusive": [
+            203,
+            303
+          ],
+          "wrist": {
+            "net_deg": 89.99999959841452,
+            "max_excursion_deg": 89.99999959841452,
+            "path_deg": 89.99999959891281,
+            "peak_rate_deg_s": 84.352502700001,
+            "max_translation_from_start_mm": 271.961290476515,
+            "translation_path_mm": 302.0660663800619
+          },
+          "object": {
+            "net_deg": 89.99999807851518,
+            "max_excursion_deg": 89.99999807851518,
+            "path_deg": 89.99999807898446,
+            "peak_rate_deg_s": 84.35250270000077,
+            "max_translation_from_start_mm": 202.70859284862826,
+            "translation_path_mm": 225.1474297374543
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.8224336766579173e-06,
+            "max_excursion_deg": 1.8224337057764341e-06,
+            "path_deg": 1.822435718071715e-06,
+            "peak_rate_deg_s": 9.112168310617896e-05
+          }
+        },
+        {
+          "name": "top_approach_strikes_and_withdraw_with_original_face_path_preserved",
+          "rows_inclusive": [
+            303,
+            541
+          ],
+          "wrist": {
+            "net_deg": 0.012510554812200779,
+            "max_excursion_deg": 0.013703358100300893,
+            "path_deg": 0.014901655763872947,
+            "peak_rate_deg_s": 0.6851679050150447,
+            "max_translation_from_start_mm": 119.32839643695144,
+            "translation_path_mm": 349.9006643732424
+          },
+          "object": {
+            "net_deg": 0.012510554812188239,
+            "max_excursion_deg": 0.013703358100301136,
+            "path_deg": 0.014901655763993537,
+            "peak_rate_deg_s": 0.6851679050147825,
+            "max_translation_from_start_mm": 119.31040823839676,
+            "translation_path_mm": 349.89581495050516
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.4749073465978106e-14,
+            "max_excursion_deg": 5.470010834485468e-14,
+            "path_deg": 6.09640358168395e-13,
+            "peak_rate_deg_s": 2.237299135484021e-12
+          }
+        },
+        {
+          "name": "pre_roll_hold",
+          "rows_inclusive": [
+            541,
+            591
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "fixed_wrist_minus90_about_handle_centerline",
+          "rows_inclusive": [
+            591,
+            891
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 90.0,
+            "max_excursion_deg": 90.0,
+            "path_deg": 90.00000000000006,
+            "peak_rate_deg_s": 28.124166677778046,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 90.0,
+            "max_excursion_deg": 90.0,
+            "path_deg": 90.00000000000006,
+            "peak_rate_deg_s": 28.124166677777968
+          }
+        },
+        {
+          "name": "post_roll_hold",
+          "rows_inclusive": [
+            891,
+            941
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "carry_to_side_ready_face_26mm_before_head",
+          "rows_inclusive": [
+            941,
+            1061
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 62.274849545128376,
+            "translation_path_mm": 62.274849545128376
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 62.27484954512826,
+            "translation_path_mm": 62.27484954512826
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_ready_hold_1",
+          "rows_inclusive": [
+            1061,
+            1086
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_strike_1_24mm_beyond_head",
+          "rows_inclusive": [
+            1086,
+            1100
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.000000858263896
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_retract_1",
+          "rows_inclusive": [
+            1100,
+            1145
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_ready_hold_2",
+          "rows_inclusive": [
+            1145,
+            1170
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_strike_2_24mm_beyond_head",
+          "rows_inclusive": [
+            1170,
+            1184
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.000000858263896
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_retract_2",
+          "rows_inclusive": [
+            1184,
+            1229
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "withdraw_after_side_action",
+          "rows_inclusive": [
+            1229,
+            1349
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 192.00000329573334,
+            "translation_path_mm": 192.00000329573334
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 192.0000032957332,
+            "translation_path_mm": 192.0000032957332
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "final_hold_no_release_command",
+          "rows_inclusive": [
+            1349,
+            1399
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        }
+      ],
+      "actual_phases": [
+        {
+          "name": "recorded_approach",
+          "rows_inclusive": [
+            0,
+            14
+          ],
+          "wrist": {
+            "net_deg": 6.835104579352772,
+            "max_excursion_deg": 6.835104579352772,
+            "path_deg": 8.4387857408823,
+            "peak_rate_deg_s": 53.50570811491363,
+            "max_translation_from_start_mm": 18.13652801513672,
+            "translation_path_mm": 20.455774307250977
+          },
+          "object": {
+            "net_deg": 0.2780069598656525,
+            "max_excursion_deg": 0.4246118857337455,
+            "path_deg": 0.5811670386011226,
+            "peak_rate_deg_s": 21.230594286687275,
+            "max_translation_from_start_mm": 0.1354338824748993,
+            "translation_path_mm": 0.1829453408718109
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.576788245776778,
+            "max_excursion_deg": 6.576788245776778,
+            "path_deg": 8.192657862281822,
+            "peak_rate_deg_s": 53.51040581122688
+          }
+        },
+        {
+          "name": "recorded_contact",
+          "rows_inclusive": [
+            14,
+            66
+          ],
+          "wrist": {
+            "net_deg": 6.390758021226307,
+            "max_excursion_deg": 7.2205033835260926,
+            "path_deg": 20.784471016707464,
+            "peak_rate_deg_s": 57.56076914458453,
+            "max_translation_from_start_mm": 34.021053314208984,
+            "translation_path_mm": 52.068538665771484
+          },
+          "object": {
+            "net_deg": 9.962283822352866,
+            "max_excursion_deg": 9.962283822352866,
+            "path_deg": 15.012632365764887,
+            "peak_rate_deg_s": 72.0627215628753,
+            "max_translation_from_start_mm": 17.759971618652344,
+            "translation_path_mm": 29.517446517944336
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.917147928910828,
+            "max_excursion_deg": 5.917147928910828,
+            "path_deg": 29.426782171499884,
+            "peak_rate_deg_s": 107.84854545873786
+          }
+        },
+        {
+          "name": "recorded_lift",
+          "rows_inclusive": [
+            66,
+            72
+          ],
+          "wrist": {
+            "net_deg": 0.5111902974754977,
+            "max_excursion_deg": 0.6309007456841781,
+            "path_deg": 2.346253958578008,
+            "peak_rate_deg_s": 26.32495201840922,
+            "max_translation_from_start_mm": 5.568584442138672,
+            "translation_path_mm": 6.771979808807373
+          },
+          "object": {
+            "net_deg": 2.178561340143332,
+            "max_excursion_deg": 2.7095657327430045,
+            "path_deg": 5.7369593967092705,
+            "peak_rate_deg_s": 81.68078967416733,
+            "max_translation_from_start_mm": 6.183967590332031,
+            "translation_path_mm": 7.122519493103027
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.332326356837789,
+            "max_excursion_deg": 2.3439900871781796,
+            "path_deg": 5.001899755263943,
+            "peak_rate_deg_s": 73.29822189356892
+          }
+        },
+        {
+          "name": "authored_initial_carry",
+          "rows_inclusive": [
+            72,
+            203
+          ],
+          "wrist": {
+            "net_deg": 121.71467703941657,
+            "max_excursion_deg": 121.71467703941657,
+            "path_deg": 121.75759516193858,
+            "peak_rate_deg_s": 69.60486193783314,
+            "max_translation_from_start_mm": 193.07516479492188,
+            "translation_path_mm": 208.58642578125
+          },
+          "object": {
+            "net_deg": 115.93058566858744,
+            "max_excursion_deg": 115.97686651826626,
+            "path_deg": 146.19229873496124,
+            "peak_rate_deg_s": 131.2198854433128,
+            "max_translation_from_start_mm": 318.2513122558594,
+            "translation_path_mm": 346.69537353515625
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 9.64289108335416,
+            "max_excursion_deg": 9.64289108335416,
+            "path_deg": 69.82482227543485,
+            "peak_rate_deg_s": 109.73585507350585
+          }
+        },
+        {
+          "name": "coupled_carry_heading_change_plus90_world_z_about_working_face",
+          "rows_inclusive": [
+            203,
+            303
+          ],
+          "wrist": {
+            "net_deg": 90.00063931096958,
+            "max_excursion_deg": 90.00359704103826,
+            "path_deg": 90.01946189716506,
+            "peak_rate_deg_s": 84.3547119517835,
+            "max_translation_from_start_mm": 271.8995056152344,
+            "translation_path_mm": 302.6259765625
+          },
+          "object": {
+            "net_deg": 88.23340071648735,
+            "max_excursion_deg": 93.73107650490202,
+            "path_deg": 181.9458110418449,
+            "peak_rate_deg_s": 190.28660078255692,
+            "max_translation_from_start_mm": 214.73240661621094,
+            "translation_path_mm": 248.29351806640625
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.177187378880541,
+            "max_excursion_deg": 12.185575957722438,
+            "path_deg": 146.39356287621746,
+            "peak_rate_deg_s": 183.95341254136068
+          }
+        },
+        {
+          "name": "top_approach_strikes_and_withdraw_with_original_face_path_preserved",
+          "rows_inclusive": [
+            303,
+            541
+          ],
+          "wrist": {
+            "net_deg": 0.0120454023401256,
+            "max_excursion_deg": 0.019846461298886016,
+            "path_deg": 0.46716665178775785,
+            "peak_rate_deg_s": 1.0371452154251755,
+            "max_translation_from_start_mm": 119.55496215820312,
+            "translation_path_mm": 355.215087890625
+          },
+          "object": {
+            "net_deg": 7.146798634018541,
+            "max_excursion_deg": 10.833391194127096,
+            "path_deg": 320.7381468682203,
+            "peak_rate_deg_s": 238.8123815449075,
+            "max_translation_from_start_mm": 119.251220703125,
+            "translation_path_mm": 395.55389404296875
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 7.157109173651926,
+            "max_excursion_deg": 10.839094090736362,
+            "path_deg": 320.7391613005394,
+            "peak_rate_deg_s": 238.89671768668674
+          }
+        },
+        {
+          "name": "pre_roll_hold",
+          "rows_inclusive": [
+            541,
+            591
+          ],
+          "wrist": {
+            "net_deg": 0.0005579041967683048,
+            "max_excursion_deg": 0.002300962489761816,
+            "path_deg": 0.03364219189809142,
+            "peak_rate_deg_s": 0.12392017409166602,
+            "max_translation_from_start_mm": 0.032963015139102936,
+            "translation_path_mm": 0.45512741804122925
+          },
+          "object": {
+            "net_deg": 1.5418864519141142,
+            "max_excursion_deg": 3.9113930564014465,
+            "path_deg": 40.17415406924085,
+            "peak_rate_deg_s": 98.05316756865341,
+            "max_translation_from_start_mm": 1.566119909286499,
+            "translation_path_mm": 15.923505783081055
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.5423001843851822,
+            "max_excursion_deg": 3.911642584021316,
+            "path_deg": 40.174291763892235,
+            "peak_rate_deg_s": 98.08914729701877
+          }
+        },
+        {
+          "name": "fixed_wrist_minus90_about_handle_centerline",
+          "rows_inclusive": [
+            591,
+            891
+          ],
+          "wrist": {
+            "net_deg": 0.0005219733978233028,
+            "max_excursion_deg": 0.0071746109430201885,
+            "path_deg": 0.29887385670296984,
+            "peak_rate_deg_s": 0.44966379004135004,
+            "max_translation_from_start_mm": 0.0595228336751461,
+            "translation_path_mm": 3.7546770572662354
+          },
+          "object": {
+            "net_deg": 76.3584200051153,
+            "max_excursion_deg": 77.57521764834975,
+            "path_deg": 303.90923575886336,
+            "peak_rate_deg_s": 178.4050119600487,
+            "max_translation_from_start_mm": 23.10761833190918,
+            "translation_path_mm": 149.96710205078125
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 76.3579380703011,
+            "max_excursion_deg": 77.5738243356517,
+            "path_deg": 303.88141387642975,
+            "peak_rate_deg_s": 178.44037062949508
+          }
+        },
+        {
+          "name": "post_roll_hold",
+          "rows_inclusive": [
+            891,
+            941
+          ],
+          "wrist": {
+            "net_deg": 0.0006707425633064777,
+            "max_excursion_deg": 0.0012521364869439522,
+            "path_deg": 0.028737178466148417,
+            "peak_rate_deg_s": 0.07105326268101997,
+            "max_translation_from_start_mm": 0.018659329041838646,
+            "translation_path_mm": 0.36181268095970154
+          },
+          "object": {
+            "net_deg": 1.7676218831991504,
+            "max_excursion_deg": 3.2183975657623396,
+            "path_deg": 34.303033326980895,
+            "peak_rate_deg_s": 88.95928765808596,
+            "max_translation_from_start_mm": 1.5303140878677368,
+            "translation_path_mm": 11.471925735473633
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.7680187269232646,
+            "max_excursion_deg": 3.218514433896779,
+            "path_deg": 34.30636412594208,
+            "peak_rate_deg_s": 88.97561081985997
+          }
+        },
+        {
+          "name": "carry_to_side_ready_face_26mm_before_head",
+          "rows_inclusive": [
+            941,
+            1061
+          ],
+          "wrist": {
+            "net_deg": 0.000849019204102818,
+            "max_excursion_deg": 0.0046230934389394065,
+            "path_deg": 0.04466199703591649,
+            "peak_rate_deg_s": 0.0654608317867056,
+            "max_translation_from_start_mm": 62.27711868286133,
+            "translation_path_mm": 62.310462951660156
+          },
+          "object": {
+            "net_deg": 3.626299317828452,
+            "max_excursion_deg": 3.849825905719753,
+            "path_deg": 58.71733726580153,
+            "peak_rate_deg_s": 76.79099532787147,
+            "max_translation_from_start_mm": 63.025733947753906,
+            "translation_path_mm": 71.51547241210938
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 3.6263596868472434,
+            "max_excursion_deg": 3.852823956345151,
+            "path_deg": 58.72101939318826,
+            "peak_rate_deg_s": 76.79222821887606
+          }
+        },
+        {
+          "name": "side_ready_hold_1",
+          "rows_inclusive": [
+            1061,
+            1086
+          ],
+          "wrist": {
+            "net_deg": 9.150584136108242e-05,
+            "max_excursion_deg": 0.0006407307720973817,
+            "path_deg": 0.003890921249042543,
+            "peak_rate_deg_s": 0.026623993028605478,
+            "max_translation_from_start_mm": 0.0077555496245622635,
+            "translation_path_mm": 0.052323270589113235
+          },
+          "object": {
+            "net_deg": 5.306008359735948,
+            "max_excursion_deg": 5.306008359735948,
+            "path_deg": 7.4273841544106665,
+            "peak_rate_deg_s": 26.932876055214205,
+            "max_translation_from_start_mm": 1.8528859615325928,
+            "translation_path_mm": 5.379477500915527
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.305937433281161,
+            "max_excursion_deg": 5.305937433281161,
+            "path_deg": 7.42670940610797,
+            "peak_rate_deg_s": 26.92177306957399
+          }
+        },
+        {
+          "name": "side_strike_1_24mm_beyond_head",
+          "rows_inclusive": [
+            1086,
+            1100
+          ],
+          "wrist": {
+            "net_deg": 0.001043931644492468,
+            "max_excursion_deg": 0.025716528669362713,
+            "path_deg": 0.05107448534775078,
+            "peak_rate_deg_s": 0.2990580684313118,
+            "max_translation_from_start_mm": 50.02967071533203,
+            "translation_path_mm": 50.03093338012695
+          },
+          "object": {
+            "net_deg": 5.15636447229886,
+            "max_excursion_deg": 5.264699372815476,
+            "path_deg": 7.880526511350559,
+            "peak_rate_deg_s": 56.48997666539807,
+            "max_translation_from_start_mm": 50.05851364135742,
+            "translation_path_mm": 50.730674743652344
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.1555212950705895,
+            "max_excursion_deg": 5.247822384182438,
+            "path_deg": 7.848864999339063,
+            "peak_rate_deg_s": 56.359630814477214
+          }
+        },
+        {
+          "name": "side_retract_1",
+          "rows_inclusive": [
+            1100,
+            1145
+          ],
+          "wrist": {
+            "net_deg": 0.0004620798780291662,
+            "max_excursion_deg": 0.009241823824174737,
+            "path_deg": 0.03332766263853323,
+            "peak_rate_deg_s": 0.1152503784855901,
+            "max_translation_from_start_mm": 50.02588653564453,
+            "translation_path_mm": 50.04079055786133
+          },
+          "object": {
+            "net_deg": 5.118952647348614,
+            "max_excursion_deg": 5.118952647348614,
+            "path_deg": 35.9042309745626,
+            "peak_rate_deg_s": 98.66695909823422,
+            "max_translation_from_start_mm": 49.5177116394043,
+            "translation_path_mm": 53.28327941894531
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.1190300158603605,
+            "max_excursion_deg": 5.1190300158603605,
+            "path_deg": 35.917340321176056,
+            "peak_rate_deg_s": 98.67212529614409
+          }
+        },
+        {
+          "name": "side_ready_hold_2",
+          "rows_inclusive": [
+            1145,
+            1170
+          ],
+          "wrist": {
+            "net_deg": 0.0005509118170094124,
+            "max_excursion_deg": 0.0008861364575998597,
+            "path_deg": 0.005965899587777823,
+            "peak_rate_deg_s": 0.027233553133867057,
+            "max_translation_from_start_mm": 0.013987579382956028,
+            "translation_path_mm": 0.08130206167697906
+          },
+          "object": {
+            "net_deg": 2.3941967053952107,
+            "max_excursion_deg": 2.841256032401363,
+            "path_deg": 7.685973564232853,
+            "peak_rate_deg_s": 49.23524027948124,
+            "max_translation_from_start_mm": 3.0788733959198,
+            "translation_path_mm": 6.104394912719727
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.39388029417731,
+            "max_excursion_deg": 2.84084375814696,
+            "path_deg": 7.686382377372017,
+            "peak_rate_deg_s": 49.23331002475065
+          }
+        },
+        {
+          "name": "side_strike_2_24mm_beyond_head",
+          "rows_inclusive": [
+            1170,
+            1184
+          ],
+          "wrist": {
+            "net_deg": 0.001511906907870694,
+            "max_excursion_deg": 0.025689816091771133,
+            "path_deg": 0.05147797434444793,
+            "peak_rate_deg_s": 0.3320006118212066,
+            "max_translation_from_start_mm": 50.03180694580078,
+            "translation_path_mm": 50.0341796875
+          },
+          "object": {
+            "net_deg": 6.459300658545526,
+            "max_excursion_deg": 6.828284725488909,
+            "path_deg": 8.473049527340644,
+            "peak_rate_deg_s": 75.49834789836883,
+            "max_translation_from_start_mm": 50.50801467895508,
+            "translation_path_mm": 51.368370056152344
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.4578456064267336,
+            "max_excursion_deg": 6.8174255915689095,
+            "path_deg": 8.445862800325557,
+            "peak_rate_deg_s": 75.31769798096232
+          }
+        },
+        {
+          "name": "side_retract_2",
+          "rows_inclusive": [
+            1184,
+            1229
+          ],
+          "wrist": {
+            "net_deg": 0.004232012694920114,
+            "max_excursion_deg": 0.009696120043686304,
+            "path_deg": 0.055336107747010616,
+            "peak_rate_deg_s": 0.18264242192124985,
+            "max_translation_from_start_mm": 50.04448699951172,
+            "translation_path_mm": 50.070621490478516
+          },
+          "object": {
+            "net_deg": 4.477529271397153,
+            "max_excursion_deg": 8.568989671398036,
+            "path_deg": 51.935976394549186,
+            "peak_rate_deg_s": 155.48821458928032,
+            "max_translation_from_start_mm": 48.59523391723633,
+            "translation_path_mm": 55.994781494140625
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.478741869691622,
+            "max_excursion_deg": 8.570078711466234,
+            "path_deg": 51.928879818686866,
+            "peak_rate_deg_s": 155.4212117754756
+          }
+        },
+        {
+          "name": "withdraw_after_side_action",
+          "rows_inclusive": [
+            1229,
+            1349
+          ],
+          "wrist": {
+            "net_deg": 0.0008289556285792165,
+            "max_excursion_deg": 0.009609527166336125,
+            "path_deg": 0.12015517569674503,
+            "peak_rate_deg_s": 0.19581927654952255,
+            "max_translation_from_start_mm": 192.00318908691406,
+            "translation_path_mm": 192.10694885253906
+          },
+          "object": {
+            "net_deg": 2.055667354768799,
+            "max_excursion_deg": 10.095927325370045,
+            "path_deg": 132.63243264290975,
+            "peak_rate_deg_s": 178.86352890918076,
+            "max_translation_from_start_mm": 191.0958709716797,
+            "translation_path_mm": 211.56101989746094
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.0550015305683744,
+            "max_excursion_deg": 10.092403855903223,
+            "path_deg": 132.60017988915956,
+            "peak_rate_deg_s": 178.87691741915285
+          }
+        },
+        {
+          "name": "final_hold_no_release_command",
+          "rows_inclusive": [
+            1349,
+            1399
+          ],
+          "wrist": {
+            "net_deg": 0.003920514963444962,
+            "max_excursion_deg": 0.005793965294865247,
+            "path_deg": 0.05953032633416229,
+            "peak_rate_deg_s": 0.13834328203405052,
+            "max_translation_from_start_mm": 0.05630521848797798,
+            "translation_path_mm": 0.8034191727638245
+          },
+          "object": {
+            "net_deg": 7.0950407346852575,
+            "max_excursion_deg": 7.0950407346852575,
+            "path_deg": 78.07260963618857,
+            "peak_rate_deg_s": 185.7128520870057,
+            "max_translation_from_start_mm": 8.880864143371582,
+            "translation_path_mm": 31.936466217041016
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 7.093179171419256,
+            "max_excursion_deg": 7.093179171419256,
+            "path_deg": 78.07078232530282,
+            "peak_rate_deg_s": 185.71554945793528
+          }
+        }
+      ],
+      "reference_relative_roll": {
+        "at_roll_end_deg": -90.0,
+        "at_final_deg": -90.0
+      },
+      "actual_relative_roll": {
+        "at_roll_end_deg": -76.34389325496099,
+        "at_final_deg": -94.46668402273674
+      }
+    },
+    {
+      "name": "t01_corrected_sequence_strokes6",
+      "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_strokes6/reference.npz",
+      "series": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/measurements_composed/t01_corrected_sequence_strokes6__run0/series.npz",
+      "reference_full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.92320728908072,
+          "max_excursion_deg": 124.57362345848223,
+          "path_deg": 240.52213581118752,
+          "peak_rate_deg_s": 84.352502700001,
+          "max_translation_from_start_mm": 393.0141417640291,
+          "translation_path_mm": 1389.497864179556
+        },
+        "object": {
+          "net_deg": 3.882005928302194,
+          "max_excursion_deg": 117.84369987126605,
+          "path_deg": 323.02094017854506,
+          "peak_rate_deg_s": 84.35250270000077,
+          "max_translation_from_start_mm": 311.62632476882715,
+          "translation_path_mm": 1406.3239712230074
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470120321588,
+          "max_excursion_deg": 96.814702286505,
+          "path_deg": 131.9193835445255,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "actual_full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.91031217647358,
+          "max_excursion_deg": 124.57868153556385,
+          "path_deg": 245.10235684156592,
+          "peak_rate_deg_s": 84.35621143165652,
+          "max_translation_from_start_mm": 392.9570617675781,
+          "translation_path_mm": 1411.994873046875
+        },
+        "object": {
+          "net_deg": 17.13481071382171,
+          "max_excursion_deg": 123.0982773684869,
+          "path_deg": 2045.2615975629685,
+          "peak_rate_deg_s": 1367.557904302681,
+          "max_translation_from_start_mm": 314.703857421875,
+          "translation_path_mm": 1954.1351318359375
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 111.79637071943364,
+          "max_excursion_deg": 113.94586520464038,
+          "path_deg": 1961.4312184615037,
+          "peak_rate_deg_s": 1367.1645466172467
+        }
+      },
+      "reference_phases": [
+        {
+          "name": "recorded_approach",
+          "rows_inclusive": [
+            0,
+            14
+          ],
+          "wrist": {
+            "net_deg": 6.699989825701025,
+            "max_excursion_deg": 6.699989825701025,
+            "path_deg": 7.690007968457868,
+            "peak_rate_deg_s": 46.51178817263173,
+            "max_translation_from_start_mm": 17.42686526793958,
+            "translation_path_mm": 18.649054133463554
+          },
+          "object": {
+            "net_deg": 0.18260962524299063,
+            "max_excursion_deg": 0.18260962524299063,
+            "path_deg": 1.2143238350102465,
+            "peak_rate_deg_s": 6.982890246372795,
+            "max_translation_from_start_mm": 0.2836790913936239,
+            "translation_path_mm": 2.2085975330650425
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.53295592494533,
+            "max_excursion_deg": 6.53295592494533,
+            "path_deg": 7.512127842367613,
+            "peak_rate_deg_s": 43.985428188618314
+          }
+        },
+        {
+          "name": "recorded_contact",
+          "rows_inclusive": [
+            14,
+            66
+          ],
+          "wrist": {
+            "net_deg": 6.315401436881243,
+            "max_excursion_deg": 7.085922963503417,
+            "path_deg": 19.179511253003028,
+            "peak_rate_deg_s": 50.96759554542968,
+            "max_translation_from_start_mm": 34.33650797489783,
+            "translation_path_mm": 49.85463306842337
+          },
+          "object": {
+            "net_deg": 6.4622824987628285,
+            "max_excursion_deg": 6.4622824987628285,
+            "path_deg": 16.008322743897985,
+            "peak_rate_deg_s": 71.44915004696468,
+            "max_translation_from_start_mm": 13.907173658506519,
+            "translation_path_mm": 28.88388107312877
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 7.0176149293444565,
+            "max_excursion_deg": 8.872954467865357,
+            "path_deg": 29.68769991874511,
+            "peak_rate_deg_s": 89.66315100488264
+          }
+        },
+        {
+          "name": "recorded_lift",
+          "rows_inclusive": [
+            66,
+            72
+          ],
+          "wrist": {
+            "net_deg": 0.575720657564434,
+            "max_excursion_deg": 0.6947378130796215,
+            "path_deg": 1.9073893153889852,
+            "peak_rate_deg_s": 23.059894460065436,
+            "max_translation_from_start_mm": 5.657879746127628,
+            "translation_path_mm": 6.45059498824665
+          },
+          "object": {
+            "net_deg": 3.913138913125221,
+            "max_excursion_deg": 3.913138913125221,
+            "path_deg": 4.053064157901542,
+            "peak_rate_deg_s": 49.71241669713744,
+            "max_translation_from_start_mm": 9.64298425098154,
+            "translation_path_mm": 9.697201132623432
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.413484454714579,
+            "max_excursion_deg": 4.413484454714579,
+            "path_deg": 4.7190978099703,
+            "peak_rate_deg_s": 67.5626492999517
+          }
+        },
+        {
+          "name": "authored_initial_carry",
+          "rows_inclusive": [
+            72,
+            203
+          ],
+          "wrist": {
+            "net_deg": 121.73032601911164,
+            "max_excursion_deg": 121.73032601911164,
+            "path_deg": 121.73032601966099,
+            "peak_rate_deg_s": 69.607757962558,
+            "max_translation_from_start_mm": 192.7868676138965,
+            "translation_path_mm": 208.30199496220106
+          },
+          "object": {
+            "net_deg": 121.73032452993559,
+            "max_excursion_deg": 121.73032452993559,
+            "path_deg": 121.73032453115255,
+            "peak_rate_deg_s": 69.60791990916827,
+            "max_translation_from_start_mm": 313.1682256222568,
+            "translation_path_mm": 336.21618502491134
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 3.984569921793923e-06,
+            "max_excursion_deg": 7.283525109160751e-06,
+            "path_deg": 0.00045097517175892994,
+            "peak_rate_deg_s": 0.0003829857004722752
+          }
+        },
+        {
+          "name": "coupled_carry_heading_change_plus90_world_z_about_working_face",
+          "rows_inclusive": [
+            203,
+            303
+          ],
+          "wrist": {
+            "net_deg": 89.99999959841452,
+            "max_excursion_deg": 89.99999959841452,
+            "path_deg": 89.99999959891281,
+            "peak_rate_deg_s": 84.352502700001,
+            "max_translation_from_start_mm": 271.961290476515,
+            "translation_path_mm": 302.0660663800619
+          },
+          "object": {
+            "net_deg": 89.99999807851518,
+            "max_excursion_deg": 89.99999807851518,
+            "path_deg": 89.99999807898446,
+            "peak_rate_deg_s": 84.35250270000077,
+            "max_translation_from_start_mm": 202.70859284862826,
+            "translation_path_mm": 225.1474297374543
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.8224336766579173e-06,
+            "max_excursion_deg": 1.8224337057764341e-06,
+            "path_deg": 1.822435718071715e-06,
+            "peak_rate_deg_s": 9.112168310617896e-05
+          }
+        },
+        {
+          "name": "top_approach_strikes_and_withdraw_with_original_face_path_preserved",
+          "rows_inclusive": [
+            303,
+            541
+          ],
+          "wrist": {
+            "net_deg": 0.012510554812200779,
+            "max_excursion_deg": 0.013703358100300893,
+            "path_deg": 0.014901655763872947,
+            "peak_rate_deg_s": 0.6851679050150447,
+            "max_translation_from_start_mm": 119.32839643695144,
+            "translation_path_mm": 349.9006643732424
+          },
+          "object": {
+            "net_deg": 0.012510554812188239,
+            "max_excursion_deg": 0.013703358100301136,
+            "path_deg": 0.014901655763993537,
+            "peak_rate_deg_s": 0.6851679050147825,
+            "max_translation_from_start_mm": 119.31040823839676,
+            "translation_path_mm": 349.89581495050516
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.4749073465978106e-14,
+            "max_excursion_deg": 5.470010834485468e-14,
+            "path_deg": 6.09640358168395e-13,
+            "peak_rate_deg_s": 2.237299135484021e-12
+          }
+        },
+        {
+          "name": "pre_roll_hold",
+          "rows_inclusive": [
+            541,
+            591
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 2.3090928003283656e-06,
+            "max_excursion_deg": 2.3090928003283656e-06,
+            "path_deg": 2.3090928003283656e-06,
+            "peak_rate_deg_s": 0.00011545464001641828,
+            "max_translation_from_start_mm": 4.95160926414131e-06,
+            "translation_path_mm": 4.95160926414131e-06
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.309092809089911e-06,
+            "max_excursion_deg": 2.309092809089911e-06,
+            "path_deg": 2.309092809089911e-06,
+            "peak_rate_deg_s": 0.00011545464045449555
+          }
+        },
+        {
+          "name": "fixed_wrist_minus90_about_handle_centerline",
+          "rows_inclusive": [
+            591,
+            891
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 90.00000156437179,
+            "max_excursion_deg": 90.00000156437179,
+            "path_deg": 90.00000156580295,
+            "peak_rate_deg_s": 67.29722757952125,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 90.00000156437179,
+            "max_excursion_deg": 90.00000156437179,
+            "path_deg": 90.00000156580296,
+            "peak_rate_deg_s": 67.29722757952109
+          }
+        },
+        {
+          "name": "post_roll_hold",
+          "rows_inclusive": [
+            891,
+            941
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "carry_to_side_ready_face_26mm_before_head",
+          "rows_inclusive": [
+            941,
+            1061
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 62.274849545128376,
+            "translation_path_mm": 62.274849545128376
+          },
+          "object": {
+            "net_deg": 1.3009385804429066e-06,
+            "max_excursion_deg": 1.3009385804429066e-06,
+            "path_deg": 1.3009385804429066e-06,
+            "peak_rate_deg_s": 6.504692902214533e-05,
+            "max_translation_from_start_mm": 62.27485005689398,
+            "translation_path_mm": 62.27485009092125
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.3009385914031333e-06,
+            "max_excursion_deg": 1.3009385914031333e-06,
+            "path_deg": 1.3009385914031333e-06,
+            "peak_rate_deg_s": 6.504692957015666e-05
+          }
+        },
+        {
+          "name": "side_ready_hold_1",
+          "rows_inclusive": [
+            1061,
+            1086
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_strike_1_24mm_beyond_head",
+          "rows_inclusive": [
+            1086,
+            1100
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.000000858263896
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_retract_1",
+          "rows_inclusive": [
+            1100,
+            1145
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_ready_hold_2",
+          "rows_inclusive": [
+            1145,
+            1170
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_strike_2_24mm_beyond_head",
+          "rows_inclusive": [
+            1170,
+            1184
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.000000858263896
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "side_retract_2",
+          "rows_inclusive": [
+            1184,
+            1229
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826389,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 50.00000085826388,
+            "translation_path_mm": 50.00000085826388
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "withdraw_after_side_action",
+          "rows_inclusive": [
+            1229,
+            1349
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 192.00000329573334,
+            "translation_path_mm": 192.00000329573334
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 192.0000032957332,
+            "translation_path_mm": 192.0000032957332
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        },
+        {
+          "name": "final_hold_no_release_command",
+          "rows_inclusive": [
+            1349,
+            1399
+          ],
+          "wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0,
+            "max_translation_from_start_mm": 0.0,
+            "translation_path_mm": 0.0
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 0.0,
+            "max_excursion_deg": 0.0,
+            "path_deg": 0.0,
+            "peak_rate_deg_s": 0.0
+          }
+        }
+      ],
+      "actual_phases": [
+        {
+          "name": "recorded_approach",
+          "rows_inclusive": [
+            0,
+            14
+          ],
+          "wrist": {
+            "net_deg": 6.835104579352772,
+            "max_excursion_deg": 6.835104579352772,
+            "path_deg": 8.4387857408823,
+            "peak_rate_deg_s": 53.50570811491363,
+            "max_translation_from_start_mm": 18.13652801513672,
+            "translation_path_mm": 20.455774307250977
+          },
+          "object": {
+            "net_deg": 0.2780069598656525,
+            "max_excursion_deg": 0.4246118857337455,
+            "path_deg": 0.5811670386011226,
+            "peak_rate_deg_s": 21.230594286687275,
+            "max_translation_from_start_mm": 0.1354338824748993,
+            "translation_path_mm": 0.1829453408718109
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.576788245776778,
+            "max_excursion_deg": 6.576788245776778,
+            "path_deg": 8.192657862281822,
+            "peak_rate_deg_s": 53.51040581122688
+          }
+        },
+        {
+          "name": "recorded_contact",
+          "rows_inclusive": [
+            14,
+            66
+          ],
+          "wrist": {
+            "net_deg": 6.390529264838938,
+            "max_excursion_deg": 7.220863351261485,
+            "path_deg": 20.787979385271477,
+            "peak_rate_deg_s": 57.56076914458453,
+            "max_translation_from_start_mm": 34.01408767700195,
+            "translation_path_mm": 52.04599380493164
+          },
+          "object": {
+            "net_deg": 9.79647352489908,
+            "max_excursion_deg": 9.79647352489908,
+            "path_deg": 15.146079912611397,
+            "peak_rate_deg_s": 73.17752228133821,
+            "max_translation_from_start_mm": 17.685733795166016,
+            "translation_path_mm": 29.591873168945312
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.8810108582821154,
+            "max_excursion_deg": 5.8810108582821154,
+            "path_deg": 29.573536918611172,
+            "peak_rate_deg_s": 80.22310451863424
+          }
+        },
+        {
+          "name": "recorded_lift",
+          "rows_inclusive": [
+            66,
+            72
+          ],
+          "wrist": {
+            "net_deg": 0.5111156371559813,
+            "max_excursion_deg": 0.6306385676858012,
+            "path_deg": 2.348384558852212,
+            "peak_rate_deg_s": 26.328552475547838,
+            "max_translation_from_start_mm": 5.5710930824279785,
+            "translation_path_mm": 6.758676052093506
+          },
+          "object": {
+            "net_deg": 2.6849299321502973,
+            "max_excursion_deg": 2.783092309736508,
+            "path_deg": 6.189023955506834,
+            "peak_rate_deg_s": 90.85992502514593,
+            "max_translation_from_start_mm": 5.554779052734375,
+            "translation_path_mm": 6.6017961502075195
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.945103902866182,
+            "max_excursion_deg": 2.945103902866182,
+            "path_deg": 5.637805661856887,
+            "peak_rate_deg_s": 84.43835090918674
+          }
+        },
+        {
+          "name": "authored_initial_carry",
+          "rows_inclusive": [
+            72,
+            203
+          ],
+          "wrist": {
+            "net_deg": 121.7147798292259,
+            "max_excursion_deg": 121.7147798292259,
+            "path_deg": 121.75899457216794,
+            "peak_rate_deg_s": 69.6130403345792,
+            "max_translation_from_start_mm": 193.0704803466797,
+            "translation_path_mm": 208.59271240234375
+          },
+          "object": {
+            "net_deg": 120.0285092981875,
+            "max_excursion_deg": 120.09623744270743,
+            "path_deg": 153.39632736510075,
+            "peak_rate_deg_s": 118.56362335382435,
+            "max_translation_from_start_mm": 317.8257141113281,
+            "translation_path_mm": 347.43914794921875
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 7.359277076133601,
+            "max_excursion_deg": 8.734307312603516,
+            "path_deg": 81.94339303961735,
+            "peak_rate_deg_s": 102.26418301903048
+          }
+        },
+        {
+          "name": "coupled_carry_heading_change_plus90_world_z_about_working_face",
+          "rows_inclusive": [
+            203,
+            303
+          ],
+          "wrist": {
+            "net_deg": 90.00123394927725,
+            "max_excursion_deg": 90.00407542347037,
+            "path_deg": 90.020119154272,
+            "peak_rate_deg_s": 84.35621143165652,
+            "max_translation_from_start_mm": 271.89874267578125,
+            "translation_path_mm": 302.6245422363281
+          },
+          "object": {
+            "net_deg": 90.9359389323476,
+            "max_excursion_deg": 93.93162499777523,
+            "path_deg": 180.07843356656113,
+            "peak_rate_deg_s": 185.00349185707395,
+            "max_translation_from_start_mm": 214.4929962158203,
+            "translation_path_mm": 248.36570739746094
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.618957308241694,
+            "max_excursion_deg": 12.063359307654785,
+            "path_deg": 146.49011959393042,
+            "peak_rate_deg_s": 161.50136071297428
+          }
+        },
+        {
+          "name": "top_approach_strikes_and_withdraw_with_original_face_path_preserved",
+          "rows_inclusive": [
+            303,
+            541
+          ],
+          "wrist": {
+            "net_deg": 0.012076055586698818,
+            "max_excursion_deg": 0.0196001077045162,
+            "path_deg": 0.42387907022606286,
+            "peak_rate_deg_s": 1.0044803305718604,
+            "max_translation_from_start_mm": 119.5530014038086,
+            "translation_path_mm": 355.0708312988281
+          },
+          "object": {
+            "net_deg": 6.164815411297076,
+            "max_excursion_deg": 9.09510346407931,
+            "path_deg": 290.909052116981,
+            "peak_rate_deg_s": 236.39151914770932,
+            "max_translation_from_start_mm": 119.37052917480469,
+            "translation_path_mm": 393.2915954589844
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.174709244966636,
+            "max_excursion_deg": 9.099920425233254,
+            "path_deg": 290.8957685144627,
+            "peak_rate_deg_s": 236.3665170865856
+          }
+        },
+        {
+          "name": "pre_roll_hold",
+          "rows_inclusive": [
+            541,
+            591
+          ],
+          "wrist": {
+            "net_deg": 0.0008100948842374033,
+            "max_excursion_deg": 0.002430402151309288,
+            "path_deg": 0.033774867766873565,
+            "peak_rate_deg_s": 0.12461637512018738,
+            "max_translation_from_start_mm": 0.02941788360476494,
+            "translation_path_mm": 0.4423511326313019
+          },
+          "object": {
+            "net_deg": 1.1768381652288102,
+            "max_excursion_deg": 3.63228260158424,
+            "path_deg": 43.393553634018076,
+            "peak_rate_deg_s": 93.92308154722177,
+            "max_translation_from_start_mm": 1.787251353263855,
+            "translation_path_mm": 16.528629302978516
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 1.1773919982013474,
+            "max_excursion_deg": 3.632413696753301,
+            "path_deg": 43.392093889055495,
+            "peak_rate_deg_s": 93.94866453228175
+          }
+        },
+        {
+          "name": "fixed_wrist_minus90_about_handle_centerline",
+          "rows_inclusive": [
+            591,
+            891
+          ],
+          "wrist": {
+            "net_deg": 0.002943459282282248,
+            "max_excursion_deg": 0.01932078499466913,
+            "path_deg": 0.8522559137694516,
+            "peak_rate_deg_s": 1.144052742419268,
+            "max_translation_from_start_mm": 0.2732895314693451,
+            "translation_path_mm": 10.29515552520752
+          },
+          "object": {
+            "net_deg": 82.97510372791378,
+            "max_excursion_deg": 96.86873270268849,
+            "path_deg": 962.5787409624459,
+            "peak_rate_deg_s": 1367.557904302681,
+            "max_translation_from_start_mm": 35.94107437133789,
+            "translation_path_mm": 373.1117248535156
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 82.97363841405667,
+            "max_excursion_deg": 96.86577992175961,
+            "path_deg": 962.4056438083028,
+            "peak_rate_deg_s": 1367.1645466172467
+          }
+        },
+        {
+          "name": "post_roll_hold",
+          "rows_inclusive": [
+            891,
+            941
+          ],
+          "wrist": {
+            "net_deg": 0.0019999572111368265,
+            "max_excursion_deg": 0.0034759165656734602,
+            "path_deg": 0.026725038745340744,
+            "peak_rate_deg_s": 0.13478465687608046,
+            "max_translation_from_start_mm": 0.033665746450424194,
+            "translation_path_mm": 0.3071233630180359
+          },
+          "object": {
+            "net_deg": 5.372639454769535,
+            "max_excursion_deg": 5.769811196810468,
+            "path_deg": 34.49724167383879,
+            "peak_rate_deg_s": 140.7371182288377,
+            "max_translation_from_start_mm": 3.5139217376708984,
+            "translation_path_mm": 12.71647834777832
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.370803303058024,
+            "max_excursion_deg": 5.768170738905413,
+            "path_deg": 34.49182875259364,
+            "peak_rate_deg_s": 140.73164920926507
+          }
+        },
+        {
+          "name": "carry_to_side_ready_face_26mm_before_head",
+          "rows_inclusive": [
+            941,
+            1061
+          ],
+          "wrist": {
+            "net_deg": 5.8664207250223025e-05,
+            "max_excursion_deg": 0.0034594052075910685,
+            "path_deg": 0.01928770449837504,
+            "peak_rate_deg_s": 0.027470727372743878,
+            "max_translation_from_start_mm": 62.2762565612793,
+            "translation_path_mm": 62.283077239990234
+          },
+          "object": {
+            "net_deg": 4.8714303597464035,
+            "max_excursion_deg": 4.8714303597464035,
+            "path_deg": 19.189183775694783,
+            "peak_rate_deg_s": 29.418767073485252,
+            "max_translation_from_start_mm": 64.28790283203125,
+            "translation_path_mm": 67.90972900390625
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 4.871385843142669,
+            "max_excursion_deg": 4.871385843142669,
+            "path_deg": 19.190852628862594,
+            "peak_rate_deg_s": 29.41584696790599
+          }
+        },
+        {
+          "name": "side_ready_hold_1",
+          "rows_inclusive": [
+            1061,
+            1086
+          ],
+          "wrist": {
+            "net_deg": 0.00020025251294993035,
+            "max_excursion_deg": 0.000786183483011901,
+            "path_deg": 0.005671998711361181,
+            "peak_rate_deg_s": 0.03464623824593156,
+            "max_translation_from_start_mm": 0.006962925661355257,
+            "translation_path_mm": 0.07237797975540161
+          },
+          "object": {
+            "net_deg": 2.9251199731834765,
+            "max_excursion_deg": 3.250488645466109,
+            "path_deg": 7.266590160556196,
+            "peak_rate_deg_s": 29.816863327723443,
+            "max_translation_from_start_mm": 3.6935689449310303,
+            "translation_path_mm": 6.14223051071167
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.9250112100945436,
+            "max_excursion_deg": 3.2504059932294433,
+            "path_deg": 7.265873419314908,
+            "peak_rate_deg_s": 29.813330559296286
+          }
+        },
+        {
+          "name": "side_strike_1_24mm_beyond_head",
+          "rows_inclusive": [
+            1086,
+            1100
+          ],
+          "wrist": {
+            "net_deg": 0.0018800413343108356,
+            "max_excursion_deg": 0.025537293482762617,
+            "path_deg": 0.050436154994799115,
+            "peak_rate_deg_s": 0.3009968092325,
+            "max_translation_from_start_mm": 50.03384780883789,
+            "translation_path_mm": 50.035118103027344
+          },
+          "object": {
+            "net_deg": 8.138313325167449,
+            "max_excursion_deg": 8.638100874585799,
+            "path_deg": 10.337930729272633,
+            "peak_rate_deg_s": 68.67117531637454,
+            "max_translation_from_start_mm": 49.90342712402344,
+            "translation_path_mm": 50.91256332397461
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 8.136458705609678,
+            "max_excursion_deg": 8.626535824475805,
+            "path_deg": 10.32012121155658,
+            "peak_rate_deg_s": 68.41987186221158
+          }
+        },
+        {
+          "name": "side_retract_1",
+          "rows_inclusive": [
+            1100,
+            1145
+          ],
+          "wrist": {
+            "net_deg": 0.0015186308993230192,
+            "max_excursion_deg": 0.00963804461180142,
+            "path_deg": 0.03366702771545213,
+            "peak_rate_deg_s": 0.15845481673572676,
+            "max_translation_from_start_mm": 50.03492736816406,
+            "translation_path_mm": 50.047691345214844
+          },
+          "object": {
+            "net_deg": 6.303321763914082,
+            "max_excursion_deg": 8.345359736665097,
+            "path_deg": 33.75971306478199,
+            "peak_rate_deg_s": 180.50814660223932,
+            "max_translation_from_start_mm": 50.213279724121094,
+            "translation_path_mm": 56.99836730957031
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 6.301923273501955,
+            "max_excursion_deg": 8.342493247945788,
+            "path_deg": 33.75901105634692,
+            "peak_rate_deg_s": 180.52981147971224
+          }
+        },
+        {
+          "name": "side_ready_hold_2",
+          "rows_inclusive": [
+            1145,
+            1170
+          ],
+          "wrist": {
+            "net_deg": 0.0006253752079439216,
+            "max_excursion_deg": 0.0006253752079439216,
+            "path_deg": 0.003743151036537514,
+            "peak_rate_deg_s": 0.015555762629978955,
+            "max_translation_from_start_mm": 0.01015774067491293,
+            "translation_path_mm": 0.05125924572348595
+          },
+          "object": {
+            "net_deg": 2.0889927870087193,
+            "max_excursion_deg": 2.393930380516155,
+            "path_deg": 4.584888614892013,
+            "peak_rate_deg_s": 24.587000498391962,
+            "max_translation_from_start_mm": 2.260819435119629,
+            "translation_path_mm": 4.403666019439697
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 2.088550065175085,
+            "max_excursion_deg": 2.3936513539645916,
+            "path_deg": 4.584302815351761,
+            "peak_rate_deg_s": 24.572744811732203
+          }
+        },
+        {
+          "name": "side_strike_2_24mm_beyond_head",
+          "rows_inclusive": [
+            1170,
+            1184
+          ],
+          "wrist": {
+            "net_deg": 0.0011218812341235907,
+            "max_excursion_deg": 0.02623952094698404,
+            "path_deg": 0.053936589260836595,
+            "peak_rate_deg_s": 0.3208643981993815,
+            "max_translation_from_start_mm": 50.02336120605469,
+            "translation_path_mm": 50.026580810546875
+          },
+          "object": {
+            "net_deg": 8.061237472109356,
+            "max_excursion_deg": 10.20857020798181,
+            "path_deg": 13.385759885031113,
+            "peak_rate_deg_s": 101.36349579082675,
+            "max_translation_from_start_mm": 49.559940338134766,
+            "translation_path_mm": 50.226234436035156
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 8.06126808268241,
+            "max_excursion_deg": 10.191193202119196,
+            "path_deg": 13.359076734089554,
+            "peak_rate_deg_s": 101.11890678171773
+          }
+        },
+        {
+          "name": "side_retract_2",
+          "rows_inclusive": [
+            1184,
+            1229
+          ],
+          "wrist": {
+            "net_deg": 0.0013352944567593277,
+            "max_excursion_deg": 0.007490009063936564,
+            "path_deg": 0.034881483516218885,
+            "peak_rate_deg_s": 0.1628962692314108,
+            "max_translation_from_start_mm": 50.022220611572266,
+            "translation_path_mm": 50.04130172729492
+          },
+          "object": {
+            "net_deg": 5.882059718599194,
+            "max_excursion_deg": 10.488060017610543,
+            "path_deg": 38.19552003237756,
+            "peak_rate_deg_s": 231.56941648187876,
+            "max_translation_from_start_mm": 49.490135192871094,
+            "translation_path_mm": 53.875003814697266
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 5.882798033033063,
+            "max_excursion_deg": 10.488736270388037,
+            "path_deg": 38.19370513497099,
+            "peak_rate_deg_s": 231.68019520789392
+          }
+        },
+        {
+          "name": "withdraw_after_side_action",
+          "rows_inclusive": [
+            1229,
+            1349
+          ],
+          "wrist": {
+            "net_deg": 0.0011344944672272929,
+            "max_excursion_deg": 0.011885770250221481,
+            "path_deg": 0.14831219945530089,
+            "peak_rate_deg_s": 0.2530427477519791,
+            "max_translation_from_start_mm": 192.00424194335938,
+            "translation_path_mm": 192.0645294189453
+          },
+          "object": {
+            "net_deg": 8.826298679435737,
+            "max_excursion_deg": 9.710837429554175,
+            "path_deg": 160.01445496829476,
+            "peak_rate_deg_s": 204.67487667270655,
+            "max_translation_from_start_mm": 190.3845672607422,
+            "translation_path_mm": 204.9256591796875
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 8.826554069315097,
+            "max_excursion_deg": 9.718816239487055,
+            "path_deg": 159.9837750910067,
+            "peak_rate_deg_s": 204.7179583094314
+          }
+        },
+        {
+          "name": "final_hold_no_release_command",
+          "rows_inclusive": [
+            1349,
+            1399
+          ],
+          "wrist": {
+            "net_deg": 0.0006617468549840722,
+            "max_excursion_deg": 0.003700836128558697,
+            "path_deg": 0.061522230423374735,
+            "peak_rate_deg_s": 0.1565118142221991,
+            "max_translation_from_start_mm": 0.04996122419834137,
+            "translation_path_mm": 0.7798399925231934
+          },
+          "object": {
+            "net_deg": 8.778130235249664,
+            "max_excursion_deg": 10.345859794751266,
+            "path_deg": 71.75793610640234,
+            "peak_rate_deg_s": 183.71403401416012,
+            "max_translation_from_start_mm": 9.204646110534668,
+            "translation_path_mm": 30.911922454833984
+          },
+          "object_relative_to_wrist": {
+            "net_deg": 8.778720540892127,
+            "max_excursion_deg": 10.346744365061648,
+            "path_deg": 71.75165232929159,
+            "peak_rate_deg_s": 183.7160387010221
+          }
+        }
+      ],
+      "reference_relative_roll": {
+        "at_roll_end_deg": -90.00000156437176,
+        "at_final_deg": -90.0000004311492
+      },
+      "actual_relative_roll": {
+        "at_roll_end_deg": -82.95505073667975,
+        "at_final_deg": -91.70772476457256
+      }
+    }
+  ],
+  "reference_inventory": [
+    {
+      "sha256": "37039f9d2fc0471bb83bc91639013f4673f84b2efe087dabe27a9cbaeb63b3c0",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_hold_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_hold_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_hold_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "hold",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 117.85615071377018,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 143.02093790840095,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.918212890625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.073017298120527,
+          "max_excursion_deg": 10.073021082941692,
+          "path_deg": 41.91939884716691,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0
+        },
+        "signed_relative_twist_end_deg": 0.0,
+        "handle_direction_max_deviation_deg": 1.2074182697257333e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "bf8b9576fc5a3e46224c33ffefe68ed2ab076ef6fa460eb9e594d69e9a5e86c9",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_hold_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_12s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_hold_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_hold_12s/reference.npz"
+        }
+      ],
+      "rows": 1142,
+      "family": "hold",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1141
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 117.85615071377018,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 143.02093790840095,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.9180908203125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.073017298120527,
+          "max_excursion_deg": 10.073021082941692,
+          "path_deg": 41.9193988471669,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1091
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0
+        },
+        "signed_relative_twist_end_deg": 0.0,
+        "handle_direction_max_deviation_deg": 1.2074182697257333e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "c983ef9bad8c14956157e55d25e812048c737c6ca374ea5b988b9114367e1e34",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_hold_18s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_18s/reference.npz"
+        }
+      ],
+      "rows": 1442,
+      "family": "hold",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1441
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663942,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 117.85615071377018,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 143.02093790840095,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.9180908203125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.073017298120527,
+          "max_excursion_deg": 10.073021082941692,
+          "path_deg": 41.9193988471669,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1391
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0
+        },
+        "signed_relative_twist_end_deg": 0.0,
+        "handle_direction_max_deviation_deg": 1.2074182697257333e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "d2c016e4e2dd029a3221f929cf1a2a1fa24135cbad9aa7cebf904703b6ebcbac",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_pivot000_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot000_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.0130615234375
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91939884737076,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.09488677978516
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020384,
+          "peak_rate_deg_s": 67.2972695723219
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "b7f36d1b5b47aa3fe046ccb6c8b2db5a1a93dbad8fc9df319c2edcacc34ed4be",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_12s/reference.npz"
+        }
+      ],
+      "rows": 1142,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1141
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379093546,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.0139770507812
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91939884812055,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1091
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000095362,
+          "peak_rate_deg_s": 33.648668103996314,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.09587097167969
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000095365,
+          "peak_rate_deg_s": 33.64866810399629
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "8d6582b1475d891da8b8a9376c63efa2b5be8d3830ffdeecfc404f03eaaddb12",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_18s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_18s/reference.npz"
+        }
+      ],
+      "rows": 1442,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1441
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663942,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379111849,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.01416015625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.9193988499507,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1391
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000278392,
+          "peak_rate_deg_s": 22.439148085562525,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.0960464477539
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000278382,
+          "peak_rate_deg_s": 22.439148085563055
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "390cde52cf76737fe3001ea41e997c8edd0666d9e6b881d75f30f01ba043279f",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/confirmation_manifest.json",
+          "name": "t01_assisted_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_pivot000_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot000_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/confirmation_manifest.json",
+          "name": "t01_assisted_wrist_pivot000_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot000_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.5221306424064,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 1005.0425415039062
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.0130615234375
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91960302528057,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999420921743,
+          "path_deg": 179.99999652576693,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 61.2772102355957,
+          "translation_path_mm": 371.8902282714844
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.09488677978516
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00020417811365,
+          "peak_rate_deg_s": 78.39636929624069
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "320beaf250eb9241923a386b5f63115c6d1207ce3101ccd565be6e042dfdccdb",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_12s/reference.npz"
+        }
+      ],
+      "rows": 1142,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1141
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.52213064293414,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 1005.0475463867188
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379093546,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.0139770507812
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.919862839728,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1091
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999420921743,
+          "path_deg": 179.99999652629464,
+          "peak_rate_deg_s": 39.251983363397095,
+          "max_translation_from_start_mm": 61.2772102355957,
+          "translation_path_mm": 371.895263671875
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000095362,
+          "peak_rate_deg_s": 33.648668103996314,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.09587097167969
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.0004639925611,
+          "peak_rate_deg_s": 39.25198336339695
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "0f89d4782a65232efa7bed74dd3d0ce80ba11ef001065df3ee0b79f2e7bcd076",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_18s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_18s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/confirmation_manifest.json",
+          "name": "t01_assisted_wrist_18s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_18s/reference.npz"
+        }
+      ],
+      "rows": 1442,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1441
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.52213064454133,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 1005.0485229492188
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379111849,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 813.01416015625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.920079022624,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1391
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999420921743,
+          "path_deg": 179.99999652790194,
+          "peak_rate_deg_s": 26.17461808424042,
+          "max_translation_from_start_mm": 61.2772102355957,
+          "translation_path_mm": 371.8962097167969
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000278392,
+          "peak_rate_deg_s": 22.439148085562525,
+          "max_translation_from_start_mm": 77.51382446289062,
+          "translation_path_mm": 86.0960464477539
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00068017545712,
+          "peak_rate_deg_s": 26.174618084240876
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "736899464de654e14aac3c66f821ad241d10a20ef25d0d781084ff2987331eb7",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_pivot050_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot050_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 828.34814453125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91939884737076,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 91.32048034667969,
+          "translation_path_mm": 101.43000030517578
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020384,
+          "peak_rate_deg_s": 67.2972695723219
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "71718c494aba53439f56d4cc412f535e7ccc6e68a935e8eef5c9c8e373a98922",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_fixed_wrist_pivot100_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot100_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 354.4281311035156,
+          "translation_path_mm": 901.4221801757812
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91939884737076,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 157.1112060546875,
+          "translation_path_mm": 174.50401306152344
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020384,
+          "peak_rate_deg_s": 67.2972695723219
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "744b3f789321ee4b6716f8b27d11e506cd0168b6e8a464be06801346b3f8ba8f",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_pivot050_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot050_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/confirmation_manifest.json",
+          "name": "t01_assisted_wrist_pivot050_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot050_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.5221306424064,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 819.097412109375
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 828.34814453125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91960302528057,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999420921743,
+          "path_deg": 179.99999652576693,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 30.63860511779785,
+          "translation_path_mm": 185.9451141357422
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 91.32048034667969,
+          "translation_path_mm": 101.43000030517578
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00020417811365,
+          "peak_rate_deg_s": 78.39636929624069
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "f4ba2c1217458a580a93fa076c6624a418a586924832f3511865b63a8b1aa99b",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json",
+          "name": "t01_assisted_wrist_pivot100_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot100_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.5221306424064,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 89.97455271923651,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209379086048,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 354.4281311035156,
+          "translation_path_mm": 901.4221801757812
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 87.8957312761329,
+          "max_excursion_deg": 87.8957312761329,
+          "path_deg": 131.91960302528057,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999420921743,
+          "path_deg": 179.99999652576693,
+          "peak_rate_deg_s": 78.3963692962405,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00000000020383,
+          "peak_rate_deg_s": 67.29726957232194,
+          "max_translation_from_start_mm": 157.1112060546875,
+          "translation_path_mm": 174.50401306152344
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000000000674,
+          "max_excursion_deg": 90.00000000000674,
+          "path_deg": 90.00020417811365,
+          "peak_rate_deg_s": 78.39636929624069
+        },
+        "signed_relative_twist_end_deg": 90.00000000000674,
+        "handle_direction_max_deviation_deg": 90.00000000000674
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_fixed_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/confirmation_manifest.json",
+          "name": "t01_handle_fixed_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 86.12480405039395,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209375115397,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.918212890625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470080362973,
+          "max_excursion_deg": 96.81470080362973,
+          "path_deg": 131.91939845030572,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 89.99999960190296,
+          "max_excursion_deg": 89.99999960190296,
+          "path_deg": 89.99999960313875,
+          "peak_rate_deg_s": 67.29733509211484,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 89.99999960190297,
+          "max_excursion_deg": 89.99999960190297,
+          "path_deg": 89.9999996031388,
+          "peak_rate_deg_s": 67.29733509211482
+        },
+        "signed_relative_twist_end_deg": -89.99999960190293,
+        "handle_direction_max_deviation_deg": 4.517745487845102e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "d784adaeb66b0febf9e61c168d83eeb7c75f6fd9ebad5e16cabfcb3028b5eb79",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_fixed_wrist_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_12s/reference.npz"
+        }
+      ],
+      "rows": 1142,
+      "family": "fixed_wrist",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1141
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 150.52213411663945,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 211.71624755859375,
+          "translation_path_mm": 633.1522827148438
+        },
+        "object": {
+          "net_deg": 86.12480405039395,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.02093751627547,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.9180908203125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470080362973,
+          "max_excursion_deg": 96.81470080362973,
+          "path_deg": 131.91939845504143,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1091
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 89.99999960190296,
+          "max_excursion_deg": 89.99999960190296,
+          "path_deg": 89.9999996078745,
+          "peak_rate_deg_s": 33.64878731140191,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 89.99999960190297,
+          "max_excursion_deg": 89.99999960190297,
+          "path_deg": 89.99999960787453,
+          "peak_rate_deg_s": 33.648787311402074
+        },
+        "signed_relative_twist_end_deg": -89.99999960190293,
+        "handle_direction_max_deviation_deg": 5.399738656763834e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "bdf73a068d858bea368b7bd9fd5f4dd58f3d67cff89ee734032f308586e1e74b",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_assisted_wrist_06s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_06s/reference.npz"
+        }
+      ],
+      "rows": 842,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          841
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.5221327350028,
+          "peak_rate_deg_s": 78.39635208789338,
+          "max_translation_from_start_mm": 264.589111328125,
+          "translation_path_mm": 1099.724365234375
+        },
+        "object": {
+          "net_deg": 86.12480405039395,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.0209375115397,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.918212890625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470080362973,
+          "max_excursion_deg": 96.81470080362973,
+          "path_deg": 131.91973061950708,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          791
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999769724994,
+          "path_deg": 179.99999861836335,
+          "peak_rate_deg_s": 78.39635208789338,
+          "max_translation_from_start_mm": 76.87815856933594,
+          "translation_path_mm": 466.5721130371094
+        },
+        "object": {
+          "net_deg": 89.99999960190296,
+          "max_excursion_deg": 89.99999960190296,
+          "path_deg": 89.99999960313875,
+          "peak_rate_deg_s": 67.29733509211484,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 89.99999960190297,
+          "max_excursion_deg": 89.99999960190297,
+          "path_deg": 90.00033177234016,
+          "peak_rate_deg_s": 78.39635208789369
+        },
+        "signed_relative_twist_end_deg": -89.99999960190293,
+        "handle_direction_max_deviation_deg": 4.517745487845102e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_assisted_wrist_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz"
+        },
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/confirmation_manifest.json",
+          "name": "t01_handle_assisted_wrist_12s",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz"
+        }
+      ],
+      "rows": 1142,
+      "family": "assisted_wrist",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1141
+        ],
+        "wrist": {
+          "net_deg": 124.58612948903576,
+          "max_excursion_deg": 124.587321682049,
+          "path_deg": 330.52213273507607,
+          "peak_rate_deg_s": 69.607757962558,
+          "max_translation_from_start_mm": 264.589111328125,
+          "translation_path_mm": 1099.730712890625
+        },
+        "object": {
+          "net_deg": 86.12480405039395,
+          "max_excursion_deg": 117.85734805141938,
+          "path_deg": 233.02093751627547,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 314.70361328125,
+          "translation_path_mm": 726.9180908203125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470080362973,
+          "max_excursion_deg": 96.81470080362973,
+          "path_deg": 131.92005306836762,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          491,
+          1091
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 29.999999769724994,
+          "path_deg": 179.99999861843662,
+          "peak_rate_deg_s": 39.25196148154006,
+          "max_translation_from_start_mm": 76.87815856933594,
+          "translation_path_mm": 466.57843017578125
+        },
+        "object": {
+          "net_deg": 89.99999960190296,
+          "max_excursion_deg": 89.99999960190296,
+          "path_deg": 89.9999996078745,
+          "peak_rate_deg_s": 33.64878731140191,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 89.99999960190297,
+          "max_excursion_deg": 89.99999960190297,
+          "path_deg": 90.0006542212007,
+          "peak_rate_deg_s": 39.25196148154003
+        },
+        "signed_relative_twist_end_deg": -89.99999960190293,
+        "handle_direction_max_deviation_deg": 5.399738656763834e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718017578125,
+          "translation_path_mm": 74.95428466796875
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334148406982422,
+          "translation_path_mm": 40.78968048095703
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "a8053a13b48e6656b4ae2294ee7fd78dbb751ef9380109daac4198bded2debfb",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_recorded_roll",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_roll/reference.npz"
+        }
+      ],
+      "rows": 452,
+      "family": "recorded_roll",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          451
+        ],
+        "wrist": {
+          "net_deg": 50.059608897233694,
+          "max_excursion_deg": 63.051325622597425,
+          "path_deg": 198.3046914582714,
+          "peak_rate_deg_s": 131.36810669646636,
+          "max_translation_from_start_mm": 140.17324829101562,
+          "translation_path_mm": 394.687255859375
+        },
+        "object": {
+          "net_deg": 87.7695171979234,
+          "max_excursion_deg": 87.7695171979234,
+          "path_deg": 302.65437281734233,
+          "peak_rate_deg_s": 263.4346211392453,
+          "max_translation_from_start_mm": 199.28265380859375,
+          "translation_path_mm": 336.0816650390625
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 117.41440655067844,
+          "max_excursion_deg": 117.41440655067844,
+          "path_deg": 341.6880029686532,
+          "peak_rate_deg_s": 275.5995751783217
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          308,
+          401
+        ],
+        "wrist": {
+          "net_deg": 9.279200071012902,
+          "max_excursion_deg": 10.54932825925628,
+          "path_deg": 45.39788015785621,
+          "peak_rate_deg_s": 64.04211239658167,
+          "max_translation_from_start_mm": 63.43891525268555,
+          "translation_path_mm": 89.72599792480469
+        },
+        "object": {
+          "net_deg": 95.92731496876098,
+          "max_excursion_deg": 95.92731496876098,
+          "path_deg": 124.71933318804079,
+          "peak_rate_deg_s": 263.4346211392453,
+          "max_translation_from_start_mm": 59.98951721191406,
+          "translation_path_mm": 83.51691436767578
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.43225770876633,
+          "max_excursion_deg": 90.43225770876633,
+          "path_deg": 122.89548229634593,
+          "peak_rate_deg_s": 275.5995751783217
+        },
+        "signed_relative_twist_end_deg": -90.22803191897835,
+        "handle_direction_max_deviation_deg": 8.378417237229455
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 16.237759233176707,
+          "max_excursion_deg": 16.249355934962658,
+          "path_deg": 24.50287335955735,
+          "peak_rate_deg_s": 54.76820708198578,
+          "max_translation_from_start_mm": 65.91715240478516,
+          "translation_path_mm": 73.24893188476562
+        },
+        "object": {
+          "net_deg": 0.20059811328981006,
+          "max_excursion_deg": 0.6621467205925543,
+          "path_deg": 9.767660095254175,
+          "peak_rate_deg_s": 36.22073387249353,
+          "max_translation_from_start_mm": 0.7687068581581116,
+          "translation_path_mm": 17.112934112548828
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 16.27809135768324,
+          "max_excursion_deg": 16.28899858173132,
+          "path_deg": 26.81822829443437,
+          "peak_rate_deg_s": 53.36177315037356
+        }
+      }
+    },
+    {
+      "sha256": "8db8f4b73f681fea1442f9880cdcd23cdcf90ecfc1c970ecb984b549425f0634",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json",
+          "name": "t01_handle_recorded_ablation",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_ablation/reference.npz"
+        }
+      ],
+      "rows": 452,
+      "family": "recorded_ablation",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          451
+        ],
+        "wrist": {
+          "net_deg": 50.059608897233694,
+          "max_excursion_deg": 63.051325622597425,
+          "path_deg": 198.3046914582714,
+          "peak_rate_deg_s": 131.36810669646636,
+          "max_translation_from_start_mm": 140.17324829101562,
+          "translation_path_mm": 394.687255859375
+        },
+        "object": {
+          "net_deg": 85.72024647542266,
+          "max_excursion_deg": 87.46667700092961,
+          "path_deg": 290.43870983732484,
+          "peak_rate_deg_s": 162.32366881030828,
+          "max_translation_from_start_mm": 193.65518188476562,
+          "translation_path_mm": 341.2437438964844
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 118.0741356099981,
+          "max_excursion_deg": 118.0741356099981,
+          "path_deg": 308.7925208278171,
+          "peak_rate_deg_s": 170.1293967040326
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          308,
+          401
+        ],
+        "wrist": {
+          "net_deg": 9.279200071012902,
+          "max_excursion_deg": 10.54932825925628,
+          "path_deg": 45.39788015785621,
+          "peak_rate_deg_s": 64.04211239658167,
+          "max_translation_from_start_mm": 63.43891525268555,
+          "translation_path_mm": 89.72599792480469
+        },
+        "object": {
+          "net_deg": 96.07114398503757,
+          "max_excursion_deg": 97.87779382349304,
+          "path_deg": 112.50367020802334,
+          "peak_rate_deg_s": 115.98296194759992,
+          "max_translation_from_start_mm": 57.49562072753906,
+          "translation_path_mm": 88.67901611328125
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.0000001452781,
+          "max_excursion_deg": 90.0000001452781,
+          "path_deg": 90.00000015550981,
+          "peak_rate_deg_s": 90.7188431905785
+        },
+        "signed_relative_twist_end_deg": -90.0000001452781,
+        "handle_direction_max_deviation_deg": 7.214794408780973
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 16.237759233176707,
+          "max_excursion_deg": 16.249355934962658,
+          "path_deg": 24.50287335955735,
+          "peak_rate_deg_s": 54.76820708198578,
+          "max_translation_from_start_mm": 65.91715240478516,
+          "translation_path_mm": 73.24893188476562
+        },
+        "object": {
+          "net_deg": 0.20059811328981006,
+          "max_excursion_deg": 0.6621467205925543,
+          "path_deg": 9.767660095254175,
+          "peak_rate_deg_s": 36.22073387249353,
+          "max_translation_from_start_mm": 0.7687068581581116,
+          "translation_path_mm": 17.112934112548828
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 16.27809135768324,
+          "max_excursion_deg": 16.28899858173132,
+          "path_deg": 26.81822829443437,
+          "peak_rate_deg_s": 53.36177315037356
+        }
+      }
+    },
+    {
+      "sha256": "a2d45167543408c20a5ee54be2dfcd74c11b46d4b9cf5961e4463814dc2fd293",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/manifest.json",
+          "name": "t01_corrected_sequence_quintic6",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_quintic6/reference.npz"
+        }
+      ],
+      "rows": 1400,
+      "family": "composed",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.92320728908072,
+          "max_excursion_deg": 124.57362345848223,
+          "path_deg": 240.52213581118752,
+          "peak_rate_deg_s": 84.352502700001,
+          "max_translation_from_start_mm": 393.0141417640291,
+          "translation_path_mm": 1389.497864179556
+        },
+        "object": {
+          "net_deg": 3.882005928302194,
+          "max_excursion_deg": 117.84369987126605,
+          "path_deg": 323.0209350027108,
+          "peak_rate_deg_s": 84.35250270000077,
+          "max_translation_from_start_mm": 311.62632476882715,
+          "translation_path_mm": 1406.323965725605
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470120321588,
+          "max_excursion_deg": 96.81470120321588,
+          "path_deg": 131.91937836869113,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          591,
+          891
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.0,
+          "max_excursion_deg": 90.0,
+          "path_deg": 90.00000000000006,
+          "peak_rate_deg_s": 28.124166677778046,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.0,
+          "max_excursion_deg": 90.0,
+          "path_deg": 90.00000000000006,
+          "peak_rate_deg_s": 28.124166677777968
+        },
+        "signed_relative_twist_end_deg": -90.0,
+        "handle_direction_max_deviation_deg": 1.2074182697257333e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718143135867,
+          "translation_path_mm": 74.95428219013355
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334149475612495,
+          "translation_path_mm": 40.78967973881724
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    },
+    {
+      "sha256": "3c142be5ede86f6efb003b29307a17d86832fd94db0c5a249cab9d85ac4d5d10",
+      "aliases": [
+        {
+          "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/manifest.json",
+          "name": "t01_corrected_sequence_strokes6",
+          "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_strokes6/reference.npz"
+        }
+      ],
+      "rows": 1400,
+      "family": "composed",
+      "axis_thing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "full": {
+        "rows_inclusive": [
+          0,
+          1399
+        ],
+        "wrist": {
+          "net_deg": 96.92320728908072,
+          "max_excursion_deg": 124.57362345848223,
+          "path_deg": 240.52213581118752,
+          "peak_rate_deg_s": 84.352502700001,
+          "max_translation_from_start_mm": 393.0141417640291,
+          "translation_path_mm": 1389.497864179556
+        },
+        "object": {
+          "net_deg": 3.882005928302194,
+          "max_excursion_deg": 117.84369987126605,
+          "path_deg": 323.02094017854506,
+          "peak_rate_deg_s": 84.35250270000077,
+          "max_translation_from_start_mm": 311.62632476882715,
+          "translation_path_mm": 1406.3239712230074
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 96.81470120321588,
+          "max_excursion_deg": 96.814702286505,
+          "path_deg": 131.9193835445255,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      },
+      "turn": {
+        "rows_inclusive": [
+          591,
+          891
+        ],
+        "wrist": {
+          "net_deg": 0.0,
+          "max_excursion_deg": 0.0,
+          "path_deg": 0.0,
+          "peak_rate_deg_s": 0.0,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object": {
+          "net_deg": 90.00000156437179,
+          "max_excursion_deg": 90.00000156437179,
+          "path_deg": 90.00000156580295,
+          "peak_rate_deg_s": 67.29722757952125,
+          "max_translation_from_start_mm": 0.0,
+          "translation_path_mm": 0.0
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 90.00000156437179,
+          "max_excursion_deg": 90.00000156437179,
+          "path_deg": 90.00000156580296,
+          "peak_rate_deg_s": 67.29722757952109
+        },
+        "signed_relative_twist_end_deg": -90.00000156437176,
+        "handle_direction_max_deviation_deg": 6.9360898910140305e-06
+      },
+      "first_73_rows_comparison": {
+        "rows_inclusive": [
+          0,
+          72
+        ],
+        "wrist": {
+          "net_deg": 4.057380743969123,
+          "max_excursion_deg": 9.79196330339547,
+          "path_deg": 28.776908536849877,
+          "peak_rate_deg_s": 50.96759554542968,
+          "max_translation_from_start_mm": 48.04718143135867,
+          "translation_path_mm": 74.95428219013355
+        },
+        "object": {
+          "net_deg": 9.815810533007182,
+          "max_excursion_deg": 9.815810533007182,
+          "path_deg": 21.275710736809774,
+          "peak_rate_deg_s": 71.44915004696468,
+          "max_translation_from_start_mm": 23.334149475612495,
+          "translation_path_mm": 40.78967973881724
+        },
+        "object_relative_to_wrist": {
+          "net_deg": 10.07301700398257,
+          "max_excursion_deg": 10.07301700398257,
+          "path_deg": 41.91892557108302,
+          "peak_rate_deg_s": 89.66315100488264
+        }
+      }
+    }
+  ],
+  "selection_proposal": [
+    {
+      "acquisition_source": "reference_pickup_boundary_row72",
+      "order": "top_then_side",
+      "candidates": [
+        {
+          "handle_world": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "roll_degrees": -90.0,
+          "carry_rotation_deg": 93.83224058520733,
+          "entry_quaternion_wxyz": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "handle_world": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "roll_degrees": 90.0,
+          "carry_rotation_deg": 179.39083017838598,
+          "entry_quaternion_wxyz": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475
+          ]
+        }
+      ]
+    },
+    {
+      "acquisition_source": "reference_pickup_boundary_row72",
+      "order": "side_then_top",
+      "candidates": [
+        {
+          "handle_world": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "roll_degrees": 90.0,
+          "carry_rotation_deg": 12.204722019433289,
+          "entry_quaternion_wxyz": [
+            -0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "handle_world": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "roll_degrees": -90.0,
+          "carry_rotation_deg": 172.13350517636022,
+          "entry_quaternion_wxyz": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "acquisition_source": "old_composed_measured_row72",
+      "order": "top_then_side",
+      "candidates": [
+        {
+          "handle_world": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "roll_degrees": -90.0,
+          "carry_rotation_deg": 93.96261851793082,
+          "entry_quaternion_wxyz": [
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "handle_world": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "roll_degrees": 90.0,
+          "carry_rotation_deg": 171.93637719692614,
+          "entry_quaternion_wxyz": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475
+          ]
+        }
+      ]
+    },
+    {
+      "acquisition_source": "old_composed_measured_row72",
+      "order": "side_then_top",
+      "candidates": [
+        {
+          "handle_world": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "roll_degrees": 90.0,
+          "carry_rotation_deg": 14.28453401477581,
+          "entry_quaternion_wxyz": [
+            -0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "handle_world": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "roll_degrees": -90.0,
+          "carry_rotation_deg": 177.6903738454614,
+          "entry_quaternion_wxyz": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "input_sha256": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/passes/t01_hammer_nail/p15/run/letgo/bundle_1/scene.npz": "d3a3a29c0644550162d09f2daa7b9f92a49ad7e641b2b57c693a653794dceb4b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/passes/t01_hammer_nail/p15/run/letgo/bundle_1/bench.npz": "252c10236e7109e5bb9b365ba699a7366a8534f4cfc96799f1e136d160e548ba",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/protocol.json": "cbbb38fffac40a26f9631f143441afc9288eb6d4d641512e24f3a567dc50a5f5",
+    "/tmp/t01-handle-roll-corrected-intent-20261214.json": "113363c35045e4abe71da366f03426d31d862607735e1278c15483c303d7d4e8",
+    "/tmp/t01-handle-roll-corrected-intent-20261214.py": "aa7c118246ef826478bcba7f467b0e37f299ef04e8171cd9195b70e52cdfa8c6",
+    "/tmp/t01-handle-roll-compose-20261214.py": "68f6fb3263d37968152c515d5ef216eeddee3b7bf9f4a1703f65c4e926358ba5",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/screen_manifest.json": "ce516a516465901526a65411d84ceab09de3f174edadcdcc9f3c06a7095226e7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_06s/reference.npz": "37039f9d2fc0471bb83bc91639013f4673f84b2efe087dabe27a9cbaeb63b3c0",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_12s/reference.npz": "bf8b9576fc5a3e46224c33ffefe68ed2ab076ef6fa460eb9e594d69e9a5e86c9",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_18s/reference.npz": "c983ef9bad8c14956157e55d25e812048c737c6ca374ea5b988b9114367e1e34",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_06s/reference.npz": "d2c016e4e2dd029a3221f929cf1a2a1fa24135cbad9aa7cebf904703b6ebcbac",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_12s/reference.npz": "b7f36d1b5b47aa3fe046ccb6c8b2db5a1a93dbad8fc9df319c2edcacc34ed4be",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_18s/reference.npz": "8d6582b1475d891da8b8a9376c63efa2b5be8d3830ffdeecfc404f03eaaddb12",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_06s/reference.npz": "390cde52cf76737fe3001ea41e997c8edd0666d9e6b881d75f30f01ba043279f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_12s/reference.npz": "320beaf250eb9241923a386b5f63115c6d1207ce3101ccd565be6e042dfdccdb",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_18s/reference.npz": "0f89d4782a65232efa7bed74dd3d0ce80ba11ef001065df3ee0b79f2e7bcd076",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/confirmation_manifest.json": "78ffd5e959a19e6ec9fa9f81d336c9370e6b314977e2da3ed6c3686dc2f41982",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/screen_manifest.json": "991a938772b591db884a5cbf23fc1c66e1a96cca7e4120a8f01491f871d1927b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_hold_06s/reference.npz": "37039f9d2fc0471bb83bc91639013f4673f84b2efe087dabe27a9cbaeb63b3c0",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot000_06s/reference.npz": "d2c016e4e2dd029a3221f929cf1a2a1fa24135cbad9aa7cebf904703b6ebcbac",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot050_06s/reference.npz": "736899464de654e14aac3c66f821ad241d10a20ef25d0d781084ff2987331eb7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot100_06s/reference.npz": "71718c494aba53439f56d4cc412f535e7ccc6e68a935e8eef5c9c8e373a98922",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot000_06s/reference.npz": "390cde52cf76737fe3001ea41e997c8edd0666d9e6b881d75f30f01ba043279f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot050_06s/reference.npz": "744b3f789321ee4b6716f8b27d11e506cd0168b6e8a464be06801346b3f8ba8f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot100_06s/reference.npz": "f4ba2c1217458a580a93fa076c6624a418a586924832f3511865b63a8b1aa99b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/confirmation_manifest.json": "cd79f3b81eca387c8525a0f669e118236117e443ac24aa2514d84ba14960ee8f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/screen_manifest.json": "d8cfa63224241abeb57bcaa554d7dbacea017d75fd7631e2d64d52f6cc972d1c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_hold_12s/reference.npz": "bf8b9576fc5a3e46224c33ffefe68ed2ab076ef6fa460eb9e594d69e9a5e86c9",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/reference.npz": "bf0cb67e99a695ef769cd8bdeb304ada75132a92fceb829fe34b0ff234a37840",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_12s/reference.npz": "d784adaeb66b0febf9e61c168d83eeb7c75f6fd9ebad5e16cabfcb3028b5eb79",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_06s/reference.npz": "bdf73a068d858bea368b7bd9fd5f4dd58f3d67cff89ee734032f308586e1e74b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/reference.npz": "c3c6f83f05813262a22719b673ea6614b80a9995b65e0240948b9a27ab031015",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_roll/reference.npz": "a8053a13b48e6656b4ae2294ee7fd78dbb751ef9380109daac4198bded2debfb",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_ablation/reference.npz": "8db8f4b73f681fea1442f9880cdcd23cdcf90ecfc1c970ecb984b549425f0634",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/confirmation_manifest.json": "83f9cc49fb83fcc1ff712dfe90c5db5e606bfb10b2ebe97196826fc26b358645",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/manifest.json": "981e7275f8226936ae804cb47ce9c6965ef2bb7dac6626e4e1a08407b47ec2a3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_quintic6/reference.npz": "a2d45167543408c20a5ee54be2dfcd74c11b46d4b9cf5961e4463814dc2fd293",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_strokes6/reference.npz": "3c142be5ede86f6efb003b29307a17d86832fd94db0c5a249cab9d85ac4d5d10",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_06s/definition.json": "2e30de8f42e075df804bced31ff2331902acc56249726b211a3e8b94235ac481",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_12s/definition.json": "6ca075db543e5f8f14e1e214c1dde836e5d0cdf9b35ddb5b43c0e3dd5b44ad73",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_hold_18s/definition.json": "eba93eee43b1c1d6b4fefbcb400e8f7f2db39b15df707d0d4840ad9393bbefdc",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_06s/definition.json": "367b4f29cb6eebb3582af9d586bf92efd2ac3503a702b4a7035fb184db84d607",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_12s/definition.json": "224a60136d021bf627d6d1988b3a2ce12239ddf54163f948aeba756c065a7000",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_fixed_wrist_18s/definition.json": "c44e9b5635cafdf1982520651f1449f8e2d5035035fc8742f61e17bd704e6546",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_06s/definition.json": "a535e6ce93d123fb1dc258696ac5578eea327a04a32d5bc579e2e1fc816a5247",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_12s/definition.json": "90ff89f04105e87bca3659174885100fce99924baccb3d430f21786b7c3b2907",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_turn_screen_20261214/references/t01_assisted_wrist_18s/definition.json": "07498848be3ed075a49ec7fce782eed0b47e60f3222fbc0fb349f218583147ee",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot050_06s/definition.json": "9c64e1a10c6970ba0b6f8b87a295fa40bdab96fc76295de9d0962e93822e1f4f",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_fixed_wrist_pivot100_06s/definition.json": "76bfa65d147c65c1906e1f8c1f10d793efe1113cf50956ff84412f19d9dbff88",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot050_06s/definition.json": "63f14b6887b1fd6a4ec663e0bd882550a7cd749c97137b9ed9468c7de152da37",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_pivot_screen_20261214/references/t01_assisted_wrist_pivot100_06s/definition.json": "b4737fbbad93c22d176f1f8842c332a4d049a983c9edce513af0d38afb46285b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_06s/definition.json": "c776433db85ec9a95a47dc559aebcf1e8205535699fc08a16927a5bdbe45c449",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_fixed_wrist_12s/definition.json": "abbce581aec131b065c18804109942512da0bd028b95dd7ccdb2af7091557739",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_06s/definition.json": "0ebea2d84be2390fb8755fabd957f0fa4d2dd12675601169046716a91befb8a7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_assisted_wrist_12s/definition.json": "dc6460b5216269d75081b6e5bcc19412f02d75c971ab410be70b7f74a93f394b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_roll/definition.json": "f487aae9ce56e710bde889ddba03c6b8fd55085fc66e96906e78cd41ee199697",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/references/t01_handle_recorded_ablation/definition.json": "90caba290bd6d6685b4b23f509d0b633f9a26e224ca4c33fddd8dfb140b6fb89",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_quintic6/definition.json": "6c928d969c452db1823e04f3738811fea61aed8b6552f95a1f81061f08ecf8a7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/t01_corrected_sequence_strokes6/definition.json": "55145d3b6b8b2a0172852ed34bc634413f70675ad34f2af64209e12e50ba959c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/measurements_composed/t01_corrected_sequence_quintic6__run0/series.npz": "0bd69ebef1e3f2d1568a5bacfd3d8eef6e4cf1e8da0d282c5fb859e1f495bcc3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handle_roll_screen_20261214/composed/measurements_composed/t01_corrected_sequence_strokes6__run0/series.npz": "f7cce157e69ac1a09fa045a300619fb2a971578c5b7e707a4eee0e879228e5fb"
+  }
+}

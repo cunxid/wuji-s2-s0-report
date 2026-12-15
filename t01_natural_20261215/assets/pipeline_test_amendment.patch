@@ -1,0 +1,68 @@
+--- a/search/tests/test_wrist_motion.py
++++ b/search/tests/test_wrist_motion.py
+@@ -13,8 +13,6 @@
+ sys.dont_write_bytecode = True
+ ROOT = Path(__file__).resolve().parents[2]
+ LIVE = Path(os.environ.get('HARNESS_TEST_SOURCE') or ROOT)
+-for folder in ('runner', 'motion', 'place'):
+-    sys.path.insert(0, str(LIVE / folder))
+ 
+ 
+ def load(name, path):
+@@ -24,12 +22,20 @@
+     return module
+ 
+ 
+-with patch.dict(sys.modules, {'measure': load('wrist_motion_measure', LIVE / 'motion/measure.py')}):
+-    integration = load('wrist_motion_fixture', LIVE / 'search/tests/test_turn_material_sweep.py')
+-tn = load('wrist_motion_tn', ROOT / 'search/tn.py')
+-tn.TN = LIVE
+-tn._M.update(integration.tn._M)
+-integration.tn = tn
++@pytest.fixture
++def modules():
++    # Legacy fixtures use same-named flat modules and edit sys.path while loading.
++    # Defer all such imports until execution, and restore both namespaces afterward.
++    with patch.object(sys, 'path', sys.path.copy()), patch.dict(sys.modules):
++        for folder in ('runner', 'motion', 'place'):
++            sys.path.insert(0, str(LIVE / folder))
++        sys.modules['measure'] = load('wrist_motion_measure', LIVE / 'motion/measure.py')
++        integration = load('wrist_motion_fixture', LIVE / 'search/tests/test_turn_material_sweep.py')
++        tn = load('wrist_motion_tn', ROOT / 'search/tn.py')
++        tn.TN = LIVE
++        tn._M.update(integration.tn._M)
++        integration.tn = tn
++        yield tn, integration
+ 
+ 
+ def independent_summary(wrist, a, b, dt):
+@@ -43,7 +49,8 @@
+     return [stats[k] for k in ('net_deg', 'max_excursion_deg', 'path_deg', 'peak_rate_deg_s')]
+ 
+ 
+-def test_full_turn_path_sign_and_world_frame_invariance():
++def test_full_turn_path_sign_and_world_frame_invariance(modules):
++    tn, _ = modules
+     q = Rotation.from_euler('z', np.arange(721)[:, None], degrees=True)
+     wrist = np.c_[np.zeros((721, 3)), q.as_quat()[:, [3, 0, 1, 2]]]
+     result = tn._wrist_motion(wrist, 10, 711, .02)
+@@ -62,7 +69,8 @@
+ 
+ @pytest.mark.parametrize('motion', [{}, {'wrist': 'still', 'pivot_own': [.026, -.013, .021]},
+                                    {'wrist': 'ratchet', 'feed_per_turn_m': .008}])
+-def test_score_and_brief_measure_final_stretched_rows(tmp_path, motion):
++def test_score_and_brief_measure_final_stretched_rows(tmp_path, motion, modules):
++    tn, integration = modules
+     with integration.score_fixture(tmp_path, **motion) as (context, plan, _, finals):
+         raw = context._score_cpu(plan, {'middle': 'recorded', 'grasp_time_scale': 1.5})
+         assert raw['ok'], raw
+@@ -88,7 +96,8 @@
+ 
+ 
+ @pytest.mark.parametrize('case', ['empty', 'zero_quaternion', 'nonfinite', 'bad_dt', 'bad_window'])
+-def test_invalid_reference_input_is_rejected(case):
++def test_invalid_reference_input_is_rejected(case, modules):
++    tn, _ = modules
+     wrist = np.tile([0., 0., 0., 1., 0., 0., 0.], (3, 1))
+     attach, release, dt = 0, 3, .02
+     if case == 'empty':
