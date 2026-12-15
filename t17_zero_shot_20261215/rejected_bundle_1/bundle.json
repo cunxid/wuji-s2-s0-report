@@ -1,0 +1,3979 @@
+{
+ "version": "tn-search-3",
+ "written": "2026-12-15T06:42:12-0500",
+ "task": "t17_shape_sorter",
+ "look_dir": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t17_body_observation_20261215/look_current",
+ "what": "one candidate of S2's search, as scored; run scene.npz as it is (do not rebuild); bench.npz is its flat-ground copy for the ground-truth bench",
+ "thing": {
+  "number": 1,
+  "asset": "tri60_local_mocap",
+  "pose": [
+   -0.3850025236606598,
+   -0.45499879121780396,
+   0.9111940860748291,
+   0.866019606590271,
+   -7.700620699324645e-06,
+   -2.5707944587338716e-05,
+   0.500010073184967
+  ],
+  "asset_dir": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/tri60_local_mocap",
+  "supplier": "local_mocap",
+  "middle_in_its_frame": [
+   0.0,
+   0.0075,
+   0.0
+  ],
+  "middle_is": "the thing's own middle on a row = scene.npz thing[row] applied to middle_in_its_frame. scene.npz `middle` is NOT that: it is the point the generator carries (a point of the recorded object laid on the thing)"
+ },
+ "grasp": {
+  "recording": "batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+  "supplier": "noitom",
+  "bench_name": "noitom/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+  "file": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/noitom/trajectories/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166.npz",
+  "recorded_on": "cyl50_noitom",
+  "psi_deg": 59.99999999999999,
+  "psi_rad": 1.0471975511965976,
+  "anchor": [
+   -0.3850028595261072,
+   -0.4624984888940285,
+   0.9119146825809876
+  ],
+  "frames": {
+   "f_pre": 65,
+   "f_cut": 187,
+   "onset": 182,
+   "f_hold": 202,
+   "recipe_f_pre": 65,
+   "recipe_f_cut": 187,
+   "advance": 18
+  },
+  "recording_frames": 586,
+  "wrist_offset": null,
+  "d_palm": [
+   0.00025026,
+   0.003,
+   0.0284999
+  ],
+  "X": [
+   0.0028148771455777655,
+   -0.00692942692012688,
+   -0.0008307314823698952,
+   0.6563504882177834,
+   0.009349250869704341,
+   0.011614410111817535,
+   -0.7543087786856304
+  ]
+ },
+ "rows": {
+  "scene": 878,
+  "bench": 880,
+  "hz": 50,
+  "attach_row": 132,
+  "release_row": 558,
+  "bench_attach_row": 132,
+  "bench_release_row": 559,
+  "phase_names": [
+   "approach_free",
+   "approach_clip",
+   "contact",
+   "clip_lift",
+   "loaded_curve",
+   "landing_dwell",
+   "release_reverse",
+   "leave",
+   "tail",
+   "spin"
+  ],
+  "grasp_time_scale": 1.0,
+  "slowed": null,
+  "actions": null,
+  "last_action_row": 440,
+  "bench_last_action_row": 440,
+  "turn_in_hand": {
+   "kind": "turn_in_hand",
+   "at": 3,
+   "between": [
+    "K3",
+    "K4"
+   ],
+   "rows": [
+    241,
+    440
+   ],
+   "rows_added": 230,
+   "pad_rows": 50,
+   "cycles": 1,
+   "rows_per_cycle": 100,
+   "seconds_per_cycle": 2.0,
+   "turn_profile": "strokes",
+   "active_duration_s": 2.0,
+   "degrees_per_cycle": -60.0,
+   "degrees": -60.0,
+   "axis_thing": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_thing_is": "the turn's axis in the thing's own mesh frame",
+   "axis_in_the_world_at_the_stopped_row": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "declared": {
+    "about": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "about_is": "own"
+   },
+   "keypoint_from_the_stopped_row_mm": 0.22,
+   "thing_peak_turn_rate_deg_s": 134.6,
+   "wrist": "declared paired still profile; motion_gen.build_turn_steps, no finger command",
+   "profile": "motion_gen.turn_angle_rows(stroke_profile): 50 rows still, 1 cycle(s) of 2 s (a stroke over the first 0.35 of the cycle), 50 rows still",
+   "range": {
+    "degrees_per_cycle": [
+     20.0,
+     120.0
+    ],
+    "cycles": [
+     1,
+     99
+    ],
+    "max_window_rows": 10000,
+    "seconds_per_cycle": [
+     1.0,
+     18.0
+    ],
+    "scope": "bounded reference construction only; paired motion and axial-feed delivery are unvalidated for current S0"
+   },
+   "geometry": {
+    "kind": "axial_roll",
+    "axis_own": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "point_own_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "working_face_own": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "face_start_world": [
+     -0.8660370390531752,
+     0.4999798450571784,
+     -3.904623888176631e-05
+    ],
+    "face_end_world": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "max_axis_direction_deg": 2.0,
+    "max_axis_line_drift_mm": 2.0,
+    "max_face_error_deg": 5.0,
+    "preserve_face_until": "release"
+   },
+   "paired": {
+    "wrist": "still",
+    "pivot_own": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "feed_per_turn_m": 0.0
+   },
+   "pivot_thing": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "capability_status": "unvalidated for current S0; geometry, arm, support, world/palm-relative turn and contact gates still apply",
+   "contact_intent": "maintain hand contact throughout the sampled turn; no environmental contact permission",
+   "flat_copy_rows": [
+    241,
+    440
+   ],
+   "flat_copy_keypoint_from_the_stopped_row_mm": 0.22,
+   "lowest_point_under_the_middle_at_the_release_row_mm": {
+    "as_carried_without_the_turn": 21.2,
+    "turned": 21.2
+   },
+   "bench_rows": [
+    241,
+    440
+   ],
+   "geometry_validation": {
+    "status": "verified_reference",
+    "kind": "axial_roll",
+    "scene": {
+     "ok": true,
+     "errors": [],
+     "rows": [
+      240,
+      440
+     ],
+     "samples": 201,
+     "world": {
+      "max_axis_direction_deg": 8.537736462515939e-07,
+      "axis_direction_row": 316,
+      "max_axis_line_drift_mm": 1.4142806557911052e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       1.7238060700528515e-12,
+       4.0830635597138283e-13,
+       1.0000000000000002
+      ],
+      "entry_axis_point_m": [
+       -0.3849420375068332,
+       -0.40853872301739236,
+       1.1600469608525983
+      ]
+     },
+     "wrist_relative": {
+      "max_axis_direction_deg": 1.4787793334710982e-06,
+      "axis_direction_row": 316,
+      "max_axis_line_drift_mm": 1.4142806561553915e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       -0.6974323915324424,
+       0.688354499386332,
+       0.19938942403229548
+      ],
+      "entry_axis_point_m": [
+       0.08819325731076968,
+       0.013365289533902798,
+       0.11514727327631638
+      ]
+     },
+     "declared_axis_error_deg": 0.0,
+     "face_start_error_deg": 0.0022371851024920886,
+     "face_end_error_deg": 0.001331808896960165,
+     "face_retained_rows": [
+      440,
+      557
+     ],
+     "face_retained_max_error_deg": 0.0013513618706593952,
+     "face_retained_worst_row": 557,
+     "world_from_plan_q": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "bench": {
+     "ok": true,
+     "errors": [],
+     "rows": [
+      240,
+      440
+     ],
+     "samples": 201,
+     "world": {
+      "max_axis_direction_deg": 8.537736462515939e-07,
+      "axis_direction_row": 302,
+      "max_axis_line_drift_mm": 1.2627695932564109e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       1.2155067118242957e-12,
+       -1.2887066698778955e-12,
+       1.0000000000000002
+      ],
+      "entry_axis_point_m": [
+       0.04677268893800181,
+       0.02692607217792147,
+       0.2701595105765191
+      ]
+     },
+     "wrist_relative": {
+      "max_axis_direction_deg": 1.2074182697257333e-06,
+      "axis_direction_row": 302,
+      "max_axis_line_drift_mm": 1.2627695920977506e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       -0.6974323915324425,
+       0.688354499386332,
+       0.19938942403229554
+      ],
+      "entry_axis_point_m": [
+       0.08819325731076971,
+       0.013365289533902806,
+       0.11514727327631648
+      ]
+     },
+     "declared_axis_error_deg": 0.0,
+     "face_start_error_deg": 0.002237184939579895,
+     "face_end_error_deg": 0.001331808896960165,
+     "face_retained_rows": [
+      440,
+      558
+     ],
+     "face_retained_max_error_deg": 0.0013509251528897356,
+     "face_retained_worst_row": 558,
+     "world_from_plan_q": [
+      0.8660254037844387,
+      -0.0,
+      -0.0,
+      -0.49999999999999994
+     ]
+    },
+    "is": "Explicit geometry checked on final dense mesh-object/S0-wrist references; native same-run turn, contact and tracking admission still required."
+   },
+   "material_point_sweep": {
+    "scene": {
+     "schema": "material_point_sweep_v1",
+     "valid": true,
+     "unknown_reason": null,
+     "point_source": "entry_s0_wrist_origin_proxy",
+     "point_is": "geometric material point; not a measured contact centroid",
+     "point_own_m": [
+      -0.0878785057696758,
+      0.11239014041471723,
+      0.029349628679569063
+     ],
+     "point_frame": "object mesh local",
+     "frame": "S0 wrist local at each reference row",
+     "turn_rows": [
+      241,
+      440
+     ],
+     "rows": [
+      240,
+      440
+     ],
+     "entry_row": 240,
+     "exit_row": 440,
+     "samples": 201,
+     "dt_s": 0.02,
+     "duration_s": 4.0,
+     "entry_in_wrist_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "exit_in_wrist_m": [
+      0.10019711831178335,
+      0.10156126650468977,
+      -0.00014777455828902594
+     ],
+     "max_displacement_mm": 142.66805952749976,
+     "max_displacement_row": 325,
+     "path_length_mm": 149.3925156784937,
+     "peak_speed_mm_s": 335.11312143944434,
+     "peak_speed_rows": [
+      307,
+      308
+     ],
+     "units": {
+      "point_own": "m",
+      "relative_position": "m",
+      "displacement": "mm",
+      "path_length": "mm",
+      "speed": "mm/s",
+      "time": "s",
+      "rows": "zero-based inclusive"
+     }
+    },
+    "bench": {
+     "schema": "material_point_sweep_v1",
+     "valid": true,
+     "unknown_reason": null,
+     "point_source": "entry_s0_wrist_origin_proxy",
+     "point_is": "geometric material point; not a measured contact centroid",
+     "point_own_m": [
+      -0.08787850576967583,
+      0.11239014041471725,
+      0.02934962867956906
+     ],
+     "point_frame": "object mesh local",
+     "frame": "S0 wrist local at each reference row",
+     "turn_rows": [
+      241,
+      440
+     ],
+     "rows": [
+      240,
+      440
+     ],
+     "entry_row": 240,
+     "exit_row": 440,
+     "samples": 201,
+     "dt_s": 0.02,
+     "duration_s": 4.0,
+     "entry_in_wrist_m": [
+      -4.963706837984789e-18,
+      -4.756321935412216e-18,
+      -9.419472824635822e-19
+     ],
+     "exit_in_wrist_m": [
+      0.10019706642044739,
+      0.10156132857261,
+      -0.00014776207558110654
+     ],
+     "max_displacement_mm": 142.6680672551786,
+     "max_displacement_row": 325,
+     "path_length_mm": 149.39254333434081,
+     "peak_speed_mm_s": 335.11312143944923,
+     "peak_speed_rows": [
+      307,
+      308
+     ],
+     "units": {
+      "point_own": "m",
+      "relative_position": "m",
+      "displacement": "mm",
+      "path_length": "mm",
+      "speed": "mm/s",
+      "time": "s",
+      "rows": "zero-based inclusive"
+     }
+    },
+    "effective_pivot_own_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pivot_source": "explicit_pivot_own",
+    "is": "dense reference geometry of an entry S0 wrist-origin proxy, not a measured contact centroid or a success prediction; physical delivery is measured only by the one frozen scene execution"
+   },
+   "paired_keyframes": {
+    "scene": [
+     {
+      "row": 240,
+      "time_s": 4.8,
+      "phase": "entry",
+      "thing": [
+       -0.3849420375068332,
+       -0.40853872301739236,
+       1.1600469608525983,
+       0.8660195926104617,
+       2.5415954063578994e-13,
+       8.485035590810597e-13,
+       0.5000100651135037
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 290,
+      "time_s": 5.8,
+      "phase": "hold",
+      "thing": [
+       -0.3849420249462226,
+       -0.4085387291945368,
+       1.160046935101521,
+       0.8660195926104617,
+       2.5416301008274194e-13,
+       8.485000896341078e-13,
+       0.5000100651135037
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 325,
+      "time_s": 6.5,
+      "phase": "cycle_1_stroke_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 340,
+      "time_s": 6.8,
+      "phase": "cycle_1_return_start",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 370,
+      "time_s": 7.4,
+      "phase": "cycle_1_return_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 390,
+      "time_s": 7.8,
+      "phase": "cycle_1_regrip_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 440,
+      "time_s": 8.8,
+      "phase": "exit",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     }
+    ],
+    "bench": [
+     {
+      "row": 240,
+      "time_s": 4.8,
+      "phase": "entry",
+      "thing": [
+       0.04677268893800181,
+       0.02692607217792147,
+       0.2701595105765191,
+       0.9999999999324619,
+       6.443603983453072e-13,
+       6.077458670478131e-13,
+       1.1622230974728254e-05
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 290,
+      "time_s": 5.8,
+      "phase": "hold",
+      "thing": [
+       0.0467726969879878,
+       0.02692606306988651,
+       0.2701595662297924,
+       0.9999999999324619,
+       6.443616682510288e-13,
+       6.077411276951398e-13,
+       1.1622230974728254e-05
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 325,
+      "time_s": 6.5,
+      "phase": "cycle_1_stroke_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 340,
+      "time_s": 6.8,
+      "phase": "cycle_1_return_start",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 370,
+      "time_s": 7.4,
+      "phase": "cycle_1_return_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 390,
+      "time_s": 7.8,
+      "phase": "cycle_1_regrip_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 440,
+      "time_s": 8.8,
+      "phase": "exit",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     }
+    ],
+    "frames": "mesh object and S0 wrist, xyz + wxyz; scene plan world, bench recording world; seconds from reference row zero"
+   }
+  },
+  "turn_in_hand_is": "a DECLARED paired wrist/object turn written into the rows; paired_keyframes exports both saved frames and timing; its last row counts as last_action_row",
+  "actions_is": "rows of an action of the held thing (scene.npz rows; flat_copy_rows: bench.npz rows): complete action and final set-down rows are frozen before the one scene execution; no later correction rewrites them",
+  "keypoints": [
+   {
+    "keypoint": "K1",
+    "nearest_mm": 0.07,
+    "nearest_row": 0,
+    "row": 0,
+    "met": true,
+    "matched_mm": 0.07
+   },
+   {
+    "keypoint": "K2",
+    "nearest_mm": 1.28,
+    "nearest_row": 213,
+    "row": 212,
+    "met": true,
+    "matched_mm": 1.71
+   },
+   {
+    "keypoint": "K3",
+    "nearest_mm": 0.04,
+    "nearest_row": 236,
+    "row": 233,
+    "met": true,
+    "matched_mm": 1.18
+   },
+   {
+    "keypoint": "K4",
+    "nearest_mm": 0.01,
+    "nearest_row": 480,
+    "row": 480,
+    "met": true,
+    "matched_mm": 0.01
+   },
+   {
+    "keypoint": "K5",
+    "nearest_mm": 0.98,
+    "nearest_row": 507,
+    "row": 507,
+    "met": true,
+    "matched_mm": 0.98
+   },
+   {
+    "keypoint": "K6",
+    "nearest_mm": 8.5,
+    "nearest_row": 564,
+    "row": 564,
+    "met": false,
+    "matched_mm": null
+   }
+  ],
+  "set_down_wanted": true,
+  "set_down_wanted_is": "false: place.set_down false declares final placement is not a goal and needs no placement tolerance; it does not authorize reference correction or establish retention",
+  "frame_is": "the recording's frame of each row; where the recorded rows were slowed a frame repeats (always an integer): the finger reference of a row is the recording's at that frame; scene.npz `fingers` holds them interpolated",
+  "phase_words": [
+   "approach",
+   "approach",
+   "contact",
+   "lift",
+   "carry",
+   "let-go",
+   "let-go",
+   "leave",
+   "leave",
+   "turn in the hand"
+  ]
+ },
+ "arm": {
+  "start_is_the_planners_default": false,
+  "joints_at_row_0": [
+   1.0215,
+   1.4416,
+   -0.9342,
+   -1.6902,
+   -0.7504,
+   -0.3726,
+   -0.1299
+  ],
+  "base": null,
+  "seed": null,
+  "follows": "scene.npz palm (right_palm_link of the rig)"
+ },
+ "place": {
+  "kind": "let go above the place (through)",
+  "drop_m": 0.1168,
+  "last_keypoint_above_rest_m": 0.1168,
+  "by": "the program's through rule on the plan's place.support_z and place.through",
+  "at_the_release_row": {
+   "row": 557,
+   "thing_lowest_over_the_support_mm": null,
+   "support_z": null,
+   "support_is": null,
+   "gap_asked_mm": 0.0,
+   "thing_middle_from_the_last_keypoint_mm": [
+    4.33,
+    7.66,
+    5.32
+   ],
+   "thing_middle_from_the_carried_point_mm": [
+    13.92,
+    12.29,
+    -0.4
+   ],
+   "at_the_first_row_mm": [
+    -3.68,
+    18.2,
+    -0.4
+   ],
+   "flat_copy_thing_lowest_over_its_start_mm": 122.6
+  },
+  "middle": "thing: the keypoints are the thing's own middle"
+ },
+ "options": {
+  "release_form": "sink",
+  "rules": {
+   "v_carry_m_s": 0.15
+  },
+  "grasp_offset": {
+   "along_m": 0,
+   "side_m": 0
+  },
+  "raise_m": 0.02,
+  "settle": false,
+  "start": "best",
+  "middle": "thing"
+ },
+ "plan": {
+  "instruction": "Turn the triangle block in your fingers to align its profile, then post it fully through the matching hole.",
+  "why": "Acquire triangle #1, rotate its triangular profile -60 degrees in the fingers about its prism normal, carry the aligned block to the matching upward opening, and release it to pass fully inside. No isolated-turn substitution.",
+  "calls": [
+   {
+    "skill": "transport",
+    "thing": {
+     "number": 1,
+     "what": "red triangular prism",
+     "shape": "tri",
+     "mesh": {
+      "body": "block",
+      "asset": "tri60_local_mocap",
+      "file": "gt/block.stl",
+      "pose": [
+       -0.3850025236606598,
+       -0.45499879121780396,
+       0.9111940860748291,
+       0.866019606590271,
+       -7.700620699324645e-06,
+       -2.5707944587338716e-05,
+       0.500010073184967
+      ],
+      "extents_m": [
+       0.051961600780487165,
+       0.04499999899417172,
+       0.042399998754262924
+      ],
+      "long_axis_world": [
+       0.49997988511073277,
+       0.8660370541375698,
+       3.682639227666515e-05
+      ],
+      "middle_in_its_frame": [
+       2.0816681711721685e-17,
+       0.007499999414729086,
+       0.0
+      ],
+      "middle": [
+       -0.391497800839507,
+       -0.4512489424868384,
+       0.9111937932280652
+      ],
+      "aabb_middle_world": [
+       -0.3850028622567868,
+       -0.4624984895536896,
+       0.9111942716176289
+      ],
+      "lowest_z": 0.8899929146413762,
+      "stands_status": "unmeasured"
+     }
+    },
+    "keypoints": [
+     {
+      "name": "K1",
+      "x": -0.391497800839507,
+      "y": -0.4512489424868384,
+      "z": 0.9111937932280652,
+      "axis": [
+       -5.22279439544211e-05,
+       -1.2370685492040564e-05,
+       0.9999999985596041
+      ],
+      "heading_deg": 0,
+      "what": "the current measured mesh middle",
+      "wrist": [
+       -0.4936,
+       -0.4663,
+       0.9502,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K2",
+      "x": -0.391497800839507,
+      "y": -0.4512489424868384,
+      "z": 1.14,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "lift clear of table",
+      "wrist": [
+       -0.4936,
+       -0.4663,
+       1.179,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K3",
+      "x": -0.391497800839507,
+      "y": -0.405,
+      "z": 1.16,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "free-air in-hand alignment",
+      "wrist": [
+       -0.4936,
+       -0.4201,
+       1.199,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K4",
+      "x": -0.355,
+      "y": -0.35,
+      "z": 1.16,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "continue with aligned profile",
+      "wrist": [
+       -0.4571,
+       -0.3651,
+       1.199,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K5",
+      "x": -0.3225,
+      "y": -0.2925,
+      "z": 1.115,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "over matching triangular opening",
+      "wrist": [
+       -0.4246,
+       -0.3076,
+       1.154,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K6",
+      "x": -0.3225,
+      "y": -0.2925,
+      "z": 1.036,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "release above the upward opening to pass fully inside",
+      "wrist": [
+       -0.4246,
+       -0.3076,
+       1.075,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     }
+    ],
+    "motion": {
+     "kind": "turn_in_hand",
+     "between": [
+      "K3",
+      "K4"
+     ],
+     "about_own": [
+      0,
+      0,
+      1
+     ],
+     "degrees": -60,
+     "cycles": 1,
+     "wrist": "still",
+     "pivot_own": [
+      0,
+      0,
+      0
+     ],
+     "profile": "strokes",
+     "seconds_per_cycle": 2,
+     "geometry": {
+      "kind": "axial_roll",
+      "axis_own": [
+       0,
+       0,
+       1
+      ],
+      "point_own_m": [
+       0,
+       0,
+       0
+      ],
+      "working_face_own": [
+       0,
+       1,
+       0
+      ],
+      "face_start_world": [
+       -0.8660370533457012,
+       0.4999798533085287,
+       -3.904623952616067e-05
+      ],
+      "face_end_world": [
+       0,
+       1,
+       0
+      ],
+      "preserve_face_until": "release"
+     },
+     "what": "Turn profile in fingers while keeping triangular end faces horizontal; prism-normal axis through triangular centroid, no physical shaft."
+    },
+    "place": {
+     "what": "fully through the matching upward triangular hole of sorter body 14",
+     "support_z": 0.898,
+     "through": true,
+     "tolerance_mm": 2,
+     "tolerance_from": "Current triangle STL is 51.962 x 45.000 mm in plane; current image/grid and lid geometry estimate the matching triangular aperture at roughly 62 x 52 mm. Nominal mesh middle is x=-0.3225,y=-0.2925; conservative 2 mm lateral target allowance, with 3 mm aperture-estimation uncertainty explicitly unresolved."
+    },
+    "hand": {
+     "clip": "batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+     "grasp_psi_deg": 60.0
+    }
+   }
+  ],
+  "free": {
+   "grasp": "All usable documented constructor grasps, psi every 60 degrees; prioritize triangle recording but allow other shapes only after full geometry checks.",
+   "acquisition along": "-0.02 to +0.02 m independently",
+   "acquisition side": "-0.02 to +0.02 m independently",
+   "acquisition raise": "0 to 0.03 m; settle true or frozen/false",
+   "carry height": "nominal intermediate keypoint heights plus -0.02 to +0.06 m",
+   "placement": "dx and dy each within +/-0.001 m, total within 2 mm",
+   "turn timing": "one to three cycles over total -60 degrees, 1 to 4 seconds each; strokes or continuous; wrist still",
+   "speed": "0.10 to 0.20 m/s",
+   "heading": "0 degrees fixed; alignment kept fixed"
+  },
+  "assumed": [
+   "No shaft: preserve the prism normal and turn its triangular profile, not an invented handle axis.",
+   "Opening boundaries estimated from public image/grid and conservative current per-geom bounds; mesh vertices for fixed lid parts are unavailable, aperture uncertainty about 3 mm.",
+   "Drop through the opening and stable interior landing remain unmeasured; no force control or after-release correction.",
+   "Pinned experience returns no compatible turn or pickup recipe; current F remains unknown.",
+   "Through-mode support_z is the actual interior floor top z=0.898 from observed sorter geom246. The final keypoint is the release position, not interior rest. Initial two rejected samples used 0.990 before neutral schema clarification; no sample was admitted."
+  ]
+ },
+ "plan_with_wrists": {
+  "instruction": "Turn the triangle block in your fingers to align its profile, then post it fully through the matching hole.",
+  "why": "Acquire triangle #1, rotate its triangular profile -60 degrees in the fingers about its prism normal, carry the aligned block to the matching upward opening, and release it to pass fully inside. No isolated-turn substitution.",
+  "calls": [
+   {
+    "skill": "transport",
+    "thing": {
+     "number": 1,
+     "what": "red triangular prism",
+     "shape": "tri",
+     "mesh": {
+      "body": "block",
+      "asset": "tri60_local_mocap",
+      "file": "gt/block.stl",
+      "pose": [
+       -0.3850025236606598,
+       -0.45499879121780396,
+       0.9111940860748291,
+       0.866019606590271,
+       -7.700620699324645e-06,
+       -2.5707944587338716e-05,
+       0.500010073184967
+      ],
+      "extents_m": [
+       0.051961600780487165,
+       0.04499999899417172,
+       0.042399998754262924
+      ],
+      "long_axis_world": [
+       0.49997988511073277,
+       0.8660370541375698,
+       3.682639227666515e-05
+      ],
+      "middle_in_its_frame": [
+       2.0816681711721685e-17,
+       0.007499999414729086,
+       0.0
+      ],
+      "middle": [
+       -0.391497800839507,
+       -0.4512489424868384,
+       0.9111937932280652
+      ],
+      "aabb_middle_world": [
+       -0.3850028622567868,
+       -0.4624984895536896,
+       0.9111942716176289
+      ],
+      "lowest_z": 0.8899929146413762,
+      "stands_status": "unmeasured"
+     }
+    },
+    "keypoints": [
+     {
+      "name": "K1",
+      "x": -0.391497800839507,
+      "y": -0.4512489424868384,
+      "z": 0.9111937932280652,
+      "axis": [
+       -5.22279439544211e-05,
+       -1.2370685492040564e-05,
+       0.9999999985596041
+      ],
+      "heading_deg": 0,
+      "what": "the current measured mesh middle",
+      "wrist": [
+       -0.5006,
+       -0.4772,
+       0.9504,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K2",
+      "x": -0.391497800839507,
+      "y": -0.4512489424868384,
+      "z": 1.14,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "lift clear of table",
+      "wrist": [
+       -0.5006,
+       -0.4772,
+       1.1792,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K3",
+      "x": -0.391497800839507,
+      "y": -0.405,
+      "z": 1.16,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "free-air in-hand alignment",
+      "wrist": [
+       -0.5006,
+       -0.431,
+       1.1992,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K4",
+      "x": -0.355,
+      "y": -0.35,
+      "z": 1.16,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "continue with aligned profile",
+      "wrist": [
+       -0.4641,
+       -0.376,
+       1.1992,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K5",
+      "x": -0.3225,
+      "y": -0.2925,
+      "z": 1.115,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "over matching triangular opening",
+      "wrist": [
+       -0.4316,
+       -0.3185,
+       1.1542,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     },
+     {
+      "name": "K6",
+      "x": -0.3225,
+      "y": -0.2925,
+      "z": 1.036,
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "heading_deg": 0,
+      "what": "release above the upward opening to pass fully inside",
+      "wrist": [
+       -0.4316,
+       -0.3185,
+       1.0752,
+       0.7604,
+       0.3572,
+       0.5275,
+       0.1264
+      ]
+     }
+    ],
+    "motion": {
+     "kind": "turn_in_hand",
+     "between": [
+      "K3",
+      "K4"
+     ],
+     "about_own": [
+      0,
+      0,
+      1
+     ],
+     "degrees": -60,
+     "cycles": 1,
+     "wrist": "still",
+     "pivot_own": [
+      0,
+      0,
+      0
+     ],
+     "profile": "strokes",
+     "seconds_per_cycle": 2,
+     "geometry": {
+      "kind": "axial_roll",
+      "axis_own": [
+       0,
+       0,
+       1
+      ],
+      "point_own_m": [
+       0,
+       0,
+       0
+      ],
+      "working_face_own": [
+       0,
+       1,
+       0
+      ],
+      "face_start_world": [
+       -0.8660370533457012,
+       0.4999798533085287,
+       -3.904623952616067e-05
+      ],
+      "face_end_world": [
+       0,
+       1,
+       0
+      ],
+      "preserve_face_until": "release"
+     },
+     "what": "Turn profile in fingers while keeping triangular end faces horizontal; prism-normal axis through triangular centroid, no physical shaft."
+    },
+    "place": {
+     "what": "fully through the matching upward triangular hole of sorter body 14",
+     "support_z": 0.898,
+     "through": true,
+     "tolerance_mm": 2,
+     "tolerance_from": "Current triangle STL is 51.962 x 45.000 mm in plane; current image/grid and lid geometry estimate the matching triangular aperture at roughly 62 x 52 mm. Nominal mesh middle is x=-0.3225,y=-0.2925; conservative 2 mm lateral target allowance, with 3 mm aperture-estimation uncertainty explicitly unresolved."
+    },
+    "hand": {
+     "clip": "batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+     "grasp_psi_deg": 60.0
+    }
+   }
+  ],
+  "free": {
+   "grasp": "All usable documented constructor grasps, psi every 60 degrees; prioritize triangle recording but allow other shapes only after full geometry checks.",
+   "acquisition along": "-0.02 to +0.02 m independently",
+   "acquisition side": "-0.02 to +0.02 m independently",
+   "acquisition raise": "0 to 0.03 m; settle true or frozen/false",
+   "carry height": "nominal intermediate keypoint heights plus -0.02 to +0.06 m",
+   "placement": "dx and dy each within +/-0.001 m, total within 2 mm",
+   "turn timing": "one to three cycles over total -60 degrees, 1 to 4 seconds each; strokes or continuous; wrist still",
+   "speed": "0.10 to 0.20 m/s",
+   "heading": "0 degrees fixed; alignment kept fixed"
+  },
+  "assumed": [
+   "No shaft: preserve the prism normal and turn its triangular profile, not an invented handle axis.",
+   "Opening boundaries estimated from public image/grid and conservative current per-geom bounds; mesh vertices for fixed lid parts are unavailable, aperture uncertainty about 3 mm.",
+   "Drop through the opening and stable interior landing remain unmeasured; no force control or after-release correction.",
+   "Pinned experience returns no compatible turn or pickup recipe; current F remains unknown.",
+   "Through-mode support_z is the actual interior floor top z=0.898 from observed sorter geom246. The final keypoint is the release position, not interior rest. Initial two rejected samples used 0.990 before neutral schema clarification; no sample was admitted."
+  ]
+ },
+ "plan_with_wrists_is": "nominal object targets with one rigid-hold palm/right_palm_link pose; not final-row samples; see generated_keypoints",
+ "generated_keypoints": {
+  "schema": "generated_keypoints_v1",
+  "source": "scene.npz",
+  "frame": "scene world; positions in metres; poses [x, y, z, qw, qx, qy, qz]",
+  "target_is": "the nominal keypoint unchanged, including any nominal wrist; it is not the sampled object pose",
+  "row_is": "rows.keypoints[].row: chronological match, or nearest remaining row when met is false; not nearest_row",
+  "object_pose_is": "scene.npz thing: the object's own mesh frame",
+  "object_middle_is": "object_pose applied to thing.middle_in_its_frame; not scene.npz middle",
+  "palm_pose_is": "scene.npz palm: right_palm_link, the frame named wrist in nominal keypoints",
+  "s0_wrist_pose_is": "scene.npz wrist: S0 wrist = palm - R(palm) d_palm",
+  "samples": [
+   {
+    "keypoint": "K1",
+    "nearest_mm": 0.07,
+    "nearest_row": 0,
+    "row": 0,
+    "met": true,
+    "matched_mm": 0.07,
+    "target": {
+     "name": "K1",
+     "x": -0.391497800839507,
+     "y": -0.4512489424868384,
+     "z": 0.9111937932280652,
+     "axis": [
+      -5.22279439544211e-05,
+      -1.2370685492040564e-05,
+      0.9999999985596041
+     ],
+     "heading_deg": 0,
+     "what": "the current measured mesh middle",
+     "wrist": [
+      -0.4936,
+      -0.4663,
+      0.9502,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.38497587759305324,
+     -0.4549380802071605,
+     0.9111713007514004,
+     0.8660253170498223,
+     -0.00020248172359604334,
+     -0.0005832942725303106,
+     0.49999976899764476
+    ],
+    "object_middle": [
+     -0.39147106269852217,
+     -0.45118807735710864,
+     0.9111642957318945
+    ],
+    "palm_pose": [
+     -0.5579158974324696,
+     -0.5011510922478298,
+     0.9976659095750998,
+     0.712520930605722,
+     0.2718738040465217,
+     0.6456045800412777,
+     0.03991596612578891
+    ],
+    "s0_wrist_pose": [
+     -0.5856780947433631,
+     -0.4942272487842008,
+     0.9960448845167558,
+     0.7125209306057219,
+     0.27187380404652167,
+     0.6456045800412776,
+     0.039915966125788904
+    ]
+   },
+   {
+    "keypoint": "K2",
+    "nearest_mm": 1.28,
+    "nearest_row": 213,
+    "row": 212,
+    "met": true,
+    "matched_mm": 1.71,
+    "target": {
+     "name": "K2",
+     "x": -0.391497800839507,
+     "y": -0.4512489424868384,
+     "z": 1.14,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "heading_deg": 0,
+     "what": "lift clear of table",
+     "wrist": [
+      -0.4936,
+      -0.4663,
+      1.179,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.38497374704974946,
+     -0.45590100484529317,
+     1.138542135089261,
+     0.8660228858353038,
+     -2.634526451820995e-07,
+     2.87589702699896e-06,
+     0.5000043611821322
+    ],
+    "object_middle": [
+     -0.39146897534677866,
+     -0.45215107026331147,
+     1.1385421532363365
+    ],
+    "palm_pose": [
+     -0.4998476708160529,
+     -0.48400481077455915,
+     1.1754655020759357,
+     0.7594044575945933,
+     0.3476529577820235,
+     0.5286248565237117,
+     0.15165108570714983
+    ],
+    "s0_wrist_pose": [
+     -0.5262453776683194,
+     -0.4758122781333139,
+     1.1678924965998028,
+     0.7594044575945933,
+     0.3476529577820235,
+     0.5286248565237117,
+     0.15165108570714983
+    ]
+   },
+   {
+    "keypoint": "K3",
+    "nearest_mm": 0.04,
+    "nearest_row": 236,
+    "row": 233,
+    "met": true,
+    "matched_mm": 1.18,
+    "target": {
+     "name": "K3",
+     "x": -0.391497800839507,
+     "y": -0.405,
+     "z": 1.16,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "heading_deg": 0,
+     "what": "free-air in-hand alignment",
+     "wrist": [
+      -0.4936,
+      -0.4201,
+      1.199,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.3852791008075613,
+     -0.4098734184117497,
+     1.1597617559337035,
+     0.8660195926104617,
+     2.5415954063578994e-13,
+     8.485035590810597e-13,
+     0.5000100651135037
+    ],
+    "object_middle": [
+     -0.39177437850092217,
+     -0.40612356938997185,
+     1.1597617559337132
+    ],
+    "palm_pose": [
+     -0.5001528285515306,
+     -0.43797886057956975,
+     1.1966844873273141,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ],
+    "s0_wrist_pose": [
+     -0.5265506075921947,
+     -0.42978665043307906,
+     1.1891113846135242,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ]
+   },
+   {
+    "keypoint": "K4",
+    "nearest_mm": 0.01,
+    "nearest_row": 480,
+    "row": 480,
+    "met": true,
+    "matched_mm": 0.01,
+    "target": {
+     "name": "K4",
+     "x": -0.355,
+     "y": -0.35,
+     "z": 1.16,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "heading_deg": 0,
+     "what": "continue with aligned profile",
+     "wrist": [
+      -0.4571,
+      -0.3651,
+      1.199,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.3549954501113663,
+     -0.35749240579711544,
+     1.1599972946951795,
+     0.999999999932462,
+     -2.041387892059987e-13,
+     8.619060326564565e-13,
+     1.1622230974728254e-05
+    ],
+    "object_middle": [
+     -0.3549956244448309,
+     -0.3499924057991416,
+     1.1599972946951764
+    ],
+    "palm_pose": [
+     -0.4698691778553357,
+     -0.38559784796493546,
+     1.19692002608879,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ],
+    "s0_wrist_pose": [
+     -0.4962669568959998,
+     -0.3774056378184448,
+     1.189346923375,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ]
+   },
+   {
+    "keypoint": "K5",
+    "nearest_mm": 0.98,
+    "nearest_row": 507,
+    "row": 507,
+    "met": true,
+    "matched_mm": 0.98,
+    "target": {
+     "name": "K5",
+     "x": -0.3225,
+     "y": -0.2925,
+     "z": 1.115,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "heading_deg": 0,
+     "what": "over matching triangular opening",
+     "wrist": [
+      -0.4246,
+      -0.3076,
+      1.154,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.32272950386864485,
+     -0.3004065027273645,
+     1.1158656222596217,
+     0.999999999932462,
+     -2.041387892059987e-13,
+     8.619060326564565e-13,
+     1.1622230974728254e-05
+    ],
+    "object_middle": [
+     -0.32272967820210946,
+     -0.29290650272939067,
+     1.1158656222596186
+    ],
+    "palm_pose": [
+     -0.4376032316126143,
+     -0.32851194489518454,
+     1.1527883536532322,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ],
+    "s0_wrist_pose": [
+     -0.46400101065327837,
+     -0.32031973474869385,
+     1.1452152509394422,
+     0.7594041264586698,
+     0.3476503836041321,
+     0.5286251022837073,
+     0.15165778823715123
+    ]
+   },
+   {
+    "keypoint": "K6",
+    "nearest_mm": 8.5,
+    "nearest_row": 564,
+    "row": 564,
+    "met": false,
+    "matched_mm": null,
+    "target": {
+     "name": "K6",
+     "x": -0.3225,
+     "y": -0.2925,
+     "z": 1.036,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "heading_deg": 0,
+     "what": "release above the upward opening to pass fully inside",
+     "wrist": [
+      -0.4246,
+      -0.3076,
+      1.075,
+      0.7604,
+      0.3572,
+      0.5275,
+      0.1264
+     ]
+    },
+    "object_pose": [
+     -0.3183204373113979,
+     -0.2926056971612206,
+     1.0357271783764497,
+     0.9999999998848068,
+     2.2500168290057183e-06,
+     -9.499865054465177e-06,
+     1.1622230974173139e-05
+    ],
+    "object_middle": [
+     -0.31832061164518316,
+     -0.2851056971633227,
+     1.0357272121250458
+    ],
+    "palm_pose": [
+     -0.4330421811595534,
+     -0.3204412894507517,
+     1.0787870539950548,
+     0.7594078926914332,
+     0.34765062169775157,
+     0.5286183903360903,
+     0.15166177880271842
+    ],
+    "s0_wrist_pose": [
+     -0.45943983237459224,
+     -0.31224904902754536,
+     1.0712135384801078,
+     0.7594078926914332,
+     0.34765062169775157,
+     0.5286183903360903,
+     0.15166177880271842
+    ]
+   }
+  ]
+ },
+ "scores": {
+  "ok": true,
+  "C": 1,
+  "I": 0.3211,
+  "F": null,
+  "P_hold": null,
+  "q_setdown": null,
+  "u": null,
+  "untested": true,
+  "model": {
+   "status": "unvalidated",
+   "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r16_link64_coverplan",
+    "observation_source": "simulator_state",
+    "physics": {
+     "stepping": "train",
+     "contact": "table",
+     "timestep": 0.005,
+     "decimation": 4
+    }
+   },
+   "reason": "no qualified predictor for the selected S0 runtime",
+   "asked": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/model/current/model.pt"
+  },
+  "I_track": 0.3906,
+  "IF": null,
+  "E": null,
+  "order": 0.3211,
+  "order_is": "C x I (no model: F is None)",
+  "clear": {
+   "asked": true,
+   "C": 1,
+   "source_receipt": {
+    "observation_runtime_identity": {
+     "schema_version": 1,
+     "release": "r16_link64_coverplan",
+     "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+     "manifest_sha256": "1ded5f4c69b0bc8b4a24c3d4665b01f980d235c093568b69dcf94f1214dfb736",
+     "initial_source_sha256": {
+      "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+      "handson_bridge/skill_server.py": "00c06b6921c91ae493874100857cbc495938912c88f1f1d0702b7ff96d36e4f2",
+      "s2/dexharness/cap/agent/session.py": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+     },
+     "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+     "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+     "physics": {
+      "s0_physics": "train+step",
+      "s0_contact": "table",
+      "timestep_s": 0.005,
+      "substeps_per_tick": 4,
+      "arm_servo": "implicit",
+      "arm_kp": 3350.0
+     }
+    },
+    "look_dir": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t17_body_observation_20261215/look_current",
+    "look_sha256": "4a04cd9ebd1828c74170405550239f4b344c4f9ccb70f4c12635b85f7b668af9",
+    "profile_sha256": "bc13503b661b1ffa313be7e96134d1e9c0c9de192583273cbac8d9f08b6defb7",
+    "source_kind": "perception.world",
+    "provider_call": "call-000003-perception-world",
+    "world_input_sha256": "181ecb55f1ed432b012dca06c43fbdeda63a85b328f25e2b3d003e8b9a76ff95",
+    "world_output_sha256": "98c35133542e9ecf5ddda50903a75a522ac77984fea449b0c358413abb5f58af",
+    "locate_input_sha256": "a815232e0909ce28ce2401a204f3b1e92f9af3cd5bb926c68bfc83235c8fc46d",
+    "run_folder": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/runs/live/daily50_t17_shape_sorter/20261215T113040Z-ba943d8d",
+    "world_digest": "cb1fdd143d9e58b3329117cb3fd96e3efe05a447061db559e874c2940d87ca35",
+    "source_mode": "same_run_initial_worlds/1",
+    "index_sha256": "663dc8d04d413b171f841f643c9b9e2aea1434121f13220b2533ff7468cce68d",
+    "capture_complete_sha256": "3c71e800bfa94a2db409fbb45d2c694d9d97b2d8ff9a0a3ea0a2b4e7dbf65729",
+    "normal_close_sha256": "acc6f65d233e6a9574b8773e41891312547810fc35cb3201ccb6de61a1f19f3f",
+    "initial_pose_sha256": "59de467265124785151d708fbf4042c70113c7c9fddac2946fb991e2d91bd875",
+    "object_index": 0,
+    "segment_id": 1,
+    "geometry_mode": "simulator_gt_collision",
+    "body_ref": {
+     "body": "block",
+     "geometry_sha256": "69fe17f0a25cd456763f48e8fd19bf7b6281a48a12e6f4ce5002d7be3271faf0"
+    },
+    "snapshot_sha256": "bef76c72748a75d70730ca5937e7d1cf535e9cad37198666b2725255f17ad0bc",
+    "compiled_geometry_sha256": "2e31de71082d8b159827be4ed2af3bc1f6fcc71fe40d126f169f9f9b90288d54",
+    "launch_id": "96dbddbdc4ac427a7718b1c87c17b3d4",
+    "collision_domain": {
+     "frame": "world",
+     "lower": [
+      -2.613791125208032,
+      -2.613791125208032,
+      -2.613791125208032
+     ],
+     "scope": "collision_geometry_inside_declared_domain",
+     "upper": [
+      2.613791125208032,
+      2.613791125208032,
+      2.613791125208032
+     ]
+    },
+    "world_stats_sha256": "3e4f398b0a09b6cdd66ac32f179debc49b0fd65523f3bf6e96482369d3ed8155",
+    "manifest_sha256": "0026c989ed4b763a8d8b7e115450e27771fbd8a561f97c02f0b269af4d3184c3"
+   },
+   "margin_mm": null,
+   "least_room_mm": null,
+   "body": null,
+   "link": null,
+   "row": null,
+   "phase": null,
+   "segment": null,
+   "asked_mm": null,
+   "found_mm": null,
+   "planner_kind": null,
+   "waivable": false,
+   "near_miss": false,
+   "accepted_with": {
+    "held_thing_model": "held+surface",
+    "contact_clearance_m": 0.005,
+    "approach_hand_model": "open",
+    "declared_contacts": [
+     {
+      "segment": "s0/approach",
+      "kind": "free",
+      "exclude_the_things_own_points": false,
+      "held_thing_modelled": false,
+      "contact_links": [],
+      "contact_with_box_centre_half_m": null,
+      "margin_m": null,
+      "the_planner_then": "nothing is exempt"
+     },
+     {
+      "segment": "s0/contact",
+      "kind": "follow",
+      "exclude_the_things_own_points": true,
+      "held_thing_modelled": false,
+      "contact_links": [
+       "fingers"
+      ],
+      "contact_with_box_centre_half_m": null,
+      "margin_m": null,
+      "the_planner_then": "the thing's own points are out of the world; the fingers are exempt from the scene inside the planner's grasp zone (a sphere around the thing's place at the look, half its largest extent + 0.10 m)"
+     },
+     {
+      "segment": "s0/loaded",
+      "kind": "follow",
+      "exclude_the_things_own_points": true,
+      "held_thing_modelled": true,
+      "contact_links": [],
+      "contact_with_box_centre_half_m": null,
+      "margin_m": null,
+      "the_planner_then": "the thing's own points are out of the world; nothing else is exempt"
+     },
+     {
+      "segment": "s0/set_down",
+      "kind": "follow",
+      "exclude_the_things_own_points": true,
+      "held_thing_modelled": true,
+      "contact_links": [
+       "finger_links",
+       "attached"
+      ],
+      "contact_with_box_centre_half_m": [
+       -0.3342,
+       -0.3009,
+       0.9271,
+       0.1367,
+       0.1385,
+       0.0971
+      ],
+      "margin_m": null,
+      "the_planner_then": "the surface box stays in the world; within 10 mm of it every finger link and the held thing may touch what lies there; flange, palm shell, arm keep the margin"
+     }
+    ]
+   },
+   "planner_calls": 1,
+   "parts": {
+    "ladder": true,
+    "binder": true,
+    "commit": true,
+    "ticks": null,
+    "first_call_accepted_as_written": true,
+    "look": true
+   },
+   "scene_object": null,
+   "scene_at": null,
+   "support_seen": {
+    "z": 0.89,
+    "thing_number": null,
+    "from": "the table height of the view (no numbered thing under the last keypoint)",
+    "read_from": "the boxes",
+    "through": true,
+    "recess": null,
+    "the_hand_stops_above_the_landing": true,
+    "landing_middle": [
+     -0.3225,
+     -0.2925,
+     0.9117
+    ],
+    "middle_above_support_m": 0.0217,
+    "is": "the table of the view"
+   },
+   "world_thing": null,
+   "note": null,
+   "says": "clear: the planner takes the rows (the held thing as held+surface, 5 mm in the contact stretches, the approach with the open hand)",
+   "is": "taken (where the room is least is not measured in a search: clear='margin' measures it)",
+   "release": "r16_link64_coverplan",
+   "seconds": 2.585,
+   "refuse": {
+    "C": 1,
+    "source_receipt": {
+     "observation_runtime_identity": {
+      "schema_version": 1,
+      "release": "r16_link64_coverplan",
+      "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+      "manifest_sha256": "1ded5f4c69b0bc8b4a24c3d4665b01f980d235c093568b69dcf94f1214dfb736",
+      "initial_source_sha256": {
+       "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+       "handson_bridge/skill_server.py": "00c06b6921c91ae493874100857cbc495938912c88f1f1d0702b7ff96d36e4f2",
+       "s2/dexharness/cap/agent/session.py": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+      },
+      "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+      "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+      "physics": {
+       "s0_physics": "train+step",
+       "s0_contact": "table",
+       "timestep_s": 0.005,
+       "substeps_per_tick": 4,
+       "arm_servo": "implicit",
+       "arm_kp": 3350.0
+      }
+     },
+     "look_dir": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t17_body_observation_20261215/look_current",
+     "look_sha256": "4a04cd9ebd1828c74170405550239f4b344c4f9ccb70f4c12635b85f7b668af9",
+     "profile_sha256": "bc13503b661b1ffa313be7e96134d1e9c0c9de192583273cbac8d9f08b6defb7",
+     "source_kind": "perception.world",
+     "provider_call": "call-000003-perception-world",
+     "world_input_sha256": "181ecb55f1ed432b012dca06c43fbdeda63a85b328f25e2b3d003e8b9a76ff95",
+     "world_output_sha256": "98c35133542e9ecf5ddda50903a75a522ac77984fea449b0c358413abb5f58af",
+     "locate_input_sha256": "a815232e0909ce28ce2401a204f3b1e92f9af3cd5bb926c68bfc83235c8fc46d",
+     "run_folder": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/runs/live/daily50_t17_shape_sorter/20261215T113040Z-ba943d8d",
+     "world_digest": "cb1fdd143d9e58b3329117cb3fd96e3efe05a447061db559e874c2940d87ca35",
+     "source_mode": "same_run_initial_worlds/1",
+     "index_sha256": "663dc8d04d413b171f841f643c9b9e2aea1434121f13220b2533ff7468cce68d",
+     "capture_complete_sha256": "3c71e800bfa94a2db409fbb45d2c694d9d97b2d8ff9a0a3ea0a2b4e7dbf65729",
+     "normal_close_sha256": "acc6f65d233e6a9574b8773e41891312547810fc35cb3201ccb6de61a1f19f3f",
+     "initial_pose_sha256": "59de467265124785151d708fbf4042c70113c7c9fddac2946fb991e2d91bd875",
+     "object_index": 0,
+     "segment_id": 1,
+     "geometry_mode": "simulator_gt_collision",
+     "body_ref": {
+      "body": "block",
+      "geometry_sha256": "69fe17f0a25cd456763f48e8fd19bf7b6281a48a12e6f4ce5002d7be3271faf0"
+     },
+     "snapshot_sha256": "bef76c72748a75d70730ca5937e7d1cf535e9cad37198666b2725255f17ad0bc",
+     "compiled_geometry_sha256": "2e31de71082d8b159827be4ed2af3bc1f6fcc71fe40d126f169f9f9b90288d54",
+     "launch_id": "96dbddbdc4ac427a7718b1c87c17b3d4",
+     "collision_domain": {
+      "frame": "world",
+      "lower": [
+       -2.613791125208032,
+       -2.613791125208032,
+       -2.613791125208032
+      ],
+      "scope": "collision_geometry_inside_declared_domain",
+      "upper": [
+       2.613791125208032,
+       2.613791125208032,
+       2.613791125208032
+      ]
+     },
+     "world_stats_sha256": "3e4f398b0a09b6cdd66ac32f179debc49b0fd65523f3bf6e96482369d3ed8155",
+     "manifest_sha256": "0026c989ed4b763a8d8b7e115450e27771fbd8a561f97c02f0b269af4d3184c3"
+    },
+    "R": 1,
+    "would_refuse": null,
+    "at_step": null,
+    "release": "r16_link64_coverplan",
+    "judged": "bundle_rows",
+    "look": {
+     "R": 1,
+     "found_in": null,
+     "of": null,
+     "thing": 1,
+     "mm": 0.0
+    },
+    "binder": {
+     "R": 1,
+     "f_pre": 27,
+     "f_cut": 137,
+     "raise_mm": 0.0,
+     "max_joint_speed_rad_s": 0.5,
+     "link": null,
+     "clearance_mm": null,
+     "said": null
+    },
+    "planner": {
+     "R": 1,
+     "ladder": true,
+     "commit": true,
+     "planner_calls": 1,
+     "near_miss_taken": false,
+     "kind": null
+    },
+    "ticks": {
+     "R": null,
+     "plan_rows": null,
+     "tick_budget": 3000
+    },
+    "says": "clear: the planner takes the rows (the held thing as held+surface, 5 mm in the contact stretches, the approach with the open hand)",
+    "why": null,
+    "seconds": 2.585
+   },
+   "finger_room_mm": 20.0,
+   "finger_room": {
+    "mm": 20.0,
+    "link": null,
+    "row": 27,
+    "phase": "contact",
+    "phase_word": "contact",
+    "recording_frame": 77,
+    "rows": [
+     27,
+     137
+    ],
+    "phases_of_the_rows": [
+     "contact"
+    ],
+    "rows_inside": 0,
+    "first_row_inside": null,
+    "against": null,
+    "scene": null,
+    "box": null,
+    "raise_mm": 0.0,
+    "seen_to_mm": 20.0,
+    "agrees_with_the_binder": true,
+    "seconds": 0.0097,
+    "is": "information only: the least signed distance of a PLANNED finger link to the seen scene (the recorded planner world without the thing and without what its columns hold above the table) over the binder's contact rows, no contact zone applied; negative = inside; 20 = nothing within 20 mm"
+   },
+   "carry_room_mm": 20.0,
+   "carry_room": {
+    "mm": 20.0,
+    "link": null,
+    "row": 153,
+    "phase": "loaded_curve",
+    "phase_word": "carry",
+    "stretch": "s0/loaded",
+    "rows": [
+     153,
+     558
+    ],
+    "rows_before_the_let_go": 405,
+    "rows_asked": 52,
+    "rows_inside": 0,
+    "first_row_inside": null,
+    "against": null,
+    "scene": null,
+    "box": null,
+    "seen_to_mm": 20.0,
+    "seconds": 0.0028,
+    "is": "information only: the least signed distance of a PLANNED finger link to the seen scene (the recorded planner world without the thing and without what its columns hold above the table) over the rows after the pick-up to the let-go row (the carry and the set-down), on the accepted plan's own joint rows, no contact zone and no action window applied; negative = inside; 20 = nothing within 20 mm"
+   },
+   "scene_relation": null,
+   "scene_thing": null,
+   "scene_is": null,
+   "depth": null,
+   "needs_mm": null,
+   "depth_is": null,
+   "flange": {
+    "clear": true,
+    "depth_mm": 0.0,
+    "nearest_mm": 46.5,
+    "rows": null,
+    "rows_inside": 0,
+    "worst_row": 556,
+    "phase": "carry",
+    "body": "the wrist flange (attachment_right)"
+   }
+  },
+  "ik": {
+   "I": 0.3211,
+   "I_track": 0.3906,
+   "feasible": true,
+   "m_lim": 0.404,
+   "m_vel": 0.7948,
+   "m_cond": 1.0,
+   "within_eps": true,
+   "one_branch": true,
+   "worst": {
+    "reach": {
+     "row": 66,
+     "phase": "contact",
+     "miss_mm": 0.5,
+     "miss_deg": 0.09,
+     "wrist_from_the_shoulder_m": 0.502
+    },
+    "joint_limit": {
+     "row": 852,
+     "phase": "leave",
+     "joint": 4,
+     "room_rad": 0.0808
+    },
+    "joint_speed": {
+     "row": 128,
+     "phase": "contact",
+     "joint": 7,
+     "rad_s": 0.58,
+     "limit_rad_s": 2.827,
+     "wrist_speed_m_s": 0.017
+    },
+    "conditioning": {
+     "row": 852,
+     "phase": "leave",
+     "sigma_min": 0.1529
+    }
+   },
+   "first_row_out_of_reach": null,
+   "first_row_over_the_joint_speed": null,
+   "rows_evaluated": 878,
+   "rows": 878,
+   "postures_for_the_first_row": 4,
+   "start": {
+    "is": "start='best': the best of the first row's postures (the executor must start the arm in ik.start.joints_at_row_0)",
+    "joints_at_row_0": [
+     1.0215,
+     1.4416,
+     -0.9342,
+     -1.6902,
+     -0.7504,
+     -0.3726,
+     -0.1299
+    ],
+    "rank": 3
+   },
+   "best_start": {
+    "I": 0.3211,
+    "I_track": 0.3906,
+    "rank": 3,
+    "of": 4,
+    "joints_at_row_0": [
+     1.0215,
+     1.4416,
+     -0.9342,
+     -1.6902,
+     -0.7504,
+     -0.3726,
+     -0.1299
+    ],
+    "says": "another starting posture of the arm follows the rows better; the planner as built takes the nearest one, so the executor has to put the arm in this posture before the first row (the bundle carries it: arm.start_is_the_planners_default false)"
+   },
+   "track": {
+    "m_res": 0.9668295909632446,
+    "max_miss_mm": 0.4975561355513308,
+    "max_miss_deg": 0.2849336590010782,
+    "worst_row": 66,
+    "rows_lagging": 0,
+    "rows_at_nearest_posture": 0
+   },
+   "constants": {
+    "eps_mm": 3.0,
+    "eps_deg": 2.0,
+    "delta_rad": 0.2,
+    "qdot_max_rad_s": 2.827433388230814
+   },
+   "posture": {
+    "fired": true,
+    "tried": 3,
+    "of": 3,
+    "k": "all",
+    "rank": 3,
+    "joints_at_row_0": [
+     1.0215,
+     1.4416,
+     -0.9342,
+     -1.6902,
+     -0.7504,
+     -0.3726,
+     -0.1299
+    ],
+    "I_default": 0.1105,
+    "I": 0.3211,
+    "I_track": 0.3906,
+    "is": "the planner always starts the arm in the first row's posture nearest the home bend (I_default is that start's score); this candidate is scored from posture rank 3 instead, the bundle carries it (arm.start_is_the_planners_default false) and the executor's free approach ends in ik.start.joints_at_row_0"
+   }
+  },
+  "weakest": null,
+  "reasons": [
+   {
+    "about": "arm",
+    "kind": "joint_limit",
+    "margin": 0.404,
+    "row": 852,
+    "phase": "leave",
+    "joint": 4,
+    "room_rad": 0.0808,
+    "says": "what holds I down: joint 4 comes within 0.08 rad of its limit at row 852 (leave)",
+    "try": [
+     "another turn of the grasp about the vertical",
+     "move that stretch of the path"
+    ]
+   },
+   {
+    "about": "s0",
+    "kind": "unvalidated",
+    "says": "No qualified prediction for this runtime. F is unknown; order uses deterministic C/I only.",
+    "try": [
+     "select offline using geometry/IK and compatible experience; freeze references before one scene execution"
+    ]
+   },
+   {
+    "about": "geometry",
+    "kind": "turn_geometry",
+    "says": "Explicit geometry checked on final dense mesh-object/S0-wrist references; native same-run turn, contact and tracking admission still required.",
+    "status": "verified_reference"
+   },
+   {
+    "about": "geometry",
+    "kind": "turn_material_point_sweep",
+    "says": "Entry S0 wrist-origin proxy in wrist coordinates: scene max 142.7 mm at row 325, path 149.4 mm, peak 335.1 mm/s; bench max 142.7 mm at row 325, path 149.4 mm, peak 335.1 mm/s. This is not a measured contact centroid or a success prediction; physical delivery is measured only by the one frozen scene execution."
+   }
+  ],
+  "rule": {
+   "wrist_fixed": {
+    "ok": true,
+    "moves_mm": 0.55,
+    "turns_deg": 0.0,
+    "allowed_mm": 3.0,
+    "allowed_deg": 2.0,
+    "row": 557,
+    "recorded_turn_in_the_hand_on_the_carry": false,
+    "flat_ground_copy": {
+     "moves_mm": 0.45,
+     "turns_deg": 0.0,
+     "declared_turn_in_the_hand": {
+      "rows": [
+       241,
+       440
+      ],
+      "before": {
+       "rows": [
+        153,
+        240
+       ],
+       "moves_mm": 0.0,
+       "turns_deg": 0.0
+      },
+      "after": {
+       "rows": [
+        441,
+        558
+       ],
+       "moves_mm": 0.45,
+       "turns_deg": 0.0
+      },
+      "inside": {
+       "wrist_moves_in_the_world_mm": 0.0,
+       "wrist_turns_in_the_world_deg": 0.0,
+       "profile": "still",
+       "expected_world_pose": {
+        "thing": {
+         "position_error_mm": 5.4959967249960235e-05,
+         "attitude_error_deg": 2.9575586669421963e-06
+        },
+        "wrist": {
+         "position_error_mm": 0.0,
+         "attitude_error_deg": 0.0
+        }
+       },
+       "allowed_position_error_mm": 3.0,
+       "allowed_attitude_error_deg": 2.0,
+       "ok": true
+      },
+      "relative_pose": {
+       "turned_by_deg": 60.0,
+       "declared_deg": -60.0,
+       "off_the_declared_turn_deg": 0.0,
+       "off_the_declared_translation_mm": 0.0
+      },
+      "ok": true
+     }
+    },
+    "declared_turn_in_the_hand": {
+     "rows": [
+      241,
+      440
+     ],
+     "before": {
+      "rows": [
+       153,
+       240
+      ],
+      "moves_mm": 0.0,
+      "turns_deg": 0.0
+     },
+     "after": {
+      "rows": [
+       441,
+       557
+      ],
+      "moves_mm": 0.55,
+      "turns_deg": 0.0
+     },
+     "inside": {
+      "wrist_moves_in_the_world_mm": 0.0,
+      "wrist_turns_in_the_world_deg": 0.0,
+      "profile": "still",
+      "expected_world_pose": {
+       "thing": {
+        "position_error_mm": 4.4527568325964507e-07,
+        "attitude_error_deg": 0.0
+       },
+       "wrist": {
+        "position_error_mm": 0.0,
+        "attitude_error_deg": 0.0
+       }
+      },
+      "allowed_position_error_mm": 3.0,
+      "allowed_attitude_error_deg": 2.0,
+      "ok": true
+     },
+     "relative_pose": {
+      "turned_by_deg": 60.0,
+      "declared_deg": -60.0,
+      "off_the_declared_turn_deg": 0.0,
+      "off_the_declared_translation_mm": 0.0
+     },
+     "ok": true
+    },
+    "is": "the wrist against the held thing BEFORE and AFTER the declared turn in the hand (moves_mm, turns_deg: the larger of the two stretches); inside the window both world poses follow the declared paired profile (declared_turn_in_the_hand.inside)"
+   }
+  },
+  "forms": {
+   "hold_differs_mm": 0.0,
+   "hold_differs_deg": 0.0,
+   "rows_before_the_carry_differ_mm": 0.0
+  },
+  "motion": {
+   "seconds": 17.56,
+   "by_phase": {
+    "approach": {
+     "rows": [
+      0,
+      14
+     ],
+     "object": {
+      "speed_peak_m_s": 0.004,
+      "acc_peak_m_s2": 0.37,
+      "tip_max_deg": 0.1,
+      "turn_rate_peak_deg_s": 1.2,
+      "height_over_start_m": 0.0
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.114,
+      "turn_rate_peak_deg_s": 15.8,
+      "to_surface_mm": 182.6,
+      "to_middle_mm": 203.9
+     }
+    },
+    "contact": {
+     "rows": [
+      15,
+      137
+     ],
+     "object": {
+      "speed_peak_m_s": 0.067,
+      "acc_peak_m_s2": 1.36,
+      "tip_max_deg": 6.8,
+      "turn_rate_peak_deg_s": 54.4,
+      "height_over_start_m": 0.009
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.086,
+      "turn_rate_peak_deg_s": 24.8,
+      "to_surface_mm": 134.9,
+      "to_middle_mm": 158.1
+     }
+    },
+    "lift": {
+     "rows": [
+      138,
+      152
+     ],
+     "object": {
+      "speed_peak_m_s": 0.176,
+      "acc_peak_m_s2": 1.61,
+      "tip_max_deg": 5.8,
+      "turn_rate_peak_deg_s": 29.6,
+      "height_over_start_m": 0.049
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.097,
+      "turn_rate_peak_deg_s": 26.7,
+      "to_surface_mm": 124.3,
+      "to_middle_mm": 143.8
+     }
+    },
+    "carry": {
+     "rows": [
+      153,
+      558
+     ],
+     "object": {
+      "speed_peak_m_s": 0.15,
+      "acc_peak_m_s2": 1.01,
+      "tip_max_deg": 1.3,
+      "turn_rate_peak_deg_s": 134.6,
+      "height_over_start_m": 0.253
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.15,
+      "turn_rate_peak_deg_s": 3.8,
+      "to_surface_mm": 116.8,
+      "to_middle_mm": 146.9
+     }
+    },
+    "let-go": {
+     "rows": [
+      559,
+      806
+     ],
+     "object": {
+      "speed_peak_m_s": 0.047,
+      "acc_peak_m_s2": 0.94,
+      "tip_max_deg": 0.1,
+      "turn_rate_peak_deg_s": 0.0,
+      "height_over_start_m": 0.122
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.125,
+      "turn_rate_peak_deg_s": 0.0,
+      "to_surface_mm": 157.7,
+      "to_middle_mm": 189.7
+     }
+    },
+    "leave": {
+     "rows": [
+      807,
+      879
+     ],
+     "object": {
+      "speed_peak_m_s": 0.0,
+      "acc_peak_m_s2": 0.0,
+      "tip_max_deg": 0.1,
+      "turn_rate_peak_deg_s": 0.0,
+      "height_over_start_m": -0.015
+     },
+     "wrist": {
+      "speed_peak_m_s": 0.15,
+      "turn_rate_peak_deg_s": 0.0,
+      "to_surface_mm": 345.6,
+      "to_middle_mm": 373.7
+     }
+    }
+   },
+   "by_phase_is": "the flat-ground copy (what S0 is asked)",
+   "wrist_motion": {
+    "scene": {
+     "full": {
+      "rows": [
+       0,
+       877
+      ],
+      "net_deg": 21.19504914647297,
+      "max_excursion_deg": 21.19504914647297,
+      "path_deg": 38.94230295732168,
+      "peak_rate_deg_s": 26.681927217896167
+     },
+     "held": {
+      "rows": [
+       132,
+       557
+      ],
+      "net_deg": 7.400111028400379,
+      "max_excursion_deg": 7.400111028400379,
+      "path_deg": 10.484574151270806,
+      "peak_rate_deg_s": 26.681927217896167
+     }
+    },
+    "bench": {
+     "full": {
+      "rows": [
+       0,
+       879
+      ],
+      "net_deg": 21.195039102465497,
+      "max_excursion_deg": 21.195039102465497,
+      "path_deg": 38.94229172116453,
+      "peak_rate_deg_s": 26.681927217896554
+     },
+     "held": {
+      "rows": [
+       132,
+       558
+      ],
+      "net_deg": 7.400100277535812,
+      "max_excursion_deg": 7.400100277535812,
+      "path_deg": 10.484562915114045,
+      "peak_rate_deg_s": 26.681927217896554
+     }
+    }
+   }
+  },
+  "checks": {
+   "carry_speed_peak_m_s": 0.15,
+   "carry_acc_peak_m_s2": 1.01,
+   "lowest_point_before_the_let_go_mm": -1.73,
+   "lowest_point_row": 128,
+   "lowest_point_phase": "contact",
+   "rows": 880,
+   "outside_the_probed_range": []
+  },
+  "budget": {
+   "tick_budget": 3000,
+   "rows": 878,
+   "share": 0.293,
+   "inside": true,
+   "note": "one row is one tick; the arm's free approach to the first row and the plan's other calls also take ticks"
+  },
+  "place": {
+   "kind": "let go above the place (through)",
+   "drop_m": 0.1168,
+   "last_keypoint_above_rest_m": 0.1168,
+   "by": "the program's through rule on the plan's place.support_z and place.through",
+   "at_the_release_row": {
+    "row": 557,
+    "thing_lowest_over_the_support_mm": null,
+    "support_z": null,
+    "support_is": null,
+    "gap_asked_mm": 0.0,
+    "thing_middle_from_the_last_keypoint_mm": [
+     4.33,
+     7.66,
+     5.32
+    ],
+    "thing_middle_from_the_carried_point_mm": [
+     13.92,
+     12.29,
+     -0.4
+    ],
+    "at_the_first_row_mm": [
+     -3.68,
+     18.2,
+     -0.4
+    ],
+    "flat_copy_thing_lowest_over_its_start_mm": 122.6
+   },
+   "middle": "thing: the keypoints are the thing's own middle"
+  },
+  "grasp": {
+   "from": "the plan's \"hand\"",
+   "recording": "batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+   "supplier": "noitom",
+   "recorded_on": "cyl50_noitom",
+   "psi_deg": 60.0,
+   "measured": null,
+   "frames": {
+    "f_pre": 65,
+    "f_cut": 187,
+    "onset": 182,
+    "f_hold": 202,
+    "recipe_f_pre": 65,
+    "recipe_f_cut": 187,
+    "advance": 18
+   },
+   "wrist_to_surface_mm_held": 116.8,
+   "wrist_offset": null
+  },
+  "rows": {
+   "scene": 878,
+   "bench": 880,
+   "attach_row": 132,
+   "release_row": 558,
+   "bench_attach_row": 132,
+   "bench_release_row": 559,
+   "grasp_time_scale": 1.0,
+   "slowed": null
+  },
+  "warnings": [
+   "K1 is 13 mm from the thing's middle as it lies now (the generator starts from the thing, not from K1)"
+  ],
+  "other_calls_not_scored": [],
+  "options": {
+   "release_form": "sink",
+   "rules": {
+    "v_carry_m_s": 0.15
+   },
+   "grasp_offset": {
+    "along_m": 0,
+    "side_m": 0
+   },
+   "raise_m": 0.02,
+   "settle": false,
+   "start": "best",
+   "middle": "thing"
+  },
+  "resolved": {
+   "recording": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/noitom/trajectories/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166.npz",
+   "psi_deg": 59.99999999999999,
+   "psi_rad": 1.0471975511965976,
+   "place": {
+    "through": true,
+    "drop_m": 0.11679836478624539
+   },
+   "middle": "thing",
+   "keypoints": [
+    [
+     -0.38781870876295377,
+     -0.4694467537880355,
+     0.9115912538243576
+    ],
+    [
+     -0.38781779817319245,
+     -0.469446574683329,
+     1.140397230920882
+    ],
+    [
+     -0.38781779817319245,
+     -0.42319763219649065,
+     1.160397230920882
+    ],
+    [
+     -0.3578151006935817,
+     -0.3719477831726866,
+     1.1603972309208948
+    ],
+    [
+     -0.32531510069381303,
+     -0.3144477831727414,
+     1.1153972309162286
+    ],
+    [
+     -0.3253151214292064,
+     -0.3144477880841166,
+     1.0363968123842786
+    ]
+   ],
+   "land_rise": "mesh",
+   "keypoints_moved_by_mm": [
+    [
+     3.68,
+     -18.2,
+     0.4
+    ],
+    [
+     3.68,
+     -18.2,
+     0.4
+    ],
+    [
+     3.68,
+     -18.2,
+     0.4
+    ],
+    [
+     -2.82,
+     -21.95,
+     0.4
+    ],
+    [
+     -2.82,
+     -21.95,
+     0.4
+    ],
+    [
+     -2.82,
+     -21.95,
+     0.4
+    ]
+   ],
+   "scene_builds": 2
+  },
+  "traj_sha": "c7bc3f43c15bbe10",
+  "seconds": {
+   "build_scene": 0.1786,
+   "build_bench": 0.1694,
+   "kinematics": 0.0425,
+   "ik": 0.1631,
+   "clear": 2.5876,
+   "cpu_total": 3.3104,
+   "model": 0.0
+  },
+  "version": "tn-search-3",
+  "keypoints": [
+   {
+    "keypoint": "K1",
+    "nearest_mm": 0.07,
+    "nearest_row": 0,
+    "row": 0,
+    "met": true,
+    "matched_mm": 0.07
+   },
+   {
+    "keypoint": "K2",
+    "nearest_mm": 1.28,
+    "nearest_row": 213,
+    "row": 212,
+    "met": true,
+    "matched_mm": 1.71
+   },
+   {
+    "keypoint": "K3",
+    "nearest_mm": 0.04,
+    "nearest_row": 236,
+    "row": 233,
+    "met": true,
+    "matched_mm": 1.18
+   },
+   {
+    "keypoint": "K4",
+    "nearest_mm": 0.01,
+    "nearest_row": 480,
+    "row": 480,
+    "met": true,
+    "matched_mm": 0.01
+   },
+   {
+    "keypoint": "K5",
+    "nearest_mm": 0.98,
+    "nearest_row": 507,
+    "row": 507,
+    "met": true,
+    "matched_mm": 0.98
+   },
+   {
+    "keypoint": "K6",
+    "nearest_mm": 8.5,
+    "nearest_row": 564,
+    "row": 564,
+    "met": false,
+    "matched_mm": null
+   }
+  ],
+  "actions": null,
+  "turn_in_hand": {
+   "kind": "turn_in_hand",
+   "at": 3,
+   "between": [
+    "K3",
+    "K4"
+   ],
+   "rows": [
+    241,
+    440
+   ],
+   "rows_added": 230,
+   "pad_rows": 50,
+   "cycles": 1,
+   "rows_per_cycle": 100,
+   "seconds_per_cycle": 2.0,
+   "turn_profile": "strokes",
+   "active_duration_s": 2.0,
+   "degrees_per_cycle": -60.0,
+   "degrees": -60.0,
+   "axis_thing": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_thing_is": "the turn's axis in the thing's own mesh frame",
+   "axis_in_the_world_at_the_stopped_row": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "declared": {
+    "about": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "about_is": "own"
+   },
+   "keypoint_from_the_stopped_row_mm": 0.22,
+   "thing_peak_turn_rate_deg_s": 134.6,
+   "wrist": "declared paired still profile; motion_gen.build_turn_steps, no finger command",
+   "profile": "motion_gen.turn_angle_rows(stroke_profile): 50 rows still, 1 cycle(s) of 2 s (a stroke over the first 0.35 of the cycle), 50 rows still",
+   "range": {
+    "degrees_per_cycle": [
+     20.0,
+     120.0
+    ],
+    "cycles": [
+     1,
+     99
+    ],
+    "max_window_rows": 10000,
+    "seconds_per_cycle": [
+     1.0,
+     18.0
+    ],
+    "scope": "bounded reference construction only; paired motion and axial-feed delivery are unvalidated for current S0"
+   },
+   "geometry": {
+    "kind": "axial_roll",
+    "axis_own": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "point_own_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "working_face_own": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "face_start_world": [
+     -0.8660370390531752,
+     0.4999798450571784,
+     -3.904623888176631e-05
+    ],
+    "face_end_world": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "max_axis_direction_deg": 2.0,
+    "max_axis_line_drift_mm": 2.0,
+    "max_face_error_deg": 5.0,
+    "preserve_face_until": "release"
+   },
+   "paired": {
+    "wrist": "still",
+    "pivot_own": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "feed_per_turn_m": 0.0
+   },
+   "pivot_thing": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "capability_status": "unvalidated for current S0; geometry, arm, support, world/palm-relative turn and contact gates still apply",
+   "contact_intent": "maintain hand contact throughout the sampled turn; no environmental contact permission",
+   "flat_copy_rows": [
+    241,
+    440
+   ],
+   "flat_copy_keypoint_from_the_stopped_row_mm": 0.22,
+   "lowest_point_under_the_middle_at_the_release_row_mm": {
+    "as_carried_without_the_turn": 21.2,
+    "turned": 21.2
+   },
+   "bench_rows": [
+    241,
+    440
+   ],
+   "geometry_validation": {
+    "status": "verified_reference",
+    "kind": "axial_roll",
+    "scene": {
+     "ok": true,
+     "errors": [],
+     "rows": [
+      240,
+      440
+     ],
+     "samples": 201,
+     "world": {
+      "max_axis_direction_deg": 8.537736462515939e-07,
+      "axis_direction_row": 316,
+      "max_axis_line_drift_mm": 1.4142806557911052e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       1.7238060700528515e-12,
+       4.0830635597138283e-13,
+       1.0000000000000002
+      ],
+      "entry_axis_point_m": [
+       -0.3849420375068332,
+       -0.40853872301739236,
+       1.1600469608525983
+      ]
+     },
+     "wrist_relative": {
+      "max_axis_direction_deg": 1.4787793334710982e-06,
+      "axis_direction_row": 316,
+      "max_axis_line_drift_mm": 1.4142806561553915e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       -0.6974323915324424,
+       0.688354499386332,
+       0.19938942403229548
+      ],
+      "entry_axis_point_m": [
+       0.08819325731076968,
+       0.013365289533902798,
+       0.11514727327631638
+      ]
+     },
+     "declared_axis_error_deg": 0.0,
+     "face_start_error_deg": 0.0022371851024920886,
+     "face_end_error_deg": 0.001331808896960165,
+     "face_retained_rows": [
+      440,
+      557
+     ],
+     "face_retained_max_error_deg": 0.0013513618706593952,
+     "face_retained_worst_row": 557,
+     "world_from_plan_q": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "bench": {
+     "ok": true,
+     "errors": [],
+     "rows": [
+      240,
+      440
+     ],
+     "samples": 201,
+     "world": {
+      "max_axis_direction_deg": 8.537736462515939e-07,
+      "axis_direction_row": 302,
+      "max_axis_line_drift_mm": 1.2627695932564109e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       1.2155067118242957e-12,
+       -1.2887066698778955e-12,
+       1.0000000000000002
+      ],
+      "entry_axis_point_m": [
+       0.04677268893800181,
+       0.02692607217792147,
+       0.2701595105765191
+      ]
+     },
+     "wrist_relative": {
+      "max_axis_direction_deg": 1.2074182697257333e-06,
+      "axis_direction_row": 302,
+      "max_axis_line_drift_mm": 1.2627695920977506e-05,
+      "axis_line_drift_row": 322,
+      "entry_axis_direction": [
+       -0.6974323915324425,
+       0.688354499386332,
+       0.19938942403229554
+      ],
+      "entry_axis_point_m": [
+       0.08819325731076971,
+       0.013365289533902806,
+       0.11514727327631648
+      ]
+     },
+     "declared_axis_error_deg": 0.0,
+     "face_start_error_deg": 0.002237184939579895,
+     "face_end_error_deg": 0.001331808896960165,
+     "face_retained_rows": [
+      440,
+      558
+     ],
+     "face_retained_max_error_deg": 0.0013509251528897356,
+     "face_retained_worst_row": 558,
+     "world_from_plan_q": [
+      0.8660254037844387,
+      -0.0,
+      -0.0,
+      -0.49999999999999994
+     ]
+    },
+    "is": "Explicit geometry checked on final dense mesh-object/S0-wrist references; native same-run turn, contact and tracking admission still required."
+   },
+   "material_point_sweep": {
+    "scene": {
+     "schema": "material_point_sweep_v1",
+     "valid": true,
+     "unknown_reason": null,
+     "point_source": "entry_s0_wrist_origin_proxy",
+     "point_is": "geometric material point; not a measured contact centroid",
+     "point_own_m": [
+      -0.0878785057696758,
+      0.11239014041471723,
+      0.029349628679569063
+     ],
+     "point_frame": "object mesh local",
+     "frame": "S0 wrist local at each reference row",
+     "turn_rows": [
+      241,
+      440
+     ],
+     "rows": [
+      240,
+      440
+     ],
+     "entry_row": 240,
+     "exit_row": 440,
+     "samples": 201,
+     "dt_s": 0.02,
+     "duration_s": 4.0,
+     "entry_in_wrist_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "exit_in_wrist_m": [
+      0.10019711831178335,
+      0.10156126650468977,
+      -0.00014777455828902594
+     ],
+     "max_displacement_mm": 142.66805952749976,
+     "max_displacement_row": 325,
+     "path_length_mm": 149.3925156784937,
+     "peak_speed_mm_s": 335.11312143944434,
+     "peak_speed_rows": [
+      307,
+      308
+     ],
+     "units": {
+      "point_own": "m",
+      "relative_position": "m",
+      "displacement": "mm",
+      "path_length": "mm",
+      "speed": "mm/s",
+      "time": "s",
+      "rows": "zero-based inclusive"
+     }
+    },
+    "bench": {
+     "schema": "material_point_sweep_v1",
+     "valid": true,
+     "unknown_reason": null,
+     "point_source": "entry_s0_wrist_origin_proxy",
+     "point_is": "geometric material point; not a measured contact centroid",
+     "point_own_m": [
+      -0.08787850576967583,
+      0.11239014041471725,
+      0.02934962867956906
+     ],
+     "point_frame": "object mesh local",
+     "frame": "S0 wrist local at each reference row",
+     "turn_rows": [
+      241,
+      440
+     ],
+     "rows": [
+      240,
+      440
+     ],
+     "entry_row": 240,
+     "exit_row": 440,
+     "samples": 201,
+     "dt_s": 0.02,
+     "duration_s": 4.0,
+     "entry_in_wrist_m": [
+      -4.963706837984789e-18,
+      -4.756321935412216e-18,
+      -9.419472824635822e-19
+     ],
+     "exit_in_wrist_m": [
+      0.10019706642044739,
+      0.10156132857261,
+      -0.00014776207558110654
+     ],
+     "max_displacement_mm": 142.6680672551786,
+     "max_displacement_row": 325,
+     "path_length_mm": 149.39254333434081,
+     "peak_speed_mm_s": 335.11312143944923,
+     "peak_speed_rows": [
+      307,
+      308
+     ],
+     "units": {
+      "point_own": "m",
+      "relative_position": "m",
+      "displacement": "mm",
+      "path_length": "mm",
+      "speed": "mm/s",
+      "time": "s",
+      "rows": "zero-based inclusive"
+     }
+    },
+    "effective_pivot_own_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pivot_source": "explicit_pivot_own",
+    "is": "dense reference geometry of an entry S0 wrist-origin proxy, not a measured contact centroid or a success prediction; physical delivery is measured only by the one frozen scene execution"
+   },
+   "paired_keyframes": {
+    "scene": [
+     {
+      "row": 240,
+      "time_s": 4.8,
+      "phase": "entry",
+      "thing": [
+       -0.3849420375068332,
+       -0.40853872301739236,
+       1.1600469608525983,
+       0.8660195926104617,
+       2.5415954063578994e-13,
+       8.485035590810597e-13,
+       0.5000100651135037
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 290,
+      "time_s": 5.8,
+      "phase": "hold",
+      "thing": [
+       -0.3849420249462226,
+       -0.4085387291945368,
+       1.160046935101521,
+       0.8660195926104617,
+       2.5416301008274194e-13,
+       8.485000896341078e-13,
+       0.5000100651135037
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 325,
+      "time_s": 6.5,
+      "phase": "cycle_1_stroke_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 340,
+      "time_s": 6.8,
+      "phase": "cycle_1_return_start",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 370,
+      "time_s": 7.4,
+      "phase": "cycle_1_return_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 390,
+      "time_s": 7.8,
+      "phase": "cycle_1_regrip_end",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 440,
+      "time_s": 8.8,
+      "phase": "exit",
+      "thing": [
+       -0.38494202494709007,
+       -0.40853872895291427,
+       1.1600469350815659,
+       0.999999999932462,
+       -2.0414399337642664e-13,
+       8.619051652947185e-13,
+       1.1622230885299789e-05
+      ],
+      "wrist": [
+       -0.5262135442914666,
+       -0.42845195503872174,
+       1.189396589532419,
+       0.7594041264586698,
+       0.3476503836041321,
+       0.5286251022837073,
+       0.15165778823715123
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     }
+    ],
+    "bench": [
+     {
+      "row": 240,
+      "time_s": 4.8,
+      "phase": "entry",
+      "thing": [
+       0.04677268893800181,
+       0.02692607217792147,
+       0.2701595105765191,
+       0.9999999999324619,
+       6.443603983453072e-13,
+       6.077458670478131e-13,
+       1.1622230974728254e-05
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 290,
+      "time_s": 5.8,
+      "phase": "hold",
+      "thing": [
+       0.0467726969879878,
+       0.02692606306988651,
+       0.2701595662297924,
+       0.9999999999324619,
+       6.443616682510288e-13,
+       6.077411276951398e-13,
+       1.1622230974728254e-05
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": 0.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": 0.0
+      }
+     },
+     {
+      "row": 325,
+      "time_s": 6.5,
+      "phase": "cycle_1_stroke_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 340,
+      "time_s": 6.8,
+      "phase": "cycle_1_return_start",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 370,
+      "time_s": 7.4,
+      "phase": "cycle_1_return_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 390,
+      "time_s": 7.8,
+      "phase": "cycle_1_regrip_end",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     },
+     {
+      "row": 440,
+      "time_s": 8.8,
+      "phase": "exit",
+      "thing": [
+       0.04677269719680533,
+       0.026926063191449037,
+       0.2701595662098373,
+       0.8660312148413917,
+       2.5415869835337154e-13,
+       8.485037654864653e-13,
+       -0.49998993481903564
+      ],
+      "wrist": [
+       -0.04110842925623994,
+       0.13931416987365502,
+       0.2995091392563398,
+       0.7334921593705142,
+       0.565386614978437,
+       0.2839775758537718,
+       -0.24836256593420106
+      ],
+      "unwrapped_reference_deg": {
+       "thing": -60.0,
+       "wrist": 0.0,
+       "thing_relative_to_wrist": -60.0
+      }
+     }
+    ],
+    "frames": "mesh object and S0 wrist, xyz + wxyz; scene plan world, bench recording world; seconds from reference row zero"
+   }
+  },
+  "IP_hold": null,
+  "requires_rehearsal": false
+ },
+ "files": {
+  "scene": "scene.npz",
+  "bench": "bench.npz",
+  "scene_sha256": "c22382f4bcc6ce3bb0bb3c2e9a087bfbd66970a08322e2e9f113291bec0f8897",
+  "bench_sha256": "0bffb7f130518d837f837f8094c10bde304913aa473100857081ec3ced5f613f"
+ },
+ "bench_item": {
+  "asset": "tri60_local_mocap",
+  "asset_dir": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/tri60_local_mocap",
+  "supplier": "local_mocap",
+  "reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/attempts/t17_shape_sorter/pfirst/bundle_1/bench.npz"
+ },
+ "built_by": {
+  "generator": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gen/offline_build.py",
+  "skill_program_sha256": "2aff3d5c89e61ba590dbc6b6ea2614a978ab6186d8bf471ef6f6f66da4b08f1b",
+  "not_a_sessions_value": [
+   "look: the thing's centre, size and yaw from its mesh in its pose (a session reads them off the depth view)",
+   "grasp: the recording laid on the thing by the program's own rule for a recording it places itself ('box'; a session's first source is the harness's grasp proposer, whose placement needs the scene and the arm)",
+   "frames: the recipe's pre-grasp and cut frames (a session takes the binder's, which may move the pre-grasp frame for the scene)",
+   "land_rise: the mesh's own lowest point at the landing attitude (a session: the seen box's half height after the turn)"
+  ],
+  "model": {
+   "status": "unvalidated",
+   "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r16_link64_coverplan",
+    "observation_source": "simulator_state",
+    "physics": {
+     "stepping": "train",
+     "contact": "table",
+     "timestep": 0.005,
+     "decimation": 4
+    }
+   },
+   "reason": "no qualified predictor for the selected S0 runtime",
+   "asked": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/model/current/model.pt"
+  },
+  "traj_sha": "c7bc3f43c15bbe10"
+ },
+ "body_geometry": {
+  "body_ref": {
+   "body": "block",
+   "geometry_sha256": "69fe17f0a25cd456763f48e8fd19bf7b6281a48a12e6f4ce5002d7be3271faf0"
+  },
+  "snapshot_sha256": "bef76c72748a75d70730ca5937e7d1cf535e9cad37198666b2725255f17ad0bc",
+  "compiled_geometry_sha256": "2e31de71082d8b159827be4ed2af3bc1f6fcc71fe40d126f169f9f9b90288d54",
+  "object_sweep": {
+   "body_ref": {
+    "body": "block",
+    "geometry_sha256": "69fe17f0a25cd456763f48e8fd19bf7b6281a48a12e6f4ce5002d7be3271faf0"
+   },
+   "radius_m": 0.048381802517922574,
+   "pose_count": 878,
+   "poses_sha256": "db08c4e3f6edbfdd95ef39b7d6f26c6f023dd6d3598f0e97fa6c6d17a5d7716e",
+   "swept_bounds": {
+    "lower": [
+     -0.43540560250279114,
+     -0.5121425245443381,
+     0.8558197399247991
+    ],
+    "upper": [
+     -0.26951975526905325,
+     -0.24348279880617896,
+     1.2120839024774106
+    ]
+   },
+   "domain": {
+    "frame": "world",
+    "lower": [
+     -2.613791125208032,
+     -2.613791125208032,
+     -2.613791125208032
+    ],
+    "scope": "collision_geometry_inside_declared_domain",
+    "upper": [
+     2.613791125208032,
+     2.613791125208032,
+     2.613791125208032
+    ]
+   },
+   "snapshot_sha256": "bef76c72748a75d70730ca5937e7d1cf535e9cad37198666b2725255f17ad0bc",
+   "compiled_geometry_sha256": "2e31de71082d8b159827be4ed2af3bc1f6fcc71fe40d126f169f9f9b90288d54"
+  }
+ },
+ "measurement_provenance": {
+  "schema": "rehearsal_source_provenance_v1",
+  "capture": "before_measurement",
+  "reference_sha256": "0bffb7f130518d837f837f8094c10bde304913aa473100857081ec3ced5f613f",
+  "source_id": "noitom/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+  "source_path": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/noitom/trajectories/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166.npz",
+  "source_sha256": "9fd01c12630450e20dbc0e57f73a43fcebf547991f3fb087b302c685e88387d8",
+  "source_family": "noitom/batch03_01_0903_0.96h",
+  "mesh_path": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/tri60_local_mocap/mesh.stl",
+  "mesh_sha256": "b72e64d23f1d4a422d25256fad513bd8045557f550c25ec3c5442feab9360552",
+  "asset": "tri60_local_mocap",
+  "sweep_family": "rehearsal/noitom/batch03_01_0903_0.96h/tri60_local_mocap",
+  "motion_family": "rehearsal_bundle",
+  "initialization": "ground_start_acquisition",
+  "initialization_evidence": {
+   "certificate_sha256": "d52127009b708896aa878c412d627aefa4f171ec33f61da8f5ba54a595937f08",
+   "binding": "original certified acquisition prefix unchanged in exact job reference",
+   "nominal_reference_only": true
+  },
+  "admission": "pending_explicit_snapshot_declaration",
+  "initialization_certificate": {
+   "schema": "generated_ground_start_prefix_v1",
+   "capture": "after_serialization_before_measurement",
+   "status": "certified",
+   "original_reference_sha256": "0bffb7f130518d837f837f8094c10bde304913aa473100857081ec3ced5f613f",
+   "source_sha256": "9fd01c12630450e20dbc0e57f73a43fcebf547991f3fb087b302c685e88387d8",
+   "mesh_sha256": "b72e64d23f1d4a422d25256fad513bd8045557f550c25ec3c5442feab9360552",
+   "source_id": "noitom/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+   "asset": "tri60_local_mocap",
+   "frame_contract": {
+    "thing": "target mesh origin; world xyz metres + wxyz",
+    "wrist": "S0 wrist origin; same world xyz metres + wxyz",
+    "world": "offline_build.to_reference world=clip; z-up, support z=0",
+    "clip_frame": "source finger/contact lookup; approach pose may use an earlier source frame",
+    "scope": "nominal reference startup, not measured acquisition/contact/success"
+   },
+   "source_mesh": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/noitom/assets/cyl50_noitom/mesh.stl",
+    "sha256": "7fe45ad4aa0f687a51f6f2d370eb3e20475628cd58b00590ab929d314183ef85"
+   },
+   "tools": {
+    "producer": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+     "sha256": "36bb3e85446595aa4fc4327c31a652110757f6ac70c3eededb60102ad7f7f91e"
+    },
+    "generator": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gen/offline_build.py",
+     "sha256": "8a7bceedce302981c528d589422d7985e965b1aa573d21afdf461674e82454cf"
+    },
+    "source_checker": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gen/probe_gen.py",
+     "sha256": "664dce2a4259cf52dd7b9ad0818a284372536d39fd55cbc3804b7b2fea0da2bb"
+    },
+    "skill": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/v3/s0_skill_v3.py",
+     "sha256": "2aff3d5c89e61ba590dbc6b6ea2614a978ab6186d8bf471ef6f6f66da4b08f1b"
+    },
+    "frame_selector": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/probe/gen_grasp/recipe.py",
+     "sha256": "ea6591b804bb52f8f6776fba9452b1211e89bcbbf7b37b7a024db24d63c1af2a"
+    },
+    "mesh_reader": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/v3/s0_look.py",
+     "sha256": "416745e0ded8d049662062dce9771976847b964e618a21201e18f3ea33ba51e1"
+    },
+    "certificate_checker": {
+     "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/model/rehearsal_provenance.py",
+     "sha256": "b2ab6de1dc1a5500b1c736542c096a457bf362dcaaf2fb8d47cdb096b036f926"
+    }
+   },
+   "source_frames": {
+    "onset": 182,
+    "f_cut": 187,
+    "f_pre": 65,
+    "advance": 18
+   },
+   "source_ground_check": {
+    "passed": true,
+    "reason": null
+   },
+   "prefix": {
+    "rows": 133,
+    "attach_row": 132,
+    "clip": "noitom/batch03_01_0903_0.96h/cyl50_noitom/session_025__11889_6_1520616166",
+    "channels": {
+     "thing": {
+      "dtype": "<f4",
+      "shape": [
+       133,
+       7
+      ],
+      "sha256": "a633ce13832f074588f2a2e596e843b0ddcf2c7bd1e99461cc6fd93d9a251a39"
+     },
+     "wrist": {
+      "dtype": "<f4",
+      "shape": [
+       133,
+       7
+      ],
+      "sha256": "44a87bfe5830b546a74dcb194e8cf7ecc2d66b278b6c07e2eee1932645bf68d8"
+     },
+     "fingers": {
+      "dtype": "<f4",
+      "shape": [
+       133,
+       20
+      ],
+      "sha256": "0742b7827a1485359854493c0e82fe577637eef61970d19baeb072a86c724a37"
+     },
+     "has_interaction": {
+      "dtype": "|b1",
+      "shape": [
+       133
+      ],
+      "sha256": "9b02534559593860ec2b5ca7218116e70e0e0441f7ffc91a1402a48c699aee5b"
+     },
+     "phase": {
+      "dtype": "|i1",
+      "shape": [
+       133
+      ],
+      "sha256": "354b5244587e429eb26ca0fb6aaef50bb3cc2f84876e1e1ad96fff8424dbdbfb"
+     },
+     "clip_frame": {
+      "dtype": "<i4",
+      "shape": [
+       133
+      ],
+      "sha256": "b1245c50c5f92c5c5ad343611743f55a8b372111e90abb22c407f3d3469b187f"
+     }
+    }
+   },
+   "phase_names": [
+    "approach_free",
+    "approach_clip",
+    "contact",
+    "clip_lift",
+    "loaded_curve",
+    "landing_dwell",
+    "release_reverse",
+    "leave",
+    "tail",
+    "spin"
+   ],
+   "startup": {
+    "lowest_point_m": 5.58084058976914e-05,
+    "wrist_to_mesh_origin_m": 0.22142390240346121,
+    "approach_rows": 15,
+    "approach_object_displacement_m": 8.929905812585438e-05,
+    "approach_object_angle_deg": 0.10143141136391169,
+    "initial_interaction": false,
+    "source_lookup_first": 65,
+    "source_lookup_attach": 182,
+    "source_lookup_min": 65,
+    "source_lookup_max": 182
+   },
+   "limits": {
+    "ground_abs_m": 0.004,
+    "wrist_origin_distance_min_m": 0.08,
+    "approach_object_displacement_max_m": 0.006,
+    "approach_object_angle_max_deg": 6.0,
+    "quaternion_unit": 1e-05
+   },
+   "certificate_sha256": "d52127009b708896aa878c412d627aefa4f171ec33f61da8f5ba54a595937f08"
+  }
+ },
+ "perception_config": {
+  "schema_version": 2,
+  "release": "r14",
+  "points_stride": 32,
+  "geometry_mode": "simulator_gt_collision"
+ },
+ "observation_runtime_identity": {
+  "schema_version": 1,
+  "release": "r16_link64_coverplan",
+  "release_digest": "27e5a80b18ef3cae29209dc30aa3f299d4067dc7e84cb318a064a8f744bcb288",
+  "manifest_sha256": "1ded5f4c69b0bc8b4a24c3d4665b01f980d235c093568b69dcf94f1214dfb736",
+  "initial_source_sha256": {
+   "handson_bridge/cosim.py": "56e4b212ddab328264d503f6a310efe1ea6d6aea8dceba0ff06a7adec3160d90",
+   "handson_bridge/skill_server.py": "00c06b6921c91ae493874100857cbc495938912c88f1f1d0702b7ff96d36e4f2",
+   "s2/dexharness/cap/agent/session.py": "30eb528a5c86a2d0867cc3b92c67554a42e133525aa711b7c8de7cb36fb2ca23"
+  },
+  "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+  "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+  "physics": {
+   "s0_physics": "train+step",
+   "s0_contact": "table",
+   "timestep_s": 0.005,
+   "substeps_per_tick": 4,
+   "arm_servo": "implicit",
+   "arm_kp": 3350.0
+  }
+ },
+ "perception_look_sha256": "4a04cd9ebd1828c74170405550239f4b344c4f9ccb70f4c12635b85f7b668af9",
+ "perception_source_sha256": "0026c989ed4b763a8d8b7e115450e27771fbd8a561f97c02f0b269af4d3184c3"
+}
