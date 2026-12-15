@@ -246,14 +246,14 @@
       "interpretation": "saved development bench reference versus measured S0 comparison; no task-success or generalization claim"
     }
   },
-  "updated_at_utc": "2026-12-15T16:29:51.850546+00:00",
+  "updated_at_utc": "2026-12-15T16:43:57.307495+00:00",
   "next_work": {
-    "priority": "t30 原始首试正在规划；等待冻结选择或明确拒绝。",
+    "priority": "t32 原始首试正在规划；等待冻结选择或明确拒绝。",
     "t07_development_reserved": true,
     "t07_development_started": true,
     "new_matrix_scheduled": false,
     "refit_scheduled": false,
-    "basis": "t30 FIRST is reserved with a fresh blind planner active from the canonical operator start. Current source/observation/memory hold is active and no S0 task execution has occurred. t29 and t28 original closures are retained; t27 remains the latest completed actual video/3D record.",
+    "basis": "t31 original FIRST is closed and hold released; t32 is reserved with a fresh blind planner, unchanged memory, active source hold and zero S0 execution.",
     "t07_development_state": "closed_abstention",
     "t08_preparation_next": false,
     "t08_native_executions": 0,
@@ -388,11 +388,22 @@
     "t29_independent_closure_review": "complete",
     "t29_source_hold_active": false,
     "t30_first_attempt_reserved": true,
-    "t30_planner_active": true,
+    "t30_planner_active": false,
     "t30_observation_ready": true,
-    "t30_first_state": "planning",
+    "t30_first_state": "not_executed",
     "t30_native_executions": 0,
-    "t30_source_hold_active": true
+    "t30_source_hold_active": false,
+    "t31_first_attempt_reserved": true,
+    "t31_planner_active": false,
+    "t31_observation_ready": true,
+    "t31_first_state": "not_executed",
+    "t31_native_executions": 0,
+    "t31_source_hold_active": false,
+    "t32_first_attempt_reserved": true,
+    "t32_planner_active": true,
+    "t32_first_state": "planning",
+    "t32_native_executions": 0,
+    "t32_source_hold_active": true
   },
   "acquisition_experience": {
     "state": "installed_compiled_and_generation_verified",
@@ -2968,7 +2979,7 @@
     }
   },
   "current_planning_memory": {
-    "state": "immutable_memory_bound_to_active_t30_first_attempt",
+    "state": "immutable_memory_bound_to_active_t32_first_attempt",
     "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
     "manifest_sha256": "d25c76b120d2baffeb7143b924a32d849f552b4f5fa463e887a5d25fbc3bd776",
     "configurations": 109,
@@ -3078,26 +3089,27 @@
       }
     },
     "last_closed_first_binding": {
-      "task": "t29_lighter_candle",
+      "task": "t31_tube_lamp",
       "label": "first",
       "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
-      "precommit_sha256": "9516f57477c69dd5d026769772130d117cc83cbe55852f465cb1ef97e63b766c",
-      "planner_started_utc": "2026-12-15T16:21:51.090450+00:00",
+      "precommit_sha256": "abe7fd619211aa6fba2c320d3ff2f1f0cfadb0416f207250cde7f7ebddcf5d9b",
+      "planner_started_utc": "2026-12-15T16:36:39.873153+00:00",
+      "retrieval_or_benefit_claimed": false,
       "queries": 2,
       "query_ids": [
-        "0d59bb1e0ae5b828a8bace4a1a5b9799e27d9745dc8d69ed04bacb9dc2457818",
-        "87f81a6ad3ca5be6eff964047f8a1068f5b890a0bc56cc40ba5a7f205295a0a6"
+        "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+        "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9"
       ],
       "recipe_ids": [],
       "evidence_ids": [],
       "benefit_demonstrated": false
     },
     "active_first_binding": {
-      "task": "t30_toggle_clamp",
+      "task": "t32_umbrella_stand",
       "label": "first",
       "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
-      "precommit_sha256": "b1fc26637882404d693d9fea76dcc0d95cd4537e0067c9f47a8bc19fd6843f10",
-      "planner_started_utc": "2026-12-15T16:27:27.770732+00:00",
+      "precommit_sha256": "cc7cc64f75ef8c1906322cfc38f04f3dfbfb1697c877c47e3e49a8dfaf865efa",
+      "planner_started_utc": "2026-12-15T16:43:26.653040+00:00",
       "retrieval_or_benefit_claimed": false
     },
     "operator_query_validation": {
@@ -3162,6 +3174,125 @@
         "phase observation: effect kind is not face_direction"
       ],
       "experience_used_sha256": "820eaa3b2def1d75c22a5abad7bf9af774f15e16c7285c9ed4a271d5c7ffb5ad",
+      "benefit_demonstrated": false
+    },
+    "t29_closed_first_binding": {
+      "task": "t29_lighter_candle",
+      "label": "first",
+      "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+      "precommit_sha256": "9516f57477c69dd5d026769772130d117cc83cbe55852f465cb1ef97e63b766c",
+      "planner_started_utc": "2026-12-15T16:21:51.090450+00:00",
+      "queries": 2,
+      "query_ids": [
+        "0d59bb1e0ae5b828a8bace4a1a5b9799e27d9745dc8d69ed04bacb9dc2457818",
+        "87f81a6ad3ca5be6eff964047f8a1068f5b890a0bc56cc40ba5a7f205295a0a6"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
+    },
+    "t30_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "5c97fec2b28748cd4c8fa7f4cd54f988df0330eaaed77788448b9b0d4a4a6bbf",
+        "77decb52de6cf5b684acb3374de579bdc12ef9b39c20505362de928508e5e0c6"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "5c97fec2b28748cd4c8fa7f4cd54f988df0330eaaed77788448b9b0d4a4a6bbf",
+          "effect_kind": "face_direction",
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "77decb52de6cf5b684acb3374de579bdc12ef9b39c20505362de928508e5e0c6",
+          "effect_kind": "acquire",
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "0f8413c7b0b50b383c0f3ed27b86e55d94457992e7b40f19742a34ee94842a2a",
+      "benefit_demonstrated": false
+    },
+    "t30_closed_first_binding": {
+      "task": "t30_toggle_clamp",
+      "label": "first",
+      "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+      "precommit_sha256": "b1fc26637882404d693d9fea76dcc0d95cd4537e0067c9f47a8bc19fd6843f10",
+      "planner_started_utc": "2026-12-15T16:27:27.770732+00:00",
+      "retrieval_or_benefit_claimed": false,
+      "queries": 2,
+      "query_ids": [
+        "5c97fec2b28748cd4c8fa7f4cd54f988df0330eaaed77788448b9b0d4a4a6bbf",
+        "77decb52de6cf5b684acb3374de579bdc12ef9b39c20505362de928508e5e0c6"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
+    },
+    "t31_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+        "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+          "effect_kind": "face_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "de9570f3bc290b5df468205f192bd7b6037962228c5a6e5344b28282ef84490a",
       "benefit_demonstrated": false
     }
   },
@@ -4966,13 +5097,13 @@
     "task": "t30_toggle_clamp",
     "kind": "first_attempt",
     "label": "first",
-    "state": "planning",
+    "state": "not_executed",
     "first_attempt_reserved": true,
-    "planner_active": true,
+    "planner_active": false,
     "fresh_blind_planner": true,
     "planner_started_utc": "2026-12-15T16:27:27.770732+00:00",
     "planning_deadline_utc": "2026-12-15T16:37:27.770732+00:00",
-    "source_hold_active": true,
+    "source_hold_active": false,
     "held_protocol_tools": 69,
     "held_public_observation_files": 10,
     "held_memory_files": 8,
@@ -4986,8 +5117,101 @@
     "s0_executions": 0,
     "native_task_execution_result": null,
     "F": null,
-    "status_as_of_utc": "2026-12-15T16:27:27.770732+00:00",
-    "status_basis": "Current operator start and sealed precommit only; no active planner output inspected or future outcome claimed."
+    "status_as_of_utc": "2026-12-15T16:35:38.908087+00:00",
+    "status_basis": "Original public closure/export, independent public closure and released-hold receipts; no task or native payload inspection.",
+    "source_hold_released_utc": "2026-12-15T16:35:38.908087+00:00",
+    "source_hold_release_sha256": "da7ee3eb44226f3c1859bc3f2393e5a8d433fd5c3ed14f5f0012cd1b80092f89",
+    "independent_closure_review": "complete",
+    "independent_closure_manifest_sha256": "dca43217c3fe204122a756b101fb1965e62fe32413ef83c167b3947ca243ae46",
+    "closure_archive_sha256": "d639481816189738a402634ecfd72d615399d1d33dc25766c4eb84ee54c37fd3",
+    "source_result_sha256": "e5db3b081ddae531d0b63721f1f9fbd1b7e937ee70c4f8e3bed28fbee2caca87",
+    "candidate_count": 11,
+    "C_zero": 9,
+    "I_zero": 2,
+    "admitted_candidates": 0,
+    "empty_choice": true,
+    "reference_frozen": false,
+    "dense_reference_available": false,
+    "native_video_available": false,
+    "judged_word": null,
+    "counted": false,
+    "numbered_audit": false,
+    "first_attempt_replaced": false,
+    "physical_task_success": null,
+    "task_impossibility_established": false,
+    "result_finished_local": "2026-12-15 11:34:00",
+    "planning_wall_s": 373.325518,
+    "planning_wall_basis": "canonical operator start to completion marker file mtime",
+    "planning_finished_marker_mtime_utc": "2026-12-15T16:33:41.096250+00:00",
+    "planning_wall_finish_text_s": 373.229268,
+    "planning_marker_interval_s": 357.0,
+    "planning_start_marker_delay_s": 16.229268,
+    "planning_measured_active_lower_bound_s": 50.201884577283636,
+    "planning_unmetered_estimated_allowance_s": 6.0,
+    "planning_charged_with_estimate_s": 56.201884577283636,
+    "exact_complete_active_cap_certified": false,
+    "attempt_wall_s": 393.0,
+    "attempt_wall_basis": "attempt started to finished wall time",
+    "standard_freeze_or_refusal_process_s": 6.9750645470339805,
+    "page": "t30_zero_shot_20261215/closure.html",
+    "export_page": "t30_zero_shot_20261215/index.html",
+    "search_report_file": "t30_zero_shot_20261215/search_report.md",
+    "candidates_file": "t30_zero_shot_20261215/candidates.jsonl",
+    "planning_timing_file": "t30_zero_shot_20261215/planning_timing.json",
+    "planning_timing_sha256": "36b46440e22af8fa074755cd0c8cdaff459d81794421511f23aabb60307d1a74",
+    "last_static_refusal": "finger/bridge clearance during carry; bounded coverage does not establish impossibility",
+    "terminal_touch": {
+      "state": "not_reached",
+      "declared": true,
+      "selected": false,
+      "frozen": false,
+      "measured_state_handoff": false,
+      "whole_task_admission": false
+    },
+    "memory_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "5c97fec2b28748cd4c8fa7f4cd54f988df0330eaaed77788448b9b0d4a4a6bbf",
+        "77decb52de6cf5b684acb3374de579bdc12ef9b39c20505362de928508e5e0c6"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "5c97fec2b28748cd4c8fa7f4cd54f988df0330eaaed77788448b9b0d4a4a6bbf",
+          "effect_kind": "face_direction",
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "77decb52de6cf5b684acb3374de579bdc12ef9b39c20505362de928508e5e0c6",
+          "effect_kind": "acquire",
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "0f8413c7b0b50b383c0f3ed27b86e55d94457992e7b40f19742a34ee94842a2a",
+      "benefit_demonstrated": false
+    }
   },
   "t30_preparation": {
     "task": "t30_toggle_clamp",
@@ -4995,5 +5219,163 @@
     "capture_elapsed_s": 20.384166165,
     "native_executions": 0,
     "basis": "Root operator observation receipt; capture succeeded before FIRST planning."
+  },
+  "t31": {
+    "task": "t31_tube_lamp",
+    "kind": "first_attempt",
+    "label": "first",
+    "state": "not_executed",
+    "first_attempt_reserved": true,
+    "planner_active": false,
+    "fresh_blind_planner": true,
+    "planner_started_utc": "2026-12-15T16:36:39.873153+00:00",
+    "planning_deadline_utc": "2026-12-15T16:46:39.873153+00:00",
+    "source_hold_active": false,
+    "held_protocol_tools": 69,
+    "held_public_observation_files": 10,
+    "held_memory_files": 8,
+    "memory_digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+    "memory_manifest_sha256": "d25c76b120d2baffeb7143b924a32d849f552b4f5fa463e887a5d25fbc3bd776",
+    "precommit_sha256": "abe7fd619211aa6fba2c320d3ff2f1f0cfadb0416f207250cde7f7ebddcf5d9b",
+    "attempt_identity_sha256": "8879d26bce4be0360836510f3e5fce8bb6e4cce52ffa6b948924c83db4b0e02f",
+    "no_rehearsal": true,
+    "candidate_rehearsals": 0,
+    "native_executions": 0,
+    "s0_executions": 0,
+    "native_task_execution_result": null,
+    "F": null,
+    "status_as_of_utc": "2026-12-15T16:42:55.866767+00:00",
+    "status_basis": "Original public closure/export, neutral schema clarification, independent closure and hold-release receipts; no source or native payload inspection.",
+    "source_hold_released_utc": "2026-12-15T16:42:55.866767+00:00",
+    "source_hold_release_sha256": "e1dfa360b043518eae909aac1ec3780178757c39220f1cfabdb3caddd9af24bc",
+    "independent_closure_review": "complete",
+    "independent_closure_manifest_sha256": "e3bf72af0786b8ebf826dde043676d905ad722d004635746176e9224d600663f",
+    "closure_archive_sha256": "3c441e70bd15e8f66e80359a55b2d2c8470682fea76610f7c98ef0768884f833",
+    "source_result_sha256": "d1b04ccc17580f896eef4ff24e05dcde3c2ed0633f3bcbea89f9f7d2617250b3",
+    "result_finished_local": "2026-12-15 11:41:11",
+    "candidate_count": 0,
+    "admitted_candidates": 0,
+    "empty_choice": true,
+    "stop_before_candidate_construction": true,
+    "required_interface_gap": "Persistent quarter-turn while seated against multiple distinct work bodies followed by retained release has no documented complete contact representation.",
+    "physical_task_success": null,
+    "physical_outcome": "unknown_unattempted",
+    "task_impossibility_established": false,
+    "reference_frozen": false,
+    "dense_reference_available": false,
+    "native_video_available": false,
+    "demand_record_is_executable": false,
+    "judged_word": null,
+    "C": null,
+    "I": null,
+    "counted": false,
+    "numbered_audit": false,
+    "first_attempt_replaced": false,
+    "planning_wall_s": 191.687812,
+    "planning_wall_basis": "canonical operator start to completion marker file mtime",
+    "planning_finished_marker_mtime_utc": "2026-12-15T16:39:51.560965+00:00",
+    "planning_measured_active_lower_bound_s": 6.034617237048224,
+    "planning_unmetered_estimated_allowance_s": 15.0,
+    "planning_charged_with_estimate_s": 21.034617237048224,
+    "exact_complete_active_cap_certified": false,
+    "attempt_wall_s": 272.0,
+    "attempt_wall_basis": "attempt started to finished wall time",
+    "page": "t31_zero_shot_20261215/closure.html",
+    "export_page": "t31_zero_shot_20261215/index.html",
+    "search_report_file": "t31_zero_shot_20261215/search_report.md",
+    "no_plan_file": "t31_zero_shot_20261215/NO_PLAN",
+    "demand_file": "t31_zero_shot_20261215/plan.json",
+    "neutral_schema_file": "t31_zero_shot_20261215/neutral_schema.json",
+    "planning_timing_file": "t31_zero_shot_20261215/planning_timing.json",
+    "planning_timing_sha256": "8c5debdd6bf9c461893709821258e341b80cf4cdddf7b85375497d2188e2de64",
+    "runner_reason_truncated": true,
+    "planning_wall_finish_text_s": 191.687801,
+    "planning_start_marker_delay_s_microsecond_projection": 15.130763,
+    "neutral_schema_receipt_kind": "Operator summarized question-and-answer receipt, not a verbatim transcript",
+    "memory_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+        "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+          "effect_kind": "face_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "de9570f3bc290b5df468205f192bd7b6037962228c5a6e5344b28282ef84490a",
+      "benefit_demonstrated": false
+    }
+  },
+  "t31_preparation": {
+    "task": "t31_tube_lamp",
+    "state": "observation_succeeded",
+    "capture_elapsed_s": 19.699400196,
+    "native_executions": 0,
+    "basis": "Root operator observation receipt; no S0 execution."
+  },
+  "t32": {
+    "task": "t32_umbrella_stand",
+    "kind": "first_attempt",
+    "label": "first",
+    "state": "planning",
+    "first_attempt_reserved": true,
+    "planner_active": true,
+    "fresh_blind_planner": true,
+    "planner_started_utc": "2026-12-15T16:43:26.653040+00:00",
+    "planning_deadline_utc": "2026-12-15T16:53:26.653040+00:00",
+    "source_hold_active": true,
+    "held_protocol_tools": 69,
+    "held_public_observation_files": 10,
+    "held_memory_files": 8,
+    "memory_digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+    "memory_manifest_sha256": "d25c76b120d2baffeb7143b924a32d849f552b4f5fa463e887a5d25fbc3bd776",
+    "precommit_sha256": "cc7cc64f75ef8c1906322cfc38f04f3dfbfb1697c877c47e3e49a8dfaf865efa",
+    "attempt_identity_sha256": "96058ee75f9a7b6057831aaaa9c4359012a7957cf952e514bea82d77df86e65c",
+    "no_rehearsal": true,
+    "candidate_rehearsals": 0,
+    "native_executions": 0,
+    "s0_executions": 0,
+    "native_task_execution_result": null,
+    "F": null,
+    "status_as_of_utc": "2026-12-15T16:43:26.653040+00:00",
+    "status_basis": "Root canonical operator start and precommit only; no active planner output read."
+  },
+  "t32_preparation": {
+    "task": "t32_umbrella_stand",
+    "state": "observation_succeeded",
+    "capture_elapsed_s": 19.916474237,
+    "native_executions": 0,
+    "basis": "Root current operator receipt; observation only."
   }
 }
