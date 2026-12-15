@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零样本轨迹预测器 · 独立验证未通过</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:28px auto;padding:0 18px;color:#19202b;background:#fff}
+h1{font-size:30px;line-height:1.25;margin-bottom:10px}h2{font-size:21px;margin-top:30px}a{color:#2056a8}section{margin:28px 0}
+.status{padding:14px 18px;background:#fff1ee;border-left:4px solid #ae3329;border-radius:6px}.status p{margin:6px 0}
+.muted,figcaption{font-size:14px;color:#525a65}.fail{color:#a12922;font-weight:650}.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #dce1e7;vertical-align:top}thead th{background:#f4f6f8;white-space:nowrap}caption{text-align:left;font-weight:600;padding:0 0 8px}td{font-variant-numeric:tabular-nums}code{font-size:13px;overflow-wrap:anywhere}.hash{display:block;background:#f4f6f8;padding:10px;border-radius:5px}
+details{margin:18px 0}summary{cursor:pointer;font-weight:600}footer{margin-top:28px;border-top:1px solid #ddd;padding-top:15px}a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #759fdb;outline-offset:3px}
+@media(max-width:650px){body{margin-top:20px;padding:0 12px}h1{font-size:25px}th,td{padding:8px}}
+</style></head>
+<body><nav aria-label="站点导航"><a href="../index.html">← 返回报告首页</a></nav>
+<header><p class="muted">2026-12-15 · 当前冻结模型 · 一次独立资格评估</p><h1>预测器未通过准入，暂不用于零样本选轨</h1></header>
+<main>
+<div class="status" role="note"><p><strong>三个预测头与两类计划排序全部未准入。</strong>模型在 25 个目标中选中的完整执行成功数为 <strong>21/25（84%）</strong>，与固定使用源轨迹 pickup 的 entry0 相同，未证明能改善零样本候选选择。</p>
+<p>转动目标为 17/20（85%），同样与 entry0 持平。<code>F = unknown</code>；当前分数只保留为未准入诊断，不能解释为整段轨迹或任务成功概率。</p></div>
+
+<section aria-labelledby="design"><h2 id="design">实际验证了什么</h2>
+<p><strong>5 个独立来源／网格组，100 条新参考，25 个目标 × 4 个 pickup 变体。</strong>每组包含 0°、+30°、−30°、+90°、−90° 五个目标。全部目标都有结果，没有按结果删掉难例。与开发数据的来源家族、来源哈希、网格哈希和 sweep 均不重叠。</p>
+<p>100 条参考各执行一次：原生 tracking 完成 93/100，物理目标与原生执行同时满足 83/100。这是冻结算法在通用台架上的候选选择评估；不是 100 次独立来源试验，也不是任务首试成绩。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="五个独立来源组的实测计数"><table><caption>五组均为 20 条参考、5 个目标</caption><thead><tr><th scope="col">网格／来源组</th><th scope="col">参考数</th><th scope="col">目标数</th><th scope="col">完整执行成功</th><th scope="col">模型选择</th><th scope="col">固定 entry0</th></tr></thead><tbody><tr><th scope="row"><code>cube40L250C_local_mocap</code></th><td>20</td><td>5</td><td>14/20</td><td>3/5</td><td>4/5</td></tr><tr><th scope="row"><code>cyl50_yuanke</code></th><td>20</td><td>5</td><td>20/20</td><td>5/5</td><td>5/5</td></tr><tr><th scope="row"><code>cyl60_yuanke</code></th><td>20</td><td>5</td><td>20/20</td><td>5/5</td><td>5/5</td></tr><tr><th scope="row"><code>penta60_yuanke</code></th><td>20</td><td>5</td><td>16/20</td><td>5/5</td><td>5/5</td></tr><tr><th scope="row"><code>rect30x45x200z50_local_mocap</code></th><td>20</td><td>5</td><td>13/20</td><td>3/5</td><td>2/5</td></tr></tbody></table></div>
+</section>
+
+<section aria-labelledby="heads"><h2 id="heads">获取、保持与转动分别预测</h2>
+<p>输入为重置后、首个策略动作前实际观测到的 wrist/object 位姿、绑定网格和 50 Hz 成对参考。目标区间为 30 行；模型使用 111 行计划上下文（前 40 行、目标 30 行、后 41 行）。上下文来自参考，不含未来实测状态。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="三个预测头的独立验证指标"><table><caption>区间指标；AUROC 越高越好，Brier 与校准差越低越好</caption><thead><tr><th scope="col">预测头</th><th scope="col">有标签参考 / 独立组</th><th scope="col">有标签 / 未观测区间</th><th scope="col">AUROC 原始 / 校准后</th><th scope="col">Brier 模型 / 常数 / 几何</th><th scope="col">最大校准差</th><th scope="col">准入</th></tr></thead><tbody><tr><th scope="row">获取并稳定持握</th><td>100 / 5</td><td>100 / 0</td><td>0.727 / 0.553</td><td>0.234 / 0.410 / 0.388</td><td>41.8%</td><td class="fail">未准入</td></tr><tr><th scope="row">持续持握</th><td>99 / 5</td><td>938 / 12</td><td>0.648 / 0.695</td><td>0.068 / 0.123 / 0.419</td><td>44.1%</td><td class="fail">未准入</td></tr><tr><th scope="row">相对手掌转动</th><td>75 / 5</td><td>241 / 19</td><td>0.342 / 0.384</td><td>0.395 / 0.384 / 0.287</td><td>71.1%</td><td class="fail">未准入</td></tr></tbody></table></div>
+<p class="muted">固定准入门槛：AUROC ≥ 0.85，最大校准差 ≤ 8%，Brier 不劣于两个对照；另有样本与高／低概率准确率门槛。常数来自 fit 集，几何模型与学习模型使用相同 calibration 组校准。</p>
+<ul><li><strong>获取：</strong>失败参考只有 7 条（要求 ≥ 10），没有高／低概率档预测；校准后 AUROC 0.553、最大校准差 41.8%。</li>
+<li><strong>保持：</strong>失败参考只有 6 条，没有低概率档预测；AUROC 0.695、最大校准差 44.1%。高概率档准确率 93.4% 不能替代其余门槛。</li>
+<li><strong>转动：</strong>AUROC 0.384，Brier 0.395，劣于常数 0.384 与几何对照 0.287；低概率档判负准确率仅 22.7%。</li></ul>
+<details><summary>查看标签与概率档覆盖</summary><div class="table-wrap" tabindex="0" role="region" aria-label="标签类别和概率档覆盖"><table><thead><tr><th scope="col">预测头</th><th scope="col">含正 / 负标签的参考</th><th scope="col">高概率：参考 / 组；判正准确率</th><th scope="col">低概率：参考 / 组；判负准确率</th></tr></thead><tbody><tr><th scope="row">获取并稳定持握</th><td>93 / 7</td><td>0 / 0；—</td><td>0 / 0；—</td></tr><tr><th scope="row">持续持握</th><td>95 / 6</td><td>99 / 5；93.4%</td><td>0 / 0；—</td></tr><tr><th scope="row">相对手掌转动</th><td>66 / 38</td><td>0 / 0；—</td><td>51 / 5；22.7%</td></tr></tbody></table></div>
+<p class="muted">高概率为 p ≥ 0.7，低概率为 p &lt; 0.3；两档均要求 ≥ 20 条参考、≥ 3 组及准确率 ≥ 92%。同一条参考可在不同区间同时出现正、负标签，因此两类参考数不能相加。未到达或未观测阶段保持 null；0° 对照不制造转动负标签。</p></details>
+</section>
+
+<section aria-labelledby="ranking"><h2 id="ranking">计划选择没有优于固定源 pickup</h2>
+<p>每个目标从四个 pickup 变体中选一个。冻结排序分数为所需区间内 <code>min(max(0, 校准均值 − seed 标准差))</code>，它是排序启发式。相同分数按预先冻结的 entry 顺序选择；没有使用测得结果破除平局。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="候选选择效用与三个对照"><table><caption>完整执行成功率：原生完成 + 获取 + 全段保持 + 所需的完整有符号转动</caption><thead><tr><th scope="col">目标</th><th scope="col">模型选择</th><th scope="col">固定 entry0</th><th scope="col">校准几何对照</th><th scope="col">均匀随机期望</th><th scope="col">排序准入</th></tr></thead><tbody><tr><th scope="row">保持（0°）</th><td>4/5 · 80.0%</td><td>4/5 · 80.0%</td><td>4/5 · 80.0%</td><td>85.0%</td><td class="fail">未准入</td></tr><tr><th scope="row">转动（±30°、±90°）</th><td>17/20 · 85.0%</td><td>17/20 · 85.0%</td><td>15/20 · 75.0%</td><td>82.5%</td><td class="fail">未准入</td></tr><tr><th scope="row">全部目标</th><td>21/25 · 84.0%</td><td>21/25 · 84.0%</td><td>19/25 · 76.0%</td><td>83.0%</td><td class="fail">未准入</td></tr></tbody></table></div>
+<p>完整转动按整个 active phase 单独测量，不能用某个 30 行转动片段代替。保持与转动排序均被拒绝：保持成功率低于 85%；转动虽然达到 85%，仍未严格超过 entry0，且相对随机选择的收益区间跨过零。</p>
+<details><summary>查看按五个来源组重采样的收益区间</summary><div class="table-wrap" tabindex="0" role="region" aria-label="模型选择的成对收益区间"><table><caption>单位：百分点；2,000 次来源组 bootstrap，95% 区间</caption><thead><tr><th scope="col">比较</th><th scope="col">模型收益</th><th scope="col">95% 区间</th></tr></thead><tbody><tr><th scope="row">全部目标 vs 固定 entry0</th><td>+0.0</td><td>[-12.0, +12.0]</td></tr><tr><th scope="row">全部目标 vs 校准几何对照</th><td>+8.0</td><td>[+0.0, +24.0]</td></tr><tr><th scope="row">全部目标 vs 随机选择期望</th><td>+1.0</td><td>[-6.0, +11.0]</td></tr><tr><th scope="row">转动（±30°、±90°） vs 固定 entry0</th><td>+0.0</td><td>[-15.0, +15.0]</td></tr><tr><th scope="row">转动（±30°、±90°） vs 校准几何对照</th><td>+10.0</td><td>[+0.0, +20.0]</td></tr><tr><th scope="row">转动（±30°、±90°） vs 随机选择期望</th><td>+2.5</td><td>[-8.8, +13.8]</td></tr></tbody></table></div><p class="muted">封存排序门槛要求全部目标可观测、成功率 ≥ 85%、严格超过三个对照且每个成对收益区间下界 ≥ 0；还必须通过相应预测头的准入。仅五个独立组，不能把 1,310 个请求区间当作独立试验。</p></details>
+</section>
+
+<section aria-labelledby="identity"><h2 id="identity">冻结身份与使用边界</h2>
+<p>当前 predictor SHA-256：</p><code class="hash">2f814b6f381d7f68cec9d91ae19d54d92faa09fab082e2d5e68ae5bab7901cb2</code>
+<p>固定 S0：<code>s0_link64_v25_m39999__object</code>，场景 <code>r16_link64_coverplan</code>，三 seed ensemble。单线程 CPU 计划评分中位数 94.8 ms，P95 111.7 ms（100 次调用，含特征准备）。</p>
+<ul><li>本次只覆盖重置后的 ground-start、完整参考、固定轴单调转动；不支持任意中途观测状态的准入。</li><li>真实任务场景仍须验证观测时刻、参考起点和网格坐标一致；台架结果不能直接代替普通场景验证。</li><li>接触与离地证据不证明力闭合、抗负载或任务成功；<code>F</code> 继续未知。</li><li>资格集已消费。本结果不能用于本轮继续调参、择模或把同一组重新声明为独立验证。</li></ul>
+</section>
+
+<section aria-labelledby="evidence"><h2 id="evidence">可核对的公开摘要</h2>
+<p><a href="assessment.json">评估摘要</a> · <a href="protocol.json">封存协议摘要</a> · <a href="model_identity.json">模型身份</a> · <a href="evidence_manifest.json">文件哈希与核对范围</a></p>
+<p class="muted">这些文件是删去逐窗口数据与本机路径的摘要，保留原始评估／协议哈希；摘要自身的哈希列于文件清单。未复制权重、轨迹、网格、原始记录或私有数据。</p>
+<details><summary>原始证据 SHA-256</summary><p>Assessment</p><code class="hash">37c879f0e6f69b478df9e7274c4f15aed52662ca0c1045f690725650541d0c3d</code><p>Protocol</p><code class="hash">b0d687b2ede921a49899df6bece1e0e1cec63332ea73b359e7124e90d18f8ceb</code></details>
+</section>
+</main><footer class="muted">结论来自一次封存的独立评估。已核对摘要算术、门槛、选择规则、分组覆盖与文件哈希；未重跑训练、仿真或评估器。</footer>
+</body></html>

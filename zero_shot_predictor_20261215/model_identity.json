@@ -1,0 +1,67 @@
+{
+  "schema": "current_s0_public_model_identity_v1",
+  "model_sha256": "2f814b6f381d7f68cec9d91ae19d54d92faa09fab082e2d5e68ae5bab7901cb2",
+  "model_format": "current_s0_phase_model_v1",
+  "training_report_sha256": "fb2a3490d260301f73db6ececd5bdd05cc9363dcd06e54bd804a7a2baa1f933f",
+  "selected_context_rows": 111,
+  "target_rows": 30,
+  "reference_hz": 50,
+  "ensemble_seeds": [
+    0,
+    1,
+    2
+  ],
+  "stopping_rule": "minimax_normalized_physical_excess_nll_v1",
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r16_link64_coverplan",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "label_rule": {
+    "schema": "current_s0_phase_interval_v2",
+    "interval_rows": 30,
+    "acquisition": {
+      "minimum_clearance_mm": 5.0,
+      "minimum_two_finger_fraction": 0.8,
+      "maximum_relative_position_excursion_mm": 5.0,
+      "maximum_relative_orientation_excursion_deg": 10.0
+    },
+    "settling_rows": 25,
+    "retention": "after measured acquisition; continuous contact, >=80% two fingers, >=5mm support clearance",
+    "relative_turn": "acquired at the declared pre-turn anchor; scene_turn palm-relative share [0.8,1.2], end25 mean orientation error <=20deg; contact+clearance retained; no stillness recheck during intended motion",
+    "minimum_commanded_turn_deg": 5.0,
+    "native_tracking": "diagnostic only: no first 50mm/45deg loss in interval, conditional on prior tracking",
+    "missing": "unreached/unmeasured phase is null, never a synthetic negative",
+    "contact": "simulator finger-object contact sensor; no force/load certification"
+  },
+  "original_protocol_sha256": "b0d687b2ede921a49899df6bece1e0e1cec63332ea73b359e7124e90d18f8ceb",
+  "original_assessment_sha256": "37c879f0e6f69b478df9e7274c4f15aed52662ca0c1045f690725650541d0c3d",
+  "admission": {
+    "domain": "link64_v25_r16_nominal_reset_ground_start_full_reference_fixed_axis_monotonic_v1",
+    "heads": {
+      "acquisition": false,
+      "retention": false,
+      "relative_turn": false
+    },
+    "ranking": {
+      "hold": false,
+      "turn": false
+    },
+    "F": null
+  }
+}

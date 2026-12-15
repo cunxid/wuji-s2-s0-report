@@ -1,0 +1,189 @@
+{
+  "instruction": "Crack the walnut with the hammer. Roll the hammer a quarter turn in your fingers on the way to the nut, so the flat striking face comes down on the walnut.",
+  "why": "Acquire the hammer, preserve its shaft direction, roll its flat striking face downward in the fingers, and strike the walnut once; return it to free table.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "hammer",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "hammer",
+          "asset": "hammerS_local_mocap",
+          "file": "gt/hammer.stl",
+          "pose": [
+            -0.420212060213089,
+            -0.44954127073287964,
+            0.9015545845031738,
+            0.48333123326301575,
+            -0.5161285400390625,
+            -0.48332032561302185,
+            -0.5161430835723877
+          ],
+          "extents_m": [
+            0.023190941508249095,
+            0.11724328178527664,
+            0.20499793103314934
+          ],
+          "long_axis_world": [
+            0.06558473427170419,
+            0.9978469739888709,
+            2.5556773628920837e-05
+          ],
+          "middle": [
+            -0.4267729876333843,
+            -0.3968938557552481,
+            0.9015573207567673
+          ],
+          "lowest_z": 0.8899620580130292,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 9.1
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 0.9015573207567673,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K2",
+          "x": -0.4267729876333843,
+          "y": -0.3968938557552481,
+          "z": 1.0915573207567673,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K3",
+          "x": -0.395,
+          "y": -0.365,
+          "z": 1.0915573207567673,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K4",
+          "x": -0.29669522485585675,
+          "y": -0.2713944813923091,
+          "z": 1.0536281957327835,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K5",
+          "x": -0.32854113865114815,
+          "y": -0.26930055205743697,
+          "z": 1.0217283692238035,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K6",
+          "x": -0.44,
+          "y": -0.41,
+          "z": 1.07,
+          "heading_deg": 0.0
+        },
+        {
+          "name": "K7",
+          "x": -0.44,
+          "y": -0.41,
+          "z": 0.9486190760643898,
+          "heading_deg": 0.0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 90,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            0.9978470034824982,
+            -0.06558473628189396,
+            2.798871673259651e-06
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ],
+          "preserve_face_until": "release"
+        },
+        "what": "Roll around the physical handle centerline; keep the shaft direction; bring the flat +y face down."
+      },
+      "actions": [
+        {
+          "kind": "strike",
+          "at": 4,
+          "to": [
+            -0.29669522485585675,
+            -0.2713944813923091,
+            0.9886281957327835
+          ],
+          "speed_m_s": 0.35,
+          "repeat": 1,
+          "dwell_s": 0.2,
+          "back_s": 0.65,
+          "may_contact": {
+            "number": 3,
+            "what": "the walnut on its board"
+          }
+        }
+      ],
+      "place": {
+        "what": "free table near the original pickup, clear of the walnut board",
+        "support_z": 0.89,
+        "through": false,
+        "tolerance_mm": 70,
+        "tolerance_from": "visible empty table around the original hammer footprint",
+        "attitude_matters": false
+      }
+    }
+  ],
+  "free": {
+    "height": "0.16 to 0.22 m above the observed middle",
+    "rest_dx": "0 to 0.025 m",
+    "recipe": [
+      "exp_836fefdae5dfa9f6",
+      "exp_a4951461e08c52fd"
+    ],
+    "grasp": "the recording bound by the selected acquisition recipe; generated wrists only"
+  },
+  "assumed": [
+    "Scene acquisition and all native motion outcomes are unknown; F is unqualified.",
+    "Reference-reset unloaded experience is only an adaptation seed for a scene-ground start.",
+    "A 6 mm reference penetration and one 0.35 m/s strike may or may not crack the walnut.",
+    "The broad terminal table placement is an explicit exit condition; final attitude is free.",
+    "The support and exit may permit rocking after release; physical settling is unknown."
+  ]
+}
