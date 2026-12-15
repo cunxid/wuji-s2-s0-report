@@ -1,0 +1,135 @@
+{
+  "instruction": "Put the block on top of the tower inside the cubby. Roll it into a side pinch so you can lower it beneath the upper shelf, then release it.",
+  "why": "Acquire the loose block, roll it into a side pinch outside the cubby, enter beneath the upper shelf, lower onto the tower and release. This nominal demand is not executable because the carried block has no exact public numbered identity.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "what": "loose block beside cubby",
+        "shape": "block",
+        "mesh": {
+          "body": "block",
+          "asset": "cube42_local_mocap",
+          "file": "gt/block.stl",
+          "pose": [
+            -0.38999998569488525,
+            -0.4000000059604645,
+            0.976198673248291,
+            0.7071067690849304,
+            0.7071067690849304,
+            0.0,
+            0.0
+          ],
+          "extents_m": [
+            0.04239999875426292,
+            0.04239999875426292,
+            0.04239999875426292
+          ],
+          "long_axis_world": [
+            0.9999999657714582,
+            0.0,
+            0.0
+          ],
+          "middle": [
+            -0.38999998569488525,
+            -0.4000000059604645,
+            0.976198673248291
+          ],
+          "lowest_z": 0.9549986745968047,
+          "stands_status": "unmeasured"
+        },
+        "center": [
+          -0.38999998569488525,
+          -0.4000000059604645,
+          0.976198673248291
+        ],
+        "size": [
+          0.04239999875426292,
+          0.04239999875426292,
+          0.04239999875426292
+        ]
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.38999998569488525,
+          "y": -0.4000000059604645,
+          "z": 0.976198673248291,
+          "what": "observed block middle"
+        },
+        {
+          "name": "K2",
+          "x": -0.39,
+          "y": -0.4,
+          "z": 1.06,
+          "what": "lift outside cubby"
+        },
+        {
+          "name": "K3",
+          "x": -0.44,
+          "y": -0.27,
+          "z": 1.06,
+          "what": "free-air roll entry"
+        },
+        {
+          "name": "K4",
+          "x": -0.4,
+          "y": -0.27,
+          "z": 1.004,
+          "what": "front opening after roll"
+        },
+        {
+          "name": "K5",
+          "x": -0.28,
+          "y": -0.27,
+          "z": 1.004,
+          "what": "above tower beneath shelf"
+        },
+        {
+          "name": "K6",
+          "x": -0.2800000011920929,
+          "y": -0.27000001072883606,
+          "z": 0.995996531099081,
+          "what": "rest on tower"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K3",
+          "K4"
+        ],
+        "about_own": [
+          1,
+          0,
+          0
+        ],
+        "degrees": 90,
+        "cycles": 1,
+        "what": "quarter-roll about a cube face normal through its mesh center; the cube has no shaft, and side-pinch retention is unvalidated"
+      },
+      "place": {
+        "what": "top of the tower inside the cubby",
+        "support_z": 0.9747965317219496,
+        "through": false,
+        "tolerance_mm": 2,
+        "tolerance_from": "nominal 2 mm center-placement target on the observed 42.4 mm cube support; centered overlap is required, full-footprint containment has zero margin, and stability remains unmeasured",
+        "attitude_matters": true
+      }
+    }
+  ],
+  "free": {
+    "grasp": "no supported exact carried number; none constructed",
+    "carry height": "proposed 1.04 to 1.10 m outside cubby, subject to complete clearance",
+    "entry": "through the front opening with final descent beneath roof, exact interior clearance unavailable",
+    "placement": "within 2 mm of tower center",
+    "roll": "90 degree quarter-roll about a cube face-normal axis; signed axis chosen from current mesh pose; no shaft assumption"
+  },
+  "assumed": [
+    "No grasp or wrist is authored: exact carrier identity is missing, so with_grasp cannot be called safely.",
+    "Nominal interior waypoints are geometric demand only; roof clearance, release clearance and arm feasibility were not scored.",
+    "Reference quarter-roll alone cannot certify a side pinch or retained delivery.",
+    "The roof obscures the tower in the public camera; support pose is from same-run public loose-body geometry."
+  ],
+  "status": "NO_PLAN: exact carried-body association unavailable"
+}
