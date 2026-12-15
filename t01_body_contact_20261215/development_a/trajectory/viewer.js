@@ -397,6 +397,10 @@
           ' deg. Fingers: the recorded joint angles. Faint lines: the generated tracks.';
       } else subs[1].innerHTML = info.right_note_none ? esc(info.right_note_none) : 'The record ends before this row (' + d.rows_recorded + ' of ' + d.rows + ' rows were executed).';
     }
+    [d, cmp ? e : d].forEach(function (scene, i) {
+      if ((scene.boxes || []).some(function (b) { return b.schematic_aabb === true; }))
+        subs[i].innerHTML += ' Scene context: schematic world-aligned AABBs from LOOK, not exact collision geometry or photorealistic meshes.';
+    });
   }
 
   // ---------------------------------------------------------------- loop and controls
