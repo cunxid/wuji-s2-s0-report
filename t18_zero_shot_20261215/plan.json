@@ -1,0 +1,238 @@
+{
+  "instruction": "Seat the hob knob on its keyed hub, turn it through a quarter turn to light the burner, and let go. Reorient it in your fingers to keep the hub seated.",
+  "why": "Seat the bottom mounting face on the exact hob_hub body, keep its vertical axis fixed during a positive quarter turn, then release. The current loose knob axis must first change from horizontal to vertical; the seated-turn shaft direction must be preserved.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 1,
+        "what": "loose pentagonal hob knob",
+        "shape": "block",
+        "mesh": {
+          "body": "knob",
+          "asset": "penta60_local_mocap",
+          "file": "gt/knob.stl",
+          "pose": [
+            -0.40000033378601074,
+            -0.5000001788139343,
+            0.9142672419548035,
+            0.5000017881393433,
+            0.5000011920928955,
+            -0.5000025033950806,
+            -0.49999451637268066
+          ],
+          "extents_m": [
+            0.05706340074539207,
+            0.05427049845457099,
+            0.042399998754263146
+          ],
+          "long_axis_world": [
+            5.960432758911338e-06,
+            -0.9999999999863576,
+            8.583090874481059e-06
+          ],
+          "middle_in_its_frame": [
+            0.0,
+            0.002864749440193548,
+            0.0
+          ],
+          "middle": [
+            -0.40000035495937825,
+            -0.5000001542256558,
+            0.9171319913948133
+          ],
+          "aabb_middle_world": [
+            -0.4000003108321992,
+            -0.500000099244793,
+            0.9171319157195343
+          ],
+          "lowest_z": 0.8899964341293385,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.40000035495937825,
+          "y": -0.5000001542256558,
+          "z": 0.9171319913948133,
+          "axis": [
+            -0.9999999999549233,
+            -5.960496195889231e-06,
+            -7.390950372443417e-06
+          ],
+          "heading_deg": 0,
+          "what": "observed material midpoint"
+        },
+        {
+          "name": "K2",
+          "x": -0.4,
+          "y": -0.4,
+          "z": 1.03,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "lift and align mounting axis upright"
+        },
+        {
+          "name": "K3",
+          "x": -0.4071352505598064,
+          "y": -0.245,
+          "z": 1.035,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "clear above hub, begin engagement stage"
+        },
+        {
+          "name": "K4",
+          "x": -0.4071352505598064,
+          "y": -0.245,
+          "z": 1.0007,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "seat bottom working face on hub and begin in-hand turn"
+        },
+        {
+          "name": "K5",
+          "x": -0.41,
+          "y": -0.24213525055980645,
+          "z": 1.0007,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "quarter turn complete at same axis line"
+        },
+        {
+          "name": "K6",
+          "x": -0.41,
+          "y": -0.24213525055980645,
+          "z": 1.0007,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0,
+          "what": "let go on hub retaining exact turn-exit pose"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "pivot_own": [
+          0,
+          0,
+          -0.021199999377131462
+        ],
+        "degrees": 90,
+        "cycles": 1,
+        "profile": "continuous",
+        "seconds_per_cycle": 4,
+        "wrist": "still",
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            -0.021199999377131462
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            1,
+            0,
+            0
+          ],
+          "face_end_world": [
+            0,
+            1,
+            0
+          ],
+          "preserve_face_until": "release"
+        },
+        "may_contact": {
+          "number": 9,
+          "between": [
+            "K3",
+            "K6"
+          ],
+          "terminal": "release",
+          "tool_box_own": [
+            0,
+            0.002864749440193548,
+            -0.01619999937713146,
+            0.028531700372695923,
+            0.027135249227285385,
+            0.005
+          ],
+          "work_box_world": [
+            -0.41,
+            -0.245,
+            0.9795,
+            0.04,
+            0.04,
+            0.0005
+          ],
+          "normal_world": [
+            0,
+            0,
+            1
+          ],
+          "max_penetration_m": 0.001
+        },
+        "what": "Keep the physical hub axis/pivot fixed and roll the knob 90 degrees in the fingers while seated; no return turn."
+      },
+      "place": {
+        "what": "terminal seated release on exact hob_hub body 9",
+        "set_down": false,
+        "through": false,
+        "tolerance_mm": 2,
+        "tolerance_from": "nominal coaxial seated placement; tight alignment is a planning assumption, not a measured key tolerance"
+      }
+    }
+  ],
+  "free": {
+    "grasp": "every usable generator recording and yaw; prioritize exact penta mesh and robot-facing approach, then cover others",
+    "acquisition": "independent along and side offsets -0.025 to 0.025 m; raise 0 to 0.03 m, settle false or true; all remain unvalidated",
+    "carry_height": "1.03 to 1.18 m; diagonal lift bend y -0.50 to -0.40; above-hub clear entry 1.035 to 1.10. The diagonal was shortened after tick-budget refusal; full clearance still required.",
+    "timing": "v_carry_m_s 0.004 to 0.15, grasp_time_scale 1 to 2.2; continuous turn 4 to 10 seconds; dwell_land_s 0 to 3 seconds.",
+    "seat": "physical bottom face 0 to 1 mm into observed top plane; axis point fixed at hub center within 1 mm",
+    "contact": "Lower 10 mm knob feature; hub top patch horizontal half widths 0.035 to 0.040 m, thickness 1 mm; only exact contact body 9; no other-body contact.",
+    "attitude": "shaft initially -x, reorient to +z before engagement; local y face +x to +y during positive 90 degree in-hand turn"
+  },
+  "assumed": [
+    "The solid pentagonal public mesh exposes no keyed socket; local z is the extrusion/mounting axis and lower z face is the working seating face. Keying and engagement are not proven.",
+    "The current hub source constraint does not reveal whether runtime seating releases it.",
+    "Physical acquisition, retention, loaded turn, ignition and release are unknown; no qualified F or compatible pinned recipe."
+  ]
+}
