@@ -1,0 +1,236 @@
+{
+  "instruction": "Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle's long axis to turn its striking face between the two nail directions.",
+  "status": "NO_PLAN: unresolved public contact identity",
+  "why": "Drive both nails flush with the same held hammer, using an axial in-hand roll between their orthogonal strike directions. This nominal demand record is not an executable candidate.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 1,
+        "what": "hammer; body identity explicitly hammer",
+        "shape": "bar_lying",
+        "body_ref": {
+          "body": "hammer",
+          "geometry_sha256": "0a0adca8d1f708fe98596f4eee6795727becb6182b23ca2933e34439730047ad"
+        },
+        "mesh": {
+          "body": "hammer",
+          "asset": "hammerS_local_mocap",
+          "file": "gt/hammer.stl",
+          "pose": [
+            -0.42027950286865234,
+            -0.44953474402427673,
+            0.9015551209449768,
+            0.4833054840564728,
+            -0.5161522626876831,
+            -0.48329317569732666,
+            -0.5161689519882202
+          ],
+          "extents_m": [
+            0.02319094150824906,
+            0.11724328178527664,
+            0.2049979310331494
+          ],
+          "long_axis_world": [
+            0.06568706055252704,
+            0.9978403023357245,
+            2.9125962456966192e-05
+          ],
+          "middle": [
+            -0.4268257191707755,
+            -0.39688712158835504,
+            0.9015576852657493
+          ],
+          "lowest_z": 0.8899624201825114,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.4268257191707755,
+          "y": -0.39688712158835504,
+          "z": 0.9015576852657493,
+          "axis": [
+            0.06568706055252704,
+            0.9978403023357245,
+            2.9125962456966192e-05
+          ],
+          "what": "observed hammer middle"
+        },
+        {
+          "name": "K2",
+          "x": -0.4268257191707755,
+          "y": -0.39688712158835504,
+          "z": 1.0615576852657493,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "nominal lift"
+        },
+        {
+          "name": "K3",
+          "x": -0.2849962421134114,
+          "y": -0.2709225355245761,
+          "z": 1.0681216412484646,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "nominal top-nail strike anchor"
+        },
+        {
+          "name": "K4",
+          "x": -0.37,
+          "y": -0.34,
+          "z": 1.13,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "free-air axial-roll station"
+        },
+        {
+          "name": "K5",
+          "x": -0.3606216412484646,
+          "y": -0.29092253552457614,
+          "z": 1.0100037578865886,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "nominal side-nail strike anchor"
+        },
+        {
+          "name": "K6",
+          "x": -0.4268257191707755,
+          "y": -0.39688712158835504,
+          "z": 0.9015954708307982,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "nominal supported rest after the actions"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "strike",
+          "at": 3,
+          "to": [
+            -0.2849962421134114,
+            -0.2709225355245761,
+            0.9881216412484646
+          ],
+          "speed_m_s": 0.4,
+          "repeat": 3,
+          "may_contact": {
+            "number": null,
+            "what": "top nail: no listed public contact ID"
+          }
+        },
+        {
+          "kind": "strike",
+          "at": 5,
+          "to": [
+            -0.29062164124846457,
+            -0.29092253552457614,
+            1.0100037578865886
+          ],
+          "speed_m_s": 0.4,
+          "repeat": 3,
+          "may_contact": {
+            "number": null,
+            "what": "side nail: no listed public contact ID"
+          }
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "pivot_own": [
+          0,
+          0,
+          0
+        ],
+        "degrees": -90,
+        "cycles": 3,
+        "profile": "continuous",
+        "seconds_per_cycle": 2.0,
+        "wrist": "still",
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0
+          ],
+          "working_face_own": [
+            0,
+            1,
+            0
+          ],
+          "face_start_world": [
+            0,
+            0,
+            -1
+          ],
+          "face_end_world": [
+            1,
+            0,
+            0
+          ]
+        },
+        "what": "Preserve handle direction while rolling the striking face from down to +x between the two strikes."
+      },
+      "place": {
+        "what": "supported table rest after both nail actions; placement is not the public goal",
+        "support_z": 0.89,
+        "through": false,
+        "set_down": false
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all currently usable ctx.grasps(1) choices, subject to any compatible protected experience prefix",
+    "carry height": "0.06 to 0.20 m above observed support",
+    "strike speed_m_s": [
+      0.1,
+      0.8
+    ],
+    "strike repeat": [
+      1,
+      5
+    ],
+    "working point lateral tolerance": "at most 1 mm, subject to full mesh/nail alignment",
+    "turn": "physical handle axis and pivot fixed; -90 degrees for the shown top-first order, compatible recipe timing retained",
+    "acquisition_relative_unbound": "along_m -0.02 to 0.02, side_m -0.02 to 0.02, raise_m 0 to 0.03; bound experience prefix cannot be edited",
+    "release_form": "sink"
+  },
+  "assumed": [
+    "Public nail joint anchors and 20 mm low-end travel supply the nominal flush stroke endpoints; force/contact and actual nail travel are unknown.",
+    "Handle centerline is own z through [0,0,0], supported by observed near-zero x/y handle-section centers; striking face is +own y.",
+    "Desired pre-strike/roll-entry attitude has shaft +world y and working face -world z. It has not been constructed or verified from the actual pickup.",
+    "Null may_contact numbers explicitly mark missing public work-body association. They are not aliases or valid contact permission.",
+    "Memory recipe is an unloaded adaptation seed; acquisition, retained roll, strike delivery and stable exit are unvalidated."
+  ]
+}
