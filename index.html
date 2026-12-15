@@ -1,12 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero-shot S0 · Latest work</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:28px auto;padding:0 18px;color:#19202b}h1{margin-bottom:10px}h2{font-size:21px}a{color:#2056a8}section{margin:28px 0}.status{padding:14px 18px;background:#fff1ee;border-left:4px solid #ae3329;border-radius:6px}video{display:block;width:100%;max-height:650px;background:#151515;border-radius:8px}iframe{width:100%;height:620px;border:1px solid #ddd;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;text-align:left;border-bottom:1px solid #ddd}.muted,figcaption{font-size:14px;color:#525a65}figure{margin:12px 0}details{margin:20px 0}summary{cursor:pointer}footer{margin-top:28px;border-top:1px solid #ddd;padding-top:15px}</style></head><body><h1>Zero-shot S0 · Latest work</h1>
-<section id="current-work"><div class="status"><b>最新 t02 开发 C：抓取成功，转动收尾掉落，未击中核桃。</b><br>一次 S0 场景执行，自动 FAIL；0 次预演、0 次重试。原始首试失败记录保持不变。</div>
-<p><a href="t02_zero_shot_20261215/development_c/index.html">查看本次计划关键点、完整 3D 轨迹与实际视频</a></p>
-<video controls playsinline preload="metadata"><source src="t02_zero_shot_20261215/development_c/episode.mp4" type="video/mp4"></video><p class="muted">原始 S0 录像，37.64 秒。抓取后能转动，但最后保持阶段失去接触；尚未完成任务。</p>
+<section id="current-work"><div class="status"><b>最新 t03 首试：静态检查未通过，S0 未执行。</b><br>12 个候选，35.58 秒静态搜索。可达候选存在手腕法兰与锤子的几何交叠；首次结果保留，正在核查原因。</div>
+<p><a href="t03_zero_shot_20261215/index.html">查看 t03 首试结果与规划报告</a></p>
 <table><thead><tr><th>工作</th><th>当前状态</th></tr></thead><tbody>
-<tr><td>下一任务</td><td>t03 首试规划中：新 agent 使用当前观察与冻结经验，一次生成后执行一次；尚未启动 S0。</td></tr>
-<tr><td>通用生成修复</td><td>击打/按压的绝对目标错误已修复（90 项集成测试通过）；场景读取已与抓取检查解耦，复用现有观察，省去重复启动。</td></tr>
-<tr><td>新 S0 预测器</td><td>已重训；独立验证未通过，F 保持未知，不参与排序。</td></tr>
-</tbody></table><p><a href="zero_shot_predictor_20261215/index.html">预测器独立验证</a> · <a href="t02_zero_shot_20261215/development_c/public_execution.json">本次测量依据</a></p><p class="muted">并行工程与审查，仿真一次只运行一个任务。更新于 2026-12-15。</p></section>
+<tr><td>当前核查</td><td>区分真实的轨迹几何问题和坐标/碰撞计算错误；没有预演或追加执行。</td></tr>
+<tr><td>流程效率</td><td>场景读取已与抓取检查解耦，复用已采集的静态世界；相关 40 项测试通过。</td></tr>
+<tr><td>经验与预测器</td><td>正在接入带条件的场景失败经验；重训的预测器未通过独立验证，F 仍未知。</td></tr>
+</tbody></table><p><a href="t02_zero_shot_20261215/development_c/index.html">最近一次实际 S0 视频：t02 开发 C</a> · <a href="zero_shot_predictor_20261215/index.html">预测器验证</a></p><p class="muted">t02 开发 C 抓起后在转动收尾掉落，未击中核桃；原始首试失败保持不变。更新于 2026-12-15。</p></section>
 <details><summary>历史执行证据 · t02 原始首试失败及实际视频</summary><h2>t02 crack the walnut · 原始首试</h2>
 <div class="status"><b>First attempt: FAIL — pickup failed.</b> The hammer stayed on the table; it never struck the walnut. The physical goal was not reached.</div>
 <p>One direct S0 task-scene run with current r16/S0. <b>Zero candidate rehearsals, zero retries.</b> F was unvalidated when the candidate was selected.</p>
