@@ -2,22 +2,24 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latest t01 result — hammer reorientation</title>
-<style>body{font:16px/1.55 system-ui,sans-serif;color:#19202b;background:#fff;max-width:1000px;margin:28px auto;padding:0 18px}h1{font-size:30px;line-height:1.2}h2{font-size:21px;margin-top:30px}a{color:#2056a8}.muted,figcaption{color:#586273;font-size:14px}.status{padding:14px 17px;background:#eff9f2;border:1px solid #bdddc8;border-radius:9px}.status p{margin:5px 0}figure{margin:20px 0 30px}video{display:block;width:100%;height:auto;border-radius:8px}figcaption{margin-top:8px}a:focus-visible{outline:3px solid #759fdb;outline-offset:3px}@media(max-width:650px){h1{font-size:25px}body{padding:0 12px}}</style></head>
+<style>body{font:16px/1.55 system-ui,sans-serif;color:#19202b;background:#fff;max-width:1000px;margin:28px auto;padding:0 18px}h1{font-size:30px;line-height:1.2}h2{font-size:21px;margin-top:30px}a{color:#2056a8}.muted,figcaption{color:#586273;font-size:14px}.status{padding:14px 17px;background:#eff9f2;border:1px solid #bdddc8;border-radius:9px}.status p{margin:5px 0}figure{margin:20px 0 30px}video{display:block;width:100%;height:auto;border-radius:8px}figcaption{margin-top:8px}a:focus-visible{outline:3px solid #759fdb;outline-offset:3px}@media(max-width:650px){h1{font-size:25px}body{padding:0 12px}}iframe.plan-view{display:block;width:100%;height:680px;border:1px solid #dfe4eb;border-radius:8px}details{margin:14px 0}summary{cursor:pointer}img{display:block;width:100%;height:auto}@media(max-width:650px){iframe.plan-view{height:850px}}</style></head>
 <body><nav aria-label="Report navigation"><a href="../index.html">Latest status</a></nav><main><p class="muted">Latest update · 15 December 2026</p>
 <h1>t01 · Hammer both nails</h1>
 <div class="status"><p><strong>Continuous-turn clip: S0 tracking PASS.</strong></p>
 <p>Measured turn: 83.3° of the requested 90° relative to the palm; wrist rotation: 0°.</p></div>
 <p>Free-air rotation remains unvalidated: the planned hammer crosses the table plane. Completing both nail strikes is also unvalidated.</p>
 <p><strong>Next experiment:</strong> lift clear of the table, then roll around the handle’s long axis. Not yet run.</p>
-<p class="muted">Video: planned reference on the left; recorded S0 motion on the right. These clips test pickup and turning; they do not include nail strikes.</p>
-<figure>
-<h2>Hold control — no pickup</h2>
-<video controls playsinline preload="metadata" width="1280" height="768" aria-label="Hold control — no pickup">
-<source src="../t01_handoff_20261215/assets/apply_entry72_hold6_run0.mp4" type="video/mp4">
-<a href="../t01_handoff_20261215/assets/apply_entry72_hold6_run0.mp4">Download the comparison video</a>
-</video>
-<figcaption>The hammer stays on the table despite a native tracking pass.</figcaption>
-</figure>
+<p class="muted">Saved turn experiment: planned reference on the left, recorded S0 on the right. No nail strikes are included.</p>
+<section id="planned-keyposes">
+<h2>Planned keyposes and recorded S0</h2>
+<p>Select K1–K7, then drag to rotate the view or scrub through the motion. The planned wrist stays fixed during the handle roll.</p>
+<iframe class="plan-view" title="Seven planned wrist and hammer poses with the recorded S0 run" src="../t01_handoff_20261215/plan/index.html#run=turn&amp;row=182&amp;az=135&amp;el=22&amp;d=0.65"></iframe>
+<p class="muted">These keyframes are sampled from the exact dense reference used by S0; they are not separate sparse planner inputs.</p>
+<p><a href="../t01_handoff_20261215/plan/index.html#run=turn&amp;row=182&amp;az=135&amp;el=22&amp;d=0.65">Open the 3D viewer</a> · <a href="../t01_handoff_20261215/plan/keyposes.json" download>Download paired poses</a></p>
+<details><summary>See all seven keyposes as still images</summary>
+<img src="../t01_handoff_20261215/plan/keyposes.jpg" loading="lazy" width="1280" height="1176" alt="Seven matched reference and S0 frames: start, acquired, roll start, 30 degrees, 60 degrees, 90 degrees, final hold">
+<p class="muted">Reference fingers in these stills visualize the saved reference; the right-hand fingers are S0 measurements. The interactive view shows simplified hand meshes.</p>
+</details></section>
 <figure>
 <h2>Continuous turn — tracking PASS</h2>
 <video controls playsinline preload="metadata" width="1280" height="768" aria-label="Continuous turn — tracking PASS">
@@ -26,12 +28,5 @@
 </video>
 <figcaption>Native tracking passes. One sampled row has no finger contact, failing the strict contact check; this alone does not establish a dropped hammer. Table clearance remains unresolved.</figcaption>
 </figure>
-<figure>
-<h2>Stepped turn — tracking failed</h2>
-<video controls playsinline preload="metadata" width="1280" height="768" aria-label="Stepped turn — tracking failed">
-<source src="../t01_handoff_20261215/assets/confirm_entry112_strokes12_run0.mp4" type="video/mp4">
-<a href="../t01_handoff_20261215/assets/confirm_entry112_strokes12_run0.mp4">Download the comparison video</a>
-</video>
-<figcaption>Slower turning still fails native tracking.</figcaption>
-</figure></main></body>
+</main></body>
 </html>
