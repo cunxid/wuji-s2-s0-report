@@ -1,1 +1,29 @@
-<!doctype html><html lang='zh-CN'><head><base href="t02_clean_20261215_2325/"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>t02_crack_walnut · clean_20261215_2325</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1250px;margin:24px auto;padding:0 18px;color:#202832;background:#f7f9fb}section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:18px;margin:18px 0}.traj{width:100%;height:580px;border:1px solid #cdd7e0;border-radius:8px}video{width:100%}a{color:#175fa5}</style></head><body><nav><a href='https://cunxid.github.io/wuji-s2-s0-report/index.html'>报告首页</a></nav><h1>t02_crack_walnut · clean_20261215_2325</h1><section><h2>后续开发尝试（不替代首次结果）</h2><p>自动判定：<strong>FAIL</strong> · 状态：finished · 预演：0 · 实际执行：1</p><p>耗时：625.0 秒（开始至结束墙钟时间）</p><p>本次实测：掌心相对转动 <strong>91° / 90°</strong>，转动窗口每个采样行均有手锤接触；锤与核桃接触 7 帧，峰值接触力 <strong>1.39 N</strong>。任务最终判定仍为 <strong>FAIL</strong>。<a href='public_execution.json'>公开观测依据</a></p></section><section><h2>冻结计划：配对稀疏关键点与完整稠密参考</h2><iframe class='traj' src='view.html#run=plan' title='稀疏配对关键点'></iframe><iframe class='traj' src='dense/view.html#run=generated' title='完整配对参考'></iframe><p>物体与腕部位置及姿态来自同一份保存行；这里是计划，实际执行见原始视频。</p></section><section><h2>实际执行原始视频</h2><video controls playsinline preload='metadata' src='episode.mp4'></video><p>原始字节复制，未重新渲染或补帧。</p></section><section><h2>范围与产物</h2><ul><li>3D 只展示冻结的物体与腕部参考，不代表实际轨迹；其他场景物件使用简化视图。</li><li>自动判定保持原值；开发尝试不替代原始首次尝试，也不计为编号审计通过。</li></ul><p><a href='result.json'>公开结果</a> · <a href='summary.json'>摘要与源哈希</a> · <a href='artifacts.json'>导出产物哈希</a></p></section></body></html>
+<!doctype html><html lang='zh-CN'><head><base href="t02_clean_20261215_2325/"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>t02_crack_walnut · clean_20261215_2325</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1250px;margin:24px auto;padding:0 18px;color:#202832;background:#f7f9fb}section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:18px;margin:18px 0}.traj{width:100%;height:580px;border:1px solid #cdd7e0;border-radius:8px}video{width:100%}a{color:#175fa5}</style></head><body>
+<aside id="v25-envelope-progress" aria-label="S0 模型开发进度" style="padding:14px 18px;margin:0 0 20px;border:1px solid #bdd3ed;border-radius:10px;background:#f2f7fd;color:#19202b">
+<strong>逐物体 probing 与新 F</strong>
+<p id="v25-envelope-progress-text" style="margin:6px 0">S0 探测进行中；新预测器尚未完成独立验证。</p>
+<a href="v25_object_envelope_20261215/index.html">查看全部物体、探测进度与预测结果</a>
+<small id="v25-envelope-progress-time" style="display:block;margin-top:6px"></small>
+</aside>
+<script>
+(() => {
+  async function updateEnvelopeProgress() {
+    try {
+      const response = await fetch('v25_object_envelope_20261215/status.json', {cache: 'no-store'});
+      if (!response.ok) return;
+      const state = await response.json();
+      const completed = Number(state.completed_references);
+      const planned = Number(state.planned_references);
+      if (!Number.isFinite(completed) || !Number.isFinite(planned)) return;
+      const stage = state.pipeline && state.pipeline.stage;
+      const progress = state.state === 'cooperative_pause_for_t02' ? '资源协调中，已完成记录保留' : '探测与学习进度';
+      const model = state.new_predictor_trained ? (state.accuracy_measured == null ? '新 F 已训练，独立验证待完成' : '新 F 的独立台面验证已完成；完整任务仍未验证') : (stage === 'training' ? '新 F 正在训练' : '新 F 待训练');
+      document.getElementById('v25-envelope-progress-text').textContent = `${progress}：${completed.toLocaleString()} / ${planned.toLocaleString()} 条，${state.physical_meshes} 种物体。${model}。`;
+      document.getElementById('v25-envelope-progress-time').textContent = `状态同步：${state.updated_utc}`;
+    } catch (_) {}
+  }
+  updateEnvelopeProgress();
+  setInterval(updateEnvelopeProgress, 60000);
+})();
+</script>
+<nav><a href='https://cunxid.github.io/wuji-s2-s0-report/index.html'>报告首页</a></nav><h1>t02_crack_walnut · clean_20261215_2325</h1><section><h2>后续开发尝试（不替代首次结果）</h2><p>自动判定：<strong>FAIL</strong> · 状态：finished · 预演：0 · 实际执行：1</p><p>耗时：625.0 秒（开始至结束墙钟时间）</p><p>本次实测：掌心相对转动 <strong>91° / 90°</strong>，转动窗口每个采样行均有手锤接触；锤与核桃接触 7 帧，峰值接触力 <strong>1.39 N</strong>。任务最终判定仍为 <strong>FAIL</strong>。<a href='public_execution.json'>公开观测依据</a></p></section><section><h2>冻结计划：配对稀疏关键点与完整稠密参考</h2><iframe class='traj' src='view.html#run=plan' title='稀疏配对关键点'></iframe><iframe class='traj' src='dense/view.html#run=generated' title='完整配对参考'></iframe><p>物体与腕部位置及姿态来自同一份保存行；这里是计划，实际执行见原始视频。</p></section><section><h2>实际执行原始视频</h2><video controls playsinline preload='metadata' src='episode.mp4'></video><p>原始字节复制，未重新渲染或补帧。</p></section><section><h2>范围与产物</h2><ul><li>3D 只展示冻结的物体与腕部参考，不代表实际轨迹；其他场景物件使用简化视图。</li><li>自动判定保持原值；开发尝试不替代原始首次尝试，也不计为编号审计通过。</li></ul><p><a href='result.json'>公开结果</a> · <a href='summary.json'>摘要与源哈希</a> · <a href='artifacts.json'>导出产物哈希</a></p></section></body></html>
