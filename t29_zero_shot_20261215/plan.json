@@ -1,0 +1,113 @@
+{
+  "instruction": "Light the candle inside the lantern. Turn the lighter tip-down in your fingers, press its side button and bring the tip to the wick through the top opening.",
+  "why": "Ignition needs a tip-down in-hand reorientation, side-button actuation, and subsequent tip delivery to the wick.",
+  "calls": [],
+  "status": "NO_PLAN",
+  "required_motion": "press_in_hand",
+  "thing": {
+    "number": 1,
+    "what": "lighter",
+    "mesh": {
+      "body": "lighter",
+      "asset": "cube30L250C_local_mocap",
+      "file": "gt/lighter.stl",
+      "pose": [
+        -0.38000020384788513,
+        -0.40000003576278687,
+        0.9006062150001526,
+        -0.49999627470970154,
+        0.49999409914016724,
+        0.5000036358833313,
+        0.5000059604644775
+      ],
+      "extents_m": [
+        0.021213199943304062,
+        0.021213199943304062,
+        0.25
+      ],
+      "long_axis_world": [
+        1.4896835764943717e-07,
+        0.9999999702849856,
+        4.500152045672223e-06
+      ],
+      "middle_in_its_frame": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "middle": [
+        -0.38000020384788513,
+        -0.40000003576278687,
+        0.9006062150001526
+      ],
+      "aabb_middle_world": [
+        -0.38000020384788513,
+        -0.40000003576278687,
+        0.9006062150001526
+      ],
+      "lowest_z": 0.8899988489412901,
+      "stands_status": "unmeasured"
+    }
+  },
+  "required_stages": [
+    {
+      "kind": "acquire",
+      "middle_world": [
+        -0.38000020384788513,
+        -0.40000003576278687,
+        0.9006062150001526
+      ]
+    },
+    {
+      "kind": "turn_in_hand",
+      "shaft_direction": "changed",
+      "about_own": [
+        0,
+        1,
+        0
+      ],
+      "pivot_own_m": [
+        0,
+        0,
+        0
+      ],
+      "degrees": -90,
+      "why": "The +z tip is initially along world +y; a -90-degree own-y turn points it downward."
+    },
+    {
+      "kind": "press_in_hand",
+      "working_face_own": [
+        1,
+        0,
+        0
+      ],
+      "what": "Press the side button on the +x face while retaining the lighter."
+    },
+    {
+      "kind": "held_tip_delivery",
+      "through": "lantern top opening",
+      "wick_geometry_world": [
+        -0.3319054361309427,
+        -0.12068506434069959,
+        1.1054
+      ],
+      "nominal_tip_world": [
+        -0.3319054361309427,
+        -0.12068506434069959,
+        1.1096
+      ],
+      "nominal_middle_world": [
+        -0.3319054361309427,
+        -0.12068506434069959,
+        1.2346
+      ]
+    }
+  ],
+  "free": {},
+  "assumed": [
+    "Appearance identifies the metal working end at own +z and the side button on own +x; button travel and activation are unobserved.",
+    "The narrow upper candle cylinder is the visible wick geometry; precise ignition range is unknown.",
+    "Nominal geometry is a demand record, not an executable reference or a collision/IK certificate.",
+    "No supported full call sequence exists; no acquisition recipe can supply the missing press_in_hand action."
+  ]
+}
