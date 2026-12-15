@@ -246,14 +246,14 @@
       "interpretation": "saved development bench reference versus measured S0 comparison; no task-success or generalization claim"
     }
   },
-  "updated_at_utc": "2026-12-15T15:43:28.101344+00:00",
+  "updated_at_utc": "2026-12-15T15:56:10.058047+00:00",
   "next_work": {
-    "priority": "t27 FIRST 新盲规划进行中；最新关闭为 t26 NOT_EXECUTED。",
+    "priority": "整理 t27 获取阶段经验，再准备 t28 首试；普通观察已完成，尚未预约或启动规划。",
     "t07_development_reserved": true,
     "t07_development_started": true,
     "new_matrix_scheduled": false,
     "refit_scheduled": false,
-    "basis": "Coordinator-confirmed t27 reservation and start at 15:42:54.202103 UTC; t26 remains independently reviewed and closed. t24 remains the latest actual S0 video.",
+    "basis": "t27 original first finished with automated FAIL and measured acquisition-to-turn retention failure; t28 ordinary observation completed only; new experience intake remains pending; the neutral bootstrap documentation correction is installed, with no runtime change.",
     "t07_development_state": "closed_abstention",
     "t08_preparation_next": false,
     "t08_native_executions": 0,
@@ -370,10 +370,16 @@
     "t26_observation_ready": true,
     "t26_first_state": "not_executed",
     "t27_first_attempt_reserved": true,
-    "t27_planner_active": true,
-    "t27_native_executions": 0,
+    "t27_planner_active": false,
+    "t27_native_executions": 1,
     "t27_observation_preparation_planned": false,
-    "t27_first_state": "planning_active"
+    "t27_first_state": "finished",
+    "t27_native_task_result": "FAIL",
+    "t28_observation_preparation": false,
+    "t28_observation_ready": true,
+    "t28_first_attempt_reserved": false,
+    "t28_planner_active": false,
+    "t28_native_executions": 0
   },
   "acquisition_experience": {
     "state": "installed_compiled_and_generation_verified",
@@ -2949,7 +2955,7 @@
     }
   },
   "current_planning_memory": {
-    "state": "immutable_memory_bound_to_active_t27_first_attempt",
+    "state": "immutable_memory_bound_to_closed_t27_first_attempt",
     "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
     "manifest_sha256": "e15f452e5cfb2db6bb1682e4fc9dff4c01e769857f0d95ae7d5941692166d974",
     "configurations": 109,
@@ -3007,26 +3013,37 @@
       "benefit_demonstrated": false
     },
     "last_closed_first_binding": {
-      "task": "t26_can_rack",
-      "label": "first",
-      "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
-      "queries": 2,
-      "recipe_ids": [],
-      "evidence_ids": []
-    },
-    "t26_retrieval": {
-      "queries": 2,
-      "recipe_ids": [],
-      "evidence_ids": [],
-      "benefit_demonstrated": false
-    },
-    "active_first_binding": {
       "label": "first",
       "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
       "precommit_sha256": "afd9ba804ef38e310e71d1dc5636fd2a0f986297f7da71058a7cd3abcdbb6709",
       "planner_started_utc": "2026-12-15T15:42:54.202103+00:00",
       "retrieval_or_benefit_claimed": false,
-      "task": "t27_paperweight"
+      "task": "t27_paperweight",
+      "queries": 2,
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
+    },
+    "t26_retrieval": {
+      "queries": 2,
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false,
+      "first_binding": {
+        "task": "t26_can_rack",
+        "label": "first",
+        "digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
+        "queries": 2,
+        "recipe_ids": [],
+        "evidence_ids": []
+      }
+    },
+    "active_first_binding": null,
+    "t27_retrieval": {
+      "queries": 2,
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
     }
   },
   "observer_refresh_qualification": {
@@ -4500,22 +4517,109 @@
   "t27": {
     "kind": "first_attempt",
     "label": "first",
-    "state": "planning_active",
+    "state": "finished",
     "first_attempt_reserved": true,
-    "planner_active": true,
+    "planner_active": false,
     "fresh_blind_planner": true,
     "planner_started_utc": "2026-12-15T15:42:54.202103+00:00",
     "planning_deadline_utc": "2026-12-15T15:52:54.202103+00:00",
-    "source_hold_active": true,
     "held_protocol_tools": 69,
     "held_public_observation_files": 10,
     "held_memory_files": 8,
     "memory_digest": "93da497d62adbf860e0954c684110a4e5bdb9fe65eae8610ae30b8efe560ff7b",
-    "native_executions": 0,
-    "native_task_execution_result": null,
+    "native_executions": 1,
+    "native_task_execution_result": "FAIL",
     "F": null,
     "precommit_sha256": "afd9ba804ef38e310e71d1dc5636fd2a0f986297f7da71058a7cd3abcdbb6709",
-    "status_basis": "Coordinator-confirmed reservation/start and fixed pins; no active planner files or task implementation inspected by report staging.",
-    "task": "t27_paperweight"
+    "status_basis": "Unmodified ordinary exporter outputs, sealed independent reference review and public physical summary, named planning timing receipt, coordinator execution-process timing.",
+    "task": "t27_paperweight",
+    "source_hold_at_precommit": true,
+    "s0_executions": 1,
+    "executor_returncode": 0,
+    "refused": null,
+    "error": null,
+    "violations": [],
+    "candidate_rehearsals": 0,
+    "candidate_count": 14,
+    "C": 1,
+    "I": 0.291,
+    "counted": false,
+    "numbered_audit": false,
+    "selected_reference_frozen": true,
+    "first_attempt_replaced": false,
+    "source_result_sha256": "a2d62df330b131ec7012a31e21fa055d043d8a3d825c57e53cb68807cf17c455",
+    "frozen_sha256": "7ccd8c23fbb9f0289dd91a69cee357c97355b5505b4e1d096b32260302439469",
+    "result_finished_local": "2026-12-15 10:53:46",
+    "page": "t27_zero_shot_20261215/index.html",
+    "native_video": "t27_zero_shot_20261215/episode.mp4",
+    "native_video_sha256": "1d202c92ee4c558af96791be7a00e98061419e42c4957400a72485d908a62bdb",
+    "frozen_reference_3d": "t27_zero_shot_20261215/dense/view.html#run=generated",
+    "execution_process": {
+      "started_utc": "2026-12-15T15:50:23.267670+00:00",
+      "finished_utc": "2026-12-15T15:53:46.085079+00:00",
+      "execution_process_wall_s": 202.81741971,
+      "executor_returncode": 0
+    },
+    "attempt_wall_s": 652.0,
+    "attempt_wall_basis": "attempt started to finished wall time",
+    "planning_wall_s": 350.029945,
+    "planning_measured_active_lower_bound_s": 56.544482430676,
+    "planning_unmetered_allowance_s": 3.0,
+    "planning_charged_active_total_s": 59.544482430676,
+    "exact_active_cap_certified": false,
+    "planning_timing_file": "t27_zero_shot_20261215/planning_timing.json",
+    "planning_timing_sha256": "f0725cb462f29e3ee078d87e097587d23bdda2bd2b7a1c11d11e6f681d471498",
+    "source_review": {
+      "page": "t27_zero_shot_20261215/source_review.json",
+      "manifest_sha256": "75f9b0ed4229b251ff9a34181154aeeb000a35093a5454cdb0cc8f862538154b",
+      "scope": "Frozen reference geometry only; no physical success certificate."
+    },
+    "physical_measurement": {
+      "state": "complete",
+      "page": "t27_zero_shot_20261215/measurements.json",
+      "summary_sha256": "1e71282efaea9e6a2d58f542817c64a3a74c7c9f329ed60e6a6e8c769e45e065",
+      "manifest_sha256": "0de1baf5ed0efe6e66bb78f53c9d02419999ad9da19546d26e0d6a17645bb10b",
+      "basis": "Sealed independent public summary copied byte-for-byte; no native payload inspected by report assembly.",
+      "physical_phase": "acquisition_to_turn_retention_not_observed",
+      "last_positive_hand_contact_bundle_row": 333,
+      "no_hand_contact_from_bundle_row": 334,
+      "lift_end_rise_mm": 0.5009770393371582,
+      "lift_end_rise_is_not_maximum_rise": true,
+      "brief_earlier_grasp_not_excluded": true,
+      "turn_positive_hand_contact_samples": [
+        0,
+        301
+      ],
+      "requested_turn_deg": 90.208,
+      "palm_relative_projected_turn_deg": -0.004538551677851536,
+      "native_endpoint_upright_tilt_deg": 90.07249587795081,
+      "native_endpoint_origin_distance_from_pre_release_reference_mm": 229.60619534553172,
+      "cause": null,
+      "task_success": null,
+      "poster_flattening": null
+    },
+    "next_action": "记录获取至转动阶段未保持接触的经验；不重试或提升 F。",
+    "source_hold_active": false,
+    "source_hold_released_utc": "2026-12-15T15:56:10.309153+00:00",
+    "independent_closure_review_manifest_sha256": "feba78a0952b11f279a26a89fdbaed13de4d5271dedd2315a610567509ad61af"
+  },
+  "t28_preparation": {
+    "state": "ordinary_observation_completed",
+    "started_utc": "2026-12-15T15:54:28.109396+00:00",
+    "finished_utc": "2026-12-15T15:54:48.019920+00:00",
+    "process_wall_s": 19.910531,
+    "observation_only": true,
+    "first_attempt_reserved": false,
+    "planner_active": false,
+    "s0_executions": 0,
+    "status_basis": "Coordinator-confirmed observation-process receipt; no t28 payload inspected."
+  },
+  "runner_bootstrap_documentation": {
+    "state": "installed",
+    "installed_utc": "2026-12-15T15:56:10.309543+00:00",
+    "document_sha256": "53167bf3ac14f183f7ec6cf9651aeca2fe1d37d8bced87732c3c82133e0a7536",
+    "install_receipt_sha256": "e99c5fbc46b718e2c71c37ff63398e518dd6aabc7c63a3b7d1f7a7b0733c56b0",
+    "documentation_only": true,
+    "runtime_changed": false
   }
 }
