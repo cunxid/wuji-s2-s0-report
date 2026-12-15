@@ -246,14 +246,14 @@
       "interpretation": "saved development bench reference versus measured S0 comparison; no task-success or generalization claim"
     }
   },
-  "updated_at_utc": "2026-12-15T16:43:57.307495+00:00",
+  "updated_at_utc": "2026-12-15T17:05:45.654735+00:00",
   "next_work": {
-    "priority": "t32 原始首试正在规划；等待冻结选择或明确拒绝。",
+    "priority": "完成近似库关联／输入不匹配的数据流核查，再确定最小修复范围。",
     "t07_development_reserved": true,
     "t07_development_started": true,
     "new_matrix_scheduled": false,
     "refit_scheduled": false,
-    "basis": "t31 original FIRST is closed and hold released; t32 is reserved with a fresh blind planner, unchanged memory, active source hold and zero S0 execution.",
+    "basis": "t31 multi_contact_a closed NOT_EXECUTED: eight construction errors, nine I=0, no native execution. Selected public collision metadata confirms that the approximate library box differs from the physical collision model; full dataflow and fix scope remain pending. This does not establish IK causality, physical repair or S0 failure.",
     "t07_development_state": "closed_abstention",
     "t08_preparation_next": false,
     "t08_native_executions": 0,
@@ -400,10 +400,19 @@
     "t31_native_executions": 0,
     "t31_source_hold_active": false,
     "t32_first_attempt_reserved": true,
-    "t32_planner_active": true,
-    "t32_first_state": "planning",
+    "t32_planner_active": false,
+    "t32_first_state": "not_executed",
     "t32_native_executions": 0,
-    "t32_source_hold_active": true
+    "t32_source_hold_active": false,
+    "t31_development_label": "multi_contact_a",
+    "t31_development_reserved": true,
+    "t31_development_planner_active": false,
+    "t31_development_state": "not_executed",
+    "t31_development_native_executions": 0,
+    "t31_development_source_hold_active": false,
+    "next_after_current_closure": "t33 FIRST after geometry-role audit; no current reservation claimed",
+    "geometry_role_audit_state": "selected_collision_mismatch_confirmed_full_dataflow_pending",
+    "geometry_role_audit_baseline_hold_active": true
   },
   "acquisition_experience": {
     "state": "installed_compiled_and_generation_verified",
@@ -2979,7 +2988,7 @@
     }
   },
   "current_planning_memory": {
-    "state": "immutable_memory_bound_to_active_t32_first_attempt",
+    "state": "immutable_memory_with_closed_t31_multi_contact_a_development",
     "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
     "manifest_sha256": "d25c76b120d2baffeb7143b924a32d849f552b4f5fa463e887a5d25fbc3bd776",
     "configurations": 109,
@@ -3089,29 +3098,22 @@
       }
     },
     "last_closed_first_binding": {
-      "task": "t31_tube_lamp",
-      "label": "first",
-      "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
-      "precommit_sha256": "abe7fd619211aa6fba2c320d3ff2f1f0cfadb0416f207250cde7f7ebddcf5d9b",
-      "planner_started_utc": "2026-12-15T16:36:39.873153+00:00",
-      "retrieval_or_benefit_claimed": false,
-      "queries": 2,
-      "query_ids": [
-        "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
-        "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9"
-      ],
-      "recipe_ids": [],
-      "evidence_ids": [],
-      "benefit_demonstrated": false
-    },
-    "active_first_binding": {
       "task": "t32_umbrella_stand",
       "label": "first",
       "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
       "precommit_sha256": "cc7cc64f75ef8c1906322cfc38f04f3dfbfb1697c877c47e3e49a8dfaf865efa",
       "planner_started_utc": "2026-12-15T16:43:26.653040+00:00",
-      "retrieval_or_benefit_claimed": false
+      "retrieval_or_benefit_claimed": false,
+      "queries": 2,
+      "query_ids": [
+        "0518a2dc1102f803e8b181bdc09a373cab59dbe76e1e4f9c3bd8943edab982ed",
+        "90091e00471a62841b3c104390fc259131bf6071b2939d0f425c3d9520586897"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
     },
+    "active_first_binding": null,
     "operator_query_validation": {
       "scope": "Ordinary tn.open and ctx.experience on already closed t27 only; not an active t28 planner query.",
       "receipt_sha256": "73db2d9773c49925a59920f94d80eebca4becdf4353ac17bde62c10ba916a804",
@@ -3293,6 +3295,128 @@
         }
       ],
       "experience_used_sha256": "de9570f3bc290b5df468205f192bd7b6037962228c5a6e5344b28282ef84490a",
+      "benefit_demonstrated": false
+    },
+    "t31_closed_first_binding": {
+      "task": "t31_tube_lamp",
+      "label": "first",
+      "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+      "precommit_sha256": "abe7fd619211aa6fba2c320d3ff2f1f0cfadb0416f207250cde7f7ebddcf5d9b",
+      "planner_started_utc": "2026-12-15T16:36:39.873153+00:00",
+      "retrieval_or_benefit_claimed": false,
+      "queries": 2,
+      "query_ids": [
+        "07b351e9a7e54f54677a1d85526c93fc1fbdf8c1630e2a1e13946a28b6042b47",
+        "295d9ad3d2db546cd14bf3728e6d82a7ca914fff5aeda8e0a48cb0d94ead9be9"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "benefit_demonstrated": false
+    },
+    "t32_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "0518a2dc1102f803e8b181bdc09a373cab59dbe76e1e4f9c3bd8943edab982ed",
+        "90091e00471a62841b3c104390fc259131bf6071b2939d0f425c3d9520586897"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "0518a2dc1102f803e8b181bdc09a373cab59dbe76e1e4f9c3bd8943edab982ed",
+          "effect_kind": "shaft_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        },
+        {
+          "query_id": "90091e00471a62841b3c104390fc259131bf6071b2939d0f425c3d9520586897",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "c4a1d9b9c76f53fea7269d037b606d6b21b4cc498b62133cdfe00758d32408c6",
+      "benefit_demonstrated": false
+    },
+    "active_development_binding": null,
+    "last_closed_development_binding": {
+      "task": "t31_tube_lamp",
+      "label": "multi_contact_a",
+      "digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+      "precommit_sha256": "2673b30c299bd422ba215fda13cb89255347864cacdf67de06c037aedca7178a",
+      "planner_started_utc": "2026-12-15T16:54:11.328709+00:00",
+      "state": "not_executed",
+      "queries": 2,
+      "query_ids": [
+        "131a9a4c080b68d30241d4ed9e7485002364c18f513d66c5af60dc68b0d80737",
+        "cd39cd7b7efc8796397195a29fc8c58dc7bcd9340363951e184c20ed38f8c0c8"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "benefit_demonstrated": false
+    },
+    "t31_multi_contact_a_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "131a9a4c080b68d30241d4ed9e7485002364c18f513d66c5af60dc68b0d80737",
+        "cd39cd7b7efc8796397195a29fc8c58dc7bcd9340363951e184c20ed38f8c0c8"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "131a9a4c080b68d30241d4ed9e7485002364c18f513d66c5af60dc68b0d80737",
+          "effect_kind": "face_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "cd39cd7b7efc8796397195a29fc8c58dc7bcd9340363951e184c20ed38f8c0c8",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "4f96d5fae2208a879d4eee64c3815644c675ccc9e98e6530f431cb7488c9e56b",
       "benefit_demonstrated": false
     }
   },
@@ -5348,13 +5472,13 @@
     "task": "t32_umbrella_stand",
     "kind": "first_attempt",
     "label": "first",
-    "state": "planning",
+    "state": "not_executed",
     "first_attempt_reserved": true,
-    "planner_active": true,
+    "planner_active": false,
     "fresh_blind_planner": true,
     "planner_started_utc": "2026-12-15T16:43:26.653040+00:00",
     "planning_deadline_utc": "2026-12-15T16:53:26.653040+00:00",
-    "source_hold_active": true,
+    "source_hold_active": false,
     "held_protocol_tools": 69,
     "held_public_observation_files": 10,
     "held_memory_files": 8,
@@ -5368,8 +5492,97 @@
     "s0_executions": 0,
     "native_task_execution_result": null,
     "F": null,
-    "status_as_of_utc": "2026-12-15T16:43:26.653040+00:00",
-    "status_basis": "Root canonical operator start and precommit only; no active planner output read."
+    "status_as_of_utc": "2026-12-15T16:53:27.651629+00:00",
+    "status_basis": "Original public closure/export, independent closure and released-hold receipts; static arm refusals are not physical outcome measurements.",
+    "source_hold_released_utc": "2026-12-15T16:53:27.651629+00:00",
+    "source_hold_release_sha256": "76c6b414452847f6e5db274d37ac1d9768857170de851552f06aae98f37c6cce",
+    "independent_closure_review": "complete",
+    "independent_closure_manifest_sha256": "f452c36818b516612e97dd58156a6a94779f6a58fff2a0b5dcdc4efac76f34d9",
+    "closure_archive_sha256": "1bef4296b11235cc40efb1b420dccd51629e1acd9adab7fae6a805d3f1fded31",
+    "source_result_sha256": "b8f4f69fa8180eaf216f5966f152116864a21a15ed6a0717fba4506c59fb0c9c",
+    "result_finished_local": "2026-12-15 11:51:30",
+    "candidate_count": 20,
+    "I_zero": 20,
+    "C_unasked": 20,
+    "C_zero": 0,
+    "admitted_candidates": 0,
+    "empty_choice": true,
+    "no_plan_present": false,
+    "first_arm_reach_refusal_phases": {
+      "carry": 17,
+      "approach": 3
+    },
+    "reference_frozen": false,
+    "dense_reference_available": false,
+    "native_video_available": false,
+    "judged_word": null,
+    "counted": false,
+    "numbered_audit": false,
+    "first_attempt_replaced": false,
+    "physical_task_success": null,
+    "task_impossibility_established": false,
+    "planning_wall_s": 458.538737,
+    "planning_wall_basis": "canonical operator start to completion marker file mtime",
+    "planning_finished_marker_mtime_utc": "2026-12-15T16:51:05.191777+00:00",
+    "planning_report_asof_wall_s": 440.578474,
+    "planning_wall_finish_text_s": 458.538717,
+    "planning_measured_active_lower_bound_s": 46.813034042716026,
+    "planning_unmetered_estimated_allowance_s": 10.0,
+    "planning_charged_with_estimate_s": 56.813034042716026,
+    "exact_complete_active_cap_certified": false,
+    "attempt_wall_s": 484.0,
+    "attempt_wall_basis": "attempt started to finished wall time",
+    "page": "t32_zero_shot_20261215/closure.html",
+    "export_page": "t32_zero_shot_20261215/index.html",
+    "plan_file": "t32_zero_shot_20261215/plan.json",
+    "search_report_file": "t32_zero_shot_20261215/search_report.md",
+    "candidates_file": "t32_zero_shot_20261215/candidates.jsonl",
+    "planning_timing_file": "t32_zero_shot_20261215/planning_timing.json",
+    "planning_timing_sha256": "0007239abd1ecd354c472c8456a8f551aadcda5b2782e443b6499d4b99b97e3c",
+    "memory_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "0518a2dc1102f803e8b181bdc09a373cab59dbe76e1e4f9c3bd8943edab982ed",
+        "90091e00471a62841b3c104390fc259131bf6071b2939d0f425c3d9520586897"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "0518a2dc1102f803e8b181bdc09a373cab59dbe76e1e4f9c3bd8943edab982ed",
+          "effect_kind": "shaft_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        },
+        {
+          "query_id": "90091e00471a62841b3c104390fc259131bf6071b2939d0f425c3d9520586897",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "c4a1d9b9c76f53fea7269d037b606d6b21b4cc498b62133cdfe00758d32408c6",
+      "benefit_demonstrated": false
+    }
   },
   "t32_preparation": {
     "task": "t32_umbrella_stand",
@@ -5377,5 +5590,200 @@
     "capture_elapsed_s": 19.916474237,
     "native_executions": 0,
     "basis": "Root current operator receipt; observation only."
+  },
+  "multi_body_seated_contact": {
+    "state": "installed_source_extension_physically_unqualified",
+    "installed_utc": "2026-12-15T16:53:27.858462+00:00",
+    "install_receipt_sha256": "0c3e1322ad79f82d2b6ab25172cf30ff0d58ee511893fb19d7942a598e4878ac",
+    "candidate_manifest_sha256": "235532be97c8242adde890c1b497099d2299c7ec805a8d20d13541b9f9cc141c",
+    "independent_review_manifest_sha256": "09dcbe3cae6b95151f5bcf8bed41112f98cd2fc7466b2cfd66299490d9678344",
+    "install_file_count": 6,
+    "install_files": {
+      "motion/test_terminal_release.py": "aaa83e98769546d34db8d6c83174b039e1f3e66a6a14d18ae1968d0dd7f27688",
+      "motion/test_work_contact.py": "494731df370d22dd39704e350a4c2ea94183ca6867dac993e1106d294f688c78",
+      "motion/work_contact.py": "6165fbdcefb09c4bbefa2a3ac91063b5f815e06dd7faf08b28b5772039f4b6dd",
+      "runner/S2_PLAN.md": "b2a2998003fa927c4cfac365c4063e30fbf8fc7b0294c28c129f7f23bbc4a867",
+      "runner/tests/test_body_work_contact.py": "c4e24c8701fec6eda5b82569a685e5a429887aa49dd1fb3796fd9d8436557b95",
+      "search/S2_SEARCH.md": "cbb1083d21c365dc1ca763de805a1a0a851b6a51ed79bc630ef40819147266c1"
+    },
+    "changed_protocol_tools": [
+      "motion/work_contact.py",
+      "runner/S2_PLAN.md",
+      "search/S2_SEARCH.md"
+    ],
+    "source_checks": {
+      "author_synthetic_cases": 50,
+      "independent_synthetic_cases": 16,
+      "legacy_parity_fixtures": 9,
+      "basis": "Installation receipt; no new tests run by report assembler."
+    },
+    "live_postinstall_checks": [
+      "six hashes",
+      "changed Python syntax",
+      "only expected three protocol pins change",
+      "ordinary memory identity validates",
+      "t31/t32 original results unchanged"
+    ],
+    "physical_qualification": false,
+    "native_executions_for_qualification": 0,
+    "F": null,
+    "measured_physical_improvement": false,
+    "measured_speedup": null,
+    "predictor_promotion": false,
+    "original_t31_and_t32_results_preserved": true,
+    "scope": "Generic multi-body seated-contact extension, neutral briefs and tests. Source checks do not certify acquisition, loaded contact, turning, release or task success."
+  },
+  "t31_development": {
+    "task": "t31_tube_lamp",
+    "kind": "development",
+    "label": "multi_contact_a",
+    "state": "not_executed",
+    "development_reserved": true,
+    "development_precommitted": true,
+    "development_precommit_sha256": "8dad0f6fc1ca548f3073203045ea6dd8738fcfd35045b6c30fafbf348d5416cb",
+    "original_first_result_sha256": "d1b04ccc17580f896eef4ff24e05dcde3c2ed0633f3bcbea89f9f7d2617250b3",
+    "original_first_replaced": false,
+    "planner_active": false,
+    "fresh_blind_planner": true,
+    "planner_started_utc": "2026-12-15T16:54:11.328709+00:00",
+    "planning_deadline_utc": "2026-12-15T17:04:11.328709+00:00",
+    "planning_wall_cap_s": 600,
+    "active_search_cap_s": 60,
+    "candidate_cap": 64,
+    "search_workers": 1,
+    "source_hold_active": false,
+    "held_protocol_tools": 69,
+    "held_public_observation_files": 10,
+    "held_memory_files": 8,
+    "memory_digest": "fd568a3ecba125ecc32f48ac8c8f96d11b4664ea26fa17d97f9f2d8a8b04165d",
+    "memory_manifest_sha256": "d25c76b120d2baffeb7143b924a32d849f552b4f5fa463e887a5d25fbc3bd776",
+    "precommit_sha256": "2673b30c299bd422ba215fda13cb89255347864cacdf67de06c037aedca7178a",
+    "attempt_identity_sha256": "3f8d967a7bc8e19deb45deb8a31afd458ec161a6d4d28a712738a37c627aeb3d",
+    "source_extension_install_receipt_sha256": "0c3e1322ad79f82d2b6ab25172cf30ff0d58ee511893fb19d7942a598e4878ac",
+    "capture_started_utc": "2026-12-15T16:53:46.209227+00:00",
+    "capture_finished_utc": "2026-12-15T16:54:05.762735+00:00",
+    "capture_elapsed_s": 19.55351781588979,
+    "capture_log_sha256": "a261f34fddd6d989ff88897e69b2906f32f8139eaa4b951f9a5b094482eccf46",
+    "no_rehearsal": true,
+    "candidate_rehearsals": 0,
+    "retry": false,
+    "native_execution_cap": 1,
+    "freeze_before_native": true,
+    "execute_only_if_eligible_frozen_candidate": true,
+    "native_executions": 0,
+    "s0_executions": 0,
+    "native_task_execution_result": null,
+    "counted": false,
+    "numbered_audit": false,
+    "F": null,
+    "status_as_of_utc": "2026-12-15T17:03:46.743102+00:00",
+    "status_basis": "Closed public records and independent accounting-limited review, followed by exact selected collision metadata confirming an approximate library association/input mismatch; no IK-cause, physical repair or S0 failure claim.",
+    "source_hold_released_utc": "2026-12-15T17:03:46.743102+00:00",
+    "source_hold_release_sha256": "d193ca47040fd3dda687fdb5a768138924afefd898810c040bfb26b48f3a1c2a",
+    "independent_closure_review": "complete_with_accounting_limit",
+    "independent_closure_manifest_sha256": "ad664c4e22330b91dadf4aa451629d152204fff53a4c8104c035a0067c51156c",
+    "closure_archive_sha256": "1af12cbb63907ad7c570960f50ae39e6ccb8fbe2de850ad13d57f174572a0ed7",
+    "source_result_sha256": "693d566c16d52ad9c72e17db49f068132950ad30efe4c68e0876a5c9e5e01ec2",
+    "result_finished_local": "2026-12-15 12:00:07",
+    "candidate_count": 17,
+    "construction_error_rows_without_I_C_F": 8,
+    "I_zero": 9,
+    "C_unasked": 9,
+    "C_zero": 0,
+    "admitted_candidates": 0,
+    "first_arm_reach_refusal_phases": {
+      "carry": 6,
+      "approach": 3
+    },
+    "empty_choice": true,
+    "no_plan_present": true,
+    "reference_frozen": false,
+    "dense_reference_available": false,
+    "native_video_available": false,
+    "judged_word": null,
+    "physical_task_success": null,
+    "task_impossibility_established": false,
+    "planning_wall_s": 311.343209,
+    "planning_wall_basis": "canonical start to final marker file mtime",
+    "planning_finished_marker_mtime_utc": "2026-12-15T16:59:22.671918+00:00",
+    "planning_wall_finish_text_s": 311.343193,
+    "planning_report_wall_s": 311.34312,
+    "planning_measured_active_lower_bound_s": 27.438993331743404,
+    "planning_unmetered_estimated_allowance_s": 10,
+    "planning_charged_with_estimate_s": 37.438993331743404,
+    "planning_named_worker_component_gap_s": 0.00045405817218124866,
+    "planning_component_gap_explanation_verified": false,
+    "exact_complete_active_cap_certified": false,
+    "attempt_wall_s": 356.0,
+    "attempt_wall_basis": "attempt started to finished wall time",
+    "page": "t31_zero_shot_20261215/multi_contact_a/closure.html",
+    "export_page": "t31_zero_shot_20261215/multi_contact_a/index.html",
+    "plan_file": "t31_zero_shot_20261215/multi_contact_a/plan.json",
+    "search_report_file": "t31_zero_shot_20261215/multi_contact_a/search_report.md",
+    "no_plan_file": "t31_zero_shot_20261215/multi_contact_a/NO_PLAN",
+    "candidates_file": "t31_zero_shot_20261215/multi_contact_a/candidates.jsonl",
+    "planning_timing_file": "t31_zero_shot_20261215/multi_contact_a/planning_timing.json",
+    "original_timing_file": "t31_zero_shot_20261215/multi_contact_a/timing.json",
+    "memory_retrieval": {
+      "queries": 2,
+      "query_ids": [
+        "131a9a4c080b68d30241d4ed9e7485002364c18f513d66c5af60dc68b0d80737",
+        "cd39cd7b7efc8796397195a29fc8c58dc7bcd9340363951e184c20ed38f8c0c8"
+      ],
+      "recipe_ids": [],
+      "evidence_ids": [],
+      "applications": 0,
+      "query_details": [
+        {
+          "query_id": "131a9a4c080b68d30241d4ed9e7485002364c18f513d66c5af60dc68b0d80737",
+          "effect_kind": "face_direction",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "axial_tool_roll",
+            "acquire_before_reorientation"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: exact body shape mismatch"
+          ]
+        },
+        {
+          "query_id": "cd39cd7b7efc8796397195a29fc8c58dc7bcd9340363951e184c20ed38f8c0c8",
+          "effect_kind": "acquire",
+          "recipe_ids": [],
+          "evidence_ids": [],
+          "strategy_ids": [
+            "acquire_before_reorientation",
+            "preserve_reference_context"
+          ],
+          "unsupported": [
+            "scene mesh correspondence unverified: plain canonical geometry requires absent role overrides and inertial profile",
+            "no measured compatible recipe; execution_evidence: insufficient",
+            "phase observation: effect kind is not face_direction"
+          ]
+        }
+      ],
+      "experience_used_sha256": "4f96d5fae2208a879d4eee64c3815644c675ccc9e98e6530f431cb7488c9e56b",
+      "benefit_demonstrated": false
+    },
+    "geometry_role_audit": {
+      "state": "selected_collision_mismatch_confirmed_full_dataflow_audit_pending",
+      "selected_public_collision_sha256": "f6ccf6d907cbfac29fd48a68eaa842b2dc34633cb67e36ce2b12c593d7e77e61",
+      "selected_public_collision_file": "t31_zero_shot_20261215/multi_contact_a/selected_public_collision.json",
+      "root_mesh_diagnostic_sha256": "e824b345284fdc40df14df23599df7147537c929224afcf5a6be1f36a544e2f3",
+      "selected_body": "tube",
+      "selected_geometry_sha256": "62ccd553fcd9e9882258bb9cb400ec6d2ba03775b8ad3dfbfe38e357e9df2c05",
+      "approximate_library_association_input_mismatch_confirmed": true,
+      "basis": "The initial visual/library difference alone was insufficient. Additional exact owned collision metadata gives a cylinder and capsule, which differ from the resolved library box.",
+      "original_assertions_preserved": true,
+      "physical_execution_failure_established": false,
+      "IK_causality_established": false,
+      "repair_demonstrated": false,
+      "full_dataflow_audit_complete": false,
+      "fix_scope_finalized": false,
+      "separate_audit_baseline_hold_active": true
+    }
   }
 }
