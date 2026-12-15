@@ -1,0 +1,209 @@
+{
+  "instruction": "Fit the bulb into the empty vanity-light socket and screw it fully in until it lights, about three full turns. Let go and leave the bulb at rest in the socket.",
+  "why": "Acquire the loose bulb, reverse its shaft direction so the threaded base points +y, engage the vanity socket, screw +1080 degrees with thread feed, then release at rest in the socket.",
+  "status": "NO_PLAN: missing public socket contact association",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 2,
+        "what": "loose bulb with threaded base",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "bulb",
+          "asset": "dengpao55_local_mocap",
+          "file": "gt/bulb.stl",
+          "pose": [
+            -0.27001872658729553,
+            -0.28943344950675964,
+            0.993905782699585,
+            -0.7194628715515137,
+            -0.6945308446884155,
+            0.00011234431440243497,
+            0.0002819618384819478
+          ],
+          "extents_m": [
+            0.05499560013413439,
+            0.0549956001341345,
+            0.09900000300568643
+          ],
+          "long_axis_world": [
+            -0.0005533175137864554,
+            -0.9993782484476327,
+            0.03525379619877927
+          ],
+          "middle": [
+            -0.27000608383587626,
+            -0.2939163486285141,
+            0.9931118050342013
+          ],
+          "lowest_z": 0.9656133910437452,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 23.2
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.27000608383587626,
+          "y": -0.2939163486285141,
+          "z": 0.9931118050342013,
+          "axis": [
+            -0.0005533175137864554,
+            -0.9993782484476327,
+            0.03525379619877927
+          ],
+          "what": "observed bulb mesh middle"
+        },
+        {
+          "name": "K2",
+          "x": -0.27000608383587626,
+          "y": -0.2939163486285141,
+          "z": 1.21,
+          "axis": [
+            -0.0005533175137864554,
+            -0.9993782484476327,
+            0.03525379619877927
+          ],
+          "what": "lift clear of the tray"
+        },
+        {
+          "name": "K3",
+          "x": -0.27,
+          "y": -0.13940000159442426,
+          "z": 1.12,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "align the threaded base with the horizontal socket axis, 40 mm before engagement"
+        },
+        {
+          "name": "K4",
+          "x": -0.27,
+          "y": -0.09940000159442425,
+          "z": 1.12,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "nominal engagement at the observed joint anchor"
+        },
+        {
+          "name": "K5",
+          "x": -0.27,
+          "y": -0.08851000159442425,
+          "z": 1.12,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "three full positive turns and cumulative feed complete"
+        },
+        {
+          "name": "K6",
+          "x": -0.27,
+          "y": -0.08851000159442425,
+          "z": 1.12,
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "what": "release and leave the bulb stationary in the socket"
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 1080,
+        "cycles": 12,
+        "wrist": "ratchet",
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "pivot_own": [
+          0.0,
+          0.0,
+          0.05400000140070915
+        ],
+        "feed_per_turn_m": 0.00363,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0.0,
+            0.0,
+            0.05400000140070915
+          ],
+          "working_face_own": [
+            0,
+            0,
+            1
+          ],
+          "face_start_world": [
+            0,
+            1,
+            0
+          ],
+          "face_end_world": [
+            0,
+            1,
+            0
+          ],
+          "preserve_face_until": "release"
+        },
+        "what": "Maintain the socket axis while advancing the bulb by the public 3.63 mm per full turn; no return turn."
+      },
+      "place": {
+        "what": "threaded into the socket, released and stationary",
+        "through": false,
+        "tolerance_mm": null,
+        "tolerance_from": "Unavailable: the public joint anchor locates the axis but no observed socket opening/support bounds establish a placement tolerance."
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all usable generator grasps would be eligible only after required contact geometry is available",
+    "carry_height_m": [
+      1.18,
+      1.25
+    ],
+    "acquisition_relative": "not searched because no complete compliant goal candidate can be declared",
+    "turn_profile": "supported explicit paired ratchet or still wrist; total +1080 degrees, physical axis and feed fixed",
+    "release": "must be terminal release in the socket; no final target substitution"
+  },
+  "assumed": [
+    "Local +z is the bulb threaded-base axis, identified from the narrow positive-z mesh end and public image.",
+    "The vanity joint anchor is only a nominal engagement point; it does not establish the mouth plane or insertion tolerance.",
+    "Positive vanity_turn is coupled to +y feed at 3.63 mm per revolution; initial runtime engagement is unknown.",
+    "The complete goal needs terminal local contact through release; this cannot be bound to an observed work body.",
+    "This demand record is deliberately not executable, and placement tolerance remains unknown rather than invented."
+  ],
+  "missing_required_contact": {
+    "reason": "The socket has no uniquely associated public work-body number or bounds in ctx.contact_context(2). Its scene_objects are only 0, 1, 2, and 3; none contains the public vanity joint anchor. The paired turn and terminal release require a bounded motion.may_contact declaration. Inventing an ID, using the carried body, or substituting another object cannot supply that missing association.",
+    "required_terminal": "release",
+    "required_between": [
+      "K3",
+      "K6"
+    ],
+    "number": null,
+    "work_box_world": null,
+    "normal_world": null,
+    "max_penetration_m": null
+  }
+}
