@@ -1,10 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero-shot S0 · V25 data plan</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:28px auto;padding:0 18px;color:#19202b}h1{margin-bottom:10px}h2{font-size:21px}a{color:#2056a8}section{margin:28px 0}.status{padding:14px 18px;background:#fff1ee;border-left:4px solid #ae3329;border-radius:6px}video{display:block;width:100%;max-height:650px;background:#151515;border-radius:8px}iframe{width:100%;height:620px;border:1px solid #ddd;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;text-align:left;border-bottom:1px solid #ddd}.muted,figcaption{font-size:14px;color:#525a65}figure{margin:12px 0}details{margin:20px 0}summary{cursor:pointer}footer{margin-top:28px;border-top:1px solid #ddd;padding-top:15px}</style></head><body><h1>Zero-shot S0 · V25 接入计划</h1>
-<section id="current-work"><div class="status"><b>当前：V25 已接入目录和经验接口；预测器对照训练完成，12 条 S0 开发回放正在执行。</b></div>
-<p><b>5,476 条轨迹全部通过哈希和数组核验</b>，去重后 5,461 条，共 790 万帧。官方评测及预测器保留／已消耗来源隔离后，2,002 条可用于当前开发。所有轨迹保留“成功源示范”标签，S0 结果单独记录。</p>
-<p><a href="v25_demonstrations_20261215/index.html"><b>打开新检查页：完整可搜索目录 + 12 个模板子页</b></a>。子页包含实际物体 mesh 的源轨迹／重建轨迹 3D 对照、腕部和物体成对关键点、数据包原有运动学视频。完整上下文保留；两条 pose 的重建误差都小于 2 mm / 2°。</p>
-<p><b>预测器：</b>512 条示范做辅助预训练，再与无预训练模型用相同实测 S0 数据、三个随机种子进行对照。停止集损失：抓取 0.436 → 0.379，保持 0.473 → 0.459，转动 0.712 → 0.600（越低越好）。这是开发证据，尚未独立资格验证，F 仍未知。</p>
-<p><b>经验接口：</b>ctx.experience 单独返回 demonstrations；ctx.instantiate_experience 保留完整腕部／物体／手指参考。原有 109 条实测 recipe 与 5 条场景观察不变。原始示范不能冒充实测抓取 recipe，尚无任意任务后缀拼接保证。</p>
-<p class="muted">当前 12 条回放属于开发测试，每条一次，不是任务首试或 rehearsal。未改 S0、训练物理或 V21 PPO recipe。浏览器未连接，页面交互尚未浏览器实测。<a href="current_work_20261215.json">状态数据</a>。</p>
+<section id="current-work"><div class="status"><b>当前：V25 数据接入与首轮开发实验已完成。</b><br>12 条 S0 回放已结束，5 个 reference / 实际 S0 对比视频已生成；未重启任务队列。</div>
+<p><a href="v25_demonstrations_20261215/index.html"><b>检查页：完整目录、12 个 3D 模板子页、实际 S0 视频和预测器对照</b></a>。</p>
+<ul><li><b>数据：</b>5,476 条全部通过哈希和数组核验，去重后 5,461 条。所有保留成功源示范标签；隔离官方评测和预测器保留／已消耗族后，2,002 条开发可用。</li>
+<li><b>经验：</b>新增完整腕部／物体成对参考检索、12 个模板及其原始 S0 回放记录。已有 109 条实测 recipe 与 5 条场景观察保留。源示范不等同于新场景执行成功；任意任务后缀自动拼接仍未实现。</li>
+<li><b>S0：</b>12 条完整参考各执行一次，native tracking 10/12；预定抓取交接点 3/4 ready；标注转动片段 4/4 delivered。已有 interaction 的开始状态不计作抓起成功。一条完整 tracking 失败后，后续局部转动仍成功，两者分别记录。</li>
+<li><b>新预测器已训练：</b>512 条示范辅助预训练，随后相同实测数据／三个种子对照。开发停止集损失：抓取 0.436 → 0.379，保持 0.473 → 0.459，转动 0.712 → 0.600；native 辅助损失略变差。<b>尚未独立资格验证，F/R 保持未知。</b></li>
+<li><b>检查：</b>253 个回归测试与 21 个子测试通过。一次本地计时：完整新经验加载 0.123 秒，查询 0.75 毫秒；不是受控性能基准。</li></ul>
+<p class="muted">五个动作类型及独立 turn_in_hand 保留。未改 S0、训练物理或 V21 PPO recipe；没有 task rehearsal。仍待：任务适配器、全新任务的冻结首选比较和预测器独立验证。页面静态链接与视频已检查；当前无浏览器连接，3D 页面交互未做浏览器实测。<a href="current_work_20261215.json">状态数据</a>。</p>
 <details><summary>本轮详细记录与此前证据</summary><div class="status"><b>当前：t31 multi_contact_a 开发已关闭，NOT_EXECUTED，0 次 S0。</b><br>17 条候选中，8 条在构造阶段报错、尚无 I/C/F 字段；其余 9 条 I=0（6 次携物、3 次接近拒绝），C 未评估，F 未知。选择为空，未冻结或执行。</div>
 <p>操作方停止搜索后，额外核对选中物体的公开碰撞元数据，确认近似库关联／输入不匹配；完整数据流和修复范围仍在核查。尚未证明这是 IK 拒绝的原因，也没有物理修复或 S0 失败结论。规划墙钟 311.343 秒，主动实测下界 27.439 秒另加 10 秒估计。<a href="t31_zero_shot_20261215/multi_contact_a/closure.html">开发关闭说明与原始证据</a> · <a href="t31_zero_shot_20261215/closure.html">原始 FIRST 保持不变</a>。</p>
 <p>已安装的多部件就位接触扩展通过来源与合成／旧行为一致性检查，仍未获物理验证。t32 FIRST 同样未执行：20 条 I=0（17 次携物、3 次接近拒绝），C 未评估；<a href="t32_zero_shot_20261215/closure.html">完整关闭边界与证据</a>保留。有限搜索不能证明任务做不到。</p>

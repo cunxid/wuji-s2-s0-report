@@ -5861,8 +5861,8 @@
     "predictor_promoted": false
   },
   "v25_integration": {
-    "updated_at_utc": "2026-12-15T19:29:32.290945+00:00",
-    "state": "catalogue_templates_memory_and_predictor_experiment_complete_s0_pilot_running",
+    "updated_at_utc": "2026-12-15T19:37:43.297665+00:00",
+    "state": "first_integration_and_bounded_development_iteration_complete",
     "archive_complete_verified": true,
     "archive_bytes": 4771643070,
     "clips": 5476,
@@ -5890,8 +5890,8 @@
       "official_eval_unseen": 120
     },
     "template_count": 12,
-    "memory_manifest": "atlas/experience/e556127770ff5ac72269c19b596d4831290753fac06254139b76ad44246a323c/manifest.json",
-    "memory_status": "available_for_explicit_selection; old memory retained",
+    "memory_manifest": "atlas/experience/964ae6f2dd06853306d22332df630c6c845fb4066cbb7dff0658a29cc63ea7d2/manifest.json",
+    "memory_status": "available_in_current_procedure; includes 12 measured source replays; previous memory preserved",
     "pretraining_clips": 512,
     "pretraining_windows": 2048,
     "predictor_comparison": {
@@ -5919,14 +5919,50 @@
       "new_task_success_measured": false
     },
     "s0_pilot": {
-      "planned": 12,
-      "state": "running",
-      "task_runs": 0
+      "rollouts": 12,
+      "native_tracking_successes": 10,
+      "acquisition_observed": 4,
+      "acquisition_ready": 3,
+      "turn_observed": 4,
+      "turn_delivered": 4,
+      "record_sha256": "3788035ca1d80e5a4d6ad584d099ee7229959badc9fd1a847ac10ff3bea84a3c",
+      "protocol_sha256": "6dd0e2836e8bd64925a8b77e1990a60097e15ed9447cb8cf1528a2127b31a139",
+      "state": "completed",
+      "task_runs": 0,
+      "native_rollout_seconds": 58.49
     },
     "predictor_promoted": false,
     "F": null,
     "no_rehearsal": true,
     "browser_check": "unavailable: no connected browser",
-    "inspection_page": "v25_demonstrations_20261215/index.html"
+    "inspection_page": "v25_demonstrations_20261215/index.html",
+    "regression_tests_passed": 253,
+    "subtests_passed": 21,
+    "native_comparison_videos": 5,
+    "predictor_checkpoint": "model/current_s0/v25_ablation_20261215_v1/pretrained/model.pt",
+    "predictor_checkpoint_sha256": "a3b13ed8aad8cf360747858eb225c1844528b70b9ab23f8f04a283f67a1c4bb4",
+    "remaining": [
+      "reference-to-task suffix adaptation",
+      "sealed fresh-task transfer comparison",
+      "independent predictor qualification"
+    ],
+    "efficiency": {
+      "previous": {
+        "load_seconds": 0.06076435511931777,
+        "recipes": 109,
+        "scene_observations": 5
+      },
+      "v25": {
+        "load_seconds": 0.12347192480228841,
+        "recipes": 109,
+        "scene_observations": 5,
+        "query_seconds": 0.0007480890490114689,
+        "instantiate_seconds": 0.00241369497962296,
+        "demonstrations": 5476,
+        "measured_source_replays": 12,
+        "response_bytes": 3773,
+        "measurement_scope": "single local timing sample, filesystem cache not controlled"
+      }
+    }
   }
 }
