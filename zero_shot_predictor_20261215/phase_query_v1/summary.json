@@ -1,0 +1,173 @@
+{
+  "schema": "phase_query_development_public_summary_v1",
+  "review_utc": "2026-12-15T07:19:19.271103+00:00",
+  "model_sha256": "b711b170e981bb730638690a22e05a843b79990b8b52a4423aee2694449c5c1e",
+  "status": "exploratory_unqualified",
+  "F": null,
+  "R": null,
+  "qualification_used": false,
+  "scope": "same original calibration and stopping groups; no optimizer update or native execution; calibration PAV only",
+  "stopping_selected_steps": [
+    20,
+    20,
+    20
+  ],
+  "heads": {
+    "acquisition": {
+      "observed_references": 54,
+      "observed_groups": 2,
+      "unobserved": 0,
+      "admitted": false,
+      "failed_gates": [
+        "observed_groups=2 requires >=5",
+        "negative_references=4 requires >=10",
+        "high_n=6 requires >=20",
+        "low_n=14 requires >=20",
+        "auroc=0.66 requires >=0.85",
+        "high_references=6 requires >=20",
+        "low_references=14 requires >=20",
+        "high_groups=1 requires >=3",
+        "low_groups=1 requires >=3",
+        "low_accuracy=0.07142857142857142 requires >=0.92",
+        "max_calibration_gap=0.7626762092113495 requires <=0.08",
+        "calibrated Brier does not beat constant",
+        "calibrated Brier does not beat geometry_calibrated"
+      ],
+      "observed_windows": 54,
+      "positive_windows": 50,
+      "negative_windows": 4,
+      "raw_auroc": 0.66,
+      "calibrated_auroc": 0.66,
+      "raw_brier": 0.13056458137402924,
+      "calibrated_brier": 0.29778751842588314,
+      "constant_brier": 0.11008230992305444,
+      "geometry_brier": 0.28424282270436113,
+      "max_calibration_gap": 0.7626762092113495
+    },
+    "retention": {
+      "observed_references": 54,
+      "observed_groups": 2,
+      "unobserved": 0,
+      "admitted": false,
+      "failed_gates": [
+        "observed_groups=2 requires >=5",
+        "low_n=0 requires >=20",
+        "auroc=0.764180790960452 requires >=0.85",
+        "low_references=0 requires >=20",
+        "high_groups=2 requires >=3",
+        "low_groups=0 requires >=3",
+        "low_accuracy=None requires >=0.92",
+        "max_calibration_gap=0.12262807731275205 requires <=0.08"
+      ],
+      "observed_windows": 284,
+      "positive_windows": 225,
+      "negative_windows": 59,
+      "raw_auroc": 0.7625235404896422,
+      "calibrated_auroc": 0.764180790960452,
+      "raw_brier": 0.1544845782659997,
+      "calibrated_brier": 0.14593813471825218,
+      "constant_brier": 0.16756657602779526,
+      "geometry_brier": 0.24386102296233808,
+      "max_calibration_gap": 0.12262807731275205
+    },
+    "relative_turn": {
+      "observed_references": 44,
+      "observed_groups": 2,
+      "unobserved": 10,
+      "admitted": false,
+      "failed_gates": [
+        "observed_groups=2 requires >=5",
+        "high_n=0 requires >=20",
+        "low_n=0 requires >=20",
+        "auroc=0.1875 requires >=0.85",
+        "high_references=0 requires >=20",
+        "low_references=0 requires >=20",
+        "high_groups=0 requires >=3",
+        "low_groups=0 requires >=3",
+        "high_accuracy=None requires >=0.92",
+        "low_accuracy=None requires >=0.92",
+        "max_calibration_gap=0.3584282882511616 requires <=0.08",
+        "calibrated Brier does not beat geometry_calibrated"
+      ],
+      "observed_windows": 78,
+      "positive_windows": 32,
+      "negative_windows": 46,
+      "raw_auroc": 0.19701086956521738,
+      "calibrated_auroc": 0.1875,
+      "raw_brier": 0.25823131006738587,
+      "calibrated_brier": 0.272707018025995,
+      "constant_brier": 0.29132880250778354,
+      "geometry_brier": 0.22252221399761835,
+      "max_calibration_gap": 0.3584282882511616
+    }
+  },
+  "exact_label_parity": {
+    "exact_audit_label_parity": true,
+    "physical_requests": 426
+  },
+  "descriptive_choice_comparisons": {
+    "hold": {
+      "choices": 2,
+      "independent_groups": 2,
+      "utility": {
+        "learned": 1.0,
+        "geometry": 1.0,
+        "entry0": 1.0,
+        "random": 1.0
+      },
+      "ranking_gate_passed": false
+    },
+    "turn": {
+      "choices": 16,
+      "independent_groups": 2,
+      "utility": {
+        "learned": 0.4375,
+        "geometry": 0.4375,
+        "entry0": 0.4375,
+        "random": 0.4375
+      },
+      "ranking_gate_passed": false
+    },
+    "all": {
+      "choices": 18,
+      "independent_groups": 2,
+      "utility": {
+        "learned": 0.5,
+        "geometry": 0.5,
+        "entry0": 0.5,
+        "random": 0.5
+      },
+      "ranking_gate_passed": false
+    }
+  },
+  "predeclared_pickup_choice_benchmark": false,
+  "choice_comparison_limit": "existing helper groups source/mesh/axis/signed-goal motion variants, mixing durations and programs; no separately predeclared acquisition-choice experiment",
+  "calibration_limits": [
+    "Stop groups were used for checkpoint selection; this is developmental evidence, not fresh qualification.",
+    "Only two independent stop source/mesh groups; windows and repeated goals are correlated.",
+    "Acquisition positive prevalence: fit78/108=.722, calibration24/39=.615, stop50/54=.926; calibration worsened Brier .131 to .298.",
+    "Retention mixed-class stop group AUROC .434; second stop group has no negatives. Pooled .764 does not establish within-source ranking.",
+    "Turn calibration has46 windows/22references/2groups; stop has10 requested windows unobserved. Conditional heads do not measure probability of reaching a phase.",
+    "Current schema and measured-time label support differ from the earlier model; no old-model reload or numerical before/after benefit claim."
+  ],
+  "prediction_latency_seconds": {
+    "calls": 54,
+    "median": 0.05427630397025496,
+    "p95": 0.06696114364312962,
+    "max": 0.11046920088119805,
+    "device": "cpu",
+    "threads": 1,
+    "scope": "CurrentScorer.score_plan including shared feature preparation"
+  },
+  "preserved_current_pointer": {
+    "sha256": "2c5a375c598a2ae2e0963f39e433874c5e990a8bd1b92a88560ea958ff54d892",
+    "model_sha256": "2f814b6f381d7f68cec9d91ae19d54d92faa09fab082e2d5e68ae5bab7901cb2",
+    "state": "trained_independent_qualification_failed"
+  },
+  "native_execution_benefit_measured": false,
+  "code_checks": {
+    "tests": 36,
+    "subtests": 11,
+    "source": "coordinator status at publication"
+  }
+}
