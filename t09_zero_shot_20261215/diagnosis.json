@@ -1,0 +1,211 @@
+{
+  "task": "t09_valve_key",
+  "label": "first",
+  "kind": "first",
+  "attempt_role": "original_first_attempt",
+  "state": "closed_offline_abstention_with_timing_limit",
+  "result_state": "not_executed",
+  "finished": "2026-12-15 03:21:33",
+  "native_executions": 0,
+  "candidate_rehearsals": 0,
+  "judged_word": null,
+  "chosen_count": 0,
+  "first_choice_sha256": null,
+  "candidate_count": 6,
+  "original_candidate_rows_preserved": 6,
+  "candidate_rows_lost": 0,
+  "candidate_outcomes": [
+    {
+      "index": 1,
+      "grasp": "g02.p-092",
+      "I": 0.0,
+      "C": null,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 42.812,
+      "primary_reason": {
+        "about": "arm",
+        "kind": "reach",
+        "phase": "approach",
+        "row": 0,
+        "says": "the arm has no posture for the FIRST wrist pose (where the hand comes in for this grasp): 3 mm, 2 deg off at best, the wrist 0.60 m from the shoulder; the arm HAS a posture for this pose moved 6 cm along +y, or 6 cm along +z, or 6 cm along -x; it has one with the grasp turned -30 deg about the vertical through the thing",
+        "reach": {
+          "wrist_from_the_shoulder_m": 0.604,
+          "shift_m": {
+            "+x": null,
+            "-x": 0.06,
+            "+y": 0.06,
+            "-y": null,
+            "+z": 0.06,
+            "-z": null
+          },
+          "turn_deg": [
+            -30
+          ],
+          "try": [
+            "the same grasp turned -30 deg about the vertical (ctx.grasps(n, psi_step_deg=15) gives the turns)",
+            "another turn of this grasp about the vertical, or another grasp (ctx.grasps): the hand then comes from another side"
+          ]
+        }
+      },
+      "refusal_kinds": [
+        "reach"
+      ]
+    },
+    {
+      "index": 2,
+      "grasp": "g07.p+135",
+      "I": 0.0,
+      "C": null,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 59.26,
+      "primary_reason": {
+        "about": "plan",
+        "kind": "keypoint_not_met",
+        "row": 2016,
+        "says": "A KEYPOINT THAT IS NOT EXECUTED AS YOU WROTE IT: K6 is not reached in its turn: after the keypoint before it the thing's middle comes no nearer than 4.0 mm (row 2016). The generator passes by a keypoint that lies in the last keypoint's own column (within 10 mm beside it) and less than 5 mm over the landing: it takes it for a part of the way down, so a down-up-down there becomes ONE descent"
+      },
+      "refusal_kinds": [
+        "keypoint_not_met",
+        "reach"
+      ]
+    },
+    {
+      "index": 3,
+      "grasp": "g07.p+135",
+      "I": 0.0234,
+      "C": 0,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 82.43,
+      "primary_reason": {
+        "about": "planner",
+        "kind": "refused",
+        "says": "refused: ValueError: tool sweep intersects explicitly unobserved geometry"
+      },
+      "refusal_kinds": [
+        "refused",
+        "joint_limit"
+      ]
+    },
+    {
+      "index": 4,
+      "grasp": "g07.p+135",
+      "I": 0.019,
+      "C": 0,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 103.815,
+      "primary_reason": {
+        "about": "clear",
+        "kind": "binder",
+        "says": "the binder refuses the grasp, judged on the bundle's own rows of the grasp stretch (the rows that are executed): no inverse-kinematics solution: the best seed stays 1.0 mm and 0.9 degrees from the pose; joint 6 at the limit (the frames named are ROWS of the path given: the rows that will be executed, not the recording's own; its frame at each row is in clip_frames); the planner would refuse the rows too: refused: ValueError: tool sweep intersects explicitly unobserved geometry"
+      },
+      "refusal_kinds": [
+        "binder",
+        "joint_limit"
+      ]
+    },
+    {
+      "index": 5,
+      "grasp": "g07.p+135",
+      "I": 0.0321,
+      "C": 0,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 139.214,
+      "primary_reason": {
+        "about": "planner",
+        "kind": "refused",
+        "says": "refused: ValueError: tool sweep intersects explicitly unobserved geometry"
+      },
+      "refusal_kinds": [
+        "refused",
+        "joint_limit"
+      ]
+    },
+    {
+      "index": 6,
+      "grasp": "g07.p+180",
+      "I": 0.0189,
+      "C": 0,
+      "F": null,
+      "E": 0.0,
+      "log_t_s": 166.169,
+      "primary_reason": {
+        "about": "planner",
+        "kind": "refused",
+        "says": "refused: ValueError: tool sweep intersects explicitly unobserved geometry"
+      },
+      "refusal_kinds": [
+        "refused",
+        "joint_limit"
+      ]
+    }
+  ],
+  "declared_bounds_disclosure": {
+    "candidate_index": 3,
+    "outside_declared_carry_height_bound": true,
+    "retained_and_counted": true,
+    "admitted": false,
+    "basis": "original planner report; no bounds or logs changed retroactively"
+  },
+  "timing": {
+    "process_accounting": {
+      "preparation_s": 3.9046550181228667,
+      "generation_scoring_logging_s": 26.76700323447585,
+      "finishing_s": 0.18186886003240943,
+      "active_s": 30.853527112631127,
+      "process_wall_s": 184.73227956006303,
+      "review_idle_s": 153.87875255849212,
+      "candidates": 6,
+      "candidate_limit": 64,
+      "active_limit_s": 60
+    },
+    "closure_accounting": {
+      "post_search_artifact_review_and_report_s": 0.0006789069157093763,
+      "external_prior_preparation_execution_s": null,
+      "external_prior_preparation_note": "Not instrumented by the persistent process timer; retained as unknown rather than assumed zero.",
+      "instrumented_active_process_plus_closure_s": 30.854206019546837,
+      "log_t_includes_review_idle": true,
+      "max_log_t_s": 166.169,
+      "ordinary_freeze_guard_over_60_s": true
+    },
+    "complete_active_budget_accounting": false,
+    "total_active_time_seconds": null,
+    "reason": "External prior preparation execution time was not instrumented and remains unknown. max log t includes review idle; recorded timestamps were not changed.",
+    "attempt_reservation_to_close_wall_seconds": 333.0
+  },
+  "interpretation": "Six preserved offline candidate scores, no admitted choice and no native run. Tested sweeps were refused by existing unobserved-geometry checks; no physical task-infeasibility finding. Complete active-budget accounting is unavailable.",
+  "source_sha256": {
+    "run/result.json": "c58064a4ccda8f54ca1224bdbf0a2f3a33b6377661d0437e79c6c27eae1f83c2",
+    "run/attempt.json": "0a495f414976fe41f9204036f4800c4c41609de581b6c4636ad4ed56bc2f38aa",
+    "chosen.json": "0a09167d90954616f41fe69eba6baa343b78412cbc5d1ed5570831915d656d10",
+    "NO_PLAN": "dfa89c389b306552f5ddb6896800edb8c93ca1eb16ecce33786194218f2dae3a",
+    "search_report.md": "e61444cbc72deecb78cb8f91108d66955209054ab64f7fc23adfd8c69801fffe",
+    "time_accounting.json": "f0247d220a3c383c29f63c9efed298dd525daba3e3818bf3c8417b219c8d7085",
+    "closure_accounting.json": "2e3de25fadbdb3873fc2bf8a4dfae5bf982c8ff9abfccd12b370838b81fc66fd",
+    "plan.json": "accb24a3145abd843ac060882f3a8d39f1e7c4244fa07ff80b7bee6f154b8fed",
+    "candidates.jsonl": "e255d8ce93ec722bb118714622c7d3c5b3feb883f79789283a16f60aee97eab8"
+  },
+  "registration_anomaly": {
+    "state": "operator_api_registration_anomaly_disclosed",
+    "raw_kind": "first",
+    "canonical_kind": "first_attempt",
+    "cause": "coordinator called begin with noncanonical kind first; missing kind validation skipped normal first-index creation",
+    "source_records_rewritten": false,
+    "exporter_scope": "report-only alias for label first, state not_executed and native_executions exactly int zero; raw kind preserved",
+    "first_index_recovery": {
+      "state": "explicit_first_index_recovered_after_closure",
+      "record": "first_registration_recovery.json",
+      "record_sha256": "cd6e2ad390de2d40b4ae30903c1344250330f96492e4bf820e81b3facfd90cf9",
+      "recovered_at_utc": "2026-12-15T08:26:20.197502+00:00",
+      "source_attempt_sha256": "0a495f414976fe41f9204036f4800c4c41609de581b6c4636ad4ed56bc2f38aa",
+      "source_result_sha256": "c58064a4ccda8f54ca1224bdbf0a2f3a33b6377661d0437e79c6c27eae1f83c2",
+      "original_records_modified": false
+    },
+    "basis": "coordinator disclosure and immutable public metadata",
+    "exporter_initial_rejection_correct": true
+  }
+}

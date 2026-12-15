@@ -1,0 +1,235 @@
+{
+  "instruction": "Fully open the tap with the valve key, about three full turns, and fill the bucket. Release the key when finished.",
+  "why": "Acquire the valve key, change its horizontal shaft to vertical, seat its lower axial face on the observed tap rotor, and deliver a positive 1080-degree turn about the fixed vertical valve axis. Withdraw and release the key on the table; bucket filling remains an unobserved consequence of opening the tap.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 4,
+        "what": "red cylindrical valve key",
+        "shape": "bar_lying",
+        "mesh": {
+          "body": "valve_key",
+          "asset": "cyl50h7_local_mocap",
+          "file": "gt/valve_key.stl",
+          "pose": [
+            -0.33000001311302185,
+            -0.4399999976158142,
+            0.915008008480072,
+            0.5,
+            -0.5060978531837463,
+            -0.49382686614990234,
+            -0.5
+          ],
+          "extents_m": [
+            0.05000000074505817,
+            0.050000000745058046,
+            0.07000000029802331
+          ],
+          "long_axis_world": [
+            0.012270987033843994,
+            0.9999247193336487,
+            -1.0728630428502584e-08
+          ],
+          "middle": [
+            -0.3298307961990019,
+            -0.4262110355061466,
+            0.9150080083321243
+          ],
+          "lowest_z": 0.89000988960078,
+          "stands_status": "unmeasured",
+          "middle_from_the_seen_middle_mm": 0.6
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.3298307961990019,
+          "y": -0.4262110355061466,
+          "z": 0.9150080083321243,
+          "axis": [
+            0.012270987033843994,
+            0.9999247193336487,
+            -1.0728630428502584e-08
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.3298307961990019,
+          "y": -0.4262110355061466,
+          "z": 1.32,
+          "axis": [
+            0.012270987033843994,
+            0.9999247193336487,
+            -1.0728630428502584e-08
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K3",
+          "x": -0.3,
+          "y": -0.24,
+          "z": 1.32,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K4",
+          "x": -0.3,
+          "y": -0.24,
+          "z": 1.222,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K5",
+          "x": -0.3,
+          "y": -0.24,
+          "z": 1.32,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K6",
+          "x": -0.3298307961990019,
+          "y": -0.4262110355061466,
+          "z": 1.32,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K7",
+          "x": -0.3298307961990019,
+          "y": -0.4262110355061466,
+          "z": 0.925,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 1080,
+        "cycles": 12,
+        "wrist": "ratchet",
+        "profile": "strokes",
+        "seconds_per_cycle": 2,
+        "pivot_own": [
+          0,
+          0,
+          -0.02121
+        ],
+        "feed_per_turn_m": 0,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            -0.02121
+          ],
+          "working_face_own": [
+            0,
+            0,
+            -1
+          ],
+          "face_start_world": [
+            0,
+            0,
+            -1
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "may_contact": {
+          "number": 0,
+          "between": [
+            "K3",
+            "K5"
+          ],
+          "tool_box_own": [
+            0,
+            0,
+            -0.01521,
+            0.025,
+            0.025,
+            0.006
+          ],
+          "work_box_world": [
+            -0.3,
+            -0.24,
+            1.1875,
+            0.026,
+            0.026,
+            0.0029
+          ],
+          "normal_world": [
+            0,
+            0,
+            1
+          ],
+          "max_penetration_m": 0.004
+        },
+        "what": "Three positive turns about the tap_valve axis through [-0.3,-0.24,1.19]; the key shaft stays vertical throughout this stage. The coupled gate moves internally, so the key has zero axial feed."
+      },
+      "place": {
+        "what": "release key on the original clear table patch after withdrawing",
+        "support_z": 0.89,
+        "set_down": false,
+        "through": false
+      }
+    }
+  ],
+  "free": {
+    "grasp": "every ctx.grasps(4) usable recording and yaw; independently vary unbound acquisition offsets",
+    "acquisition_offset": "along -0.03 to +0.02 m, side -0.03 to +0.03 m, raise 0 to 0.04 m; settle true or false",
+    "carry_height": "K2/K3/K5/K6 z 1.28 to 1.40 m, maintain upright entry and withdrawal",
+    "carry_heading": "-180 to 180 degrees; geometry targets and physical turn axis remain fixed",
+    "engagement": "key middle z 1.221 to 1.225 m, xy within 1 mm of [-0.3,-0.24]",
+    "turn": "positive 1080 degrees fixed; wrist still or ratchet; strokes, or continuous with still wrist; 12 to 36 cycles, 1 to 4 seconds/cycle, tick budget 4500",
+    "timing": "carry speed 0.04 to 0.12 m/s, grasp time scale 1 to 2.2, dwell before lift 0 to 1 s"
+  },
+  "assumed": [
+    "The lower axial key face engages the rotor; the public mesh is a cylinder and does not establish mechanical coupling or force transmission.",
+    "The key initially lies nearly horizontal; shaft direction changes during carry, then remains vertical throughout the valve opening.",
+    "Public part 8 is explicitly a mask part of depth component 0; local contact names component 0 while retaining tap_rotor geometry and tap_valve joint goal.",
+    "Positive valve rotation opens the tap toward its 1080-degree high stop; bucket is already below the outlet. No fill rate or filling completion is observable from the initial look.",
+    "Pinned experience returns no compatible acquisition or loaded-turn recipe because complete mesh correspondence is unresolved; F and physical delivery remain unknown."
+  ]
+}
