@@ -1931,21 +1931,46 @@
   "t17": {
     "task_number": 17,
     "task_version": 6,
-    "state": "fresh_observation_closed_no_first_reservation",
+    "state": "first_attempt_offline_planning_active",
     "capture_started": true,
-    "first_attempt_reserved": false,
-    "planner_active": false,
+    "first_attempt_reserved": true,
+    "planner_active": true,
     "native_executions": 0,
-    "reason": "Fresh observation complete; precision-experience memory review is pending before further planning.",
-    "basis": "Exact closed observation receipt and coordinator-confirmed no reservation/candidate/task-execution state.",
+    "reason": "Fresh blind first-attempt planner started after the new immutable memory was validated.",
+    "basis": "Exact canonical attempt and planner-start receipts, plus coordinator-confirmed active state; no task execution result yet.",
     "capture_completed": true,
-    "candidates": 0,
+    "candidates": null,
     "native_execution_scope": "candidate/task executions; native observation capture is separately recorded",
     "free_objects": 2,
     "contact_owners": 21,
     "normal_close_ticks": 0,
     "capture_result_file": "t17_observation_20261215/capture_result.json",
-    "capture_result_sha256": "c3e318c9e878c8d1b4a42699c588307f23f5b3d11815c700f6154d9a4a894c63"
+    "capture_result_sha256": "c3e318c9e878c8d1b4a42699c588307f23f5b3d11815c700f6154d9a4a894c63",
+    "candidate_count_scope": "Active planner artifacts were not inspected; no candidate count is reported.",
+    "status_at_utc": "2026-12-15T11:36:33.709426+00:00",
+    "attempt_file": "t17_observation_20261215/first_attempt.json",
+    "attempt_sha256": "574468076cac281ef2d18f21e55d04fd9e3e6e8985e0808ffba031ea0d47030c",
+    "planner_started_file": "t17_observation_20261215/planner_started.json",
+    "planner_started_sha256": "76e1c8c8fdfb3f5655c464a6b2e4ca8d3c1478e42a5a917f93c79b471b2eb9e7",
+    "planner_started": {
+      "operator": "fresh collaboration planner",
+      "started": "2026-12-15T11:36:33.709426+00:00",
+      "deadline": "2026-12-15T11:46:33.709426+00:00",
+      "max_candidates": 64,
+      "max_active_search_s": 60,
+      "max_planning_wall_s": 600,
+      "kind": "first_attempt",
+      "fresh_blind": true,
+      "begin_exit_code_collected": 0
+    },
+    "memory": {
+      "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/atlas/experience/c0ca04514992800ceb9ecac9ed86b9e1867498eaa4097bdbb9996efeb087794c/manifest.json",
+      "digest": "c0ca04514992800ceb9ecac9ed86b9e1867498eaa4097bdbb9996efeb087794c",
+      "manifest_sha256": "16d2795c6f8f3c261eb6806631576935761339669aa9d3a7241273817bbc6a15"
+    },
+    "source_freeze_active": true,
+    "native_task_execution_result": null,
+    "capture_receipt_scope": "The preserved earlier capture receipt predates first-attempt reservation."
   },
   "simulator_gt_collision_repair": {
     "state": "installed_observation_component_qualified_executor_and_physics_unknown",
@@ -2621,5 +2646,27 @@
       "available_browsers": [],
       "recovery": "Read bootstrap troubleshooting and queried browser discovery once; no alternate backend or dependency installed."
     }
+  },
+  "current_planning_memory": {
+    "state": "new_immutable_memory_validated_and_bound_to_t17_first_attempt",
+    "digest": "c0ca04514992800ceb9ecac9ed86b9e1867498eaa4097bdbb9996efeb087794c",
+    "manifest_sha256": "16d2795c6f8f3c261eb6806631576935761339669aa9d3a7241273817bbc6a15",
+    "previous_digest": "4519f52df7bb5bfeb319a9c57053a1ad89bff3625b004a373295d9ac50bb986b",
+    "validation_file": "t17_observation_20261215/precision_memory_validation.json",
+    "validation_sha256": "8451ff53b2784048d20d75efedc8472f6aca51ed604583410e846267e19d9804",
+    "configurations": 109,
+    "nominal_copies": 129,
+    "recipes_and_strategies_byte_identical": true,
+    "new_precision_observations": 1,
+    "prior_retention_original_fields_unchanged": 1,
+    "prior_retention_additive_provenance": {
+      "scene_failure_673eaa16575eec04": {
+        "captured_matching_application_count": 1,
+        "unique_matching_application_count": 1
+      }
+    },
+    "precision_success_or_F_label": null,
+    "full_current_scene_query_tested": false,
+    "limits": "Separate continuous precision observation; no causal attribution, demonstrated remedy, F label or measured planning benefit. Full current-scene query was not exercised by the source-only validation."
   }
 }
