@@ -10,6 +10,16 @@
     "alias_import_checks": {
       "tests": 14,
       "root_tests": 3
+    },
+    "source_loading_optimization": {
+      "state": "installed",
+      "archive": "attic/20261215_public_source_efficiency",
+      "live_tests": 31,
+      "native_imports": 0,
+      "warm_load_seconds_before": 0.707169,
+      "warm_load_seconds_after": 0.159603,
+      "measurement_scope": "warm load microbenchmark only; no end-to-end speedup measured",
+      "reuse_scope": "one load invocation; fresh bytes revalidated on every load and all 20 worlds decoded"
     }
   },
   "t07": {
@@ -33,13 +43,27 @@
     },
     "association_gate_mm": 20,
     "gate_unchanged": true,
-    "full_candidate_precheck": "unmeasured",
+    "full_candidate_precheck": "completed_five_candidates_before_checker_fix",
     "first_planner_started": true,
     "native_executions": 0,
     "first_attempt_reserved": true,
-    "first_planner_state": "running_fresh_no_history_context",
-    "candidates": 0,
-    "status_basis": "coordinator confirmation; no result yet"
+    "first_planner_state": "closed_abstention",
+    "candidates": 5,
+    "status_basis": "closed public result, original candidate/search files, and coordinator-confirmed post-closure audit",
+    "active_search_seconds": 42.659,
+    "attempt_wall_seconds": 328.0,
+    "chosen_count": 0,
+    "first_choice_sha256": null,
+    "first_refusal_counts": {
+      "invalid_public_body_bounds": 4,
+      "conservative_loaded_turn_flange_overlap": 1
+    },
+    "result_state": "not_executed",
+    "first_attempt_preserved": true,
+    "rerun_after_fix": false,
+    "page": "t07_zero_shot_20261215/index.html",
+    "source_result_sha256": "a86f9d35d7e579293c70be1b94681378969863dab990251e13418b828b6a2bdf",
+    "interpretation": "检查器／几何准入阶段弃权；未测量 S0，不证明物理不可行。"
   },
   "loaded_contact_api": {
     "state": "installed_and_archived",
@@ -52,7 +76,23 @@
       "legacy_regressions": 28
     },
     "test_fixture_dependency_fixed": true,
-    "production_semantics_changed_by_fixture_fix": false
+    "production_semantics_changed_by_fixture_fix": false,
+    "bounds_validation_fix": {
+      "state": "installed_after_first_attempt_closed",
+      "archive": "attic/20261215_loaded_contact_flat_bounds",
+      "finding": "Valid finite nonreversed planar public metadata was rejected by a strictly positive-extent check on every body.",
+      "change": "Allow zero extent for unrelated public metadata; retain positive target, collision-voxel and work-patch bounds and conservative ambiguous-overlap refusals.",
+      "focused_tests": 20,
+      "live_integration_tests": 41,
+      "live_integration_subtests": 48,
+      "live_integration_seconds": 3.21,
+      "work_contact_sha256": "e9fd4b1933823563c4032e7ab9a56b2d23f327deefb81777cf1f87d66337de41",
+      "test_work_contact_sha256": "b4f54a0f857c405b7649bc662973fa94f33dfa1ba8cab83f75d6e4957b0e356a",
+      "audit_sha256": "39f116f198fea01101ee40f6f6f003442acfd14b62af5248e9d2977a97c843cc",
+      "t07_rescored": false,
+      "native_validation": false,
+      "remaining_limit": "Independent flange-envelope refusal remains unchanged; the repair establishes no candidate admission or physical ability."
+    }
   },
   "predictor": {
     "page": "zero_shot_predictor_20261215/phase_query_v1/index.html",
@@ -70,5 +110,25 @@
   },
   "source_consumer_check_sha256": "ba3dba86d11b911a66ce9055b34a7292c331273c757c01e9f24dab0eb2f0b8dd",
   "source_consumer_check_path": "gap/t07_first_attempt_20261215/source_consumer_check.json",
-  "coordinator_status_included": true
+  "coordinator_status_included": true,
+  "matched_acquisition_development": {
+    "state": "native_batch_preparing",
+    "references": 99,
+    "assets": 9,
+    "single_mesh_assets": 7,
+    "compound_assets": 2,
+    "physical_result": "unknown",
+    "receipt_path": "model/current_s0/matched_acquisition_experiment_20261215_v1/pre_native_physical_geometry_v2.json",
+    "receipt_sha256": "e445163807769b83ee6793e45d0ae0c59a42fd36fc9c084ee6231bb80cb5fbb2",
+    "scope": "development batch launched under the chain lock; preparation confirmed, no completed physical results yet",
+    "run_id": "current_s0_matched_acquisition_20261215_v1",
+    "status_at_utc": "2026-12-15T07:38:00+00:00",
+    "native_batch_launch_confirmed": true,
+    "native_results_available": false,
+    "planned_copies_per_reference": 1,
+    "planned_worlds": 99,
+    "receipt_note": "v2 corrected the planned run name before launch; v1 is preserved and source-file hashes and geometry roles are unchanged.",
+    "all_99_reference_hashes_reverified_before_launch": true
+  },
+  "updated_at_utc": "2026-12-15T07:38:18.763961+00:00"
 }
