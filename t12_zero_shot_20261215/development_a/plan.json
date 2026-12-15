@@ -1,0 +1,225 @@
+{
+  "instruction": "Fit the bulb into the table lamp and screw it fully in until the lamp lights, about three full turns. Let go of the seated bulb and leave the lamp standing in place.",
+  "why": "Acquire, lift, invert the narrow stem downward, engage and screw three turns with observed axial feed, then release the seated bulb.",
+  "calls": [
+    {
+      "skill": "transport",
+      "thing": {
+        "number": 16,
+        "what": "loose bulb; narrow +z stem is the screw end",
+        "shape": "bar_upright",
+        "mesh": {
+          "body": "bulb",
+          "asset": "cyl50h9_local_mocap",
+          "file": "gt/bulb.stl",
+          "pose": [
+            -0.37000012397766113,
+            -0.5099999904632568,
+            0.9299982786178589,
+            1.0,
+            -3.3737129001565336e-07,
+            -1.663279931563011e-06,
+            5.233168565155211e-08
+          ],
+          "extents_m": [
+            0.05000000074505806,
+            0.05000000074505806,
+            0.09000000103817707
+          ],
+          "long_axis_world": [
+            -3.3265598984364384e-06,
+            6.747424059468216e-07,
+            0.9999999999971225
+          ],
+          "middle": [
+            -0.3700000657628647,
+            -0.5100000022712485,
+            0.934998262735
+          ],
+          "lowest_z": 0.8899981943304963,
+          "stands_status": "unmeasured"
+        }
+      },
+      "keypoints": [
+        {
+          "name": "K1",
+          "x": -0.3700000657628647,
+          "y": -0.5100000022712485,
+          "z": 0.934998262735,
+          "axis": [
+            -3.3265598984364384e-06,
+            6.747424059468216e-07,
+            0.9999999999971225
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K2",
+          "x": -0.3700000657628647,
+          "y": -0.5100000022712485,
+          "z": 1.16,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K3",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.16,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K4",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.0378999999254943,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K5",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.0270099999254942,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        },
+        {
+          "name": "K6",
+          "x": -0.32,
+          "y": -0.2,
+          "z": 1.0270099999254942,
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "heading_deg": 0
+        }
+      ],
+      "motion": {
+        "kind": "turn_in_hand",
+        "between": [
+          "K4",
+          "K5"
+        ],
+        "about_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 1080,
+        "cycles": 12,
+        "profile": "continuous",
+        "seconds_per_cycle": 2,
+        "wrist": "still",
+        "pivot_own": [
+          0,
+          0,
+          0.05000000074505806
+        ],
+        "feed_per_turn_m": 0.00363,
+        "geometry": {
+          "kind": "axial_roll",
+          "axis_own": [
+            0,
+            0,
+            1
+          ],
+          "point_own_m": [
+            0,
+            0,
+            0.05000000074505806
+          ],
+          "working_face_own": [
+            0,
+            0,
+            1
+          ],
+          "face_start_world": [
+            0,
+            0,
+            -1
+          ],
+          "face_end_world": [
+            0,
+            0,
+            -1
+          ],
+          "preserve_face_until": "release"
+        },
+        "may_contact": {
+          "number": 0,
+          "between": [
+            "K3",
+            "K6"
+          ],
+          "terminal": "release",
+          "tool_box_own": [
+            0,
+            0,
+            0.0275,
+            0.015,
+            0.015,
+            0.0225
+          ],
+          "work_box_world": [
+            -0.32,
+            -0.2,
+            0.9833,
+            0.021,
+            0.021,
+            0.02870000000000006
+          ],
+          "normal_world": [
+            0,
+            0,
+            1
+          ],
+          "max_penetration_m": 0.01
+        },
+        "what": "Invert the +z narrow stem, engage the lamp carriage, advance 3.63 mm per downward-axis revolution through 1080 degrees, then release without withdrawing the bulb."
+      },
+      "place": {
+        "what": "bulb seated in table lamp after three full turns; lamp stays in place",
+        "set_down": false,
+        "through": false,
+        "tolerance_mm": 1.5,
+        "tolerance_from": "public lamp lateral slides allow +/-1.5 mm; nominal socket axis fixed"
+      }
+    }
+  ],
+  "free": {
+    "grasp": "all offered usable recordings at 45-degree azimuth grid",
+    "height": "1.13 to 1.19 m",
+    "heading": "-90 to 90 degrees",
+    "acquisition_along_m": "-0.02 to 0.02",
+    "acquisition_side_m": "-0.02 to 0.02",
+    "raise_m": "0 to 0.03; settle false",
+    "profile": "continuous still wrist, or strokes with still/ratchet wrist",
+    "patch_half": "0.0105 to 0.025 m, centered on observed lamp axis; local depth remains bounded"
+  },
+  "assumed": [
+    "Narrow +z stem identified from two-radius public STL and RGB bulb; initial whole-tool inversion is required.",
+    "Lamp tab top is the observed terminal contact surface; socket entry follows lamp_turn anchor.",
+    "Thread coupling supplies reference feed only; engagement, torque, lamp lighting, release and stable standing are unmeasured.",
+    "No compatible acquisition or turn recipe: public collision-part correspondence differs; F and R remain unknown."
+  ]
+}
