@@ -5,49 +5,49 @@
     {
       "name": "get_observation",
       "source": "s2/dexharness/cap/api.py",
-      "line": 2791,
+      "line": 2792,
       "signature": "def get_observation(self, camera_names: Sequence[str] | None=None) -> DexObservation:"
     },
     {
       "name": "move_to_pose",
       "source": "s2/dexharness/cap/api.py",
-      "line": 3864,
+      "line": 3865,
       "signature": "def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -> SkillResult:"
     },
     {
       "name": "grasp_scripted",
       "source": "s2/dexharness/cap/api.py",
-      "line": 7517,
+      "line": 7518,
       "signature": "def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -> SkillResult:"
     },
     {
       "name": "set_down",
       "source": "s2/dexharness/cap/api.py",
-      "line": 7917,
+      "line": 8049,
       "signature": "def set_down(self, observation: DexObservation, at: ObjectEstimate | Pose, *, arm: str='right', approach_height_m: float=SET_DOWN_APPROACH_M, release: bool=True, onto: ObjectEstimate | Pose | None=None, press_m: float=0.0, guard_threshold: float | None=None, aim: str='object') -> SkillResult:"
     },
     {
       "name": "release_in_place",
       "source": "s2/dexharness/cap/api.py",
-      "line": 8279,
+      "line": 8411,
       "signature": "def release_in_place(self, observation: DexObservation, *, arm: str='right', open_ticks: int=RELEASE_OPEN_TICKS, back_m: float=RELEASE_BACK_M, rise_m: float=RELEASE_RISE_M, look: bool=True) -> SkillResult:"
     },
     {
       "name": "guarded_press",
       "source": "s2/dexharness/cap/api.py",
-      "line": 8635,
+      "line": 8767,
       "signature": "def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult:"
     },
     {
       "name": "hold",
       "source": "s2/dexharness/cap/api.py",
-      "line": 9507,
+      "line": 9639,
       "signature": "def hold(self, observation: DexObservation, *, duration_s: float=4.0, arm: str='right') -> SkillResult:"
     },
     {
       "name": "wrist_reorient",
       "source": "s2/dexharness/cap/api.py",
-      "line": 9805,
+      "line": 9961,
       "signature": "def wrist_reorient(self, observation: DexObservation, *, axis: Sequence[float], angle_deg: float, arm: str='right') -> SkillResult:"
     },
     {
@@ -102,31 +102,31 @@
       "name": "strike",
       "source": "s2/dexharness/cap/api.py",
       "signature": "def strike(self, observation: DexObservation, target: ObjectEstimate | Pose, *, strikes: int=3, arm: str='right', speed_m_s: float | None=None, tool_point_palm: Sequence[float] | None=None, direction: Sequence[float] | None=None) -> SkillResult:",
-      "line": 9335
+      "line": 9467
     },
     {
       "name": "prepare_inhand_interval",
       "source": "s2/dexharness/cap/api.py",
-      "signature": "def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8) -> DexPlanResult:",
-      "line": 9604
+      "signature": "def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8, surface: ObjectEstimate | None=None, surface_part_ids: Sequence[int]=(), guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -> DexPlanResult:",
+      "line": 9736
     },
     {
       "name": "execute_inhand_interval",
       "source": "s2/dexharness/cap/api.py",
       "signature": "def execute_inhand_interval(self, observation: DexObservation, *, interval_id: str) -> SkillResult:",
-      "line": 9682
+      "line": 9836
     },
     {
       "name": "paired_keypoints",
       "source": "s2/dexharness/cap/s0_interval.py",
       "signature": "def paired_keypoints(instruction: str, times_s: Sequence[float], palm_poses: Sequence[Sequence[float]], thing_poses: Sequence[Sequence[float]], finger_reference: Sequence[Sequence[float]], *, object_frame: str='world', mode: str='object') -> PairedReference:",
-      "line": 71
+      "line": 72
     },
     {
       "name": "functional_point_pose",
       "source": "s2/dexharness/cap/s0_interval.py",
       "signature": "def functional_point_pose(point_local: Sequence[float], point_world: Sequence[float], quaternion_wxyz: Sequence[float]) -> np.ndarray:",
-      "line": 105
+      "line": 106
     },
     {
       "name": "query_skill",
@@ -150,7 +150,13 @@
       "name": "tool_contact_path",
       "source": "s2/dexharness/cap/api.py",
       "signature": "def tool_contact_path(self, observation: DexObservation, path: Sequence[Pose], surface: ObjectEstimate, *, arm: str='right', speed_m_s: float=0.03, guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -> SkillResult:",
-      "line": 8400
+      "line": 8532
+    },
+    {
+      "name": "plan_grasp_scripted",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 7614,
+      "signature": "def plan_grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -> DexPlanResult:"
     }
   ],
   "skill_library": {
@@ -184,7 +190,8 @@
       "solve_ik"
     ],
     "planning_tools": [
-      "prepare_inhand_interval"
+      "prepare_inhand_interval",
+      "plan_grasp_scripted"
     ],
     "reference_helpers": [
       "paired_keypoints",
@@ -359,8 +366,8 @@
         "availability": "implemented_unvalidated",
         "F_scope": "s0_interval",
         "pre": "Measured stable grasp, wrist/object poses and velocities, hand joints/contact evidence, compatible S0 runtime and history.",
-        "contact": "Maintain grasp while the object turns relative to the palm; paired wrist/object reference includes settling, turn and stable exit.",
-        "post": "Measured signed palm-relative turn, retained grasp and compatible ordinary-controller exit.",
+        "contact": "Maintain grasp while the object turns relative to the palm; paired wrist/object reference includes settling, turn and stable exit. Optional current surface plus explicit surface_part_ids permits retained-tool contact only with those frozen shapes inside a fixed bounded region. A torque guard covers history, transitions and reference; undeclared contact or escaped geometry stops the interval.",
+        "post": "Measured signed palm-relative turn, retained grasp and compatible ordinary-controller exit. Selected surface-part poses are recorded each tick with phase and reference row; work effect remains independently unknown.",
         "validation": "Continuous handoff software is available for labelled development, with strict observed entry/exit gates and no task rehearsal; physical qualification is pending. Legacy spin_in_hand is not this skill.",
         "predictor": "F remains null until held-entry interval inference is validated. Do not crop and relabel the installed whole-reference predictor as a turn probability."
       },
@@ -370,7 +377,7 @@
         "availability": "implemented_unvalidated",
         "F_scope": "s0_interval",
         "pre": "Measured retained object and a compatible explicit full-mode finger reference, with declared target geometry and supporting fingers.",
-        "contact": "Precompile wrist/object/finger intent together; one finger may press while the others retain the object. S0 receives joint/link references, not language.",
+        "contact": "Precompile wrist/object/finger intent together; one finger may press while the others retain the object. S0 receives joint/link references, not language. The optional external surface contract permits only retained-tool contact; it does not authorize fingers to touch that external surface.",
         "post": "Measure supporting grasp, intended finger contact and physical target effect separately. Reference tracking alone does not prove a press.",
         "validation": "Software route exists for labelled development; no full-mode press physical qualification is claimed. F stays unknown."
       }
@@ -572,15 +579,15 @@
   "source_files": [
     {
       "path": "s2/dexharness/cap/skills/library.json",
-      "sha256": "3027a4fc3721f7a2804e74d2d181d5e113e6574c3e5a0366a622d474a45627a8"
+      "sha256": "6dce93fca87391c58b32e6ea792b2f36ea9a9a935d6e434a83e204ecbff6977d"
     },
     {
       "path": "s2/dexharness/cap/controller_policy.py",
-      "sha256": "42ef62e0b1ce1e4a61c92617953a127c990cec115be9ed3fe58b2ed3c4fe8fd2"
+      "sha256": "4081b81728fd0924efe5bf46ac34d80da9692905111d11b404270dd49655453e"
     },
     {
       "path": "s2/dexharness/cap/api.py",
-      "sha256": "b48dd670a999d0f47ea6e73267043c9d6ed0522cecfef79e5ae1b7699a9f75ee"
+      "sha256": "bb183120795fb835aba7565291561e4af7921028b4c32ed7021e8759c34b2a75"
     },
     {
       "path": "s2/dexharness/cap/contracts.py",
@@ -632,7 +639,7 @@
     },
     {
       "path": "s2/dexharness/cap/s0_interval.py",
-      "sha256": "cf6f2aa4c56c1b0d34baa3f1e46a75a753f15e494890f895116fc0f114b509e0"
+      "sha256": "0cf2c035fc2b9486f76fba3c96c2174171a66b0fd7199f8cbcf6953223e9ef90"
     },
     {
       "path": "s2/dexharness/cap/learning.py",
@@ -640,19 +647,19 @@
     },
     {
       "path": "handson_bridge/s0_interval.py",
-      "sha256": "6c2e9a400afa26ba2ea9cef4130901b92f712ff01cad54049b318754bfa88db0"
+      "sha256": "793765273335b70e58d9e3bcce9a3941a773b66bff1239cd9e1c39054eb20bc6"
     },
     {
       "path": "handson_bridge/s0_geometry.py",
-      "sha256": "92cbe7137739cd4b64bca1817ce88be5f296e93c02678f7ee298514feb808cb2"
+      "sha256": "251b2bfe3650d01c3607b7c54002f0eb3a33af3073e861daff9f75da36ff030e"
     },
     {
       "path": "handson_bridge/skill_server.py",
-      "sha256": "737d78f6db028e465f97e13c72842d632944c4f48162163961d6866bc64d0a1c"
+      "sha256": "fbf3484e5ca0e530291a73c2b598b2685773904936ed42bd880d670aa552d59d"
     },
     {
       "path": "handson_bridge/skill_wire.py",
-      "sha256": "9e20ffaddace2834f37ca3c189e5bcb724bd5d9bee079a6cdfce6b10452ffa06"
+      "sha256": "2a3ec2391c6e4d2cc283b3aa033b57a671a3eed62f9356717050c722914fef7d"
     },
     {
       "path": "handson_bridge/s0_physics.py",
@@ -661,6 +668,22 @@
     {
       "path": "s2/dexharness/cap/adapters/wire_codec.py",
       "sha256": "24b65be5becfdc744be3dc1ada47b182aebc42563903faaa0dfa86804501bb14"
+    },
+    {
+      "path": "handson_bridge/simulator_perception.py",
+      "sha256": "12efaec2b6535491534ba6c1f55e0c9cf9e7c7f0870ddd66894b168f876d3f70"
+    },
+    {
+      "path": "s2/dexharness/cap/providers/simulator.py",
+      "sha256": "3dbead767b2eff037779c666686ecdae24c87b1238f4fc617f2b30f039dae8e2"
+    },
+    {
+      "path": "s2/dexharness/cap/providers/collision.py",
+      "sha256": "3e03f7d9a6edf7e3eb27b81e7248c8b856b30b22e9256b116c53c2624516d34b"
+    },
+    {
+      "path": "s2/dexharness/cap/providers/planner.py",
+      "sha256": "31b59e5ef82a634152b1b1dc412d43d6e738dc7f6ded2154a7e297323b1e7ada"
     }
   ],
   "proposed_finger_request": {
@@ -762,5 +785,22 @@
     "experience": "<pinned S0 skill-specific digest and applicable evidence IDs>",
     "return": "<selected dense wrist/object/finger reference, scores with scope/unknowns, provenance, pre/postconditions>",
     "timing": "Generate, densify, score and select before any task execution; no candidate rollout."
+  },
+  "snapshot_updated_utc": "2026-12-16T06:08:00.362935+00:00",
+  "selected_part_contact": {
+    "status": "implemented_physical_validation_pending",
+    "prepare_keywords": [
+      "surface",
+      "surface_part_ids",
+      "guard_threshold"
+    ],
+    "execute_changed": false,
+    "F": null,
+    "test_batch": 516,
+    "measurement_fields": [
+      "surface_part_ids",
+      "surface_path"
+    ],
+    "note": "Fixed shape identity/part IDs/region, guarded phases; part motion and tool tracking are distinct effects."
   }
 }

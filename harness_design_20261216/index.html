@@ -6,13 +6,13 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 抓取预览已实现并通过 998 项相关测试；t05 真实只读检查提前发现接近碰撞。t03/t04 暂缓，t06/t07 的 S0 指定部件接触接口正在补齐。本轮实际动作 0/50；连续 handoff、单指效果和 held-entry F 尚待物理验证。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 独立 agent 正在并行规划与补齐精确几何接口。t27 抓取修正版通过只读路径检查，完整程序正在冻结；t49 原生球体绑定正在实现。指定部件接触接口通过 516 项离线检查，实际接触待验证。本轮实际动作 0/50；连续 handoff、单指效果和 held-entry F 尚待物理验证。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
 <p><strong>今晚目标：把 daily50 的实际完成率和复用率做上去。</strong> 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 <strong>暂计通过 · 待主人审核</strong>，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。</p>
-<p><strong>当前状态：goal 持续执行中；本轮实际动作 0 / 50，确认通过 0，暂计通过 0。</strong> t03/t04 的冻结计划在动作前因关节可达性停止；t05 的新只读抓取预览提前发现接近路径碰撞。t06/t07 暴露了 S0 工具接触与部件身份接口缺口。没有新 S0 rollout，因此没有把这些拒绝记录成 S0 物理失败。</p>
+<p><strong>当前状态：goal 持续执行中；本轮实际动作 0 / 50，确认通过 0，暂计通过 0。</strong> 已按任务规划、精确资产绑定、共享接口工程并行分工；原生仿真始终串行。纸镇 t27 的一次有针对性抓取修正版通过只读路径检查，正在冻结完整执行程序。没有新 S0 rollout，因此没有把规划拒绝记成 S0 物理失败。</p>
 <table>
 <thead>
 <tr>
@@ -24,34 +24,36 @@
 <tbody>
 <tr>
 <td>t03 / t04</td>
-<td>t03 入口可达、普通 staging 不可达；t04 三个预先声明的入口变体均被 IK 拒绝。所有记录保留，0 motion ticks。</td>
-<td>本轮针对性变体已用完，继续其他项；共用改进后再回访。</td>
+<td>冻结程序在动作前被 IK 拒绝；预先声明的有限修复已保留。</td>
+<td>本轮暂缓，优先推进可形成完整调用链的任务。</td>
 </tr>
 <tr>
-<td>t05</td>
-<td>新 <code>plan_grasp_scripted</code> 用真实规划器检查整段抓取；接近时手指距目标约 3.1 mm，低于 5 mm 要求。0 motion ticks。</td>
-<td>保留拒绝证据，交回独立 planner 判断剩余的一个有针对性变体。</td>
+<td>t05 / t07</td>
+<td>t05 接近碰撞、后续端点不可达；t07 请求的抓取 IK 不可达，盖板接触组合仍有缺口。均 0 motion ticks。</td>
+<td>保留原始证据，等待可复用能力改进。</td>
 </tr>
 <tr>
-<td>t06 / t07</td>
-<td>S0 缺少工具对指定部件的接触契约；t07 公开几何也缺少部件视觉/碰撞身份。</td>
-<td>补共享接口；冻结部件身份与接触区域，保留真实抓持检查，不放宽为整件夹具都可接触。</td>
+<td>t27 纸镇</td>
+<td>第一份抓取预览法兰净距 4.53 mm，未达 5 mm；唯一修正将掌心间距加 5 mm 后通过，421 行计划、法兰最小净距 7.25 mm。</td>
+<td>冻结抓取 → 边移边转正 → 压住海报 → 放开的完整程序，随后真实执行。预览不证明抓住。</td>
 </tr>
 <tr>
-<td>共用抓取预览</td>
-<td>与普通抓取共用几何构造，返回条件性的掌心终点；998 项相关测试通过。</td>
-<td>供后续 S2 在冻结前做可达性检查；预览不证明物理抓取。</td>
+<td>t49 称橙子</td>
+<td>完整任务草案已有；精确视觉网格 + 原生球体碰撞不能被旧 mesh-only S0 绑定表达。已取消无助于解决此缺口的抓取预览。</td>
+<td>工程 agent 补精确球体契约；不改碰撞形状、不拿代理网格替代。</td>
 </tr>
 <tr>
-<td>3D 与学习回流</td>
-<td>t03–t07 已有原生只读 GT 分割、pose、mesh；未到达 S0 的结果保持 unknown。</td>
-<td>只从真正执行过的阶段生成物理标签。</td>
+<td>共用 S0 / 感知</td>
+<td>指定部件接触接口和 pose 时间序列已实现，516 项离线检查通过；当前 t07/t27/t49 GT 已含 body 分组与碰撞资格。</td>
+<td>原生连续交接与物理效果待验证；F 保持 unknown。</td>
 </tr>
 </tbody>
 </table>
 <details><summary>已完成的软件与当前限制</summary>
 
 GT 感知、功能点动作、连续 handoff、wrist/object 配对参考和结果 intake 已接线。覆盖右手几何已匹配当前 S0，普通 `tool_contact_path` 已有工具接触许可与整段过载停止。工具签名现在明确 Pose 的 frame、IK 多解矩阵和 sandbox 全局调用方式；本地变量不会再误触旧工具禁用检查。
+
+新增碰撞拒绝位置/接触区域诊断通过 529 项相关检查，不改变原判断；公开部件元数据通过 15 项感知/接口检查。公开说明筛选优先推进纸镇、称橙子等允许空中 S0 转动的完整任务，排序不代表已验证可行。
 
 这些是软件与只读规划证据。连续 ordinary → S0 → ordinary、实际工具接触、单指效果和 held-entry F 仍未完成物理验证。旧测试中还有一处左右手镜像假设与覆盖右手标定不符，单独保留为已知测试问题。历史主人接受的任务记录不冒充本轮新结果。
 
@@ -352,16 +354,16 @@ GT 感知、功能点动作、连续 handoff、wrist/object 配对参考和结�
 
 
 <pre><code class="language-python">def get_observation(self, camera_names: Sequence[str] | None=None) -&gt; DexObservation:
-# s2/dexharness/cap/api.py:2791
+# s2/dexharness/cap/api.py:2792
 
 def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:3864
+# s2/dexharness/cap/api.py:3865
 
 def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:7517
+# s2/dexharness/cap/api.py:7518
 
 def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:8635
+# s2/dexharness/cap/api.py:8767
 
 def experience(self, thing, effect, grasp=None, *, skill_id=None):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:781
@@ -370,22 +372,25 @@ def apply_experience(self, plan, result, recipe_id):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:860
 
 def strike(self, observation: DexObservation, target: ObjectEstimate | Pose, *, strikes: int=3, arm: str='right', speed_m_s: float | None=None, tool_point_palm: Sequence[float] | None=None, direction: Sequence[float] | None=None) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:9335
+# s2/dexharness/cap/api.py:9467
 
-def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8) -&gt; DexPlanResult:
-# s2/dexharness/cap/api.py:9604
+def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8, surface: ObjectEstimate | None=None, surface_part_ids: Sequence[int]=(), guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -&gt; DexPlanResult:
+# s2/dexharness/cap/api.py:9736
 
 def execute_inhand_interval(self, observation: DexObservation, *, interval_id: str) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:9682
+# s2/dexharness/cap/api.py:9836
 
 def paired_keypoints(instruction: str, times_s: Sequence[float], palm_poses: Sequence[Sequence[float]], thing_poses: Sequence[Sequence[float]], finger_reference: Sequence[Sequence[float]], *, object_frame: str='world', mode: str='object') -&gt; PairedReference:
-# s2/dexharness/cap/s0_interval.py:71
+# s2/dexharness/cap/s0_interval.py:72
 
 def query_skill(self, skill_id, *, runtime_sha256, mesh_sha256, conditions):
 # s2/outputs/harness_round/s0skill/tracknet/search/experience.py:277
 
 def tool_contact_path(self, observation: DexObservation, path: Sequence[Pose], surface: ObjectEstimate, *, arm: str='right', speed_m_s: float=0.03, guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -&gt; SkillResult:
-# s2/dexharness/cap/api.py:8400
+# s2/dexharness/cap/api.py:8532
+
+def plan_grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -&gt; DexPlanResult:
+# s2/dexharness/cap/api.py:7614
 </code></pre>
 
 
@@ -544,6 +549,9 @@ def tool_contact_path(self, observation: DexObservation, path: Sequence[Pose], s
 </details>
 
 <p>The handoff must keep the same scene and object; transfer current actuator targets; initialize S0's observation/action history through a validated method; preserve its future-reference context; and check the terminal grasp before ordinary holding resumes. After S0 starts, maintain that history coherently. An arbitrary ordinary-control history cannot be assumed to be valid S0 history. S0 receives up to 40 future rows (~0.8 s); a 30-row local predictor window alone must not discard that context.</p>
+<h3>S0 与指定外部部件接触：当前接口</h3>
+<p><code>prepare_inhand_interval(..., surface=ObjectEstimate, surface_part_ids=[...], guard_threshold=0.30)</code> 在动作前冻结指定部件、形状、入口 pose 和有界区域；不传 surface 的调用保持原行为。只有持有工具可接触这些部件，同一夹具的其他部件仍受保护。准备时检查精确快照，实际入口用冻结容差；部件只可在固定区域内运动，不重新绑定参考。</p>
+<p>Guard 覆盖 history、进入过渡、参考和退出过渡。停止会保存实际完成行数并保持当前命令。记录中的 <code>surface_path</code> 带 tick、phase、reference_row 和逐部件 pose，可用于累计转角/位移；单个终点 quaternion 不能证明转了多圈。接触许可、保住工具、S0 跟踪与任务效果分别记录。当前保守几何检查和 1 mm 路程余量仍需真实执行验证。</p>
 <h2 id="paired">6. Moving while rotating: the construction rule</h2>
 <p>Let <code>T_WP(t)</code> be the measured/commanded palm transform and <code>T_PO(t)</code> the object transform relative to the palm. Construct the object trajectory as:</p>
 <pre><code class="language-text">T_WO(t) = T_WP(t) · T_PO(t)
@@ -968,15 +976,15 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 <tbody>
 <tr>
 <td><code>s2/dexharness/cap/skills/library.json</code></td>
-<td>Skill fields and availability · SHA <code>3027a4fc3721</code></td>
+<td>Skill fields and availability · SHA <code>6dce93fca873</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/controller_policy.py</code></td>
-<td>Routing, unknown F and refusal · SHA <code>42ef62e0b1ce</code></td>
+<td>Routing, unknown F and refusal · SHA <code>4081b81728fd</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/api.py</code></td>
-<td>Ordinary callable signatures · SHA <code>b48dd670a999</code></td>
+<td>Ordinary callable signatures · SHA <code>bb183120795f</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/contracts.py</code></td>
@@ -1028,7 +1036,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/s0_interval.py</code></td>
-<td>Overnight implementation · SHA <code>cf6f2aa4c56c</code></td>
+<td>Overnight implementation · SHA <code>0cf2c035fc2b</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/learning.py</code></td>
@@ -1036,19 +1044,19 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>handson_bridge/s0_interval.py</code></td>
-<td>Overnight implementation · SHA <code>6c2e9a400afa</code></td>
+<td>Overnight implementation · SHA <code>793765273335</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/s0_geometry.py</code></td>
-<td>Overnight implementation · SHA <code>92cbe7137739</code></td>
+<td>Overnight implementation · SHA <code>251b2bfe3650</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/skill_server.py</code></td>
-<td>Overnight implementation · SHA <code>737d78f6db02</code></td>
+<td>Overnight implementation · SHA <code>fbf3484e5ca0</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/skill_wire.py</code></td>
-<td>Overnight implementation · SHA <code>9e20ffaddace</code></td>
+<td>Overnight implementation · SHA <code>2a3ec2391c6e</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/s0_physics.py</code></td>
@@ -1057,6 +1065,22 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 <tr>
 <td><code>s2/dexharness/cap/adapters/wire_codec.py</code></td>
 <td>Overnight implementation · SHA <code>24b65be5becf</code></td>
+</tr>
+<tr>
+<td><code>handson_bridge/simulator_perception.py</code></td>
+<td>Overnight implementation · SHA <code>12efaec2b653</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/providers/simulator.py</code></td>
+<td>Overnight implementation · SHA <code>3dbead767b2e</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/providers/collision.py</code></td>
+<td>Overnight implementation · SHA <code>3e03f7d9a6ed</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/providers/planner.py</code></td>
+<td>Overnight implementation · SHA <code>31b59e5ef82a</code></td>
 </tr>
 </tbody>
 </table></main><footer>Local document checked. Exact interface snapshot refreshed for the overnight development implementation; checks.json records any subsequent source changes. No connected browser was available for a rendered-page inspection. The dated overnight section distinguishes planned work from recorded execution; no new predictor training is scheduled.</footer></body></html>
