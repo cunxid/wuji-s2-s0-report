@@ -1,0 +1,30 @@
+{
+  "schema": "daily50_inspection_mode_checks_v1",
+  "index_sha256": "c9baaf7c89eb0a6b74f93bb0e80e77b9485bdd66c518121da057bfe182d644e1",
+  "immutable_payloads_verified": 81,
+  "views": 82,
+  "kind_counts": {
+    "static_targets": 1,
+    "recorded_samples": 20,
+    "independent_queries": 24,
+    "dense_saved_samples": 13,
+    "explicit_keypoints": 12,
+    "saved_reference_samples": 1,
+    "object_only": 10
+  },
+  "source_rows_and_times_verified": 8193,
+  "checks": [
+    "all 81 gzip pose payload SHA-256 values remain unchanged",
+    "index and inspection classifications agree",
+    "source row/time metadata matches each payload",
+    "all pose sequence lengths align",
+    "Node syntax check passed",
+    "mock DOM/WebGL control-flow smoke passed for sparse keypoints, dense samples, independent queries, object-only, wrist-only accepted plan, and unbound static targets",
+    "revision parameter propagates to viewer script and JSON fetches"
+  ],
+  "limitations": [
+    "No connected browser was available; mock WebGL checks do not establish visual rendering quality.",
+    "Legacy external t01 accepted-plan viewer remains unchanged and does not support keypoint mode.",
+    "t10 saved reference density/keypoint contract is unconfirmed; its samples are not labelled original keypoints or proven dense."
+  ]
+}

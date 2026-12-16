@@ -1,0 +1,118 @@
+{
+  "schema": "daily50_dense_reference_recovery_v1",
+  "tasks": {
+    "t06": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t06_first_development/paired_reference_dense.npz",
+      "archive_sha256": "0019ea68f2a47fa9c876fcb5bab362c677d5ce39bc8a7575fc25755b91c077c4",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t06_first_development/plan.md",
+      "binding_sha256": "67d2afa74b5caea8b47f718aa1671b22aa4f47d9ebb03279fa6ef4012740d3f3",
+      "binding_note": "plan.md explicitly binds paired_reference_dense.npz as non-executable reference intent: 1961 samples, 39.2 s at 50 Hz. This is documented plan timing, not recorded physical duration."
+    },
+    "t05": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t05_first_development/paired_reference.npz",
+      "archive_sha256": "d0e492af44cd27e2f1bb08da2467cc1cc0878b90e579b2faa142d9cd6863f38d",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t05_first_development/plan.md",
+      "binding_sha256": "2aacce15d520693cf4943b5b32e444c057922b374991cd4ca1f156f6b2bdf0f5",
+      "binding_note": "plan.md explicitly identifies dense arrays: 361 samples at 50 Hz. This is the earlier base attempt, distinct from the repair1 sparse intent.",
+      "earlier": true,
+      "attempt_id": "t05_first_development"
+    },
+    "t12": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t12_first_development/repair1/dense_reference.npz",
+      "archive_sha256": "2498156f899eac39d46a5bef9f85e49a586acc5af420ee40d245d5a3dc487d4e",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t12_first_development/repair1/freeze_manifest.json",
+      "binding_sha256": "95bc6e35de861ff774496dd653b416f802baa19760d0fb0551f82917ba6d742d",
+      "binding_note": "freeze_manifest.json /artifact_hashes/dense_reference.npz binds the exact archive SHA. Saved times_s contains 2301 samples from 0 to 46 s at 0.02 s intervals.",
+      "earlier": false,
+      "attempt_id": "t12_first_development/repair1"
+    },
+    "t15": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t15_first_development/repair1/paired_reference_dense.npz",
+      "archive_sha256": "488015684889576755306178b85eaf6a4f6ade164bb735b49594a0c376ddd1ce",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t15_first_development/repair1/manifest.json",
+      "binding_sha256": "0e28ee022459985934c4b3bd0429746cdb52650827d3c723f80d5f6f9f86d32f",
+      "binding_note": "manifest.json /frozen_artifacts_sha256/paired_reference_dense.npz binds the exact archive SHA and control_hz=50. Saved time_s contains 2226 samples from 0 to 44.5 s.",
+      "earlier": false,
+      "attempt_id": "t15_first_development/repair1"
+    },
+    "t42": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_development/paired_reference_v2.npz",
+      "archive_sha256": "660633f17a826b1ea01f383dfb6c08413079cdb2248b93f190bb28787f8e2b41",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_development/plan_v2.json",
+      "binding_sha256": "f1d034d3448f2ee65b20d9be2b89e1612c37e04669d7009a80e55b5f392db5c8",
+      "binding_note": "plan_v2.json /selected_reference names this exact retained archive. It contains 376 paired rows but no saved timestamps; density/cadence is not established here.",
+      "earlier": true,
+      "attempt_id": "t42_first_development",
+      "density_unknown": true,
+      "view_id": "savedarchive1"
+    },
+    "t10": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_first_development/repair_v2/selected_reference.npz",
+      "archive_sha256": "d6db8d83c79d41abbf2328e4dc1ffe3c752412a1bc59d9b8b49d7271833cf376",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_first_development/repair_v2/seal.json",
+      "binding_sha256": "7c645a7c479c6da44f4dc7f063d771a3df3dc278e15d505bd267bf1b6e1a5fbd",
+      "binding_note": "Repair-v2 seal binds the exact selected archive SHA; 851 paired rows are retained. No saved timestamps or proven cadence are supplied here.",
+      "attempt_id": "t10_first_development/repair_v2",
+      "density_unknown": true,
+      "view_id": "savedarchive1"
+    },
+    "t17": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_first_development/paired_reference.npz",
+      "archive_sha256": "8932f830a20ea2ddda34ab3fb95be10c1fde6740cd19b3ca5e518e5950a86607",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_first_development/manifest_release_clearance_v2.json",
+      "binding_sha256": "1461890c6a1f1a374ac45439d90013fa717bf431103ea09738a0bd692607f111",
+      "binding_note": "manifest_release_clearance_v2.json /reference_identity/reference_npz_sha256 binds this exact archive. 271 paired rows; cadence is not independently established here.",
+      "attempt_id": "t17_first_development",
+      "density_unknown": true,
+      "view_id": "savedarchive1"
+    },
+    "t18": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t18_first_development/repair_1/reference_arrays.npz",
+      "archive_sha256": "b07eb914428196f636494d869d4549788c69c5e942ae4abaf09cf84acb12e53d",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t18_first_development/repair_1/frozen_manifest.json",
+      "binding_sha256": "2e70f071a28f33719ca8988b7a94ab8a467ea590efb45e1de0ffe860211a1556",
+      "binding_note": "repair_1/frozen_manifest.json /files/reference_arrays.npz binds this exact repair archive. 1101 paired rows; no saved timestamps or proven cadence supplied here.",
+      "attempt_id": "t18_first_development/repair_1",
+      "density_unknown": true,
+      "view_id": "savedarchive1"
+    },
+    "t22": {
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_development/repair_01/paired_reference.npz",
+      "archive_sha256": "401f30b884b2c15f0de0064eb06f1c0db8aa9b28b21308f476d5f29b2d126094",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_development/repair_01/frozen_manifest.json",
+      "binding_sha256": "edc7d8aa7cf0ea9f22e5b042671e63140773ecd0f0c58d90733a7127f9c96021",
+      "binding_note": "repair_01/frozen_manifest.json /artifacts_sha256/paired_reference.npz binds this exact repair archive; /runtime_pins/control_rate_hz is 50. 191 paired rows are retained.",
+      "attempt_id": "t22_first_development/repair_01",
+      "density_unknown": false,
+      "view_id": "saveddense1"
+    },
+    "t25_down": {
+      "task": "t25",
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/paired_references.npz",
+      "archive_sha256": "2e5904471831c2f6ca8b5c251f7b6e20579255482c6751969ed76a4ceddd8da6",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/freeze_manifest.json",
+      "binding_sha256": "cc3450d4d38105db2f3b45838607e5632b74837a2ce3ae5d027435073c859b68",
+      "binding_note": "freeze_manifest.json /files/paired_references.npz binds this archive. Only its saved down/ group is shown (761 paired rows). Cadence is not independently established here.",
+      "attempt_id": "t25_first_development",
+      "density_unknown": true,
+      "view_id": "savedarchive1",
+      "array_prefix": "down/",
+      "phase": "down",
+      "earlier": true
+    },
+    "t25_up": {
+      "task": "t25",
+      "archive": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/paired_references.npz",
+      "archive_sha256": "2e5904471831c2f6ca8b5c251f7b6e20579255482c6751969ed76a4ceddd8da6",
+      "binding_source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/freeze_manifest.json",
+      "binding_sha256": "cc3450d4d38105db2f3b45838607e5632b74837a2ce3ae5d027435073c859b68",
+      "binding_note": "freeze_manifest.json /files/paired_references.npz binds this archive. Only its saved up/ group is shown (761 paired rows). Cadence is not independently established here.",
+      "attempt_id": "t25_first_development",
+      "density_unknown": true,
+      "view_id": "savedarchive2",
+      "array_prefix": "up/",
+      "phase": "up",
+      "earlier": true
+    }
+  }
+}

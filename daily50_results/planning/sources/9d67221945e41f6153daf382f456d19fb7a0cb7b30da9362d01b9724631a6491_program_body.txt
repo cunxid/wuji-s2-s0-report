@@ -1,0 +1,135 @@
+def pose(row):
+    return Pose(position=row[:3], quaternion_wxyz=row[3:], frame='world')
+
+def object_geometry(observation, object_id):
+    matches = [x for x in observation.scene_geometry['objects'] if x['id'] == object_id]
+    assert len(matches) == 1, 'Required physical object geometry unavailable'
+    return matches[0]
+
+def localized(observation, object_id):
+    result = localize_object(observation, '#' + str(object_id))
+    assert result.ok and result.estimate is not None, 'Required object localization unavailable'
+    return result.estimate
+
+def qmul(a, b):
+    return [a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3], a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2], a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1], a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]
+
+def qinv(q):
+    return [q[0], -q[1], -q[2], -q[3]]
+
+def qrotate(q, v):
+    return qmul(qmul(q, [0, v[0], v[1], v[2]]), qinv(q))[1:]
+
+def distance(a, b):
+    return math.sqrt(sum((a[i] - b[i])**2 for i in range(3)))
+
+def angle_deg(a, b):
+    return math.degrees(2*math.acos(min(1.0, abs(sum(a[i]*b[i] for i in range(4))))))
+
+def relative_pose(observation):
+    palm = observation.robot_state.palm_poses['right']
+    obj = object_geometry(observation, 80)['pose']
+    q = qinv(palm.quaternion_wxyz)
+    return qrotate(q, [obj[i] - palm.position[i] for i in range(3)]) + qmul(q, obj[3:])
+
+def motion_completed(result, label):
+    assert result.ok, label + ': skill refused or failed'
+    assert result.execution is not None and result.execution.ok, label + ': execution unavailable or failed'
+    assert result.verification is None or result.verification.passed is not False, label + ': negative verification'
+
+def retained(observation):
+    grasp = estimate_in_hand(observation)
+    assert grasp.ok and grasp.diagnostics.get('held') == 'yes', 'Actual held-object evidence is missing'
+    assert grasp.diagnostics.get('grip_loaded') == True, 'Observed grip load is missing'
+    hammer = localized(observation, 80)
+    assert hammer.center[2] - hammer.size[2]/2 > 0.915, 'Whole hammer has not separated from support'
+    return relative_pose(observation)
+
+def collision_active(obj):
+    return any(part.get('collision_enabled', False) for part in obj['parts'])
+
+def observed_fracture(observation):
+    target = object_geometry(observation, 83)
+    fragments = []
+    for item in observation.scene_geometry['objects']:
+        if item['id'] not in INITIAL_ACTIVE:
+            for part in item['parts']:
+                p = part['pose']
+                if part.get('collision_enabled', False) and p[2] > 0.900 and math.sqrt((p[0]-NUT_INITIAL[0])**2 + (p[1]-NUT_INITIAL[1])**2) < 0.100:
+                    fragments.append(item['id'])
+                    break
+    confirmed = not collision_active(target) and len(fragments) >= 2
+    print({'phase':'task_effect', 'original_solid_active':collision_active(target), 'new_physical_fragment_ids':fragments, 'observed_fracture':confirmed})
+    return confirmed
+
+observation = get_observation()
+assert observation.tick == 0, 'All reference preparation must precede task motion'
+INITIAL_ACTIVE = [x['id'] for x in observation.scene_geometry['objects'] if collision_active(x)]
+hammer = localized(observation, 80)
+walnut = localized(observation, 83)
+empty = estimate_in_hand(observation)
+assert empty.diagnostics.get('held') == 'no', 'Expected empty hand is not observed'
+target = Pose(position=SELECTED_GRASP['target_pose']['position'], quaternion_wxyz=SELECTED_GRASP['target_pose']['quaternion_wxyz'], frame='world')
+selected_plan = plan_grasp_scripted(observation, target, held_object=hammer, **SELECTED_GRASP['args'])
+assert selected_plan.ok and selected_plan.trajectory is not None, 'Frozen ordinary grasp failed its current geometry check'
+reference = paired_keypoints(**KEYPOINTS)
+prepared = prepare_inhand_interval(observation, reference, hammer, expected_arm_joints=EXPECTED_JOINTS, interval_id='t02_quarter_roll_frozen', recipe_path=IDENTITY['recipe_path'], clip_id=IDENTITY['clip_id'], mesh_sha256=IDENTITY['mesh_sha256'], object_class=IDENTITY['object_class'], position_tolerance_m=0.025, rotation_tolerance_deg=15.0, joint_tolerance_rad=0.15, speed_limit_m_s=0.10, spin_limit_rad_s=1.0, transition_ticks=10, history_ticks=8)
+assert prepared.ok, 'Frozen S0 interval preparation failed before task motion'
+assert get_observation().tick == 0, 'Preparation unexpectedly moved the task'
+
+pickup = grasp_scripted(observation, target, held_object=hammer, **SELECTED_GRASP['args'])
+motion_completed(pickup, 'ordinary pickup')
+entry = get_observation()
+entry_relative = retained(entry)
+actual_root = object_geometry(entry, 80)['pose']
+assert distance(actual_root[:3], EXPECTED_ENTRY_OBJECT[:3]) <= 0.025, 'Observed lifted hammer missed frozen entry position'
+assert angle_deg(actual_root[3:], EXPECTED_ENTRY_OBJECT[3:]) <= 15, 'Observed lifted hammer missed frozen entry orientation'
+settle = hold(entry, duration_s=0.4)
+motion_completed(settle, 'entry stability hold')
+entry = get_observation()
+stable_relative = retained(entry)
+assert distance(entry_relative[:3], stable_relative[:3]) <= 0.012, 'Hammer slipped before S0'
+assert angle_deg(entry_relative[3:], stable_relative[3:]) <= 12, 'Hammer rotated unexpectedly before S0'
+
+turn = execute_inhand_interval(entry, interval_id='t02_quarter_roll_frozen')
+motion_completed(turn, 'S0 quarter roll')
+measured = turn.diagnostics.get('s0_interval', {}).get('measured', {})
+print({'phase':'s0', 'measured':measured, 'F':None, 'F_status':'held_entry_unknown'})
+assert measured.get('retained') == True and measured.get('turn_success') == True, 'Measured S0 retention or relative quarter turn is unconfirmed'
+observation = get_observation()
+retained(observation)
+
+nut_pose = object_geometry(observation, 83)['pose']
+assert distance(nut_pose[:3], NUT_INITIAL) <= 0.012, 'Walnut moved outside the frozen contact region'
+obj_pose = object_geometry(observation, 80)['pose']
+face_offset = qrotate(obj_pose[3:], FACE_LOCAL)
+face_world = [obj_pose[i] + face_offset[i] for i in range(3)]
+face_normal = qrotate(obj_pose[3:], [0, 1, 0])
+assert -face_normal[2] >= math.cos(math.radians(20)), 'Hammer flat face is not directed downward'
+correction = [HOVER[i] - face_world[i] for i in range(3)]
+assert distance(correction, [0, 0, 0]) <= 0.040, 'Observed tool exceeds the frozen hover-correction bound'
+palm = observation.robot_state.palm_poses['right']
+hover_palm = [palm.position[i] + correction[i] for i in range(3)] + list(palm.quaternion_wxyz)
+alignment = move_to_pose(observation, pose(hover_palm), tolerance_m=0.01)
+motion_completed(alignment, 'ordinary face alignment')
+observation = get_observation()
+retained(observation)
+assert distance(observation.robot_state.palm_poses['right'].position, hover_palm[:3]) <= 0.012, 'Observed palm missed the contact hover pose'
+assert angle_deg(observation.robot_state.palm_poses['right'].quaternion_wxyz, hover_palm[3:]) <= 8, 'Observed palm missed the contact orientation'
+surface = localized(observation, 83)
+strike_low = hover_palm[:]
+strike_low[2] -= 0.068
+cracked = False
+for stroke_index in range(2):
+    stroke = tool_contact_path(observation, [pose(strike_low), pose(hover_palm)], surface, speed_m_s=0.08)
+    observation = get_observation()
+    cracked = observed_fracture(observation)
+    if cracked:
+        print({'phase':'post_contact_retention', 'diagnostics':estimate_in_hand(observation).diagnostics})
+        break
+    motion_completed(stroke, 'ordinary contact stroke')
+    assert not stroke.execution.stopped_on_guard, 'Contact guard stopped the bounded work path'
+    retained(observation)
+    assert distance(object_geometry(observation, 83)['pose'][:3], NUT_INITIAL) <= 0.012, 'Walnut moved outside frozen strike region'
+assert cracked, 'Bounded contact work ended without observed walnut fracture'
+print({'phase':'complete', 'ordinary_task_effect':'observed_fracture', 'S0_turn':'measured_separately'})
