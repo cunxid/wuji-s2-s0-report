@@ -1,0 +1,107 @@
+{
+  "schema": "hybrid_development_planner_closeout.v1",
+  "task_id": "t24_salt_shaker",
+  "label": "t24_first_development",
+  "status": "closed_preflight_refusal_no_physical_execution",
+  "task_clock_start_utc": "2026-12-16T06:48:12+00:00",
+  "absolute_deadline_utc": "2026-12-16T07:18:12.422838+00:00",
+  "closed_utc": "2026-12-16T06:59:19+00:00",
+  "stop_basis": "Third and final declared geometry-derived grasp candidate refused pregrasp scene clearance; no fourth candidate or tolerance relaxation.",
+  "first_result": {
+    "request_index": 1,
+    "request_file": "grasp_request_1.json",
+    "result_file": "s2/outputs/harness_round/geometry_integration_20261216/t24_grasp_preview1/preview_result.json",
+    "result_sha256": "9ee4897071eeb397c7416a2afc964ff6d5e92ba402f7fd9a235b21c98086593d",
+    "ok": false,
+    "error_code": "reach_limit",
+    "error_message": "target does not fit between the flange clearance and cupped fingertip reach",
+    "motion_ticks": 0
+  },
+  "best_static_progress": {
+    "request_index": 3,
+    "request_file": "grasp_request_3.json",
+    "result_file": "s2/outputs/harness_round/geometry_integration_20261216/t24_grasp_preview3/preview_result.json",
+    "result_sha256": "40dda1476388c5abd5f4e2d2583df9d051cb2e65015ff667517adc6905ebdb30",
+    "ok": false,
+    "error_code": "planning_failed",
+    "error_message": "at the goal of segment 0 (free) the finger (right_finger1_link4) is 13.9 mm from the scene seen in the depth images with the hand posture commanded:cup; 20.0 mm of clearance are required; the scene there (world_box_398) is object #80 of the marked picture",
+    "motion_ticks": 0
+  },
+  "best_static_progress_basis": "Candidate 3 reached 13 arm IK configurations, but all failed the unchanged 20 mm pregrasp scene-clearance gate. This is planning progress only, not physical improvement or task success.",
+  "all_readonly_results": [
+    {
+      "request_index": 1,
+      "request_file": "grasp_request_1.json",
+      "result_file": "s2/outputs/harness_round/geometry_integration_20261216/t24_grasp_preview1/preview_result.json",
+      "result_sha256": "9ee4897071eeb397c7416a2afc964ff6d5e92ba402f7fd9a235b21c98086593d",
+      "ok": false,
+      "error_code": "reach_limit",
+      "error_message": "target does not fit between the flange clearance and cupped fingertip reach",
+      "motion_ticks": 0
+    },
+    {
+      "request_index": 2,
+      "request_file": "grasp_request_2.json",
+      "result_file": "s2/outputs/harness_round/geometry_integration_20261216/t24_grasp_preview2/preview_result.json",
+      "result_sha256": "cd13cce74eff60ca4bda48bc9cfbaa786da21b33f9a90b595dd13b9fcf83c40b",
+      "ok": false,
+      "error_code": "ik_unreachable",
+      "error_message": "no inverse-kinematics solution: the best seed stays 26.5 mm and 31.2 degrees from the pose; joints 3, 6, 7 at the limit",
+      "motion_ticks": 0
+    },
+    {
+      "request_index": 3,
+      "request_file": "grasp_request_3.json",
+      "result_file": "s2/outputs/harness_round/geometry_integration_20261216/t24_grasp_preview3/preview_result.json",
+      "result_sha256": "40dda1476388c5abd5f4e2d2583df9d051cb2e65015ff667517adc6905ebdb30",
+      "ok": false,
+      "error_code": "planning_failed",
+      "error_message": "at the goal of segment 0 (free) the finger (right_finger1_link4) is 13.9 mm from the scene seen in the depth images with the hand posture commanded:cup; 20.0 mm of clearance are required; the scene there (world_box_398) is object #80 of the marked picture",
+      "motion_ticks": 0
+    }
+  ],
+  "final_refusal_detail": {
+    "stage": "grasp/pregrasp",
+    "nearest_link": "right_finger1_link4",
+    "scene_object_id": 80,
+    "measured_clearance_m": 0.013924803047600586,
+    "required_clearance_m": 0.02,
+    "goal_ik_configurations": 13,
+    "accepted_goal_configurations": 0
+  },
+  "task_motion_ticks": 0,
+  "task_tick_budget": 3750,
+  "source_stable": true,
+  "physical_grasp_attempted": false,
+  "S0_prepared": false,
+  "S0_executed": false,
+  "native_S0_rollout": false,
+  "rehearsal": false,
+  "F": {
+    "ordinary": "not_applicable",
+    "S0_held_entry": "unknown_unreached"
+  },
+  "task_outcomes": {
+    "salt_lands_on_steak": "not_attempted_not_observed",
+    "tip_and_roll_in_fingers": "not_attempted_not_observed",
+    "put_down_upright": "not_performed; shaker initially upright and unchanged"
+  },
+  "best_intended_plan_file": "chain_draft.json",
+  "reference_manifest_file": "reference_manifest.json",
+  "physical_effect_gates_file": "physical_effect_gates.json",
+  "lesson_file": "reusable_lessons_candidate.json",
+  "program_file": "program.py",
+  "program_role": "deliberate no-motion refusal guard; not an executable task plan",
+  "artifact_manifest_file": "artifact_manifest.json",
+  "artifact_manifest_sha256": "57e96c547d835d73fed401d6332fa927e7a7b332134e8a5bd2ca14827f35d797",
+  "checks": [
+    "All outputs confined to assigned task directory.",
+    "Refusal guard parsed as valid Python without execution.",
+    "No target simulation or native session launched by planner.",
+    "No fourth grasp candidate or selected reference invented."
+  ],
+  "remaining_uncertainty": [
+    "No current-scene capture, retained handoff, in-hand rotation, salt transfer, or release capability was physically measured.",
+    "Exact loader was verified offline by root but never bound for this attempt."
+  ]
+}

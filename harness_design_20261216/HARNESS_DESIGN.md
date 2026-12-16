@@ -8,58 +8,38 @@
 
 ## 2026-12-16 · Overnight plan {#overnight-20261216}
 
-**今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
+**当前状态：本轮实际动作涉及 2 / 50 个任务，确认通过 0，暂计通过 0，S0 片段执行 0。** goal 持续推进；t24 / t26 已保存拒绝并关闭，t17 / t22 的初始公开 GT 采集完成，两个新规划进行中。已关闭任务中 9 项在动作前停止、2 项物理抓取失败；关闭不等于通过。
 
-### 主人追加执行规则：每任务最多 30 分钟 {#task-budget-20261216}
-
-**本节是当前 overnight goal 的执行约定补充，自 2026-12-16 起生效。** 每个任务的总预算是 **30 分钟真实经过时间**，从第一次规划开始累计，涵盖排队、只读预览、修复和实际执行。改标签、换 agent、重启进程都不重置计时。启动任何新工作前核对剩余时间；预计不能在余下预算内完成并保存结果的工作不再启动。
-
-到期仍未成功就保存结果、提炼经验并转下一项。**首试与最佳结果分别保留**：最佳结果只能按已经观测的公开任务效果选择，使用独立标签，不能覆盖首试。保存对应的原始实际视频、文件 SHA-256、未完成差距和停止阶段；只有规划拒绝的任务明确记为无实际执行视频，不生成假录像或成功结果。
-
-交接时分别写简短的普通技能改进记录、S0 控制经验和 F 数据候选。未进入 S0 就没有新的 S0 物理标签或 F 样本。接近完成仍可记 **暂计通过 · 待主人审核**，同时保留差距与实际物理标签。
-
-主人已授权在机器容量内并行开启环境和规划 subagents，**初始上限为两个原生环境槽位**。两个独立原生 host 已分别占用槽位 1 / 2，最新一次实际重叠 2.232385 秒后关闭；这是 CPU 渲染的只读场景启动验证，0 motion ticks、0 S0 执行、0 任务成功，**未验证同时加载两份 S0 policy 的内存需求**。共享入口与旧单环境锁互斥兼容，并受内存、显存和任务预算约束。预算清单与实际槽位状态分别留有证据；规则前的开始时间按最早留存文件时间减 120 秒估算，规划可能更早，不能视为精确历史计时。
-
-**预算快照（2026-12-16T06:52:15.079908+00:00）：** 50 项中 9 项已关闭、2 项进行中、39 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（2026-12-16T07:00:14.988056+00:00）：** 50 项中 11 项已关闭、2 项进行中、37 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
 | 进行中任务 | 累计开始（UTC） | 截止（UTC） | 时间依据 |
 | --- | --- | --- | --- |
-| t24_salt_shaker | 2026-12-16T06:48:12.422838+00:00 | 2026-12-16T07:18:12.422838+00:00 | 启动登记 |
-| t26_can_rack | 2026-12-16T06:51:31.387303+00:00 | 2026-12-16T07:21:31.387303+00:00 | 启动登记 |
+| t17_shape_sorter | 2026-12-16T06:59:41.942455+00:00 | 2026-12-16T07:29:41.942455+00:00 | 启动登记 |
+| t22_seal_stamp | 2026-12-16T06:59:41.942455+00:00 | 2026-12-16T07:29:41.942455+00:00 | 启动登记 |
 
 
-最新并行启动采样时，可用 RAM 最低 42,511 MiB、空闲显存最低 30,599 MiB；这些是启动采样，不是连续峰值。保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，资源不足就排队或降低并发。25 项槽位 / 旧锁兼容检查通过。[最新并行回执](parallel_startup_receipt.json) 与[该次验证的运行身份](parallel_validation_runtime_pins.json)分别保存；[首次重叠 1.648458 秒的回执](parallel_first_startup_receipt.json)及其版本也原样保留。首次包装启动因预算 task ID 不匹配在原生启动前拒绝；[原始拒绝](parallel_pre_native_failure.json)保留，更正后未重置预算。
-
-**当前状态：goal 持续执行中；本轮实际动作涉及 2 / 50 个不同任务，确认通过 0，暂计通过 0，S0 片段执行 0。** t27 纸镇与 t49 橙子各保留一次初始物理失败和一次共享预载修复后的开发失败；合计四次物理尝试，不重复计为四个任务。两项的原生 S0 准备均通过，但普通抓取没有保持物体，执行都停在 S0 之前。
-
-| 当前项 | 最新证据 | 下一步 |
+| 当前项 | 最新证据 | 状态 |
 | --- | --- | --- |
-| [t27 纸镇：初始 / 共享修复对照](t27.html) | 共享预载修复后仍为 421 ticks / 8.42 秒；4 指有负载，手中物体点数仍为 0，保持抓持失败。 | 保留两段原始视频与同一冻结计划；记录共享修复未解决物理问题。 |
-| [t49 称橙子：初始 / 共享修复对照](t49.html) | 共享预载修复后仍为 417 ticks / 8.34 秒；5 指有负载，手中物体点数仍为 0，返回 grasp_slip。 | 负载不能代替持物证据；停止原因现在正确保留，S0 与称量未执行。 |
-| t16 方块入格 | 三个有界候选的只读预览均为 0 motion ticks：首次被 pregrasp 净空拒绝；两次变体分别被 IK 拒绝，残差 26.407 mm / 29.699° 与 25.342 mm / 29.404°。 | 三个候选已关闭，本项暂缓；请求格式错误未算作第四个候选。尚无物理执行，实际原生 S0 准备仍未验证。 |
-| t21 日历方块 | 三次只读预览均拒绝、0 motion ticks：首次净空 17.671 mm / 要求 20 mm；第二次 IK 残差 6.428 mm / 5.654°；第三次法兰净空 11.677 mm / 要求 20 mm。 | 已关闭，未形成合格抓取入口或完整可执行参考；[规划与输入披露](t21_planning_manifest.json)保留，无实际动作视频。 |
-| t24 盐瓶 | 首次 LOOK 被不支持的 hfield 阻塞；共享 provider 修复后[公开 GT 采集已完成](t24_capture_receipt.json)，来源稳定、0 motion ticks。 | 新规划进行中，原截止时间 07:18:12 UTC 保持；尚无物理成功。 |
-| t26 罐子入架 | 与 t24 并行完成[当前公开 GT 采集](t26_capture_receipt.json)，来源稳定、0 motion ticks。 | 新规划进行中，截止时间 07:21:31 UTC；尚无物理成功。 |
-| t03 / t04 / t05 / t06 / t07 | 既有 IK / 净空拒绝或未完成的原生计划验证，均未产生 motion ticks。 | 这些旧任务按预算清单关闭；保留拒绝与经验，继续下一项。 |
-| 共用 S0 / 感知 | 全场景 simulation GT 现在包含被遮挡物体；visible_ids、masks、locate 仍只表示实际可见对象。schema 3 绑定精确嵌入式碰撞网格。 | 软件绑定不是原生执行或物理资格；连续 ordinary → S0 → ordinary、实际接触效果及 held-entry F 仍待验证。 |
+| t17 形状分类 / t22 印章 | [t17 采集](t17_capture_receipt.json)与[t22 采集](t22_capture_receipt.json)在受控并行入口完成，来源稳定，均 0 motion ticks。 | 新规划进行中；两项从 06:59:41.942455 UTC 起计时，截止 07:29:41.942455 UTC。 |
+| t24 盐瓶 / t26 罐子入架 | 各三个只读候选拒绝。[t24 closeout](t24_closeout.json)：最终净空 13.925 mm / 要求 20 mm；[t26 closeout](t26_closeout.json)：最终 IK 残差 10.354 mm / 4.903°。 | 已关闭；0 motion ticks、未进入 S0、无实际动作视频。保存首个拒绝、最佳静态进展与剩余差距后转下一项。 |
+| [t27 纸镇](t27.html) / [t49 橙子](t49.html) | 各保留初始物理尝试和共享预载修复，共四段原始视频；两项都未保持抓持。 | 物理结果并列，无任务效果；较高指力不算更好完成。最早实际执行是并列代表，动作前首试拒绝也保留。 |
+| t03–t07 / t16 / t21 | 旧拒绝与软件阻塞均保留；t16、t21 各三个只读候选已关闭。 | 不因换标签、agent 或共用修复重置预算。t21 的[输入披露与规划记录](t21_planning_manifest.json)保持原样。 |
 
-**t21 输入披露：**规划者在第一次请求冻结后读取了一条固定 recipe 记录，内含历史精确 pose 与参考路径；已披露，未跟随引用文件。本项整体作为开发记录，不宣称完全未接触精确参考来源。该披露与三次公开只读拒绝一并保留，不改变物理计数。
+**证据口径：**原始视频、首次与最佳结果均不覆盖。抓取失败和只读拒绝不产生 S0 / F 物理标签；近完成仍单列“暂计通过 · 待主人审核”。t21 曾在第一份请求冻结后读取包含历史精确 pose / 参考路径的固定 recipe 行，已披露且未跟随引用文件；不宣称本项完全未接触精确参考来源。
 
-**首试与最佳结果：**t27 / t49 的物理尝试都未达到任务效果，结果并列；预算清单保留最早实际执行作为并列代表，较高指力不算任务进步。动作前的首次完整程序拒绝记录仍保留。当前剩余差距是没有保持抓持，S0 和最终任务效果均未到达。
+### 主人追加执行规则：每任务最多 30 分钟 {#task-budget-20261216}
 
-**视频与计数口径：**四段都是未经修改的真实普通控制器录像；初始结果没有被修复结果覆盖。旁边的 S0 关键点是动作前冻结、尚未执行的计划。抓取失败不写成 S0 跟踪失败，也不产生新的 S0 / F 标签。两项都未接近任务完成，因此不暂计通过。
+**本节是当前 overnight goal 的执行约定补充，自 2026-12-16 起生效。** 从第一次规划起累计最多 **30 分钟真实经过时间**，包含排队、预览、修复与执行；换标签、agent 或重启不续时。预计无法在剩余预算内结束并保存结果的工作不启动。到期或已成功就保存、学习并转下一项；规则前的起点采用最早留存文件减 120 秒的明确估计，不冒充精确历史计时。
 
-<details><summary>共享软件进展与当前限制</summary>
+首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-普通控制的共享修复保留已有闭合预载，并要求独立持物证据；580 项相关离线检查通过，另有 21 项直接控制器检查。真实开发测量已表明：t27 与 t49 修复后虽然有手指负载，仍没有保持物体。**这不是成功修复，也未证明预载降低是唯一物理原因。** 最初的诊断与失败记录保留在各任务页。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史验证版本与[当前运行身份](runtime_pins.json)分开保存。
 
-全场景 `simulator_ground_truth` 几何与实际渲染可见性分开：遮挡对象可以有显式 GT pose/geometry，但不会凭此进入 visible_ids、masks 或 locate 的可见对象集合。精确 schema 3 校验绑定 1 个视觉部分和 8 个嵌入式碰撞部分的内容、姿态、尺度及重复数量；t16 原生 S0 prepare 尚未验证。当前运行身份见 [runtime pins](runtime_pins.json)，只读拒绝、软件绑定和录像来源见 [证据与 SHA-256](evidence.json)。
+<details><summary>共享软件更新与物理边界</summary>
 
-共享形状放置修正改用当前完整形状的方向边界，保留 IK、碰撞和独立持物验证；64 项相关离线检查通过。它没有新增对握策略，不能证明形成稳定抓握，原有两项物理失败不变。详见 [形状修正回执](geometry_correction_receipt.json)。
+schema 4 新增原生 cylinder / capsule 的精确几何身份绑定，117 项相关检查通过；[t24](t24_schema4_validation.json)和[t26](t26_schema4_validation.json)只完成离线几何 / helper 校验，没有物理资格。普通控制审计未发现 S0 门控混入，未放宽抓取或净空阈值。连续 ordinary → S0 → ordinary、实际接触效果和 held-entry F 仍未验证。
 
-共享感知修复将不支持的 hfield 对象限制为不能生成 `ObjectEstimate`，显式 ID 查询会拒绝，但原始几何、分割 mask 与碰撞 occupancy 仍保留；它不再中止其他对象的 GT 枚举。t24 修复后及 t26 的只读采集已在同一新版本下并行完成，仍不构成实际抓取或 S0 验证。
-
-sandbox 的 RuntimeError 报告修复与物理控制分开；t49 最新开发尝试已保留原本的停止原因。连续控制交接、实际工具接触、单指效果及 held-entry F 仍未完成物理验证。既有主人接受记录与本轮新结果分开；旧测试的一处左右手镜像假设仍作为已知问题保留。
+GT 保留全场景几何与实际可见性区分；不支持的 hfield 不能生成 ObjectEstimate，但原始几何、masks 和碰撞 occupancy 保留，不阻断其他对象枚举。共享预载修复未解决 t27 / t49 滑落；[完整形状放置修正](geometry_correction_receipt.json)的 64 项离线检查也不证明稳定抓握。原始测量见[证据与 SHA-256](evidence.json)，任务计数见[progress 快照](progress.json)。
 
 </details>
 
@@ -761,7 +741,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | Source | What was checked |
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0561a4c6f35f` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `088d222405f5` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `636224047a78` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `85426bfb3a24` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `439b39d3077a` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
@@ -777,8 +757,8 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s0/v25/source/src/wuji_mjlab/tasks/single_hand_tracking/mdp/s0_mixed.py` | Full/object reference masking · SHA `00c151ca3465` |
 | `s2/dexharness/cap/s0_interval.py` | Overnight implementation · SHA `0cf2c035fc2b` |
 | `s2/dexharness/cap/learning.py` | Overnight implementation · SHA `821d88de2dcf` |
-| `handson_bridge/s0_interval.py` | Overnight implementation · SHA `852a7467c22d` |
-| `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `6e27dbbb28f6` |
+| `handson_bridge/s0_interval.py` | Overnight implementation · SHA `204f8c57a6ab` |
+| `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `6d73e10b671d` |
 | `handson_bridge/skill_server.py` | Overnight implementation · SHA `06f360060c1d` |
 | `handson_bridge/skill_wire.py` | Overnight implementation · SHA `0e1248426f1a` |
 | `handson_bridge/s0_physics.py` | Overnight implementation · SHA `835928da09dc` |

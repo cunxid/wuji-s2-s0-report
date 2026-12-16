@@ -1,0 +1,98 @@
+{
+  "schema": "hybrid_development_closeout_v1",
+  "task_id": "daily50_t26_can_rack",
+  "label": "hybrid_development",
+  "target_segment_id": 78,
+  "started_utc": "2026-12-16T06:51:31Z",
+  "deadline_utc": "2026-12-16T07:21:31Z",
+  "closed_utc": "2026-12-16T06:59:16Z",
+  "elapsed_seconds": 465,
+  "stop_reason": "Three explicitly declared readonly nominal grasp requests exhausted; final request refused; no fourth candidate or native rollout.",
+  "task_motion_ticks": 0,
+  "physical_execution": false,
+  "native_S0_rollout": false,
+  "rehearsal": false,
+  "source_stable": true,
+  "first_result": {
+    "kind": "readonly_nominal_grasp_refusal",
+    "request": 1,
+    "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_grasp_preview1/preview_result.json",
+    "result_sha256": "855e21e8199a2751ccdd25a54bc78e169b8d299b4684ef4d465aa30deb4813c4",
+    "code": "planning_failed",
+    "failure_kind": "goal_scene_collision",
+    "scene_object": 90,
+    "nearest_link": "right_finger2_link4",
+    "clearance_m": -0.005147027355395437,
+    "required_m": 0.02
+  },
+  "best_observed_result": {
+    "kind": "unchanged_sealed_initial_scene",
+    "admissible_nominal_grasp": null,
+    "physical_task_outcomes": "unattempted and unobserved; no physical improvement or degradation measured",
+    "initial_observation_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_initial/public_initial.json",
+    "initial_observation_sha256": "f6ae3860e8cd75cfa2b563627653e2a75ac5fb2ae236d1ac7cc2316aae778562"
+  },
+  "requests": [
+    {
+      "request": 1,
+      "parameters_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/grasp_request_01.json",
+      "parameters_sha256": "f0885bef010efc13e2f3f9d35610ab44608455fe2bf1764086db38065f570a68",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_grasp_preview1/preview_result.json",
+      "result_sha256": "855e21e8199a2751ccdd25a54bc78e169b8d299b4684ef4d465aa30deb4813c4",
+      "ok": false,
+      "task_motion_ticks": 0
+    },
+    {
+      "request": 2,
+      "parameters_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/grasp_request_02.json",
+      "parameters_sha256": "bdac99b45f677a0c813b3e9ed65ac6959262d0e77d500f9a8e0a1bbe3e30b0fa",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_grasp_preview2/preview_result.json",
+      "result_sha256": "ddfb8cb0f751803c69ecc016cf708e5288bdb7c66702a78fcfdc3f30c6cb79b8",
+      "ok": false,
+      "task_motion_ticks": 0
+    },
+    {
+      "request": 3,
+      "parameters_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/grasp_request_03.json",
+      "parameters_sha256": "983bc48b91227660f2bb01330edd2062ed4e417e3148664e01e3c528a3406bc4",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_grasp_preview3/preview_result.json",
+      "result_sha256": "b74854816a5af2b3a381b052db3c8436c268df610a9128434d0db85e1fc68fc0",
+      "ok": false,
+      "task_motion_ticks": 0
+    }
+  ],
+  "final_refusal": {
+    "code": "ik_unreachable",
+    "ik_solutions": 0,
+    "seeds": 96,
+    "best_residual_mm": 10.353991457178045,
+    "best_residual_deg": 4.90331502522623,
+    "joints_at_limit": [
+      2,
+      7
+    ]
+  },
+  "ordinary_lesson": "The declared top-down surface-facing cup grasp is not an admissible entry for these three geometry-grounded wrist yaws in this scene: yaw0 is blocked by shelf geometry; opposite Y-axis finger directions reach different arm joint limits. These are planning refusals, not evidence that physical can capture or another task-independent grasp method is impossible. Preserve collision margins and IK tolerances; do not promote nearest IK states to nominal grasps.",
+  "S0": {
+    "prepared": false,
+    "entry_reached": false,
+    "executed": false,
+    "relative_turn": "unobserved",
+    "retention": "unobserved",
+    "F": null,
+    "F_scope": "held_entry_interval",
+    "reason": "No ordinary nominal grasp anchor; held-entry predictor remains unvalidated."
+  },
+  "ordinary_F": "not_applicable",
+  "intended_chain_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/plan_draft.json",
+  "conditional_reference_design_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/reference_design.json",
+  "input_provenance_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/input_provenance.json",
+  "exact_binding_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t26_loader/schema4/loader_binding.json",
+  "exact_binding_sha256": "4ce8dbe19e6a4b8b4bda53a96734e06c3b71c58dfd24d0f050cb2b008045c725",
+  "forbidden_inputs_read": false,
+  "limitations": [
+    "No executable frozen paired reference or task program was fabricated without an accepted nominal anchor.",
+    "No can pickup, in-hand turn, rail support, release, rolling or handoff effect was tested.",
+    "The conditional narrow-opening and finger-reach design remains unqualified."
+  ]
+}

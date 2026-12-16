@@ -1,6 +1,6 @@
 {
   "schema": "overnight_report_evidence_v1",
-  "snapshot_updated_utc": "2026-12-16T06:52:58.388655+00:00",
+  "snapshot_updated_utc": "2026-12-16T07:01:31.607803+00:00",
   "scope": "Report export from public evidence only; no simulation, judged-side reads or physical qualification.",
   "counts": {
     "distinct_physical_tasks": 2,
@@ -11,16 +11,31 @@
     "t16_readonly_candidates": 3,
     "t16_motion_ticks": 0,
     "t21_readonly_candidates": 3,
-    "t21_motion_ticks": 0
+    "t21_motion_ticks": 0,
+    "deferred_before_motion": 9,
+    "t24_readonly_candidates": 3,
+    "t26_readonly_candidates": 3
   },
   "files": {
     "runtime_pins.json": {
-      "source": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_hfield_localization.json",
-      "sha256": "a4601b5766174da987751b2675a5b63a3b087a6090bad9558809a7eb7c32f895"
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_native_primitives.json",
+      "sha256": "5959a116293bed3d8653468751e386baeadbf1bd52106a3d720d375d182e1b12"
     },
     "task_budget.json": {
       "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/task_budget.json",
-      "sha256": "eda002a74a6d7b4c6d7d7bd2bacabca6113ce073e7efd61641e2bd551eba4293"
+      "sha256": "47bc3e155e2d0d96aeb8d95aaec90952c025cf5d54e03ad752464a1c1b13a939"
+    },
+    "progress.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/progress.json",
+      "sha256": "57b1d16c01bb8be440941c054a3c99576224ba0cdde5d574705b2522f483d8e1"
+    },
+    "t24_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t24_first_development/closeout.json",
+      "sha256": "56d8cb0957196bf2ab22caf70bcbb2deece0e7d502b073fdbf507c171dd5e8ff"
+    },
+    "t26_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t26_first_development/closeout.json",
+      "sha256": "ceb0a0ea60ca9dbf2ba13382f5cf7aa045ab9b68661262893705889a9183f966"
     },
     "parallel_startup_receipt.json": {
       "source": "s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json",
@@ -45,6 +60,14 @@
     "t26_capture_receipt.json": {
       "source": "s2/outputs/harness_round/geometry_integration_20261216/t26_initial/integration.json",
       "sha256": "fa04806458b4f3a70c391944f870d7255c031ab5411635c4289effe9838525ec"
+    },
+    "t17_capture_receipt.json": {
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t17_initial/integration.json",
+      "sha256": "9e8f39f650ca238bfb452680c37e8128e64ab237e08cf8a498a940aca7297da1"
+    },
+    "t22_capture_receipt.json": {
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t22_initial/integration.json",
+      "sha256": "6403fa4f3b3eabaec94914064958add38e16788f76049368ac923e66ca70f4de"
     },
     "parallel_pre_native_failure.json": {
       "source": "s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_01/pre_native_launch_failure.json",
@@ -117,6 +140,14 @@
     "t21_preview3_validation.json": {
       "source": "s2/outputs/harness_round/geometry_integration_20261216/t21_guarded_grasp_preview3_schema/validation.json",
       "sha256": "2d155e0ade2ab63ead910b38730bea5223c3ad8f00ef18464a8b1346f7f60113"
+    },
+    "t24_schema4_validation.json": {
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t24_loader/schema4/validation.json",
+      "sha256": "a7d8e5e6c9cf7fd9e96e70bf2c4f0fb573945ff16919733e61210d6d3d5336ee"
+    },
+    "t26_schema4_validation.json": {
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t26_loader/schema4/validation.json",
+      "sha256": "07e47bb7687e6b031e2db2d692e45695f7357d8855bb0cd62f1aa3df511471cb"
     },
     "t27_result.json": {
       "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/public_result.json",
@@ -196,9 +227,9 @@
     "simultaneous_S0_memory_load_validated": false
   },
   "task_budget": {
-    "closed": 9,
+    "closed": 11,
     "active": 2,
-    "queued": 39,
+    "queued": 37,
     "parallel_native_status": "two_native_scene_sessions_overlapped_and_closed",
     "max_native_slots": 2
   }

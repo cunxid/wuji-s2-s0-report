@@ -6,18 +6,13 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 主人追加每任务 30 分钟累计预算，到期保存首试与最佳结果、学习后转下一项。两个原生只读环境已重叠启动并关闭；双 S0 policy 内存负载尚未验证。本轮实际动作涉及 2/50 个不同任务，确认通过 0、暂计通过 0、S0 片段执行 0。t16、t21 的各三个只读候选已关闭；t24 修复后与 t26 并行完成只读 GT 采集，当前规划继续受原截止时间约束。四段原始物理录像及失败结果继续保留。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。t24 / t26 各三个只读候选已关闭；t17 / t22 初始公开采集完成，当前规划截止 07:29:41 UTC。本轮实际动作 2/50，确认通过 0、暂计通过 0、S0 执行 0。原始视频与首试 / 最佳结果继续保留。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
-<p><strong>今晚目标：把 daily50 的实际完成率和复用率做上去。</strong> 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 <strong>暂计通过 · 待主人审核</strong>，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。</p>
-<h3 id="task-budget-20261216">主人追加执行规则：每任务最多 30 分钟</h3>
-<p><strong>本节是当前 overnight goal 的执行约定补充，自 2026-12-16 起生效。</strong> 每个任务的总预算是 <strong>30 分钟真实经过时间</strong>，从第一次规划开始累计，涵盖排队、只读预览、修复和实际执行。改标签、换 agent、重启进程都不重置计时。启动任何新工作前核对剩余时间；预计不能在余下预算内完成并保存结果的工作不再启动。</p>
-<p>到期仍未成功就保存结果、提炼经验并转下一项。<strong>首试与最佳结果分别保留</strong>：最佳结果只能按已经观测的公开任务效果选择，使用独立标签，不能覆盖首试。保存对应的原始实际视频、文件 SHA-256、未完成差距和停止阶段；只有规划拒绝的任务明确记为无实际执行视频，不生成假录像或成功结果。</p>
-<p>交接时分别写简短的普通技能改进记录、S0 控制经验和 F 数据候选。未进入 S0 就没有新的 S0 物理标签或 F 样本。接近完成仍可记 <strong>暂计通过 · 待主人审核</strong>，同时保留差距与实际物理标签。</p>
-<p>主人已授权在机器容量内并行开启环境和规划 subagents，<strong>初始上限为两个原生环境槽位</strong>。两个独立原生 host 已分别占用槽位 1 / 2，最新一次实际重叠 2.232385 秒后关闭；这是 CPU 渲染的只读场景启动验证，0 motion ticks、0 S0 执行、0 任务成功，<strong>未验证同时加载两份 S0 policy 的内存需求</strong>。共享入口与旧单环境锁互斥兼容，并受内存、显存和任务预算约束。预算清单与实际槽位状态分别留有证据；规则前的开始时间按最早留存文件时间减 120 秒估算，规划可能更早，不能视为精确历史计时。</p>
-<p><strong>预算快照（2026-12-16T06:52:15.079908+00:00）：</strong> 50 项中 9 项已关闭、2 项进行中、39 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
+<p><strong>当前状态：本轮实际动作涉及 2 / 50 个任务，确认通过 0，暂计通过 0，S0 片段执行 0。</strong> goal 持续推进；t24 / t26 已保存拒绝并关闭，t17 / t22 的初始公开 GT 采集完成，两个新规划进行中。已关闭任务中 9 项在动作前停止、2 项物理抓取失败；关闭不等于通过。</p>
+<p><strong>预算快照（2026-12-16T07:00:14.988056+00:00）：</strong> 50 项中 11 项已关闭、2 项进行中、37 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
 <table>
 <thead>
 <tr>
@@ -29,86 +24,60 @@
 </thead>
 <tbody>
 <tr>
-<td>t24_salt_shaker</td>
-<td>2026-12-16T06:48:12.422838+00:00</td>
-<td>2026-12-16T07:18:12.422838+00:00</td>
+<td>t17_shape_sorter</td>
+<td>2026-12-16T06:59:41.942455+00:00</td>
+<td>2026-12-16T07:29:41.942455+00:00</td>
 <td>启动登记</td>
 </tr>
 <tr>
-<td>t26_can_rack</td>
-<td>2026-12-16T06:51:31.387303+00:00</td>
-<td>2026-12-16T07:21:31.387303+00:00</td>
+<td>t22_seal_stamp</td>
+<td>2026-12-16T06:59:41.942455+00:00</td>
+<td>2026-12-16T07:29:41.942455+00:00</td>
 <td>启动登记</td>
 </tr>
 </tbody>
 </table>
-<p>最新并行启动采样时，可用 RAM 最低 42,511 MiB、空闲显存最低 30,599 MiB；这些是启动采样，不是连续峰值。保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，资源不足就排队或降低并发。25 项槽位 / 旧锁兼容检查通过。<a href="parallel_startup_receipt.json">最新并行回执</a> 与<a href="parallel_validation_runtime_pins.json">该次验证的运行身份</a>分别保存；<a href="parallel_first_startup_receipt.json">首次重叠 1.648458 秒的回执</a>及其版本也原样保留。首次包装启动因预算 task ID 不匹配在原生启动前拒绝；<a href="parallel_pre_native_failure.json">原始拒绝</a>保留，更正后未重置预算。</p>
-<p><strong>当前状态：goal 持续执行中；本轮实际动作涉及 2 / 50 个不同任务，确认通过 0，暂计通过 0，S0 片段执行 0。</strong> t27 纸镇与 t49 橙子各保留一次初始物理失败和一次共享预载修复后的开发失败；合计四次物理尝试，不重复计为四个任务。两项的原生 S0 准备均通过，但普通抓取没有保持物体，执行都停在 S0 之前。</p>
 <table>
 <thead>
 <tr>
 <th>当前项</th>
 <th>最新证据</th>
-<th>下一步</th>
+<th>状态</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="t27.html">t27 纸镇：初始 / 共享修复对照</a></td>
-<td>共享预载修复后仍为 421 ticks / 8.42 秒；4 指有负载，手中物体点数仍为 0，保持抓持失败。</td>
-<td>保留两段原始视频与同一冻结计划；记录共享修复未解决物理问题。</td>
+<td>t17 形状分类 / t22 印章</td>
+<td><a href="t17_capture_receipt.json">t17 采集</a>与<a href="t22_capture_receipt.json">t22 采集</a>在受控并行入口完成，来源稳定，均 0 motion ticks。</td>
+<td>新规划进行中；两项从 06:59:41.942455 UTC 起计时，截止 07:29:41.942455 UTC。</td>
 </tr>
 <tr>
-<td><a href="t49.html">t49 称橙子：初始 / 共享修复对照</a></td>
-<td>共享预载修复后仍为 417 ticks / 8.34 秒；5 指有负载，手中物体点数仍为 0，返回 grasp_slip。</td>
-<td>负载不能代替持物证据；停止原因现在正确保留，S0 与称量未执行。</td>
+<td>t24 盐瓶 / t26 罐子入架</td>
+<td>各三个只读候选拒绝。<a href="t24_closeout.json">t24 closeout</a>：最终净空 13.925 mm / 要求 20 mm；<a href="t26_closeout.json">t26 closeout</a>：最终 IK 残差 10.354 mm / 4.903°。</td>
+<td>已关闭；0 motion ticks、未进入 S0、无实际动作视频。保存首个拒绝、最佳静态进展与剩余差距后转下一项。</td>
 </tr>
 <tr>
-<td>t16 方块入格</td>
-<td>三个有界候选的只读预览均为 0 motion ticks：首次被 pregrasp 净空拒绝；两次变体分别被 IK 拒绝，残差 26.407 mm / 29.699° 与 25.342 mm / 29.404°。</td>
-<td>三个候选已关闭，本项暂缓；请求格式错误未算作第四个候选。尚无物理执行，实际原生 S0 准备仍未验证。</td>
+<td><a href="t27.html">t27 纸镇</a> / <a href="t49.html">t49 橙子</a></td>
+<td>各保留初始物理尝试和共享预载修复，共四段原始视频；两项都未保持抓持。</td>
+<td>物理结果并列，无任务效果；较高指力不算更好完成。最早实际执行是并列代表，动作前首试拒绝也保留。</td>
 </tr>
 <tr>
-<td>t21 日历方块</td>
-<td>三次只读预览均拒绝、0 motion ticks：首次净空 17.671 mm / 要求 20 mm；第二次 IK 残差 6.428 mm / 5.654°；第三次法兰净空 11.677 mm / 要求 20 mm。</td>
-<td>已关闭，未形成合格抓取入口或完整可执行参考；<a href="t21_planning_manifest.json">规划与输入披露</a>保留，无实际动作视频。</td>
-</tr>
-<tr>
-<td>t24 盐瓶</td>
-<td>首次 LOOK 被不支持的 hfield 阻塞；共享 provider 修复后<a href="t24_capture_receipt.json">公开 GT 采集已完成</a>，来源稳定、0 motion ticks。</td>
-<td>新规划进行中，原截止时间 07:18:12 UTC 保持；尚无物理成功。</td>
-</tr>
-<tr>
-<td>t26 罐子入架</td>
-<td>与 t24 并行完成<a href="t26_capture_receipt.json">当前公开 GT 采集</a>，来源稳定、0 motion ticks。</td>
-<td>新规划进行中，截止时间 07:21:31 UTC；尚无物理成功。</td>
-</tr>
-<tr>
-<td>t03 / t04 / t05 / t06 / t07</td>
-<td>既有 IK / 净空拒绝或未完成的原生计划验证，均未产生 motion ticks。</td>
-<td>这些旧任务按预算清单关闭；保留拒绝与经验，继续下一项。</td>
-</tr>
-<tr>
-<td>共用 S0 / 感知</td>
-<td>全场景 simulation GT 现在包含被遮挡物体；visible_ids、masks、locate 仍只表示实际可见对象。schema 3 绑定精确嵌入式碰撞网格。</td>
-<td>软件绑定不是原生执行或物理资格；连续 ordinary → S0 → ordinary、实际接触效果及 held-entry F 仍待验证。</td>
+<td>t03–t07 / t16 / t21</td>
+<td>旧拒绝与软件阻塞均保留；t16、t21 各三个只读候选已关闭。</td>
+<td>不因换标签、agent 或共用修复重置预算。t21 的<a href="t21_planning_manifest.json">输入披露与规划记录</a>保持原样。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>t21 输入披露：</strong>规划者在第一次请求冻结后读取了一条固定 recipe 记录，内含历史精确 pose 与参考路径；已披露，未跟随引用文件。本项整体作为开发记录，不宣称完全未接触精确参考来源。该披露与三次公开只读拒绝一并保留，不改变物理计数。</p>
-<p><strong>首试与最佳结果：</strong>t27 / t49 的物理尝试都未达到任务效果，结果并列；预算清单保留最早实际执行作为并列代表，较高指力不算任务进步。动作前的首次完整程序拒绝记录仍保留。当前剩余差距是没有保持抓持，S0 和最终任务效果均未到达。</p>
-<p><strong>视频与计数口径：</strong>四段都是未经修改的真实普通控制器录像；初始结果没有被修复结果覆盖。旁边的 S0 关键点是动作前冻结、尚未执行的计划。抓取失败不写成 S0 跟踪失败，也不产生新的 S0 / F 标签。两项都未接近任务完成，因此不暂计通过。</p>
-<details><summary>共享软件进展与当前限制</summary>
+<p><strong>证据口径：</strong>原始视频、首次与最佳结果均不覆盖。抓取失败和只读拒绝不产生 S0 / F 物理标签；近完成仍单列“暂计通过 · 待主人审核”。t21 曾在第一份请求冻结后读取包含历史精确 pose / 参考路径的固定 recipe 行，已披露且未跟随引用文件；不宣称本项完全未接触精确参考来源。</p>
+<h3 id="task-budget-20261216">主人追加执行规则：每任务最多 30 分钟</h3>
+<p><strong>本节是当前 overnight goal 的执行约定补充，自 2026-12-16 起生效。</strong> 从第一次规划起累计最多 <strong>30 分钟真实经过时间</strong>，包含排队、预览、修复与执行；换标签、agent 或重启不续时。预计无法在剩余预算内结束并保存结果的工作不启动。到期或已成功就保存、学习并转下一项；规则前的起点采用最早留存文件减 120 秒的明确估计，不冒充精确历史计时。</p>
+<p>首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。</p>
+<p><strong>并行上限先保持两个独立环境。</strong> 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的<a href="parallel_startup_receipt.json">第二次启动回执</a>记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；<a href="parallel_first_startup_receipt.json">第一次回执</a>和<a href="parallel_pre_native_failure.json">启动前 ID 拒绝</a>也保留。它们均为 0 motion / 0 S0 的只读验证，<strong>双 S0 policy 内存峰值尚未验证</strong>；历史验证版本与<a href="runtime_pins.json">当前运行身份</a>分开保存。</p>
+<details><summary>共享软件更新与物理边界</summary>
 
-普通控制的共享修复保留已有闭合预载，并要求独立持物证据；580 项相关离线检查通过，另有 21 项直接控制器检查。真实开发测量已表明：t27 与 t49 修复后虽然有手指负载，仍没有保持物体。**这不是成功修复，也未证明预载降低是唯一物理原因。** 最初的诊断与失败记录保留在各任务页。
+schema 4 新增原生 cylinder / capsule 的精确几何身份绑定，117 项相关检查通过；[t24](t24_schema4_validation.json)和[t26](t26_schema4_validation.json)只完成离线几何 / helper 校验，没有物理资格。普通控制审计未发现 S0 门控混入，未放宽抓取或净空阈值。连续 ordinary → S0 → ordinary、实际接触效果和 held-entry F 仍未验证。
 
-全场景 `simulator_ground_truth` 几何与实际渲染可见性分开：遮挡对象可以有显式 GT pose/geometry，但不会凭此进入 visible_ids、masks 或 locate 的可见对象集合。精确 schema 3 校验绑定 1 个视觉部分和 8 个嵌入式碰撞部分的内容、姿态、尺度及重复数量；t16 原生 S0 prepare 尚未验证。当前运行身份见 [runtime pins](runtime_pins.json)，只读拒绝、软件绑定和录像来源见 [证据与 SHA-256](evidence.json)。
-
-共享形状放置修正改用当前完整形状的方向边界，保留 IK、碰撞和独立持物验证；64 项相关离线检查通过。它没有新增对握策略，不能证明形成稳定抓握，原有两项物理失败不变。详见 [形状修正回执](geometry_correction_receipt.json)。
-
-共享感知修复将不支持的 hfield 对象限制为不能生成 `ObjectEstimate`，显式 ID 查询会拒绝，但原始几何、分割 mask 与碰撞 occupancy 仍保留；它不再中止其他对象的 GT 枚举。t24 修复后及 t26 的只读采集已在同一新版本下并行完成，仍不构成实际抓取或 S0 验证。
-
-sandbox 的 RuntimeError 报告修复与物理控制分开；t49 最新开发尝试已保留原本的停止原因。连续控制交接、实际工具接触、单指效果及 held-entry F 仍未完成物理验证。既有主人接受记录与本轮新结果分开；旧测试的一处左右手镜像假设仍作为已知问题保留。
+GT 保留全场景几何与实际可见性区分；不支持的 hfield 不能生成 ObjectEstimate，但原始几何、masks 和碰撞 occupancy 保留，不阻断其他对象枚举。共享预载修复未解决 t27 / t49 滑落；[完整形状放置修正](geometry_correction_receipt.json)的 64 项离线检查也不证明稳定抓握。原始测量见[证据与 SHA-256](evidence.json)，任务计数见[progress 快照](progress.json)。
 
 </details>
 
@@ -1033,7 +1002,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/controller_policy.py</code></td>
-<td>Routing, unknown F and refusal · SHA <code>088d222405f5</code></td>
+<td>Routing, unknown F and refusal · SHA <code>636224047a78</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/api.py</code></td>
@@ -1097,11 +1066,11 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>handson_bridge/s0_interval.py</code></td>
-<td>Overnight implementation · SHA <code>852a7467c22d</code></td>
+<td>Overnight implementation · SHA <code>204f8c57a6ab</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/s0_geometry.py</code></td>
-<td>Overnight implementation · SHA <code>6e27dbbb28f6</code></td>
+<td>Overnight implementation · SHA <code>6d73e10b671d</code></td>
 </tr>
 <tr>
 <td><code>handson_bridge/skill_server.py</code></td>
