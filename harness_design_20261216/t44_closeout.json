@@ -1,0 +1,331 @@
+{
+  "schema": "bounded_hybrid_planning_closeout_v1",
+  "task": "daily50_t44_crush_garlic",
+  "attempt": "t44_first_development/fresh",
+  "status": "closed_before_motion_no_proven_grasp_corridor",
+  "closed_at_utc": "2026-12-16T09:18:04Z",
+  "original_task_start_utc": "2026-12-16T09:07:11Z",
+  "start_precision": "seconds as supplied by parent",
+  "original_task_deadline_utc": "2026-12-16T09:37:11.693189Z",
+  "deadline_unchanged": true,
+  "budget_scope": "All planning, resource waits, readonly checks and repairs consume the original cumulative task budget; the clean planner boundary reset did not restart it.",
+  "conclusion": "No proven grasp corridor was found within this bounded attempt. Four readonly acquisition candidates were refused before contact, by a wrist joint limit or flange clearance to the observed rest. This does not establish general task or grasp infeasibility.",
+  "clean_planner_boundary_reset": {
+    "prior_parent_attempts_read": false,
+    "historical_source_or_raw_memory_read": false,
+    "judge_or_task_metadata_read": false,
+    "ordinary_memory": null,
+    "sole_prior_outcome_input": "planner_capability_guidance.json",
+    "sole_prior_outcome_input_sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "guidance_scope": "S0 construction only; no ordinary-skill memory",
+    "current_perception": "t44_initial/public_initial.json and explicit current geometry, images, robot/hand references",
+    "operator_supplied_public_outputs": "Readonly grasp/IK results, public finger presets and literal loader binding only"
+  },
+  "checks": [
+    {
+      "request": "grasp_requests.json",
+      "request_sha256": "503cab6728175c50768ea9f7e566198f558fc962a75a6d1c8ba50529e835c807",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_fresh1/preview_result1.json",
+      "public_result_sha256": "5e60e8a67258350f916efbb2d22a0d170b3ffd9977709807216cef1452a8f69c",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 1.2 mm and 0.8 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "segment_index": 1,
+          "row": 9,
+          "at_fraction": 0.5294117647058824,
+          "line_length_m": 0.08012363144780904,
+          "joint_positions": [
+            -0.3584803787143357,
+            -0.1289258121791835,
+            -0.5999623594831388,
+            -1.3313440701856503,
+            -0.9491573275302021,
+            -0.6052629341082869,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 1.2128512682283281,
+          "best_residual_deg": 0.7852542261987081
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_repair.json",
+      "request_sha256": "f1810f8580a5d1d357c9d7dd2f0148addce3b5db4be29e1e44fc091787ce4e10",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_repair/preview_result1.json",
+      "public_result_sha256": "9c4aa0b3c630534ae2e634b76ec42ad250008cbe4c1a597fa58270caf491cb9a",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.5 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_1) is object #82 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.8235294117647058,
+          "line_length_m": 0.08002716899029341,
+          "joint_positions": [
+            -0.3325066455116726,
+            -0.10680166669561211,
+            -0.7487322557016892,
+            -1.4561033830849066,
+            -0.6578873759924915,
+            -0.3696743809007908,
+            -1.2317529412678647
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_excluded_1"
+          ],
+          "planner_contact_position_world_m": [
+            -0.4573028050867103,
+            -0.5052061323283192,
+            0.967486025482914
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.5168481040158042,
+              -0.5068484178437612,
+              0.899998456994171
+            ],
+            "upper_world_m": [
+              -0.3117871374717054,
+              -0.30178745129966245,
+              1.0250184569941712
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.0045054528681566335,
+          "segment_index": 1,
+          "row": 14,
+          "scene_object": 82,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_clear_rest.json",
+      "request_sha256": "a3eef3bee94fd442155d1ebfd56adbbc6439a41d080fc094c043c6dafc5168fc",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_clear_rest/preview_result1.json",
+      "public_result_sha256": "9467d96165af889dbc498b5e27ba478ad03ff6b72ce13a71e7615f06ffe47c62",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.9 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_0) is object #82 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.8235294117647058,
+          "line_length_m": 0.08002865903811425,
+          "joint_positions": [
+            -0.2821896139743093,
+            -0.10150986766139682,
+            -0.8219351399817301,
+            -1.4247722713716384,
+            -0.6715834108007914,
+            -0.38602220240699586,
+            -1.276921403513183
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_excluded_0"
+          ],
+          "planner_contact_position_world_m": [
+            -0.46333121383619075,
+            -0.5158392772510445,
+            0.9676451737237709
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.5243481040158041,
+              -0.5198387989005278,
+              0.899998456994171
+            ],
+            "upper_world_m": [
+              -0.31928713747170534,
+              -0.314777832356429,
+              1.0250184569941712
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.004903168057347949,
+          "segment_index": 1,
+          "row": 14,
+          "scene_object": 82,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_slanted_top.json",
+      "request_sha256": "30b2d07cd4be5cb92c8fad1a2f5b349dc36755aba06615ac0527ad449fde798d",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_slanted_top/preview_result1.json",
+      "public_result_sha256": "9a5a026dcf8413c5fd4d2587cd31ba4af3dc0d93fb5095340d019ae3797ac5d5",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 0.7 mm and 0.4 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "segment_index": 1,
+          "row": 1,
+          "at_fraction": 0.0625,
+          "line_length_m": 0.07995646604706526,
+          "joint_positions": [
+            -0.41049630576951707,
+            0.1054508551908275,
+            -0.6573377422668757,
+            -1.6184433664639846,
+            -0.4773821946042681,
+            -0.39623535016087413,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 0.6701316825965575,
+          "best_residual_deg": 0.4384157153861279
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    }
+  ],
+  "static_endpoint_evidence": {
+    "upright": {
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_repair/ik_result1.json",
+      "ok": true,
+      "solutions": 3
+    },
+    "press": {
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_repair/ik_result2.json",
+      "ok": true,
+      "solutions": 9
+    },
+    "scope": "Accepted static poses with close hand posture; no acquisition corridor, continuous reference, loaded transition or task effect is certified."
+  },
+  "first_and_best": {
+    "scope": "This clean bounded planning attempt only; earlier parent/historical attempts remain outside the planner boundary and unchanged.",
+    "first": "grasp_requests.json: readonly joint7-limit refusal",
+    "best_observed_physical_result": null,
+    "ranking": "All candidates tie on physical task outcome: no motion and no task effect. Accepted endpoint IK is not ranked as physical progress.",
+    "remaining_gap": "Pestle remains unacquired on the rest; in-hand standing turn and garlic-floor press were not reached.",
+    "physical_task_success": false,
+    "provisional_pass": false,
+    "native_episode_video": null,
+    "native_episode_record_sha256": null
+  },
+  "phase_outcomes": {
+    "ordinary_acquisition": {
+      "planning": "refused",
+      "execution": "not_attempted",
+      "physical_motion_ticks": 0,
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    "s0_inhand_reorient": {
+      "selected_in_design": true,
+      "prepared": false,
+      "reference_generated": false,
+      "executed": false,
+      "physical_turn": "not_attempted",
+      "outcome_label": null,
+      "F": null,
+      "F_status": "unknown",
+      "F_scope": "held_entry_interval",
+      "reason": "No accepted nominal acquisition entry and no measured held entry."
+    },
+    "ordinary_press": {
+      "execution": "not_attempted",
+      "physical_effect": "not_observed",
+      "F": null,
+      "F_scope": "not_applicable"
+    }
+  },
+  "artifacts_not_created": {
+    "program.py": "No complete executable was frozen because every ordinary acquisition preview failed.",
+    "paired_keys.json": "No expected entry could be bound to an accepted nominal grasp; do not fabricate it."
+  },
+  "draft_artifact": "build_frozen.py is an unexecuted reference/program builder, not an authorized frozen program.",
+  "further_candidate_search": false,
+  "lesson_file": "ordinary_skill_lesson.json",
+  "risk": "Endpoint reachability and near-threshold clearance do not certify an executable grasp or a physical task outcome."
+}

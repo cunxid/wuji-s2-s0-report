@@ -1,0 +1,203 @@
+{
+  "ok": false,
+  "trajectory": null,
+  "error": {
+    "code": "planning_failed",
+    "message": "on the path of segment 1 (linear) the palm shell (right_palm_link) is 2.0 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_13) is object #85 of the marked picture (the target this skill excluded for its contact segments)",
+    "recoverable": true,
+    "details": {
+      "nearest_class": "palm",
+      "place": "path",
+      "at_fraction": 0.8823529411764706,
+      "line_length_m": 0.08003088878481379,
+      "joint_positions": [
+        -0.5920576170572323,
+        -0.34422950387715673,
+        -0.4394727490347286,
+        -1.6669338176064452,
+        0.7159763758117988,
+        0.5964602214438799,
+        -1.3413599999999999
+      ],
+      "hand_joint_positions": [
+        0.4,
+        -0.3,
+        0.4,
+        0.3,
+        0.5,
+        0.0,
+        0.4,
+        0.3,
+        0.5,
+        0.0,
+        0.4,
+        0.3,
+        0.5,
+        0.0,
+        0.4,
+        0.3,
+        0.5,
+        0.0,
+        0.4,
+        0.3
+      ],
+      "hand_posture": "commanded:cup",
+      "colliding_pair": [
+        "right_palm_link",
+        "world_excluded_13"
+      ],
+      "planner_contact_position_world_m": [
+        -0.40560624916718024,
+        -0.4352071625333247,
+        0.9794366957459966
+      ],
+      "planner_contact_zone": {
+        "shape": "box",
+        "lower_world_m": [
+          -0.43520133925012716,
+          -0.5997320322270663,
+          0.8999987827420952
+        ],
+        "upper_world_m": [
+          -0.23529752868246134,
+          -0.40348847569724494,
+          1.0035387827420952
+        ]
+      },
+      "required_m": 0.005,
+      "failure_kind": "path_scene_collision",
+      "nearest_link": "right_palm_link",
+      "clearance_m": 0.0019755159628266454,
+      "segment_index": 1,
+      "row": 15,
+      "scene_object": 85,
+      "scene_object_relation": "object",
+      "scene_object_distance_m": 0.0,
+      "scene_object_remembered": false
+    }
+  },
+  "diagnostics": {
+    "provider": "tianji_planner/1",
+    "planning_time_s": 0.31376801198348403,
+    "ik_solutions": 25,
+    "ik_time_s": 0.018616885179653764,
+    "search_time_s": 0.023838988970965147,
+    "retime_time_s": 0.009546794928610325,
+    "gate_time_s": 0.0,
+    "compile_time_s": 0.1546911250334233,
+    "search_queries": 504,
+    "hand_contacts": [
+      {
+        "posture": "measured",
+        "pair": [
+          "right_finger1_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0036755987929346957
+      },
+      {
+        "posture": "measured",
+        "pair": [
+          "right_finger5_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0015321437089362813
+      },
+      {
+        "posture": "measured",
+        "pair": [
+          "right_finger4_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0014277235589454527
+      },
+      {
+        "posture": "commanded:cup",
+        "pair": [
+          "right_finger1_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.012430673178019765
+      },
+      {
+        "posture": "commanded:cup",
+        "pair": [
+          "right_finger4_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.003622037326625837
+      },
+      {
+        "posture": "commanded:cup",
+        "pair": [
+          "right_finger2_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0032292504267580576
+      },
+      {
+        "posture": "commanded:cup",
+        "pair": [
+          "right_finger5_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0008749448623026429
+      },
+      {
+        "posture": "commanded:close",
+        "pair": [
+          "right_finger1_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.016773345995805905
+      },
+      {
+        "posture": "commanded:close",
+        "pair": [
+          "right_finger4_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.010417851776098183
+      },
+      {
+        "posture": "commanded:close",
+        "pair": [
+          "right_finger2_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.00927769680513714
+      },
+      {
+        "posture": "commanded:close",
+        "pair": [
+          "right_finger3_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.004977001993145614
+      },
+      {
+        "posture": "commanded:close",
+        "pair": [
+          "right_finger5_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0003708615050141628
+      }
+    ],
+    "origin": "plan_grasp_scripted",
+    "world_digest": "7363dbc648c2d0ef2ba4d5b2fd262eab3cdbd0c160a9cfe86835f4c1351a93bf",
+    "observation_tick": 0,
+    "palm_yaw_deg": -29.999999999999993,
+    "policy_bound": false,
+    "hand": "scripted postures",
+    "flange_clearance_m": 0.0,
+    "flange_shift_m": 0.008,
+    "placement_geometry": "conservative_world_box",
+    "half_along_fingers_m": 0.029820508075688777,
+    "rest_ticks": 50,
+    "failed_segment": "grasp/approach",
+    "call": "0001-plan_grasp_scripted",
+    "stage": "plan",
+    "nominal_only": true
+  }
+}

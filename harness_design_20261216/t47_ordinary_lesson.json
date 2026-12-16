@@ -1,0 +1,44 @@
+{
+  "schema": "ordinary_skill_observational_lesson_v1",
+  "task_id": "t47_level_shelf",
+  "skill": "grasp_scripted",
+  "controller": "ordinary",
+  "status": "proposal_not_admitted",
+  "evidence_scope": "One labelled physical acquisition of an upright thin rectangular level from its rack, plus a refused readonly parameter repair. No general success/failure rate inferred.",
+  "evidence": {
+    "public_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_result.json",
+    "public_result_sha256": "3a59b55cf8066ed764911848746637713cf1653013b7844e33a84d60bd99664a",
+    "public_skill_result_sha256": "d115344a4e50772be96353a87fd89d880aa1f3cabe71d29766ced9f15fd65018",
+    "record_sha256": "b8c94a301b37f0f29a99bb666572ce2b59d8c921b719544bb440896a356183bd",
+    "pose_samples": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_pose_samples.json",
+      "sha256": "ac27bcd5fcc16948eb10cea99d69188821f54cac78bde4a88d5037eec72df818"
+    },
+    "video": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/episode.mp4",
+      "sha256": "579912618daa538ae831a63bdf367b3967a27b9fe4e93b83764ca1e3e35271be",
+      "bytes": 1008085,
+      "frames": 174,
+      "fps": 25.0
+    }
+  },
+  "observed_failure_phase": "closure/lift retention",
+  "observation": "The nominal collision-checked path executed347ticks, but the level rose at most13.026mm during the120mm palm lift and fell onto the table. Final feedback showed five loaded fingertips and joint stalls while visual verification reported held=no and zero in-hand points.",
+  "lesson": "Keep object-specific observed capture/retention checks separate from fingertip load, joint stall and nominal arm-path feasibility. These proxies did not establish capture in this condition; the held=no gate correctly prevented the S0 handoff.",
+  "cause_uncertainty": "The records establish failed retention, not the individual contact topology. Shallow engagement is a hypothesis based on measured palm/level separation, not a verified universal root cause.",
+  "bounded_repair_result": "Reducing only palm gap from50mm to25mm was refused without motion: palm shell clearance1.975516mm versus5mm required. The deeper-capture hypothesis remains physically untested.",
+  "recommended_shared_skill_work": "Develop and separately validate a grasp contact strategy that establishes opposed capture for supported thin objects while preserving flange/palm/finger clearance. Require object-relative pose and retention evidence; do not replace the current visual gate with load-only acceptance.",
+  "runtime_skill_change_made": false,
+  "admitted_as_general_capture_skill": false,
+  "S0_outcome": null,
+  "F_training_label": null,
+  "do_not_infer": [
+    "S0 failure",
+    "S0 success",
+    "whole-program F",
+    "wheel-orbit effectiveness",
+    "shelf placement effectiveness",
+    "a safe smaller palm gap",
+    "an independently validated capture domain"
+  ]
+}

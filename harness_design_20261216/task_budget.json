@@ -147,11 +147,14 @@
     {
       "task_id": "t09_valve_key",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T09:18:22.561864+00:00",
+      "deadline_utc": "2026-12-16T09:48:22.561864+00:00",
+      "status": "active",
       "first_result": null,
-      "best_result": null
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
     },
     {
       "task_id": "t10_mist_plant",
@@ -222,11 +225,14 @@
     {
       "task_id": "t11_spray_mirror",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T09:22:56.425113+00:00",
+      "deadline_utc": "2026-12-16T09:52:56.425113+00:00",
+      "status": "active",
       "first_result": null,
-      "best_result": null
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
     },
     {
       "task_id": "t12_bulb_table_lamp",
@@ -1161,11 +1167,125 @@
     {
       "task_id": "t44_crush_garlic",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
-      "first_result": null,
-      "best_result": null
+      "started_utc": "2026-12-16T09:07:11.693189+00:00",
+      "deadline_utc": "2026-12-16T09:37:11.693189+00:00",
+      "status": "closed_pre_motion_refusal",
+      "first_result": {
+        "kind": "readonly_pre_motion_refusal",
+        "task_id": "t44_crush_garlic",
+        "status": "no_proven_grasp_corridor",
+        "failure_phase": "ordinary_grasp_planning",
+        "motion_ticks": 0,
+        "task_success": false,
+        "provisional_pass": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "video": null,
+        "record_sha256": null,
+        "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_fresh1/preview_result1.json",
+        "artifact_sha256": "5e60e8a67258350f916efbb2d22a0d170b3ffd9977709807216cef1452a8f69c",
+        "error": {
+          "code": "ik_unreachable",
+          "message": "no inverse-kinematics solution: the best seed stays 1.2 mm and 0.8 degrees from the pose; joint 7 at the limit",
+          "recoverable": true,
+          "details": {
+            "segment_index": 1,
+            "row": 9,
+            "at_fraction": 0.5294117647058824,
+            "line_length_m": 0.08012363144780904,
+            "joint_positions": [
+              -0.3584803787143357,
+              -0.1289258121791835,
+              -0.5999623594831388,
+              -1.3313440701856503,
+              -0.9491573275302021,
+              -0.6052629341082869,
+              -1.3413599999999999
+            ],
+            "joint_positions_are": "nearest_found",
+            "joints_at_limit": [
+              7
+            ],
+            "best_residual_mm": 1.2128512682283281,
+            "best_residual_deg": 0.7852542261987081
+          }
+        },
+        "remaining_gap": "Pestle remains unacquired on the rest; in-hand standing turn and garlic-floor press were not reached.",
+        "selection_note": "Four static candidates tie with no physical task effect; no general infeasibility established.",
+        "closeout": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t44_first_development/fresh/closeout.json",
+          "sha256": "7011eaa3e1758dab2221f357e812b672967ec009cb00c0089128987d1b39abbd"
+        },
+        "ordinary_lesson": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t44_first_development/fresh/ordinary_skill_lesson.json",
+          "sha256": "01f26ac470d25069bd7315da1f04d64923e95432a41018a7c8519bc74607252e"
+        }
+      },
+      "best_result": {
+        "kind": "readonly_pre_motion_refusal",
+        "task_id": "t44_crush_garlic",
+        "status": "no_proven_grasp_corridor",
+        "failure_phase": "ordinary_grasp_planning",
+        "motion_ticks": 0,
+        "task_success": false,
+        "provisional_pass": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "video": null,
+        "record_sha256": null,
+        "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_fresh1/preview_result1.json",
+        "artifact_sha256": "5e60e8a67258350f916efbb2d22a0d170b3ffd9977709807216cef1452a8f69c",
+        "error": {
+          "code": "ik_unreachable",
+          "message": "no inverse-kinematics solution: the best seed stays 1.2 mm and 0.8 degrees from the pose; joint 7 at the limit",
+          "recoverable": true,
+          "details": {
+            "segment_index": 1,
+            "row": 9,
+            "at_fraction": 0.5294117647058824,
+            "line_length_m": 0.08012363144780904,
+            "joint_positions": [
+              -0.3584803787143357,
+              -0.1289258121791835,
+              -0.5999623594831388,
+              -1.3313440701856503,
+              -0.9491573275302021,
+              -0.6052629341082869,
+              -1.3413599999999999
+            ],
+            "joint_positions_are": "nearest_found",
+            "joints_at_limit": [
+              7
+            ],
+            "best_residual_mm": 1.2128512682283281,
+            "best_residual_deg": 0.7852542261987081
+          }
+        },
+        "remaining_gap": "Pestle remains unacquired on the rest; in-hand standing turn and garlic-floor press were not reached.",
+        "selection_note": "Four static candidates tie with no physical task effect; no general infeasibility established.",
+        "closeout": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t44_first_development/fresh/closeout.json",
+          "sha256": "7011eaa3e1758dab2221f357e812b672967ec009cb00c0089128987d1b39abbd"
+        },
+        "ordinary_lesson": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t44_first_development/fresh/ordinary_skill_lesson.json",
+          "sha256": "01f26ac470d25069bd7315da1f04d64923e95432a41018a7c8519bc74607252e"
+        }
+      },
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T09:19:37.755552+00:00",
+      "elapsed_seconds": 746.062363,
+      "close_reason": "Primary plus three targeted static acquisition variants refused; bounded search exhausted. Preserve evidence and advance.",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t44_first_development/fresh/closeout.json",
+        "sha256": "7011eaa3e1758dab2221f357e812b672967ec009cb00c0089128987d1b39abbd"
+      }
     },
     {
       "task_id": "t45_pepper_mill",
@@ -1320,11 +1440,225 @@
     {
       "task_id": "t47_level_shelf",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
-      "first_result": null,
-      "best_result": null
+      "started_utc": "2026-12-16T09:07:11.693189+00:00",
+      "deadline_utc": "2026-12-16T09:37:11.693189+00:00",
+      "status": "closed_ordinary_acquisition_failure",
+      "first_result": {
+        "kind": "actual_task_result",
+        "task_id": "t47_level_shelf",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a",
+        "motion_ticks": 347,
+        "status": "ordinary_grasp_slip",
+        "failure_phase": "ordinary_grasp_lift",
+        "frozen_s0_prepare_succeeded": true,
+        "S0_prepared_rows": 351,
+        "S0_call_reached": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "task_success": false,
+        "provisional_pass": false,
+        "source_stable": true,
+        "completed_utc": "2026-12-16T09:18:51.588464+00:00",
+        "public_skill_result_sha256": "d115344a4e50772be96353a87fd89d880aa1f3cabe71d29766ced9f15fd65018",
+        "record_sha256": "b8c94a301b37f0f29a99bb666572ce2b59d8c921b719544bb440896a356183bd",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/episode.mp4",
+          "sha256": "579912618daa538ae831a63bdf367b3967a27b9fe4e93b83764ca1e3e35271be",
+          "bytes": 1008085,
+          "frames": 174,
+          "fps": 25.0
+        },
+        "error": {
+          "$type": "ApiError",
+          "code": "grasp_slip",
+          "details": {
+            "approach_contacts_felt": 0,
+            "extent_in_hand_m": null,
+            "finger_flexion_rad": 1.0343448473612034,
+            "finger_stall_min_rad": 0.02,
+            "finger_stall_rad": 0.02798444395510132,
+            "finger_stalls_rad": [
+              0.0247,
+              0.0077,
+              0.061,
+              0.0465,
+              0.0
+            ],
+            "fingers_gripping": 5,
+            "fingers_stalled": true,
+            "fingers_stalled_n": 3,
+            "fingertip_force_n": [
+              3.552,
+              1.392,
+              1.749,
+              2.038,
+              2.113
+            ],
+            "fingertips_loaded": 5,
+            "grip_loaded": true,
+            "grip_loaded_by": [
+              "finger_stall",
+              "fingertip_force"
+            ],
+            "hand_visible_fraction": 0.576,
+            "hand_visible_min": 0.5,
+            "held": "no",
+            "in_hand_source": "carried",
+            "lift_m": 0.12,
+            "place_hidden_by_nearer_fraction": 0.008611410118406888,
+            "place_hidden_by_robot_fraction": 0.22497308934337998,
+            "place_left": true,
+            "place_seen_through_fraction": 0.7459634015069968,
+            "place_still_fraction": 0.02045209903121636,
+            "place_visible_fraction": 0.7664155005382132,
+            "points_in_hand": 0,
+            "seen_in_hand": false,
+            "stall_wait_ticks": 25,
+            "target_seen_in_place": false,
+            "whole_object_geometry": "current_observation"
+          },
+          "message": "the target left its place and the hand is seen empty: it is not held",
+          "recoverable": true
+        },
+        "remaining_gap": "Level not retained after pickup. In-hand roll, shelf placement, wheel adjustment and release were not reached.",
+        "ordinary_skill_learning": "Nominal corridor acceptance and five loaded fingertips did not certify capture. Current recorded level rose at most13.026mm during120mm palm lift and ended on the table.",
+        "selection_note": "Only physical first attempt so far; retained unchanged. A separately labelled bounded acquisition repair may follow within the original deadline.",
+        "video_review": "Six original frames reviewed: level moves during closure/lift, falls out of its rest and ends on table; hand ends above it. Contact mechanism unresolved.",
+        "prepared_reference": {
+          "rows": 351,
+          "reference_sha256": "4d686bdaa6ea1a9dce865121ee5cfdd92895b9c1a379c4f83b7395f97db155a2",
+          "duration_s": 7.0200000000000005,
+          "minimum_planned_clearance_m": 0.06864833911423088,
+          "physical_rows_executed": 0,
+          "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/trace/calls/call-000004-prepare-inhand-interval/output.json",
+          "source_sha256": "6cde0233b6f927d5bc753c1482faeea3aace2f3d01099865f5a0152c2d319da4"
+        },
+        "pose_samples": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_pose_samples.json",
+          "sha256": "ac27bcd5fcc16948eb10cea99d69188821f54cac78bde4a88d5037eec72df818"
+        },
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_result.json",
+        "artifact_sha256": "3a59b55cf8066ed764911848746637713cf1653013b7844e33a84d60bd99664a"
+      },
+      "best_result": {
+        "kind": "actual_task_result",
+        "task_id": "t47_level_shelf",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a",
+        "motion_ticks": 347,
+        "status": "ordinary_grasp_slip",
+        "failure_phase": "ordinary_grasp_lift",
+        "frozen_s0_prepare_succeeded": true,
+        "S0_prepared_rows": 351,
+        "S0_call_reached": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "task_success": false,
+        "provisional_pass": false,
+        "source_stable": true,
+        "completed_utc": "2026-12-16T09:18:51.588464+00:00",
+        "public_skill_result_sha256": "d115344a4e50772be96353a87fd89d880aa1f3cabe71d29766ced9f15fd65018",
+        "record_sha256": "b8c94a301b37f0f29a99bb666572ce2b59d8c921b719544bb440896a356183bd",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/episode.mp4",
+          "sha256": "579912618daa538ae831a63bdf367b3967a27b9fe4e93b83764ca1e3e35271be",
+          "bytes": 1008085,
+          "frames": 174,
+          "fps": 25.0
+        },
+        "error": {
+          "$type": "ApiError",
+          "code": "grasp_slip",
+          "details": {
+            "approach_contacts_felt": 0,
+            "extent_in_hand_m": null,
+            "finger_flexion_rad": 1.0343448473612034,
+            "finger_stall_min_rad": 0.02,
+            "finger_stall_rad": 0.02798444395510132,
+            "finger_stalls_rad": [
+              0.0247,
+              0.0077,
+              0.061,
+              0.0465,
+              0.0
+            ],
+            "fingers_gripping": 5,
+            "fingers_stalled": true,
+            "fingers_stalled_n": 3,
+            "fingertip_force_n": [
+              3.552,
+              1.392,
+              1.749,
+              2.038,
+              2.113
+            ],
+            "fingertips_loaded": 5,
+            "grip_loaded": true,
+            "grip_loaded_by": [
+              "finger_stall",
+              "fingertip_force"
+            ],
+            "hand_visible_fraction": 0.576,
+            "hand_visible_min": 0.5,
+            "held": "no",
+            "in_hand_source": "carried",
+            "lift_m": 0.12,
+            "place_hidden_by_nearer_fraction": 0.008611410118406888,
+            "place_hidden_by_robot_fraction": 0.22497308934337998,
+            "place_left": true,
+            "place_seen_through_fraction": 0.7459634015069968,
+            "place_still_fraction": 0.02045209903121636,
+            "place_visible_fraction": 0.7664155005382132,
+            "points_in_hand": 0,
+            "seen_in_hand": false,
+            "stall_wait_ticks": 25,
+            "target_seen_in_place": false,
+            "whole_object_geometry": "current_observation"
+          },
+          "message": "the target left its place and the hand is seen empty: it is not held",
+          "recoverable": true
+        },
+        "remaining_gap": "Level not retained after pickup. In-hand roll, shelf placement, wheel adjustment and release were not reached.",
+        "ordinary_skill_learning": "Nominal corridor acceptance and five loaded fingertips did not certify capture. Current recorded level rose at most13.026mm during120mm palm lift and ended on the table.",
+        "selection_note": "Sole physical first result is best; one later readonly acquisition repair refused without motion.",
+        "video_review": "Six original frames reviewed: level moves during closure/lift, falls out of its rest and ends on table; hand ends above it. Contact mechanism unresolved.",
+        "prepared_reference": {
+          "rows": 351,
+          "reference_sha256": "4d686bdaa6ea1a9dce865121ee5cfdd92895b9c1a379c4f83b7395f97db155a2",
+          "duration_s": 7.0200000000000005,
+          "minimum_planned_clearance_m": 0.06864833911423088,
+          "physical_rows_executed": 0,
+          "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/trace/calls/call-000004-prepare-inhand-interval/output.json",
+          "source_sha256": "6cde0233b6f927d5bc753c1482faeea3aace2f3d01099865f5a0152c2d319da4"
+        },
+        "pose_samples": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_pose_samples.json",
+          "sha256": "ac27bcd5fcc16948eb10cea99d69188821f54cac78bde4a88d5037eec72df818"
+        },
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_result.json",
+        "artifact_sha256": "3a59b55cf8066ed764911848746637713cf1653013b7844e33a84d60bd99664a",
+        "closeout": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_first_development/closeout.json",
+          "sha256": "b956252275033b46be310b2bd79a83224abc79845ec4f54a403b3ce1933923be"
+        },
+        "ordinary_lesson": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_first_development/ordinary_skill_lesson.json",
+          "sha256": "6561a3796393c981b894d2bb71f66c7bfa478700e066b9a7f77f8bc1d08840c7"
+        }
+      },
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T09:22:56.425113+00:00",
+      "elapsed_seconds": 944.731924,
+      "close_reason": "One actual acquisition failed; a physically motivated deeper capture was refused statically. Preserve sole physical result and advance.",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_first_development/closeout.json",
+        "sha256": "b956252275033b46be310b2bd79a83224abc79845ec4f54a403b3ce1933923be"
+      }
     },
     {
       "task_id": "t48_wheel_chock",
@@ -1401,7 +1735,7 @@
     }
   ],
   "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json",
-  "updated_utc": "2026-12-16T09:05:51.836643+00:00",
+  "updated_utc": "2026-12-16T09:22:56.425113+00:00",
   "disk_admission_mib": 3072,
   "disk_running_stop_mib": 1024
 }

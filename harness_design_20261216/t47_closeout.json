@@ -1,0 +1,103 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task_id": "t47_level_shelf",
+  "status": "closed_failed_ordinary_acquisition",
+  "closed_at_utc": "2026-12-16T09:22:40.947359+00:00",
+  "task_start_utc": "2026-12-16T09:07:11.693189+00:00",
+  "absolute_deadline_utc": "2026-12-16T09:37:11.693189+00:00",
+  "cumulative_wall_s": 929.25417,
+  "remaining_budget_s_at_close": 870.74583,
+  "close_reason": "The sole physical attempt failed to retain the level. One evidence-based deeper-capture repair was refused by the existing palm-clearance gate before motion. Operator directed closure; no further variant or relaxed gate.",
+  "task_success": false,
+  "provisional_pass": false,
+  "pending_owner_review": false,
+  "physical_attempt_count": 1,
+  "physical_development_repair_count": 0,
+  "first_and_best_physical_result": {
+    "same_single_attempt": true,
+    "selection_reason": "Only physical attempt; no meaningful task completion was observed. Static previews are not competing physical results.",
+    "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a",
+    "status": "ordinary_grasp_slip",
+    "failure_phase": "ordinary_grasp_lift",
+    "motion_ticks": 347,
+    "record_sha256": "b8c94a301b37f0f29a99bb666572ce2b59d8c921b719544bb440896a356183bd",
+    "video": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/runs/t47_fresh_frozen_chain_20261216/20261216T091758Z-ee87d95a/episode.mp4",
+      "sha256": "579912618daa538ae831a63bdf367b3967a27b9fe4e93b83764ca1e3e35271be",
+      "bytes": 1008085,
+      "frames": 174,
+      "fps": 25.0
+    },
+    "public_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_fresh_frozen_chain_20261216/public_result.json",
+    "public_result_sha256": "3a59b55cf8066ed764911848746637713cf1653013b7844e33a84d60bd99664a",
+    "public_skill_result_sha256": "d115344a4e50772be96353a87fd89d880aa1f3cabe71d29766ced9f15fd65018",
+    "unchanged": true
+  },
+  "observed_acquisition": {
+    "held": "no",
+    "verification_passed": false,
+    "points_in_hand": 0,
+    "fingertips_loaded": 5,
+    "maximum_level_root_rise_m": 0.013026118278503418,
+    "commanded_palm_lift_m": 0.12,
+    "initial_level_root_z_m": 0.954268753528595,
+    "final_level_root_z_m": 0.895997941493988,
+    "final_level_location": "on table, not retained; from public pose samples and operator public video review",
+    "exact_contact_failure_mechanism": "unresolved"
+  },
+  "repair": {
+    "hypothesis": "Reduce palm gap50mm to25mm for deeper capture, based on shallow measured level/palm relation and failed retention.",
+    "only_parameter_changed": "palm_gap_m",
+    "unchanged": [
+      "grasp region",
+      "yaw",
+      "approach",
+      "squeeze",
+      "closure",
+      "lift",
+      "collision margins",
+      "verification and S0 entry gates"
+    ],
+    "physical_hypothesis_tested": false,
+    "readonly_result": "refused",
+    "motion_ticks": 0,
+    "refusal": "palm shell clearance below existing5mm requirement",
+    "clearance_m": 0.0019755159628266454,
+    "required_m": 0.005,
+    "approach_fraction": 0.8823529411764706,
+    "public_preview": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_capture_repair/preview_result1.json",
+    "public_preview_sha256": "a05d73a1be58f45e36460000eeed08d7f8dcff3954047ba9b40b3854a32364ba"
+  },
+  "remaining_gap": "Level not retained after pickup. In-hand roll, shelf placement, wheel adjustment and release were not reached.",
+  "ordinary_skill_learning": {
+    "lesson_file": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t47_first_development/ordinary_skill_lesson.json",
+    "admission": "observational proposal only; not an admitted general capture skill",
+    "physical_label": "ordinary grasp retention failure in this specific condition"
+  },
+  "S0": {
+    "prepare_succeeded": true,
+    "prepared_rows": 351,
+    "executed": false,
+    "physical_motion_ticks": 0,
+    "outcome_label": null,
+    "experience_update": null,
+    "note": "Preparation acceptance proves software/nominal compatibility only. No S0 tracking or retention measurement occurred."
+  },
+  "F": {
+    "ordinary_scope": "not_applicable",
+    "held_entry_value": null,
+    "held_entry_scope": "unknown",
+    "training_label": null,
+    "training_sample_admitted": false
+  },
+  "boundaries": {
+    "no_task_rehearsal": true,
+    "no_ideal_grasp_initialization": true,
+    "no_object_attachment": true,
+    "no_gate_widening": true,
+    "no_extra_physical_retry": true,
+    "no_judged_channels_inspected_by_planner": true,
+    "no_ordinary_memory_used": true
+  },
+  "next_action": "Advance to next task; preserve first record/video and do not reopen this task without a new instruction."
+}
