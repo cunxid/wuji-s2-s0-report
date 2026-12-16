@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "finished_utc": "2026-12-16T02:23:59.055562+00:00",
+  "kind": "explicit patched-runtime numerical bug validation, not a new first attempt",
+  "task": "t02_crack_walnut",
+  "label": "t02_contact_solver_fix_20261216",
+  "run_folder": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/harness/runs/s0skill_v2_cases_t02_contact_solver_fix_20261216/20261216T021612Z-88e27ade",
+  "case_result_sha256": "291de4b902868fcf2de6fd02c6712766221b200793c5401e01da33332fce9370",
+  "record_sha256": "289e046b84195b396b5f23aa393fd4f3f5c21ea2d38fe949be0675ea2427f6fb",
+  "judged_word": "FAIL",
+  "native_executions": 1,
+  "rehearsals": 0,
+  "debug_native_executions_total": 2,
+  "reference_unchanged": true,
+  "predictor": null,
+  "runtime_patch": {
+    "base_release": "r16_link64_coverplan",
+    "module": "handson_bridge/s0_physics.py",
+    "sha256": "ba90bdc37612a8c5094560384991b6d0ed1d08f18e45d9631ada633554de192c",
+    "iterations_before": 10,
+    "iterations_after": 100,
+    "tolerance": 1e-08,
+    "timestep_s": 0.005,
+    "new_frozen_release_published": false
+  },
+  "headline": "爆飞已消除；抓取和手内转动恢复",
+  "description": "同一个冻结计划完整复跑 1270 行。锤子成功拿起，转动窗口每个采样步保持接触，相对手掌转动 79°（目标 90°）。后续没有碰到核桃，因此任务仍未成功。",
+  "metrics": {
+    "max_arm_error_mm": 1.9351643323898315,
+    "max_hammer_linear_speed_m_s": 0.8557144999504089,
+    "max_hammer_angular_speed_rad_s": 17.07048225402832,
+    "hammer_max_rise_m": 0.2795196771621704,
+    "all_qpos_finite": true
+  },
+  "comparison": [
+    [
+      "手锤接触控制步",
+      10,
+      1004
+    ],
+    [
+      "手锤峰值接触力",
+      "2507.57 N",
+      "12.05 N"
+    ],
+    [
+      "持握中的相对转角",
+      "未建立持握",
+      "79.0° / 目标 90°"
+    ],
+    [
+      "转动窗口采样接触率",
+      "0%",
+      "100%"
+    ],
+    [
+      "锤子与核桃接触控制步",
+      0,
+      0
+    ],
+    [
+      "自动任务判定",
+      "FAIL",
+      "FAIL"
+    ]
+  ],
+  "checks": {
+    "original_native_equal_through_complete_plan": true,
+    "all_16_saved_substeps_reproduce_exactly": true,
+    "solver_regression": "solver_fix_check.json",
+    "native_video_frames_inspected_s": [
+      5.5,
+      7.5,
+      12,
+      17,
+      21,
+      25
+    ]
+  },
+  "limits": [
+    "F bypassed; no predictor qualification",
+    "Old immutable r16 still retains its original solver budget; this diagnostic explicitly loads the shared fix",
+    "No other-task native regression or hardware validation",
+    "Task failure remains: zero hammer/walnut contact; no owner success override"
+  ]
+}

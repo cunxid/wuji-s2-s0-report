@@ -1,7 +1,24 @@
-<!doctype html><html lang='zh-CN'><head><base href="t02_heuristic_nof_20261216/"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Harness status · ordinary skills + S0 reorientation</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1250px;margin:24px auto;padding:0 18px;color:#202832;background:#f7f9fb}section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:18px;margin:18px 0}.traj{width:100%;height:580px;border:1px solid #cdd7e0;border-radius:8px}video{width:100%}a{color:#175fa5}</style></head><body>
-<aside id="hybrid-harness-status" aria-label="Latest harness scope" style="padding:20px;margin:0 0 20px;border:2px solid #3e7196;border-radius:10px;background:#eef6fc;color:#192b3b"><strong>最新：普通技能负责常规操作；S0 只负责手内重定向</strong><p>路由与文档已重组：17 个普通技能，普通阶段 F 不适用；S0 阶段 F 需要基于真实持握入口重新验证。普通控制 → S0 → 普通控制的连续交接仍待实现，尚无完整混合任务成功声明。</p><p>软件回归：214 项测试 + 46 项子测试通过；1 项既有耗时归因断言失败。本轮没有新仿真、探测或训练。</p><a href="/wuji-s2-s0-report/hybrid_harness_20261216/index.html">查看新的 harness 流程、技能与未完成项 →</a></aside>
-
-<aside id="v25-envelope-progress" aria-label="S0 模型开发进度" style="padding:14px 18px;margin:0 0 20px;border:1px solid #bdd3ed;border-radius:10px;background:#f2f7fd;color:#19202b">
+<!doctype html><html lang="zh-CN"><head><base href="t02_solver_fix_20261216/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>t02 · 锤子飞出问题修复验证</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#202832;background:#f7f9fb;max-width:1150px;margin:24px auto;padding:0 18px}
+section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:20px;margin:18px 0}
+h1,h2{line-height:1.3}video,img{width:100%;border-radius:8px}a{color:#175fa5}table{border-collapse:collapse;width:100%}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #d7dfe7}.scroll{overflow-x:auto}small,.muted{color:#526170}
+</style></head><body><h1>t02 · 锤子飞出问题修复验证</h1>
+<section><h2>爆飞已消除；抓取和手内转动恢复</h2><p>同一个冻结计划完整复跑 1270 行。锤子成功拿起，转动窗口每个采样步保持接触，相对手掌转动 79°（目标 90°）。后续没有碰到核桃，因此任务仍未成功。</p>
+<p>自动判定：<strong>FAIL</strong>。本页是一次修复验证，保留原始失败记录；不是新的首次尝试，也不代表混合控制交接已完成。</p></section>
+<section><h2>本次实际执行</h2><video controls playsinline preload="metadata" aria-label="t02 修复后的原始仿真录像"><source src="episode.mp4" type="video/mp4"></video>
+<p class="muted">原始录像，未剪辑。F 关闭，候选预演 0 次，修复配置完整执行 1 次。S0 模型、冻结轨迹、步长与控制频率均保留。</p>
+<div class="scroll"><table><thead><tr><th>物理记录</th><th>修复前</th><th>修复后</th></tr></thead><tbody><tr><th scope="row">手锤接触控制步</th><td>10</td><td>1004</td></tr><tr><th scope="row">手锤峰值接触力</th><td>2507.57 N</td><td>12.05 N</td></tr><tr><th scope="row">持握中的相对转角</th><td>未建立持握</td><td>79.0° / 目标 90°</td></tr><tr><th scope="row">转动窗口采样接触率</th><td>0%</td><td>100%</td></tr><tr><th scope="row">锤子与核桃接触控制步</th><td>0</td><td>0</td></tr><tr><th scope="row">自动任务判定</th><td>FAIL</td><td>FAIL</td></tr></tbody></table></div>
+<details><summary>查看动作关键帧</summary><img src="validation_frames.jpg" alt="从修复验证原始录像采样的动作关键帧"></details></section>
+<section><h2>根因：接触求解在收敛前被截断</h2>
+<p>完整机械臂、锤子和桌面场景沿用了浮动手训练中的 10 轮 Newton 求解上限。保存状态能逐位复现故障：锤子总角速度在一个 5ms 步里达到 41.62 rad/s。该状态实际需要 12 轮才收敛。</p>
+<p>共享仿真模块将上限从 <strong>10 改为 100</strong>，容差仍为 1e−8；满足容差就提前停止。同一个故障状态收敛后的角速度为 <strong>0.59 rad/s</strong>，求解梯度从 1.90 降到 1.05e−11。提高上限没有修改轨迹、碰撞材料、质量或手指控制。</p>
+<p><a href="solver_fix_check.json">物理回归检查</a> · <a href="solver_convergence.json">10/20/50/100 轮对比</a> · <a href="physics_fix.diff">共享代码改动</a> · <a href="public_execution.json">本次公开物理数据</a> · <a href="summary.json">验证来源和限制</a></p></section>
+<section><h2>原始冻结参考</h2><p>调试复跑使用同一个任务输入来隔离物理问题；没有重新挑选经验或拼接历史动作。下列 3D 页面只展示参考，不是本次实测轨迹。</p>
+<p><a href="../t02_heuristic_nof_20261216/view.html#run=plan">任务关键点</a> · <a href="../t02_heuristic_nof_20261216/dense/view.html#run=generated">完整冻结参考</a></p></section>
+<section><h2>验证范围</h2><p>本次使用 r16 加明确记录的共享 physics 模块修复。旧冻结 release、F 指针和另一线程的 harness 重组保持原状；新版冻结 release 尚未发布。其他任务和真实硬件未验证。</p></section>
+<aside id="hybrid-harness-status" aria-label="Latest harness scope" style="padding:20px;margin:0 0 20px;border:2px solid #3e7196;border-radius:10px;background:#eef6fc;color:#192b3b"><strong>最新：普通技能负责常规操作；S0 只负责手内重定向</strong><p>路由与文档已重组：17 个普通技能，普通阶段 F 不适用；S0 阶段 F 需要基于真实持握入口重新验证。普通控制 → S0 → 普通控制的连续交接仍待实现，尚无完整混合任务成功声明。</p><p>软件回归：214 项测试 + 46 项子测试通过；1 项既有耗时归因断言失败。本轮没有新仿真、探测或训练。</p><a href="/wuji-s2-s0-report/hybrid_harness_20261216/index.html">查看新的 harness 流程、技能与未完成项 →</a></aside><aside id="v25-envelope-progress" aria-label="S0 模型开发进度" style="padding:14px 18px;margin:0 0 20px;border:1px solid #bdd3ed;border-radius:10px;background:#f2f7fd;color:#19202b">
 <strong>历史完整参考 F：采集与训练记录</strong>
 <p id="v25-envelope-progress-text" style="margin:6px 0">采集已结束，共享仿真已交还；新 F 使用现有记录训练。</p>
 <a href="/wuji-s2-s0-report/v25_object_envelope_20261215/index.html">查看全部物体、探测进度与预测结果</a>
@@ -29,14 +46,4 @@
   updateEnvelopeProgress();
   setInterval(updateEnvelopeProgress, 60000);
 })();
-</script><nav><a href='https://cunxid.github.io/wuji-s2-s0-report/index.html'>报告首页</a></nav><h1>t02_crack_walnut · heuristic_nof_20261216</h1><section><h2>后续开发尝试（不替代首次结果）</h2><p>自动判定：<strong>FAIL</strong> · 状态：finished · 预演：0 · 实际执行：1</p><p>耗时：408.0 秒（开始至结束墙钟时间）</p></section><section><h2>本次结果：抓取时失稳，未拿稳锤子</h2>
-<p>F 按要求关闭，值为 null。离线比较 8 个候选，几何 C=1、机械臂 I=0.2461；实际只执行 1 次 S0，预演 0 次。自动结果仍为 <strong>FAIL</strong>。</p>
-<p>手与锤子仅接触 10 个控制步（约 0.2 秒），峰值接触力约 2508 N，随后锤子飞出；锤子与核桃接触为 0。接触前腕部跟踪误差小于 0.802 mm，第 59 个参考行开始出现明显偏离。视频和公开物理记录确认接触阶段失稳，具体物理或数值根因尚未证实。</p>
-<p>本次未建立稳定抓持。飞出去后的旋转不算手内转动；转速与敲击能力在这次执行中均未得到验证。全部 1270 行仍执行完毕，未触发执行保护停止。</p>
-<figure><img src="acquisition_frames.jpg" alt="原始视频六帧：手接近桌面锤子，随后机械臂偏离并将锤子弹飞" style="width:100%;height:auto"><figcaption>原始视频抽帧，标签为视频时间。</figcaption></figure>
-<p><a href="public_execution.json">公开物理测量</a> · <a href="acquisition_diagnosis.json">接触阶段诊断</a> · <a href="acquisition_observation.json">分阶段经验记录</a></p></section>
-<section><h2>经验提供抓取条件与速度，不提供旧轨迹</h2>
-<p>本次经验给出：锤子网格原点在 S0 腕坐标系约 [60, −5, 135] mm，总距离约 150 mm；锤柄轴向约 [0.46, 0.89, 0]；绕长轴转 90°、用时 6 秒，平均指令速度 15°/s。坐标针对这个网格与腕部定义，并非指尖到表面的距离。</p>
-<p>规划据此比较当前抓姿，保持九个物体关键点。经验没有返回录制编号、精确抓姿或轨迹，也没有改写计划或拼接拾取段。正常抓姿生成器仍使用既有抓姿库。</p>
-<p>这些是有限配置下的观测条件，尚无经验证的距离容差或安全速度范围。本次失败已单独保存，尚未纳入不可变检索记忆。属于人工指导的开发尝试，不作为新的零样本成功证据。</p>
-<p><a href="heuristics_used.json">本次实际采用的启发式条件与选择记录</a></p></section><section><h2>冻结计划：配对稀疏关键点与完整稠密参考</h2><iframe class='traj' src='view.html#run=plan' title='稀疏配对关键点'></iframe><iframe class='traj' src='dense/view.html#run=generated' title='完整配对参考'></iframe><p>物体与腕部位置及姿态来自同一份保存行；这里是计划，实际执行见原始视频。</p></section><section><h2>实际执行原始视频</h2><video controls playsinline preload='metadata' src='episode.mp4'></video><p>原始字节复制，未重新渲染或补帧。</p></section><section><h2>范围与产物</h2><ul><li>3D 只展示冻结的物体与腕部参考，不代表实际轨迹；其他场景物件使用简化视图。</li><li>自动判定保持原值；开发尝试不替代原始首次尝试，也不计为编号审计通过。</li></ul><p><a href='result.json'>公开结果</a> · <a href='summary.json'>摘要与源哈希</a> · <a href='artifacts.json'>导出产物哈希</a></p></section></body></html>
+</script></body></html>

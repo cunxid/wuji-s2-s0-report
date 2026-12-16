@@ -1,0 +1,35 @@
+--- ../wuji-rl-gmt-releases/r16_link64_coverplan/handson_bridge/s0_physics.py	2026-12-14 02:04:34.823877413 -0500
++++ handson_bridge/s0_physics.py	2026-12-15 21:15:52.067966230 -0500
+@@ -5,7 +5,7 @@
+   unset / rig   nothing here is called: the scene file is loaded and stepped exactly as before.
+   train         (1) contact, (2) finger servos, (3) joint ranges / target clip, (4) link inertias of the
+                 right hand as in training; the rig's stepping (the scene file's timestep, Euler, ...) is kept.
+-  train+step    the same, plus (5) training's stepping for the WHOLE world (arm and scene included).
++  train+step    the same, plus (5) training stepping with a larger native-world solver budget.
+ 
+ cosim.py selects the S0 profile and passes its hand MJCF to load(); the current Link64 profile
+ uses right_mjlab_cover.xml. Geometry, joint settings, servos and inertia come from that supplied
+@@ -44,12 +44,12 @@
+ # Here: meshes keep the rig's bits (contype 2 / conaffinity 5: they meet the scene's and the table's geoms and not each
+ # other, 2 & 5 = 0), capsules get a bit no geom of the scene uses (capsule x capsule only, as in training).
+ 
+-# ---- (5) stepping, training values (S0_PHYSICS=train+step only)
++# ---- (5) stepping (S0_PHYSICS=train+step only); native contact solver budget differs from training.
+ STEP = {
+     'timestep': 0.005,                                     # SRC/tasks/single_hand_tracking/config/wh120/env_cfgs/base_env_cfg.py:346; YAML:2141
+     'integrator': int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST),  # base_env_cfg.py:347; YAML:2142
+     'solver': int(mujoco.mjtSolver.mjSOL_NEWTON),          # MJLAB/sim/sim.py:99; YAML:2146
+-    'iterations': 10,                                      # base_env_cfg.py:348; YAML:2147
++    'iterations': 100,                                     # full-world contacts can need >10 Newton iterations; tolerance still stops early
+     'ls_iterations': 20,                                   # base_env_cfg.py:349; YAML:2149
+     'tolerance': 1e-8,                                     # MJLAB/sim/sim.py:101; YAML:2148
+     'ls_tolerance': 0.01,                                  # MJLAB/sim/sim.py:103; YAML:2150
+@@ -375,7 +375,7 @@
+ 
+ 
+ def set_stepping(m):
+-    """(5) training's stepping for the whole world; returns the list of (field, old, new)."""
++    """(5) native stepping with converged contacts; returns the list of (field, old, new)."""
+     out = []
+     for k, v in STEP.items():
+         o = getattr(m.opt, k)
