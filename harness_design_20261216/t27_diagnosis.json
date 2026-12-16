@@ -1,0 +1,367 @@
+{
+  "schema": "ordinary_grasp_operator_diagnosis.v1",
+  "scope": "Offline engineering evidence; no task plan, retry, parameter search or source change.",
+  "run_directory": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c",
+  "public_target_id": 77,
+  "conclusion": "Ordinary scripted acquisition did not retain the target through lift. The skill completed its commanded motion, then correctly reported grasp_slip at final verification. S0 interval execution was never reached.",
+  "failure_phase": {
+    "confirmed": "Target is visibly below the hand during the lift phase; final post-rest verification finds an empty hand.",
+    "video_observations": [
+      {
+        "video_s": 5.2,
+        "observation": "Target visible within the closing hand; this frame alone does not prove stable grasp."
+      },
+      {
+        "video_s": 6.2,
+        "observation": "Target visibly below the hand while the lift is still underway."
+      },
+      {
+        "video_s": 6.6,
+        "observation": "Clear separation between raised hand and target below it."
+      },
+      {
+        "video_s": 8.4,
+        "observation": "Hand remains empty at final rest."
+      }
+    ],
+    "video_timing": "25 fps, 211 frames; frame times approximate control time to within one video frame.",
+    "exact_contact_loss_tick": "unknown; returned force samples are seven rows apart and no privileged contact channels were read"
+  },
+  "motion": {
+    "steps_executed": 421,
+    "dt_s": 0.02,
+    "execution_ok": true,
+    "guard_stop": false,
+    "phase_rows": [
+      {
+        "phase": "grasp/pregrasp",
+        "first_row": 0,
+        "last_row": 135,
+        "start_s": 0.0,
+        "end_s_exclusive": 2.72
+      },
+      {
+        "phase": "grasp/approach",
+        "first_row": 136,
+        "last_row": 175,
+        "start_s": 2.72,
+        "end_s_exclusive": 3.52
+      },
+      {
+        "phase": "grasp/close",
+        "first_row": 176,
+        "last_row": 260,
+        "start_s": 3.52,
+        "end_s_exclusive": 5.22
+      },
+      {
+        "phase": "grasp/firm",
+        "first_row": 261,
+        "last_row": 280,
+        "start_s": 5.22,
+        "end_s_exclusive": 5.62
+      },
+      {
+        "phase": "grasp/lift",
+        "first_row": 281,
+        "last_row": 370,
+        "start_s": 5.62,
+        "end_s_exclusive": 7.42
+      },
+      {
+        "phase": "grasp/rest",
+        "first_row": 371,
+        "last_row": 420,
+        "start_s": 7.42,
+        "end_s_exclusive": 8.42
+      }
+    ],
+    "palm_error_max_m": 0.005062978330076002,
+    "palm_error_mean_m": 0.0005400002364180222,
+    "joint_error_max_rad": 0.0063304924912874205,
+    "verification_tick": 421
+  },
+  "final_public_evidence": {
+    "place_left": true,
+    "seen_in_hand": false,
+    "points_in_hand": 0,
+    "hand_visible_fraction": 0.584,
+    "hand_visible_min": 0.5,
+    "grip_loaded": false,
+    "fingers_gripping": 2,
+    "fingers_stalled_n": 2,
+    "fingertip_force_n": [
+      1.536,
+      0.716,
+      0.689,
+      0.694,
+      1.566
+    ],
+    "held": "no"
+  },
+  "force_trace": {
+    "finger_order": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "little"
+    ],
+    "estimates_are": "Robot servo-derived fingertip-force estimates, not measured target-specific contact forces.",
+    "samples": [
+      {
+        "row": 238,
+        "estimated_force_n": [
+          7.9,
+          2.56,
+          2.01,
+          2.82,
+          4.1
+        ],
+        "fingers_at_least_1N": 5
+      },
+      {
+        "row": 259,
+        "estimated_force_n": [
+          7.13,
+          2.09,
+          2.18,
+          2.36,
+          3.38
+        ],
+        "fingers_at_least_1N": 5
+      },
+      {
+        "row": 266,
+        "estimated_force_n": [
+          2.65,
+          1.03,
+          1.15,
+          1.36,
+          1.51
+        ],
+        "fingers_at_least_1N": 5
+      },
+      {
+        "row": 273,
+        "estimated_force_n": [
+          2.33,
+          0.87,
+          1.08,
+          1.23,
+          1.63
+        ],
+        "fingers_at_least_1N": 4
+      },
+      {
+        "row": 280,
+        "estimated_force_n": [
+          2.21,
+          0.72,
+          0.94,
+          1.11,
+          1.69
+        ],
+        "fingers_at_least_1N": 3
+      },
+      {
+        "row": 287,
+        "estimated_force_n": [
+          2.09,
+          0.6,
+          0.8,
+          0.98,
+          1.72
+        ],
+        "fingers_at_least_1N": 2
+      },
+      {
+        "row": 294,
+        "estimated_force_n": [
+          2.01,
+          0.55,
+          0.6,
+          0.79,
+          1.7
+        ],
+        "fingers_at_least_1N": 2
+      },
+      {
+        "row": 308,
+        "estimated_force_n": [
+          1.64,
+          0.54,
+          0.66,
+          0.73,
+          1.67
+        ],
+        "fingers_at_least_1N": 2
+      },
+      {
+        "row": 371,
+        "estimated_force_n": [
+          1.54,
+          0.63,
+          0.66,
+          0.64,
+          1.6
+        ],
+        "fingers_at_least_1N": 2
+      },
+      {
+        "row": 420,
+        "estimated_force_n": [
+          1.54,
+          0.72,
+          0.69,
+          0.69,
+          1.57
+        ],
+        "fingers_at_least_1N": 2
+      }
+    ],
+    "first_lift_sample_with_fewer_than_three_fingers_at_1N": 287,
+    "force_branch_remains_below_threshold_at_every_later_returned_sample": true,
+    "limit": "Per-row stall counts are not returned here; these force counts alone do not establish the complete per-row grip_loaded predicate."
+  },
+  "controller_ownership": {
+    "prepared_interval_ok": true,
+    "preparation_tick": 0,
+    "ordinary_policy_bound": false,
+    "ordinary_policy_ran": false,
+    "ordinary_hand_schedule": [
+      {
+        "row": 0,
+        "mode": "cup",
+        "ramp_ticks": 20
+      },
+      {
+        "row": 176,
+        "mode": "close",
+        "ramp_ticks": 60
+      },
+      {
+        "row": 261,
+        "mode": "firm",
+        "ramp_ticks": 0
+      }
+    ],
+    "ordinary_reference_schedule_empty": true,
+    "execute_inhand_interval_called": false,
+    "source_evidence": "prepare_s0 resets bound=False after loading and verifies qpos/qvel/ctrl/time unchanged. _tick performs policy inference only when bound; unbound firm uses measured joint snapshot. No evidence of prepared-S0 control leakage in this run."
+  },
+  "reusable_ordinary_skill_implication": {
+    "established_limit": "A feasible collision-aware path and completed close/firm dwell did not establish retained grasp. The final post-lift check correctly blocked dependent S0 execution.",
+    "source_evidenced_transition": "Unbound firm sets flexion targets to measured joints at transition plus squeeze offsets, rather than preserving the preceding close targets. Therefore a stalled close can receive lower targets when firm starts.",
+    "observed_transition": {
+      "firm_start_row": 261,
+      "close_thumb_targets_rad": [
+        1.0,
+        -0.6,
+        1.0,
+        0.8
+      ],
+      "persisted_firm_thumb_targets_rad": [
+        0.7011579435476147,
+        -0.6455347778544884,
+        0.8345356338005129,
+        0.8383110607337819
+      ],
+      "thumb_first_flexion_target_change_rad": -0.29884205645238526,
+      "thumb_third_joint_target_change_rad": -0.16546436619948712,
+      "estimated_thumb_force_before_transition_row259_N": 7.13,
+      "estimated_thumb_force_after_transition_row266_N": 2.65
+    },
+    "causal_status": "Consistent with reduced closure preload before lift, but not a demonstrated root cause of slip. Geometry/contact placement, friction and dynamics are not isolated by this single run.",
+    "development_scope": "General close-to-firm load continuity and retention through lift deserve ordinary-skill validation; no task-specific replacement parameters or plan are proposed."
+  },
+  "evidence_files": [
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/source/program-result.json",
+      "sha256": "c6e5aebf4d372c2170cc41420949bb9cc9b76240df5f582b3fa3448c01959a3f"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/trace/calls/call-000012-grasp-scripted/output.json",
+      "sha256": "bec762a593c37df854b77fc23fdd9cb2511a8de6abcb1109b0cc522e11493c1a"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/trace/calls/call-000007-prepare-inhand-interval/output.json",
+      "sha256": "ddbb94d35bacb4b4b3f03cbb589073518ea3824e721b604e4064cb1f828d1737"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/trace/calls/call-000019-execute-plan/output.json",
+      "sha256": "d4336117f683a0d5d7019a2973158f7c0e52c4b3d682642695febbd996e58878"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/logs/program.stdout",
+      "sha256": "38a18664d9834e30f1f5fca4208041d2df7ad9086645f4e8b5bfc37c799c2eee"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/episode.mp4",
+      "sha256": "88075871a3bdb339f91c9e574e0101999a4b7e0eafc147c58719256bb9787101"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/ordinary_grasp_phase_frames.jpg",
+      "sha256": "42a39ba8b00be3ba60510e71451121cfc85681279aac94759705d659fb1519e8"
+    }
+  ],
+  "source_references": {
+    "/home/jimmy/workspace/wuji-rl-gmt/handson_bridge/skill_server.py": {
+      "sha256": "30d9e079ef65b28200e295a6cab1df29b7eb4fa4513ef754b7b624dff3d13cad",
+      "references": [
+        {
+          "needle": "def _set_hand(",
+          "line": 357
+        },
+        {
+          "needle": "elif mode == 'firm':",
+          "line": 378
+        },
+        {
+          "needle": "if self.bound:",
+          "line": 428
+        }
+      ]
+    },
+    "/home/jimmy/workspace/wuji-rl-gmt/handson_bridge/s0_interval.py": {
+      "sha256": "793765273335b70e58d9e3bcce9a3941a773b66bff1239cd9e1c39054eb20bc6",
+      "references": [
+        {
+          "needle": "state_before = (self.hd.qpos.copy()",
+          "line": 229
+        },
+        {
+          "needle": "self.bound = False",
+          "line": 234
+        },
+        {
+          "needle": "def op_execute_s0(",
+          "line": 425
+        }
+      ]
+    },
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/cap/api.py": {
+      "sha256": "6cb5fdc86da6ded46abd3ae0f2a75d9abdb423fd2959b09f291f6ccb82ea0093",
+      "references": [
+        {
+          "needle": "def grip_load(",
+          "line": 1348
+        },
+        {
+          "needle": "def _held_answer(",
+          "line": 2705
+        },
+        {
+          "needle": "def _grasp_scripted_parts(",
+          "line": 7720
+        }
+      ]
+    }
+  },
+  "limits": [
+    "No native scene, replay, new task plan, planner interaction or parameter search was run.",
+    "No task.json, judge/evaluation files, record.npz, m_*/hook_* channels or meta.scene_hook were read.",
+    "Only this current public run video/results and shared source informed the diagnosis; prior task outcomes were not used.",
+    "Sources remained unchanged; this evidence does not establish a unique physical root cause."
+  ]
+}

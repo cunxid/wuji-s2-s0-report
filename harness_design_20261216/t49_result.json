@@ -1,0 +1,72 @@
+{
+  "schema": "public_hybrid_attempt_result_v1",
+  "created_utc": "2026-12-16T06:18:44.430849+00:00",
+  "task_id": "t49_weigh_orange",
+  "task_version": 2,
+  "kind": "labelled_development_no_rehearsal",
+  "label": "t49_first_development_schema2_hybrid_20261216",
+  "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/runs/t49_first_development_schema2_hybrid_20261216/20261216T061802Z-650f6b7c",
+  "motion_ticks": 417,
+  "simulation_seconds": 8.34,
+  "status": "ordinary_grasp_slip_before_s0",
+  "first_failure_phase": "ordinary_grasp_lift",
+  "prepare_s0": "passed_native",
+  "S0_executed": false,
+  "S0_labels": null,
+  "F": null,
+  "F_scope": "unknown_held_entry_unvalidated",
+  "task_effect": "unobserved",
+  "confirmed_pass": false,
+  "provisional_pending_review": false,
+  "automatic_verdict": null,
+  "evaluated": false,
+  "verification": "target left original position; current hand depth shows no held target",
+  "final_points_in_hand": 0,
+  "source_stable": true,
+  "program_error": {
+    "$type": "ApiError",
+    "code": "execution_failed",
+    "details": {
+      "exception_type": "NameError"
+    },
+    "message": "program execution failed: NameError: name 'RuntimeError' is not defined",
+    "recoverable": true
+  },
+  "video": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/runs/t49_first_development_schema2_hybrid_20261216/20261216T061802Z-650f6b7c/episode.mp4",
+    "sha256": "71ac9da7198dc80c742068869ec5d43225df9166e11c5c7d32452758ba93a656",
+    "bytes": 715408
+  },
+  "public_evidence_sha256": {
+    "source/program-result.json": "b093f0d945bb97f184c26501b84b3d4dc6aaa1d60c75fb5304b628c037c92826",
+    "logs/program.stdout": "03016ef16b9fc077891a1ff8f49050e19a9b023cf9ba83ecf890297393f8cb5b"
+  },
+  "calls": [
+    {
+      "tool": "get_observation",
+      "ok": true,
+      "failure_code": null
+    },
+    {
+      "tool": "locate_objects",
+      "ok": true,
+      "failure_code": null
+    },
+    {
+      "tool": "locate_objects",
+      "ok": true,
+      "failure_code": null
+    },
+    {
+      "tool": "prepare_inhand_interval",
+      "ok": true,
+      "failure_code": null
+    },
+    {
+      "tool": "grasp_scripted",
+      "ok": false,
+      "failure_code": "grasp_slip"
+    }
+  ],
+  "no_target_rehearsal": true
+}

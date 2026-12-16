@@ -10,23 +10,24 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：goal 持续执行中；本轮实际动作 0 / 50，确认通过 0，暂计通过 0。** 已按任务规划、精确资产绑定、共享接口工程并行分工；原生仿真始终串行。纸镇 t27 的一次有针对性抓取修正版通过只读路径检查，正在冻结完整执行程序。没有新 S0 rollout，因此没有把规划拒绝记成 S0 物理失败。
+**当前状态：goal 持续执行中；本轮实际动作 2 / 50，确认通过 0，暂计通过 0。** 纸镇和橙子的完整冻结程序都已进入真实仿真；两次均在普通抓取阶段滑落，S0 执行次数仍为 0。任务规划、共享控制诊断与报告并行，原生仿真串行。
 
 | 当前项 | 最新证据 | 下一步 |
 | --- | --- | --- |
-| t03 / t04 | 冻结程序在动作前被 IK 拒绝；预先声明的有限修复已保留。 | 本轮暂缓，优先推进可形成完整调用链的任务。 |
-| t05 / t07 | t05 接近碰撞、后续端点不可达；t07 请求的抓取 IK 不可达，盖板接触组合仍有缺口。均 0 motion ticks。 | 保留原始证据，等待可复用能力改进。 |
-| t27 纸镇 | 第一份抓取预览法兰净距 4.53 mm，未达 5 mm；唯一修正将掌心间距加 5 mm 后通过，421 行计划、法兰最小净距 7.25 mm。 | 冻结抓取 → 边移边转正 → 压住海报 → 放开的完整程序，随后真实执行。预览不证明抓住。 |
-| t49 称橙子 | 完整任务草案已有；精确视觉网格 + 原生球体碰撞不能被旧 mesh-only S0 绑定表达。已取消无助于解决此缺口的抓取预览。 | 工程 agent 补精确球体契约；不改碰撞形状、不拿代理网格替代。 |
-| 共用 S0 / 感知 | 指定部件接触接口和 pose 时间序列已实现，516 项离线检查通过；当前 t07/t27/t49 GT 已含 body 分组与碰撞资格。 | 原生连续交接与物理效果待验证；F 保持 unknown。 |
+| [t27 纸镇：视频与计划](t27.html) | 421 ticks / 8.42 秒普通抓取；物体离开原处，终点手中物体点数为 0。S0 路径准备通过，转动未执行。 | 分析普通抓取的闭合 → firm → 抬起过程，改共用技能；保留本次失败。 |
+| [t49 称橙子：视频与计划](t49.html) | 417 ticks / 8.34 秒普通抓取，同样未保持物体。精确视觉网格 + 原生球体绑定通过；701 行 S0 参考未执行。 | 同一普通抓持问题进入共享诊断；sandbox 错误报告缺口已修复，134 项相关检查通过。 |
+| t03 / t04 / t05 / t07 | IK 或抓取接近净空检查在动作前拒绝，均 0 motion ticks。 | 原始结果和有限修复已保存，待共用能力改善再回访。 |
+| 共用 S0 / 感知 | 精确 mesh / sphere 绑定、训练匹配物理及原生 S0 准备已通过；指定部件接触接口通过 516 项离线检查。 | 连续 ordinary → S0 → ordinary 和实际接触效果仍待验证；F 保持 unknown。 |
 
-<details><summary>已完成的软件与当前限制</summary>
+**视频口径：**两段都是未经修改的真实普通控制器录像。旁边的 S0 关键点是动作前冻结的计划，没有执行。抓取失败不写成 S0 跟踪失败，也不产生新的 S0 / F 标签。两次都没有接近任务完成，因此不暂计通过。
 
-GT 感知、功能点动作、连续 handoff、wrist/object 配对参考和结果 intake 已接线。覆盖右手几何已匹配当前 S0，普通 `tool_contact_path` 已有工具接触许可与整段过载停止。工具签名现在明确 Pose 的 frame、IK 多解矩阵和 sandbox 全局调用方式；本地变量不会再误触旧工具禁用检查。
+<details><summary>共享软件进展与当前限制</summary>
 
-新增碰撞拒绝位置/接触区域诊断通过 529 项相关检查，不改变原判断；公开部件元数据通过 15 项感知/接口检查。公开说明筛选优先推进纸镇、称橙子等允许空中 S0 转动的完整任务，排序不代表已验证可行。
+GT 感知、功能点动作、连续 handoff、配对 wrist/object 参考和结果 intake 已接线。精确球体支持保留原生碰撞形状；完整网格比较修复了数值舍入误拒绝；recipe 绑定支持完整 supplier/clip 标识。这些修复均保留来源和旧拒绝记录，相关 163 项检查通过。
 
-这些是软件与只读规划证据。连续 ordinary → S0 → ordinary、实际工具接触、单指效果和 held-entry F 仍未完成物理验证。旧测试中还有一处左右手镜像假设与覆盖右手标定不符，单独保留为已知测试问题。历史主人接受的任务记录不冒充本轮新结果。
+sandbox 已补入标准 RuntimeError，134 项相关检查通过；只修正停止原因的报告，不改善物理抓取。t27 的公开指力估计在 close 切换到 firm 后下降，视频中物体在抬起阶段离开手。当前正在检查普通控制器是否丢失闭合预载；这是待验证解释，尚未证明唯一根因。工具公开说明也已补全返回类型、预期手姿和支撑测量边界。
+
+连续控制交接、实际工具接触、单指效果及 held-entry F 仍未完成物理验证。既有主人接受记录与本轮新结果分开；旧测试的一处左右手镜像假设仍作为已知问题保留。
 
 </details>
 
@@ -728,8 +729,8 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | Source | What was checked |
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `6dce93fca873` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `4081b81728fd` |
-| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `bb183120795f` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `dd4a571a80b0` |
+| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `6cb5fdc86da6` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `6a3e32c80c6b` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
@@ -745,8 +746,8 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/dexharness/cap/s0_interval.py` | Overnight implementation · SHA `0cf2c035fc2b` |
 | `s2/dexharness/cap/learning.py` | Overnight implementation · SHA `821d88de2dcf` |
 | `handson_bridge/s0_interval.py` | Overnight implementation · SHA `793765273335` |
-| `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `251b2bfe3650` |
-| `handson_bridge/skill_server.py` | Overnight implementation · SHA `fbf3484e5ca0` |
+| `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `0df03e543bb5` |
+| `handson_bridge/skill_server.py` | Overnight implementation · SHA `30d9e079ef65` |
 | `handson_bridge/skill_wire.py` | Overnight implementation · SHA `2a3ec2391c6e` |
 | `handson_bridge/s0_physics.py` | Overnight implementation · SHA `835928da09dc` |
 | `s2/dexharness/cap/adapters/wire_codec.py` | Overnight implementation · SHA `24b65be5becf` |
@@ -754,3 +755,4 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/dexharness/cap/providers/simulator.py` | Overnight implementation · SHA `3dbead767b2e` |
 | `s2/dexharness/cap/providers/collision.py` | Overnight implementation · SHA `3e03f7d9a6ed` |
 | `s2/dexharness/cap/providers/planner.py` | Overnight implementation · SHA `31b59e5ef82a` |
+| `s2/dexharness/cap/runtime.py` | Overnight implementation · SHA `f4ed3a8826d9` |
