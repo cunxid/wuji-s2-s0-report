@@ -1,56 +1,263 @@
-<!doctype html><html lang="zh-CN"><head><base href="t02_solver_fix_20261216/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>t02 · SOLVED · 用户确认验收</title><style>
-body{font:16px/1.6 system-ui,sans-serif;color:#202832;background:#f7f9fb;max-width:1150px;margin:24px auto;padding:0 18px}
-section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:20px;margin:18px 0}
-h1,h2{line-height:1.3}video,img{width:100%;border-radius:8px}a{color:#175fa5}table{border-collapse:collapse;width:100%}
-th,td{padding:10px;text-align:left;border-bottom:1px solid #d7dfe7}.scroll{overflow-x:auto}small,.muted{color:#526170}
-</style></head><body>
-<aside id="current-harness-status" style="margin:16px;padding:18px;border:2px solid #47789a;border-radius:10px;background:#eef6ff;color:#18354a;font:16px/1.6 system-ui"><strong>2026-12-16 · 共享修复 / 无新增物理执行</strong><p>快照 2026-12-16T10:29:56.719153+00:00。生产 hybrid 接口现在复用 typed attribute / mapping 访问说明；仅 2 项 runtime 源文件改变，423 项 focused tests 通过。抓取、控制器与接触行为未变，新增 native episodes 为 0。当前软件 pins 与末次实际执行 pins 分列，不改写旧结果。接触许可扩张仍是未实施提案。</p><p>本轮仍为 50 项关闭、14 项有实际动作，新增确认 / 暂计通过均为 0；只有 t14 接纳 S0 入口（17 交接 ticks、0 参考行），50/50 未达成。首试 / 最佳原视频及历史主人接受记录保留。下一项独立 30 分钟、通用夹具、最多 2 次 native episodes 的普通抓取开发批次待主人授权；未重开任务预算。现有 2 native / 4 agents 与资源门槛继续保留。</p><a href="../harness_design_20261216/index.html#postround-shared-fixes">共享修复、学习摘要与独立审计 →</a></aside>
-
-
-<aside id="hammer-overlap-status" aria-label="Latest hammer timing comparison" style="padding:20px;margin:0 0 20px;border:2px solid #43845a;border-radius:10px;background:#eef7f1;color:#20382a"><strong>最新：S0 可以一边手内旋转，一边平移手腕</strong><p>实际锤子、完整拾取、同一 S0：90° 转动与 20 cm 平移同时完成，名义样本跟踪通过，运动耗时 6 秒（顺序执行 12 秒）。小扰动下持续持握/转动检查为 4/6 对 3/6；两种方式都有敏感性，尚不能断言同时运动更可靠。</p><a href="../hammer_overlap_20261216/index.html">查看对比视频、误差曲线与最近讨论总结 →</a></aside>
-
-<h1>t02 · SOLVED · 用户确认验收</h1>
-<section id="owner-acceptance"><h2>SOLVED · 用户确认验收</h2><p>用户确认本次状态算解决。爆飞已消除：同一个冻结计划完整执行 1270 行，锤子成功拿起，相对手掌转动 79°（目标 90°），转动窗口每个采样步保持接触。没有碰到核桃；自动判定保留为 FAIL。</p>
-<p>验收原话：<q>This status is considered solve</q>。本次明确验收绑定任务版本 7 与此录像对应的执行记录；不代表核桃已被击中或敲开。<a href="owner_acceptance.json">验收记录</a></p>
-<p>自动判定：<strong>FAIL</strong>。本页是一次修复验证，保留原始失败记录；不是新的首次尝试，也不代表混合控制交接已完成。</p></section>
-<section><h2>本次实际执行</h2><video controls playsinline preload="metadata" aria-label="t02 修复后的原始仿真录像"><source src="episode.mp4" type="video/mp4"></video>
-<p class="muted">原始录像，未剪辑。F 关闭，候选预演 0 次，修复配置完整执行 1 次。S0 模型、冻结轨迹、步长与控制频率均保留。</p>
-<div class="scroll"><table><thead><tr><th>物理记录</th><th>修复前</th><th>修复后</th></tr></thead><tbody><tr><th scope="row">手锤接触控制步</th><td>10</td><td>1004</td></tr><tr><th scope="row">手锤峰值接触力</th><td>2507.57 N</td><td>12.05 N</td></tr><tr><th scope="row">持握中的相对转角</th><td>未建立持握</td><td>79.0° / 目标 90°</td></tr><tr><th scope="row">转动窗口采样接触率</th><td>0%</td><td>100%</td></tr><tr><th scope="row">锤子与核桃接触控制步</th><td>0</td><td>0</td></tr><tr><th scope="row">自动任务判定</th><td>FAIL</td><td>FAIL</td></tr></tbody></table></div>
-<details><summary>查看动作关键帧</summary><img src="validation_frames.jpg" alt="从修复验证原始录像采样的动作关键帧"></details></section>
-<section><h2>根因：接触求解在收敛前被截断</h2>
-<p>完整机械臂、锤子和桌面场景沿用了浮动手训练中的 10 轮 Newton 求解上限。保存状态能逐位复现故障：锤子总角速度在一个 5ms 步里达到 41.62 rad/s。该状态实际需要 12 轮才收敛。</p>
-<p>共享仿真模块将上限从 <strong>10 改为 100</strong>，容差仍为 1e−8；满足容差就提前停止。同一个故障状态收敛后的角速度为 <strong>0.59 rad/s</strong>，求解梯度从 1.90 降到 1.05e−11。提高上限没有修改轨迹、碰撞材料、质量或手指控制。</p>
-<p><a href="solver_fix_check.json">物理回归检查</a> · <a href="solver_convergence.json">10/20/50/100 轮对比</a> · <a href="physics_fix.diff">共享代码改动</a> · <a href="public_execution.json">本次公开物理数据</a> · <a href="summary.json">验证来源和限制</a></p></section>
-<section><h2>原始冻结参考</h2><p>调试复跑使用同一个任务输入来隔离物理问题；没有重新挑选经验或拼接历史动作。下列 3D 页面只展示参考，不是本次实测轨迹。</p>
-<p><a href="../t02_heuristic_nof_20261216/view.html#run=plan">任务关键点</a> · <a href="../t02_heuristic_nof_20261216/dense/view.html#run=generated">完整冻结参考</a></p></section>
-<section><h2>验证范围</h2><p>本次使用 r16 加明确记录的共享 physics 模块修复。旧冻结 release、F 指针和另一线程的 harness 重组保持原状；新版冻结 release 尚未发布。其他任务和真实硬件未验证。</p></section>
-<aside id="hybrid-harness-status" aria-label="Latest harness scope" style="padding:20px;margin:0 0 20px;border:2px solid #3e7196;border-radius:10px;background:#eef6fc;color:#192b3b"><strong>最新：普通技能负责常规操作；S0 只负责手内重定向</strong><p>路由与文档已重组：17 个普通技能，普通阶段 F 不适用；S0 阶段 F 需要基于真实持握入口重新验证。普通控制 → S0 → 普通控制的连续交接仍待实现，尚无完整混合任务成功声明。</p><p>软件回归：214 项测试 + 46 项子测试通过；1 项既有耗时归因断言失败。本轮没有新仿真、探测或训练。</p><a href="/wuji-s2-s0-report/hybrid_harness_20261216/index.html">查看新的 harness 流程、技能与未完成项 →</a></aside><aside id="v25-envelope-progress" aria-label="S0 模型开发进度" style="padding:14px 18px;margin:0 0 20px;border:1px solid #bdd3ed;border-radius:10px;background:#f2f7fd;color:#19202b">
-<strong>历史完整参考 F：采集与训练记录</strong>
-<p id="v25-envelope-progress-text" style="margin:6px 0">采集已结束，共享仿真已交还；新 F 使用现有记录训练。</p>
-<a href="/wuji-s2-s0-report/v25_object_envelope_20261215/index.html">查看全部物体、探测进度与预测结果</a>
-<small id="v25-envelope-progress-time" style="display:block;margin-top:6px"></small>
-</aside>
-<script>
-(() => {
-  async function updateEnvelopeProgress() {
-    try {
-      const response = await fetch('/wuji-s2-s0-report/v25_object_envelope_20261215/status.json', {cache: 'no-store'});
-      if (!response.ok) return;
-      const state = await response.json();
-      const completed = Number(state.completed_references);
-      const planned = Number(state.planned_references);
-      if (!Number.isFinite(completed) || !Number.isFinite(planned)) return;
-      const stage = state.pipeline && state.pipeline.stage;
-      const closed = Boolean(state.collection_closed);
-      const progress = closed ? '采集已结束，共享仿真已交还' : (state.state === 'cooperative_pause_for_t02' ? '资源协调中，已完成记录保留' : '探测与学习进度');
-      const model = state.new_predictor_trained ? (closed ? '新 F 已训练；仅有开发集诊断，未做独立验证' : (state.accuracy_measured == null ? '新 F 已训练，独立验证待完成' : '新 F 的独立台面验证已完成；完整任务仍未验证')) : (stage === 'training' || stage === 'training_existing_records' ? '新 F 正在训练' : '新 F 待训练');
-      const total = closed ? completed.toLocaleString() : `${completed.toLocaleString()} / ${planned.toLocaleString()}`;
-      document.getElementById('v25-envelope-progress-text').textContent = `${progress}：${total} 条，${state.physical_meshes} 种物体。${model}。`;
-      document.getElementById('v25-envelope-progress-time').textContent = `状态同步：${state.updated_utc}`;
-    } catch (_) {}
-  }
-  updateEnvelopeProgress();
-  setInterval(updateEnvelopeProgress, 60000);
-})();
-</script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><base href="daily50_results/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最新任务结果 · Daily50</title><link rel="stylesheet" href="assets/report.css">
+<script src="assets/board.js" defer></script></head><body><a class="skip" href="../index.html#main">跳到内容</a>
+<header class="topbar"><a class="brand" href="index.html">WUJI <span>/ DAILY50</span></a>
+<nav aria-label="报告导航"><a href="index.html">任务列表</a><a href="../harness_design_20261216/index.html">Harness 与本轮记录</a><a href="../daily50_trials.html">历史试验</a></nav></header>
+<main id="main"><section class="hero"><p class="eyebrow">CURRENT RESULTS / 最新结果</p><h1>50 个任务，逐项查看。</h1>
+<p class="lead">点开缩略图，看最新尝试、计划与实际执行的 3D，以及保存的视频。</p>
+<div class="stats"><div><b>2<small> / 50</small></b><span>已有成功 · 主人确认</span></div><div><b>14<small> / 50</small></b><span>本轮发生实际动作</span></div><div><b>36</b><span>本轮未执行动作</span></div><div><b>0</b><span>本轮新增成功</span></div></div>
+<p class="status-note"><span class="dot"></span>t01、t02 的成功记录持续保留。后续开发失败另列，不覆盖已接受结果。<span class="updated">更新 12/16 11:42 EST</span></p></section>
+<section aria-label="筛选任务" class="toolbar"><label class="search"><span>搜索任务</span><input id="task-search" type="search" placeholder="编号或名称，如 t01、hammer" autocomplete="off"></label>
+<div class="filters" role="group" aria-label="结果筛选"><button class="selected" data-filter="all" aria-pressed="true">全部 50</button><button data-filter="success" aria-pressed="false">已有成功 2</button><button data-filter="motion" aria-pressed="false">本轮有动作 14</button><button data-filter="no-motion" aria-pressed="false">本轮未执行 36</button></div><p id="visible-count" aria-live="polite">显示 50 项</p></section>
+<section class="task-grid" aria-label="任务结果"><article class="task-card" data-category="success" data-motion="false" data-search="t01 t01_hammer_nail Hammer nail">
+<a class="card-link" href="t01.html" aria-label="打开 t01 Hammer nail 的视频与3D">
+<div class="thumb"><img src="thumbnails/t01.jpg" alt="Hammer nail · 成功记录" loading="lazy" width="640" height="360"><span class="image-tag">成功记录</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T01</span><span class="badge success">成功 · 主人确认</span></div>
+<h2>Hammer nail</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded static grasps refused; preserve plan and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="success" data-motion="false" data-search="t02 t02_crack_walnut Crack walnut">
+<a class="card-link" href="t02.html" aria-label="打开 t02 Crack walnut 的视频与3D">
+<div class="thumb"><img src="thumbnails/t02.jpg" alt="Crack walnut · 成功记录" loading="lazy" width="640" height="360"><span class="image-tag">成功记录</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T02</span><span class="badge success">成功 · 主人确认</span></div>
+<h2>Crack walnut</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded static grasp candidates refused before motion; no physical winner, original first retained.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t03 t03_paint_lid_shut Paint lid shut">
+<a class="card-link" href="t03.html" aria-label="打开 t03 Paint lid shut 的视频与3D">
+<div class="thumb"><img src="thumbnails/t03.jpg" alt="Paint lid shut · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T03</span><span class="badge pending">尚未完成</span></div>
+<h2>Paint lid shut</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">See preserved public evidence.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t04 t04_pull_nail Pull nail">
+<a class="card-link" href="t04.html" aria-label="打开 t04 Pull nail 的视频与3D">
+<div class="thumb"><img src="thumbnails/t04.jpg" alt="Pull nail · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T04</span><span class="badge pending">尚未完成</span></div>
+<h2>Pull nail</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">No hammer acquisition, nail engagement/extraction, or S0 tracking was observed.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t05 t05_hang_hammer Hang hammer">
+<a class="card-link" href="t05.html" aria-label="打开 t05 Hang hammer 的视频与3D">
+<div class="thumb"><img src="thumbnails/t05.jpg" alt="Hang hammer · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T05</span><span class="badge pending">尚未完成</span></div>
+<h2>Hang hammer</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">No acquired hammer, hanging/placement task effect, or S0 outcome.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t06 t06_hinge_screw Hinge screw">
+<a class="card-link" href="t06.html" aria-label="打开 t06 Hinge screw 的视频与3D">
+<div class="thumb"><img src="thumbnails/t06.jpg" alt="Hinge screw · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T06</span><span class="badge pending">尚未完成</span></div>
+<h2>Hinge screw</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">No measured screwdriver capture, declared-contact native preparation, tightening, or release.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t07 t07_battery_cover Battery cover">
+<a class="card-link" href="t07.html" aria-label="打开 t07 Battery cover 的视频与3D">
+<div class="thumb"><img src="thumbnails/t07.jpg" alt="Battery cover · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T07</span><span class="badge pending">尚未完成</span></div>
+<h2>Battery cover</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">No screwdriver capture, cover contact/manipulation, S0 reference tracking or task completion.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t08 t08_pry_paint_lid Pry paint lid">
+<a class="card-link" href="t08.html" aria-label="打开 t08 Pry paint lid 的视频与3D">
+<div class="thumb"><img src="thumbnails/t08.jpg" alt="Pry paint lid · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T08</span><span class="badge pending">尚未完成</span></div>
+<h2>Pry paint lid</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">No complete ordinary screwdriver pickup plan accepted after bounded top and side approaches; operator closed the round without further scanning.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t09 t09_valve_key Valve key">
+<a class="card-link" href="t09.html" aria-label="打开 t09 Valve key 的视频与3D">
+<div class="thumb"><img src="thumbnails/t09.jpg" alt="Valve key · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T09</span><span class="badge pending">尚未完成</span></div>
+<h2>Valve key</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t10 t10_mist_plant Mist plant">
+<a class="card-link" href="t10.html" aria-label="打开 t10 Mist plant 的视频与3D">
+<div class="thumb"><img src="thumbnails/t10.jpg" alt="Mist plant · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T10</span><span class="badge pending">尚未完成</span></div>
+<h2>Mist plant</h2><p class="latest-label">最新开发 · 实际执行 368 ticks</p>
+<p class="card-summary">S0 entry refused; no in-hand aiming, index press or misting was executed. Ordinary depth verification and host retention gate disagree; pickup is a partial observation, not certified S0-ready retention.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t11 t11_spray_mirror Spray mirror">
+<a class="card-link" href="t11.html" aria-label="打开 t11 Spray mirror 的视频与3D">
+<div class="thumb"><img src="thumbnails/t11.jpg" alt="Spray mirror · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T11</span><span class="badge pending">尚未完成</span></div>
+<h2>Spray mirror</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Primary plus three bounded static variants refused; preserve evidence and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t12 t12_bulb_table_lamp Bulb table lamp">
+<a class="card-link" href="t12.html" aria-label="打开 t12 Bulb table lamp 的视频与3D">
+<div class="thumb"><img src="thumbnails/t12.jpg" alt="Bulb table lamp · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T12</span><span class="badge pending">尚未完成</span></div>
+<h2>Bulb table lamp</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Raised final root reference still failed complete unselected-contact envelope test at part231. No actual acquisition, S0 turn or lamp effect; exact residual envelope geometry not exposed by error.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t13 t13_bulb_vanity Bulb vanity">
+<a class="card-link" href="t13.html" aria-label="打开 t13 Bulb vanity 的视频与3D">
+<div class="thumb"><img src="thumbnails/t13.jpg" alt="Bulb vanity · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T13</span><span class="badge pending">尚未完成</span></div>
+<h2>Bulb vanity</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded static acquisition variants refused; preserve results and move on.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t14 t14_bulb_remove Bulb remove">
+<a class="card-link" href="t14.html" aria-label="打开 t14 Bulb remove 的视频与3D">
+<div class="thumb"><img src="thumbnails/t14.jpg" alt="Bulb remove · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T14</span><span class="badge pending">尚未完成</span></div>
+<h2>Bulb remove</h2><p class="latest-label">最新开发 · 实际执行 251 ticks</p>
+<p class="card-summary">Mounted grasp and held entry observed; max-travel guard stopped during transition before reference row0. No unscrew, extraction or placement.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t15 t15_bulb_pendant Bulb pendant">
+<a class="card-link" href="t15.html" aria-label="打开 t15 Bulb pendant 的视频与3D">
+<div class="thumb"><img src="thumbnails/t15.jpg" alt="Bulb pendant · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T15</span><span class="badge pending">尚未完成</span></div>
+<h2>Bulb pendant</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">First frozen chain stopped at tick-zero static IK. The sole geometry-grounded corridor/attitude repair also has refused targets. Operator closed further alternatives; no claim that the task is generally infeasible.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t16 t16_block_tower Block tower">
+<a class="card-link" href="t16.html" aria-label="打开 t16 Block tower 的视频与3D">
+<div class="thumb"><img src="thumbnails/t16.jpg" alt="Block tower · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T16</span><span class="badge pending">尚未完成</span></div>
+<h2>Block tower</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">See preserved public evidence.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t17 t17_shape_sorter Shape sorter">
+<a class="card-link" href="t17.html" aria-label="打开 t17 Shape sorter 的视频与3D">
+<div class="thumb"><img src="thumbnails/t17.jpg" alt="Shape sorter · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T17</span><span class="badge pending">尚未完成</span></div>
+<h2>Shape sorter</h2><p class="latest-label">最新开发 · 实际执行 351 ticks</p>
+<p class="card-summary">No S0 rotation or sorter insertion; observed held pose differs from frozen expected entry.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t18 t18_hob_knob Hob knob">
+<a class="card-link" href="t18.html" aria-label="打开 t18 Hob knob 的视频与3D">
+<div class="thumb"><img src="thumbnails/t18.jpg" alt="Hob knob · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T18</span><span class="badge pending">尚未完成</span></div>
+<h2>Hob knob</h2><p class="latest-label">最新开发 · 实际执行 371 ticks</p>
+<p class="card-summary">Target displaced on its support; hand observed empty despite five loaded fingertip estimates. Hub seating/turn, S0 and release unreached.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t19 t19_jar_drawer Jar drawer">
+<a class="card-link" href="t19.html" aria-label="打开 t19 Jar drawer 的视频与3D">
+<div class="thumb"><img src="thumbnails/t19.jpg" alt="Jar drawer · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T19</span><span class="badge pending">尚未完成</span></div>
+<h2>Jar drawer</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Jar and required drawer grasp lacked accepted plans in three bounded readonly requests; no full executable chain. Preserve evidence; no recheck after shared preshape correction.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t20 t20_sink_plug Sink plug">
+<a class="card-link" href="t20.html" aria-label="打开 t20 Sink plug 的视频与3D">
+<div class="thumb"><img src="thumbnails/t20.jpg" alt="Sink plug · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T20</span><span class="badge pending">尚未完成</span></div>
+<h2>Sink plug</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded readonly acquisition requests refused; no task motion, accepted capture, or S0 result. Preserve evidence and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t21 t21_calendar_cube Calendar cube">
+<a class="card-link" href="t21.html" aria-label="打开 t21 Calendar cube 的视频与3D">
+<div class="thumb"><img src="thumbnails/t21.jpg" alt="Calendar cube · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T21</span><span class="badge pending">尚未完成</span></div>
+<h2>Calendar cube</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three declared readonly candidates refused; stop before cap, no fourthcandidate.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t22 t22_seal_stamp Seal stamp">
+<a class="card-link" href="t22.html" aria-label="打开 t22 Seal stamp 的视频与3D">
+<div class="thumb"><img src="thumbnails/t22.jpg" alt="Seal stamp · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T22</span><span class="badge pending">尚未完成</span></div>
+<h2>Seal stamp</h2><p class="latest-label">最新开发 · 实际执行 689 ticks</p>
+<p class="card-summary">Actual working faces do not oppose at contact; no ink, S0 or stamp completion.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t23 t23_milk_microwave Milk microwave">
+<a class="card-link" href="t23.html" aria-label="打开 t23 Milk microwave 的视频与3D">
+<div class="thumb"><img src="thumbnails/t23.jpg" alt="Milk microwave · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T23</span><span class="badge pending">尚未完成</span></div>
+<h2>Milk microwave</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Bounded whole-chain entry/exit geometry refused; no physical motion or S0 outcome. First/best physical result remain absent.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t24 t24_salt_shaker Salt shaker">
+<a class="card-link" href="t24.html" aria-label="打开 t24 Salt shaker 的视频与3D">
+<div class="thumb"><img src="thumbnails/t24.jpg" alt="Salt shaker · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T24</span><span class="badge pending">尚未完成</span></div>
+<h2>Salt shaker</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three declared readonly candidates refused; stopped before cap without a fourth candidate.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t25 t25_fish_food Fish food">
+<a class="card-link" href="t25.html" aria-label="打开 t25 Fish food 的视频与3D">
+<div class="thumb"><img src="thumbnails/t25.jpg" alt="Fish food · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T25</span><span class="badge pending">尚未完成</span></div>
+<h2>Fish food</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">First frozen program could not prepare the S0 path; the one allowed geometric wrist/route repair still failed unchanged closed-hand clearance at the feeding endpoint. No angle/position scan, gate relaxation or second program execution followed.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t26 t26_can_rack Can rack">
+<a class="card-link" href="t26.html" aria-label="打开 t26 Can rack 的视频与3D">
+<div class="thumb"><img src="thumbnails/t26.jpg" alt="Can rack · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T26</span><span class="badge pending">尚未完成</span></div>
+<h2>Can rack</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three declared readonly candidates refused; stopped before cap without a fourth candidate.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t27 t27_paperweight Paperweight">
+<a class="card-link" href="t27.html" aria-label="打开 t27 Paperweight 的视频与3D">
+<div class="thumb"><img src="thumbnails/t27.jpg" alt="Paperweight · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T27</span><span class="badge pending">尚未完成</span></div>
+<h2>Paperweight</h2><p class="latest-label">最新开发 · 实际执行 421 ticks</p>
+<p class="card-summary">ordinary_grasp_slip_before_s0</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t28 t28_can_bin Can bin">
+<a class="card-link" href="t28.html" aria-label="打开 t28 Can bin 的视频与3D">
+<div class="thumb"><img src="thumbnails/t28.jpg" alt="Can bin · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T28</span><span class="badge pending">尚未完成</span></div>
+<h2>Can bin</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three declared readonly acquisition candidates refused; no physical motion. Stop before cap and move on.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t29 t29_lighter_candle Lighter candle">
+<a class="card-link" href="t29.html" aria-label="打开 t29 Lighter candle 的视频与3D">
+<div class="thumb"><img src="thumbnails/t29.jpg" alt="Lighter candle · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T29</span><span class="badge pending">尚未完成</span></div>
+<h2>Lighter candle</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded static grasp candidates refused; no task motion. Preserve first/best tie and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t30 t30_toggle_clamp Toggle clamp">
+<a class="card-link" href="t30.html" aria-label="打开 t30 Toggle clamp 的视频与3D">
+<div class="thumb"><img src="thumbnails/t30.jpg" alt="Toggle clamp · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T30</span><span class="badge pending">尚未完成</span></div>
+<h2>Toggle clamp</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three top-grasp requests and a distinct oblique region approach refused; no capture or downstream physical motion. Preserve complete intended chain and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t31 t31_tube_lamp Tube lamp">
+<a class="card-link" href="t31.html" aria-label="打开 t31 Tube lamp 的视频与3D">
+<div class="thumb"><img src="thumbnails/t31.jpg" alt="Tube lamp · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T31</span><span class="badge pending">尚未完成</span></div>
+<h2>Tube lamp</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded static grasp candidates refused; no task motion. Preserve first/best tie and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t32 t32_umbrella_stand Umbrella stand">
+<a class="card-link" href="t32.html" aria-label="打开 t32 Umbrella stand 的视频与3D">
+<div class="thumb"><img src="thumbnails/t32.jpg" alt="Umbrella stand · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T32</span><span class="badge pending">尚未完成</span></div>
+<h2>Umbrella stand</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">One nominal grasp accepted, but first corridor and one attitude repair failed. Repaired final wrist flange penetrates stand by13.416mm; whole task unexecuted.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t33 t33_candle_holder Candle holder">
+<a class="card-link" href="t33.html" aria-label="打开 t33 Candle holder 的视频与3D">
+<div class="thumb"><img src="thumbnails/t33.jpg" alt="Candle holder · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T33</span><span class="badge pending">尚未完成</span></div>
+<h2>Candle holder</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three bounded readonly acquisition requests refused by arm IK or conservative enclosure clearance. No accepted acquisition, full execution or physical task result.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t34 t34_crush_crackers Crush crackers">
+<a class="card-link" href="t34.html" aria-label="打开 t34 Crush crackers 的视频与3D">
+<div class="thumb"><img src="thumbnails/t34.jpg" alt="Crush crackers · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T34</span><span class="badge pending">尚未完成</span></div>
+<h2>Crush crackers</h2><p class="latest-label">最新开发 · 实际执行 340 ticks</p>
+<p class="card-summary">Depth verification reports target displaced and empty hand; no rolling, crushing or release executed.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t35 t35_flashlight Flashlight">
+<a class="card-link" href="t35.html" aria-label="打开 t35 Flashlight 的视频与3D">
+<div class="thumb"><img src="thumbnails/t35.jpg" alt="Flashlight · 保留实际录像" loading="lazy" width="640" height="360"><span class="image-tag">保留实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T35</span><span class="badge pending">尚未完成</span></div>
+<h2>Flashlight</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">read_only_plan_refused</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t36 t36_thermos_pour Thermos pour">
+<a class="card-link" href="t36.html" aria-label="打开 t36 Thermos pour 的视频与3D">
+<div class="thumb"><img src="thumbnails/t36.jpg" alt="Thermos pour · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T36</span><span class="badge pending">尚未完成</span></div>
+<h2>Thermos pour</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Split reference still refused: attached envelope 4.5927mm from shelf vs5mm atrow534. Zero motion; advisory artifact changed during launch, reconciled separately.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t37 t37_box_cutter Box cutter">
+<a class="card-link" href="t37.html" aria-label="打开 t37 Box cutter 的视频与3D">
+<div class="thumb"><img src="thumbnails/t37.jpg" alt="Box cutter · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T37</span><span class="badge pending">尚未完成</span></div>
+<h2>Box cutter</h2><p class="latest-label">最新开发 · 实际执行 357 ticks</p>
+<p class="card-summary">Ordinary acquisition did not establish retained object; S0 and task effect unreached.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t38 t38_tv_remote Tv remote">
+<a class="card-link" href="t38.html" aria-label="打开 t38 Tv remote 的视频与3D">
+<div class="thumb"><img src="thumbnails/t38.jpg" alt="Tv remote · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T38</span><span class="badge pending">尚未完成</span></div>
+<h2>Tv remote</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three bounded readonly grasp variants refused; no physical motion. Preserve intended chain and move on.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t39 t39_whiteboard_erase Whiteboard erase">
+<a class="card-link" href="t39.html" aria-label="打开 t39 Whiteboard erase 的视频与3D">
+<div class="thumb"><img src="thumbnails/t39.jpg" alt="Whiteboard erase · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T39</span><span class="badge pending">尚未完成</span></div>
+<h2>Whiteboard erase</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Top grasp variants and distinct end-face approach all refused (four readonly previews). No motion; preserve proposed/final closeouts and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t40 t40_scrape_crumbs Scrape crumbs">
+<a class="card-link" href="t40.html" aria-label="打开 t40 Scrape crumbs 的视频与3D">
+<div class="thumb"><img src="thumbnails/t40.jpg" alt="Scrape crumbs · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T40</span><span class="badge pending">尚未完成</span></div>
+<h2>Scrape crumbs</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Five readonly requests across top, side and oblique approaches refused. No accepted acquisition or physical motion; preserve intended chain and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t41 t41_power_strip Power strip">
+<a class="card-link" href="t41.html" aria-label="打开 t41 Power strip 的视频与3D">
+<div class="thumb"><img src="thumbnails/t41.jpg" alt="Power strip · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T41</span><span class="badge pending">尚未完成</span></div>
+<h2>Power strip</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three bounded entry previews refused table clearance; downstream connector/switch features not grounded. No physical action; preserve selected-chain limitation and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t42 t42_dish_soap Dish soap">
+<a class="card-link" href="t42.html" aria-label="打开 t42 Dish soap 的视频与3D">
+<div class="thumb"><img src="thumbnails/t42.jpg" alt="Dish soap · 保留实际录像" loading="lazy" width="640" height="360"><span class="image-tag">保留实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T42</span><span class="badge pending">尚未完成</span></div>
+<h2>Dish soap</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">The single evidence-supported development repair was refused by the unchanged path/contact gate. No further variant or native attempt was authorized.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t43 t43_chalk_line Chalk line">
+<a class="card-link" href="t43.html" aria-label="打开 t43 Chalk line 的视频与3D">
+<div class="thumb"><img src="thumbnails/t43.jpg" alt="Chalk line · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T43</span><span class="badge pending">尚未完成</span></div>
+<h2>Chalk line</h2><p class="latest-label">最新开发 · 实际执行 373 ticks</p>
+<p class="card-summary">Ordinary acquisition did not establish retained object; S0 and task effect unreached.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t44 t44_crush_garlic Crush garlic">
+<a class="card-link" href="t44.html" aria-label="打开 t44 Crush garlic 的视频与3D">
+<div class="thumb"><img src="thumbnails/t44.jpg" alt="Crush garlic · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T44</span><span class="badge pending">尚未完成</span></div>
+<h2>Crush garlic</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Primary plus three targeted static acquisition variants refused; bounded search exhausted. Preserve evidence and advance.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t45 t45_pepper_mill Pepper mill">
+<a class="card-link" href="t45.html" aria-label="打开 t45 Pepper mill 的视频与3D">
+<div class="thumb"><img src="thumbnails/t45.jpg" alt="Pepper mill · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T45</span><span class="badge pending">尚未完成</span></div>
+<h2>Pepper mill</h2><p class="latest-label">最新开发 · 实际执行 385 ticks</p>
+<p class="card-summary">Depth verification reports target displaced and empty hand. Collar placement, three grinding turns and release were unreached.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t46 t46_table_leg Table leg">
+<a class="card-link" href="t46.html" aria-label="打开 t46 Table leg 的视频与3D">
+<div class="thumb"><img src="thumbnails/t46.jpg" alt="Table leg · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T46</span><span class="badge pending">尚未完成</span></div>
+<h2>Table leg</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Four bounded readonly acquisition plans refused; no ordinary capture or selected S0 stage executed.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t47 t47_level_shelf Level shelf">
+<a class="card-link" href="t47.html" aria-label="打开 t47 Level shelf 的视频与3D">
+<div class="thumb"><img src="thumbnails/t47.jpg" alt="Level shelf · 保留实际录像" loading="lazy" width="640" height="360"><span class="image-tag">保留实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T47</span><span class="badge pending">尚未完成</span></div>
+<h2>Level shelf</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">palm shell clearance below existing5mm requirement</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t48 t48_wheel_chock Wheel chock">
+<a class="card-link" href="t48.html" aria-label="打开 t48 Wheel chock 的视频与3D">
+<div class="thumb"><img src="thumbnails/t48.jpg" alt="Wheel chock · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T48</span><span class="badge pending">尚未完成</span></div>
+<h2>Wheel chock</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Three bounded readonly acquisition requests refused; known conservative GT/world occupancy integration issue logged for future shared correction. No physical task result.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="true" data-search="t49 t49_weigh_orange Weigh orange">
+<a class="card-link" href="t49.html" aria-label="打开 t49 Weigh orange 的视频与3D">
+<div class="thumb"><img src="thumbnails/t49.jpg" alt="Weigh orange · 实际录像" loading="lazy" width="640" height="360"><span class="image-tag">实际录像</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T49</span><span class="badge pending">尚未完成</span></div>
+<h2>Weigh orange</h2><p class="latest-label">最新开发 · 实际执行 417 ticks</p>
+<p class="card-summary">ordinary_grasp_slip_before_s0</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article><article class="task-card" data-category="incomplete" data-motion="false" data-search="t50 t50_toy_bowling Toy bowling">
+<a class="card-link" href="t50.html" aria-label="打开 t50 Toy bowling 的视频与3D">
+<div class="thumb"><img src="thumbnails/t50.jpg" alt="Toy bowling · 场景参考图" loading="lazy" width="640" height="360"><span class="image-tag">场景参考图</span><span class="open-icon" aria-hidden="true">↗</span></div>
+<div class="card-body"><div class="card-meta"><span class="task-id">T50</span><span class="badge pending">尚未完成</span></div>
+<h2>Toy bowling</h2><p class="latest-label">最新开发 · 执行前停止 · 无实际动作</p>
+<p class="card-summary">Typed access repaired; preparation refused IK atjoint4limit (0.7mm/0.1deg residual). No physical motion.</p><span class="card-cta">查看计划、实际轨迹与视频 <span aria-hidden="true">→</span></span></div></a></article></section><p id="empty-state" hidden>没有匹配的任务。试试任务编号或英文名称。</p></main><footer>公开记录与保存视频 · 主人接受、最新开发和自动判定分别保留。<a href="manifest.json">数据与来源</a></footer></body></html>
