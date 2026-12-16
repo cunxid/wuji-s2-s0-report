@@ -1,0 +1,127 @@
+{
+  "created_utc": "2026-12-16T03:00:30.931232+00:00",
+  "label": "study_hammer_overlap_20261216",
+  "runtime_identity": {
+    "schema": 1,
+    "controller": "s0",
+    "checkpoint_sha256": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "profile": "s0_link64_v25_m39999__object",
+    "task_id": "WujiHand_WholeHandTrackingRightMulti_SuperMimic_Robust_Local64_PPORew_RBan_40k_S0Auto3Mixed_CFPM_V_OURS_Object",
+    "mode": "object",
+    "source_local": "v25/source",
+    "source_sha256": "6bc30cdc049945a3b97c9f260c9b848c335bb7c375d8e504807ceb74a64b75f4",
+    "hand_geometry": "wh120_right_soft_cover",
+    "hand_geometry_sha256": "61de5787868ca34cc15a438ed01257e0e583a1d20873c3324717372ddcb66d75",
+    "scene_release": "r16_link64_coverplan",
+    "observation_source": "simulator_state",
+    "physics": {
+      "stepping": "train",
+      "contact": "table",
+      "timestep": 0.005,
+      "decimation": 4
+    }
+  },
+  "authorization": "Current owner request: compare lifting/rotating/moving sequentially versus overlapping turn and wrist translation.",
+  "setup": "Unchanged native floating-hand S0 bench, actual hammer mesh, full original ground-start pickup. No full arm or task fixtures.",
+  "physics": "Frozen training bench physics for both conditions; the separate full-arm Newton-budget repair is not applied to this bench.",
+  "frames": 945,
+  "dt": 0.02,
+  "runs_per_condition": 6,
+  "rollouts": 12,
+  "seed": 42,
+  "protocol": "spread",
+  "spread": [
+    {},
+    {
+      "toward_palm_mm": -2
+    },
+    {
+      "toward_palm_mm": 2
+    },
+    {
+      "sideways_mm": -2
+    },
+    {
+      "sideways_mm": 2
+    },
+    {
+      "yaw_deg": 2
+    }
+  ],
+  "acquisition_gate_row": 252,
+  "common_reference_through": 294,
+  "turn_window": [
+    294,
+    594
+  ],
+  "sequential_move_window": [
+    594,
+    894
+  ],
+  "overlap_move_window": [
+    294,
+    594
+  ],
+  "comparison_window": [
+    294,
+    944
+  ],
+  "angle_deg": 90,
+  "axis_object": [
+    0,
+    0,
+    1
+  ],
+  "translation_world_m": [
+    0.2,
+    0,
+    0
+  ],
+  "turn_s": 6,
+  "translation_s": 6,
+  "total_comparison_s": 13,
+  "shared_final_hold_s": 1,
+  "planned_minimum_surface_clearance_mm": {
+    "sequential": 67.82542964646787,
+    "overlap": 67.82542964646787
+  },
+  "checks": "Identical pickup, reference context at gate, rotation schedule, translation velocity profile, final wrist/object pose and total observation length.",
+  "primary": "Compare measured pose errors, retained grip and signed object-to-palm roll. Report acquisition failures separately. Native 50mm/45deg tracking remains auxiliary.",
+  "delivery_check": "Observed acquisition ready; continuous finger contact and >=5mm support clearance after turn start; >=72deg signed roll and <=20deg relative-delta orientation error at final state. Development diagnostic, not task success.",
+  "stop_rule": "One frozen 12-world batch, no tuning or retry after outcomes. Render nominal recorded states without further policy execution.",
+  "limitations": [
+    "One hammer, one grasp, one translation direction/speed and one turn profile.",
+    "Five paired small perturbations are sensitivity checks, not an estimated population success rate.",
+    "All phases use S0 in this isolated experiment; ordinary/S0 handoff is not tested.",
+    "Protected gate precedes differing lookahead; later anticipatory differences are part of each complete reference."
+  ],
+  "inspection_note": "An initial broad source search accidentally returned one line of an archived t02 rule.py. It is not used by this operator-only bench experiment, its references or measurements.",
+  "F": null,
+  "F_training": false,
+  "task_success": null,
+  "source_sha256": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/hammer_overlap_20261216/study.py": "6b5ececad8e3af82bf69d6ae82516b38c576bce0099f9b903ed3b2a06c7a9ec3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/t01_handoff_apply_20261215/entry203_continuous6.npz": "e1fcde8c5b8fb9563d58df764d095d2351e6a7cc89356bdd660808a2fc5e0540",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/hammer_overlap_20261216/manifest.json": "7c306af9e0049b72b0d4815b09abfecd7eb3c95a9f5d8fa59e497b5f37a591c5",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/hammer_overlap_20261216/sequential.npz": "24f74fef5d192bc0090d5071cc26f5b4cf0ca9f7a81940afe406b8c7bb77669e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/hammer_overlap_20261216/overlap.npz": "3655dd97261418d2723a5bbf93782582083d4c83860a025eb44c7987b92754d2",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gt/gt_bench.py": "800a7b1d6cf6e31024e216fb3ab77819a4167134597e87c84fea7644482240ab",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py": "7a3f68ed0d66c8e8f50fecf7312884ef004215dea56e7537ed89f7782dd0960c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s0/configs/v25-profiles.json": "48de460a122bf31faa0d366f93d7eb0c36d45b86cbef7bffbc3892e7cae34c0b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s0/checkpoints/s0_link64_v25/model_39999.pt": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/mesh.stl": "dca3dd85ee1cf8440e65b244319bc0be00d46d080023c2061464590ed666df8f",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/mesh_viz.stl": "77c833b392e74fac4548adbce73d08c3a3f027b0b20d205b263204542c90bc2a",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/asset.json": "d3b7679edcecde2f84c1bc699643286664c6614ae3c5fea39ae44f229e6ce681",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/inertial_profile.json": "7439db330b51ce1bd06553dc7b61a89f042600e2f0d6219907e698d5f7a1d995",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/sources/hammerS.stl": "a289853152fae2c1fddd601291bbdeae41986ba56a3aced185d4d8c9ba0849a9",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_04.stl": "c389745079a88e274155f77224ab38001eba507c3f364108f8c31a6b690550d7",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_07.stl": "d074baedf073da01579ea1d6af2d6bf1ad65742ea7317a7ba9c1d66d64d9a496",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_00.stl": "75aec00da1e87325531ef5e6016f9e12737ddf593cef3e72ca0dd81f7378bc69",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_06.stl": "bd53e1ac362ea22f2e70461b28d232a2637d73aa8b2afb20d87e698da7f31ae1",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_01.stl": "cfe59c4110de5acd9147f6cefec0f917e0ba24e8f85fb1d0b13e03be85c43f81",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_03.stl": "c1b5942a9c96ceab65b92c89c6016626132f35d15f857465bee056f18500032d",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_02.stl": "55fdd6334b1dedc72ec6c5c19e9b7bc74853465d29e70b11dc33188a1935252a",
+    "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/assets/hammerS_local_mocap/collision_parts/part_05.stl": "647053a2d2a1da2f5b5cdcd0a94229d01b5d95d77de732a9c4efdcb30aed0439"
+  },
+  "prelaunch_analysis_correction": "Signed roll is anchored to zero at turn start after unwrap; reference construction unchanged."
+}

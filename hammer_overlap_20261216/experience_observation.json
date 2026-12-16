@@ -1,0 +1,45 @@
+{
+  "schema": "conditional_motion_observation_v1",
+  "status": "operator_evidence_not_automatically_admitted_to_frozen_memory",
+  "claim": "A maintained-grasp S0 turn can overlap wrist translation; a stationary wrist is not universally necessary.",
+  "scope": {
+    "object": "hammerS_local_mocap",
+    "rotation": "90 degrees around handle long axis",
+    "translation_m": [
+      0.2,
+      0,
+      0
+    ],
+    "rotation_s": 6,
+    "translation_s": 6,
+    "controller": "current Link64 S0, object-reference mode",
+    "environment": "floating-hand training bench; full ground-start pickup"
+  },
+  "measured": {
+    "sequential": {
+      "acquisition_ready": 6,
+      "native_tracking": 2,
+      "retained": 3,
+      "delivered": 3,
+      "copies": 6
+    },
+    "overlap": {
+      "acquisition_ready": 6,
+      "native_tracking": 3,
+      "retained": 4,
+      "delivered": 4,
+      "copies": 6
+    }
+  },
+  "guidance": "Construct paired wrist/object references for overlapping motion. Treat entry grip, clearance and subsequent settling as part of the interval. Do not categorically reject a reference solely because wrist translation overlaps an in-hand turn.",
+  "limits": [
+    "This does not establish a universal safe velocity or a superiority claim.",
+    "Entry states diverged despite matched initial states and acquisition references.",
+    "One overlapping perturbation lost contact; both schedules remain sensitive.",
+    "No ordinary/S0 controller handoff, real hardware, F training or independent qualification."
+  ],
+  "evidence": {
+    "protocol_sha256": "90d904b633187e78ea4c27bf9fc375bfcf4d7ccf5459915650613caa6ab0258c",
+    "record_sha256": "e4b37356ae7bcd5a127af6ab20d1849cd16c529be99314765f86799d76f095ed"
+  }
+}
