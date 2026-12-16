@@ -1,0 +1,101 @@
+{
+  "schema": "bounded_planner_closeout_v1",
+  "task": "t41_power_strip",
+  "label": "t41_first_development",
+  "status": "closed_before_motion_unsupported_frozen_chain",
+  "closed_at_utc": "2026-12-16T08:25:00Z",
+  "deadline_utc": "2026-12-16T08:51:37.055740Z",
+  "actual_execution": false,
+  "simulator_ticks": 0,
+  "native_task_motion": false,
+  "preview_attempts": [
+    {
+      "candidate": 1,
+      "palm_yaw_deg": 120,
+      "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t41_grasp_preview_batch1/preview_result1.json",
+      "sha256": "6a6cf4ea1a7a4d08089b2d8fa55cacb2a13445f8d8eb5fd2264c0e929927b0b6",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_kind": "goal_scene_collision",
+      "phase": "ordinary_grasp_preparation",
+      "segment_index": 0,
+      "nearest_link": "right_finger1_link4",
+      "scene_object_relation": "support",
+      "clearance_m": -0.014405787364381323,
+      "required_m": 0.02
+    },
+    {
+      "candidate": 2,
+      "palm_yaw_deg": 150,
+      "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t41_grasp_preview_batch1/preview_result2.json",
+      "sha256": "0eded1f835e989e16897993444f6bf20653f7f30a62eec71cd44bcec7386caa8",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_kind": "goal_scene_collision",
+      "phase": "ordinary_grasp_preparation",
+      "segment_index": 0,
+      "nearest_link": "right_finger1_link4",
+      "scene_object_relation": "support",
+      "clearance_m": -0.019278174866855315,
+      "required_m": 0.02
+    },
+    {
+      "candidate": 3,
+      "palm_yaw_deg": 90,
+      "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t41_grasp_preview_batch1/preview_result3.json",
+      "sha256": "823b9094d6f81b947a6158aea56f7c274511d4a57fbb1ac2d4edb2475c5c7229",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_kind": "goal_scene_collision",
+      "phase": "ordinary_grasp_preparation",
+      "segment_index": 0,
+      "nearest_link": "right_finger1_link4",
+      "scene_object_relation": "support",
+      "clearance_m": -0.018148421207845714,
+      "required_m": 0.02
+    }
+  ],
+  "failure_phase": "ordinary grasp preflight; downstream connector and switch target grounding also unresolved",
+  "result_scope": "Three selected end-entry scripted cup grasp previews refused; this is not a proof of whole-task impossibility.",
+  "first_actual": null,
+  "best_actual": null,
+  "best_native_video": null,
+  "initial_state": "fresh LOOK retained unchanged; no task effect occurred",
+  "remaining_gap": [
+    "retained acquisition inside cradle",
+    "face-down to face-up in-hand flip",
+    "grounded reconnection action",
+    "grounded switch press",
+    "observed illuminated lamp"
+  ],
+  "s0_reference_status": "not_generated_or_prepared_due_to_unsupported_complete_chain",
+  "S0_outcome": null,
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "s0_F": {
+    "value": null,
+    "scope": "unknown_held_entry_unvalidated",
+    "inference_run": false
+  },
+  "ordinary_skill_lessons": [
+    {
+      "kind": "preflight_refusal",
+      "observation": "All three side-entry cup preshapes collided with table through right_finger1_link4 before capture; gap60mm and yaw90/120/150 did not produce an admissible path.",
+      "reusable_next_work": "Evaluate complete preshape lower envelope against support before selecting a low end-entry grasp; retain existing collision margins."
+    }
+  ],
+  "s0_experience_lessons": [],
+  "F_measurements": [],
+  "limitations": [
+    "No actual grasp, S0 handoff, roll, contact, connector or press was exercised.",
+    "The strip was occluded by cradle in current RGB; public smooth mesh had no switch/socket feature.",
+    "Current public feature tools do not supply hidden semantic landmarks; no invented connector/switch target was frozen.",
+    "181-sample ideal rigid roll clearance is geometric analysis only; tiny side clearance cannot establish tracking feasibility."
+  ],
+  "access_boundary": "Read public contracts, current observation/geometry arrays/robot interfaces, pinned capability-guidance manifest and coarse capability entries only. No implementation bodies, task.json, rule.py, judge, task_snapshot, historical cards or forbidden record channels read.",
+  "runtime_pins_sha256": "b6debf2e2502d247787f9b8811e95d00e6fa937f1cc44096b77e65b42c8d3e29",
+  "experience_manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+  "best_next_call": "none for this bounded selected chain; operator may close and advance"
+}
