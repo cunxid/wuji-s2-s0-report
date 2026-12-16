@@ -10,9 +10,19 @@
 
 **当前状态：本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。** 关闭不等于通过。
 
-**预算快照（采集 2026-12-16T10:20:29.908918+00:00；账本更新时间 2026-12-16T10:20:01.425554+00:00）：** 50 项中 50 项已关闭、0 项进行中、0 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（采集 2026-12-16T10:29:56.719153+00:00；账本更新时间 2026-12-16T10:20:01.425554+00:00）：** 50 项中 50 项已关闭、0 项进行中、0 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
 
+
+### 共享修复 / 无新增物理执行 {#postround-shared-fixes}
+
+**10:28 UTC 轮后更新：只修复公共接口说明，新增 native episodes / 任务通过均为 0。** [回执](postround_shared_receipt.json)记录 `contracts.py` 抽出已有的 typed attribute / mapping 访问规则，`controller_policy.py` 在生产 hybrid reference 中复用；423 项 focused tests 通过。没有新增 Pose 类型、运行转换，也没有改变抓取、控制器或接触行为。[接口审计](postround_interface_audit.md)保留范围与过程中的意外 legacy registry 文本暴露披露，相关内容未用于补丁或 planner 建议。
+
+[当前软件 pins](postround_software_pins.json)与[本轮末次执行 pins](runtime_pins.json)分开：31 项边界身份中仅上述 2 个源文件变化。旧运行、首试、视频与结果仍属于各自历史版本；本次修复没有物理资格。[普通动作审计](postround_actuation_audit.md)未找到通用捕获补丁；[独立几何审计](postround_contact_zone_audit.md)确认 ±70 mm 区域是空间接触许可，未覆盖全部手指扫掠不等于已证明正确性 bug。扩张许可可能放行无关障碍接触，因此接触区域和 5 mm 净空保持不变。
+
+[本轮学习摘要](bounded_round_learning.json)分开普通捕获 / 几何、接口 / 冻结问题；S0 经验结果与新 F 标签仍为 0。10:13 的粗粒度建议确实供 t02 使用，未产生通过的抓取。[最终独立审计](final_independent_audit.md)及[原始回执](final_independent_audit.json)未发现结果保存或计时范围内的阻塞问题；9 个早期时钟仍是估计，16 个首次结果绑定缺口明确保留。
+
+**待主人授权的下一步：**[独立 30 分钟普通抓取开发批次](postround_next_action.md)，通用夹具、最多 2 次 native episodes（基线与一个另标替代），测量取得物体、保持与释放。当前未启动；不重开任何已关闭任务预算，不授予未执行的 S0 / F 标签。
 
 **本轮没有实现 50 / 50。** 关闭表示本次有界开发结束，不能代替任务成功；只读规划、IK 或准备拒绝也不证明物理任务不可能。历史主人接受记录单列，不计入今晚新增通过。
 
@@ -85,7 +95,7 @@
 | [t50_toy_bowling](t50.html) | 已关闭；未完成 | 无物理动作；实际任务效果为零 | 无物理动作；实际任务效果为零；无动作视频 |
 
 
-**共享入口行程修复：**[应用回执](entry_alignment_application.json)与[独立复核](entry_alignment_review.json)记录 100 项测试、24 项独立检查通过。已接纳入口到首个实际命令掌心的对齐距离由精确 FK 计算，在运行副本中一次计入；冻结 payload、连续行程累计、扭矩基线、阈值、物理与 checkpoint 不变。只有 host 的 1 项边界源码改变，另外 30 项不变；[当前 pins](runtime_pins.json)与[t14 等此前运行 pins](contact_plane_runtime_pins.json)分开。**修复后尚无原生物理资格；t14 没有重跑。**
+**共享入口行程修复：**[应用回执](entry_alignment_application.json)与[独立复核](entry_alignment_review.json)记录 100 项测试、24 项独立检查通过。已接纳入口到首个实际命令掌心的对齐距离由精确 FK 计算，在运行副本中一次计入；冻结 payload、连续行程累计、扭矩基线、阈值、物理与 checkpoint 不变。只有 host 的 1 项边界源码改变，另外 30 项不变；[本轮末次执行 pins](runtime_pins.json)与[t14 等此前运行 pins](contact_plane_runtime_pins.json)分开。**修复后尚无原生物理资格；t14 没有重跑。**
 
 **传给下一任务的普通规划建议：**[09:49 的三条粗粒度建议](ordinary_planning_guidance_0949.json)已提供给 t29 / t31 新 planner：安装状态轴向抓持、完整参考走廊、普通 / 入口交接 / 参考结果分开。它不含重放路径，不宣称通用抓取或 S0 可跟踪性资格；单次安装状态证据不能推广为自由拾取成功。
 
@@ -115,7 +125,7 @@
 
 **最新共享 GT 碰撞场景：**[修复回执](gt_collision_world_repair_receipt.json)记录 315 项合成夹具测试通过。新 host 必须明确当前几何完整，规划器才采用**每个部件的保守世界轴包围盒与平面半空间**；部件之间的间隙可保留，单个部件内部空腔仍可能被填满，不是精确 mesh 碰撞。t10 / t23 的 0-tick 回执验证了该路径实际接通，未验证物理任务效果。
 
-不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。[中立机制 v4](public_execution_mechanics_v4.md)与[当前源码快照](runtime_pins.json)记录范围。
+不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。[中立机制 v4](public_execution_mechanics_v4.md)与[本轮执行源码快照](runtime_pins.json)记录范围。
 
 **完整任务 GPU 准入：**[回执](full_task_gpu_admission.json)规定每次 full-task 启动前至少 **28 GiB 空闲显存**（两个 12 GiB 保守估计 + 4 GiB 余量）；最多两个槽位和 14 GiB 可用 RAM 规则继续生效。这可能让加载策略的任务串行；只读 CPU 采集使用原有单独门槛，双策略峰值仍未验证。
 
@@ -137,7 +147,7 @@
 
 首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[grasp-preshape 历史快照](grasp_preshape_runtime_pins.json)亦保留；[GT-world 历史快照](gt_world_runtime_pins.json)亦保留；[contact-plane 历史快照](contact_plane_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为精确 FK 入口对齐快照，不能倒填成旧实验版本。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[grasp-preshape 历史快照](grasp_preshape_runtime_pins.json)亦保留；[GT-world 历史快照](gt_world_runtime_pins.json)亦保留；[contact-plane 历史快照](contact_plane_runtime_pins.json)亦保留；[本轮末次执行身份](runtime_pins.json)是精确 FK 入口对齐快照；[轮后当前软件身份](postround_software_pins.json)仅增加接口说明修复，不能倒填成旧实验版本。
 
 <details><summary>共享软件更新与物理边界</summary>
 
@@ -845,9 +855,9 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | Source | What was checked |
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0fd05e7b1aa6` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `fd254f238de2` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `a64fac402428` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `3186835c26cb` |
-| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `7dfb94b92dae` |
+| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `bc37301ac11d` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
 | `s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py` | Coarse heuristic construction · SHA `745feefa0b72` |

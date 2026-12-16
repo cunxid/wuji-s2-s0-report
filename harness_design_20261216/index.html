@@ -6,13 +6,18 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">当前结果</a><a href="#task-result-board">全部 50 项</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。当前共享入口修复仅软件验证。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">当前结果</a><a href="#task-result-board">全部 50 项</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>本轮 50 项已关闭，50/50 目标未达成。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。轮后仅修复公共接口说明：2 项 runtime 源文件、423 项软件检查，新增物理执行 0。新 30 分钟普通抓取开发批次待主人授权。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
 <p><strong>当前状态：本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。</strong> 关闭不等于通过。</p>
-<p><strong>预算快照（采集 2026-12-16T10:20:29.908918+00:00；账本更新时间 2026-12-16T10:20:01.425554+00:00）：</strong> 50 项中 50 项已关闭、0 项进行中、0 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
+<p><strong>预算快照（采集 2026-12-16T10:29:56.719153+00:00；账本更新时间 2026-12-16T10:20:01.425554+00:00）：</strong> 50 项中 50 项已关闭、0 项进行中、0 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
+<h3 id="postround-shared-fixes">共享修复 / 无新增物理执行</h3>
+<p><strong>10:28 UTC 轮后更新：只修复公共接口说明，新增 native episodes / 任务通过均为 0。</strong> <a href="postround_shared_receipt.json">回执</a>记录 <code>contracts.py</code> 抽出已有的 typed attribute / mapping 访问规则，<code>controller_policy.py</code> 在生产 hybrid reference 中复用；423 项 focused tests 通过。没有新增 Pose 类型、运行转换，也没有改变抓取、控制器或接触行为。<a href="postround_interface_audit.md">接口审计</a>保留范围与过程中的意外 legacy registry 文本暴露披露，相关内容未用于补丁或 planner 建议。</p>
+<p><a href="postround_software_pins.json">当前软件 pins</a>与<a href="runtime_pins.json">本轮末次执行 pins</a>分开：31 项边界身份中仅上述 2 个源文件变化。旧运行、首试、视频与结果仍属于各自历史版本；本次修复没有物理资格。<a href="postround_actuation_audit.md">普通动作审计</a>未找到通用捕获补丁；<a href="postround_contact_zone_audit.md">独立几何审计</a>确认 ±70 mm 区域是空间接触许可，未覆盖全部手指扫掠不等于已证明正确性 bug。扩张许可可能放行无关障碍接触，因此接触区域和 5 mm 净空保持不变。</p>
+<p><a href="bounded_round_learning.json">本轮学习摘要</a>分开普通捕获 / 几何、接口 / 冻结问题；S0 经验结果与新 F 标签仍为 0。10:13 的粗粒度建议确实供 t02 使用，未产生通过的抓取。<a href="final_independent_audit.md">最终独立审计</a>及<a href="final_independent_audit.json">原始回执</a>未发现结果保存或计时范围内的阻塞问题；9 个早期时钟仍是估计，16 个首次结果绑定缺口明确保留。</p>
+<p><strong>待主人授权的下一步：</strong><a href="postround_next_action.md">独立 30 分钟普通抓取开发批次</a>，通用夹具、最多 2 次 native episodes（基线与一个另标替代），测量取得物体、保持与释放。当前未启动；不重开任何已关闭任务预算，不授予未执行的 S0 / F 标签。</p>
 <p><strong>本轮没有实现 50 / 50。</strong> 关闭表示本次有界开发结束，不能代替任务成功；只读规划、IK 或准备拒绝也不证明物理任务不可能。历史主人接受记录单列，不计入今晚新增通过。</p>
 <p><a href="final_round_release_receipt.json">最终释放回执</a>记录 10:20:01 UTC 全部关闭、共享仿真锁可用、31 项 runtime pins 未变；这是退出检查，不是持续资源峰值或物理资格证明。</p>
 <p><strong>每任务从首次规划累计最多 30 分钟。</strong> 换 agent、修复、排队或重启均不续时；保存首试、最佳、原视频及剩余差距后推进。上限 <strong>2 个 native 槽位 / 4 个 agents</strong>，至少 14 GiB 可用 RAM；完整任务启动要求 28 GiB 空闲 GPU（含 4 GiB 余量），磁盘启动 / 运行停止门槛分别为 3072 / 1024 MiB。资源不足就排队，双 S0 策略内存峰值尚未验证。</p>
@@ -361,7 +366,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>共享入口行程修复：</strong><a href="entry_alignment_application.json">应用回执</a>与<a href="entry_alignment_review.json">独立复核</a>记录 100 项测试、24 项独立检查通过。已接纳入口到首个实际命令掌心的对齐距离由精确 FK 计算，在运行副本中一次计入；冻结 payload、连续行程累计、扭矩基线、阈值、物理与 checkpoint 不变。只有 host 的 1 项边界源码改变，另外 30 项不变；<a href="runtime_pins.json">当前 pins</a>与<a href="contact_plane_runtime_pins.json">t14 等此前运行 pins</a>分开。<strong>修复后尚无原生物理资格；t14 没有重跑。</strong></p>
+<p><strong>共享入口行程修复：</strong><a href="entry_alignment_application.json">应用回执</a>与<a href="entry_alignment_review.json">独立复核</a>记录 100 项测试、24 项独立检查通过。已接纳入口到首个实际命令掌心的对齐距离由精确 FK 计算，在运行副本中一次计入；冻结 payload、连续行程累计、扭矩基线、阈值、物理与 checkpoint 不变。只有 host 的 1 项边界源码改变，另外 30 项不变；<a href="runtime_pins.json">本轮末次执行 pins</a>与<a href="contact_plane_runtime_pins.json">t14 等此前运行 pins</a>分开。<strong>修复后尚无原生物理资格；t14 没有重跑。</strong></p>
 <p><strong>传给下一任务的普通规划建议：</strong><a href="ordinary_planning_guidance_0949.json">09:49 的三条粗粒度建议</a>已提供给 t29 / t31 新 planner：安装状态轴向抓持、完整参考走廊、普通 / 入口交接 / 参考结果分开。它不含重放路径，不宣称通用抓取或 S0 可跟踪性资格；单次安装状态证据不能推广为自由拾取成功。</p>
 <p><strong>输入边界披露：</strong>操作员误允许原 t44 / t47 planner 查看 raw conditional-failure 输出，两者看到精确 source-grasp 来源后停止，未冻结完整程序或开始物理动作；已换新 planner，从独立 fresh 目录重新选择，仍共用 <strong>09:07:11 → 09:37:11 UTC</strong> 原始时钟。<a href="planner_input_boundary.json">披露摘要与原始记录 SHA-256</a>保留这次暴露，不宣称原 planner 保持盲测。此后只提供<a href="planner_capability_guidance.json">109 项严格字段投影</a>及<a href="planner_capability_guidance_validation.json">验证</a>，不含 recording、source_recipe 或原始 failure 字段；这是输入整理，新增测量与经验准入均为 0。另一个几何绑定审计曾意外打印 scene XML 的自定义判定内容，未传给 planner；本页不复制其值。</p>
 <p><strong>当前几何绑定范围：</strong><a href="t44_loader_validation.json">t44 离线校验</a>保留 3 个当前部件；<a href="t47_loader_validation.json">t47 校验</a>覆盖目标 root 85 的 15 个部件。root 86 的独立视觉部件虽焊接相连，仍属另一个 root，不能默认为目标 85 的几何。这些离线回执本身不授予原生 root 身份或物理资格，绑定不构成抓取或 S0 成功。</p>
@@ -384,7 +389,7 @@
 
 **最新共享 GT 碰撞场景：**[修复回执](gt_collision_world_repair_receipt.json)记录 315 项合成夹具测试通过。新 host 必须明确当前几何完整，规划器才采用**每个部件的保守世界轴包围盒与平面半空间**；部件之间的间隙可保留，单个部件内部空腔仍可能被填满，不是精确 mesh 碰撞。t10 / t23 的 0-tick 回执验证了该路径实际接通，未验证物理任务效果。
 
-不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。[中立机制 v4](public_execution_mechanics_v4.md)与[当前源码快照](runtime_pins.json)记录范围。
+不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。[中立机制 v4](public_execution_mechanics_v4.md)与[本轮执行源码快照](runtime_pins.json)记录范围。
 
 **完整任务 GPU 准入：**[回执](full_task_gpu_admission.json)规定每次 full-task 启动前至少 **28 GiB 空闲显存**（两个 12 GiB 保守估计 + 4 GiB 余量）；最多两个槽位和 14 GiB 可用 RAM 规则继续生效。这可能让加载策略的任务串行；只读 CPU 采集使用原有单独门槛，双策略峰值仍未验证。
 
@@ -402,7 +407,7 @@
 <h3 id="task-budget-20261216">主人追加执行规则：每任务最多 30 分钟</h3>
 <p><strong>本节是当前 overnight goal 的执行约定补充，自 2026-12-16 起生效。</strong> 从第一次规划起累计最多 <strong>30 分钟真实经过时间</strong>，包含排队、预览、修复与执行；换标签、agent 或重启不续时。预计无法在剩余预算内结束并保存结果的工作不启动。到期或已成功就保存、学习并转下一项；规则前的起点采用最早留存文件减 120 秒的明确估计，不冒充精确历史计时。</p>
 <p>首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。</p>
-<p><strong>并行上限先保持两个独立环境。</strong> 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的<a href="parallel_startup_receipt.json">第二次启动回执</a>记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；<a href="parallel_first_startup_receipt.json">第一次回执</a>和<a href="parallel_pre_native_failure.json">启动前 ID 拒绝</a>也保留。它们均为 0 motion / 0 S0 的只读验证，<strong>双 S0 policy 内存峰值尚未验证</strong>；历史并行验证与<a href="native_primitives_validation_runtime_pins.json">原生几何证明版本</a>均保留；<a href="surface_release_runtime_pins.json">surface-release 历史快照</a>亦保留；<a href="contact_travel_runtime_pins.json">contact-travel 历史快照</a>亦保留；<a href="grasp_preshape_runtime_pins.json">grasp-preshape 历史快照</a>亦保留；<a href="gt_world_runtime_pins.json">GT-world 历史快照</a>亦保留；<a href="contact_plane_runtime_pins.json">contact-plane 历史快照</a>亦保留；<a href="runtime_pins.json">当前运行身份</a>更新为精确 FK 入口对齐快照，不能倒填成旧实验版本。</p>
+<p><strong>并行上限先保持两个独立环境。</strong> 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的<a href="parallel_startup_receipt.json">第二次启动回执</a>记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；<a href="parallel_first_startup_receipt.json">第一次回执</a>和<a href="parallel_pre_native_failure.json">启动前 ID 拒绝</a>也保留。它们均为 0 motion / 0 S0 的只读验证，<strong>双 S0 policy 内存峰值尚未验证</strong>；历史并行验证与<a href="native_primitives_validation_runtime_pins.json">原生几何证明版本</a>均保留；<a href="surface_release_runtime_pins.json">surface-release 历史快照</a>亦保留；<a href="contact_travel_runtime_pins.json">contact-travel 历史快照</a>亦保留；<a href="grasp_preshape_runtime_pins.json">grasp-preshape 历史快照</a>亦保留；<a href="gt_world_runtime_pins.json">GT-world 历史快照</a>亦保留；<a href="contact_plane_runtime_pins.json">contact-plane 历史快照</a>亦保留；<a href="runtime_pins.json">本轮末次执行身份</a>是精确 FK 入口对齐快照；<a href="postround_software_pins.json">轮后当前软件身份</a>仅增加接口说明修复，不能倒填成旧实验版本。</p>
 <details><summary>共享软件更新与物理边界</summary>
 
 schema 4 新增原生 cylinder / capsule 的精确几何身份绑定，117 项相关检查通过；[t24](t24_schema4_validation.json)和[t26](t26_schema4_validation.json)只完成离线几何 / helper 校验，没有物理资格。普通控制审计未发现 S0 门控混入，未放宽抓取或净空阈值。连续 ordinary → S0 → ordinary、实际接触效果和 held-entry F 仍未验证。
@@ -1332,7 +1337,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/controller_policy.py</code></td>
-<td>Routing, unknown F and refusal · SHA <code>fd254f238de2</code></td>
+<td>Routing, unknown F and refusal · SHA <code>a64fac402428</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/api.py</code></td>
@@ -1340,7 +1345,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/contracts.py</code></td>
-<td>Pose and SkillResult fields · SHA <code>7dfb94b92dae</code></td>
+<td>Pose and SkillResult fields · SHA <code>bc37301ac11d</code></td>
 </tr>
 <tr>
 <td><code>s2/outputs/harness_round/s0skill/tracknet/search/tn.py</code></td>
