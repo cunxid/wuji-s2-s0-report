@@ -1,0 +1,154 @@
+{
+  "schema": "t19_bounded_closeout_v1",
+  "task": "daily50_t19_jar_drawer",
+  "attempt_label": "t19_first_development",
+  "status": "closed_before_motion_complete_chain_unsupported",
+  "start_utc": "2026-12-16T07:44:05.630717+00:00",
+  "closed_utc": "2026-12-16T07:50:10.603133+00:00",
+  "deadline_utc": "2026-12-16T08:14:05.630717+00:00",
+  "elapsed_wall_s": 364.972416,
+  "clock_reset": false,
+  "close_reason": "Required jar acquisition and drawer handle engagement have no accepted nominal plans; drawer arm IK remains unsupported. No complete chain can be frozen from available accepted outputs. Close early instead of broad search or partial physical execution.",
+  "task_outcomes": {
+    "jar_in_drawer": "not observed; no motion",
+    "drawer_closed": "not observed; no motion",
+    "jar_reoriented_in_fingers": "not observed; S0 unreached",
+    "must_not_disturb_neighbors": "no motion; no disturbance produced by this planner"
+  },
+  "native_motion_ticks": 0,
+  "target_rehearsals": 0,
+  "first_actual_result": null,
+  "best_actual_result": null,
+  "native_video": null,
+  "native_record_sha256": null,
+  "first_vs_best": "No actual attempt exists; all three completed nominal previews consumed 0 ticks. No tracking score is substituted for a task result.",
+  "ordinary_lessons": [
+    {
+      "kind": "planning_refusal",
+      "stage": "jar top-down yaw0",
+      "code": "planning_failed",
+      "measurement": {
+        "nearest_link": "right_finger1_link4",
+        "object_id": 86,
+        "clearance_m": 0.011496643097057937,
+        "required_m": 0.02
+      },
+      "limit": "Operator reports a shared endpoint pregrasp posture-check correction is pending. This preview does not establish refusal under that future source version."
+    },
+    {
+      "kind": "planning_refusal",
+      "stage": "jar top-down yaw180",
+      "code": "ik_unreachable",
+      "measurement": {
+        "best_residual_mm": 34.38109904470686,
+        "best_residual_deg": 99.65882740630968,
+        "joints_at_limit": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "planning_refusal",
+      "stage": "drawer knob region +Y approach/yaw90",
+      "code": "ik_unreachable",
+      "measurement": {
+        "best_residual_mm": 25.516476226577698,
+        "best_residual_deg": 134.70065956014415,
+        "joints_at_limit": [
+          7
+        ]
+      }
+    },
+    {
+      "kind": "geometry_applicability",
+      "measurement": {
+        "counter_underside_z": 1.008,
+        "drawer_front_top_z": 0.9845,
+        "slit_height_m": 0.0235,
+        "jar_min_height_m": 0.0424
+      },
+      "lesson": "Current front slit cannot pass the full jar. Additional drawer opening or another geometrically justified access is needed; opening clearance and live mechanism travel were never observed."
+    },
+    {
+      "kind": "geometry_applicability",
+      "lesson": "A direct drawer pull crosses the jar initial location; the unexecuted candidate chain placed a temporary jar relocation before drawer opening."
+    }
+  ],
+  "S0_lessons": {
+    "selected_skill": "inhand_reorient",
+    "reached": false,
+    "outcome_label": null,
+    "experience_match": "No exact jar-mesh example in the pinned coarse memory. Only generic acquisition/retention/context cautions were considered.",
+    "paired_references_generated": false,
+    "paired_references_frozen": false,
+    "reason": "No accepted grasp entry anchor and no supported complete chain. Do not label this as S0 failure."
+  },
+  "F_measurements": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "selected_S0": {
+      "value": null,
+      "scope": "unknown_held_entry_unvalidated",
+      "inference_run": false,
+      "training_label": null
+    }
+  },
+  "planning_attempts": {
+    "jar_previews": 2,
+    "drawer_previews": 1,
+    "adapter_error": "Root reports initial knob preview adapter StopIteration before planning; corrected adapter reran the exact unchanged request. No runtime/source modification from that adapter repair.",
+    "native_trials": 0
+  },
+  "unexecuted_candidate_chain": [
+    "ordinary jar pickup with measured capture gate",
+    "S0 retained quarter-turn and coupled translation toward clear table patch",
+    "ordinary temporary supported placement and release",
+    "ordinary knob region grasp and 180mm drawer pull, with measured travel gate",
+    "ordinary handle release, jar regrasp and supported drawer placement",
+    "ordinary jar release and two bounded +Y closure stages",
+    "current geometry verification of insertion, relative reorientation and closed drawer"
+  ],
+  "provenance": {
+    "sole_prior_outcome_input": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec capabilities.jsonl and strategies.json",
+    "current_perception": "simulator_ground_truth initial bundle at tick0, head marked image",
+    "protected_inputs_read": false,
+    "implementation_bodies_read": false,
+    "task_json_rule_judge_evaluation_or_task_snapshot_read": false,
+    "clip_arrays_or_record_channels_read": false,
+    "source_edits": false,
+    "subagents_spawned": false,
+    "evidence": [
+      {
+        "path": "s2/outputs/harness_round/geometry_integration_20261216/t19_grasp_preview1/preview_result.json",
+        "sha256": "1067dcd61c201ad9770eac47a941a2c3c47d0ea2b1a26cdcc0e3085ac9784285"
+      },
+      {
+        "path": "s2/outputs/harness_round/geometry_integration_20261216/t19_grasp_preview3/preview_result.json",
+        "sha256": "d8004cae31ce647a19a5101007fb71432131fab4e8ce5c728dbba77ba2b655a3"
+      },
+      {
+        "path": "s2/outputs/harness_round/geometry_integration_20261216/t19_grasp_preview2_adapter_repair/preview_result.json",
+        "sha256": "7d2da6ce5425d0c63c208261cf7b5325575320a427e461f56fc238511f790e3f"
+      },
+      {
+        "path": "s2/outputs/harness_round/geometry_integration_20261216/t19_loader/loader_binding.json",
+        "sha256": "9718a7eef484ddd1d14b4c1fe1048d5ebcf045f9e43be589ed0c40b66eab8b5f"
+      }
+    ]
+  },
+  "not_checked": [
+    "Shared pregrasp endpoint correction after testing/pinning",
+    "Final oblique jar candidate; skipped because drawer engagement still had no accepted plan",
+    "Physical capture, drawer travel, placement, release or S0 tracking",
+    "Any automated or owner task verdict"
+  ],
+  "risks": [
+    "IK refusal is candidate-specific; it does not prove all feasible approaches are impossible.",
+    "The conceptual drawer opening was never reached and mechanism travel is unknown.",
+    "No task completion or provisional success basis is claimed."
+  ]
+}

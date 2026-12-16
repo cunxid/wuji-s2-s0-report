@@ -1,0 +1,89 @@
+{
+  "schema": "t20_bounded_closeout_v1",
+  "task_id": "daily50_t20_sink_plug",
+  "planner_start_utc": "2026-12-16T07:37:22.626175+00:00",
+  "deadline_utc": "2026-12-16T08:07:22.626175+00:00",
+  "closed_utc": "2026-12-16T07:49:35.447994+00:00",
+  "elapsed_s": 732.821819,
+  "status": "unsupported_acquisition_bounded_closeout",
+  "stop_authority": "Root directed closure after final distinct approach refusal; no further preview or rollout.",
+  "stop_reason": "All four readonly ordinary-grasp plans refused before motion.",
+  "readonly_previews": 4,
+  "native_task_ticks_executed": 0,
+  "program_path": null,
+  "program_emitted": false,
+  "whole_executable_plan_frozen": false,
+  "selected_references": [],
+  "selected_reference_hashes": [],
+  "first_actual_evidence": null,
+  "best_actual_evidence": null,
+  "physical_success": null,
+  "s0_executed": false,
+  "s0_outcome": null,
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "held_entry": {
+      "value": null,
+      "scope": "unknown"
+    }
+  },
+  "video_path": null,
+  "intended_route": [
+    "Static ordinary grasp preparation and complete paired S0 reference preparation before first motion.",
+    "Ordinary grasp and lift plug 89, then observe retained entry.",
+    "Actual entry only accepts or stops a sole frozen S0 reach and cap-up relative turn.",
+    "Ordinary guarded seating at the current measured drain support.",
+    "Observed supported release, separately frozen withdrawal, settling and water-effect observation."
+  ],
+  "conditional_gates": [
+    {
+      "gate": "ordinary acquisition static plan accepted",
+      "status": "false",
+      "dependent_action": "all task motion stopped"
+    },
+    {
+      "gate": "complete S0 reference compiled and prepared before first motion",
+      "status": "not_reached"
+    },
+    {
+      "gate": "actual capture and retained entry measured",
+      "status": "not_reached"
+    },
+    {
+      "gate": "actual entry accepts frozen S0 chain",
+      "status": "not_reached"
+    },
+    {
+      "gate": "cap-up turn and retention observed",
+      "status": "not_reached"
+    },
+    {
+      "gate": "supported seating and release observed",
+      "status": "not_reached"
+    },
+    {
+      "gate": "water accumulation observed",
+      "status": "not_reached"
+    }
+  ],
+  "selected_runtime_pins": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_contact_travel.json",
+  "selected_runtime_pins_sha256": "8c55a05d498b8c53dd3943ceef8ee8439d523ef8d2e04c6d4ad44d0be92a1574",
+  "binding_path": "s2/outputs/harness_round/geometry_integration_20261216/t20_loader/loader_binding.json",
+  "binding_sha256": "33087f29c13705a84d195fdb950d7fefcc2a4a66603bcd5fda209123e9d894f9",
+  "binding_disclosure": "Loader canonical STL and current visual OBJ use different tessellations, bounds differ27.0351micrometres. Policy bank uses current exact visual. Recipe is loader metadata only; no clip motion was read. Live host must still verify every current native part.",
+  "prohibited_inputs_accessed": false,
+  "source_edits": false,
+  "rehearsal_performed": false,
+  "no_motion_before_freeze": true,
+  "unverified": [
+    "Physical grasp capture and retained entry",
+    "S0 feasibility, cap-up turn and retention",
+    "Hand clearance beneath shelf",
+    "Drain seating and empty-hand landing",
+    "Water collection"
+  ],
+  "risk": "Task remains physically unattempted; geometry and readonly refusals do not establish task impossibility or downstream success."
+}

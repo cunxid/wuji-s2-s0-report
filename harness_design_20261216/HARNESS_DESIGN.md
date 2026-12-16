@@ -8,27 +8,29 @@
 
 ## 2026-12-16 · Overnight plan {#overnight-20261216}
 
-**当前状态：本轮已启动 22 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。20 项关闭、2 项进行中、28 项排队；已关闭任务中 14 项在动作前停止。** 关闭不等于通过。
+**当前状态：本轮已启动 24 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。22 项关闭、2 项进行中、26 项排队；已关闭任务中 16 项在动作前停止。** 关闭不等于通过。
 
-**预算快照（2026-12-16T07:45:18.044197+00:00）：** 50 项中 20 项已关闭、2 项进行中、28 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（2026-12-16T07:50:40.488297+00:00）：** 50 项中 22 项已关闭、2 项进行中、26 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
 | 进行中任务 | 累计开始（UTC） | 截止（UTC） | 时间依据 |
 | --- | --- | --- | --- |
-| t19_jar_drawer | 2026-12-16T07:44:05.630717+00:00 | 2026-12-16T08:14:05.630717+00:00 | 启动登记 |
-| t20_sink_plug | 2026-12-16T07:37:22.626175+00:00 | 2026-12-16T08:07:22.626175+00:00 | 启动登记 |
+| t33_candle_holder | 2026-12-16T07:49:52.815607+00:00 | 2026-12-16T08:19:52.815607+00:00 | 启动登记 |
+| t48_wheel_chock | 2026-12-16T07:49:52.815607+00:00 | 2026-12-16T08:19:52.815607+00:00 | 启动登记 |
 
 
 | 最新项 | 实际结果与证据 | 剩余差距 / 处理 |
 | --- | --- | --- |
-| [t18 炉灶旋钮 · 原始视频](t18.html) | [原始首试](t18_first_result.json)为 0-tick 完整腕路径 IK 拒绝；共享契约修复后完整 S0 准备通过，实际执行 371 ticks 普通抓取，手中为空并返回 grasp_slip。 | [已关闭](t18_closeout.json)；唯一物理结果与原始首试分别保留。修复参考在两项共享修复中保持不变；旋钮接合 / 转动、S0 和释放未到达。 |
-| t20 水槽塞 / t19 抽屉内罐子 | 两项进行中；累计起点、截止与当前登记见预算表。 | 本快照尚无可确认的物理任务效果。 |
-| t40 刮碎屑 | [closeout](t40_closeout.json)：顶面、侧面、斜向共五次只读请求拒绝；未找到完整抓取路径。 | 已关闭，0 motion ticks，无实际视频；抓取、碎屑转移与 S0 均未发生。 |
-| t30 肘节夹 | [closeout](t30_closeout.json)：三个顶面请求及不同斜向区域抓取均未通过；初次 adapter 缺少 Pose frame 的拒绝与单独修正保留。 | 根账本是时间与关闭状态依据；0 motion ticks，无物理最佳结果或视频，转动、插入和夹紧效果未执行。 |
-| 此前证据 | [t39](t39_closeout_final.json)四次只读检查关闭；[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)的首次 / 最佳 / 执行最远与原始视频均保留。 | 尚无本轮确认通过、暂计通过或已执行 S0 控制器结果。 |
+| t19 抽屉内罐子 | [closeout](t19_closeout.json)：两个罐子抓取检查和一个必需的抽屉把手检查均无可接受方案，完整任务链不能冻结。 | 已关闭，0 motion ticks，无实际视频或最佳物理结果；共享预姿态修复后没有重开复测。 |
+| t20 水槽塞 | [closeout](t20_closeout.json)：四次有界只读抓取请求均拒绝。 | 已关闭，0 motion ticks；抓取、掌内转动、落座、释放和集水均未执行。 |
+| t33 烛台 / t48 止轮块 | 两项新任务进行中，使用受控双槽位入口；初始采集不构成物理任务执行。 | 本快照没有新增实际结果；累计起点和截止见预算表。 |
+| [t18 炉灶旋钮 · 原始视频](t18.html) | 共享契约修复后完整 S0 准备通过，371 ticks 普通抓取仍返回 grasp_slip。 | [已关闭](t18_closeout.json)；首个 0-tick 拒绝与唯一实际视频分别保留，S0 控制器未执行。 |
+| 此前证据 | [t40](t40_closeout.json) / [t30](t30_closeout.json) / [t39](t39_closeout_final.json)的只读关闭记录，以及[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)原始视频全部保留。 | 首试 / 最佳 / 执行最远与历史状态不改写；没有新增确认通过、暂计通过或 S0 测量。 |
 
-**最新共享软件修复：**不带相机的状态读取曾清空分割缓存；host 现于外部接触准备前刷新允许的头部相机观察。另一个拒绝来自 authored 路径与实际发送的 IK 路径长度差 **37.563 µm**；现在先从精确发送路径计算 guard travel，再形成摘要。操作者报告原实现失败重现、前者 89 项针对性检查与独立审查、后者 64 项检查（包含拒绝篡改 guard）通过。t18 随后通过完整 native S0 准备，但在普通抓取失败后停止。**没有改变容差或物理设置，准备通过不构成接触或 S0 控制器物理资格。** [当前源码快照](runtime_pins.json)与[中立执行机制补充](public_execution_mechanics_v3.md)分别保存。
+**最新共享修复：**抓取端点 IK 现在使用请求的手部预姿态（preshape）；完整规划仍检查实测起始姿态与手指转换过程。[修复回执](grasp_preshape_correction.json)报告 **80 项针对性检查通过**，操作者已检查代码。**没有改变净空、接触规则或物理设置；native 抓取 / 捕获验证仍待完成，未重开已关闭任务。** [当前源码快照](runtime_pins.json)为 grasp-preshape 版本；静态可行不等于实际保持抓持。
 
 <details><summary>保留的抓取审计与机制边界</summary>
+
+前一版恢复接触准备的头部相机观察，并从精确发送的 IK 路径计算 guard travel；t18 只验证了完整准备通过，未执行 S0 控制器。[中立执行机制补充](public_execution_mechanics_v3.md)保留。
 
 [t35 审计](t35_audit.md)及[回执](t35_audit_receipt.json)未证明轴向、gap 或映射错误；其腕跟踪误差不能全归因于物体滑动。普通抓取不支持掌心承托，更小 gap 不授予接触权限，也没有行为修复或技能准入结论。[中立放置 / 接触契约](public_grasp_placement_contract_v1.md)、[此前共享审计](ordinary_capture_audit.md)和[回执](ordinary_capture_audit_receipt.json)继续保留。
 
@@ -42,7 +44,7 @@
 
 首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 contact-travel 快照，不能倒填成旧实验版本。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 grasp-preshape 快照，不能倒填成旧实验版本。
 
 <details><summary>共享软件更新与物理边界</summary>
 
@@ -312,7 +314,7 @@ def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | P
 # s2/dexharness/cap/api.py:7571
 
 def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult:
-# s2/dexharness/cap/api.py:8841
+# s2/dexharness/cap/api.py:8845
 
 def experience(self, thing, effect, grasp=None, *, skill_id=None):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:781
@@ -321,13 +323,13 @@ def apply_experience(self, plan, result, recipe_id):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:860
 
 def strike(self, observation: DexObservation, target: ObjectEstimate | Pose, *, strikes: int=3, arm: str='right', speed_m_s: float | None=None, tool_point_palm: Sequence[float] | None=None, direction: Sequence[float] | None=None) -> SkillResult:
-# s2/dexharness/cap/api.py:9541
+# s2/dexharness/cap/api.py:9545
 
 def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8, surface: ObjectEstimate | None=None, surface_part_ids: Sequence[int]=(), guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -> DexPlanResult:
-# s2/dexharness/cap/api.py:9810
+# s2/dexharness/cap/api.py:9814
 
 def execute_inhand_interval(self, observation: DexObservation, *, interval_id: str) -> SkillResult:
-# s2/dexharness/cap/api.py:9910
+# s2/dexharness/cap/api.py:9914
 
 def paired_keypoints(instruction: str, times_s: Sequence[float], palm_poses: Sequence[Sequence[float]], thing_poses: Sequence[Sequence[float]], finger_reference: Sequence[Sequence[float]], *, object_frame: str='world', mode: str='object') -> PairedReference:
 # s2/dexharness/cap/s0_interval.py:72
@@ -336,7 +338,7 @@ def query_skill(self, skill_id, *, runtime_sha256, mesh_sha256, conditions):
 # s2/outputs/harness_round/s0skill/tracknet/search/experience.py:277
 
 def tool_contact_path(self, observation: DexObservation, path: Sequence[Pose], surface: ObjectEstimate, *, arm: str='right', speed_m_s: float=0.03, guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -> SkillResult:
-# s2/dexharness/cap/api.py:8606
+# s2/dexharness/cap/api.py:8610
 
 def plan_grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -> DexPlanResult:
 # s2/dexharness/cap/api.py:7670
@@ -751,7 +753,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0fd05e7b1aa6` |
 | `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `fd254f238de2` |
-| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `85426bfb3a24` |
+| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `3186835c26cb` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `439b39d3077a` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
