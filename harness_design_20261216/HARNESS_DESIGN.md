@@ -1,57 +1,68 @@
-# Harness design: interfaces, learning loop and evaluation
+# S2 / S0 harness：先编排，冻结后执行
 
-**Current implementation + proposed next changes · 16 December 2026.** This is an operator design document, not an execution receipt. The owner confirmed: **a separate development loop; no rehearsal on the task being evaluated.** No new simulation, collection or training is started by this page. The updated choice is whole-task skill composition, with S0-specific experience only for selected in-hand skills.
+**2026-12-16 · 当前实现与约定设计。** 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页更新设计与接口说明，没有启动仿真或训练。
 
-## 1. Responsibilities and readiness {#scope}
+## 1. 谁负责什么 {#scope}
 
-S2 plans the complete task and chooses an ordinary skill or an S0 in-hand skill for every stage. **S0 is the controller; in-hand reorientation is one skill that steers it.** Single-finger pressing while retaining an object is another requested S0 skill. These skills use the same frozen policy with different reference construction and command modes. **Experience is S0-control-skill-specific**, not a general memory for ordinary skills. If no S0 in-hand skill is needed, the entire task uses ordinary skills without S0, its experience, or F.
+**S2 编排整个任务；S0 是控制器；in-hand reorientation 是调用 S0 的一种技能。** 一边持物一边单指按压是另一种待接入的 S0 技能。Experience 专门指导如何控制 S0，不是普通技能共用的经验库。
 
-| Component | What it does | Status today |
+| 部分 | 负责什么 | 当前边界 |
 | --- | --- | --- |
-| S2 + skill library | Compose the whole task: select each stage's skill/controller, geometry-dependent parameters, expected effect and entry/exit conditions. | 17 ordinary contracts and dispatch exist. Physical reliability remains skill/setup dependent. |
-| Ordinary controller | Reach, grasp, carry, rigid-grasp wrist rotation, contact work, release. | Existing implementations; does not require S0 or F. |
-| Paired reference generator | Generate wrist, object and, when needed, finger references on one clock. | Existing dense representation; legacy public turn generation still forces a stop. Arbitrary overlapping keypoint motion needs interface work. |
-| S0 + wrist execution adapter | S0 controls fingers; wrist/arm tracking follows the same paired reference through the execution adapter. | Current checkpoint has object and full modes. Continuous ordinary → S0 → ordinary handoff is unfinished. |
-| S0 skill experience | Given the selected S0 skill and its conditions, guide reference construction, command mode, grasp, timing and known failure avoidance. | Compact S0 evidence retrieval exists; a skill-keyed hybrid interface, including finger pressing, is not wired end to end. Ordinary skills do not consume it. |
-| F | Feasibility of the **S0 interval only**, conditioned on actual entry. | Held-entry F is unknown. Existing whole-reference F remains a legacy experimental predictor. |
-| Verification/ledger | Measure the effect, preserve the first result and record versions. | Existing records and skill checks; unified hybrid first-attempt accounting remains unfinished. |
+| S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 普通技能路由存在；完整混合执行仍待接通。 |
+| Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 有 17 个技能契约/实现；代码存在不代表已在当前条件下全部验证。 |
+| S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 现有工具可复用；新的统一接口是设计，尚未全部实现。 |
+| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | object/full 模式存在；ordinary → S0 → ordinary 连续切换未完成。 |
+| S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | 紧凑条件经验可检索；按 skill ID 路由及按压经验尚需接线/验证。 |
+| F | 只估计 S0 片段的 trackability，不给普通技能或整个任务打成功概率。 | held-entry / full-mode 按压未验证，保持 unknown。 |
+| Runner + measurements | 按冻结链执行，检查实际阶段条件，记录首次结果、视频、失败阶段和耗时。 | 统一混合执行台账仍待接通。 |
 
-Keep the frozen checkpoint, matched hand/runtime, motion planning, IK, dense geometry checks, ordinary skill code, existing data and evidence. Keep `actions[].kind = strike | press | shake | turn | lever` as generation vocabulary. Those words do not select a controller: existing `turn` means rigid wrist/object rotation; existing `actions.press` means a held-tool stroke.
+保留 motion planning、IK、碰撞检查、普通技能代码、wrist/object 配对参考、冻结 S0、匹配物理设置及已有证据。保留五个动作标签 `strike | press | shake | turn | lever`；它们是生成词汇，不直接决定控制器。现有 `turn` 是腕与物体一起转；`actions.press` 是持物工具的按压行程。
 
-## 2. Execution graph: one task, one first execution {#execution}
+## 2. 新任务：一条单向执行流程 {#execution}
 
-### Step 4 chooses the complete program
-
-S2 outputs an ordered task program covering acquisition, all requested work, placement/release and final verification. Every stage names its skill, controller, object/target, parameters, expected effect, entry/exit conditions and time budget. It is not just a pickup plan followed by a later decision about what to do next.
-
-| Whole-task decision at step 4 | Selected program | What is skipped |
-| --- | --- | --- |
-| Ordinary skills suffice; no S0 in-hand skill required | Ordinary skills for **every** stage, including wrist translation/rotation, contact work and release. | S0 experience retrieval, reference generation, loading, F inference and handoff checks. |
-| An S0 in-hand skill is required | A complete mixed program: ordinary stages plus selected S0 skill interval(s), each with its skill-specific experience and references. Ordinary continuation is already planned. | S0 and its experience are not applied to unrelated stages. |
-
-For example, a simple transfer can be `grasp → lift → move → set down → release`, entirely ordinary. A two-face hammer task can be `grasp → lift → first strike → withdraw → S0 move-and-roll → second strike → set down → release`, with ordinary control everywhere except the declared move-and-roll. These are planning examples, not claims of executed task success.
-
-Later measurements only check prerequisites and bind the frozen program's permitted parameters. They do not decide the rest of the chore or introduce an unplanned S0 stage. **The missing S0 handoff does not block an ordinary-only task.** Reorientation is not the only possible in-hand skill: pressing while holding may require its own S0 skill. That extension is currently unavailable; ordinary empty-hand pressing remains ordinary. Skill choice is based on the required behavior, not merely whether something rotates in world coordinates.
+下面把原来较长的流程合并为四步。**S2 的整任务选择放在最前面**，不是执行到一半再决定后续动作。普通技能的 rehearsal 属于开发阶段，不属于这里。
 
 ![Detailed single-execution graph](execution.svg)
 
-**Before motion:** compose the complete task program; retrieve S0-specific experience only for selected S0 skills; generate/check each selected skill's motion; freeze code, applicable experience/model identity and the first-choice program. Ordinary stages use their own contracts and motion planning. Build paired S0 references only for selected S0 intervals. In the proposed hybrid design, that frozen program may contain deterministic parameter binding to a later measured entry. Freeze the resulting S0 reference before that interval starts; this is not candidate rollout selection. The current full-reference route freezes its entire reference before execution.
+### S0 子流程：短句和关键点各自做什么
 
-**At a boundary:** measure the condition, then proceed or stop. No reset, ideal-grasp initialization, copied acquisition or hidden trial. Missing evidence produces `unknown`; unsupported controller composition is refused before dependent motion. Predeclared bounded feedback inside a skill is permitted. It cannot silently replace a failed first attempt.
+```text
+short instruction + S0 experience -> behavior / finger-reference construction
+timed wrist/object keypoints -> coupled densification
+merge -> offline effect/C/I/applicable-F checks -> selected reference -> freeze
+```
 
-## 3. Development loop: what learns from an attempt {#development}
+短句例如：“沿锤柄长轴滚转，同时向右搬运，保持锤柄方向基本不变。”它 prompt 的是**参考生成器**；结合 S0 experience 选择构造方式、模式和 fine finger motion。冻结的 S0 policy 不直接接收自然语言。关键点明确 wrist/object pose、时间、轴/支点、接触意图和目标效果，供 densify 生成一致的密集参考。
+
+普通技能直接绑定已有实现和参数，保留自身的规划、IK 和接触检查；不进入 S0 的参考生成与 F 流程。S2 可以在规划时选择其他适用的已有技能，执行中不靠逐个试技能来选答案。没有 in-hand 技能需求的任务，全程普通技能即可。
+
+### 冻结什么；执行时还允许做什么
+
+**动作开始前冻结：**完整有序 tool-call chain、每段技能版本/参数、所有选定 S0 参考及其 hash、经验/模型版本、阶段条件、允许的有界反馈、退出条件和评测口径。S0 候选的生成、densify、离线打分和选择都已结束；不能留到普通 pickup 后再搜索。已有技能内部可执行预先定义的闭环控制，但 S2 不临时增删阶段或替换已选参考。
+
+未来的持物入口尚未发生，因此规划只能使用明确标记的 **expected entry**。预期姿态不能冒充观测，也不能让旧 F 自动变成有效的 held-entry 预测器。实际到达边界时测量握姿、接触、漂移和控制器状态，符合冻结的兼容条件才执行该参考；不符合或无法确认则停止并保留结果。若一个技能需要固定的局部坐标绑定规则，其规则和允许范围也必须预先冻结，不允许借绑定之名再生成/挑选轨迹。新手指参考同样基于预期入口提前构造，执行时核对实际入口。
+
+候选选择先检查目标效果、C（碰撞/净空）和 I（可达性）；F 只有在输入与验证范围匹配时才参与，当前混合入口仍为 unknown。在合适候选之间比较时序/耗时。这里的 score/reward 是**离线候选评价**，没有执行候选，也没有修改 S0 的训练奖励。需要未来入口的规划预测只能标为条件预测；实际入口上将来的预测检查也只能接受/停止，不能重新排名换答案。
+
+例子：`ordinary 抓取 → 第一次敲击 → 退出 → S0 边搬运边滚转 → ordinary 第二次敲击 → 放下`。所有阶段先编排好；相邻关键点允许同时有位置差和物体朝向差。可比较重叠运动与先转后移的计划时长，不能仅因为更短就跳过碰撞或跟踪条件。这是计划示例，不是已经完成的混合任务。
+
+## 3. Development loop：每次结果怎样改进下一版 {#development}
 
 ![Development loop across frozen versions](development.svg)
 
-| Step | Input → output | What prevents rehearsal from hiding failure |
-| --- | --- | --- |
-| Diagnose | Existing reference + actual states + contacts + phase times → failure location and a scoped hypothesis. | Keep the original first result; distinguish controller error, wrong geometry, wrong entry and missing physical effect. |
-| Improve | S0 failure → S0 skill construction, S0-specific experience or compatible F features/labels. Ordinary failure → ordinary implementation/verification fix. | Keep the two controller domains separate. Ordinary outcomes are not S0 training labels or S0 experience. |
-| Check | Offline reference/contract checks and existing grouped data → candidate version. | Static rejection and model inference do not run S0. New native development experiments require their own authorization; collection is currently closed. |
-| Freeze | Reviewed skill/experience/model + metric thresholds → versioned package. | Tuning and calibration data cannot be relabelled as independent validation. |
-| Transfer | Frozen version → one first execution on a task/scenario excluded from that version's development. | The new result returns to the **next** version. No retry overwrites it. |
+只有这一层负责练习、修复和学习。目标任务的首次成功/失败都原样保留；诊断可以立即进行，变更只进入下一版。另做的 native 开发实验必须标为开发尝试，不能回填成该任务的首次成功。当前全物体采集仍关闭，本页不启动新实验。
 
-For S0 experience validation, compare the same S0 skill generator **with versus without its skill-specific memory** on source/task groups excluded from its construction. Track first-attempt completion, failure-mode coverage, refusal coverage and false rejection. This comparison is a proposed assessment, not a claim that it has run. Existing records can support retrospective diagnostics; they cannot supply the unexecuted counterfactual's physical outcome.
+| 经验去哪里 | 成功怎样利用 | 失败怎样利用 | 产物怎样进入下一次规划 |
+| --- | --- | --- | --- |
+| **普通技能库** | 提炼与任务坐标无关的参数化实现、适用几何和可测完成条件；经开发验证再入库。 | 从 trace 定位到接触策略、前置条件或实现问题；修共享技能，并检验没有破坏原成功条件。 | S2 用版本化技能契约选择/组合已有代码。不是把整条任务录屏当技能。 |
+| **S0 experience** | 保存物体/握姿/模式/轴/速度/腕与手指参考之间的适用关系，以及测量证据。 | 保存有条件的失败反例；形成生成建议或经验证的拒绝规则，同时保留反证。 | 生成 S0 短句对应的行为参考前，检索少量相关规则，直接影响轴、时序、模式和 finger profile。 |
+| **Trackability 数据 → F** | 已实际进入的 S0 片段，以实测入口、完整参考上下文和实际结果形成正例。 | 同样保存真实失败片段；分开 retention、相对转动/按压效果和 stable exit，未到达的阶段标 unknown。 | 按 source/object/task 分组训练与独立评估，单独校准；通过相应 domain 验证的模型才进入下一版 S0 候选评分。 |
+
+**例子：**ordinary pickup 失败、尚未进入 S0 → 更新普通技能问题记录，后续 S0 标签为未到达；不能制造一个 S0 失败样本。S0 保持抓握但转角不足 → retention 成功、turn 失败，同时产生 scoped experience 和匹配的 F 标签。S0 转动成功而后续敲击没命中 → 任务失败，S0 片段仍按其自身效果记录。
+
+每条新经验都能追到 `attempt_id / stage_id / runtime / reference hash / 实测证据`。同一次执行可支持多种产物，但不能被当成多次独立实验；当前场景的失败不自动变成所有物体的硬规则。
+
+**如何证明有进步：**普通技能看未参与开发场景的首次完成；S0 experience 看固定生成器有/无该经验的迁移效果及误拒率；F 看独立分组上的辨别、校准和实际选择收益。只有旧日志可做回溯诊断，不能为未执行的备选方案编造物理结果。下一版冻结之后，再对新任务一次执行，结果回到步骤 1。
 
 ## 4. What a skill and an experience item actually contain {#formats}
 
@@ -72,13 +83,13 @@ The existing `s2_reusable_skills_v1` library records `api`, `controller`, `avail
 }
 ```
 
-`inhand_reorient` currently has `api: null`, `availability: blocked_handoff`. Its required input includes measured grasp, poses, velocities, joints, contact evidence and compatible policy context. Adding a JSON row does not create a working skill. Version the library, implementation and router hashes together.
+`inhand_reorient` currently has `api: null`, `availability: blocked_handoff`. Its required input includes measured grasp, poses, velocities, joints, contact evidence and compatible policy context. Adding a JSON row does not create a working skill. Version the library, implementation and router hashes together. Practice and validation precede library admission in the intended workflow. Record the tested hand/runtime, object conditions, parameter envelope and failure/unknown behavior; an existing implementation is not automatically an admitted skill. Target-task execution calls that frozen implementation without practicing it again.
 
 ### S0 skill experience = guidance for steering this controller
 
 Ordinary skill contracts are reusable code/API guidance. **S0 experience is different:** it tells the agent how to command the frozen S0 for a selected in-hand skill under particular conditions. It neither stores the whole task plan nor turns every ordinary skill into an S0 skill.
 
-The proposed boundary is `selected S0 skill + observed geometry/entry + goal + runtime/mode → relevant S0 experience → paired reference constructor → S0 execution`. A typed `skill_id` query is still to be implemented; the current effect-based call below is the actual API.
+The proposed planning boundary is `selected S0 skill + short instruction + timed keypoints + observed scene / explicitly expected entry + runtime/mode → relevant S0 experience → paired reference constructor → offline selection → frozen reference`. Execution later checks the actual entry against that frozen contract. A typed `skill_id` query is still to be implemented; the current effect-based call below is the actual API.
 
 The last explicitly selected guidance snapshot is `atlas/experience/93f89c5c…/manifest.json`, with **109 configurations** and representation `grasp_speed_heuristics_v1`. Selection is per process through `TN_EXPERIENCE_MANIFEST`; this is not a universal automatic default. Exact path and a real item are in the downloadable interface snapshot.
 
@@ -248,15 +259,52 @@ def write_chosen(self, best, out_dir, name='chosen.json', extra=None)
 | Selected S0 skill → experience | Current `ctx.experience(thing, effect, grasp=None)` | This is S0 evidence. Current effect kinds: `face_direction`, `shaft_direction`, `translation`, `acquire`; there is no explicit skill-ID/finger-press query contract yet. Ordinary skills skip this call. |
 | Experience → planner | `query_id`, `memory_digest`, `capabilities`, `observations`, `unsupported` | Guidance mode returns empty executable `recipes`. `apply_experience(..., recipe_id)` uses a capability ID despite the legacy parameter name. |
 | Generator → S0 adapter | `thing[N,7]`, `wrist[N,7]`, `fingers[N,20]`, `has_interaction[N]`, at 50 Hz | Pose rows are xyz+wxyz; fingers are radians in the runtime joint order. `has_interaction` is a reference annotation, **not contact evidence**. Metadata must preserve frames, mesh, timing, mode and hashes. |
-| Measured entry → hybrid S0 interval | **Proposed request below** | No callable `inhand_reorient` adapter currently accepts it. Do not present the example as runnable. |
+| S2 → S0 reference planner | **Proposed planning request below:** skill, short instruction, paired keypoints, expected entry/exit and constraints | Instruction prompts the generator. Reference construction and selection finish before any task execution. |
+| Frozen reference + measured entry → S0 executor | **Proposed execution request below** | The actual entry is measured at this boundary. No candidate generation or reselection. No callable hybrid adapter currently accepts this request. |
 
 The existing `tn.open → experience → score_many → write_chosen` chain is the **legacy full-reference generator**, not a completed hybrid executor. The ordinary program runner is `python -B -m s2.dexharness.cap.run ... --controller-policy hybrid`; it currently refuses the missing S0 handoff.
 
-<details><summary>Expand proposed S0 interval request — not implemented or callable</summary>
+<details><summary>S2 → S0 planner: short instruction + keypoints; design only</summary>
 
 ```json
 {
-  "schema": "s2_s0_interval_proposal_v1",
+  "schema": "s2_s0_plan_proposal_v1",
+  "implementation_status": "design_only_not_callable",
+  "skill_id": "inhand_reorient",
+  "instruction": "Roll about the hammer handle axis while carrying it right; retain the grasp and approximately preserve shaft direction.",
+  "command_mode": "object",
+  "object": "<observed body ID, physical mesh hash and calibrated frames>",
+  "scene_observation": "<actual initial scene observation and timestamp>",
+  "expected_entry": {
+    "status": "predicted_not_measured",
+    "pose_and_grasp": "<planned wrist/object/finger state>",
+    "compatibility_gate": "<frozen tolerance, contact, stability and history conditions>"
+  },
+  "keypoints": "<timed wrist/object poses with axis/pivot/contact descriptions; position and rotation may change together>",
+  "desired_effect": {
+    "relative_turn_deg": 90,
+    "wrist_translation_m": [
+      0.2,
+      0,
+      0
+    ],
+    "active_duration_s": 6,
+    "axis_line_mode": "carried_with_translation"
+  },
+  "finger_intent": null,
+  "experience": "<pinned S0 skill-specific digest and applicable evidence IDs>",
+  "return": "<selected dense wrist/object/finger reference, scores with scope/unknowns, provenance, pre/postconditions>",
+  "timing": "Generate, densify, score and select before any task execution; no candidate rollout."
+}
+```
+
+</details>
+
+<details><summary>Frozen S0 reference + actual entry → executor; design only, not callable</summary>
+
+```json
+{
+  "schema": "s2_s0_execute_proposal_v1",
   "implementation_status": "not_implemented",
   "skill": "inhand_reorient",
   "command_mode": "object",
@@ -282,7 +330,8 @@ The existing `tn.open → experience → score_many → write_chosen` chain is t
     "dt_s": 0.02,
     "frame_transforms": "<world/palm/wrist/mesh transforms>",
     "entry_and_exit_context": "<included>",
-    "lookahead_rows": 40
+    "lookahead_rows": 40,
+    "frozen_before": "all task execution, not just this interval"
   },
   "effect": {
     "kind": "relative_turn",
@@ -311,7 +360,8 @@ The existing `tn.open → experience → score_many → write_chosen` chain is t
   },
   "evidence_ids": [
     "<retrieved before generation>"
-  ]
+  ],
+  "entry_policy": "Compare measured state to frozen expected-entry conditions; accept/stop only; no candidate generation or reselection."
 }
 ```
 
@@ -414,23 +464,23 @@ The hammer comparison demonstrated a 90° handle-axis roll during a 20 cm wrist 
 
 The current checkpoint's full mode exposes hand and object references (`availability=[1,1]`); object-only mode masks finger/hand-link references (`[0,1]`). The checkpoint does not receive the English word “press.” A compiler must translate the intention into geometry-grounded finger reference motion.
 
-**Proposed construction:** identify the contact target and chosen finger; measure an actually stable entry; construct the relevant finger's contact path/profile with hand kinematics; hold supporting fingers' reference posture; use a smooth bounded motion and a stable exit. Conceptually:
+**Proposed construction, before execution:** identify the target and chosen finger; declare the expected stable entry; construct the finger contact path/profile with hand kinematics; specify supporting-finger posture, a smooth bounded motion and a stable exit. Freeze the complete reference. At execution, measure the actual entry and check its compatibility before running it; do not synthesize a new profile after pickup. Conceptually:
 
 ```text
-q_ref(t) = q_entry + finger_mask ⊙ joint_direction × amplitude × smooth_profile(t)
+q_ref(t) = q_expected_entry + finger_mask ⊙ joint_direction × amplitude × smooth_profile(t)
 ```
 
 Validate joint range/velocity, fingertip reach and allowed contact before execution. Regenerate consistent hand-link references through the runtime. Supply the full wrist/object/finger context, not an override written on top of S0 actuator outputs. Supporting references express a goal; S0 may still move those fingers, so measure their behavior and retention.
 
-<details><summary>Expand the proposed finger-intent request — not implemented or callable</summary>
+<details><summary>Full-mode finger-intent request; design only</summary>
 
 ```json
 {
-  "schema": "s2_s0_interval_proposal_v1",
+  "schema": "s2_s0_plan_proposal_v1",
   "implementation_status": "not_implemented",
   "skill": "press_in_hand",
   "command_mode": "full",
-  "entry_and_reference": "same measured-state/context contract as inhand_reorient; include fingers[N,20]",
+  "entry_and_reference": "Build full wrist/object/finger references from explicitly expected entry before task execution; compare actual entry against frozen conditions at execution.",
   "finger_intent": {
     "finger": "index",
     "target_body": "<observed target identity>",
@@ -440,7 +490,7 @@ Validate joint range/velocity, fingertip reach and allowed contact before execut
     "travel_m": "<mechanism-derived, frozen before execution>",
     "profile": "smooth_press_hold_release",
     "duration_s": "<declared>",
-    "supporting_fingers": "retain measured entry reference posture"
+    "supporting_fingers": "Reference posture constructed before execution; actual entry checked for compatibility."
   },
   "construction": "geometry/kinematics -> joint profile and consistent runtime hand-link references",
   "success_effect": {
@@ -453,13 +503,14 @@ Validate joint range/velocity, fingertip reach and allowed contact before execut
     "value": null,
     "scope": "s0_interval",
     "status": "unvalidated_full_mode_finger_effect"
-  }
+  },
+  "instruction": "Use the index finger to press the declared target while other fingers retain the object."
 }
 ```
 
 </details>
 
-A historical `motion_gen.build_finger(...)` exists, but derives its posture/profile from a recorded hold and often freezes wrist/object motion. Reuse its waveform and limit-checking logic; replace recorded-entry assumptions with measured-state construction. Old amplitude/gain results are not current-checkpoint limits. Joint tracking alone cannot prove a press: measure correct fingertip contact, target travel/activation, unintended contacts, object retention and stable exit. F for this full-mode skill is unknown and needs finger-reference/contact features and matching labels; the existing object-mode F cannot certify it.
+A historical `motion_gen.build_finger(...)` exists, but derives its posture/profile from a recorded hold and often freezes wrist/object motion. Reuse its waveform and limit-checking logic; replace recorded-entry assumptions with explicit expected-entry construction and an actual-entry compatibility gate. Old amplitude/gain results are not current-checkpoint limits. Joint tracking alone cannot prove a press: measure correct fingertip contact, target travel/activation, unintended contacts, object retention and stable exit. F for this full-mode skill is unknown and needs finger-reference/contact features and matching labels; the existing object-mode F cannot certify it.
 
 ## 8. Evaluation: definitions, denominators and thresholds {#metrics}
 
@@ -498,9 +549,9 @@ Current legacy F used 18,432 references over 47 meshes (20 nonfinite records exc
 
 ## 9. Next implementation work, in order {#next}
 
-1. **Expose paired keypoint motion:** explicit frames, timing, axis/pivot and moving-axis semantics; generate both dense tracks; keep existing static checks. Verify software construction using recorded fixtures, without native rollout selection.
+1. **Compile the entire first-choice chain before execution:** ordinary calls bind existing skills; selected S0 intervals compile a short instruction plus paired keypoints into chosen, hashed references. Pin expected-entry conditions and execution gates. **Expose paired keypoint motion:** explicit frames, timing, axis/pivot and moving-axis semantics; generate both dense tracks; keep existing static checks. Verify software construction using recorded fixtures, without native rollout selection.
 2. **Implement the handoff for mixed tasks only:** ordinary pickup → measured ready state → S0 moving turn → measured exit → ordinary carry/release. Check real controller compatibility before expanding task coverage.
-3. **Add S0 finger intent as a separate skill:** full-mode request, measured entry, geometry-grounded finger target, contact/effect postconditions. Do not overload the old `actions.press` meaning.
+3. **Add S0 finger intent as a separate skill:** full-mode request, expected-entry construction, actual-entry gate, geometry-grounded finger target, contact/effect postconditions. Do not overload the old `actions.press` meaning.
 4. **Wire compact S0-skill-specific experience into reference generation:** query by selected in-hand skill, runtime/mode and conditions; return bounded facts before constructing that S0 interval. Ordinary skills skip it. Validate failure rejection/transfer before promoting rules.
 5. **Qualify interval F and the first-attempt ledger:** new input/label contract, grouped independent assessment and immutable accounting. Keep F unknown where matching evidence is absent.
 
@@ -509,6 +560,17 @@ This page specifies the development sequence. New native probes remain stopped; 
 ## 10. Source map and downloads {#sources}
 
 This report is grounded in inspected implementation and contract snapshots. **Implemented**, **demonstrated in one configuration**, and **proposed** are different states throughout the page. Source fingerprints, exact signatures, a real experience fact and the proposed request are available in [interfaces.json](interfaces.json). The detailed document is [HARNESS_DESIGN.md](HARNESS_DESIGN.md).
+
+### 图示参考：借鉴结构，不移植评测结论
+
+这里的图是按本 harness 重画的。只采用“提前开发可复用能力、在线组合执行”的组织方式；论文里的探索/修复不进入我们的目标任务首试流程。
+
+| 一手来源 | 借鉴到本页的部分 | 在这里的边界 |
+| --- | --- | --- |
+| [AgentDexSpan — Spanning Dexterous Manipulation via Agent-Explored Skill Bases](https://arxiv.org/abs/2612.10606), Fig. 1–2 | 把技能发现/编译和后续组合执行分开，中间用紧凑可复用技能连接。 | 普通技能提前练好，S2 在新场景组合；不声称论文结果已在此复现。 |
+| [ASPIRE — Agentic /Skills Discovery for Robotics](https://arxiv.org/abs/2607.00272), Fig. 1–3 | 用逐技能执行 trace 诊断问题，把验证过的修复积累成后续可检索技能。 | 修复进入独立开发循环；目标任务不做它的候选试跑/迭代选优。 |
+
+出处与采用范围也保存在 [paper_sources.json](paper_sources.json)。
 
 | Source | What was checked |
 | --- | --- |
@@ -519,7 +581,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `8243a6d5e758` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `525c481bdeba` |
 | `s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py` | Coarse heuristic construction · SHA `745feefa0b72` |
-| `s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md` | Installed F identity, domain and measurements · SHA `7540f3d69ef4` |
+| `s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md` | Installed F identity, domain and measurements · SHA `481ef9f3aff1` |
 | `s2/outputs/harness_round/s0skill/tracknet/model/tn_envelope_data.py` | Whole-piece label construction · SHA `16c77c909fa9` |
 | `s2/outputs/harness_round/s0skill/tracknet/model/tn_v25_data.py` | Readiness measurement · SHA `c06d0c9c5032` |
 | `s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py` | Acquisition and precision diagnostics · SHA `7a3f68ed0d66` |

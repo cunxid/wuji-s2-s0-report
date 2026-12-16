@@ -430,7 +430,7 @@
     "sample_interval_s": 0.02
   },
   "proposed_interval_request": {
-    "schema": "s2_s0_interval_proposal_v1",
+    "schema": "s2_s0_execute_proposal_v1",
     "implementation_status": "not_implemented",
     "skill": "inhand_reorient",
     "command_mode": "object",
@@ -456,7 +456,8 @@
       "dt_s": 0.02,
       "frame_transforms": "<world/palm/wrist/mesh transforms>",
       "entry_and_exit_context": "<included>",
-      "lookahead_rows": 40
+      "lookahead_rows": 40,
+      "frozen_before": "all task execution, not just this interval"
     },
     "effect": {
       "kind": "relative_turn",
@@ -485,7 +486,8 @@
     },
     "evidence_ids": [
       "<retrieved before generation>"
-    ]
+    ],
+    "entry_policy": "Compare measured state to frozen expected-entry conditions; accept/stop only; no candidate generation or reselection."
   },
   "source_files": [
     {
@@ -518,7 +520,7 @@
     },
     {
       "path": "s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md",
-      "sha256": "7540f3d69ef4baaea12abf28cf6441bae0f71b4fbd6d4fc2caac8952be971665"
+      "sha256": "481ef9f3aff16768ff0a08c0aa0eb5feb7db019133688d6d191b49a1377fe699"
     },
     {
       "path": "s2/outputs/harness_round/s0skill/tracknet/model/tn_envelope_data.py",
@@ -550,11 +552,11 @@
     }
   ],
   "proposed_finger_request": {
-    "schema": "s2_s0_interval_proposal_v1",
+    "schema": "s2_s0_plan_proposal_v1",
     "implementation_status": "not_implemented",
     "skill": "press_in_hand",
     "command_mode": "full",
-    "entry_and_reference": "same measured-state/context contract as inhand_reorient; include fingers[N,20]",
+    "entry_and_reference": "Build full wrist/object/finger references from explicitly expected entry before task execution; compare actual entry against frozen conditions at execution.",
     "finger_intent": {
       "finger": "index",
       "target_body": "<observed target identity>",
@@ -564,7 +566,7 @@
       "travel_m": "<mechanism-derived, frozen before execution>",
       "profile": "smooth_press_hold_release",
       "duration_s": "<declared>",
-      "supporting_fingers": "retain measured entry reference posture"
+      "supporting_fingers": "Reference posture constructed before execution; actual entry checked for compatibility."
     },
     "construction": "geometry/kinematics -> joint profile and consistent runtime hand-link references",
     "success_effect": {
@@ -577,10 +579,11 @@
       "value": null,
       "scope": "s0_interval",
       "status": "unvalidated_full_mode_finger_effect"
-    }
+    },
+    "instruction": "Use the index finger to press the declared target while other fingers retain the object."
   },
   "whole_task_planning_contract": {
-    "stage": 4,
+    "stage": "initial whole-task composition; stage 1 in the simplified four-step diagram",
     "status": "agreed_design_not_a_new_api",
     "output": "complete ordered task program",
     "per_stage": [
@@ -594,14 +597,17 @@
     ],
     "ordinary_only": "If ordinary skills suffice and no S0 in-hand skill is required, every stage is ordinary; skip S0 experience, references/loading/F/handoff.",
     "mixed": "Select the complete program, with ordinary stages and specific S0 in-hand skills; retrieve S0 experience only for those skill intervals.",
-    "finger_steering": "Another requested S0 in-hand skill, distinct from reorientation; ordinary empty-hand press stays ordinary."
+    "finger_steering": "Another requested S0 in-hand skill, distinct from reorientation; ordinary empty-hand press stays ordinary.",
+    "ordinary_skill_preparation": "Practiced and validated in development before admission; existing implementation alone is not validation.",
+    "freeze": "Before any task execution: complete ordered tool-call chain, skill versions/parameters, selected dense S0 references/hashes, expected-entry gates, bounded feedback, experience/model versions and metrics.",
+    "execution_boundary": "Measure actual entry and accept/stop the frozen stage. No candidate generation, densification or reselection after execution begins."
   },
   "proposed_s0_experience_query": {
     "status": "proposed_not_a_current_callable",
     "skill_id": "inhand_reorient | press_in_hand | another admitted S0 skill",
     "conditions": [
       "object mesh identity",
-      "observed entry or explicitly hypothetical entry",
+      "Actual initial observation plus explicitly expected future entry during pre-execution planning",
       "goal",
       "S0 runtime identity",
       "command mode",
@@ -615,5 +621,34 @@
       "unknown/unsupported reasons"
     ],
     "consumer": "the selected S0 skill reference constructor; ordinary skills skip this query"
+  },
+  "proposed_s0_planning_request": {
+    "schema": "s2_s0_plan_proposal_v1",
+    "implementation_status": "design_only_not_callable",
+    "skill_id": "inhand_reorient",
+    "instruction": "Roll about the hammer handle axis while carrying it right; retain the grasp and approximately preserve shaft direction.",
+    "command_mode": "object",
+    "object": "<observed body ID, physical mesh hash and calibrated frames>",
+    "scene_observation": "<actual initial scene observation and timestamp>",
+    "expected_entry": {
+      "status": "predicted_not_measured",
+      "pose_and_grasp": "<planned wrist/object/finger state>",
+      "compatibility_gate": "<frozen tolerance, contact, stability and history conditions>"
+    },
+    "keypoints": "<timed wrist/object poses with axis/pivot/contact descriptions; position and rotation may change together>",
+    "desired_effect": {
+      "relative_turn_deg": 90,
+      "wrist_translation_m": [
+        0.2,
+        0,
+        0
+      ],
+      "active_duration_s": 6,
+      "axis_line_mode": "carried_with_translation"
+    },
+    "finger_intent": null,
+    "experience": "<pinned S0 skill-specific digest and applicable evidence IDs>",
+    "return": "<selected dense wrist/object/finger reference, scores with scope/unknowns, provenance, pre/postconditions>",
+    "timing": "Generate, densify, score and select before any task execution; no candidate rollout."
   }
 }
