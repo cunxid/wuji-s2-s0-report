@@ -10,7 +10,22 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：四条软件接线已落地；仿真 GT 感知已在 t03 真实启动验证。** 连续交接尚未获得物理验证。t03 首个冻结计划在动作前遇到几何数组索引错误（0 motion ticks），原结果已保存，正在做接口修复；本轮实际动作执行仍为 **0 / 50**。结果 intake 已自动运行，正确生成 0 条 S0 物理样本。已有历史结果与本轮计数分开。
+**当前状态：按主人最新要求，执行已暂停，先审阅本文档。** 没有正在运行的仿真任务；不继续修复或启动下一次执行。下面是恢复后采用的计划，不能当作已完成结果。
+
+<details><summary>已经发生的工作与实测边界</summary>
+
+- 四条共用路径已有软件实现：GT 分割/3D、功能点动作、连续 handoff/配对参考、结果回流。接口与回归检查通过，但不等于物理任务通过。
+- t03 和 t04 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
+- t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；修复草稿尚未执行。
+- 本轮实际动作执行 **0 / 50**，S0 连续交接和单指效果尚未实测。自动 intake 对未到达的 S0 没有制造物理训练样本。历史主人接受的结果另行保留。
+
+</details>
+
+### 先读这一段：今晚怎样做才有用
+
+S2 看当前场景，先排好整件事。普通动作调用已有普通技能；只有选中的 in-hand 技能才调用 S0。S0 接收**行为短句 + wrist/object/finger 关键点**：短句指导生成方式，关键点决定几何与时序，移动和转动可以同时发生。动作前一次完成生成、检查、选择和冻结；执行中只测量并继续或停止，不 rehearsal、不临时换参考。
+
+每个任务结束，必须留下至少一个明确结果：确认完成、接近完成待审核，或定位清楚的失败/阻塞。成功和失败都进入下一版：普通技能改共享代码，S0 experience 改构造建议，F 只收实际 S0 片段的测量。没有证据就不编经验，也不硬生成标签。
 
 | 今晚补齐什么 | 最小可执行改动 | 怎样确认有用 |
 | --- | --- | --- |
@@ -19,9 +34,9 @@
 | 每次结果回流 | runner 自动保存公开阶段测量；分别形成普通技能改进、S0 条件经验、F 样本候选。经验包可检索、可版本化。 | 下一次规划能读到适用经验和来源；未执行阶段保持 unknown，待审核通过不改写物理训练标签。 |
 | 边移边转 | 短句 + 同时含位置/朝向变化的 keypoints，统一时钟加密 wrist/object；需要时明确 finger intent。 | 保存计划与实际对照；检查相对掌心转角、保持抓持和目标效果。F 未覆盖的入口保持 unknown。 |
 
-### 今晚按这四步推进
+### 恢复执行后，按这四步推进
 
-1. **打通并验证共用路径。** 并行开发上面四处改动；用小测试查接口和几何。共享仿真一次只跑一个重任务，先做最小连续交接验证。
+1. **先验证共用路径。** 利用已接线的代码，完成一个连续 ordinary → S0 → ordinary 任务片段。共享仿真一次只跑一个重任务。若失败是共用接口问题，修一次再复核；不要把同一问题复制到 50 个任务。
 2. **逐任务完成一个冻结计划。** S2 从当前 scene 编排整件事，普通动作调用已开发技能；仅选中的 in-hand skill 走 S0。动作前完成所有 S0 候选生成、离线 C/I/适用 F 检查与选择，冻结完整调用链，然后执行一次。
 3. **保留结果，快速推进。** 每项保存任务效果、首个失败阶段、计划/实际视频、耗时、版本。已经明确接受的历史结果不冒充今晚新跑；近成功标待审核。失败先定位共用原因；开发修复用新标签，不能覆盖首试。
 4. **把改进交给下一项。** 普通技能改共享实现/适用条件；S0 经验增加有条件建议与反例；F 只收真实到达 S0 的测量。检查再冻结下一版，继续队列。
@@ -41,7 +56,7 @@
 | S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 完整混合调用链可编译、冻结；连续执行的物理验证正在进行。 |
 | Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 已有参数化技能与契约；strike 支持工具工作点和方向，grasp 可分别指定抓取区域与整件工具几何。代码存在不代表全部已物理验证。 |
 | S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 已接入 paired_keypoints → prepare_inhand_interval → execute_inhand_interval；准备必须在首个 motion tick 前完成。 |
-| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接仍待通过。 |
+| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接待恢复执行后验证。 |
 | S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | typed skill_id 查询已接入；新 lesson 按 runtime/mesh/条件匹配。当前选中包没有已审核 held-entry lesson，按压迁移尚未验证。 |
 | F | 只估计 S0 片段的 trackability，不给普通技能或整个任务打成功概率。 | held-entry / full-mode 按压未验证，保持 unknown。 |
 | Runner + measurements | 按冻结链执行，检查实际阶段条件，记录首次结果、视频、失败阶段和耗时。 | runner 已接入不可变结果 intake，分别产出普通技能提案、S0 lesson 与 F 样本候选。 |
@@ -588,7 +603,7 @@ Assess on independent source/mesh/task groups: AUROC/AUPRC, balanced accuracy, s
 
 Current legacy F used 18,432 references over 47 meshes (20 nonfinite records excluded): 10,108 fit, 4,148 stopping, 4,156 calibration. Its five heads are acquisition, retention, relative turn, native tracking and whole piece; input includes 256 sampled paired rows plus full-rate summaries. Stopping-set whole-piece AUROC **0.854**, balanced accuracy **0.770**, log loss **0.377** are development results, **not held-entry or independent task validation**. The earlier ~30-step idea is not this model's deployed input contract. No currently installed probability validates the proposed hybrid handoff or finger-press interval.
 
-## 9. Implemented now; what must be demonstrated next {#next}
+## 9. 已实现什么；恢复后还要证明什么 {#next}
 
 1. **3D + functional points:** simulator GT connected through the normal API and checked in a live t03 startup. Exact compound-tool mesh identity is checked for S0. `grasp_scripted(..., held_object=...)` preserves full tool geometry while gripping a local region; `strike(..., tool_point_palm=..., direction=...)` preserves the chosen wrist orientation.
 2. **Frozen paired references and continuous handoff:** compiler, collision/IK planning, prepare/execute APIs, actual-state history, entry/exit gates and transitions implemented. Software tests pass; one actual continuous ordinary → S0 → ordinary execution must still establish compatibility.
