@@ -1,0 +1,67 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task_id": "daily50_t30_toggle_clamp",
+  "status": "closed_acquisition_blocked",
+  "started_utc": "2026-12-16T07:34:20Z",
+  "closed_utc": "2026-12-16T07:42:44Z",
+  "deadline_utc": "2026-12-16T08:04:20Z",
+  "elapsed_wall_s": 504,
+  "physical_motion_ticks": 0,
+  "automated_verdict": null,
+  "first_result": {
+    "original_preflight": "t30_grasp_preview1",
+    "note": "Operator adapter omitted Pose world frame before planning. A separately labelled adapter-only rerun preserved the same candidate and zero motion.",
+    "first_actual_plan": "t30_grasp_preview1_schema_repair/preview_result.json",
+    "effect": "No motion; IK refusal"
+  },
+  "best_physical_result": {
+    "selection": "tie",
+    "candidates": "all four actual zero-tick planning previews",
+    "observed_effect": "No task effect occurred; scene remained at initial state.",
+    "native_motion_video": null,
+    "reason_no_video": "No robot motion episode was executed by the planner; original operator preview records remain authoritative.",
+    "remaining_gap": "All acquisition, in-hand turn, insertion, clamp lock and release/pull-test outcomes remain unreached.",
+    "failure_phase": "ordinary acquisition planning"
+  },
+  "ordinary_skill_learning": [
+    {
+      "scope": "current strip trailing-region grasp, current initial robot pose and collision world",
+      "observation": "Pure downward yaw 90 was IK-limited. Downward yaw 0 passed IK but was refused for flange/table clearance. Increasing palm gap from 35 mm to 45 mm did not reach the unchanged 5 mm clearance requirement.",
+      "status": "conditional planning evidence; no physical capture label or general blacklist"
+    },
+    {
+      "scope": "distinct 45-degree -X/top-edge approach with fingers toward +Y",
+      "observation": "IK failed with joints 3 and 7 at limits; no candidate converged from 96 seeds.",
+      "status": "zero-tick refusal; no contact or grasp outcome"
+    }
+  ],
+  "s0_learning": {
+    "interval_reached": false,
+    "outcome_label": null,
+    "reason": "No acquisition passed. Coarse memory was consulted for the proposed turn, but no reference or policy rollout occurred."
+  },
+  "F_learning": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "prospective_s0": {
+      "value": null,
+      "status": "unknown_held_entry_unvalidated"
+    },
+    "measurement": null,
+    "training_label": null
+  },
+  "unverified": [
+    "physical grasp",
+    "S0 entry and retained axial turn",
+    "carried-geometry insertion",
+    "mechanism grasp and orbit",
+    "clamp locking",
+    "empty-hand release",
+    "pull-test retention"
+  ],
+  "blindness": "A filename-only rg listing included host/task_snapshot names; no contents, rule, task.json, judge/evaluation, private channels, implementation bodies or old task cards were read.",
+  "source_mutations_by_planner": false,
+  "requested_next_action": "Record this closeout and advance; do not execute downstream clamp preview."
+}

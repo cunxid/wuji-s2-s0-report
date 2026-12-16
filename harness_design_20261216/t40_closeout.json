@@ -1,0 +1,147 @@
+{
+  "schema": "s2_task_closeout.v1",
+  "task_id": "t40_scrape_crumbs",
+  "label": "t40_first_development",
+  "status": "closed_blocked_before_motion",
+  "start_utc": "2026-12-16T07:26:07.059804+00:00",
+  "hard_deadline_utc": "2026-12-16T07:56:07.059804+00:00",
+  "planner_closed_utc": "2026-12-16T07:36:55.731961+00:00",
+  "planner_wall_elapsed_s": 648.672157,
+  "deadline_reset": false,
+  "closure_basis": "Root instructed closure after five read-only grasp refusals; no complete executable chain had a supported acquisition.",
+  "instruction": "Scrape both crumb patches away from the board fences and into the tray. Turn the scraper in your fingers to work along each fence.",
+  "perception_provenance": "simulator_ground_truth",
+  "first_result": {
+    "request_number": 1,
+    "request_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t40_first_development/grasp_preview_request_1.json",
+    "request_sha256": "0c6bb1974a00fea69c597087eca096a68fdeab074e75a91c3167f80f9575029f",
+    "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t40_grasp_preview1/preview_result.json",
+    "result_sha256": "65cb286d7a83a2742bb932f489f7406bf65fd81d1854f5c56e636e3db1afe5d6",
+    "ok": false,
+    "error_code": "planning_failed",
+    "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 1.6 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_301) is object #97 of the marked picture",
+    "failure_kind": "path_scene_collision",
+    "nearest_link": "attachment_right",
+    "scene_object": 97,
+    "clearance_m": 0.0016086936854373957,
+    "required_m": 0.005,
+    "motion_ticks": 0,
+    "observed_capture": null,
+    "S0_outcome": null
+  },
+  "readonly_grasp_evidence": "readonly_grasp_evidence.json",
+  "readonly_grasp_requests": 5,
+  "motion_ticks": 0,
+  "physical_execution_attempts": 0,
+  "development_repairs": 0,
+  "best_actual_task_result": {
+    "status": "none_observed",
+    "task_effect": null,
+    "video": null,
+    "record_sha256": null,
+    "reason": "Every current request stopped in read-only planning. There is no physical result to rank, and no success follows from a preview.",
+    "remaining_gap": "All36 observed crumbs remain an unexecuted transfer goal; retained in-hand turn also unexecuted."
+  },
+  "automatic_verdict": "not_run",
+  "confirmed_physical_success": false,
+  "provisional_pass_pending_owner_review": false,
+  "intended_chain": {
+    "status": "candidate_only_not_executable_or_motion_frozen",
+    "geometry_plan": "geometry_plan_draft.json",
+    "contact_plan": "contact_plan_candidate.json",
+    "numeric_checks": "offline_geometry_checks.json",
+    "sequence": [
+      "Ordinary full-tool grasp and lift, with shared observed capture verification.",
+      "Bounded ordinary pitch increments and first +X scrape into tray.",
+      "Ordinary clear withdrawal and return to frozen expected entry.",
+      "Prepared S0 +90-degree object-to-palm yaw once, preserving measured grasp and full context.",
+      "Bounded ordinary pitch increments for orthogonal fence; +Y scrape away from fence.",
+      "Fixed-grasp ordinary yaw increments and +X transfer of gathered patch into tray.",
+      "Observed crumb/tray geometry and retained-tool checks, separate from tool ok."
+    ],
+    "S0_reference_status": "not_generated; no feasible nominal grasp entry existed",
+    "program_path": null,
+    "program_sha256": null,
+    "no_execution_authorized_by_candidate": true
+  },
+  "ordinary_skill_learning": {
+    "scope": "current-scene read-only planning evidence, not physical grasp learning",
+    "findings": [
+      "Top approach yaw0 was reachable but flange clearance near crumb97 missed5 mm at1.609 mm; increasing documented gap to.050 m still left2.975 mm.",
+      "Reversed top orientation failed IK at33.583 mm and117.327 degrees residual.",
+      "Horizontal tray-side approach had reachable arm IK but measured-open pregrasp finger geometry penetrated the table by26.104 mm against20 mm free-space clearance.",
+      "Oblique upper-tray-side approach raised the pregrasp, but all10 goal IK configurations left commanded-cup finger clearance to tray83 at5.505 mm against20 mm.",
+      "A geometrically selected object-facing surface alone does not establish clearance for the measured/open and commanded/cup hand during pregrasp or the flange during approach."
+    ],
+    "changed_shared_code": false,
+    "physical_capture_label": null
+  },
+  "S0_experience": {
+    "pinned_manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "current_mesh_match": false,
+    "guidance_considered": [
+      "acquire_before_reorientation",
+      "preserve_reference_context"
+    ],
+    "use": "generic stage gating and context preservation only; no trajectory replay or numerical recipe reuse",
+    "interval_reached": false,
+    "prepare_called": false,
+    "execute_called": false,
+    "new_outcome_label": null,
+    "failure_label": null,
+    "lesson_admission": "none; unreached interval supplies no S0 outcome"
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "held_entry_S0": {
+      "value": null,
+      "scope": "unknown_unvalidated",
+      "actual_entry_observed": false,
+      "inference_run": false,
+      "training_sample": null
+    }
+  },
+  "geometry_only_findings": {
+    "work_pitch_deg": 105,
+    "ordinary_pitch_increments_deg": [
+      21,
+      21,
+      21,
+      21,
+      21
+    ],
+    "planned_blade_apex_z_m": 0.9285,
+    "planned_first_apex_x_m": -0.508,
+    "planned_second_apex_y_m": -0.408,
+    "scope": "numeric mesh clipping and functional-point/path bound checks only; not a collision certificate for robot/held envelope or a physical scrape result",
+    "contact_translation_bounds_m": [
+      0.338,
+      0.228,
+      0.322
+    ],
+    "physical_applicability": "unvalidated",
+    "mesh_screen_clearance_above_assumed_zone_m": 0.005251615415540978,
+    "assumed_contact_zone_upper_z_m": 0.9380240005786911,
+    "contact_zone_assumption": "Public GT object bound plus documented10 mm padding. Live localized surface cloud can differ, so no execution clearance gate is certified."
+  },
+  "operator_requests": [
+    "Close t40 ledger as blocked at read-only grasp planning within original budget.",
+    "Preserve preview1 as first planning result and all five public preview artifacts unchanged.",
+    "Do not launch a motion program or further grasp requests for this closed attempt.",
+    "Record ordinary planning constraints separately; do not create S0 failure labels or F samples."
+  ],
+  "integrity": {
+    "judged_side_read": false,
+    "implementation_bodies_read": false,
+    "historical_task_cards_or_trajectory_arrays_read": false,
+    "native_jobs_started_by_planner": false,
+    "source_edits_or_pushes": false,
+    "collision_margins_relaxed": false,
+    "object_state_modified": false,
+    "writes_within_owned_folder": true
+  },
+  "manifest_path": "manifest.json"
+}
