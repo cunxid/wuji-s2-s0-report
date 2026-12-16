@@ -2,6 +2,8 @@
 
 **2026-12-16 · 当前实现与约定设计。** 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页更新设计与接口说明，没有启动仿真或训练。
 
+最新审查：[项目对照、模型现状、纸面推演与吞吐量](#review)。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。
+
 ## 1. 谁负责什么 {#scope}
 
 **S2 编排整个任务；S0 是控制器；in-hand reorientation 是调用 S0 的一种技能。** 一边持物一边单指按压是另一种待接入的 S0 技能。Experience 专门指导如何控制 S0，不是普通技能共用的经验库。
@@ -527,13 +529,14 @@ Use synchronized actual wrist/palm/object poses, hand joints, measured contacts,
 | Move + turn | Track wrist translation, relative-turn error, retention, phase overlap and time to both goals; report axial wobble against the moving intended shaft path. | Additional proposed standard report. Compare identical endpoint goals and matched speed profiles; retain longer-condition follow-up when assessing drops. |
 | Single-finger press | Selected joint/fingertip error, amplitude gain, lag; correct target contact; target displacement/activation; other-finger excursion; held-object drift/drop. | Proposed current-runtime skill assessment. No universal force/travel threshold yet; freeze values from the target mechanism before the trial. |
 | Controller handoff | Command discontinuity, joint/pose/velocity discontinuity, first-contact loss, history/mode validity; observed entry and stable exit. | Proposed required hybrid assessment. A reset or welded object is not a valid handoff. |
-| Whole task | Observe every requested physical effect and final state, preserving automated verdict and any owner acceptance separately. | Tracking or a high F is never a task pass. Minor settling artifacts may receive owner-policy acceptance only with observed goal achievement and a record-bound reason. |
+| Whole task | Observe every requested physical effect and final state, preserving automated verdict and any owner acceptance separately. | Tracking or a high F is never a task pass. Keep automatic, explicitly owner-accepted and provisional-pending-review outcomes separate. Provisional completion advances the work queue; it does not establish an unobserved physical effect or change training labels. |
 
 Settling limits apply to the entry/exit windows, not to deliberate in-hand motion throughout the active interval. Precision requirements must come from the requested physical effect. Do not loosen a threshold after seeing the result; a new metric version leaves prior results intact.
 
 ### First-attempt and experience metrics
 
 - **Completion rate:** completed first attempts / all declared held-out tasks. Report automated and owner-accepted results separately. Unsupported/refused/unknown tasks stay in the denominator and are broken out, rather than disappearing.
+- **Provisional progress:** report near-completion cases awaiting owner review separately from confirmed success. Preserve the automatic verdict and actual phase labels; approval/provisional status never fabricates contact or effect measurements.
 - **Execution coverage:** tasks actually executed / declared tasks. Report conditional success among executed tasks alongside overall completion.
 - **Experience benefit:** difference between frozen memory/no-memory policies on the predeclared transfer cohort, with counts and group-aware uncertainty. Distinguish retrospective rejection of existing failures from actual new first-attempt success.
 - **Rule precision:** flagged failures / all flagged known outcomes. **Failure coverage:** flagged failures / known failures. **False rejection:** flagged successes / known successes. Report unknown/unmatched coverage separately; do not claim every failure is rejectable.
@@ -557,7 +560,83 @@ Current legacy F used 18,432 references over 47 meshes (20 nonfinite records exc
 
 This page specifies the development sequence. New native probes remain stopped; the currently closed campaign is not reopened. Ordinary-only execution does not depend on an S0 adapter. Mixed execution requires an implemented handoff; new native development work remains separately authorized.
 
-## 10. Source map and downloads {#sources}
+## 10. Learner 对照、纸面推演与吞吐量 {#review}
+
+**本轮结论：优先把现有组件接成可重复使用的技能学习循环。** 我们已有 ASPIRE 派生的 runtime、session、trace 和验证组件，当前普通技能路由和 S0 经验检索也存在。缺口主要在当前混合流程的衔接、功能点约束、学习产物的实际消费和验证，不是缺少另一套 agent 框架。以下为源码/文档对照与 thought experiment，没有运行这些项目或新任务。
+
+### 和哪些项目比较，借什么
+
+按机制相关性选机器人项目，另选两个高关注通用 agent 项目作工程参照；**这不是“论文引用数最高”的排名，也不把 GitHub stars 当机器人能力。** GitHub API 取样时间为 2026-12-16；原始数值、链接和源码摘要 hash 在 [comparison_sources.json](comparison_sources.json)。
+
+| 官方来源 | 值得借鉴的具体机制 | 本 harness 的已有部分 / 应补部分 |
+| --- | --- | --- |
+| [ASPIRE](https://github.com/NVlabs/ASPIRE) · 1,142 stars | 从逐技能 trace 诊断，把开发中验证过的修复变成未来可复用技能。官方 host setup 使用 SAM3、pyroki/cuRobo 等组件。 | 已移植多项运行与记录组件。复用这些能力，接通当前 ordinary/S0 的产物更新；不导入目标任务上的迭代试跑。 |
+| [Voyager](https://github.com/MineDojo/Voyager) · 7,376 stars | 自动课程、可检索的可执行技能库、环境反馈驱动的改进；新任务可单独加载已有技能库。 | 借鉴“下一任务确实调用学到的代码”，以及按缺失能力选任务。Minecraft 技能不能直接成为机械手控制器。 |
+| [ReKep](https://github.com/huangwl18/ReKep) · 1,002 stars | 用功能关键点之间的阶段/路径关系表达任务；闭环维护约束。公开 demo 的部分感知直接来自仿真，真实感知管线未全部包含。 | 借鉴锤面—钉头、工具尖端—接触面的关系。保留预声明的技能内反馈；不照搬在线重新生成任务或它的 OmniGibson 环境。 |
+| [VoxPoser](https://github.com/huangwl18/VoxPoser) · 842 stars | 把语言意图落到可组合的空间目标/约束，连接几何规划。 | 在现有 C/IK 与 mesh 上表达工作面、接近方向、通道和接触关系；不为同一问题另建一套体素规划系统。 |
+| [Deep Agents](https://github.com/langchain-ai/deepagents) · 32,026 stars | 按需加载 skills、持久状态、长上下文压缩和 trace。 | 学习产物应短小、可检索、可追踪；不要每个任务重读全部历史。现有进程/文件接口能承担的部分不另装框架。 |
+| [OpenHands](https://github.com/OpenHands/OpenHands) · 95,627 stars | 可复用 agent backend、持久运行与任务自动化接口。 | 借鉴减少重复环境启动与任务交接。其通用编程能力不证明机器人技能或手内运动可行。 |
+
+[AgentDexSpan](https://arxiv.org/abs/2612.10606) 仍是“离线编译物理技能、在线组合”的论文参照；本轮没有从论文页确认到官方代码仓库，因此不编造其 GitHub 热度或安装状态。
+
+### 已下载却未接通的模型：确实有
+
+| 模型 | 现在核实到什么 | 对当前 throughput 的建议 |
+| --- | --- | --- |
+| 本地 SAM 2.1 large + CLIP | 两个实际权重文件约 449 MB 和 354 MB；服务中已有对应后端。仅检查文件/源码，本轮未加载推理。 | 继续复用已有 segmentation + RGB-D；先确认实际失败是否来自 mask/定位。 |
+| SAM3 | 配置的 `sam3.pt` 不存在，服务返回 unavailable。旧说明中的权限错误是历史记录，本轮没有重新检查账号权限。 | 若文本选物成为实际瓶颈再接，不把升级 segmentation 当所有失败的修复。 |
+| [SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects) | 本地 `checkpoints/` 有 19 个文件，13,105,847,614 bytes，约 **13.1 GB / 12.2 GiB**；配置的推理代码目录不存在，服务没有可用后端。 | 已有权重无需重下；真正接入仍需代码、环境及尺度/坐标验证。已有真实 mesh 的 daily50 先不靠生成 mesh 替换它。只在未知形状/遮挡补全有实际需要时接。 |
+| [DINOv2](https://github.com/facebookresearch/dinov2)，ReKep 的关键点特征 | ReKep 公开代码使用 `dinov2_vits14`；我们的配置服务未发现 DINO 后端，所查 torch checkpoint cache 也没有对应项。 | 若功能点跟踪成为瓶颈，优先评估这个较窄的补充；它提供特征，不直接输出可信完整 6D 持物状态。 |
+| [FoundationPose](https://github.com/NVlabs/FoundationPose) | 官方支持已知模型/参考视图的 6D 物体位姿估计与跟踪；本轮未在我们的配置路径发现接入。 | 对“已知 hammer mesh、需要实测 held pose”的问题，比重新生成形状更直接；只有当前姿态观测不够用时才接，仍需遮挡与轴向歧义验证。 |
+| [VGGT](https://github.com/facebookresearch/vggt) | 官方预测相机参数、深度和点等场景几何。 | 当前有标定与深度，不把相机/场景重建作为今晚主线。 |
+
+文件存在不等于推理通过；本轮未验证这些权重的模型加载或精度。模型目录与文件大小的只读核实也保存在下载的来源快照中。
+
+### Learner 真正需要补的五处
+
+1. **当前流程的技能更新出口。** 每次结果给出一个可执行的 shared-skill 修改、一个带适用条件的 S0 构造建议，或一条真实 F 样本；也可以明确“没有足够证据更新”。记录下一版哪个生成决策用了它。已有存储/验证代码可复用，报告文字本身不算学会。
+2. **功能点与入口/出口的契约。** 抓取要服务后续工作姿态，strike 对准锤面而非物体原点。相邻技能检查实际留下的握姿、工具功能点和控制器历史。当前 ordinary → S0 → ordinary handoff 仍是混合任务的直接执行阻塞。
+3. **冻结策略内的有限反馈。** 提前固定动作序列、参考和反馈规则；运行时允许已有技能根据当前观测执行预声明的有界对准/接触控制。不能每次微小定位误差都停下等 S2 重写程序，也不能借此隐藏新候选选择。S0 的参考只允许预先约定的坐标绑定，超出适用范围就停止。
+4. **按原因学习失败。** 区分感知、生成/IK、普通技能、handoff、S0、数值物理和任务效果。已发现过的 solver 数值问题不能直接变成“S0 不会这种转动”的经验；检查运行版本和测量有效性。暂过待审也不能自动转成 F 的物理成功。
+5. **以迁移和解题速度选下一项工作。** 优先处理阻塞多个任务的共性问题；同一类小偏差入队，继续覆盖任务。每条技能保留来源、适用范围、在另一场景的复用结果；不是为了 50 个任务创建 50 个坐标脚本。
+
+### Thought experiment：逐个走一遍会在哪里出问题
+
+| 情形（纸面推演） | 路由和构造 | 暴露的问题 / 应怎样学习 |
+| --- | --- | --- |
+| 只需拿起、搬运、放下 | 全程 ordinary；无需 F 或 S0 experience。 | 不能因框架默认加载 S0 而增加耗时。失败先归因普通 grasp/contact。 |
+| 锤子先敲一个方向，再敲另一个方向 | S2 先确定第二次工作的锤面姿态，再安排 free-space move-and-roll，之后 ordinary strike。 | 只让物体转到角度、不检查工作面对准目标，会“跟踪成功、任务没碰到”。生成和验证要使用功能点关系。 |
+| 抓握/转动完成，但锤面离核桃还差一点 | 保留实际动作证据，工作进度暂计通过并待主人审核，继续下个任务。 | 更新 strike 的功能点/入口误差诊断；实际成功的 S0 片段可按物理标签学习，核桃接触/破裂未发生就不能标发生。 |
+| ordinary pickup 留下的握姿与预计稍有差异 | 执行冻结的兼容条件/局部坐标绑定规则，或停止；不重新试几个 S0 参考。 | 缺少 handoff 状态观测/兼容性，任何更强 3D 生成模型也不能单独修复控制器切换。 |
+| 螺丝刀或桌腿已啮合，需要多圈转动 | 约束工具轴与机构轴；旋转次数用 unwrapped angle，必要平移沿机构允许的方向。 | 不能把自由锤子的横向 move-and-roll 直接泛化到啮合任务；quaternion 端点相同也可能已经转了整圈。 |
+| 持物时用一个手指按开关 | S0 full mode，提前生成对应 finger reference 与支持手指/物体参考。 | object mode 屏蔽手指参考；换语言动词不等于换控制行为。测量按压效果与持物稳定分别入库。 |
+| 多个任务反复卡在同一个静态检查/运行缺陷 | 记录一项共享 blocker，集中修一次；保留各任务的 first result。 | 静态拒绝不能证明物理不可能，也不应不停扩大候选网格消耗一夜。 |
+
+### Rotation 和 translation 怎样真正联合生成
+
+保留 `T_WO(t) = T_WP(t) · T_PO(t)`，wrist/object/finger 使用同一个时钟；先满足末端工作的功能点、轴和接触条件，再选择中间路径。自由搬运默认考虑重叠运动，不强制“抬起—停住—转—停住—移动”。若净空、握姿、终点精度需要，可在离线候选中改变相位与速度；啮合转动则受机构轴约束。
+
+比较候选时看**联合运动**的速度/加速度、相对转动、保留接触和终点误差，不能分别说“单独搬得动”和“单独转得动”就当作组合通过。未来 F/experience 也需要记录这类联合条件。现有锤子实验说明一个配置可重叠执行，并缩短活动段时间；4/6 对 3/6 的小样本不能证明普遍提高成功率。
+
+### 今晚的推进方式（建议；未启动任务队列）
+
+- **复用现有进程、技能和 trace。** 同一任务复用 scene/session；允许资源条件下复用模型进程，任务之间做明确 scene reset。普通任务不加载 S0。相同 observation/mesh 的可缓存静态工作复用；不同状态/版本不误用缓存。
+- **候选有上限，native 首试一次。** 建议先 1 个主方案，最多 3 个针对性离线变体，批量做 C/IK/适用 F；上限耗尽就记录原因。具体预算在下一次任务启动前冻结，不改变既有计分历史。F 未验证不伪造概率；它不应阻塞已验证普通技能。
+- **优先级：接通一个完整 mixed skill → 功能点与终端对准 → 三种学习产物回流。** 其它 ordinary 可做任务继续推进；不等全部 3D 模型、所有 F domain 和完整新框架就绪。关键共享物理/控制缺陷修一次，任务专属小偏差进入待审/开发队列。
+- **任务按技能家族推进。** 抓取/搬运、工具击打、自由持物重定向、啮合转动、持物按压、放置释放；复用现有低层技能，再积累少量组合技能。轮换物体/方向/场景检验复用，而非对一个任务无限雕刻。未实现的技能明确不可调用。
+- **只报告有用的吞吐量。** 每小时关闭的任务数（确认通过/暂过待审/失败或阻塞分列）、native/规划/等待/渲染耗时、被其它场景实际复用的技能数。已有视频直接保存，报告发布异步；不为每次轻微修改重做整套渲染或广泛回归。
+
+目标是让 50 个任务积累出少量可组合、可参数化、知道适用范围的技能，以及“何时用 S0、怎样构造其参考”的证据。首次看到后续任务时允许使用之前任务已冻结的经验；同一个任务的开发重试始终保留其原始首次结果。
+
+### 主人最新口径：近成功先暂过，待审核
+
+对于主人举例的敲钉子/核桃式接近完成情况，工作进度标为 **暂计通过 · 待主人审核**，附原始视频、record hash、差距和自动判定，随后继续任务。不是把每种失败都认作“差一点”，也不为了显示一个 PASS 改动原始轨迹或判定。
+
+记录分开：`progress = provisional_pass`、`review = pending_owner`、原始 task verdict、实测各阶段结果。审核后改审核状态并保留修订历史。已获主人明确接受的旧记录不降级为待审。暂过数和确认通过数同时可见；暂过/主人接受不自动改写 contact、fracture、retention、turn 等训练标签。
+
+**审查范围说明：**网页检索工具未返回结果，本轮改读官方 GitHub README/API 和论文 HTML。源码检索误包含旧版 host-side `admission.py` 的说明/部分实现；未读取任务 `rule.py`、`task.json` 或私有判分输出。本轮仅做架构与文档审查，不作为任务 planner 或执行验收。
+
+## 11. Source map and downloads {#sources}
 
 This report is grounded in inspected implementation and contract snapshots. **Implemented**, **demonstrated in one configuration**, and **proposed** are different states throughout the page. Source fingerprints, exact signatures, a real experience fact and the proposed request are available in [interfaces.json](interfaces.json). The detailed document is [HARNESS_DESIGN.md](HARNESS_DESIGN.md).
 
