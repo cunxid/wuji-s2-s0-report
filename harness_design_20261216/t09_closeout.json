@@ -1,0 +1,131 @@
+{
+  "schema": "bounded_hybrid_task_closeout_v1",
+  "task_id": "daily50_t09_valve_key",
+  "status": "closed_after_one_targeted_preflight_repair",
+  "task_completion": "not_observed",
+  "close_reason": "Both frozen reference corridors were refused before motion; parent closed this bounded development after the single authorized targeted repair.",
+  "clock": {
+    "start_utc": "2026-12-16T09:18:22.561864Z",
+    "deadline_utc": "2026-12-16T09:48:22.561864Z",
+    "planner_closeout_utc": "2026-12-16T09:32:21.213030Z",
+    "elapsed_wall_s": 838.651166,
+    "budget_reset": false,
+    "expired": false
+  },
+  "attempts": [
+    {
+      "attempt": "t09_first_choice_hybrid_20261216",
+      "program_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/program.py",
+      "program_sha256": "8d315d65eb168bc99a23124e41dd3beac9cb9203280bd84a4f67d22dd84a5bc0",
+      "public_planning_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_choice_hybrid_20261216/runs/t09_first_choice_hybrid_20261216/20261216T092653Z-fb2cd6d7/trace/calls/call-000010-planner-plan/output.json",
+      "public_planning_result_sha256": "4bc05893b5e517cf8c8bae9f1148716f2d1a0392d3728421d8a21fb1993d1a2b",
+      "completed_utc": "2026-12-16T09:27:00Z",
+      "completion_time_source": "parent_native_receipt",
+      "motion_ticks": 0,
+      "first_blocked_stage": "prepare_t09_align_vertical",
+      "error_code": "ik_unreachable",
+      "reference_row": 277,
+      "joints_at_limit": [
+        6
+      ],
+      "nearest_joint6_rad": 0.9922899999999999,
+      "best_residual_mm": 0.4551142679973726,
+      "best_residual_deg": 0.30682211112635016,
+      "ordinary_motion_entered": false,
+      "S0_entered": false,
+      "S0_outcome": null,
+      "F_outcome_label": null
+    },
+    {
+      "attempt": "t09_alignment_height_repair_20261216",
+      "program_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/program.py",
+      "program_sha256": "518f97d643957c315ab24c63e0fa5598c757b57f8082be3503d846e1b27e0a4f",
+      "public_planning_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_alignment_height_repair_20261216/runs/t09_alignment_height_repair_20261216/20261216T093013Z-c3643a4f/trace/calls/call-000010-planner-plan/output.json",
+      "public_planning_result_sha256": "7e3ffeba8b1e0dd4889a3034b47f7bcf98ea1214ee0f1be4240d2200ba26f0da",
+      "completed_utc": "2026-12-16T09:30:20.705508Z",
+      "completion_time_source": "parent_native_receipt",
+      "motion_ticks": 0,
+      "first_blocked_stage": "prepare_t09_align_vertical",
+      "error_code": "ik_unreachable",
+      "reference_row": 278,
+      "joints_at_limit": [
+        6
+      ],
+      "nearest_joint6_rad": 0.9922899999999999,
+      "best_residual_mm": 0.6753040012816347,
+      "best_residual_deg": 0.4584906112985248,
+      "ordinary_motion_entered": false,
+      "S0_entered": false,
+      "S0_outcome": null,
+      "F_outcome_label": null
+    }
+  ],
+  "motion_ticks_total": 0,
+  "first_result": {
+    "attempt": "t09_first_choice_hybrid_20261216",
+    "preserved": true,
+    "physical_progress": 0,
+    "meaning": "No task motion executed; this is a preparation refusal."
+  },
+  "best_actual_result": {
+    "selection": "tied_zero_motion",
+    "tied_attempts": [
+      "t09_first_choice_hybrid_20261216",
+      "t09_alignment_height_repair_20261216"
+    ],
+    "physical_progress": 0,
+    "task_effect_observed": false,
+    "preferred_attempt": null,
+    "meaning": "Neither attempt is better on physical task progress; no tracking score or endpoint IK result is used as task success."
+  },
+  "frozen_integrity": [
+    {
+      "manifest": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/freeze_manifest.json",
+      "sha256": "5bd4fb1f67337c39d88d9f8ca34a205ba84f6bfbcccb98cfb46efbd72164e7a6",
+      "artifact_hashes_unchanged": true
+    },
+    {
+      "manifest": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/freeze_manifest.json",
+      "sha256": "158247859ed9e1d76e14f089bcdcb9ee5c9488a1a0a111dca231683700935bf5",
+      "artifact_hashes_unchanged": true
+    }
+  ],
+  "ordinary_learning": {
+    "scope": "offline_planning_contract_only",
+    "lesson": "Accepted endpoint IK and an accepted ordinary grasp preview do not establish a connected branch through every paired wrist reference row. Validate the complete corridor before pickup and preserve joint/collision gates.",
+    "evidence": "Original corridor reached an IK limit at row 277; one 18 mm lower late approach still reached that joint limit at row 278.",
+    "physical_ordinary_skill_outcome": null,
+    "limitation": "Neither grasp nor ordinary transport/contact/release executed. These two planning refusals do not assess physical grasp reliability."
+  },
+  "S0_experience": {
+    "scope": "selected_intervals_unreached",
+    "intervals": [
+      "t09_align_vertical",
+      "t09_open_valve"
+    ],
+    "outcome_labels": null,
+    "new_physical_lesson": null,
+    "new_reference_rule_admitted": false,
+    "reason": "The S0 controller never acquired control. Preflight arm IK refusal is not an S0 reorientation failure."
+  },
+  "F": {
+    "value": null,
+    "scope": "unknown_held_entry",
+    "outcome_label": null,
+    "sample_created": false,
+    "reason": "No actual held-entry interval was observed; no S0 or whole-task probability inferred."
+  },
+  "remaining_gap": "Entire physical sequence remains unexecuted: capture, alignment, cap seating, valve rotation, filling and release.",
+  "limits": [
+    "Only the frozen first corridor and one targeted height repair were checked.",
+    "Endpoint branch acceptance did not certify the future chain branch.",
+    "No conclusion of general task, grasp, mechanism or S0 infeasibility follows.",
+    "No judge, hidden task predicate, sibling run or raw historical memory was read."
+  ],
+  "native_artifact_preservation": {
+    "owner": "parent",
+    "planner_review": "Only the two explicitly named current public planning error files were read; parent retains native receipts and any available native record/video.",
+    "ledger_and_report": "parent will write authoritative ledger/report receipt"
+  },
+  "further_native_work_authorized": false
+}

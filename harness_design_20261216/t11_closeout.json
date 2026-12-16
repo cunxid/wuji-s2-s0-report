@@ -1,0 +1,301 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task": "daily50_t11_spray_mirror",
+  "attempt_label": "t11_first_development",
+  "status": "closed_static_admission_blocked",
+  "reason": "All four allowed static candidates refused. Operator instructed closeout; no further variants or native attempt.",
+  "started_at": "2026-12-16T09:22:56.425113+00:00",
+  "closed_at": "2026-12-16T09:29:15.733945+00:00",
+  "deadline": "2026-12-16T09:52:56.425113Z",
+  "elapsed_s": 379.308832,
+  "candidate_limit": 4,
+  "candidates_checked": 4,
+  "static_results": [
+    {
+      "candidate": 1,
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t11_grasp_preview_first/preview_result1.json",
+      "preserved": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t11_first_development/static_candidate1_result.json",
+      "sha256": "2a148ead20dfb5646d2184e4da3c11db04def922459f377276827366594c71f4",
+      "ok": false,
+      "error": {
+        "code": "reach_limit",
+        "message": "target does not fit between the flange clearance and cupped fingertip reach",
+        "recoverable": true,
+        "details": {
+          "reason": "grasp_geometry_no_fit",
+          "half_along_fingers_m": 0.043391016151377554,
+          "minimum_center_m": 0.09199101615137756,
+          "maximum_center_m": 0.08660898384862242
+        }
+      },
+      "nominal_only": true,
+      "observation_tick": 0,
+      "native_ticks": 0
+    },
+    {
+      "candidate": 2,
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t11_grasp_preview_first/preview_result2.json",
+      "preserved": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t11_first_development/static_candidate2_result.json",
+      "sha256": "42824e679c8eea358daf15cd526be45e3c41116694c836aaafbb51a4ac9c93f8",
+      "ok": false,
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the finger (right_finger1_link4) is 40.9 mm inside the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_0) is object #87 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "fingers",
+          "place": "path",
+          "at_fraction": 0.9375,
+          "line_length_m": 0.07962722041537382,
+          "joint_positions": [
+            -0.5492738625198629,
+            -1.4554064573400238,
+            -0.4127474332671025,
+            -1.451848317365382,
+            -2.124266528057403,
+            0.4734636830385224,
+            0.02043393663310873
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "right_finger1_link4",
+            "world_excluded_0"
+          ],
+          "planner_contact_position_world_m": [
+            -0.4440739029518051,
+            0.18813900566136021,
+            0.960930117791545
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.49399983718107354,
+              0.1410006076478586,
+              0.9622584331143749
+            ],
+            "upper_world_m": [
+              -0.38099983718107355,
+              0.3044006076478586,
+              1.102258433114375
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "right_finger1_link4",
+          "clearance_m": -0.04088442217134708,
+          "segment_index": 1,
+          "row": 15,
+          "scene_object": 87,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "nominal_only": true,
+      "observation_tick": 0,
+      "native_ticks": 0
+    },
+    {
+      "candidate": 3,
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t11_grasp_preview_first/preview_result3.json",
+      "preserved": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t11_first_development/static_candidate3_result.json",
+      "sha256": "d129a2bd35876e090477eff1f53d9c2e86daedbddc99d1467b8760a78044f9ad",
+      "ok": false,
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 30.6 mm and 67.4 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4210,
+          "goal_distance_from_shoulder_m": 0.5751376217780322,
+          "joint_positions": [
+            -0.6174310965691495,
+            -1.7690099831750015,
+            0.03243722477080118,
+            -0.4238690102791759,
+            -1.655440146750866,
+            0.06312220693377125,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 30.606286736646464,
+          "best_residual_deg": 67.43526896988807
+        }
+      },
+      "nominal_only": true,
+      "observation_tick": 0,
+      "native_ticks": 0
+    },
+    {
+      "candidate": 4,
+      "source": "s2/outputs/harness_round/geometry_integration_20261216/t11_grasp_preview_final/preview_result1.json",
+      "preserved": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t11_first_development/static_candidate4_result.json",
+      "sha256": "03f6d87e9bf8af3dc3af136f5f8a8df790ab09c0b7c6f335ddeba08826b4e62a",
+      "ok": false,
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 3.7 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_3) is object #88 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.29411764705882354,
+          "line_length_m": 0.08007408207347785,
+          "joint_positions": [
+            -0.019413753327277666,
+            -1.6833859957101458,
+            -0.22153021249119773,
+            -1.7465565395771558,
+            -1.2642649758004052,
+            -0.78128717212586,
+            0.4146074925348303
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_excluded_3"
+          ],
+          "planner_contact_position_world_m": [
+            -0.4700728659774444,
+            0.2010310920855914,
+            1.1787722160191638
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.4825012856822579,
+              0.11587310596138817,
+              0.981289972656407
+            ],
+            "upper_world_m": [
+              -0.39250128568225784,
+              0.3121166624912096,
+              1.1811937832240729
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.0037148531676704268,
+          "segment_index": 1,
+          "row": 5,
+          "scene_object": 88,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "nominal_only": true,
+      "observation_tick": 0,
+      "native_ticks": 0
+    }
+  ],
+  "native_execution": {
+    "launched": false,
+    "ticks": 0,
+    "rehearsal": false,
+    "repair": false,
+    "video": null,
+    "record": null
+  },
+  "first_actual": {
+    "physical_progress": 0,
+    "result": "no_native_motion"
+  },
+  "best_actual": {
+    "physical_progress": 0,
+    "result": "tied_with_first_no_native_motion",
+    "selection": "No candidate achieved a physical task effect; none promoted using static scores."
+  },
+  "ordinary": {
+    "reached_phase": "read_only_grasp_planning",
+    "physical_outcome": "unmeasured",
+    "F": null,
+    "F_scope": "not_applicable"
+  },
+  "S0": {
+    "selected_skill": "inhand_reorient",
+    "reached": false,
+    "references_generated": false,
+    "outcome_label": null,
+    "measurement_scope": "No observed pickup, held entry, relative rotation, retention, or exit. No S0 failure label."
+  },
+  "F": {
+    "value": null,
+    "scope": "held_entry_interval_unknown",
+    "outcome_label": null,
+    "training_sample": false
+  },
+  "task_effect": {
+    "spray": "unmeasured",
+    "half_turn": "unmeasured",
+    "placement": "unmeasured",
+    "provisional_pass": false,
+    "confirmed_pass": false
+  },
+  "plan_scope": "chain_contract.json, geometry_plan.json and program_template.txt are illustrative unfinished planning only, not frozen executable motion or evidence of physical feasibility.",
+  "limitations": [
+    "Four static refusals do not prove general task infeasibility.",
+    "The exact bottle mesh, held-entry S0 half-turn and handoff remain physically unqualified.",
+    "No target rehearsal, hidden retry, alternative native execution or scene mutation occurred."
+  ],
+  "loader_operator_receipt": {
+    "physical_root_id": 88,
+    "object_class": "SprayBottle",
+    "mode": "object",
+    "binding_sha256": "f29ea949ca280f4ffcdc9f5bcab33c945e4835ca8a9e588ced51550eb4901b0a",
+    "mesh_sha256": "6dfb9ef084fdfd834b514359b4e93b29329dd5f38afac55fc5e6f085c1686d5e",
+    "note": "Operator corrected inherited builder full-mode default to selected object mode before native use; mesh/bank unchanged and prior full artifacts retained."
+  },
+  "forbidden_input_read": false
+}

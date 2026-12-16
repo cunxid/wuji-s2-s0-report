@@ -6,13 +6,13 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 37 / 50 个任务；实际动作涉及 11 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。35 项关闭、2 项进行中、13 项排队；已关闭任务中 24 项在动作前停止。 t44 四项静态抓取检查后关闭，0 ticks；t47 唯一实际 347 ticks 抓取失败，351 行 S0 仅完成准备；一次静态修复拒绝。原 planner 输入暴露已披露，更换 planner 不重置截止时间。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 39 / 50 个任务；实际动作涉及 11 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。37 项关闭、2 项进行中、11 项排队；已关闭任务中 26 项在动作前停止。 t09 原始参考与一次高度修复均在动作前遇到关节 6 限制；t11 四项静态抓取检查后关闭。两项均为 0 ticks，无新增物理结果或 S0 标签。t12 / t13 仍在开发中，静态通过不授予物理资格。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
-<p><strong>当前状态：本轮已启动 37 / 50 个任务；实际动作涉及 11 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。35 项关闭、2 项进行中、13 项排队；已关闭任务中 24 项在动作前停止。</strong> 关闭不等于通过。</p>
-<p><strong>预算快照（2026-12-16T09:22:56.425113+00:00）：</strong> 50 项中 35 项已关闭、2 项进行中、13 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
+<p><strong>当前状态：本轮已启动 39 / 50 个任务；实际动作涉及 11 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。37 项关闭、2 项进行中、11 项排队；已关闭任务中 26 项在动作前停止。</strong> 关闭不等于通过。</p>
+<p><strong>预算快照（采集 2026-12-16T09:33:51.089661+00:00；账本更新时间 2026-12-16T09:29:51.678322+00:00）：</strong> 50 项中 37 项已关闭、2 项进行中、11 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
 <table>
 <thead>
 <tr>
@@ -24,15 +24,15 @@
 </thead>
 <tbody>
 <tr>
-<td>t09_valve_key</td>
-<td>2026-12-16T09:18:22.561864+00:00</td>
-<td>2026-12-16T09:48:22.561864+00:00</td>
+<td>t12_bulb_table_lamp</td>
+<td>2026-12-16T09:29:51.678322+00:00</td>
+<td>2026-12-16T09:59:51.678322+00:00</td>
 <td>启动登记</td>
 </tr>
 <tr>
-<td>t11_spray_mirror</td>
-<td>2026-12-16T09:22:56.425113+00:00</td>
-<td>2026-12-16T09:52:56.425113+00:00</td>
+<td>t13_bulb_vanity</td>
+<td>2026-12-16T09:32:12.157055+00:00</td>
+<td>2026-12-16T10:02:12.157055+00:00</td>
 <td>启动登记</td>
 </tr>
 </tbody>
@@ -47,19 +47,24 @@
 </thead>
 <tbody>
 <tr>
-<td>t44 压蒜</td>
-<td><a href="t44_closeout.json">关闭记录</a>：新 planner 的 4 项只读抓取候选全部拒绝，0 ticks、无物理视频；首次及后续候选无任务效果，未建立最佳物理结果。</td>
-<td>杵仍未取得，手内转向与压蒜未到达；<a href="t44_ordinary_lesson.json">普通技能记录</a>仅保留候选适用性观察，不证明任务普遍不可行。</td>
+<td>t09 阀门钥匙</td>
+<td><a href="t09_first_result.json">原始参考</a>与<a href="t09_repair_result.json">一次高度修复</a>分别在第 277 / 278 行达到关节 6 限制；两次均在准备阶段拒绝，0 ticks。</td>
+<td><a href="t09_closeout.json">关闭记录</a>保留首试；两次实际效果并列为零。抓取、对齐、阀门转动、注水和释放均未执行，不生成 S0 / F 标签。</td>
 </tr>
 <tr>
-<td>t47 调平搁板</td>
-<td><a href="t47.html">唯一实际 / 首试 / 最佳</a>：347 ticks 后 grasp_slip；351 行 S0 参考准备通过，0 行执行。原视频保持原字节。</td>
-<td>一次更深捕获静态修复因掌壳净空 1.9755 mm &lt; 5 mm 拒绝，未再次执行。<a href="t47_closeout.json">关闭记录</a>保留剩余差距；手内翻转、放置、调轮及释放均未到达。</td>
+<td>t11 喷镜面</td>
+<td><a href="t11_closeout.json">关闭记录</a>：4 项静态抓取候选全部拒绝，0 ticks、无实际视频；没有候选被静态分数提升为物理最佳。</td>
+<td>喷瓶未取得，手内半转、喷洒及放置未到达；不能据此断言任务普遍不可行。</td>
+</tr>
+<tr>
+<td>当前开发</td>
+<td>t12 / t13 的<a href="t12_capture_receipt.json">初始采集</a> / <a href="t13_capture_receipt.json">初始采集</a>来源稳定、0 ticks；t12 的<a href="t12_grasp_preview_validation.json">4 项静态检查</a>有 1 项名义通过。</td>
+<td>完整链仍在开发；名义通过、精确几何绑定与静态 IK 都不构成抓持或任务资格。原始截止时间见上方预算表。</td>
 </tr>
 <tr>
 <td>保留实际证据</td>
-<td><a href="t34.html">t34</a>、<a href="t45.html">t45</a>、<a href="t42.html">t42</a>、<a href="t10.html">t10</a>、<a href="t18.html">t18</a>、<a href="t35.html">t35</a>、<a href="t17.html">t17</a>、<a href="t22.html">t22</a>、<a href="t27.html">t27</a>、<a href="t49.html">t49</a>的首试、最佳及原始视频保持原样。t34 辅助相机仍单列为同一记录动作、0 物理步。</td>
-<td><strong>关闭不等于通过。每任务累计最多 30 分钟；更换 planner、修复或基础设施恢复均不续时。</strong> 历史主人接受记录不变。</td>
+<td><a href="t47.html">t47</a>、<a href="t34.html">t34</a>、<a href="t45.html">t45</a>、<a href="t42.html">t42</a>、<a href="t10.html">t10</a>、<a href="t18.html">t18</a>、<a href="t35.html">t35</a>、<a href="t17.html">t17</a>、<a href="t22.html">t22</a>、<a href="t27.html">t27</a>、<a href="t49.html">t49</a>的首试、最佳及原始视频保持原样。t34 辅助相机仍单列为同一记录动作、0 物理步。</td>
+<td><strong>关闭不等于通过。每任务累计最多 30 分钟；更换 planner、修复或基础设施恢复均不续时。</strong> 历史主人接受记录不变；上一轮 <a href="t44_closeout.json">t44 关闭记录</a>继续保留。</td>
 </tr>
 </tbody>
 </table>
