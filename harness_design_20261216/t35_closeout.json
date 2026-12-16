@@ -1,0 +1,105 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task_id": "daily50_t35_flashlight",
+  "status": "closed_unsuccessful",
+  "closed_at_utc": "2026-12-16T07:24:29.186037+00:00",
+  "started_at_utc": "2026-12-16T07:15:32.210086+00:00",
+  "deadline_utc": "2026-12-16T07:45:32.210086Z",
+  "elapsed_wall_s": 536.975951,
+  "reason": "First actual ordinary pickup failed; the sole bounded repair was refused by unchanged collision gate. No further variant or actual retry.",
+  "first_attempt": {
+    "label": "t35_first_execution_hybrid_20261216",
+    "unchanged": true,
+    "controller_route": "ordinary_bilateral",
+    "program_ok": false,
+    "public_failure_code": "grasp_slip",
+    "failure_phase": "ordinary_grasp_scripted",
+    "steps_executed": 356,
+    "verification": {
+      "method": "depth",
+      "passed": false
+    },
+    "native_evidence_sha256": {
+      "record.npz": "b375adece4c91fe69338849ca410d1a94bfd0893edf2979e95738cdfcadc0c01",
+      "episode.mp4": "ad1abaa9a4677cfeacafacb8785fb3b8292693398fdbe3df981545af553efc98",
+      "program-result.json": "4395b0b6c3ec760def402814c43332937187e4c4b7240f855a884700feb35382",
+      "program.stdout": "166129bdbd9d797a7b020c6af6daf3415ae0af46757b01ba2a4535ab989f0607"
+    }
+  },
+  "best_observed_physical_result": {
+    "attempt": "t35_first_execution_hybrid_20261216",
+    "reason_selected": "Only actual physical attempt; no requested task effect was reached. Read-only repair supplies no competing physical result.",
+    "partial_motion": {
+      "verification_method": "depth",
+      "verification_passed": false,
+      "max_barrel_center_z_m": 0.9824302871570442,
+      "max_barrel_center_z_row": 265,
+      "initial_barrel_center_z_m": 0.950007975101471,
+      "final_barrel_center_world_m": [
+        -0.5040397005157286,
+        -0.4743618227334427,
+        0.91015252056013
+      ],
+      "max_barrel_bottom_z_m": 0.9495035992619308,
+      "max_bottom_row": 245,
+      "palm_error_max_mm": 19.58925437927246,
+      "task_work_effect": "none observed; pickup displaced and dropped flashlight"
+    },
+    "remaining_goal": "A stable retained pickup, exposed-tail finger press, light activation, and illumination of the inner cabinet label remain unachieved or unconfirmed.",
+    "near_completion": false,
+    "provisional_pass": false,
+    "confirmed_pass": false
+  },
+  "bounded_repair": {
+    "request": "grasp_preview_request_2.json",
+    "changed_parameter": "palm_gap_m",
+    "from_m": 0.035,
+    "to_m": 0.015,
+    "actual_execution": false,
+    "motion_ticks": 0,
+    "result": "read_only_plan_refused",
+    "failure_phase": "grasp/approach",
+    "pair": [
+      "right_palm_link",
+      "world_excluded_22"
+    ],
+    "scene_object": 76,
+    "clearance_m": 0.004180693559172451,
+    "required_m": 0.005,
+    "row": 14,
+    "candidate_selection_closed": true
+  },
+  "learning": {
+    "ordinary": "ordinary_lesson.json",
+    "hypothesis": "A deeper crosswise cup might improve opposing support under the slim barrel, but this candidate violated palm clearance and was never physically tried.",
+    "S0": {
+      "selected": false,
+      "reached": false,
+      "outcome_label": null,
+      "training_sample_created": false
+    },
+    "F": null,
+    "F_scope": "not_applicable",
+    "task_effect_label": "not achieved by observed work; no task-specific button/light effect measurement"
+  },
+  "constraints": {
+    "first_artifacts_preserved": true,
+    "no_target_rehearsal": true,
+    "no_source_bodies_read": true,
+    "no_judge_or_task_snapshot_read": true,
+    "no_m_or_hook_channel_values_read": true,
+    "no_privileged_contact_values_read": true,
+    "deadline_not_reset": true,
+    "no_further_task_work": true
+  },
+  "artifact_sha256": {
+    "program.py": "10850c3321bfda2da75047fdea825f2b995734df7ffd2e5a5ab90e0b68b12d41",
+    "manifest.json": "39ddcc21ff41eb2b25d898e80b5271a8da29359bfeabf48f3b0c825ebd55618a",
+    "freeze_receipt.json": "9784e71d09873c515b8b2c1074676d24e5b5d960e4657f84cd795571716aecdf",
+    "grasp_preview_request_2.json": "e3255eb45f436f346dea6017ad2fce85a8f0b7b8a83f5fd706a08600925bb163",
+    "first_result_review.json": "65a74c4ffbb071d2fd30ef155c4de3aa57d58d578237aabd1263c8f740641336",
+    "ordinary_lesson.json": "5593356bc32f54658bda7f17d2f85e01e9f781e10610b17a5db85885d9d0e1cf",
+    "repair_preview_result.json": "a6e8df5722df269c76e417d85e0ec5dca94f061c09e6cad445f90b7957e0c724",
+    "repair_preview_validation.json": "49b0cb37b3e85863d2213531e072ac80037a6eed0c4157aefcee3be4ba15c1ef"
+  }
+}

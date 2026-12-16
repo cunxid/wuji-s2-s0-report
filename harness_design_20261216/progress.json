@@ -1,8 +1,8 @@
 {
   "schema": "daily50_overnight_progress_v1",
   "date": "2026-12-16",
-  "updated_utc": "2026-12-16T07:17:38.425299+00:00",
-  "stage": "four_physical_tasks_no_complete_effect_t35_planning",
+  "updated_utc": "2026-12-16T07:25:08.959282+00:00",
+  "stage": "ordinary_routes_t35_planning_t38_initial",
   "counting": "This round only; historical first attempts and accepted records are preserved separately.",
   "tasks": [
     {
@@ -486,10 +486,25 @@
     },
     {
       "task_id": "t35_flashlight",
-      "status": "fresh_initial_capture",
-      "attempts": [],
-      "budget_status": "active",
-      "deadline_utc": "2026-12-16T07:45:32.210086+00:00"
+      "status": "ordinary_grasp_slip_repair_refused_closed",
+      "attempts": [
+        {
+          "label": "t35_first_execution_hybrid_20261216",
+          "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t35_first_execution_hybrid_20261216/runs/t35_first_execution_hybrid_20261216/20261216T072202Z-f8276109",
+          "motion_ticks": 356,
+          "status": "ordinary_grasp_slip_before_carry",
+          "S0_executed": false,
+          "S0_labels": null,
+          "source_stable": true
+        }
+      ],
+      "budget_status": "closed_deferred",
+      "deadline_utc": "2026-12-16T07:45:32.210086+00:00",
+      "latest_public_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t35_first_execution_hybrid_20261216/public_result.json",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t35_first_development/closeout.json",
+        "sha256": "1ae78d7c56bd3e898c9a1919d979fbbdc6a99ba451e8cede269346000445302c"
+      }
     },
     {
       "task_id": "t36_thermos_pour",
@@ -503,13 +518,27 @@
     },
     {
       "task_id": "t38_tv_remote",
-      "status": "queued",
-      "attempts": []
+      "status": "closed_before_motion_three_grasp_refusals",
+      "attempts": [],
+      "budget_status": "closed_deferred",
+      "deadline_utc": "2026-12-16T07:49:50.432876+00:00",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t38_first_development/closeout.json",
+        "sha256": "6ea795b4f82d1bce5fb4a16c3b2be384c3e1afd1040e6e52835f9b6735fea202"
+      },
+      "planning_checks": [
+        "t38_initial",
+        "t38_grasp_preview1",
+        "t38_grasp_preview2",
+        "t38_grasp_preview3"
+      ]
     },
     {
       "task_id": "t39_whiteboard_erase",
-      "status": "queued",
-      "attempts": []
+      "status": "fresh_initial_capture",
+      "attempts": [],
+      "budget_status": "active",
+      "deadline_utc": "2026-12-16T07:54:41.902451+00:00"
     },
     {
       "task_id": "t40_scrape_crumbs",
@@ -596,15 +625,15 @@
     }
   ],
   "counts": {
-    "entered": 6,
-    "executed": 4,
+    "entered": 7,
+    "executed": 5,
     "confirmed_pass": 0,
     "provisional_pending_review": 0,
-    "failed": 4,
+    "failed": 5,
     "blocked": 2,
-    "planning_started": 15,
-    "physical_failed": 4,
-    "deferred_before_motion": 10
+    "planning_started": 17,
+    "physical_failed": 5,
+    "deferred_before_motion": 11
   },
   "integration": {
     "functional_point_strike": "implemented; full carried geometry; 501 scoped regressions passed; task motion pending",
@@ -642,7 +671,9 @@
     "t17_shape_sorter",
     "t22_seal_stamp",
     "t28_can_bin",
-    "t35_flashlight"
+    "t35_flashlight",
+    "t38_tv_remote",
+    "t39_whiteboard_erase"
   ],
   "budget_manifest": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/task_budget.json",
   "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json"
