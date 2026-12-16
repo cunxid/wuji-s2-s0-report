@@ -1,0 +1,403 @@
+{
+  "$type": "ProgramExecutionResult",
+  "calls": [
+    {
+      "$type": "CallTrace",
+      "duration_s": 1.6380722871981561,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 0,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": []
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "cameras": [
+          "head"
+        ],
+        "tick": 0,
+        "type": "DexObservation"
+      },
+      "positional_count": 0,
+      "provider": null,
+      "result_type": "DexObservation",
+      "tool": "get_observation"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.12063521007075906,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": "world",
+      "index": 1,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "length": 3,
+            "type": "str"
+          }
+        ]
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "type": "LocalizationResult"
+      },
+      "positional_count": 2,
+      "provider": null,
+      "result_type": "LocalizationResult",
+      "tool": "localize_object"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.034384644124656916,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": "world",
+      "index": 2,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "length": 3,
+            "type": "str"
+          }
+        ]
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "type": "LocalizationResult"
+      },
+      "positional_count": 2,
+      "provider": null,
+      "result_type": "LocalizationResult",
+      "tool": "localize_object"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 5.6138825139496475,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 3,
+      "inputs_summary": {
+        "keywords": {
+          "clip_id": {
+            "length": 115,
+            "type": "str"
+          },
+          "expected_arm_joints": {
+            "item_types": [
+              "float"
+            ],
+            "length": 7,
+            "type": "list"
+          },
+          "history_ticks": {
+            "type": "int",
+            "value": 8
+          },
+          "interval_id": {
+            "length": 24,
+            "type": "str"
+          },
+          "joint_tolerance_rad": {
+            "type": "float",
+            "value": 0.15
+          },
+          "mesh_sha256": {
+            "length": 64,
+            "type": "str"
+          },
+          "object_class": {
+            "length": 11,
+            "type": "str"
+          },
+          "position_tolerance_m": {
+            "type": "float",
+            "value": 0.02
+          },
+          "recipe_path": {
+            "length": 81,
+            "type": "str"
+          },
+          "rotation_tolerance_deg": {
+            "type": "float",
+            "value": 15.0
+          },
+          "speed_limit_m_s": {
+            "type": "float",
+            "value": 0.1
+          },
+          "spin_limit_rad_s": {
+            "type": "float",
+            "value": 1.0
+          },
+          "transition_ticks": {
+            "type": "int",
+            "value": 10
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "type": "PairedReference"
+          },
+          {
+            "frame": "world",
+            "object_class": "mug80_local_mocap",
+            "point_count": 2052,
+            "segment_id": 89,
+            "type": "ObjectEstimate"
+          }
+        ]
+      },
+      "keyword_names": [
+        "clip_id",
+        "expected_arm_joints",
+        "history_ticks",
+        "interval_id",
+        "joint_tolerance_rad",
+        "mesh_sha256",
+        "object_class",
+        "position_tolerance_m",
+        "recipe_path",
+        "rotation_tolerance_deg",
+        "speed_limit_m_s",
+        "spin_limit_rad_s",
+        "transition_ticks"
+      ],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "arm": "right",
+        "collision_aware": true,
+        "ok": true,
+        "plan_id": "plan-000001-7a85c1dd",
+        "planner": "tianji_planner/1",
+        "rows": 851,
+        "type": "DexPlanResult"
+      },
+      "positional_count": 3,
+      "provider": "tianji_planner/1",
+      "result_type": "DexPlanResult",
+      "tool": "prepare_inhand_interval"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 51.84350308100693,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 4,
+      "inputs_summary": {
+        "keywords": {
+          "approach": {
+            "item_types": [
+              "float"
+            ],
+            "length": 3,
+            "type": "list"
+          },
+          "close_ticks": {
+            "type": "int",
+            "value": 40
+          },
+          "closure": {
+            "length": 5,
+            "type": "str"
+          },
+          "held_object": {
+            "frame": "world",
+            "object_class": "mug80_local_mocap",
+            "point_count": 2052,
+            "segment_id": 89,
+            "type": "ObjectEstimate"
+          },
+          "lift_m": {
+            "type": "float",
+            "value": 0.08
+          },
+          "palm_gap_m": {
+            "type": "float",
+            "value": 0.035
+          },
+          "palm_yaw_deg": {
+            "type": "float",
+            "value": 90.0
+          },
+          "preshape": {
+            "length": 3,
+            "type": "str"
+          },
+          "size_m": {
+            "item_types": [
+              "float"
+            ],
+            "length": 3,
+            "type": "list"
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "frame": "world",
+            "type": "Pose"
+          }
+        ]
+      },
+      "keyword_names": [
+        "approach",
+        "close_ticks",
+        "closure",
+        "held_object",
+        "lift_m",
+        "palm_gap_m",
+        "palm_yaw_deg",
+        "preshape",
+        "size_m"
+      ],
+      "label": "0001-grasp_scripted",
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "plan_id": "plan-000002-255d6ba7",
+        "rows": 368,
+        "skill": "grasp_scripted",
+        "steps_executed": 368,
+        "type": "SkillResult",
+        "verification": "depth",
+        "verified": true
+      },
+      "positional_count": 2,
+      "provider": "tianji_planner/1",
+      "result_type": "SkillResult",
+      "tool": "grasp_scripted"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.5856323889456689,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 5,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": []
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "cameras": [
+          "head"
+        ],
+        "tick": 368,
+        "type": "DexObservation"
+      },
+      "positional_count": 0,
+      "provider": null,
+      "result_type": "DexObservation",
+      "tool": "get_observation"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.6558512260671705,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": "execution_failed",
+      "frame": null,
+      "index": 6,
+      "inputs_summary": {
+        "keywords": {
+          "interval_id": {
+            "length": 24,
+            "type": "str"
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 368,
+            "type": "DexObservation"
+          }
+        ]
+      },
+      "keyword_names": [
+        "interval_id"
+      ],
+      "label": "0002-execute_inhand_interval",
+      "ok": false,
+      "outputs_summary": {
+        "ok": false,
+        "plan_id": "plan-000001-7a85c1dd",
+        "rows": 851,
+        "skill": "execute_inhand_interval",
+        "steps_executed": 0,
+        "type": "SkillResult",
+        "verification": "proprio",
+        "verified": false
+      },
+      "positional_count": 1,
+      "provider": "tianji_planner/1",
+      "result_type": "SkillResult",
+      "tool": "execute_inhand_interval"
+    }
+  ],
+  "error": {
+    "$type": "ApiError",
+    "code": "execution_failed",
+    "details": {
+      "exception_type": "RuntimeError"
+    },
+    "message": "program execution failed: RuntimeError: selected in-hand aiming and index action refused or failed",
+    "recoverable": true
+  },
+  "ok": false,
+  "result": null,
+  "stdout": "localize {'ok': True, 'error': None}\nlocalize {'ok': True, 'error': None}\nprepare full-mode in-hand interval {'ok': True, 'error': None}\nprepared_diagnostics {'provider': 'tianji_planner/1', 'planner_modes': ('clip_follow',), 'rows': 851, 'duration_s': 17.02, 'min_clearance_m': 0.08737330269848144, 'nearest_link': 'held_object', 'ik_solutions': 851, 'collision_queries': 1703, 'planning_time_s': 1.0727911568246782, 'world_boxes': 1566, 'swept_unobserved_fraction': 0.0, 'swept_never_seen_in_view_fraction': 0.0, 'swept_outside_view_fraction': 0.0, 'raise_m': 0.0, 'start_discontinuity_rad': 0.0, 'start_inside_margin': False, 'start_clearance_m': 0.02, 'query_margin_m': 0.02, 'clearance_is_lower_bound': False, 'clearance_measured_to_m': 0.1, 'clearance_time_s': 0.5552613160107285, 'clearance_queries': 1493, 'nearest_obstacle': 'world_box_462', 'min_clearance_row': 430, 'min_clearance_by_class_m': mappingproxy({'arm': 0.02, 'flange': 0.02, 'palm': 0.02, 'fingers': 0.02, 'attached': 0.02}), 'hand_contacts': (mappingproxy({'posture': 'measured', 'pair': ('right_finger1_link2', 'right_palm_link'), 'depth_m': -0.016773345995805856}), mappingproxy({'posture': 'measured', 'pair': ('right_finger4_link2', 'right_palm_link'), 'depth_m': -0.010417851776097971}), mappingproxy({'posture': 'measured', 'pair': ('right_finger2_link2', 'right_palm_link'), 'depth_m': -0.009277696805137164}), mappingproxy({'posture': 'measured', 'pair': ('right_finger3_link2', 'right_palm_link'), 'depth_m': -0.004977001993145606}), mappingproxy({'posture': 'measured', 'pair': ('right_finger5_link2', 'right_palm_link'), 'depth_m': -0.0003708615050140316})), 'released_in_contact': (), 'contact_links_entered': (), 'search_queries': 0, 'search_query_limit': 60000, 'gate_samples': 851, 'segments': (mappingproxy({'kind': 'follow', 'margin_m': 0.005, 'label': 'frozen_s0_interval', 'timed_path': True, 'max_joint_speed_rad_s': 0.1786224624066704, 'hand_posture': 'measured', 'contact': 'exclude', 'contact_links': ('fingers', 'attached'), 'depart_contact': False, 'exclude': True, 'mode': 'clip_follow', 'first_row': 0, 'rows': 851}),), 'model_compiles': 1, 'compile_time_s': 0.3392129789572209, 'ik_time_s': 0.0, 'search_time_s': 0.0, 'retime_time_s': 0.0, 'gate_time_s': 0.06859424104914069, 'mode': 'full', 'F': None, 'F_status': 'unknown', 'validation': 'software_built_physical_validation_pending', 'interval_id': 'mist_upper_lower_full_v2', 'reference_sha256': '17d23a60b37dac06b73bf2eb46ee0f74818f3600a27bc197c4e257ff18708b3a'}\nordinary spray-head grasp and lift {'ok': True, 'error': None}\ngrasp_verification Verification(method='depth', passed=True, details=mappingproxy({'place_visible_fraction': 0.6695906432748538, 'place_seen_through_fraction': 0.5906432748538012, 'place_still_fraction': 0.07894736842105263, 'place_hidden_by_robot_fraction': 0.30458089668615984, 'place_hidden_by_nearer_fraction': 0.025828460038986353, 'place_left': True, 'hand_visible_fraction': 0.632, 'hand_visible_min': 0.5, 'points_in_hand': 2706, 'extent_in_hand_m': 0.23266247714652014, 'finger_stall_rad': 0.1539330126151629, 'finger_flexion_rad': 0.9061165505888572, 'finger_stalls_rad': (0.2634, 0.0775, 0.0796, 0.1442, 0.205), 'fingers_stalled_n': 5, 'fingertip_force_n': (6.44, 1.965, 2.281, 3.157, 4.24), 'fingertips_loaded': 5, 'fingers_gripping': 5, 'grip_loaded': True, 'grip_loaded_by': ('finger_stall', 'fingertip_force'), 'seen_in_hand': True, 'finger_stall_min_rad': 0.02, 'fingers_stalled': True, 'approach_contacts_felt': 0, 'lift_m': 0.08, 'stall_wait_ticks': 25, 'target_seen_in_place': False, 'whole_object_geometry': 'current_observation', 'in_hand_source': 'carried', 'held': 'yes'}))\nselected in-hand aiming and index action {'ok': False, 'error': ApiError(code=<ErrorCode.EXECUTION_FAILED: 'execution_failed'>, message='the frozen S0 entry or exit conditions were not met', recoverable=True, details=mappingproxy({}))}\n"
+}

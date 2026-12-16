@@ -1,0 +1,127 @@
+{
+  "schema": "overnight_blind_planner_closeout_v1",
+  "task": "daily50_t23_milk_microwave",
+  "label": "t23_first_development",
+  "registered_start_utc": "2026-12-16T08:00:32.964024Z",
+  "hard_deadline_utc": "2026-12-16T08:30:32.964024Z",
+  "closed_at_utc": "2026-12-16 08:10:05 UTC",
+  "status": "closed_static_composition_refusal",
+  "physical_task_result": "unattempted",
+  "reason": "The bounded current-geometry entry/exit candidates for the low-opening S0 interval were refused by collision checks. No complete executable ordinary-to-S0-to-ordinary chain was admitted.",
+  "selected_object_id": 83,
+  "selected_grasp_candidate": 1,
+  "selected_grasp_nominal": {
+    "ok": true,
+    "min_clearance_m": 0.01436976808689733,
+    "nominal_only": true,
+    "observed_capture": null
+  },
+  "counts": {
+    "grasp_nominal_previews": 4,
+    "grasp_nominal_accepted": 2,
+    "entry_exit_ik_previews": 4,
+    "entry_exit_ik_accepted": 0,
+    "native_motion_ticks": 0,
+    "physical_attempts": 0,
+    "s0_intervals_executed": 0
+  },
+  "endpoint_checks": [
+    {
+      "batch": "initial",
+      "endpoint": "entry",
+      "ok": false,
+      "clearance_m": 0.01570277430358686,
+      "required_m": 0.02,
+      "nearest_class": "fingers",
+      "nearest_link": "right_finger2_link4",
+      "scene_object": 88
+    },
+    {
+      "batch": "initial",
+      "endpoint": "exit",
+      "ok": false,
+      "clearance_m": -0.018940291116756127,
+      "required_m": 0.02,
+      "nearest_class": "palm",
+      "nearest_link": "right_palm_link",
+      "scene_object": 88
+    },
+    {
+      "batch": "final_v3",
+      "endpoint": "entry",
+      "ok": false,
+      "clearance_m": 0.018798612878674018,
+      "required_m": 0.02,
+      "nearest_class": "fingers",
+      "nearest_link": "right_finger2_link4",
+      "scene_object": 88
+    },
+    {
+      "batch": "final_v3",
+      "endpoint": "exit",
+      "ok": false,
+      "clearance_m": 0.017940514463966294,
+      "required_m": 0.02,
+      "nearest_class": "fingers",
+      "nearest_link": "right_finger3_link2",
+      "scene_object": 88
+    }
+  ],
+  "first_result": {
+    "kind": "static_nominal_grasp_batch",
+    "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t23_grasp_preview_batch1/preview_result1.json",
+    "physical_result": null,
+    "unchanged": true
+  },
+  "best_observed_physical_result": {
+    "result": null,
+    "video": null,
+    "record_sha256": null,
+    "remaining_gap": "No task effect or capture was observed; all preview sessions remained at tick zero.",
+    "comparison": "No physical result exists to rank; accepted nominal grasps do not establish progress."
+  },
+  "s0": {
+    "selected_skill": "inhand_reorient",
+    "reached": false,
+    "reference_selected": false,
+    "reference_sha256": null,
+    "experience_outcome_label": null,
+    "F": null,
+    "F_scope": "unknown_held_entry_unvalidated",
+    "reason": "Composition refused before reference freeze or motion."
+  },
+  "ordinary": {
+    "F": null,
+    "F_scope": "not_applicable",
+    "physical_outcome_labels": [],
+    "nominal_learning": "A geometrically accepted pickup does not establish hand clearance through a low opening. Check complete hand and carried-object corridor before admitting the whole chain."
+  },
+  "experience": {
+    "manifest_identity": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "exact_mesh_match": false,
+    "s0_new_measurement": false,
+    "training_label": null
+  },
+  "first_failure_phase": "offline hand/scene clearance at S0 entry and exit",
+  "preservation": {
+    "queued_request_snapshots": "Authoritative original and v3 requests remain in their public preview directories.",
+    "request_revision_event": "Planner changed the first local request height after queueing but before receiving completion. Restored original local file byte-for-byte from authoritative queued requests.json and retained the unused correction only as entry_exit_ik_requests_v2_unqueued.json. No completed preview or physical result was replaced."
+  },
+  "compliance": {
+    "judged_side_read": false,
+    "implementation_bodies_read": false,
+    "old_motion_or_recipe_arrays_read": false,
+    "rehearsal": false,
+    "hidden_retry": false,
+    "native_process_launched_by_planner": false,
+    "all_writes_scoped": true
+  },
+  "skipped": [
+    "No executable program or S0 reference was emitted after the composition refusal.",
+    "No door/tray effect, capture, controller tracking or task outcome was physically checked."
+  ],
+  "risks": [
+    "These static refusals cover the bounded candidates only, not every possible strategy.",
+    "No physical success, provisional pass or S0 failure label is supported."
+  ]
+}

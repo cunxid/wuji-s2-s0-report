@@ -1,0 +1,82 @@
+{
+  "schema": "bounded_planner_closeout_v1",
+  "task_id": "daily50_t10_mist_plant",
+  "closed_utc": "2026-12-16T08:19:35.774644+00:00",
+  "deadline_utc": "2026-12-16T08:30:32.964024Z",
+  "status": "incomplete_entry_refused",
+  "root_owns_task_ledger": true,
+  "additional_native_or_geometry_variants": false,
+  "first_result": {
+    "label": "t10_first_choice_hybrid_20261216",
+    "phase": "first_observation_infrastructure_error",
+    "motion_ticks": 0,
+    "detail": "IndexError index312>=size300 before planning/generation; preserved"
+  },
+  "intermediate_result": {
+    "label": "t10_cpu_render_repair_hybrid_20261216",
+    "phase": "S0_prepare_IK_refused",
+    "motion_ticks": 0,
+    "detail": "0.7mm/0.4deg residual; joint6atlimit; no failed row available; preserved"
+  },
+  "best_observed_physical_result": {
+    "label": "t10_bounded_geometry_repair_hybrid_20261216",
+    "run_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_bounded_geometry_repair_hybrid_20261216/runs/t10_bounded_geometry_repair_hybrid_20261216/20261216T081602Z-1a06443d",
+    "motion_ticks": 368,
+    "ordinary_grasp": {
+      "verification_method": "depth",
+      "passed": true,
+      "held": "yes",
+      "place_left": true,
+      "seen_in_hand": true,
+      "grip_loaded": true,
+      "in_hand_points": 2706,
+      "fingertips_loaded": 5
+    },
+    "visual_review": "Start/mid/end public episode frames show the bottle raised near the hand. This agrees with ordinary pickup evidence but does not resolve host retained=false.",
+    "S0_preparation": {
+      "prepared_rows": 851,
+      "runtime_reference_sha256": "17d23a60b37dac06b73bf2eb46ee0f74818f3600a27bc197c4e257ff18708b3a"
+    },
+    "S0_entry": {
+      "angular_speed_rad_s": 0.039909967572400694,
+      "linear_speed_m_s": 0.0053118471911574126,
+      "position_error_m": 0.06535564397853143,
+      "retained": false,
+      "rotation_error_deg": 13.981795800947484
+    },
+    "S0_phase": "entry_refused",
+    "S0_entered": false,
+    "S0_executed_steps": 0,
+    "remaining_gap": "Frozen entry position error65.36mm exceeds20mm gate; host retained=false disagrees with ordinary depth held=yes. In-hand aiming, finger pulses, misting, upright return and set-down/release were not executed.",
+    "video_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_bounded_geometry_repair_hybrid_20261216/runs/t10_bounded_geometry_repair_hybrid_20261216/20261216T081602Z-1a06443d/episode.mp4",
+    "video_sha256": "b188f9f6d57952ceefe6fd555aef435dd5fad2fb81931738a9ea6bfbe0e87d1b",
+    "record_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_bounded_geometry_repair_hybrid_20261216/runs/t10_bounded_geometry_repair_hybrid_20261216/20261216T081602Z-1a06443d/record.npz",
+    "record_sha256": "1d9889283cd42b9084d7f894b61a69b2f4ac7ce2d603555b015fe092ae426fa2",
+    "record_channels_read": false
+  },
+  "task_success": {
+    "confirmed": false,
+    "provisional": false,
+    "mist_effect": "unreached",
+    "automatic_judge_verdict": "not_read_or_provided"
+  },
+  "learning": {
+    "ordinary": "One top-down spray-head grasp produced depth pickup evidence and visible lift. Nominal planning did not establish the frozen object-to-palm entry; do not generalize one capture result to S0 compatibility.",
+    "handoff": "Future reusable grasp admission should measure the resulting object-to-palm pose and retained-entry conditions independently of depth held=yes. Preserve stop-on-mismatch and freeze before motion; do not rebind references or relax gates after pickup.",
+    "S0_experience": "No S0 controller, relative-turn, finger-contact or effect outcome label: zero S0 steps.",
+    "F": {
+      "value": null,
+      "status": "unknown",
+      "scope": "held-entry/full-mode unqualified",
+      "outcome_label": null,
+      "ordinary_scope": "not_applicable"
+    }
+  },
+  "forbidden_inputs_read": false,
+  "checks_skipped": [
+    "No judge/task-rule/evaluation or hidden record channel read.",
+    "No full video temporal review; three public frames plus skill results reviewed.",
+    "No additional native episode, retry or geometry variant after closeout."
+  ],
+  "risk": "Depth pickup and host retention disagree; physical retention for the selected S0 entry is not established."
+}

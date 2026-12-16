@@ -1,0 +1,134 @@
+{
+  "schema": "shared_segmentation_failure_audit.v1",
+  "status": "unconfirmed_gpu_root_cause_not_fixed",
+  "source_writes": false,
+  "production_sources_frozen": true,
+  "native_task_or_policy_launched": false,
+  "simulation_steps": 0,
+  "first_attempt": {
+    "run": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_first_choice_hybrid_20261216/runs/t10_first_choice_hybrid_20261216/20261216T080953Z-1ee4b6d1",
+    "public_program_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t10_first_choice_hybrid_20261216/runs/t10_first_choice_hybrid_20261216/20261216T080953Z-1ee4b6d1/source/program-result.json",
+    "sha256": "45303e3dd671b837f8950157ae9ddab6c743f4dbf52e6010959d5c6f99bf3637",
+    "first_call": {
+      "$type": "CallTrace",
+      "duration_s": 0.8544976888224483,
+      "error_message": "internal: IndexError: index 312 is out of bounds for axis 0 with size 300",
+      "error_type": "ApiError",
+      "failure_code": "internal",
+      "frame": null,
+      "index": 0,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": []
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": false,
+      "outputs_summary": null,
+      "positional_count": 0,
+      "provider": null,
+      "result_type": null,
+      "tool": "get_observation"
+    },
+    "episode_log_sha256": "f61a5c685294b87ae724e6de2bdd697cd442d762f3bbeaedc7de43e891a7b083",
+    "native_control_ticks": 0
+  },
+  "confirmed_findings": [
+    "Traceback: skill_server.py _observe_cameras segmentation render -> installed MuJoCo Renderer.render -> segid2output[segimage].",
+    "Lookup table length300 implies299 scene geoms; GPU readback contained encoded pixel312. Failure occurred during pixel decoding, not while creating the scene-geometry lookup.",
+    "Host renders RGB, then depth, then segmentation using the same renderer; finally disables segmentation rendering.",
+    "Exact MuJoCo3.8.0 upstream renderer disables GL_MULTISAMPLE in segmentation mode. A blanket multisampling change is not established as a fix."
+  ],
+  "unconfirmed": [
+    "Why the task GPU framebuffer produced an invalid encoded pixel; simple primitive-only renderer did not reproduce.",
+    "Whether complex mesh rendering, other GL state, or a driver-specific path caused the invalid encoded color."
+  ],
+  "synthetic_test": {
+    "script": "/tmp/check_segmentation_readback_20261216.py",
+    "script_sha256": "05728387814fb1622a8866059ab4306de44fde94dc6d6913865f370c16be408d",
+    "geometry": "300 static boxes in a new synthetic model; no task scene, robot, policy, or mj_step.",
+    "sequence": "RGB then depth then segmentation; decode raw ID colors independently.",
+    "default_egl_before_freeze": {
+      "cases_requested_samples": [
+        8,
+        4,
+        0
+      ],
+      "scene_ngeom": 300,
+      "all_no_exception": true,
+      "all_invalid_encoded_empty": true,
+      "all_max_encoded": 300,
+      "renderer_vendor_not_captured": true
+    },
+    "explicit_cpu_result": "/tmp/segmentation_readback_cpu_20261216.json",
+    "explicit_cpu_result_sha256": "4fb69f5ad9e5e69a1b60815064a869521b24f341d949b66200357b52d27cc869",
+    "explicit_cpu_cases": [
+      {
+        "backend": "egl",
+        "requested_samples": 8,
+        "gl_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "actual_samples": 4,
+        "scene_ngeom": 300,
+        "error": null,
+        "max_encoded": 300,
+        "invalid_encoded": [],
+        "actual_ids_min": -1,
+        "actual_ids_max": 299,
+        "valid_label_count": 301
+      },
+      {
+        "backend": "egl",
+        "requested_samples": 4,
+        "gl_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "actual_samples": 4,
+        "scene_ngeom": 300,
+        "error": null,
+        "max_encoded": 300,
+        "invalid_encoded": [],
+        "actual_ids_min": -1,
+        "actual_ids_max": 299,
+        "valid_label_count": 301
+      },
+      {
+        "backend": "egl",
+        "requested_samples": 0,
+        "gl_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "actual_samples": 0,
+        "scene_ngeom": 300,
+        "error": null,
+        "max_encoded": 300,
+        "invalid_encoded": [],
+        "actual_ids_min": -1,
+        "actual_ids_max": 299,
+        "valid_label_count": 301
+      }
+    ],
+    "discarded_osmesa_attempt": "Import failed because OSMesa GL library unavailable; cap CPU route is Mesa through EGL and passed."
+  },
+  "recommendation": "Keep failed first attempt unchanged. Use separately labelled unchanged-program --render cpu development attempt with policy runtime unchanged, within original deadline. Do not ship a speculative source change.",
+  "source_sha256": {
+    "/home/jimmy/workspace/wuji-rl-gmt/handson_bridge/skill_server.py": "06f360060c1d05d4c4cccd22e0657d4720b329117d911a27b5e8f5e01ce73ef3",
+    "/home/jimmy/workspace/wuji-rl-gmt/handson_bridge/cosim.py": "c6e2b1f9be49df61a5f5341dfed6adb0403cb14190383a006374010d24392af9",
+    "/home/jimmy/workspace/wuji-rl-gmt/handson_bridge/simulator_perception.py": "df57f12ad5616c770a22f76111cf2d338f7f06b08c95e3d5cbd4775076efe111",
+    "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/mujoco/rendering/classic/renderer.py": "c2b792bec4e0072cced1f402fdda10f46f49a4c0dbf524f0f162ca47692321bc"
+  },
+  "official_source_evidence": {
+    "version": "3.8.0",
+    "repository": "google-deepmind/mujoco",
+    "path": "src/render/classic/render_gl3.c",
+    "relevant_lines": [
+      997,
+      1004,
+      1010
+    ],
+    "local_copy": "/tmp/mujoco_official_render_gl3.c",
+    "sha256": "e033d9019947320c4b5b4053b5fa3ec31757d76290f99487aaf28a4bce5ea7be"
+  },
+  "boundaries": {
+    "read_task_snapshot": false,
+    "read_task_rules": false,
+    "read_outcome_scene_state_changed": false,
+    "read_record_channels": false,
+    "native_task_reopened": false
+  }
+}

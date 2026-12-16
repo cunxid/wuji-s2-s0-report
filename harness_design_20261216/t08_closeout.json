@@ -1,0 +1,113 @@
+{
+  "schema": "daily50_blind_planner_closeout_v1",
+  "task_id": "t08_pry_paint_lid",
+  "attempt_label": "t08_first_development",
+  "status": "unsupported_before_motion",
+  "closeout_reason": "No complete ordinary screwdriver pickup plan accepted after bounded top and side approaches; operator closed the round without further scanning.",
+  "task_started_utc": "2026-12-16T08:08:38.555053Z",
+  "hard_deadline_utc": "2026-12-16T08:38:38.555053Z",
+  "closed_utc": "2026-12-16T08:17:24.510528Z",
+  "wall_elapsed_s": 525.955475,
+  "motion_ticks": 0,
+  "native_task_execution": false,
+  "rehearsal": false,
+  "target_retries": 0,
+  "readonly_previews": {
+    "total": 7,
+    "accepted": 0,
+    "tool": 5,
+    "lid": 2
+  },
+  "first_physical_result": null,
+  "best_physical_result": null,
+  "native_video": null,
+  "native_record_sha256": null,
+  "best_actual_evidence": {
+    "kind": "unchanged_current_initial_observation_and_readonly_planning_refusals",
+    "observation": "s2/outputs/harness_round/geometry_integration_20261216/t08_initial/public_initial.json",
+    "image": "s2/outputs/harness_round/geometry_integration_20261216/t08_initial/images/head_marked.jpg",
+    "physical_task_effect": "unobserved; no motion",
+    "tie": "All previews have the same zero-motion physical evidence; planning depth is not task progress."
+  },
+  "deepest_static_stage": {
+    "candidate": "lid_tab_south_side",
+    "phase": "grasp/lift",
+    "segment_index": 4,
+    "row": 12,
+    "planning_only": true,
+    "ik_residual_mm": 0.5032443444632938,
+    "ik_residual_deg": 0.3062828618817287,
+    "joint_at_limit": 5,
+    "accepted": false,
+    "capture_implied": false
+  },
+  "task_outcomes": {
+    "four_clips_pried": "not_attempted",
+    "blade_changed_in_fingers": "not_attempted",
+    "lid_lifted": "not_attempted"
+  },
+  "success_basis": null,
+  "provisional_pass": false,
+  "owner_review_pending": false,
+  "ordinary_skill_learning": [
+    {
+      "scope": "planning_constraint",
+      "finding": "Top transverse handle cup grasp was refused by flange-to-support clearance during approach (4.9076 mm and 0.7266 mm versus 5 mm required); reverse yaw lacked IK.",
+      "transfer": "Check complete pregrasp/approach paths including flange against support; placement formulas and endpoint geometry alone do not establish a feasible grasp.",
+      "physical_capture_label": null
+    },
+    {
+      "scope": "planning_constraint",
+      "finding": "Side handle approach from left was refused because a ring finger entered support by 36.1235 mm at pregrasp; the opposite side had no accepted IK despite a 0.5803 mm nominal residual.",
+      "transfer": "Side-facing cup posture still requires all-finger support clearance and exact accepted IK; a small residual is not an accepted plan.",
+      "physical_capture_label": null
+    },
+    {
+      "scope": "planning_constraint",
+      "finding": "Top lid-tab approach lacked palm-to-clip clearance (4.8143 mm versus 5 mm); south-side lid plan reached only nominal lift planning before joint 5 limit refusal.",
+      "transfer": "Plan the whole approach, closure and lift corridor around neighbouring clip geometry.",
+      "physical_capture_label": null
+    },
+    {
+      "scope": "public_diagnostics_ambiguity",
+      "finding": "The side lid request has palm_yaw_deg=180 but its returned diagnostics reports null.",
+      "transfer": "Operator may review nonvertical yaw diagnostics in reusable code for future tasks; no source inspected and no causal claim made here."
+    }
+  ],
+  "s0_experience": {
+    "outcome_label": null,
+    "reason": "No acquisition or S0 interval executed. Pinned guidance used only to propose axial blade alignment, acquisition gates and reference context. No exact matching current-screw capability measurement was found in the allowed pack.",
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec"
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "s0": {
+      "value": null,
+      "scope": "s0_interval",
+      "status": "unknown_held_entry_unvalidated",
+      "measured_sample": false
+    }
+  },
+  "selected_s0_references": 0,
+  "reference_generation": "not_performed_without_accepted_nominal_pickup_entry",
+  "program_disposition": "stop_only; do not launch native task",
+  "runtime_pins_sha256": "b6debf2e2502d247787f9b8811e95d00e6fa937f1cc44096b77e65b42c8d3e29",
+  "loader_binding": "s2/outputs/harness_round/geometry_integration_20261216/t08_loader/loader_binding.json",
+  "loader_binding_sha256": "b3e600dd721256f3531938226b5351e078c7bbda6600df99e319d6221e03a17c",
+  "blindness": {
+    "judged_side_read": false,
+    "historical_task_attempts_read": false,
+    "implementation_bodies_read": false,
+    "old_motion_arrays_read": false,
+    "trajectory_replay": false,
+    "perception": "fresh simulator_ground_truth current scene; rendered visibility retained separately"
+  },
+  "limits": [
+    "No physical capture, contact, lid motion or S0 capability was measured.",
+    "The intended four-clip tool-contact sequence remains unvalidated.",
+    "No collision margin, entry tolerance, joint limit or contact permission was relaxed."
+  ]
+}

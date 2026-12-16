@@ -6,37 +6,13 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 26 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。24 项关闭、2 项进行中、24 项排队；已关闭任务中 18 项在动作前停止。 t33 / t48 已在动作前关闭；t10 / t23 的 GT 碰撞场景采集完成，均为 0 ticks。完整任务启动要求 28 GiB 空闲显存；没有新增物理结果或 S0 执行，旧任务未重开。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 27 / 50 个任务；实际动作涉及 7 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。27 项关闭、0 项进行中、23 项排队；已关闭任务中 20 项在动作前停止。 t10 唯一物理修复已观察到 pickup，但冻结入口拒绝；t08 / t23 在动作前关闭。全部首试与原始视频保留，喷雾及 S0 均未执行。当前无活动任务，尚有 23 项排队；关闭不代表目标完成。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
-<p><strong>当前状态：本轮已启动 26 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。24 项关闭、2 项进行中、24 项排队；已关闭任务中 18 项在动作前停止。</strong> 关闭不等于通过。</p>
-<p><strong>预算快照（2026-12-16T08:00:32.964024+00:00）：</strong> 50 项中 24 项已关闭、2 项进行中、24 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
-<table>
-<thead>
-<tr>
-<th>进行中任务</th>
-<th>累计开始（UTC）</th>
-<th>截止（UTC）</th>
-<th>时间依据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>t10_mist_plant</td>
-<td>2026-12-16T08:00:32.964024+00:00</td>
-<td>2026-12-16T08:30:32.964024+00:00</td>
-<td>启动登记</td>
-</tr>
-<tr>
-<td>t23_milk_microwave</td>
-<td>2026-12-16T08:00:32.964024+00:00</td>
-<td>2026-12-16T08:30:32.964024+00:00</td>
-<td>启动登记</td>
-</tr>
-</tbody>
-</table>
+<p><strong>当前状态：本轮已启动 27 / 50 个任务；实际动作涉及 7 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。27 项关闭、0 项进行中、23 项排队；已关闭任务中 20 项在动作前停止。</strong> 关闭不等于通过。</p>
+<p><strong>预算快照（2026-12-16T08:20:01.882317+00:00）：</strong> 50 项中 27 项已关闭、0 项进行中、23 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
 <table>
 <thead>
 <tr>
@@ -47,27 +23,29 @@
 </thead>
 <tbody>
 <tr>
-<td>t10 喷雾浇植物 / t23 牛奶入微波炉</td>
-<td><a href="t10_capture_receipt.json">t10 采集</a> / <a href="t23_capture_receipt.json">t23 采集</a>已完成且来源稳定；<a href="t10_world_integration.json">t10 场景</a> / <a href="t23_world_integration.json">t23 场景</a>均实际选择 GT 碰撞路径，分别 455 / 213 个保守障碍盒。</td>
-<td>两项进行中；采集都是 0 motion ticks，不构成任务动作、捕获或 S0 物理证据。</td>
+<td>t10 喷雾浇植物</td>
+<td><a href="t10.html">原始视频与分阶段结果</a>：唯一物理修复执行 368 ticks / 7.36 秒，已观察到 pickup；851 行参考准备通过，实际入口误差 65.356 mm / 13.982°、host retained=false，S0 执行 0 行。</td>
+<td>已关闭；深度 held=yes 不替代独立入口检查。未瞄准、按压或喷雾，不是近完成。原始 GPU 读回失败与 CPU 回退后的 0-tick IK 拒绝分别保留。<a href="t10_closeout.json">closeout</a>。</td>
 </tr>
 <tr>
-<td>t33 烛台</td>
-<td><a href="t33_closeout.json">closeout</a>：三个只读候选止于腕臂 IK 或预抓取场景净空检查。</td>
-<td>已关闭，0 ticks，无实际视频或物理最佳结果；没有因共享修复重开。</td>
+<td>t23 牛奶入微波炉</td>
+<td><a href="t23_closeout.json">closeout</a>：4 个名义抓取候选中 2 个通过；4 个整链入口 / 出口检查均拒绝，最终净空 18.799 / 17.941 mm，要求 20 mm。</td>
+<td>已关闭，0 ticks；没有实际视频或最佳物理结果。抓取静态可行不代表完整 ordinary → S0 → ordinary 链可执行。</td>
 </tr>
 <tr>
-<td>t48 止轮块</td>
-<td><a href="t48_closeout.json">closeout</a>：三个只读候选拒绝；旧 RGB-D 遮挡占用问题已作为共享问题保留。</td>
-<td>已关闭，0 ticks；抓取、穿过栏杆、转动与放置均未执行，GT 更新不回填旧任务结果。</td>
+<td>t08 撬油漆桶盖</td>
+<td><a href="t08_closeout.json">closeout</a>：5 个工具、2 个桶盖只读检查均拒绝，0 ticks；初始<a href="t08_capture_receipt.json">采集</a>与<a href="t08_world_integration.json">GT 场景</a>来源稳定。</td>
+<td>累计 525.955 秒内关闭，无实际视频或最佳物理结果。完整接近、闭合与抬起路径仍不满足净空或关节限制；撬夹、手内换向及抬盖均未到达。</td>
 </tr>
 <tr>
-<td>保留的物理证据</td>
-<td><a href="t18.html">t18</a>完整 S0 准备后 371 ticks 抓取滑落；<a href="t35.html">t35</a>、<a href="t17.html">t17</a>、<a href="t22.html">t22</a>、<a href="t27.html">t27</a>、<a href="t49.html">t49</a>的首次 / 最佳 / 执行最远与原始视频均保留。</td>
-<td>本轮仍无确认通过、暂计通过或 S0 控制器执行。历史只读关闭记录见完整任务预算。</td>
+<td>保留证据</td>
+<td><a href="t18.html">t18</a>、<a href="t35.html">t35</a>、<a href="t17.html">t17</a>、<a href="t22.html">t22</a>、<a href="t27.html">t27</a>、<a href="t49.html">t49</a>的首次 / 最佳 / 执行最远及原始视频保持原样。</td>
+<td>当前完整计数以预算快照为准；近完成、确认通过与物理训练标签仍分开。</td>
 </tr>
 </tbody>
 </table>
+<p><strong>渲染回退边界：</strong><a href="t10_gpu_segmentation_audit.json">分割审计</a>未确定 GPU 无效像素的根因，也没有修复生产源码。简单合成场景未重现，因此不把抗锯齿等猜测写成修复。<a href="cpu_render_fallback_receipt.json">CPU 回退回执</a>仅更换渲染后端；GPU 策略推理、冻结程序 / 参考、检查点与资源门槛保持原样。后续几何修复单独计为开发，不回填首试。</p>
+<p><strong>几何身份与只读证据：</strong><a href="t10_schema4_loader_binding_receipt.json">t10</a> / <a href="t08_schema4_loader_binding_receipt.json">t08</a> schema 4 绑定分别通过 78 / 102 个身份负对照；<a href="t10_loader_binding.json">t10 绑定</a>明确通用圆柱 loader 不匹配喷壶，使用当前完整形状；<a href="t08_loader_binding.json">t08 绑定</a>保留不同三角划分的披露。它们是离线绑定检查，不授予物理资格。<a href="t10_t23_readonly_planning_receipt.json">t10 / t23 只读规划回执</a>的所有候选均为 0 ticks，名义接受不等于捕获成功。</p>
 <p><strong>最新共享 GT 碰撞场景：</strong><a href="gt_collision_world_repair_receipt.json">修复回执</a>记录 315 项合成夹具测试通过。新 host 必须明确当前几何完整，规划器才采用<strong>每个部件的保守世界轴包围盒与平面半空间</strong>；部件之间的间隙可保留，单个部件内部空腔仍可能被填满，不是精确 mesh 碰撞。t10 / t23 的 0-tick 回执验证了该路径实际接通，未验证物理任务效果。</p>
 <p>不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。<a href="public_execution_mechanics_v4.md">中立机制 v4</a>与<a href="runtime_pins.json">当前源码快照</a>记录范围。</p>
 <p><strong>完整任务 GPU 准入：</strong><a href="full_task_gpu_admission.json">回执</a>规定每次 full-task 启动前至少 <strong>28 GiB 空闲显存</strong>（两个 12 GiB 保守估计 + 4 GiB 余量）；最多两个槽位和 14 GiB 可用 RAM 规则继续生效。这可能让加载策略的任务串行；只读 CPU 采集使用原有单独门槛，双策略峰值仍未验证。</p>
