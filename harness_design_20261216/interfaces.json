@@ -1,0 +1,619 @@
+{
+  "status": "operator_documentation_snapshot_not_a_new_callable_api",
+  "observed_date": "2026-12-16",
+  "current_interfaces": [
+    {
+      "name": "get_observation",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 2742,
+      "signature": "def get_observation(self, camera_names: Sequence[str] | None=None) -> DexObservation"
+    },
+    {
+      "name": "move_to_pose",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 3815,
+      "signature": "def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -> SkillResult"
+    },
+    {
+      "name": "grasp_scripted",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 7468,
+      "signature": "def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M) -> SkillResult"
+    },
+    {
+      "name": "set_down",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 7844,
+      "signature": "def set_down(self, observation: DexObservation, at: ObjectEstimate | Pose, *, arm: str='right', approach_height_m: float=SET_DOWN_APPROACH_M, release: bool=True, onto: ObjectEstimate | Pose | None=None, press_m: float=0.0, guard_threshold: float | None=None, aim: str='object') -> SkillResult"
+    },
+    {
+      "name": "release_in_place",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 8206,
+      "signature": "def release_in_place(self, observation: DexObservation, *, arm: str='right', open_ticks: int=RELEASE_OPEN_TICKS, back_m: float=RELEASE_BACK_M, rise_m: float=RELEASE_RISE_M, look: bool=True) -> SkillResult"
+    },
+    {
+      "name": "guarded_press",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 8465,
+      "signature": "def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult"
+    },
+    {
+      "name": "hold",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 9311,
+      "signature": "def hold(self, observation: DexObservation, *, duration_s: float=4.0, arm: str='right') -> SkillResult"
+    },
+    {
+      "name": "wrist_reorient",
+      "source": "s2/dexharness/cap/api.py",
+      "line": 9456,
+      "signature": "def wrist_reorient(self, observation: DexObservation, *, axis: Sequence[float], angle_deg: float, arm: str='right') -> SkillResult"
+    },
+    {
+      "name": "open",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 3460,
+      "signature": "def open(look_dir, *, model=None, device=None, base=None, seed=None)"
+    },
+    {
+      "name": "experience",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 781,
+      "signature": "def experience(self, thing, effect, grasp=None)"
+    },
+    {
+      "name": "apply_experience",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 856,
+      "signature": "def apply_experience(self, plan, result, recipe_id)"
+    },
+    {
+      "name": "score_many",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 2771,
+      "signature": "def score_many(self, candidates, workers=2, timeout_s=120.0)"
+    },
+    {
+      "name": "write_chosen",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "line": 2991,
+      "signature": "def write_chosen(self, best, out_dir, name='chosen.json', extra=None)"
+    },
+    {
+      "name": "acquisition_window",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py",
+      "line": 55,
+      "signature": "def acquisition_window(object_pose, palm_pose, contact_found, vertices, *, support_normal, support_offset_m, rows=25, limits=None, reference_object=None, reference_palm=None)"
+    },
+    {
+      "name": "axial_precision",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py",
+      "line": 127,
+      "signature": "def axial_precision(object_pose, *, axis_own, point_own_m, working_face_own, target_face_world, tail_rows=25, maximum_axis_deviation_deg=10.0, maximum_face_error_deg=10.0)"
+    },
+    {
+      "name": "build_finger",
+      "source": "s2/outputs/harness_round/s0skill/tracknet/motion/motion_gen.py",
+      "line": 195,
+      "signature": "def build_finger(base, kind, amplitude, finger, seconds=None, one_sided=None)"
+    }
+  ],
+  "skill_library": {
+    "schema": "s2_reusable_skills_v1",
+    "updated": "2026-12-16",
+    "procedure": "s2/PROCEDURE.md",
+    "scope": "Ordinary manipulation uses ordinary skills. S0 is reserved for maintained-grasp object rotation relative to the palm.",
+    "status": "ordinary_dispatch_implemented_s0_handoff_pending",
+    "experience": {
+      "representation": "parameterized_skill_logic_and_conditional_evidence",
+      "grounding": "Use current observed geometry; do not replay a recorded pickup or fixed task coordinates.",
+      "admission": "Software availability is separate from measured physical applicability. Unknown observations and untested object/physics combinations remain unknown.",
+      "learning": "Improve the shared skill after a development result; freeze its version and evidence before a new first attempt."
+    },
+    "execution": {
+      "precondition": "Use a fresh session observation and verified entry conditions.",
+      "completion": "Read SkillResult.verification and the physical outcome. ok alone does not prove the requested effect.",
+      "unknown": "Stop the dependent sequence when entry or completion evidence is missing; record the uncertainty.",
+      "rehearsal": false,
+      "retry": "No unplanned target-task retry, alternative candidate, or reset. Development attempts have separate labels.",
+      "first_attempt_ledger": "The ordinary cap.run CLI is a development entry point; unified first-attempt reservation is pending."
+    },
+    "observation_tools": [
+      "get_observation",
+      "get_robot_state",
+      "get_task_context",
+      "locate_objects",
+      "localize_object",
+      "point_at",
+      "estimate_in_hand",
+      "solve_ik"
+    ],
+    "skills": {
+      "grasp_scripted": {
+        "api": "grasp_scripted",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Target and grasp region observed; approach and finger clearance checked.",
+        "contact": "Choose an opposing grasp from present geometry; close and retain finger load.",
+        "post": "Measured capture; when lifted, verify support separation and retained grip."
+      },
+      "move_to_pose": {
+        "api": "move_to_pose",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Current wrist pose and collision world; held-object estimate when loaded.",
+        "contact": "Preserve an existing grasp while the arm follows an IK/collision-checked path.",
+        "post": "Measured wrist arrival; retained object when loaded."
+      },
+      "lift": {
+        "api": "lift",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Observed grasp when lifting an object.",
+        "contact": "Retain grasp while raising the wrist.",
+        "post": "Observed support separation and retained grasp."
+      },
+      "hold": {
+        "api": "hold",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Current grasp and joint state.",
+        "contact": "Maintain grasp without resetting finger targets to an unrelated posture.",
+        "post": "Retained object and load; visibility uncertainty remains unknown."
+      },
+      "wrist_reorient": {
+        "api": "wrist_reorient",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Grasp retained; requested wrist attitude within measured grasp and arm limits.",
+        "contact": "Object and palm rotate together; no deliberate object/palm slip.",
+        "post": "Wrist attitude reached and grasp retained; this is not in-hand rotation."
+      },
+      "guarded_press": {
+        "api": "guarded_press",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Empty hand; current target surface and direction observed.",
+        "contact": "Pointing finger approaches along the chosen direction with a bounded contact guard.",
+        "post": "Guard/contact evidence and observed target effect; arrival alone is insufficient."
+      },
+      "push": {
+        "api": "push",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Empty hand; current target and clear stroke path.",
+        "contact": "Push from the selected face along a bounded stroke.",
+        "post": "Observed object displacement relative to the requested goal."
+      },
+      "slide": {
+        "api": "slide",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Current contact surface and allowed travel; empty hand where required.",
+        "contact": "Move through the selected surface-contact direction.",
+        "post": "Observed target state change; record unseen effects as unknown."
+      },
+      "stroke": {
+        "api": "stroke",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Observed work surface and path; empty fingertip or retained tool as selected.",
+        "contact": "Approach the surface, perform the bounded stroke, and withdraw.",
+        "post": "Observed work effect and retained tool where applicable."
+      },
+      "strike": {
+        "api": "strike",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Retained tool, working face and target aligned; collision-checked strike corridor.",
+        "contact": "Deliver a bounded tool-face strike and return.",
+        "post": "Observed target effect, tool retention and clear withdrawal; tracking alone is insufficient."
+      },
+      "orbit": {
+        "api": "orbit",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Observed mechanism axis and a retained handle grasp.",
+        "contact": "Wrist and grasp follow the mechanism's axis together.",
+        "post": "Observed mechanism movement with retained contact."
+      },
+      "pour": {
+        "api": "pour",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Retained container, current receiving opening and tilt clearance.",
+        "contact": "Tilt the wrist while retaining the container.",
+        "post": "Observed transfer and stable return; tilt alone does not establish transfer."
+      },
+      "set_down": {
+        "api": "set_down",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Retained object and current support geometry.",
+        "contact": "Lower onto support before releasing; select release=False for a separate observed release.",
+        "post": "Observed support and placement; retained grip if release=False."
+      },
+      "release_in_place": {
+        "api": "release_in_place",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Object supported at the intended place.",
+        "contact": "Open without dragging the object; bounded withdrawal.",
+        "post": "Hand empty and object observed at the place; an empty hand alone is insufficient."
+      },
+      "retreat": {
+        "api": "retreat",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Current pose, grasp state and clear withdrawal corridor.",
+        "contact": "Withdraw while preserving the selected grasp/release state.",
+        "post": "Measured clearance and retained object if loaded."
+      },
+      "clear_view": {
+        "api": "clear_view",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "A needed relation is occluded and a clear arm path exists.",
+        "contact": "Move the arm while retaining any held object.",
+        "post": "Fresh observation exposes the needed relation or reports it unknown."
+      },
+      "go_home": {
+        "api": "go_home",
+        "controller": "ordinary",
+        "availability": "implemented",
+        "F_scope": null,
+        "pre": "Use only when required by the goal; verify load and clear path.",
+        "contact": "Checked arm motion with the current grasp state.",
+        "post": "Measured home pose; verify any held object separately."
+      },
+      "inhand_reorient": {
+        "api": null,
+        "controller": "s0",
+        "availability": "blocked_handoff",
+        "F_scope": "s0_interval",
+        "pre": "Measured stable grasp, wrist/object poses and velocities, hand joints/contact evidence, compatible S0 runtime and history.",
+        "contact": "Maintain grasp while the object turns relative to the palm; paired wrist/object reference includes settling, turn and stable exit.",
+        "post": "Measured signed palm-relative turn, retained grasp and compatible ordinary-controller exit.",
+        "blocker": "Ordinary-to-S0-to-ordinary handoff is not implemented or physically validated. Legacy spin_in_hand requires policy acquisition and verifies no turn; it is not this skill.",
+        "predictor": "F remains null until held-entry interval inference is validated. Do not crop and relabel the installed whole-reference predictor as a turn probability."
+      }
+    },
+    "handoff": {
+      "state": [
+        "observed wrist/object pose and velocity",
+        "observed hand joints and velocities",
+        "grasp/contact evidence",
+        "current actuator targets",
+        "S0 controller/history initialization",
+        "complete future-reference context"
+      ],
+      "continuity": "Same scene and physical object. No reset, teleport, weld or ideal-grasp initialization.",
+      "entry": "Validate ordinary grasp compatibility before S0 control.",
+      "exit": "Validate the ordinary hold controller against S0's measured terminal grasp before returning control.",
+      "status": "pending_implementation_and_physical_validation"
+    }
+  },
+  "experience_snapshot": {
+    "manifest_path": "s2/outputs/harness_round/s0skill/tracknet/atlas/experience/93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec/manifest.json",
+    "digest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "use": "capability_guidance",
+    "representation": "grasp_speed_heuristics_v1",
+    "configuration_count": 109,
+    "fact_example": {
+      "asset": "hammerS_local_mocap",
+      "capability_id": "exp_836fefdae5dfa9f6",
+      "conditions": {
+        "command_mode": "object",
+        "initialization": "reference_reset_ground",
+        "load": "unloaded",
+        "scene_identity_status": null,
+        "support": "horizontal_table"
+      },
+      "configurations": 1,
+      "copies": 3,
+      "effect": {
+        "axis_convention": "physical_handle_centerline",
+        "axis_own": [
+          0,
+          0,
+          1
+        ],
+        "degrees": 90,
+        "effect": "face_direction",
+        "parts": [
+          "shaft",
+          "working_face"
+        ],
+        "point_own_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "heuristics": {
+        "grasp": {
+          "frame": "S0 wrist; object mesh origin",
+          "object_axis_in_wrist": [
+            0.46,
+            0.89,
+            -0.0
+          ],
+          "object_offset_mm": [
+            60.0,
+            -5.0,
+            135.0
+          ],
+          "wrist_distance_mm": 150
+        },
+        "limits": "Observed configuration, not a validated tolerance or safe-speed range. Check outcomes before treating it as positive evidence. No recording choice, pose sequence or pickup is supplied.",
+        "use": "Use the approximate wrist distance, approach direction and object-axis alignment to choose a new grasp from current geometry; use the observed turn speed as a starting value."
+      },
+      "limits": "Conditional measured example. Copies share one source configuration. Unknown phases are not successes; command speed is not measured object speed. Different grasp, scene acquisition or loaded use remains unvalidated.",
+      "mesh_sha256": "dca3dd85ee1cf8440e65b244319bc0be00d46d080023c2061464590ed666df8f",
+      "motion": {
+        "active_duration_s": 6.0,
+        "cycles": 3,
+        "mean_command_deg_s": 15.0,
+        "peak_relative_command_deg_s": 67.2974,
+        "profile": "strokes",
+        "seconds_per_cycle": 2.0,
+        "wrist": "still"
+      },
+      "observed": {
+        "acquisition": {
+          "failure": 0,
+          "success": 3,
+          "unknown": 0
+        },
+        "complete_sequence": {
+          "failure": 0,
+          "success": 3,
+          "unknown": 0
+        },
+        "exit_error_deg_each": [
+          15.6,
+          13.8,
+          14.7
+        ],
+        "held_at_turn_end": {
+          "failure": 0,
+          "success": 3,
+          "unknown": 0
+        },
+        "label_source": "public_measurement_review",
+        "relative_turn": {
+          "failure": 0,
+          "success": 3,
+          "unknown": 0
+        },
+        "relative_turn_deg_each": [
+          82.8,
+          86.8,
+          82.1
+        ],
+        "retention_through_reviewed_piece": {
+          "failure": 0,
+          "success": 0,
+          "unknown": null
+        },
+        "sampled_contact_through_turn": {
+          "failure": 0,
+          "success": 3,
+          "unknown": 0
+        }
+      },
+      "source_family": "ground_pickup_reference_252c10236e7109e5"
+    }
+  },
+  "current_reference_arrays": {
+    "thing": "N x 7: xyz metres + normalized quaternion wxyz",
+    "wrist": "N x 7: calibrated wrist xyz metres + normalized quaternion wxyz",
+    "fingers": "N x 20: finger joint radians in runtime joint order",
+    "has_interaction": "N: reference annotation, not measured contact",
+    "sample_interval_s": 0.02
+  },
+  "proposed_interval_request": {
+    "schema": "s2_s0_interval_proposal_v1",
+    "implementation_status": "not_implemented",
+    "skill": "inhand_reorient",
+    "command_mode": "object",
+    "scene_session_id": "<same live session>",
+    "object_id": "<observed body identity>",
+    "runtime_identity": "<checkpoint, profile, geometry and physics hashes>",
+    "entry_observation": {
+      "timestamp_s": "<measured>",
+      "wrist_pose": "xyz+wxyz in named world frame",
+      "object_pose": "mesh-origin xyz+wxyz in same frame",
+      "palm_from_wrist": "calibrated fixed transform",
+      "wrist_velocity": "6D measured",
+      "object_velocity": "6D measured",
+      "hand_q": "20 measured joint angles",
+      "hand_qd": "20 measured joint velocities",
+      "contacts": "per-finger measured contact + provenance",
+      "actuator_targets": "current commands",
+      "history": "compatible S0 observation/action history, not an ideal reset"
+    },
+    "reference": {
+      "artifact": "<paired dense arrays>",
+      "sha256": "<hash>",
+      "dt_s": 0.02,
+      "frame_transforms": "<world/palm/wrist/mesh transforms>",
+      "entry_and_exit_context": "<included>",
+      "lookahead_rows": 40
+    },
+    "effect": {
+      "kind": "relative_turn",
+      "axis_frame": "object_mesh",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "signed_degrees": 90,
+      "pivot": "<geometry-grounded point and frame>",
+      "translation_world_m": [
+        0.2,
+        0,
+        0
+      ],
+      "active_duration_s": 6,
+      "axis_line_mode": "carried_with_translation"
+    },
+    "preconditions": "<measurable readiness predicates + frozen tolerances>",
+    "postconditions": "<retention, requested turn and stable exit predicates>",
+    "F": {
+      "value": null,
+      "scope": "s0_interval",
+      "status": "unvalidated_held_entry"
+    },
+    "evidence_ids": [
+      "<retrieved before generation>"
+    ]
+  },
+  "source_files": [
+    {
+      "path": "s2/dexharness/cap/skills/library.json",
+      "sha256": "2d7022319292ba452c563555df28f394984044f6ba60fd2059312eb3240bceed"
+    },
+    {
+      "path": "s2/dexharness/cap/controller_policy.py",
+      "sha256": "99f7ea42c15cbf141a70e214eff1b265284423a1c7ca67b6c483ec2cae3df677"
+    },
+    {
+      "path": "s2/dexharness/cap/api.py",
+      "sha256": "e49b7ec98b5cb8cd27e0721a628beef0760097f12f2088fab7bbec8348b16a8a"
+    },
+    {
+      "path": "s2/dexharness/cap/contracts.py",
+      "sha256": "7b4c8066beb1cd2adac4e3d601dced5b35ae18d990cdfc3220dc3215eff3d686"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/search/tn.py",
+      "sha256": "8243a6d5e758005518400bbd5d761ae0403415cc2d608d33eddc073004491ee1"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/search/experience.py",
+      "sha256": "525c481bdebaa64b45412c5a1787898c63fc98e7c154c673a3c8d6fc528e289b"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py",
+      "sha256": "745feefa0b72abcb3b271b23e6ea7f04bff0167d891fd886308030a5e5eb26ee"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md",
+      "sha256": "7540f3d69ef4baaea12abf28cf6441bae0f71b4fbd6d4fc2caac8952be971665"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/tn_envelope_data.py",
+      "sha256": "16c77c909fa9a0996d80e5a5b65ea79b2239afb70cb6df511ef5b77ba1468df7"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/model/tn_v25_data.py",
+      "sha256": "c06d0c9c50320e435985de676a7f9dfa94ae5f1b515e965ca9b0c84db8c75cd2"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py",
+      "sha256": "7a3f68ed0d66c8e8f50fecf7312884ef004215dea56e7537ed89f7782dd0960c"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/motion/motion_gen.py",
+      "sha256": "58b81df335b69a6ac180fefaafbc657fd6617096b38f3bb8ba083d5597908dfa"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md",
+      "sha256": "a032f1aa6757fd372cbe6a05ec8dc8a7514284695db97467ff70a08e56f57954"
+    },
+    {
+      "path": "s0/README.md",
+      "sha256": "24dee4b2baf16563d079936ec8a6b5445c1221d2e7d5e6e68f6b9ed738336503"
+    },
+    {
+      "path": "s0/v25/source/src/wuji_mjlab/tasks/single_hand_tracking/mdp/s0_mixed.py",
+      "sha256": "00c151ca3465eb6180b0322439c9a560a81f8d0b988bf3debbe0e989aec9b1fa"
+    }
+  ],
+  "proposed_finger_request": {
+    "schema": "s2_s0_interval_proposal_v1",
+    "implementation_status": "not_implemented",
+    "skill": "press_in_hand",
+    "command_mode": "full",
+    "entry_and_reference": "same measured-state/context contract as inhand_reorient; include fingers[N,20]",
+    "finger_intent": {
+      "finger": "index",
+      "target_body": "<observed target identity>",
+      "target_feature": "<publicly observed button/trigger>",
+      "target_point": "<xyz, metres, named target frame>",
+      "press_direction": "<unit vector in named target frame>",
+      "travel_m": "<mechanism-derived, frozen before execution>",
+      "profile": "smooth_press_hold_release",
+      "duration_s": "<declared>",
+      "supporting_fingers": "retain measured entry reference posture"
+    },
+    "construction": "geometry/kinematics -> joint profile and consistent runtime hand-link references",
+    "success_effect": {
+      "signal": "<observed target travel or activation>",
+      "threshold": "<declared from target mechanism before execution>",
+      "retained_object": true,
+      "stable_exit": true
+    },
+    "F": {
+      "value": null,
+      "scope": "s0_interval",
+      "status": "unvalidated_full_mode_finger_effect"
+    }
+  },
+  "whole_task_planning_contract": {
+    "stage": 4,
+    "status": "agreed_design_not_a_new_api",
+    "output": "complete ordered task program",
+    "per_stage": [
+      "skill",
+      "controller",
+      "object/target",
+      "parameters",
+      "expected effect",
+      "entry/exit conditions",
+      "time budget"
+    ],
+    "ordinary_only": "If ordinary skills suffice and no S0 in-hand skill is required, every stage is ordinary; skip S0 experience, references/loading/F/handoff.",
+    "mixed": "Select the complete program, with ordinary stages and specific S0 in-hand skills; retrieve S0 experience only for those skill intervals.",
+    "finger_steering": "Another requested S0 in-hand skill, distinct from reorientation; ordinary empty-hand press stays ordinary."
+  },
+  "proposed_s0_experience_query": {
+    "status": "proposed_not_a_current_callable",
+    "skill_id": "inhand_reorient | press_in_hand | another admitted S0 skill",
+    "conditions": [
+      "object mesh identity",
+      "observed entry or explicitly hypothetical entry",
+      "goal",
+      "S0 runtime identity",
+      "command mode",
+      "support/load"
+    ],
+    "returns": [
+      "construction guidance",
+      "applicability",
+      "known failures",
+      "evidence IDs",
+      "unknown/unsupported reasons"
+    ],
+    "consumer": "the selected S0 skill reference constructor; ordinary skills skip this query"
+  }
+}

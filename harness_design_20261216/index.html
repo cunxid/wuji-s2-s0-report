@@ -1,0 +1,702 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harness design · interfaces, development loop and metrics</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;color:#21354a;background:#f3f6fa}header{background:#142c43;color:#fff;padding:25px max(22px,calc((100vw - 1220px)/2));}header a{color:#bce0ff}header p{margin:4px 0}nav{position:sticky;top:0;z-index:3;display:flex;gap:16px;overflow-x:auto;padding:12px max(22px,calc((100vw - 1220px)/2));background:#fff;border-bottom:1px solid #ccd8e5;white-space:nowrap;font-size:14px}main{max-width:1220px;margin:22px auto;padding:28px 32px;background:white;border:1px solid #d8e0e9;border-radius:12px}h1{font-size:2rem;line-height:1.25}h2{margin:2.4em 0 .6em;padding-top:15px;border-top:2px solid #e3eaf2;font-size:1.48rem}h3{font-size:1.12rem;margin-top:1.7em}a{color:#205d99}a:focus-visible,summary:focus-visible{outline:3px solid #d68d12;outline-offset:4px}table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}td,th{vertical-align:top;text-align:left;padding:12px;border:1px solid #d9e2eb;min-width:150px}th{background:#edf3fa}tr:nth-child(even){background:#fafcfe}pre{background:#142c43;color:#e9f2fa;padding:18px;overflow:auto;border-radius:8px;line-height:1.5;font-size:13px}code{font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}details{margin:16px 0;padding:14px 18px;border:1px solid #c7d6e5;border-radius:9px;background:#f7faff}summary{cursor:pointer;font-weight:650}.graph{overflow:auto;border:1px solid #d9e2eb;border-radius:12px;margin:18px 0}.graph svg{display:block;min-width:880px;width:100%;height:auto}.notice{background:#fff4db;color:#705019;border-left:4px solid #c99021;padding:14px 20px;border-radius:4px}li{margin:.45em 0}footer{max-width:1220px;margin:18px auto 40px;padding:0 28px;color:#546a7c;font-size:14px}@media(max-width:700px){main{margin:12px 8px;padding:18px 14px}h1{font-size:1.5rem}nav{padding:12px 16px;gap:13px}td,th{padding:9px}header{padding:18px}.graph svg{min-width:900px}}@media print{nav{position:static;white-space:normal;flex-wrap:wrap}main{max-width:none;border:0}.graph svg{min-width:0}details{break-inside:avoid}pre{white-space:pre-wrap}body{background:white}}</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#scope">Scope</a><a href="#execution">Execution graph</a><a href="#development">Development loop</a><a href="#formats">Skills & experience</a><a href="#interfaces">Interfaces</a><a href="#paired">Move + rotate</a><a href="#finger">Finger steering</a><a href="#metrics">Metrics</a><a href="#next">Next work</a><a href="#sources">Sources</a></nav><main><p class="notice"><strong>No task rehearsal.</strong> The development loop improves the next frozen version. Amber graph nodes are unfinished interfaces. This report launches no robot execution.</p><h1>Harness design: interfaces, learning loop and evaluation</h1>
+<p><strong>Current implementation + proposed next changes · 16 December 2026.</strong> This is an operator design document, not an execution receipt. The owner confirmed: <strong>a separate development loop; no rehearsal on the task being evaluated.</strong> No new simulation, collection or training is started by this page. The updated choice is whole-task skill composition, with S0-specific experience only for selected in-hand skills.</p>
+<h2 id="scope">1. Responsibilities and readiness</h2>
+<p>S2 plans the complete task and chooses an ordinary skill or an S0 in-hand skill for every stage. <strong>S0 is the controller; in-hand reorientation is one skill that steers it.</strong> Single-finger pressing while retaining an object is another requested S0 skill. These skills use the same frozen policy with different reference construction and command modes. <strong>Experience is S0-control-skill-specific</strong>, not a general memory for ordinary skills. If no S0 in-hand skill is needed, the entire task uses ordinary skills without S0, its experience, or F.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+<th>Status today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2 + skill library</td>
+<td>Compose the whole task: select each stage's skill/controller, geometry-dependent parameters, expected effect and entry/exit conditions.</td>
+<td>17 ordinary contracts and dispatch exist. Physical reliability remains skill/setup dependent.</td>
+</tr>
+<tr>
+<td>Ordinary controller</td>
+<td>Reach, grasp, carry, rigid-grasp wrist rotation, contact work, release.</td>
+<td>Existing implementations; does not require S0 or F.</td>
+</tr>
+<tr>
+<td>Paired reference generator</td>
+<td>Generate wrist, object and, when needed, finger references on one clock.</td>
+<td>Existing dense representation; legacy public turn generation still forces a stop. Arbitrary overlapping keypoint motion needs interface work.</td>
+</tr>
+<tr>
+<td>S0 + wrist execution adapter</td>
+<td>S0 controls fingers; wrist/arm tracking follows the same paired reference through the execution adapter.</td>
+<td>Current checkpoint has object and full modes. Continuous ordinary → S0 → ordinary handoff is unfinished.</td>
+</tr>
+<tr>
+<td>S0 skill experience</td>
+<td>Given the selected S0 skill and its conditions, guide reference construction, command mode, grasp, timing and known failure avoidance.</td>
+<td>Compact S0 evidence retrieval exists; a skill-keyed hybrid interface, including finger pressing, is not wired end to end. Ordinary skills do not consume it.</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Feasibility of the <strong>S0 interval only</strong>, conditioned on actual entry.</td>
+<td>Held-entry F is unknown. Existing whole-reference F remains a legacy experimental predictor.</td>
+</tr>
+<tr>
+<td>Verification/ledger</td>
+<td>Measure the effect, preserve the first result and record versions.</td>
+<td>Existing records and skill checks; unified hybrid first-attempt accounting remains unfinished.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the frozen checkpoint, matched hand/runtime, motion planning, IK, dense geometry checks, ordinary skill code, existing data and evidence. Keep <code>actions[].kind = strike | press | shake | turn | lever</code> as generation vocabulary. Those words do not select a controller: existing <code>turn</code> means rigid wrist/object rotation; existing <code>actions.press</code> means a held-tool stroke.</p>
+<h2 id="execution">2. Execution graph: one task, one first execution</h2>
+<h3>Step 4 chooses the complete program</h3>
+<p>S2 outputs an ordered task program covering acquisition, all requested work, placement/release and final verification. Every stage names its skill, controller, object/target, parameters, expected effect, entry/exit conditions and time budget. It is not just a pickup plan followed by a later decision about what to do next.</p>
+<table>
+<thead>
+<tr>
+<th>Whole-task decision at step 4</th>
+<th>Selected program</th>
+<th>What is skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary skills suffice; no S0 in-hand skill required</td>
+<td>Ordinary skills for <strong>every</strong> stage, including wrist translation/rotation, contact work and release.</td>
+<td>S0 experience retrieval, reference generation, loading, F inference and handoff checks.</td>
+</tr>
+<tr>
+<td>An S0 in-hand skill is required</td>
+<td>A complete mixed program: ordinary stages plus selected S0 skill interval(s), each with its skill-specific experience and references. Ordinary continuation is already planned.</td>
+<td>S0 and its experience are not applied to unrelated stages.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, a simple transfer can be <code>grasp → lift → move → set down → release</code>, entirely ordinary. A two-face hammer task can be <code>grasp → lift → first strike → withdraw → S0 move-and-roll → second strike → set down → release</code>, with ordinary control everywhere except the declared move-and-roll. These are planning examples, not claims of executed task success.</p>
+<p>Later measurements only check prerequisites and bind the frozen program's permitted parameters. They do not decide the rest of the chore or introduce an unplanned S0 stage. <strong>The missing S0 handoff does not block an ordinary-only task.</strong> Reorientation is not the only possible in-hand skill: pressing while holding may require its own S0 skill. That extension is currently unavailable; ordinary empty-hand pressing remains ordinary. Skill choice is based on the required behavior, not merely whether something rotates in world coordinates.</p>
+<div class="graph" aria-label="Execution graph; nodes link to details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1560" role="img" aria-labelledby="execution-title execution-desc"><title id="execution-title">Whole-task choice at step 4: ordinary-only or a planned mixed program</title><desc id="execution-desc">Solid branches follow the frozen program. S0 entry/exit checks exist only on the selected mixed route.</desc><defs><marker id="execution-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#62778d"/></marker></defs><rect width="1120" height="1560" rx="18" fill="#f3f6fb"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#18354a">Whole-task choice at step 4: ordinary-only or a planned mixed program</text><text x="24" y="59" font-family="system-ui,sans-serif" font-size="14" fill="#4a6175">Solid branches follow the frozen program. S0 entry/exit checks exist only on the selected mixed route.</text><path d="M182 186 V211 H547 V230" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M547 186 V230" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M912 186 V211 H547" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M547 346 V390" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="397" y="375" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">ordinary stages</text><path d="M705 288 H755" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="708" y="274" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">S0 only</text><path d="M912 346 V365 H735 V448 H705" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M705 448 H755" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="707" y="435" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">refused</text><path d="M547 506 V550" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M390 598 H182 V710" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="27" y="675" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">no S0 in-hand skill needed</text><path d="M547 646 V710" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="557" y="681" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">S0 interval selected</text><path d="M547 806 V850" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M705 898 H755" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M547 946 V990" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="557" y="972" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">entry verified</text><path d="M547 1106 V1150" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M547 1246 V1290" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="557" y="1275" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">exit verified</text><path d="M547 1386 V1430" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><path d="M182 826 V1430" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)"/><text x="28" y="1125" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">ordinary-only: complete without S0</text><path d="M912 496 H1090 V1478 H1070" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)" stroke-dasharray="7 5"/><text x="902" y="1410" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">refusal is recorded</text><path d="M912 946 V1478" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#execution-arrow)" stroke-dasharray="7 5"/><a href="#interfaces"><rect x="25" y="90" width="315" height="96" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="39" y="115" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">1  Observe current scene</text><text x="39" y="139" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Public geometry + measured state</text><text x="39" y="159" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">All requested effects and final state</text></a><a href="#formats"><rect x="390" y="90" width="315" height="96" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="404" y="115" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">2  Ordinary skill contracts</text><text x="404" y="139" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Reusable code / targets / effects</text><text x="404" y="159" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No S0 experience is needed</text></a><a href="#formats"><rect x="755" y="90" width="315" height="96" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="769" y="115" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">3  S0 in-hand skill contracts</text><text x="769" y="139" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Reorientation is one S0 skill</text><text x="769" y="159" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Finger pressing: requested extension</text></a><a href="#execution"><rect x="390" y="230" width="315" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="404" y="255" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">4  S2 plans the WHOLE task</text><text x="404" y="279" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Every stage: skill, controller, target</text><text x="404" y="299" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">All ordinary if no S0 skill needed</text><text x="404" y="319" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Select S0 in-hand skills where required</text></a><a href="#formats"><rect x="755" y="230" width="315" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="769" y="255" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">4b  S0 skill experience</text><text x="769" y="279" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Only for the selected S0 skill</text><text x="769" y="299" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Mode, grasp, reference shape, timing</text><text x="769" y="319" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Scoped failures + evidence IDs</text></a><a href="#metrics"><rect x="390" y="390" width="315" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="404" y="415" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">5  Build/check selected motions</text><text x="404" y="439" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Ordinary: normal planning + C / IK</text><text x="404" y="459" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">S0 only: paired refs + applicable F</text><text x="404" y="479" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Unsupported mixed plans stop here</text></a><a href="#metrics"><rect x="755" y="400" width="315" height="96" rx="10" fill="#f4eaf8" stroke="#9263a4" stroke-width="1.5"/><text x="769" y="425" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">Refuse / record unknown</text><text x="769" y="449" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Unsupported skill or unsafe reference</text><text x="769" y="469" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No native candidate selection</text></a><a href="#execution"><rect x="390" y="550" width="315" height="96" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="404" y="575" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">6  Freeze complete program</text><text x="404" y="599" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">All stages, versions, evidence, metrics</text><text x="404" y="619" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No task rehearsal or hidden retry</text></a><a href="#interfaces"><rect x="25" y="710" width="315" height="116" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="39" y="735" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">7A  Entire ordinary program</text><text x="39" y="759" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Grasp → carry / work → place / release</text><text x="39" y="779" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Includes fixed-grasp wrist rotation</text><text x="39" y="799" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No S0 experience, loading, F or handoff</text></a><a href="#interfaces"><rect x="390" y="710" width="315" height="96" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="404" y="735" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">7B  Planned ordinary prefix</text><text x="404" y="759" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Only for a selected mixed program</text><text x="404" y="779" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">The remaining stages are already chosen</text></a><a href="#interfaces"><rect x="390" y="850" width="315" height="96" rx="10" fill="#fff2d9" stroke="#ad781d" stroke-width="1.5"/><text x="404" y="875" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">8  Verify selected S0 entry</text><text x="404" y="899" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Measured grip, poses, joints, context</text><text x="404" y="919" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Bind the frozen stage parameters</text></a><a href="#metrics"><rect x="755" y="850" width="315" height="96" rx="10" fill="#f4eaf8" stroke="#9263a4" stroke-width="1.5"/><text x="769" y="875" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">Entry false / unknown</text><text x="769" y="899" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Stop and preserve the first result</text><text x="769" y="919" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Never reset into an ideal hold</text></a><a href="#paired"><rect x="390" y="990" width="315" height="116" rx="10" fill="#fff2d9" stroke="#ad781d" stroke-width="1.5"/><text x="404" y="1015" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">9  Execute selected S0 interval</text><text x="404" y="1039" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Selected in-hand skill + wrist motion</text><text x="404" y="1059" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">One paired reference owns this interval</text><text x="404" y="1079" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No competing ordinary wrist command</text></a><a href="#interfaces"><rect x="390" y="1150" width="315" height="96" rx="10" fill="#fff2d9" stroke="#ad781d" stroke-width="1.5"/><text x="404" y="1175" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">10  Verify exit / return control</text><text x="404" y="1199" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Retained grasp + requested effect</text><text x="404" y="1219" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Compatible ordinary hold commands</text></a><a href="#scope"><rect x="390" y="1290" width="315" height="96" rx="10" fill="#e8f5ef" stroke="#3a8167" stroke-width="1.5"/><text x="404" y="1315" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">11  Planned ordinary continuation</text><text x="404" y="1339" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Finish all remaining requested effects</text><text x="404" y="1359" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Further S0 intervals only if preselected</text></a><a href="#development"><rect x="25" y="1430" width="1045" height="96" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="39" y="1455" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">12  Verify whole-task effects and preserve the first result</text><text x="39" y="1479" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Actual states + video + failure phase + timing + versions; task success is separate from tracking</text><text x="39" y="1499" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Same accounting for ordinary-only and mixed programs → next development version</text></a></svg></div>
+
+<p><strong>Before motion:</strong> compose the complete task program; retrieve S0-specific experience only for selected S0 skills; generate/check each selected skill's motion; freeze code, applicable experience/model identity and the first-choice program. Ordinary stages use their own contracts and motion planning. Build paired S0 references only for selected S0 intervals. In the proposed hybrid design, that frozen program may contain deterministic parameter binding to a later measured entry. Freeze the resulting S0 reference before that interval starts; this is not candidate rollout selection. The current full-reference route freezes its entire reference before execution.</p>
+<p><strong>At a boundary:</strong> measure the condition, then proceed or stop. No reset, ideal-grasp initialization, copied acquisition or hidden trial. Missing evidence produces <code>unknown</code>; unsupported controller composition is refused before dependent motion. Predeclared bounded feedback inside a skill is permitted. It cannot silently replace a failed first attempt.</p>
+<h2 id="development">3. Development loop: what learns from an attempt</h2>
+<div class="graph" aria-label="Development loop; nodes link to details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 665" role="img" aria-labelledby="development-title development-desc"><title id="development-title">Development loop: learn across versions, never erase the first attempt</title><desc id="development-desc">A new native experiment is a labelled development run, not an evaluation rehearsal.</desc><defs><marker id="development-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#62778d"/></marker></defs><rect width="1120" height="665" rx="18" fill="#f3f6fb"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#18354a">Development loop: learn across versions, never erase the first attempt</text><text x="24" y="59" font-family="system-ui,sans-serif" font-size="14" fill="#4a6175">A new native experiment is a labelled development run, not an evaluation rehearsal.</text><path d="M345 153 H395" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><path d="M715 153 H765" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><path d="M925 211 V270" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><path d="M765 328 H715" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><text x="716" y="311" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">reviewed</text><path d="M395 328 H345" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><path d="M185 386 V455" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><path d="M25 513 H12 V70 H185 V95" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)"/><text x="25" y="67" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">next version</text><path d="M555 211 V455" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)" stroke-dasharray="7 5"/><text x="565" y="435" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">if evidence is missing</text><path d="M925 571 V610 H555 V211" fill="none" stroke="#62778d" stroke-width="2" marker-end="url(#development-arrow)" stroke-dasharray="7 5"/><text x="337" y="631" fill="#40586c" font-family="system-ui,sans-serif" font-size="13">labelled development evidence → diagnosis</text><a href="#metrics"><rect x="25" y="95" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="39" y="120" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">A  Existing evidence</text><text x="39" y="144" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">First results + recorded probes</text><text x="39" y="164" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Public measurements; runtime identity</text><text x="39" y="184" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No new collection launched</text></a><a href="#metrics"><rect x="395" y="95" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="409" y="120" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">B  Diagnose a specific failure</text><text x="409" y="144" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Entry? geometry? tracking? contact effect?</text><text x="409" y="164" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Measure what was actually reached</text><text x="409" y="184" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Unknown later phases stay unknown</text></a><a href="#formats"><rect x="765" y="95" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="779" y="120" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">C  Improve the relevant controller</text><text x="779" y="144" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">S0: skill + its experience / F labels</text><text x="779" y="164" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Ordinary: ordinary code / checks</text><text x="779" y="184" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Keep the evidence domains separate</text></a><a href="#metrics"><rect x="765" y="270" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="779" y="295" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">D  Check a candidate version</text><text x="779" y="319" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Static fixtures + grouped existing data</text><text x="779" y="339" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Independent rule/transfer assessment</text><text x="779" y="359" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Calibrate F separately from fitting</text></a><a href="#interfaces"><rect x="395" y="270" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="409" y="295" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">E  Freeze reviewed package</text><text x="409" y="319" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Code, memory, model, thresholds</text><text x="409" y="339" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Immutable source/evidence hashes</text><text x="409" y="359" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Unsupported domains stay explicit</text></a><a href="#execution"><rect x="25" y="270" width="320" height="116" rx="10" fill="#fff2d9" stroke="#ad781d" stroke-width="1.5"/><text x="39" y="295" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">F  New held-out task / scenario</text><text x="39" y="319" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">One first-choice program, one execution</text><text x="39" y="339" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">No target-task trial or reset</text><text x="39" y="359" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Only mixed tasks need the S0 handoff</text></a><a href="#metrics"><rect x="25" y="455" width="320" height="116" rx="10" fill="#eaf0fc" stroke="#5275ae" stroke-width="1.5"/><text x="39" y="480" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">G  Preserve the new result</text><text x="39" y="504" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Failure remains part of this version</text><text x="39" y="524" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Credit observed effects only</text><text x="39" y="544" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Data may improve the next version</text></a><a href="#next"><rect x="395" y="455" width="690" height="116" rx="10" fill="#fff2d9" stroke="#ad781d" stroke-width="1.5"/><text x="409" y="480" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1f3447">Conditional branch: native development evidence</text><text x="409" y="504" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Only when separately authorized and with a declared question/budget</text><text x="409" y="524" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Actual pickup and continuous history; frozen comparison; every result retained</text><text x="409" y="544" font-family="system-ui,sans-serif" font-size="13" fill="#30485d">Current all-object campaign remains closed. No automatic probe queue.</text></a></svg></div>
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Input → output</th>
+<th>What prevents rehearsal from hiding failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnose</td>
+<td>Existing reference + actual states + contacts + phase times → failure location and a scoped hypothesis.</td>
+<td>Keep the original first result; distinguish controller error, wrong geometry, wrong entry and missing physical effect.</td>
+</tr>
+<tr>
+<td>Improve</td>
+<td>S0 failure → S0 skill construction, S0-specific experience or compatible F features/labels. Ordinary failure → ordinary implementation/verification fix.</td>
+<td>Keep the two controller domains separate. Ordinary outcomes are not S0 training labels or S0 experience.</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Offline reference/contract checks and existing grouped data → candidate version.</td>
+<td>Static rejection and model inference do not run S0. New native development experiments require their own authorization; collection is currently closed.</td>
+</tr>
+<tr>
+<td>Freeze</td>
+<td>Reviewed skill/experience/model + metric thresholds → versioned package.</td>
+<td>Tuning and calibration data cannot be relabelled as independent validation.</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Frozen version → one first execution on a task/scenario excluded from that version's development.</td>
+<td>The new result returns to the <strong>next</strong> version. No retry overwrites it.</td>
+</tr>
+</tbody>
+</table>
+<p>For S0 experience validation, compare the same S0 skill generator <strong>with versus without its skill-specific memory</strong> on source/task groups excluded from its construction. Track first-attempt completion, failure-mode coverage, refusal coverage and false rejection. This comparison is a proposed assessment, not a claim that it has run. Existing records can support retrospective diagnostics; they cannot supply the unexecuted counterfactual's physical outcome.</p>
+<h2 id="formats">4. What a skill and an experience item actually contain</h2>
+<h3>Skill = executable logic + a contract</h3>
+<p>The existing <code>s2_reusable_skills_v1</code> library records <code>api</code>, <code>controller</code>, <code>availability</code>, <code>F_scope</code>, <code>pre</code>, <code>contact</code>, and <code>post</code>. It describes required observations; it does <strong>not</strong> implement a generic predicate engine. Programs must perform the checks and stop when they cannot establish a prerequisite.</p>
+<pre><code class="language-json">{
+  &quot;skill&quot;: &quot;guarded_press&quot;,
+  &quot;api&quot;: &quot;guarded_press&quot;,
+  &quot;controller&quot;: &quot;ordinary&quot;,
+  &quot;availability&quot;: &quot;implemented&quot;,
+  &quot;F_scope&quot;: null,
+  &quot;pre&quot;: &quot;Empty hand; current target surface and direction observed.&quot;,
+  &quot;contact&quot;: &quot;Pointing finger approaches along the chosen direction with a bounded contact guard.&quot;,
+  &quot;post&quot;: &quot;Guard/contact evidence and observed target effect; arrival alone is insufficient.&quot;
+}
+</code></pre>
+<p><code>inhand_reorient</code> currently has <code>api: null</code>, <code>availability: blocked_handoff</code>. Its required input includes measured grasp, poses, velocities, joints, contact evidence and compatible policy context. Adding a JSON row does not create a working skill. Version the library, implementation and router hashes together.</p>
+<h3>S0 skill experience = guidance for steering this controller</h3>
+<p>Ordinary skill contracts are reusable code/API guidance. <strong>S0 experience is different:</strong> it tells the agent how to command the frozen S0 for a selected in-hand skill under particular conditions. It neither stores the whole task plan nor turns every ordinary skill into an S0 skill.</p>
+<p>The proposed boundary is <code>selected S0 skill + observed geometry/entry + goal + runtime/mode → relevant S0 experience → paired reference constructor → S0 execution</code>. A typed <code>skill_id</code> query is still to be implemented; the current effect-based call below is the actual API.</p>
+<p>The last explicitly selected guidance snapshot is <code>atlas/experience/93f89c5c…/manifest.json</code>, with <strong>109 configurations</strong> and representation <code>grasp_speed_heuristics_v1</code>. Selection is per process through <code>TN_EXPERIENCE_MANIFEST</code>; this is not a universal automatic default. Exact path and a real item are in the downloadable interface snapshot.</p>
+<pre><code class="language-text">&lt;digest&gt;/
+  manifest.json                 # runtime identity + file hashes
+  brief.md                      # compact usage instruction
+  capabilities.jsonl            # mesh, effect, conditions, coarse guidance, outcomes
+  conditional_failures.jsonl    # scoped failure observations
+  accepted_sources.json         # provenance; retained audit payloads stay separate
+</code></pre>
+<p>Each capability binds a mesh hash, effect/axis, S0 command mode, support/load/initialization conditions, coarse grasp guidance, motion timing and <strong>separate success/failure/unknown counts</strong> for acquisition, retention, turn and sequence. The target organization is <strong>S0 skill → applicable conditions → reference-construction guidance and measured evidence</strong>. Reorientation experience concerns axis/pivot, relative pose, timing and coordinated wrist motion; finger-press experience must concern full-mode finger profiles, supporting contacts, contact targets and effect delivery. Coarse wrist offsets are rounded to 5 mm; they are observed configurations, not safe bounds. Copies of one configuration are not independent configurations.</p>
+<details><summary>Expand a real capability item from the selected guidance snapshot</summary>
+
+
+<pre><code class="language-json">{
+  &quot;asset&quot;: &quot;hammerS_local_mocap&quot;,
+  &quot;capability_id&quot;: &quot;exp_836fefdae5dfa9f6&quot;,
+  &quot;conditions&quot;: {
+    &quot;command_mode&quot;: &quot;object&quot;,
+    &quot;initialization&quot;: &quot;reference_reset_ground&quot;,
+    &quot;load&quot;: &quot;unloaded&quot;,
+    &quot;scene_identity_status&quot;: null,
+    &quot;support&quot;: &quot;horizontal_table&quot;
+  },
+  &quot;configurations&quot;: 1,
+  &quot;copies&quot;: 3,
+  &quot;effect&quot;: {
+    &quot;axis_convention&quot;: &quot;physical_handle_centerline&quot;,
+    &quot;axis_own&quot;: [
+      0,
+      0,
+      1
+    ],
+    &quot;degrees&quot;: 90,
+    &quot;effect&quot;: &quot;face_direction&quot;,
+    &quot;parts&quot;: [
+      &quot;shaft&quot;,
+      &quot;working_face&quot;
+    ],
+    &quot;point_own_m&quot;: [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  &quot;heuristics&quot;: {
+    &quot;grasp&quot;: {
+      &quot;frame&quot;: &quot;S0 wrist; object mesh origin&quot;,
+      &quot;object_axis_in_wrist&quot;: [
+        0.46,
+        0.89,
+        -0.0
+      ],
+      &quot;object_offset_mm&quot;: [
+        60.0,
+        -5.0,
+        135.0
+      ],
+      &quot;wrist_distance_mm&quot;: 150
+    },
+    &quot;limits&quot;: &quot;Observed configuration, not a validated tolerance or safe-speed range. Check outcomes before treating it as positive evidence. No recording choice, pose sequence or pickup is supplied.&quot;,
+    &quot;use&quot;: &quot;Use the approximate wrist distance, approach direction and object-axis alignment to choose a new grasp from current geometry; use the observed turn speed as a starting value.&quot;
+  },
+  &quot;limits&quot;: &quot;Conditional measured example. Copies share one source configuration. Unknown phases are not successes; command speed is not measured object speed. Different grasp, scene acquisition or loaded use remains unvalidated.&quot;,
+  &quot;mesh_sha256&quot;: &quot;dca3dd85ee1cf8440e65b244319bc0be00d46d080023c2061464590ed666df8f&quot;,
+  &quot;motion&quot;: {
+    &quot;active_duration_s&quot;: 6.0,
+    &quot;cycles&quot;: 3,
+    &quot;mean_command_deg_s&quot;: 15.0,
+    &quot;peak_relative_command_deg_s&quot;: 67.2974,
+    &quot;profile&quot;: &quot;strokes&quot;,
+    &quot;seconds_per_cycle&quot;: 2.0,
+    &quot;wrist&quot;: &quot;still&quot;
+  },
+  &quot;observed&quot;: {
+    &quot;acquisition&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 3,
+      &quot;unknown&quot;: 0
+    },
+    &quot;complete_sequence&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 3,
+      &quot;unknown&quot;: 0
+    },
+    &quot;exit_error_deg_each&quot;: [
+      15.6,
+      13.8,
+      14.7
+    ],
+    &quot;held_at_turn_end&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 3,
+      &quot;unknown&quot;: 0
+    },
+    &quot;label_source&quot;: &quot;public_measurement_review&quot;,
+    &quot;relative_turn&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 3,
+      &quot;unknown&quot;: 0
+    },
+    &quot;relative_turn_deg_each&quot;: [
+      82.8,
+      86.8,
+      82.1
+    ],
+    &quot;retention_through_reviewed_piece&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 0,
+      &quot;unknown&quot;: null
+    },
+    &quot;sampled_contact_through_turn&quot;: {
+      &quot;failure&quot;: 0,
+      &quot;success&quot;: 3,
+      &quot;unknown&quot;: 0
+    }
+  },
+  &quot;source_family&quot;: &quot;ground_pickup_reference_252c10236e7109e5&quot;
+}
+</code></pre>
+
+
+</details>
+
+<p>Current query results contain up to two selected examples and one matching failure, plus scoped observations, within an 8,000-byte budget. Exact-mesh and condition matching limit coverage; there is no proven general cross-object reasoning engine. A match reports <code>new_execution_prediction: unknown</code>. <code>apply_experience</code> records an evidence ID and plan hash and returns an unchanged plan. It neither fixes a trajectory automatically nor establishes a universal rejection rule.</p>
+<p><strong>Proposed stronger S0 skill experience rules:</strong> store the S0 skill ID, runtime/mode, applicability, reference feature being checked, construction advice or rejection condition, supporting and contradicting evidence, and validation status. Promote a hard rejection only after measuring both caught failures and falsely rejected successes on independent groups. Unmatched or unvalidated rules remain advisory/unknown. The trained 47-object package's 428 successful examples and 29 conditional rules have not automatically replaced the selected guidance snapshot.</p>
+<h2 id="interfaces">5. Exact interfaces and the missing connection</h2>
+<details><summary>Expand exact current signatures, extracted from source</summary>
+
+
+<pre><code class="language-python">def get_observation(self, camera_names: Sequence[str] | None=None) -&gt; DexObservation
+# s2/dexharness/cap/api.py:2742
+
+def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -&gt; SkillResult
+# s2/dexharness/cap/api.py:3815
+
+def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M) -&gt; SkillResult
+# s2/dexharness/cap/api.py:7468
+
+def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -&gt; SkillResult
+# s2/dexharness/cap/api.py:8465
+
+def experience(self, thing, effect, grasp=None)
+# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:781
+
+def apply_experience(self, plan, result, recipe_id)
+# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:856
+
+def score_many(self, candidates, workers=2, timeout_s=120.0)
+# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:2771
+
+def write_chosen(self, best, out_dir, name='chosen.json', extra=None)
+# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:2991
+</code></pre>
+
+
+</details>
+
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Existing contract</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perception → ordinary skill</td>
+<td><code>DexObservation</code>, <code>ObjectEstimate</code>, <code>Pose(position, quaternion_wxyz, frame)</code></td>
+<td>Positions in metres; quaternion order <strong>wxyz</strong>, normalized. Name/calibrate the world, palm, S0 wrist and mesh frames explicitly.</td>
+</tr>
+<tr>
+<td>Skill → caller</td>
+<td><code>SkillResult(ok, skill, plan, execution, verification, error, diagnostics)</code></td>
+<td><code>verification.passed</code> is <code>true</code>, <code>false</code> or <code>null</code>. Read <code>execution.final_observation</code>, <code>steps_executed</code>, <code>stopped_on_guard</code> and physical effect; <code>ok</code> is insufficient.</td>
+</tr>
+<tr>
+<td>Selected S0 skill → experience</td>
+<td>Current <code>ctx.experience(thing, effect, grasp=None)</code></td>
+<td>This is S0 evidence. Current effect kinds: <code>face_direction</code>, <code>shaft_direction</code>, <code>translation</code>, <code>acquire</code>; there is no explicit skill-ID/finger-press query contract yet. Ordinary skills skip this call.</td>
+</tr>
+<tr>
+<td>Experience → planner</td>
+<td><code>query_id</code>, <code>memory_digest</code>, <code>capabilities</code>, <code>observations</code>, <code>unsupported</code></td>
+<td>Guidance mode returns empty executable <code>recipes</code>. <code>apply_experience(..., recipe_id)</code> uses a capability ID despite the legacy parameter name.</td>
+</tr>
+<tr>
+<td>Generator → S0 adapter</td>
+<td><code>thing[N,7]</code>, <code>wrist[N,7]</code>, <code>fingers[N,20]</code>, <code>has_interaction[N]</code>, at 50 Hz</td>
+<td>Pose rows are xyz+wxyz; fingers are radians in the runtime joint order. <code>has_interaction</code> is a reference annotation, <strong>not contact evidence</strong>. Metadata must preserve frames, mesh, timing, mode and hashes.</td>
+</tr>
+<tr>
+<td>Measured entry → hybrid S0 interval</td>
+<td><strong>Proposed request below</strong></td>
+<td>No callable <code>inhand_reorient</code> adapter currently accepts it. Do not present the example as runnable.</td>
+</tr>
+</tbody>
+</table>
+<p>The existing <code>tn.open → experience → score_many → write_chosen</code> chain is the <strong>legacy full-reference generator</strong>, not a completed hybrid executor. The ordinary program runner is <code>python -B -m s2.dexharness.cap.run ... --controller-policy hybrid</code>; it currently refuses the missing S0 handoff.</p>
+<details><summary>Expand proposed S0 interval request — not implemented or callable</summary>
+
+
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;s2_s0_interval_proposal_v1&quot;,
+  &quot;implementation_status&quot;: &quot;not_implemented&quot;,
+  &quot;skill&quot;: &quot;inhand_reorient&quot;,
+  &quot;command_mode&quot;: &quot;object&quot;,
+  &quot;scene_session_id&quot;: &quot;&lt;same live session&gt;&quot;,
+  &quot;object_id&quot;: &quot;&lt;observed body identity&gt;&quot;,
+  &quot;runtime_identity&quot;: &quot;&lt;checkpoint, profile, geometry and physics hashes&gt;&quot;,
+  &quot;entry_observation&quot;: {
+    &quot;timestamp_s&quot;: &quot;&lt;measured&gt;&quot;,
+    &quot;wrist_pose&quot;: &quot;xyz+wxyz in named world frame&quot;,
+    &quot;object_pose&quot;: &quot;mesh-origin xyz+wxyz in same frame&quot;,
+    &quot;palm_from_wrist&quot;: &quot;calibrated fixed transform&quot;,
+    &quot;wrist_velocity&quot;: &quot;6D measured&quot;,
+    &quot;object_velocity&quot;: &quot;6D measured&quot;,
+    &quot;hand_q&quot;: &quot;20 measured joint angles&quot;,
+    &quot;hand_qd&quot;: &quot;20 measured joint velocities&quot;,
+    &quot;contacts&quot;: &quot;per-finger measured contact + provenance&quot;,
+    &quot;actuator_targets&quot;: &quot;current commands&quot;,
+    &quot;history&quot;: &quot;compatible S0 observation/action history, not an ideal reset&quot;
+  },
+  &quot;reference&quot;: {
+    &quot;artifact&quot;: &quot;&lt;paired dense arrays&gt;&quot;,
+    &quot;sha256&quot;: &quot;&lt;hash&gt;&quot;,
+    &quot;dt_s&quot;: 0.02,
+    &quot;frame_transforms&quot;: &quot;&lt;world/palm/wrist/mesh transforms&gt;&quot;,
+    &quot;entry_and_exit_context&quot;: &quot;&lt;included&gt;&quot;,
+    &quot;lookahead_rows&quot;: 40
+  },
+  &quot;effect&quot;: {
+    &quot;kind&quot;: &quot;relative_turn&quot;,
+    &quot;axis_frame&quot;: &quot;object_mesh&quot;,
+    &quot;axis&quot;: [
+      0,
+      0,
+      1
+    ],
+    &quot;signed_degrees&quot;: 90,
+    &quot;pivot&quot;: &quot;&lt;geometry-grounded point and frame&gt;&quot;,
+    &quot;translation_world_m&quot;: [
+      0.2,
+      0,
+      0
+    ],
+    &quot;active_duration_s&quot;: 6,
+    &quot;axis_line_mode&quot;: &quot;carried_with_translation&quot;
+  },
+  &quot;preconditions&quot;: &quot;&lt;measurable readiness predicates + frozen tolerances&gt;&quot;,
+  &quot;postconditions&quot;: &quot;&lt;retention, requested turn and stable exit predicates&gt;&quot;,
+  &quot;F&quot;: {
+    &quot;value&quot;: null,
+    &quot;scope&quot;: &quot;s0_interval&quot;,
+    &quot;status&quot;: &quot;unvalidated_held_entry&quot;
+  },
+  &quot;evidence_ids&quot;: [
+    &quot;&lt;retrieved before generation&gt;&quot;
+  ]
+}
+</code></pre>
+
+
+</details>
+
+<p>The handoff must keep the same scene and object; transfer current actuator targets; initialize S0's observation/action history through a validated method; preserve its future-reference context; and check the terminal grasp before ordinary holding resumes. After S0 starts, maintain that history coherently. An arbitrary ordinary-control history cannot be assumed to be valid S0 history. S0 receives up to 40 future rows (~0.8 s); a 30-row local predictor window alone must not discard that context.</p>
+<h2 id="paired">6. Moving while rotating: the construction rule</h2>
+<p>Let <code>T_WP(t)</code> be the measured/commanded palm transform and <code>T_PO(t)</code> the object transform relative to the palm. Construct the object trajectory as:</p>
+<pre><code class="language-text">T_WO(t) = T_WP(t) · T_PO(t)
+ordinary rigid grasp: T_PO(t) stays fixed
+in-hand motion:       R_PO(t) changes while the grasp is retained
+</code></pre>
+<p>The S0 wrist reference is obtained using the calibrated wrist↔palm transform. <strong>Two timed keypoints can differ in both translation and rotation.</strong> Interpolate translation and orientation on the same clock; preserve intended pivot/axis and velocity continuity. Save both dense trajectories. Multi-turn motion also needs a signed unwrapped angle/cycle declaration: endpoint quaternions alone lose complete revolutions.</p>
+<details><summary>Expand a paired-keypoint coordinate example — not a task reference</summary>
+
+
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;coordinate illustration only; proposed schema; not an executable hammer grasp&quot;,
+  &quot;frame&quot;: &quot;world&quot;,
+  &quot;pose_layout&quot;: &quot;xyz metres + quaternion wxyz&quot;,
+  &quot;keypoints&quot;: [
+    {
+      &quot;name&quot;: &quot;K3&quot;,
+      &quot;time_s&quot;: 0,
+      &quot;wrist&quot;: [
+        0.4,
+        0,
+        0.3,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;object&quot;: [
+        0.46,
+        0,
+        0.36,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;K4&quot;,
+      &quot;time_s&quot;: 6,
+      &quot;wrist&quot;: [
+        0.6,
+        0,
+        0.3,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;object&quot;: [
+        0.66,
+        0,
+        0.36,
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    }
+  ],
+  &quot;motion&quot;: {
+    &quot;relative_roll_deg&quot;: 90,
+    &quot;axis_object&quot;: [
+      0,
+      0,
+      1
+    ],
+    &quot;axis_line_mode&quot;: &quot;carried_with_translation&quot;,
+    &quot;profile&quot;: &quot;minimum_jerk&quot;,
+    &quot;command_mode&quot;: &quot;object&quot;
+  }
+}
+</code></pre>
+
+
+</details>
+
+<p>The hammer comparison demonstrated a 90° handle-axis roll during a 20 cm wrist translation over 6 seconds. Nominal overlap tracked; retained-turn/clearance checks were 4/6 overlap versus 3/6 sequential. This was a floating-hand study with all-S0 acquisition, not a hybrid scene success or proof that overlap is more reliable.</p>
+<p><strong>Specific generator changes needed:</strong> expose paired wrist/object endpoints and timing; remove the compulsory stationary insertion for that declared interval; distinguish an axis line carried with the hand from an axis fixed in the scene. The current <code>axial_roll</code> guard permits translation along a fixed axis line, so blindly applying it would reject valid sideways carry-and-roll. For a screwdriver engaged in a screw, the scene-fixed axis may be correct. For a free carried hammer, compare shaft direction and axis position against the moving intended path. Keep dense collision/IK/support checks and one owner of wrist commands.</p>
+<h2 id="finger">7. Single-finger S0 steering: press means three different things</h2>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Controller/reference</th>
+<th>Current status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty-hand fingertip press</td>
+<td>Ordinary <code>guarded_press</code>: point index, move along approach, bounded contact guard.</td>
+<td>Implemented skill; guard/contact is not proof of button activation.</td>
+</tr>
+<tr>
+<td>Press with a held tool</td>
+<td>Existing <code>actions[].kind = press</code>: wrist and tool move together and return.</td>
+<td>Legacy reference primitive; not individual finger steering.</td>
+</tr>
+<tr>
+<td>One finger presses while other fingers retain an object</td>
+<td>S0 <strong>full mode</strong>, with wrist/object references plus finger targets.</td>
+<td>Requested hybrid extension; not exposed/admitted today.</td>
+</tr>
+</tbody>
+</table>
+<p>The current checkpoint's full mode exposes hand and object references (<code>availability=[1,1]</code>); object-only mode masks finger/hand-link references (<code>[0,1]</code>). The checkpoint does not receive the English word “press.” A compiler must translate the intention into geometry-grounded finger reference motion.</p>
+<p><strong>Proposed construction:</strong> identify the contact target and chosen finger; measure an actually stable entry; construct the relevant finger's contact path/profile with hand kinematics; hold supporting fingers' reference posture; use a smooth bounded motion and a stable exit. Conceptually:</p>
+<pre><code class="language-text">q_ref(t) = q_entry + finger_mask ⊙ joint_direction × amplitude × smooth_profile(t)
+</code></pre>
+<p>Validate joint range/velocity, fingertip reach and allowed contact before execution. Regenerate consistent hand-link references through the runtime. Supply the full wrist/object/finger context, not an override written on top of S0 actuator outputs. Supporting references express a goal; S0 may still move those fingers, so measure their behavior and retention.</p>
+<details><summary>Expand the proposed finger-intent request — not implemented or callable</summary>
+
+
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;s2_s0_interval_proposal_v1&quot;,
+  &quot;implementation_status&quot;: &quot;not_implemented&quot;,
+  &quot;skill&quot;: &quot;press_in_hand&quot;,
+  &quot;command_mode&quot;: &quot;full&quot;,
+  &quot;entry_and_reference&quot;: &quot;same measured-state/context contract as inhand_reorient; include fingers[N,20]&quot;,
+  &quot;finger_intent&quot;: {
+    &quot;finger&quot;: &quot;index&quot;,
+    &quot;target_body&quot;: &quot;&lt;observed target identity&gt;&quot;,
+    &quot;target_feature&quot;: &quot;&lt;publicly observed button/trigger&gt;&quot;,
+    &quot;target_point&quot;: &quot;&lt;xyz, metres, named target frame&gt;&quot;,
+    &quot;press_direction&quot;: &quot;&lt;unit vector in named target frame&gt;&quot;,
+    &quot;travel_m&quot;: &quot;&lt;mechanism-derived, frozen before execution&gt;&quot;,
+    &quot;profile&quot;: &quot;smooth_press_hold_release&quot;,
+    &quot;duration_s&quot;: &quot;&lt;declared&gt;&quot;,
+    &quot;supporting_fingers&quot;: &quot;retain measured entry reference posture&quot;
+  },
+  &quot;construction&quot;: &quot;geometry/kinematics -&gt; joint profile and consistent runtime hand-link references&quot;,
+  &quot;success_effect&quot;: {
+    &quot;signal&quot;: &quot;&lt;observed target travel or activation&gt;&quot;,
+    &quot;threshold&quot;: &quot;&lt;declared from target mechanism before execution&gt;&quot;,
+    &quot;retained_object&quot;: true,
+    &quot;stable_exit&quot;: true
+  },
+  &quot;F&quot;: {
+    &quot;value&quot;: null,
+    &quot;scope&quot;: &quot;s0_interval&quot;,
+    &quot;status&quot;: &quot;unvalidated_full_mode_finger_effect&quot;
+  }
+}
+</code></pre>
+
+
+</details>
+
+<p>A historical <code>motion_gen.build_finger(...)</code> exists, but derives its posture/profile from a recorded hold and often freezes wrist/object motion. Reuse its waveform and limit-checking logic; replace recorded-entry assumptions with measured-state construction. Old amplitude/gain results are not current-checkpoint limits. Joint tracking alone cannot prove a press: measure correct fingertip contact, target travel/activation, unintended contacts, object retention and stable exit. F for this full-mode skill is unknown and needs finger-reference/contact features and matching labels; the existing object-mode F cannot certify it.</p>
+<h2 id="metrics">8. Evaluation: definitions, denominators and thresholds</h2>
+<h3>Physical measurements, kept separate from task verdicts</h3>
+<p>Use synchronized actual wrist/palm/object poses, hand joints, measured contacts, support geometry and visible target state. Preserve the reference, actual record and runtime hashes. Missing/occluded/nonfinite evidence stays unknown. These are operator measurements; the planner does not read private task scoring.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Construction</th>
+<th>Scope/status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pose tracking</td>
+<td><code>e_pos(t)=‖p_actual−p_ref‖</code>; <code>e_rot(t)=angle(R_ref⁻¹ R_actual)</code>; report mean, p95, maximum and first threshold crossing per phase.</td>
+<td>Existing diagnostics. Native sticky failure uses 50 mm / 45°; too loose to establish a useful grasp or tool alignment.</td>
+</tr>
+<tr>
+<td>Acquired/ready</td>
+<td>Last 25 samples: every row ≥5 mm whole-mesh support clearance and ≥1 contacting finger; ≥80% rows with ≥2 fingers; relative position excursion ≤5 mm and relative orientation excursion ≤10°.</td>
+<td>Existing development readiness check, about 0.5 s. This is not a universal task threshold or a proven S0 entry certificate.</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Continuous contact; loss duration/first loss; multiple-finger fraction; support separation for free-held motion.</td>
+<td>Legacy full-reference labels additionally use ≥5 mm clearance and ≥80% two-finger coverage. Intentional tool contact requires its own allowed-contact definition.</td>
+</tr>
+<tr>
+<td>In-hand turn</td>
+<td>Compute <code>R_PO=R_WP⁻¹R_WO</code>; accumulate signed small rotation increments projected onto the declared, consistently transported axis; also compare final relative orientation and shaft/face alignment.</td>
+<td>Legacy generated-piece labels require delivered/requested turn 0.8–1.2 and final increment error ≤20°, conditional on acquisition/retention. A falling object does not pass.</td>
+</tr>
+<tr>
+<td>Move + turn</td>
+<td>Track wrist translation, relative-turn error, retention, phase overlap and time to both goals; report axial wobble against the moving intended shaft path.</td>
+<td>Additional proposed standard report. Compare identical endpoint goals and matched speed profiles; retain longer-condition follow-up when assessing drops.</td>
+</tr>
+<tr>
+<td>Single-finger press</td>
+<td>Selected joint/fingertip error, amplitude gain, lag; correct target contact; target displacement/activation; other-finger excursion; held-object drift/drop.</td>
+<td>Proposed current-runtime skill assessment. No universal force/travel threshold yet; freeze values from the target mechanism before the trial.</td>
+</tr>
+<tr>
+<td>Controller handoff</td>
+<td>Command discontinuity, joint/pose/velocity discontinuity, first-contact loss, history/mode validity; observed entry and stable exit.</td>
+<td>Proposed required hybrid assessment. A reset or welded object is not a valid handoff.</td>
+</tr>
+<tr>
+<td>Whole task</td>
+<td>Observe every requested physical effect and final state, preserving automated verdict and any owner acceptance separately.</td>
+<td>Tracking or a high F is never a task pass. Minor settling artifacts may receive owner-policy acceptance only with observed goal achievement and a record-bound reason.</td>
+</tr>
+</tbody>
+</table>
+<p>Settling limits apply to the entry/exit windows, not to deliberate in-hand motion throughout the active interval. Precision requirements must come from the requested physical effect. Do not loosen a threshold after seeing the result; a new metric version leaves prior results intact.</p>
+<h3>First-attempt and experience metrics</h3>
+<ul>
+<li><strong>Completion rate:</strong> completed first attempts / all declared held-out tasks. Report automated and owner-accepted results separately. Unsupported/refused/unknown tasks stay in the denominator and are broken out, rather than disappearing.</li>
+<li><strong>Execution coverage:</strong> tasks actually executed / declared tasks. Report conditional success among executed tasks alongside overall completion.</li>
+<li><strong>Experience benefit:</strong> difference between frozen memory/no-memory policies on the predeclared transfer cohort, with counts and group-aware uncertainty. Distinguish retrospective rejection of existing failures from actual new first-attempt success.</li>
+<li><strong>Rule precision:</strong> flagged failures / all flagged known outcomes. <strong>Failure coverage:</strong> flagged failures / known failures. <strong>False rejection:</strong> flagged successes / known successes. Report unknown/unmatched coverage separately; do not claim every failure is rejectable.</li>
+<li><strong>Efficiency:</strong> observation, retrieval, generation, C/IK, F inference, lock waiting, model loading, controller switch, simulated execution and rendering time. Track candidate count and native executions; an evaluated task has zero rehearsal executions.</li>
+</ul>
+<h3>F: outcome prediction, not a universal score</h3>
+<p>For held-entry reorientation, the proposed target is retained grasp <strong>and</strong> requested relative motion <strong>and</strong> stable exit during that S0 interval. Use actual entry, physical mesh, wrist/object trajectories, command mode and required reference/history context; add finger references/contact intent for a future pressing model. Train component outcomes with masks for unreached phases and an explicit whole-interval outcome. Ordinary stages have <code>F=null, not_applicable</code>; unqualified S0 stages have <code>F=null, unknown</code>.</p>
+<p>Assess on independent source/mesh/task groups: AUROC/AUPRC, balanced accuracy, success/failure recall, false acceptance, Brier score, log loss, calibration bins and abstention coverage. Fit calibration only on a separate calibration split; freeze thresholds before independent assessment. Calibrating probability scale cannot repair wrong labels or a missing held-entry domain.</p>
+<p>Current legacy F used 18,432 references over 47 meshes (20 nonfinite records excluded): 10,108 fit, 4,148 stopping, 4,156 calibration. Its five heads are acquisition, retention, relative turn, native tracking and whole piece; input includes 256 sampled paired rows plus full-rate summaries. Stopping-set whole-piece AUROC <strong>0.854</strong>, balanced accuracy <strong>0.770</strong>, log loss <strong>0.377</strong> are development results, <strong>not held-entry or independent task validation</strong>. The earlier ~30-step idea is not this model's deployed input contract. No currently installed probability validates the proposed hybrid handoff or finger-press interval.</p>
+<h2 id="next">9. Next implementation work, in order</h2>
+<ol>
+<li><strong>Expose paired keypoint motion:</strong> explicit frames, timing, axis/pivot and moving-axis semantics; generate both dense tracks; keep existing static checks. Verify software construction using recorded fixtures, without native rollout selection.</li>
+<li><strong>Implement the handoff for mixed tasks only:</strong> ordinary pickup → measured ready state → S0 moving turn → measured exit → ordinary carry/release. Check real controller compatibility before expanding task coverage.</li>
+<li><strong>Add S0 finger intent as a separate skill:</strong> full-mode request, measured entry, geometry-grounded finger target, contact/effect postconditions. Do not overload the old <code>actions.press</code> meaning.</li>
+<li><strong>Wire compact S0-skill-specific experience into reference generation:</strong> query by selected in-hand skill, runtime/mode and conditions; return bounded facts before constructing that S0 interval. Ordinary skills skip it. Validate failure rejection/transfer before promoting rules.</li>
+<li><strong>Qualify interval F and the first-attempt ledger:</strong> new input/label contract, grouped independent assessment and immutable accounting. Keep F unknown where matching evidence is absent.</li>
+</ol>
+<p>This page specifies the development sequence. New native probes remain stopped; the currently closed campaign is not reopened. Ordinary-only execution does not depend on an S0 adapter. Mixed execution requires an implemented handoff; new native development work remains separately authorized.</p>
+<h2 id="sources">10. Source map and downloads</h2>
+<p>This report is grounded in inspected implementation and contract snapshots. <strong>Implemented</strong>, <strong>demonstrated in one configuration</strong>, and <strong>proposed</strong> are different states throughout the page. Source fingerprints, exact signatures, a real experience fact and the proposed request are available in <a href="interfaces.json">interfaces.json</a>. The detailed document is <a href="HARNESS_DESIGN.md">HARNESS_DESIGN.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What was checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s2/dexharness/cap/skills/library.json</code></td>
+<td>Skill fields and availability · SHA <code>2d7022319292</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/controller_policy.py</code></td>
+<td>Routing, unknown F and refusal · SHA <code>99f7ea42c15c</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/api.py</code></td>
+<td>Ordinary callable signatures · SHA <code>e49b7ec98b5c</code></td>
+</tr>
+<tr>
+<td><code>s2/dexharness/cap/contracts.py</code></td>
+<td>Pose and SkillResult fields · SHA <code>7b4c8066beb1</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/search/tn.py</code></td>
+<td>Experience/planning calls · SHA <code>8243a6d5e758</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/search/experience.py</code></td>
+<td>Retrieval, byte limit and evidence-only apply · SHA <code>525c481bdeba</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py</code></td>
+<td>Coarse heuristic construction · SHA <code>745feefa0b72</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md</code></td>
+<td>Installed F identity, domain and measurements · SHA <code>7540f3d69ef4</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/model/tn_envelope_data.py</code></td>
+<td>Whole-piece label construction · SHA <code>16c77c909fa9</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/model/tn_v25_data.py</code></td>
+<td>Readiness measurement · SHA <code>c06d0c9c5032</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/motion/handoff.py</code></td>
+<td>Acquisition and precision diagnostics · SHA <code>7a3f68ed0d66</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/motion/motion_gen.py</code></td>
+<td>Historical finger-reference construction · SHA <code>58b81df335b6</code></td>
+</tr>
+<tr>
+<td><code>s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md</code></td>
+<td>Legacy stationary turn restrictions · SHA <code>a032f1aa6757</code></td>
+</tr>
+<tr>
+<td><code>s0/README.md</code></td>
+<td>Current checkpoint and reference modes · SHA <code>24dee4b2baf1</code></td>
+</tr>
+<tr>
+<td><code>s0/v25/source/src/wuji_mjlab/tasks/single_hand_tracking/mdp/s0_mixed.py</code></td>
+<td>Full/object reference masking · SHA <code>00c151ca3465</code></td>
+</tr>
+</tbody>
+</table></main><footer>Local document and source snapshot checked. No connected browser was available for a rendered-page inspection. No new controller rollout or predictor training was performed.</footer></body></html>
