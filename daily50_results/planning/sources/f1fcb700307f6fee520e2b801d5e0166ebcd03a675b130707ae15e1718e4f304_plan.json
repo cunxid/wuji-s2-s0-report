@@ -1,0 +1,138 @@
+{
+  "status": "closed_unsupported_before_motion",
+  "instruction": "Pry up the four spring clips around the paint lid with the screwdriver, then lift the lid. Change the blade direction in your fingers as you work around the rim.",
+  "task_outcomes": [
+    "four individually observed clip lifts with screwdriver",
+    "blade orientation changes relative to palm while retained",
+    "lid separated from paint can and set aside"
+  ],
+  "must_preserve": [
+    "can position",
+    "neighbouring objects",
+    "continuous physical tool and grasp across ordinary/S0 stages"
+  ],
+  "object_roles": {
+    "97": "screwdriver",
+    "99": "paint can",
+    "100": "lid including projecting tab",
+    "103": "east clip",
+    "104": "north clip",
+    "105": "west clip",
+    "106": "south clip; current GT geometry, occluded"
+  },
+  "clip_order": [
+    104,
+    103,
+    106,
+    105
+  ],
+  "tool_geometry": {
+    "frame": "current #97 root",
+    "shaft_axis": [
+      0,
+      0,
+      1
+    ],
+    "blade_face_normal": [
+      0,
+      1,
+      0
+    ],
+    "tip_local_m": [
+      0.0015192093562567503,
+      -1.2684516853087755e-05,
+      0.1391945182705116
+    ],
+    "grasp_pivot_local_m": [
+      0,
+      0,
+      0
+    ],
+    "basis": "current geometry only; no old trajectory"
+  },
+  "skills": [
+    {
+      "stage": "pickup",
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "post": "observed held=yes with lift support separation and grip load"
+    },
+    {
+      "stage": "carry to first hover",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "post": "palm arrival, retained tool at conditional entry"
+    },
+    {
+      "stage": "flatten blade",
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "post": "signed relative turn and retention measured"
+    },
+    {
+      "stage": "four clip operations",
+      "skill": "tool_contact_path",
+      "controller": "ordinary",
+      "post": "each current clip center rises at least 5 mm and remains displaced after withdrawal; no arm-arrival success inference"
+    },
+    {
+      "stage": "three rim transfers and blade adjustments",
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "post": "coordinated wrist transfer and measured relative blade roll; expected entry gate required"
+    },
+    {
+      "stage": "tool release",
+      "skill": "place_release",
+      "controller": "ordinary",
+      "post": "empty hand and tool landed away from can"
+    },
+    {
+      "stage": "lid tab pickup and lift",
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "post": "retained lid and >=50 mm lid-root height increase; can stays within 10 mm"
+    },
+    {
+      "stage": "lid set aside",
+      "skill": "place_release",
+      "controller": "ordinary",
+      "post": "empty hand, landed lid outside can footprint, can stationary"
+    }
+  ],
+  "s0_only_experience": {
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "strategies": [
+      "acquire_before_reorientation",
+      "axial_tool_roll",
+      "preserve_reference_context"
+    ],
+    "restriction": "advisory; no exact prior grasp, replay, acquisition splice or ordinary-skill outcome transfer"
+  },
+  "unvalidated": [
+    "ordinary capture on current tool",
+    "narrow under-clip contact path",
+    "ordinary-to-S0 handoff",
+    "held-entry S0 behavior",
+    "S0-to-ordinary handoff",
+    "final lid capture"
+  ],
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "s0": {
+      "value": null,
+      "scope": "s0_interval",
+      "status": "unknown_held_entry_unvalidated"
+    }
+  },
+  "feedback": "All selection and reference generation before motion. Current observations accept/stop each frozen stage only; no hidden retries or new candidates.",
+  "deadline_utc": "2026-12-16T08:38:38.555053Z",
+  "executable": false,
+  "blocking_condition": "No complete ordinary screwdriver pickup plan accepted after bounded top and side approaches; operator closed the round without further scanning.",
+  "selected_s0_references": [],
+  "ordinary_nominal_grasp_accepted": false,
+  "execution": "Stop before any native task motion."
+}

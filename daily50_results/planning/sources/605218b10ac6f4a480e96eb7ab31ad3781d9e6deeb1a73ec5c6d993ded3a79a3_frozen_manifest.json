@@ -1,0 +1,87 @@
+{
+  "schema": "t18_frozen_hybrid_chain_v1",
+  "status": "frozen_before_motion",
+  "task": "daily50_t18_hob_knob",
+  "label": "t18_first_development",
+  "start_utc": "2026-12-16T07:28:48.951827Z",
+  "deadline_utc": "2026-12-16T07:58:48.951827Z",
+  "input_provenance": "input_provenance.json",
+  "program": "program.py",
+  "interval_id": "t18_align_seat_quarter_v1",
+  "reference_numeric_sha256": "1bb794ada1715be16f16cb93dbc96a3b8ee21bbc7f7816ab83480f382adab08b",
+  "files": {
+    "program.py": "bef1908ee7f50175d314fdcf8ecbd814b545a9e9796376c23bf0d77e886d1fbd",
+    "reference_keypoints.json": "0d7a0c3b9f00a9b13b2b5eca7ed8a3fbb5aee9579db5c71c73f9d76f5a944a78",
+    "reference_arrays.npz": "e2c88031a2208de2e2b92ae06188c7e3010719453f2689c54a5c71fcd103e987",
+    "offline_checks.json": "e8e16815927eede896e43ab8d19fe446622b67e371779338b8fd8df0268a0836",
+    "input_provenance.json": "14b4b66b09f8c8d7a622636f6c049228ceb89cc1d4178df87e1bc14b5c7e51a8",
+    "selected_s0_experience.json": "397fceaf4004dadc2383ea4aabd2f14d4dae144f40eaa1c39250db39ff21feb2",
+    "grasp_preview_request_1.json": "acfd04f6d3f818c203c04e4c836ff4a4379e510f500fb06c8002e169e6950eca",
+    "grasp_preview_request_2.json": "178e94926a65de359c4d282d3d3cf48e0d71667967d5cc4fc3dce10b702c9cdd"
+  },
+  "binding_path": "s2/outputs/harness_round/geometry_integration_20261216/t18_loader/loader_binding.json",
+  "binding_sha256": "263a347959392d89f693a6aaaf178f70f8b30dc45c9cef410877049657c509a8",
+  "runtime_environment": {
+    "ENGINE": "v25",
+    "S0_MODE": "object",
+    "S0_PHYSICS": "train+step",
+    "S0_SHOWN": "thing",
+    "S0_SHOWN_ASSET": "scene_geometry/3f20b4be88046bf0efad5b3d28ff449ca4a110e75ad7bb8e4840846740dec447",
+    "V25_BANK": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t18_loader/bank",
+    "S0_GEOMETRY_MANIFEST": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t18_loader/compound_geometry.json"
+  },
+  "accepted_preview_sha256": "f61f62464581d872e45fd3e571c27b175c378c00a228b0ee90f4b26e4973e60b",
+  "accepted_plan_digest": "9427ab4ac6cee551877886e6d10c4465282a15fc90df298adbf97dfbfa5cd093",
+  "skill_library_sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0",
+  "stages": [
+    {
+      "skill": "prepare_inhand_interval",
+      "controller": "offline",
+      "before_any_motion": true
+    },
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "expected_capture": "verification true, object within20mm/15deg of conditional lifted pose",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "inhand_reorient",
+      "api": "execute_inhand_interval",
+      "controller": "s0",
+      "once_only": true,
+      "duration_s": 22.0,
+      "phases": [
+        "1s entry hold",
+        "8s simultaneous carry and upright alignment",
+        "3s lower",
+        "1s supported hold",
+        "8s palm-relative clockwise90deg",
+        "1s exit hold"
+      ],
+      "surface_object": 83,
+      "surface_part_ids": [
+        351
+      ],
+      "expected_entry": "accepted nominal grasp terminal, not an observation",
+      "F": null,
+      "F_scope": "held_entry_unknown"
+    },
+    {
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "entry": "S0 retained/turn_success true and observed support gap<=6mm, center error<=12mm, upright<=15deg",
+      "F": null,
+      "F_scope": "not_applicable"
+    }
+  ],
+  "bounded_feedback": "Fixed observed entry/exit and task-effect accept/stop gates only; no new references, targets, candidate reselection, kinematic binding, or retry after execution starts.",
+  "first_attempt": "Preserve complete original results unchanged. Any authorized repair requires separate label.",
+  "tick_budget": 4500,
+  "nominal_grasp_ticks": 371,
+  "reference_ticks": 1101,
+  "history_transition_ticks": 28,
+  "estimated_total_ticks_under": 2000,
+  "qualification": "Static grasp path accepted; physical acquisition/handoff/loaded effect remain unqualified."
+}

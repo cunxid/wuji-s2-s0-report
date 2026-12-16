@@ -1,0 +1,155 @@
+{
+  "schema": "ordinary_task_intent_v1",
+  "task_id": "daily50_t38_tv_remote",
+  "status": "non_executable_intent_only_no_admissible_grasp",
+  "controller_policy": "hybrid",
+  "target": {
+    "remote_id": 78,
+    "tv_id": 73,
+    "support_id": 71,
+    "remote_visual_part": 307,
+    "remote_collision_part": 308,
+    "tv_screen_visual_part": 225,
+    "provenance": "current_sealed_image_and_simulator_ground_truth_geometry"
+  },
+  "physical_goal": "Pick up face-down remote, expose power button, point infrared end toward TV, press power, observe TV on, put remote back down.",
+  "controller_choice": {
+    "all_stages": "ordinary",
+    "reason": "Fixed-grasp world rotation and left empty-hand press require no deliberate object-to-palm reorientation or retained right-finger steering.",
+    "S0": null,
+    "F": null,
+    "F_scope": "not_applicable"
+  },
+  "stages": [
+    {
+      "id": "pickup",
+      "tool": "grasp_scripted",
+      "target_id": 78,
+      "parameters": "No accepted parameters. Three exact rejected candidates are retained in grasp_preview_request_1/2/3.json.",
+      "entry": "Full current geometry; accepted complete collision/IK path required before execution.",
+      "exit": "Measured retained capture and support separation, never nominal preview success alone."
+    },
+    {
+      "id": "carry_to_bilateral_workspace",
+      "tool": "move_to_pose",
+      "parameters": {
+        "desired_remote_center_world_m": [
+          -0.3300004001953752,
+          -0.0300002427477752,
+          1.19
+        ],
+        "binding": "Translate current palm by the remote-center displacement; retain current grasp attitude."
+      },
+      "entry": "Retained support-separated grasp.",
+      "exit": "Measured center arrival, unchanged object-to-palm transform within a frozen tolerance."
+    },
+    {
+      "id": "expose_face",
+      "tool": "move_to_pose",
+      "parameters": {
+        "rotation_deg": 180,
+        "axis": "Observed visual mesh part307 long axis",
+        "pivot": "Observed remote center",
+        "binding": "Rotate palm pose and offset rigidly around remote center."
+      },
+      "entry": "Retained grasp and clear wrist path.",
+      "exit": "Remote face exposed, measured retention; no claim that a power button is identified."
+    },
+    {
+      "id": "bind_power_candidate",
+      "tool": "get_observation / point_at",
+      "parameters": {
+        "rule": "One unique compact red feature on remote segmentation78, on exposed face and near a long-axis end; bind its measured surface point into part307 coordinates.",
+        "max_candidates": 1
+      },
+      "entry": "Visible remote face and valid current depth.",
+      "exit": "Surface target observed; power-button identity remains heuristic. Absent or ambiguous feature stops contact stages."
+    },
+    {
+      "id": "aim",
+      "tool": "move_to_pose",
+      "parameters": {
+        "rule": "One fixed-grasp world rotation aligning the long-axis end nearest the bound button candidate toward observed TV screen part225 center; preserve remote center."
+      },
+      "entry": "Retained grasp, geometry-bound feature, clear path.",
+      "exit": "Measured geometric alignment and retention. Infrared-end identity remains heuristic and is never claimed observed from placement alone."
+    },
+    {
+      "id": "press",
+      "tool": "guarded_press",
+      "parameters": {
+        "arm": "left",
+        "max_travel_m": 0.004,
+        "presses": 1,
+        "guard_threshold": 0.3,
+        "speed_m_s": 0.02,
+        "stay_s": 0.3,
+        "retract": true,
+        "target": "Bound current remote-face surface point",
+        "direction": "Inward observed front-face normal"
+      },
+      "entry": "Left hand empty; target surface current; both arms collision checked.",
+      "exit": "Contact/guard evidence and independent TV observation; finger posture tracking is not a press."
+    },
+    {
+      "id": "clear_pressing_hand",
+      "tool": "retreat",
+      "parameters": {
+        "arm": "left",
+        "distance_m": 0.16
+      },
+      "entry": "Press stage reached.",
+      "exit": "Measured clearance before right wrist rotates."
+    },
+    {
+      "id": "observe_tv",
+      "tool": "get_observation",
+      "parameters": {
+        "rule": "Inspect the visible TV screen itself against its pre-motion appearance, masking occluding robot/other-object pixels.",
+        "retry_count": 0
+      },
+      "exit": "Observed screen illumination may support TV-on; generic image brightness, contact, or absent visibility cannot. Missing evidence remains unknown."
+    },
+    {
+      "id": "restore_putback_attitude",
+      "tool": "move_to_pose",
+      "parameters": {
+        "rule": "Rigidly restore the remote initial world orientation around its current center, keeping the right palm above the remote for tabletop clearance."
+      },
+      "entry": "Retained grasp and left clearance.",
+      "exit": "Measured restored attitude and retained grasp."
+    },
+    {
+      "id": "put_back",
+      "tool": "place_release",
+      "parameters": {
+        "arm": "right",
+        "at_world_m": [
+          -0.3300004001953752,
+          -0.2800002427477752,
+          0.89
+        ],
+        "release": "splay",
+        "drop_clear_m": 0.01,
+        "tilt_deg": 0.0,
+        "retreat_m": 0.18
+      },
+      "entry": "Current retained object and observed support; planned receiving-place clearance.",
+      "exit": "Observed remote at receiving place and empty hand, not tool ok alone."
+    },
+    {
+      "id": "final_observation",
+      "tool": "get_observation",
+      "exit": "Record remote placement, empty hand and visible TV state separately; task effect remains unknown without evidence."
+    }
+  ],
+  "bounded_feedback": {
+    "target_rehearsal": false,
+    "runtime_candidate_reselection": false,
+    "contact_attempts": 1,
+    "alignment_attempts": 1,
+    "missing_semantics": "No dedicated public semantic feature tool; RGB candidate and IR-end association would be declared heuristics.",
+    "cleanup_intent": "Putback is included after an attempted press or after contact is skipped for absent/ambiguous semantics; unknown TV state never becomes claimed success."
+  },
+  "limitation": "This is retained task intent, not an executable freeze. Offline pickup validation failed before the later parameters or gates could be operationally frozen."
+}

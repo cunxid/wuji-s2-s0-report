@@ -1,0 +1,94 @@
+{
+  "status": "frozen_for_one_actual_execution",
+  "task_id": "daily50_t35_flashlight",
+  "task_budget": {
+    "started_utc": "2026-12-16T07:15:32.210086Z",
+    "deadline_utc": "2026-12-16T07:45:32.210086Z"
+  },
+  "objective": "Pick up the flashlight, expose its tail button, and press it with a finger. Shine it on the label inside the cabinet.",
+  "route": "wholly_ordinary_bilateral",
+  "S0_selected": false,
+  "F": null,
+  "F_scope": "not_applicable",
+  "stages": [
+    {
+      "tool": "solve_ik",
+      "motion": false,
+      "purpose": "Check fixed nominal shared right-hand work pose before any movement."
+    },
+    {
+      "tool": "grasp_scripted",
+      "arm": "right",
+      "target": 76,
+      "preview_variant": 1,
+      "purpose": "Crosswise barrel grasp and 14 cm lift from support."
+    },
+    {
+      "tool": "hold",
+      "arm": "right",
+      "duration_s": 0.4,
+      "purpose": "Confirm support separation and no more than 2 cm held-envelope drift."
+    },
+    {
+      "tool": "move_to_pose",
+      "arm": "right",
+      "purpose": "Carry observed barrel center to fixed shared position and restore shaft to +Y, bounded 45 cm translation and 45 degrees whole-object rotation."
+    },
+    {
+      "tool": "guarded_press",
+      "arm": "left",
+      "purpose": "One empty-hand finger press on the current object bounding face, after verifying that face is within 3 mm of the geometric tail. Right commands persist."
+    },
+    {
+      "tool": "retreat",
+      "arm": "left",
+      "distance_m": 0.12,
+      "purpose": "Clear the left finger before aiming."
+    },
+    {
+      "tool": "move_to_pose",
+      "arm": "right",
+      "purpose": "One measured rigid-grasp correction about barrel center aims the current +Z beam axis at label258."
+    },
+    {
+      "tool": "hold",
+      "arm": "right",
+      "duration_s": 1,
+      "purpose": "Observe final ray intersection and retain native evidence of any button/light effect."
+    }
+  ],
+  "observations": "Fresh get_observation and explicit ID localization between stages; actual effect evidence remains separate from result.ok.",
+  "gates": {
+    "pickup_verification": "passed is True",
+    "retained_estimate": "InHandResult.ok and estimate present",
+    "object_center_palm_distance_m": 0.2,
+    "barrel_bottom_min_z_m": 1.01,
+    "pickup_settle_drift_m": 0.02,
+    "press_drift_m": 0.03,
+    "tail_surface_error_m": 0.003,
+    "whole_tool_rotation_limit_deg": 45,
+    "final_ray": "forward intersection inside current label local Y \u00b1.037 and Z \u00b1.060"
+  },
+  "feedback": {
+    "grasp_variants_used": 1,
+    "grasp_variants_max": 3,
+    "execution_retries": 0,
+    "late_reference_generation": false,
+    "late_candidate_reselection": false,
+    "bounded_pose_updates": "Exactly one measured carry transform and one measured beam-aim transform; no retry or iterative correction."
+  },
+  "experience": {
+    "pinned_manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "read": [
+      "capabilities.jsonl",
+      "strategies.json"
+    ],
+    "admitted_to_control": false,
+    "reason": "No S0 interval selected; all pinned measurements are object mode and no current-mesh match."
+  },
+  "effect_observables": {
+    "contact": "Use public guarded_press guard/finger evidence; target-specific button contact remains unconfirmed without independent observation.",
+    "activation": "No public light state channel; inspect retained images and treat absent/occluded effect as unknown.",
+    "aim": "Measured object-axis intersection with current cabinet inner label plane."
+  }
+}

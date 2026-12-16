@@ -1,0 +1,70 @@
+{
+  "schema": "t28_frozen_chain_outline_v1",
+  "planning_start_utc": "2026-12-16T07:11:25.901144Z",
+  "deadline_utc": "2026-12-16T07:41:25.901144Z",
+  "behavior_instruction": "Keep the can retained and turn its long axis from horizontal to vertical, end-first, about its geometric center; settle before moving to the bin.",
+  "chain": [
+    "prepare_inhand_interval before motion, conditional on accepted nominal grasp endpoint",
+    "ordinary grasp_scripted and lift, observed retention/support separation gate",
+    "S0 execute_inhand_interval once, default observed-entry gates unchanged",
+    "observed end-first orientation and actual cylindrical profile fits slot gate",
+    "ordinary move_to_pose with measured held offset to above the mouth",
+    "ordinary tool_contact_path down the center of the mouth to push the flap, palm/fingers remain collision checked",
+    "documented ordinary release above/at receiving bin with current full geometry clearance",
+    "observe can geometry below mouth within bin, with empty-hand evidence; separately report physical effect"
+  ],
+  "F": null,
+  "F_status": "unknown_held_entry_unvalidated",
+  "source_memory": {
+    "manifest_hash": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "used_files": [
+      "capabilities.jsonl",
+      "strategies.json"
+    ],
+    "used_guidance": [
+      "acquire_before_reorientation: verify support separation and stable retained contact before turn",
+      "preserve_reference_context: include entry settling, complete turn, and stable exit"
+    ],
+    "limits": "Prior capability family is a different cylindrical mesh with reset-ground context. No exact pose, recording, recipe, or claimed can success is transferred."
+  },
+  "pending": [
+    "Accepted complete nominal grasp was not obtained; no conditional reference was frozen or prepared."
+  ],
+  "never_read": [
+    "task.json",
+    "rule.py",
+    "evaluation",
+    "judge_private",
+    "task_snapshot",
+    "implementation bodies",
+    "historical task runs",
+    "recordings",
+    "recipes.jsonl"
+  ],
+  "contact_and_release_parameters": {
+    "ordinary_contact_surface_id": 82,
+    "flap_part_id": 237,
+    "opening_center_bin_local_xy": [
+      0.028,
+      0.0
+    ],
+    "safe_can_center_world_z": 1.29,
+    "contact_can_center_world_z": [
+      1.172,
+      1.147
+    ],
+    "contact_speed_m_s": 0.03,
+    "guard_threshold": 0.3,
+    "release": "release_in_place",
+    "open_ticks": 60,
+    "back_m": 0.03,
+    "rise_m": 0.1,
+    "near_support_max_gap_m": 0.02,
+    "near_support_min_gap_m": -0.003,
+    "flap_motion_min_deg": 1.0,
+    "flap_motion_min_center_m": 0.0005,
+    "support_plane_gate": "Analytic cylinder lowest support point on current flap top normal is within current flap face and gap is bounded. This is a near-support geometry observation, not force/contact inferred from guard."
+  },
+  "bounded_feedback": "No retries, no reselection. Fresh GT geometry may gate continuation and translate ordinary palm goals by the measured palm-to-can-center offset. S0 reference is entirely frozen; entry/exit tolerances remain defaults. Any failed required gate stops dependent sequence.",
+  "status": "unexecuted_design_closed_after_three_nominal_grasp_refusals"
+}

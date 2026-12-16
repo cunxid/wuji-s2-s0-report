@@ -1,0 +1,94 @@
+{
+  "schema": "complete_hybrid_composition_draft_v1",
+  "status": "draft_not_executable_exact_sphere_binding_unsupported",
+  "task": "t49_weigh_orange",
+  "tick_budget": 3000,
+  "target_segment_id": 88,
+  "support_segment_id": 84,
+  "full_chain": [
+    "get_observation/locate_objects; verify initial current scene and target",
+    "construct and prepare the single selected paired S0 interval before any motion",
+    "ordinary grasp_scripted using exactly the accepted preview parameters with0.18m lift",
+    "ordinary bounded hold and observed entry gate",
+    "execute_inhand_interval exactly once by frozen ID",
+    "observe and verify S0 completion/retention/ordinary exit",
+    "ordinary move_to_pose to transfer the held orange above scale center",
+    "ordinary set_down with release=False and center-disc support gate",
+    "ordinary release_in_place",
+    "ordinary stationary hold to observe stable supported orange and hand clearance"
+  ],
+  "s0_instruction": "Keep the orange held between the fingers, turn it through one complete forward revolution relative to the palm to inspect its skin all around, and finish in a stable retained grasp. Keep the wrist steady and avoid external contact.",
+  "s0_keys": {
+    "times_s": [
+      0,
+      1,
+      4,
+      7,
+      10,
+      13,
+      14
+    ],
+    "signed_turn_degrees": [
+      0,
+      0,
+      90,
+      180,
+      270,
+      360,
+      360
+    ],
+    "axis": "fixed expected-entry palm transverse axis; explicit world axis after preview",
+    "palm": "constant conditional nominal lifted wrist pose",
+    "object_position_world": [
+      -0.4,
+      -0.4,
+      1.1089979032794355
+    ],
+    "object_quaternion_entry_wxyz": [
+      0.7481627835679742,
+      0.5259738360822698,
+      0.4044798796488178,
+      0.0
+    ],
+    "mode": "object",
+    "finger_reference": "await public pure-helper semantics; no post-motion data substitution"
+  },
+  "placement_geometry": {
+    "tray_center_xy_m": [
+      -0.27,
+      -0.2
+    ],
+    "tray_disc_top_z_m": 1.0419999601899896,
+    "tray_rim_top_z_m": 1.050999960239117,
+    "orange_radius_m": 0.035,
+    "nominal_carry_object_center_z_m": 1.1089979032794355,
+    "nominal_carry_bottom_clearance_over_rim_m": 0.022997943040318436,
+    "nominal_supported_center_z_m": 1.0769999601899896,
+    "max_center_radial_error_m": 0.024,
+    "clearance_basis": "0.069m observed tray radius minus0.035m orange radius minus0.010m margin"
+  },
+  "candidate_policy": {
+    "grasp_previews_requested": 1,
+    "targeted_ik_variants_used": 0,
+    "max_targeted_ik_variants": 3,
+    "ik_row_selection": "first ranked row with exactly seven finite values; fixed before motion",
+    "s0_candidates": 1,
+    "physical_rehearsal": 0,
+    "freeze_before_motion": true,
+    "regeneration_or_reselection_after_motion": false,
+    "grasp_previews_executed": 0,
+    "grasp_previews_canceled_before_launch": 1
+  },
+  "score_policy": {
+    "ordinary_F": null,
+    "ordinary_scope": "not_applicable",
+    "selected_S0_F": null,
+    "selected_S0_scope": "unknown_held_entry_unvalidated"
+  },
+  "limitations": [
+    "Nominal grasp endpoint and expected object transform are conditional, not observed capture.",
+    "A 360-degree turn needs continuous rotation evidence; identical endpoint orientation is insufficient.",
+    "All-round inspection and actual scale load/effect remain physical measurements."
+  ],
+  "reference_status": "timing_and_turn_intent_only_no_numeric_palm_keys_no_generated_reference"
+}

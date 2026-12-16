@@ -1,0 +1,205 @@
+{
+  "schema": "hybrid_frozen_task_plan_v1",
+  "task": "t45_pepper_mill",
+  "start_utc": "2026-12-16T08:42:28.940110Z",
+  "deadline_utc": "2026-12-16T09:12:28.940110Z",
+  "instruction": "Place the pepper mill in its manual grinding collar above the soup. Turn it clockwise about three full turns to feed and grind the pepper, then release it in the collar.",
+  "perception_source": "simulator_ground_truth",
+  "initial_tick": 0,
+  "target_object_id": 90,
+  "collar_object_id": 92,
+  "selection": "Same top facing-region geometry as accepted candidate3, corrected to retain the whole200 mm target90. Updated full-geometry readonly plan accepted; no native execution has selected candidates. First preparation was refused at0ticks; this is one separately recorded geometry repair, not a replacement first result.",
+  "stages": [
+    {
+      "skill": "prepare_inhand_interval",
+      "controller": "readonly",
+      "before_first_motion": true,
+      "interval_id": "t45_pepper_clockwise3_repair01",
+      "reference": "paired_keys.json",
+      "F": null,
+      "F_scope": "held_entry_unknown",
+      "entry_is_expected_not_observed": true,
+      "position_tolerance_m": 0.01,
+      "rotation_tolerance_deg": 10.0,
+      "joint_tolerance_rad": 0.15,
+      "speed_limit_m_s": 0.1,
+      "spin_limit_rad_s": 1.0,
+      "history_ticks": 8,
+      "transition_ticks": 10,
+      "surface_object_id": 92,
+      "surface_part_ids": [
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "expected_arm_joints": [
+        1.1755713667577232,
+        -1.5438581154605933,
+        -1.3720508931503075,
+        -2.3019422173598523,
+        1.684316349364112,
+        0.1656791053245738,
+        -1.133053155067387
+      ],
+      "expected_arm_selection": "First accepted fixed entry IK solution, closest in Euclidean joint distance to the accepted nominal grasp terminal. Different live arm branch must stop at the frozen0.15-rad gate; no rebind.",
+      "fixed_ik_hand": "close",
+      "live_grasp_mode": "firm_dynamic"
+    },
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "request": {
+        "name": "top_region_yaw0_gap035_full_object",
+        "target_pose": {
+          "position": [
+            -0.39787495493989566,
+            -0.39973443208676207,
+            1.067501495149756
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "held_object_id": 90,
+        "args": {
+          "approach": [
+            0,
+            0,
+            -1
+          ],
+          "palm_yaw_deg": 0,
+          "palm_gap_m": 0.035,
+          "size_m": [
+            0.045719487743364706,
+            0.04753188069359432,
+            0.045
+          ],
+          "preshape": "cup",
+          "closure": "close",
+          "squeeze": 1.0,
+          "close_ticks": 50,
+          "lift_m": 0.2
+        }
+      },
+      "expected_effect": "Retained complete mill with measured support separation. Require SkillResult verification and current object90 origin rise at least0.18 m.",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "target_pose": {
+        "position": [
+          -0.38087052520358655,
+          -0.1897304198202978,
+          1.3250014951497557
+        ],
+        "quaternion_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865475,
+          0.0
+        ],
+        "frame": "world"
+      },
+      "tolerance_m": 0.01,
+      "expected_effect": "Carry upright mill above the collar while retaining its whole geometry.",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "hold",
+      "controller": "ordinary",
+      "duration_s": 0.6,
+      "expected_effect": "Stabilize current grasp before measured S0 entry gate.",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "interval_id": "t45_pepper_clockwise3_repair01",
+      "reference_key_sha256": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+      "duration_s": 33.4,
+      "signed_object_world_turn_deg": -1080,
+      "wrist_turn": "Twelve0\u2192-30\u21920 degree ratchets, with paired wrist orbital translation about the mill axis.",
+      "expected_effect": "Retain and rotate the mill clockwise while suspended2mm above the floor inside the collar. No claim of loaded floor contact; grinding/feed effect remains separate from tracking.",
+      "F": null,
+      "F_scope": "held_entry_unknown",
+      "grinding_reference_z": 1.136002,
+      "floor_gap_m": 0.002
+    },
+    {
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "open_ticks": 60,
+      "back_m": 0.1,
+      "rise_m": 0.08,
+      "look": true,
+      "expected_effect": "Open and withdraw at the frozen centered height, allowing the mill to settle2mm onto the collar floor.",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "get_observation",
+      "controller": "readonly",
+      "expected_effect": "Require current object90 root height within1mm of floor seating and within5mm of the collar axis. This is geometry evidence, not direct contact or grinding evidence."
+    }
+  ],
+  "contact_rationale": "274/275 are collar floor/flange collision meshes; 276\u2013307 are lower and upper inner walls. No visual part308/309, bracket310/311, hand or arm contact exemption.",
+  "feedback": "Only measured gate accept/stop and each ordinary skill\u2019s existing checked path to its frozen pose. No new keypoints, re-selection, retry, reset, physical weld/attachment or alternative candidate after motion.",
+  "no_rehearsal": true,
+  "reference_choice_before_motion": true,
+  "first_result_immutable": true,
+  "held_geometry": "Both current target90 parts270/271 preserved in loader; full200 mm box retained by ordinary attachment.",
+  "ordinary_experience_used": false,
+  "s0_experience": "s0_guidance_used.json",
+  "limitations": [
+    "Nominal C/I does not prove physical capture.",
+    "Held-entry S0 F is unknown.",
+    "Exact-mesh coarse turn examples offer no positive loaded-collar or1080-degree evidence.",
+    "Collar radial clearance is about2.5 mm; seating and pressure are unvalidated.",
+    "S0 handoff and ordinary release do not by themselves prove pepper grinding.",
+    "Repaired grinding reference has a2mm floor gap; unloaded rotation may not feed or grind pepper. Successful release height does not establish grinding."
+  ],
+  "interface_repair": "Same fixed IK poses use supported static close posture; firm is a dynamic live gripping mode. Reference fingers use static close guidance; host must retain real firm targets/history during handoff.",
+  "program": "program.py",
+  "reference_key_sha256": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+  "attempt_label": "development_repair01",
+  "first_choice_program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/program.py",
+  "repair_basis": "repair_basis.json"
+}

@@ -1,0 +1,98 @@
+{
+  "status": "unexecuted_best_draft_closed_after_third_pregrasp_refusal",
+  "task_id": "t24_salt_shaker",
+  "selected_controller": "planned S0 object mode; not prepared or executed",
+  "stages": [
+    {
+      "step": 0,
+      "skill": "prepare_inhand_interval",
+      "ticks": 0,
+      "condition": "all current-geometry keypoints and exact body-frame loader binding frozen before motion",
+      "reversible": true
+    },
+    {
+      "step": 1,
+      "skill": "grasp_scripted",
+      "request": "grasp_request_3.json",
+      "ticks": "nominal trajectory rows, pending",
+      "condition": "current capture and50mm support separation",
+      "reversible": true
+    },
+    {
+      "step": 2,
+      "skill": "hold",
+      "duration_s": 0.4,
+      "ticks": 20,
+      "condition": "stable retained palm-relative geometry",
+      "reversible": true
+    },
+    {
+      "step": 3,
+      "skill": "move_to_pose",
+      "goal": "outside-mouth staged wrist derived from nominal grip; body center[-.445,-.17,1.035]",
+      "ticks": 400,
+      "condition": "retained object, outside shelf wall, planned finite IK branch",
+      "reversible": true
+    },
+    {
+      "step": 4,
+      "skill": "hold",
+      "duration_s": 0.4,
+      "ticks": 20,
+      "condition": "stable measured frozen S0 entry",
+      "reversible": true
+    },
+    {
+      "step": 5,
+      "skill": "execute_inhand_interval",
+      "ticks": 800,
+      "goal": "settle; tip120deg and translate into opening; axial60deg roll above front steak patch; withdraw and return upright while retaining axial60deg; stable exit",
+      "condition": "measured turn_success and retained; salt effect inspected separately",
+      "reversible": false
+    },
+    {
+      "step": 6,
+      "skill": "move_to_pose",
+      "goal": "nominal lifted pickup wrist",
+      "ticks": 400,
+      "condition": "retained upright shaker over original tray",
+      "reversible": true
+    },
+    {
+      "step": 7,
+      "skill": "set_down",
+      "release": false,
+      "goal": "original shaker XY on tray#80 topz.94",
+      "ticks": 300,
+      "condition": "current stable bottom/support match before release",
+      "reversible": true
+    },
+    {
+      "step": 8,
+      "skill": "release_in_place",
+      "back_m": 0,
+      "rise_m": 0,
+      "ticks": 50,
+      "condition": "open hand; shaker stays supported and upright",
+      "reversible": false
+    },
+    {
+      "step": 9,
+      "skill": "retreat",
+      "distance_m": 0.1,
+      "ticks": 200,
+      "condition": "clear final image, empty hand, unchanged upright shaker and neighbors",
+      "reversible": true
+    }
+  ],
+  "reserve_ticks": 500,
+  "tick_budget": 3750,
+  "stop_conditions": [
+    "third nominal grasp refused",
+    "frozen IK/reference preparation refused",
+    "missing pickup/retention/entry/exit/support evidence",
+    "task wall-clock deadline or insufficient remaining control ticks"
+  ],
+  "salt_effect_policy": "Observed transfer is required for a task claim. No extra shaking or unplanned retry if unknown; complete only the frozen upright cleanup if retention is established.",
+  "numeric_targets_are": "geometry-derived draft only, not selected/frozen references"
+}

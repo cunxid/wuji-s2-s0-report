@@ -1,0 +1,92 @@
+{
+  "schema": "full_chain_contract_draft_v1",
+  "task": "t11_spray_mirror",
+  "instruction_source": "t11_initial/public_initial.json",
+  "controller_routing": [
+    {
+      "stage": "prepare",
+      "controller": "none",
+      "effect": "Compile and pin the complete S0 reference and prepare its once-only ID before motion"
+    },
+    {
+      "stage": "grasp_lift",
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "target_root_id": 88,
+      "target_region": "chosen 0-tick geometry plan",
+      "effect": "retain bottle and separate it from stand by lifting 0.08 m",
+      "exit": "held=yes plus root displacement and lower bound above stand; closure/load is insufficient"
+    },
+    {
+      "stage": "settle_entry",
+      "skill": "hold",
+      "controller": "ordinary",
+      "duration_s": 0.6,
+      "effect": "measure retained support-free grasp and root-to-palm drift",
+      "exit": "held=yes; lower bound above stand; 0.015 m or less root-to-palm translational drift; reference compatibility"
+    },
+    {
+      "stage": "half_turn",
+      "skill": "inhand_reorient",
+      "controller": "s0",
+      "mode": "object",
+      "duration_s": 8.0,
+      "effect": "turn bottle 180 degrees about upright long axis relative to stationary palm",
+      "reference": "1.0 s settle + 6.0 s turn + 1.0 s settle; fixed world palm; paired physical-root pose",
+      "exit": "tool success, held=yes, measured relative turn>=150 degrees, object final orientation error<=25 degrees, support separation"
+    },
+    {
+      "stage": "carry",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "delta_world": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "effect": "bring nozzle to about0.216 m ray distance from mirror",
+      "binding": "one fixed local displacement from measured S0 exit; no candidate reselection",
+      "exit": "wrist arrival and retained bottle"
+    },
+    {
+      "stage": "spray_hold",
+      "skill": "hold",
+      "controller": "ordinary",
+      "duration_s": 2.0,
+      "effect": "retain bottle facing glass for automatic spray; trigger needs no finger action",
+      "exit": "retention; actual spray separately measured, no effect inferred from ok"
+    },
+    {
+      "stage": "set_down",
+      "skill": "set_down",
+      "controller": "ordinary",
+      "at_world": [
+        -0.28,
+        0.28,
+        0.89
+      ],
+      "release": false,
+      "effect": "lower onto counter 0.16 m farther inward than stand",
+      "exit": "observed bottle bottom within0.015 m of counter top and intended XY placement"
+    },
+    {
+      "stage": "release",
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "open_ticks": 35,
+      "back_m": 0.0,
+      "rise_m": 0.0,
+      "look": false,
+      "effect": "let go without dragging; bottle may lie",
+      "exit": "observed bottle remains on intended counter area; held=no"
+    }
+  ],
+  "bounded_feedback": "Only fresh public observations, stop gates and declared rigid displacement binding. No reference regeneration, alternate candidate, automatic retry, or extra recovery.",
+  "F": {
+    "ordinary": "not_applicable",
+    "S0": "unknown held-entry domain"
+  },
+  "physical_limits": "S0 held-entry half-turn and this bottle mesh are unqualified; sanitized unloaded 60-degree cylinder examples are advice only.",
+  "status": "illustrative_only_static_admission_blocked",
+  "native_motion_authorized_by_this_artifact": false
+}

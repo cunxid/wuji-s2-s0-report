@@ -1,0 +1,105 @@
+{
+  "schema": "t43_public_geometry_plan_v1",
+  "instruction": "Join the two dots on the chalkboard with a chalk line. The chalk stands tip-up in its block: flip it over in your fingers so the drawing end points down before you draw.",
+  "input_source": "simulator_ground_truth",
+  "chalk_object_id": 96,
+  "physical_root_pose": [
+    -0.446670793725445,
+    -0.47999926114087693,
+    0.9894995652573738,
+    0.9999999997558373,
+    -4.222733645890572e-06,
+    -2.1690765282337366e-05,
+    6.068299426940012e-08
+  ],
+  "collision_part_ids": [
+    471
+  ],
+  "drawing_tip_local": [
+    0.0,
+    0.0,
+    0.0875
+  ],
+  "whole_object_bounds_root": [
+    [
+      -0.015,
+      -0.015,
+      -0.0875
+    ],
+    [
+      0.015,
+      0.015,
+      0.0875
+    ]
+  ],
+  "support_object_id": 95,
+  "support_top_z": 0.9426989706433636,
+  "board_object_id": 89,
+  "board_surface_part_id": 246,
+  "board_surface_root_pose": [
+    -0.36,
+    -0.24,
+    0.958652,
+    0.9762959252079247,
+    0.0,
+    0.2164399834189664,
+    0.0
+  ],
+  "board_normal_world": [
+    0.42261826174069944,
+    0.0,
+    0.9063077870366499
+  ],
+  "dot_world_positions_from_image_plane_intersections": [
+    [
+      -0.35666099775885096,
+      -0.1655306247040628,
+      0.9570949976843555
+    ],
+    [
+      -0.357866391127808,
+      -0.31556157280794755,
+      0.9576570818433894
+    ]
+  ],
+  "dot_measurement": {
+    "image": "head_rgb.jpg",
+    "camera_pixels_uv": [
+      [
+        519.6221234794408,
+        278.29736127435524
+      ],
+      [
+        606.5492479511751,
+        278.8147453448093
+      ]
+    ],
+    "method": "visible dot centroid mapped into native image and ray intersected with current main board plane"
+  },
+  "selected_route": [
+    "ordinary free pickup",
+    "object-mode S0 transverse reorientation and free-space transport",
+    "ordinary retained-tool contact path",
+    "ordinary hold"
+  ],
+  "s0_mode": "object",
+  "requested_flip_degrees": -155.0,
+  "flip_axis_world": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "drawing_clearance_m": 0.09,
+  "draw_speed_m_s": 0.03,
+  "F_ordinary": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "F_s0": {
+    "value": null,
+    "scope": "s0_interval",
+    "reason": "held-entry inference unqualified"
+  },
+  "bounded_feedback": "After the fixed S0 interval succeeds, bind the frozen world contact line to the measured tip-to-palm translation once. Require retained grasp, support separation, final root/palm pose compatibility and final tip direction; no retry or new S0 reference.",
+  "clearance_reason": "Clear the conservative whole-interval tool envelope above the tilted board bounds."
+}

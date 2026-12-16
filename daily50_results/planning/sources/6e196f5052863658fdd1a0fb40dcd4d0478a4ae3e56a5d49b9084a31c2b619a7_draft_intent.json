@@ -1,0 +1,50 @@
+{
+  "schema": "t29_draft_intent_v1",
+  "status": "blocked_before_motion",
+  "selection": null,
+  "complete_executable_chain": false,
+  "sequence": [
+    {
+      "stage": 1,
+      "controller": "ordinary",
+      "skill": "grasp_scripted",
+      "intent": "Acquire black handle region and lift 0.10 m while retaining complete root87 geometry.",
+      "entry": "Current root87 pose and collision geometry.",
+      "completion": "Measured retained lighter, support separation and stable grip.",
+      "status": "all_four_static_candidates_refused"
+    },
+    {
+      "stage": 2,
+      "controller": "s0",
+      "skill": "inhand_reorient + inhand_finger_intent",
+      "mode": "full",
+      "intent": "Maintain the handle grasp, raise wrist while rotating lighter 90 degrees relative to palm until local+Z points world-down, then flex thumb on the visibly inferred side-button face while other fingers retain support.",
+      "entry": "Frozen expected grasp pose/joints and measured entry compatibility; currently unavailable.",
+      "completion": "Measured relative turn and retention; thumb contact and ignition remain independent measurements.",
+      "status": "not_prepared_unreached",
+      "F": null,
+      "F_scope": "unknown_held_entry"
+    },
+    {
+      "stage": 3,
+      "controller": "ordinary",
+      "skill": "move_to_pose",
+      "intent": "Carry tip-down lighter over lantern opening while retaining terminal thumb command.",
+      "entry": "Measured S0 exit and retained lighter.",
+      "completion": "Tip above roof with full hand/tool clearance.",
+      "status": "unreached"
+    },
+    {
+      "stage": 4,
+      "controller": "ordinary",
+      "skill": "tool_contact_path",
+      "intent": "Lower the lighter tip through the opening toward the inferred wick; hold briefly, then withdraw.",
+      "entry": "Observed lighter and wick geometry; prechecked corridor and bounded contact.",
+      "completion": "Measured tip-to-wick gap, visible ignition, retention and withdrawal independently.",
+      "status": "unreached"
+    }
+  ],
+  "reference_status": "No keypoints or dense reference constructed because no feasible expected grasp entry was available.",
+  "densification_contract_from_operator": "Shared smoothstep progress for XYZ, quaternion SLERP and fingers; inclusive 50 Hz samples.",
+  "button_geometry_limit": "No separate button geometry in current public observation; inferred surface is not verified."
+}

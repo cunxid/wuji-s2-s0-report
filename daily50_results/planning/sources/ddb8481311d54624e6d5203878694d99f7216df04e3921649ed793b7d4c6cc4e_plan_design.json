@@ -1,0 +1,254 @@
+{
+  "schema": "frozen_hybrid_plan_design_v1",
+  "status": "frozen_pending_host_preparation",
+  "task": "t37_box_cutter",
+  "start_utc": "2026-12-16T09:56:56.569585Z",
+  "deadline_utc": "2026-12-16T10:26:56.569585Z",
+  "tick_budget": 3750,
+  "source_policy": {
+    "allowed": "Current public observation and geometry, neutral public procedure/signatures, pinned coarse guidance; no task metadata, judge, history, source bodies or rehearsal.",
+    "scene_reset_during_chain": false,
+    "native_attempts_planned": 1,
+    "repair_limit": 1,
+    "grasp_variants_total": 4
+  },
+  "runtime_pin": {
+    "name": "shared_runtime_pins_entry_alignment.json",
+    "sha256": "0a77edcfc06fb8c3cd381ab99e7249df1b32453a51d1902d587ad4cfd68a32f3"
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "s0": {
+      "value": null,
+      "scope": "held_entry_interval",
+      "reason": "No compatible held-entry S0 predictor is validated."
+    }
+  },
+  "experience": {
+    "guidance_sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "exact_mesh_matches": [],
+    "examined_analogies": [
+      "exp_0b53f080f4cccb40",
+      "exp_5ee50950929b3ba7"
+    ],
+    "use": "No matching cutter evidence. Rectangular-tool examples motivate an explicit retained exit gate; they supply no acquisition pose, route or validated speed.",
+    "ordinary_guidance_sha256": "f65b17ee7fae54032dc88070201272a157af5f1a4ed803d5481a8dda7b3a968f"
+  },
+  "stages": [
+    {
+      "id": "prepare",
+      "controller": "read_only",
+      "calls": [
+        "localize_object #81/#82",
+        "paired_keypoints",
+        "prepare_inhand_interval"
+      ],
+      "gate": "All refs, loader identity, full wrist corridor and expected entry accepted before first motion."
+    },
+    {
+      "id": "acquire",
+      "controller": "ordinary",
+      "calls": [
+        "grasp_scripted frozen variant",
+        "estimate_in_hand",
+        "hold .4 s"
+      ],
+      "gate": "Actual captured contents, grip load, >30 mm support separation, stable root/palm relation; false or unknown stops."
+    },
+    {
+      "id": "working_pitch",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose extended clear staging before pitch",
+        "move_to_pose 25 degrees blade down",
+        "move_to_pose remaining 20 degrees blade down"
+      ],
+      "gate": "Full retained geometry and checked motion, requested wrist arrival and retention."
+    },
+    {
+      "id": "centre_cut",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose 35 mm over seam start",
+        "tool_contact_path descend, +Y stroke, rise"
+      ],
+      "working_point_root_local": [
+        0.0,
+        0.0175,
+        0.15
+      ],
+      "target_line": [
+        [
+          -0.28,
+          -0.21,
+          0.9902
+        ],
+        [
+          -0.28,
+          0.01,
+          0.9902
+        ]
+      ],
+      "pitch_deg": 45.0,
+      "speed_m_s": 0.035,
+      "effect": "Cut/peel appearance remains a separate observation; tool path arrival does not prove cutting."
+    },
+    {
+      "id": "turn_entry",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose clear staging pose",
+        "hold .4 s"
+      ],
+      "expected_object_root": [
+        -0.3,
+        -0.4,
+        1.19
+      ],
+      "gate": "Actual continuous grasp and frozen entry pose/joint/speed/contact compatibility."
+    },
+    {
+      "id": "direction_change",
+      "controller": "s0",
+      "calls": [
+        "execute_inhand_interval once"
+      ],
+      "mode": "object",
+      "duration_s": 6.0,
+      "timing_s": [
+        0.0,
+        1.0,
+        5.0,
+        6.0
+      ],
+      "object_world_yaw_deg": -90.0,
+      "wrist_world_yaw_deg": -30.0,
+      "relative_turn_deg": -60.0,
+      "pivot": "Observed handle root; wrist rotates and translates about that fixed root.",
+      "gate": "Measured relative turn, retained grasp and controller exit; no adaptive reference generation."
+    },
+    {
+      "id": "near_end_cut",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose clear approach",
+        "tool_contact_path descend, +X stroke, rise"
+      ],
+      "target_line": [
+        [
+          -0.36,
+          -0.204,
+          0.9902
+        ],
+        [
+          -0.2,
+          -0.204,
+          0.9902
+        ]
+      ],
+      "speed_m_s": 0.035
+    },
+    {
+      "id": "far_end_cut",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose clear approach",
+        "tool_contact_path descend, +X stroke, rise"
+      ],
+      "target_line": [
+        [
+          -0.36,
+          0.004,
+          0.9902
+        ],
+        [
+          -0.2,
+          0.004,
+          0.9902
+        ]
+      ],
+      "speed_m_s": 0.035
+    },
+    {
+      "id": "knife_set_down",
+      "controller": "ordinary",
+      "calls": [
+        "move_to_pose clear table region",
+        "set_down release=True"
+      ],
+      "gate": "Observed support, empty hand and cutter at the planned table place."
+    },
+    {
+      "id": "open_left_flap",
+      "controller": "ordinary",
+      "calls": [
+        "grasp_scripted mounted front/free-edge region lift0",
+        "orbit -25 degrees",
+        "orbit -25 degrees",
+        "orbit -20 degrees",
+        "release_in_place no clearing motion"
+      ],
+      "axis_point": [
+        -0.36,
+        -0.1,
+        0.985
+      ],
+      "axis_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "observed_part": 292,
+      "gate": "Actual flap normal rotation and raised free edge; tracking is not flap movement."
+    },
+    {
+      "id": "open_right_flap",
+      "controller": "ordinary",
+      "calls": [
+        "grasp_scripted mounted front/free-edge region lift0",
+        "orbit +25 degrees",
+        "orbit +25 degrees",
+        "orbit +20 degrees",
+        "release_in_place no clearing motion"
+      ],
+      "axis_point": [
+        -0.2,
+        -0.1,
+        0.985
+      ],
+      "axis_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "observed_part": 373,
+      "gate": "Actual flap normal rotation and raised free edge; tracking is not flap movement."
+    },
+    {
+      "id": "task_observation",
+      "controller": "read_only",
+      "calls": [
+        "get_observation"
+      ],
+      "gate": "Record each seam effect independently, both flap angles/free-edge heights and knife support. Missing cut-effect evidence remains unknown."
+    }
+  ],
+  "bounded_feedback": "Before each ordinary retained contact path, bind its frozen object-local working point and desired object attitude to the current observed cutter-to-palm transform. Require unchanged parcel frame and bounded grasp drift. S0 references remain immutable absolute expected poses. Flap stages use the current pose of each fixed selected part, skip only if already open >=60 degrees, and stop if each of at most three frozen hinge arcs fails to produce observed opening.",
+  "preflight_repair": {
+    "reason": "Initial entry IK fails with folded elbow and wrist limits; extend whole staging corridor +.12 m world X.",
+    "translations_m": [
+      0.12,
+      0.0,
+      0.0
+    ],
+    "orientation_timing_and_grasp_unchanged": true,
+    "repair_count": 1,
+    "further_candidates": false
+  },
+  "selected_grasp": "handle_top_flange_clearance",
+  "grasp_preview_ticks": 357,
+  "grasp_preview_min_flange_clearance_m": 0.015587931461804809
+}

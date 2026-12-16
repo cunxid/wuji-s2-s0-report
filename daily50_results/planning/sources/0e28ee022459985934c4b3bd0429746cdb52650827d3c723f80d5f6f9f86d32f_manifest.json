@@ -1,0 +1,539 @@
+{
+  "schema": "s2_frozen_hybrid_task_chain.v1",
+  "task_id": "daily50_t15_bulb_pendant",
+  "attempt_label": "t15_repair1_development",
+  "status": "awaiting_single_repair_static_ik",
+  "planning_registered_utc": "2026-12-16T09:37:01.154050Z",
+  "hard_cumulative_deadline_utc": "2026-12-16T10:07:01.154050Z",
+  "frozen_utc": null,
+  "motion_performed_by_planner": false,
+  "target_rehearsal": false,
+  "task_tick_budget": 6000,
+  "control_hz": 50,
+  "instruction": "Fit the bulb into the pendant lamp and screw it fully in until it lights, about three full turns. Let go and leave the bulb hanging still in the holder.",
+  "physical_identity": {
+    "target_root": 84,
+    "target_part_ids": [
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232
+    ],
+    "holder_root": 88,
+    "contact_surface_part_ids": [
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307
+    ],
+    "separate_support_root": 91,
+    "perception_source": "simulator_ground_truth"
+  },
+  "frozen_sources_sha256": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_initial/public_initial.json": "8aa887ed784eb73a2827c7bb61ad6568a8b2c9bacf380ee7ef98a97ba5854d4e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_initial/geometry.json": "762eb6d623548aea04fdaecfac451e674f2f953f21848f9d46b545be427d5e56",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_initial/geometry_arrays.npz": "bf2fa066a47573ad6c43eb25d09aa28dc09b6ce3aa3105898515497402845f6a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_initial/robot_initial.json": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_initial/hand_reference_interface.json": "43eeff6c1994e3690b0eda6b9510e7a70ec3b50a41eece2eb7c1d80f144effc9",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/neutral_hybrid_signatures_0838.txt": "fafed312fffd69c3d1481c140b810eba3a8ac95d1dd3a29ac382968014f0a53e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/public_scripted_finger_postures.json": "4fb359be98e9afb38491a469e7ea5a2f43602b815b05b9e3c07ba9cf4b959c6b",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_grasp_preview_first/validation.json": "8af197bc51b3655e4f05e11cc0a8a58f4ca2964ece998c57e598fba689a1812c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_grasp_preview_first/preview_result3.json": "572c9cb26e9794839685ed71f9cb3481b303620c8bba7530797a7b630d30f418",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_loader/loader_binding.json": "42ec610e29adc1e6c9088ee99d0abb66542e1bd18b4f7d975540d36ce48513c0",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/cap/skills/library.json": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0"
+  },
+  "static_grasp_selection": {
+    "requested": 4,
+    "selected_index": 3,
+    "selected_palm_yaw_deg": 90.0,
+    "preview_ok": [
+      false,
+      false,
+      true,
+      false
+    ],
+    "selected_trajectory_digest": "323b543b7afc3bbd44c00c1f3db9c3db36e76d893b183c733915adf589311c15",
+    "nominal_only": true,
+    "physical_capture_unknown": true,
+    "further_grasp_candidates": false
+  },
+  "chain": [
+    {
+      "stage": "preflight_and_prepare",
+      "controller": "none",
+      "calls": "localize #84/#88; tick-zero solve_ik for every fixed ordinary/contact target and S0 entry; paired_keypoints; prepare_inhand_interval once",
+      "failure": "stop before motion; no alternate candidate"
+    },
+    {
+      "stage": "pickup",
+      "controller": "ordinary",
+      "skill": "grasp_scripted",
+      "grasp_region_center": [
+        -0.3,
+        -0.06,
+        0.98351
+      ],
+      "grasp_region_size": [
+        0.066,
+        0.06,
+        0.066
+      ],
+      "whole_held_geometry_root": 84,
+      "approach": [
+        0,
+        0,
+        -1
+      ],
+      "yaw_deg": 90,
+      "palm_gap_m": 0.035,
+      "preshape": "cup",
+      "closure": "close",
+      "squeeze": 1.0,
+      "close_ticks": 60,
+      "lift_m": 0.1,
+      "gate": "ok and verification.passed=True; held=yes; observed support separation and frozen pose compatibility",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "stage": "raise_and_upright",
+      "controller": "ordinary",
+      "skill": "move_to_pose",
+      "targets": [
+        {
+          "name": "raise_for_uprighting",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.3,
+            -0.1466,
+            1.2980174302606229,
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ],
+          "object_quaternion": [
+            0.7068420136911151,
+            -0.7073714495801258,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "upright_west_1",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.3337032399301635,
+            -0.15438304007875506,
+            1.2720778157680557,
+            0.6428151989857556,
+            -0.4422876214688426,
+            0.4422125504141319,
+            0.4422876214688426
+          ],
+          "object_quaternion": [
+            0.767049365792829,
+            -0.6257232718595223,
+            -7.734427247968467e-17,
+            -0.14179441981344815
+          ]
+        },
+        {
+          "name": "upright_west_2",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.36178504424052793,
+            -0.14991882510069465,
+            1.2395074189945325,
+            0.7660907394424162,
+            -0.3711310227188999,
+            0.37098316254490377,
+            0.3711310227188999
+          ],
+          "object_quaternion": [
+            0.8039407124450779,
+            -0.5250549790496456,
+            -4.5441623554298705e-17,
+            -0.2792787135613373
+          ]
+        },
+        {
+          "name": "upright_west_3",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.3808569486193899,
+            -0.13374602533663704,
+            1.2042363160087182,
+            0.8660794138221312,
+            -0.2886931514276062,
+            0.2884769966411666,
+            0.2886931514276062
+          ],
+          "object_quaternion": [
+            0.8163946671009964,
+            -0.4084265860184011,
+            -1.8431436932253575e-18,
+            -0.40827377011315014
+          ]
+        },
+        {
+          "name": "upright_west_4",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.38861765979407537,
+            -0.1078161163475955,
+            1.1705204610356672,
+            0.939741865623624,
+            -0.19747987220027738,
+            0.19720199326009394,
+            0.19747987220027738
+          ],
+          "object_quaternion": [
+            0.8040326668054812,
+            -0.27938324692241634,
+            -1.8004532326837408e-17,
+            -0.524858525746465
+          ]
+        },
+        {
+          "name": "upright_west_5",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.3841307389033837,
+            -0.0752579060350856,
+            1.1424281457724546,
+            0.9848389767350519,
+            -0.10026379578450144,
+            0.09993263937884815,
+            0.10026379578450144
+          ],
+          "object_quaternion": [
+            0.7672304793762378,
+            -0.14184749312897696,
+            -3.380339085902462e-17,
+            -0.6254891527509744
+          ]
+        },
+        {
+          "name": "upright_west_6",
+          "root": [
+            -0.3,
+            -0.04,
+            1.23
+          ],
+          "pose": [
+            -0.3679375960055684,
+            -0.04,
+            1.1233491028249512,
+            0.999999929924407,
+            0.0,
+            -0.00037436770732302005,
+            0.0
+          ],
+          "object_quaternion": [
+            0.7071067811865469,
+            3.550762114890027e-17,
+            -3.550762114890027e-17,
+            -0.7071067811865469
+          ]
+        },
+        {
+          "name": "lower_beside_holder",
+          "root": [
+            -0.3,
+            -0.04,
+            1.06
+          ],
+          "pose": [
+            -0.3679375960055684,
+            -0.04,
+            0.9533491028249512,
+            0.999999929924407,
+            0.0,
+            -0.00037436770732302005,
+            0.0
+          ],
+          "object_quaternion": [
+            0.7071067811865476,
+            0.0,
+            0.0,
+            -0.7071067811865476
+          ]
+        }
+      ],
+      "gate": "each verification.passed=True, held=yes, root within25mm/15deg of frozen expected state",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "stage": "insert",
+      "controller": "ordinary",
+      "skill": "tool_contact_path",
+      "path": [
+        [
+          -0.3679375960055684,
+          0.14,
+          0.9533491028249512,
+          0.999999929924407,
+          0.0,
+          -0.00037436770732302005,
+          0.0
+        ],
+        [
+          -0.3679375960055684,
+          0.14,
+          0.9943491028249511,
+          0.999999929924407,
+          0.0,
+          -0.00037436770732302005,
+          0.0
+        ]
+      ],
+      "surface_root": 88,
+      "speed_m_s": 0.025,
+      "gate": "verification.passed=True; held=yes; root aligned within10mm laterally",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "stage": "screw",
+      "controller": "s0",
+      "skill": "inhand_reorient",
+      "interval_id": "t15_repair1_screw_1080",
+      "reference_mode": "object",
+      "required_turn_deg": 1080.0,
+      "feed_m": 0.018,
+      "duration_s": 44.5,
+      "rows_inclusive_endpoint": 2226,
+      "initial_settle_s": 2.0,
+      "terminal_settle_s": 2.0,
+      "expected_entry_object": [
+        -0.3,
+        0.14,
+        1.101,
+        0.7071067811865476,
+        0.0,
+        0.0,
+        -0.7071067811865476
+      ],
+      "expected_entry_palm": [
+        -0.3679375960055684,
+        0.14,
+        0.9943491028249511,
+        0.999999929924407,
+        0.0,
+        -0.00037436770732302005,
+        0.0
+      ],
+      "expected_arm_joints": "Seven-joint solve_ik result at tick zero for frozen entry palm; future state is conditional, not observed.",
+      "position_tolerance_m": 0.02,
+      "rotation_tolerance_deg": 15.0,
+      "joint_tolerance_rad": 0.15,
+      "speed_limit_m_s": 0.1,
+      "spin_limit_rad_s": 1.0,
+      "history_ticks": 8,
+      "transition_ticks": 10,
+      "gate": "measured actual entry accepts/stops the sole frozen reference; retain full measured diagnostics; turn_success=True and signed path-projected progress1020..1140deg; terminal quaternion alone is insufficient",
+      "F": null,
+      "F_scope": "s0_interval",
+      "F_status": "unknown_unvalidated_held_entry"
+    },
+    {
+      "stage": "release",
+      "controller": "ordinary",
+      "skill": "release_in_place",
+      "open_ticks": 60,
+      "back_m": 0.0,
+      "rise_m": 0.0,
+      "look": false,
+      "gate": "completed turn, retained bulb and observed seating depth before opening; measured held=no after opening",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "stage": "withdraw_and_observe",
+      "controller": "ordinary",
+      "calls": [
+        {
+          "skill": "retreat",
+          "distance_m": 0.1
+        },
+        {
+          "skill": "hold",
+          "duration_s": 4.0
+        }
+      ],
+      "gate": "held=no; bulb remains at holder after4seconds; displacement<=5mm and rotation<=5deg; final image needed to judge lamp lighting",
+      "F": null,
+      "F_scope": "not_applicable"
+    }
+  ],
+  "s0_loader": {
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c214.recipe.json",
+    "recipe_sha256": "2db6fdd8d97dac898013db08be98c38a233a5eca1dd64ebcde1b81af319c1334",
+    "clip_id": "local_mocap/teleopall_dengpao66h128/dengpao66h128/dengpao66h128_20261020_171101_33s",
+    "mesh_sha256": "fee40e6c96091a211236d16e52533db4ca82cdc536e86ded2e15b07891bd932c",
+    "object_class": "dengpao66h128",
+    "startup_env": {
+      "ENGINE": "v25",
+      "S0_MODE": "object",
+      "S0_PHYSICS": "train+step",
+      "S0_SHOWN": "thing",
+      "S0_SHOWN_ASSET": "scene_geometry/fee40e6c96091a211236d16e52533db4ca82cdc536e86ded2e15b07891bd932c",
+      "V25_BANK": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_loader/bank",
+      "S0_GEOMETRY_MANIFEST": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t15_loader/compound_geometry.json"
+    }
+  },
+  "s0_experience": {
+    "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+    "capability_ids_reviewed": [
+      "exp_2aee5721f2c10764",
+      "exp_3a4a8cd9b7126f90",
+      "exp_3a8f11968c6f57b8",
+      "exp_4dd621524d7d4e7a",
+      "exp_5696da84652cb050",
+      "exp_5e54b2d60a450dcb",
+      "exp_8538c582fc8e15b1",
+      "exp_8a156dab1fd576ba",
+      "exp_90dae53edd4124de",
+      "exp_f1a60f46f6e7229a",
+      "exp_feaf6af4ff6be41a"
+    ],
+    "use": "Advisory same-asset/local-axis guidance only. Positive and negative 60-degree unloaded reset outcomes do not qualify loaded three-turn held entry. Geometry/static grasp chooses the ordinary entry; no stored pose sequence or acquisition reused.",
+    "ordinary_skills_consult_s0_experience": false,
+    "applicability_to_this_loaded_1080deg_interval": "unvalidated",
+    "recording_replay": false
+  },
+  "bounded_feedback": {
+    "candidate_selection_after_motion": false,
+    "reference_generation_after_motion": false,
+    "ordinary_targets_after_motion": "fixed world poses; existing skills only check/execute them",
+    "actual_entry_binding": "measurement accepts or stops the frozen absolute-world reference; no reference adjustment",
+    "retry": false,
+    "repair": "This is the sole separately labelled evidenced repair. No later alternative or retry is authorized in this task budget."
+  },
+  "effect_measurement": {
+    "s0_tracking_and_turn": "diagnostics.s0_interval.measured retained with relative_turn_deg,commanded_relative_deg,path_error_deg,turn_success,contact_success; contact_success may remain None",
+    "physical_effect": "Root84 at socket depth, upright, released, hand withdrawn, and unchanged over4seconds; lamp lighting separately reviewed in final camera image.",
+    "lamp_lit_public_metric": null,
+    "unreached_s0": "No S0 outcome label",
+    "controller_success_does_not_establish_task_success": true
+  },
+  "limits": [
+    "Whole chain has not been physically executed by planner.",
+    "Pre-motion IK is not a continuous collision proof for future loaded stages; ordinary skills preserve their own collision and verification checks.",
+    "A three-turn loaded S0 screw interval has no validated held-entry F.",
+    "The public API supplies no lamp-lit metric; lighting remains unknown until image review."
+  ],
+  "frozen_artifacts_sha256": {
+    "program.py": "abe6c02de92f9af8c295f19be66b6263f47965385116848729df5675972149c8",
+    "paired_keypoints.json": "7544f48189c36a7dd9899ad18db075842095440870f0431d6a34341efc909025",
+    "paired_reference_dense.npz": "488015684889576755306178b85eaf6a4f6ade164bb735b49594a0c376ddd1ce",
+    "ordinary_targets.json": "f562a7ac6ec901fc1205e2e7b2302432f402ea9543979053c0b3a3d9162f1ba6",
+    "reference_checks.json": "27f4896b7f8f3d57e048ade6e7c003f8ab10859a7dadb01f8064534534feeef8",
+    "static_ik_requests.json": "8be5c35c401fe06377a96de312c54297564f0c313d27427adc7d35b527ed1e88",
+    "repair_evidence.json": "09924ffdbad07f79eb5f7760eeebbf952723cd9652af6ce5b2e924fb0dc20331"
+  },
+  "repair_index": 1,
+  "first_result": {
+    "program_sha256": "f5fb228a2797f0823d4a73c5fa2687c0e2b1c526cb3bd216dfe6a77ea1d204b1",
+    "manifest_sha256": "4a28e03aab16755871211a0bc852dc6c720f01892d3b7a63d889176463f9fbc4",
+    "motion_ticks": 0,
+    "failure_phase": "tick-zero preflight static IK for third uprighting target",
+    "S0_reached": false,
+    "S0_outcome_label": null,
+    "evidence": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t15_first_development/repair1/repair_evidence.json"
+  },
+  "original_selected_grasp_parameters_unchanged": true
+}

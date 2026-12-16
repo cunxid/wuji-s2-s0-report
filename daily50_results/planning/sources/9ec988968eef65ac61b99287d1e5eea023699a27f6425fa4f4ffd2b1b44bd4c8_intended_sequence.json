@@ -1,0 +1,100 @@
+{
+  "schema": "unexecuted_intended_skill_sequence_v1",
+  "status": "conceptual_only_not_a_frozen_executable",
+  "source": "geometry_plan.json",
+  "instruction": "Screw loose leg into upturned stool, bare end toward empty socket, three full turns advance 6 mm, release upright.",
+  "grounded_geometry": {
+    "loose_leg_id": 80,
+    "rest_id": 79,
+    "stool_id": 81,
+    "socket_visual_id": 85,
+    "socket_xy_m": [
+      -0.36,
+      -0.34
+    ],
+    "leg_long_axis_local": [
+      0,
+      0,
+      1
+    ],
+    "bare_endpoint_local_m": [
+      0,
+      0,
+      -0.1
+    ],
+    "cap_endpoint_local_m": [
+      0,
+      0,
+      0.1
+    ],
+    "entry_object_center_z_m": 1.021,
+    "exit_object_center_z_m": 1.015,
+    "allowed_external_contact": {
+      "surface_id": 81,
+      "part_ids": [
+        240
+      ],
+      "grounding": "Physical mounting pad at empty socket center; top z0.915,90x90mm footprint.",
+      "limits": "Only retained leg may contact exact selectedpart bounds with native fixedpad; all other geometry and handcollision checks remain enabled. Socket85part273/274 are collision_disabled and confer no permission."
+    }
+  },
+  "stages": [
+    {
+      "stage": "prepare",
+      "controller": "none",
+      "effect": "Freeze all paired keypoints, dense references, and expected entry conditions before motion."
+    },
+    {
+      "stage": "grasp_lift",
+      "controller": "ordinary",
+      "effect": "Capture object 80 and separate from rest 79; stop unless retention is observed."
+    },
+    {
+      "stage": "upright_carry",
+      "controller": "ordinary",
+      "effect": "Carry through clear space and rotate the bare end down toward the socket. Preserve the full held geometry."
+    },
+    {
+      "stage": "entry_approach",
+      "controller": "ordinary",
+      "effect": "Align the center at (-0.36, -0.34, 1.021) without undeclared contact. Measured entry must match the frozen reference."
+    },
+    {
+      "stage": "screw",
+      "controller": "s0",
+      "effect": "Turn clockwise 1080 degrees about the upright axis while descending 6 mm. Verify turn and retention separately from task completion."
+    },
+    {
+      "stage": "release",
+      "controller": "ordinary",
+      "effect": "After observing an upright, supported leg, open and withdraw; observe whether it remains at the mounting point."
+    }
+  ],
+  "selected_s0_intent": {
+    "skill": "inhand_reorient",
+    "mode": "object",
+    "instruction": "Maintain the leg grasp and screw its bare end into the empty mounting socket: turn the upright leg clockwise by three full revolutions relative to the palm while palm and leg descend together by 6 mm. Finish still and retain it for ordinary release.",
+    "turn_deg": -1080,
+    "axis_world": [
+      0,
+      0,
+      1
+    ],
+    "settle_s": 1.0,
+    "turn_s": 24.0,
+    "exit_s": 1.0,
+    "quarter_turn_keypoints": true,
+    "paired_translation_m": [
+      0,
+      0,
+      -0.006
+    ],
+    "F": null,
+    "F_scope": "s0_interval",
+    "F_status": "unknown_held_entry_model_unvalidated"
+  },
+  "entry_requirements": "A selected ordinary acquisition plus observed retained grip/support separation, collision-checked upright carry, exact physical mesh binding, compatible measured controller entry, and frozen paired references are required before execution. None was established by these previews.",
+  "stop_reason": "No acquisition preview was accepted.",
+  "no_execution": true,
+  "no_trajectory_replay": true
+}

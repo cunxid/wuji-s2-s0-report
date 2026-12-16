@@ -1,0 +1,128 @@
+{
+  "schema": "t31_geometry_grounded_draft_intent_v1",
+  "status": "blocked_before_full_chain_freeze",
+  "task_id": "daily50_t31_tube_lamp",
+  "instruction": "Fit the tube lamp into both holders in its insertion orientation, then turn it a quarter turn until it lights. Release it in the clips.",
+  "geometry_source": "simulator_ground_truth",
+  "initial_tick": 0,
+  "tube": {
+    "object_id": 84,
+    "root_pose_xyzwxyz": [
+      -0.37497566469299004,
+      -0.25972989314033784,
+      0.9171410869949614,
+      0.07540892408555953,
+      0.03585505131625473,
+      0.706602295130618,
+      0.7026671373982911
+    ],
+    "physical_part_ids": [
+      401,
+      402,
+      403
+    ],
+    "collision_part_ids": [
+      402,
+      403
+    ],
+    "mesh_sha256": "6b7ed17554627fdb6361bbf021ec4e7987b9bcd2b77ce775a4380bcc78e25b8b",
+    "radius_m": 0.015,
+    "length_m": 0.25,
+    "long_axis_world": [
+      0.1569565702036969,
+      0.987604842311405,
+      -0.001144776377496548
+    ]
+  },
+  "holders": {
+    "object_id": 85,
+    "axis_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fit_from_fixed_clip_spheres": [
+      459,
+      460,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467
+    ],
+    "axis_xy_m": [
+      -0.3300000075781178,
+      0.04000000462030223
+    ],
+    "clip_heights_m": [
+      0.9835,
+      1.1735
+    ],
+    "tube_center_if_seated_m": [
+      -0.3300000075781178,
+      0.04000000462030223,
+      1.0785
+    ],
+    "outward_normal_world": [
+      0.42261722881759417,
+      -0.9063082686958878,
+      0.0
+    ]
+  },
+  "ordered_draft": [
+    {
+      "stage": "central_surface_grasp_and_lift",
+      "controller": "ordinary",
+      "api": "grasp_scripted",
+      "target_object_id": 84,
+      "full_held_geometry": true,
+      "status": "all_four_bounded_static_variants_refused"
+    },
+    {
+      "stage": "fixed_grasp_upright_orientation_and_carry",
+      "controller": "ordinary",
+      "intent": "Keep tube fixed to palm; construct explicit connected corridor in increments within the 30 degree per-call bound, with complete tool and flange clearance.",
+      "status": "not_prepared_after_grasp_refusal"
+    },
+    {
+      "stage": "seat_tube_in_both_holders",
+      "controller": "ordinary",
+      "api": "tool_contact_path",
+      "intent": "Approach along observed holder outward-normal axis and seat upright tube at both clip heights.",
+      "status": "not_prepared_after_grasp_refusal"
+    },
+    {
+      "stage": "axial_quarter_turn",
+      "controller": "s0",
+      "skill": "inhand_reorient",
+      "intent": "Maintain front-side palm clearance and retained grip while the upright tube turns 90 degrees about its own long axis inside the clips.",
+      "status": "unreached_not_prepared",
+      "F": null,
+      "F_scope": "unknown_held_entry"
+    },
+    {
+      "stage": "release_in_clips",
+      "controller": "ordinary",
+      "api": "release_in_place",
+      "intent": "Release only after supported placement and observed retention in both clips; separately observe illumination.",
+      "status": "not_prepared_after_grasp_refusal"
+    }
+  ],
+  "unresolved_geometry": "The visible tube is axially symmetric and no keyed insertion marker is resolved in the supplied image or mesh. No insertion-roll or illumination success claim is made.",
+  "execution_authorized_by_this_artifact": false,
+  "selected_paired_reference": null,
+  "selected_keypoints": null,
+  "expected_entry": "conditional future geometry only; no observed retained entry exists",
+  "entry_gate_intent": "Measured retained grasp, compatible actual wrist/object/joint state, whole corridor and exact current mesh required; unknown stops.",
+  "bounded_feedback": "accept_or_stop_frozen_stages_only; no post-motion candidate generation",
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "s0_F": {
+    "value": null,
+    "scope": "unknown_held_entry"
+  }
+}

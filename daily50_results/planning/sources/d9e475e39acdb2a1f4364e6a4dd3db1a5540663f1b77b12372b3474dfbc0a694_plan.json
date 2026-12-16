@@ -1,0 +1,237 @@
+{
+  "schema": "frozen_hybrid_plan_v1",
+  "task_id": "daily50_t09_valve_key",
+  "attempt": "t09_first_development",
+  "clock_start_utc": "2026-12-16T09:18:22.561864Z",
+  "hard_deadline_utc": "2026-12-16T09:48:22.561864Z",
+  "first_attempt_rehearsal": false,
+  "controller_policy": "hybrid",
+  "perception_source": "simulator_ground_truth",
+  "physical_tool_root_id": 93,
+  "tool_collision_parts": [
+    293,
+    294
+  ],
+  "tap_root_id": 83,
+  "contact_part_ids": [
+    248
+  ],
+  "bucket_root_id": 88,
+  "water_surface_part_id": 286,
+  "loader": {
+    "object_class": "cyl50h7_local_mocap",
+    "mesh_sha256": "30de5af49134786de50b350a86c88be1ab602b043fa418863dca6ba38fe87005",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c045.recipe.json",
+    "clip_id": "local_mocap/capture_20261009_set2/cyl50h7_local_mocap/cyl50h7__20261009T140230Z__f0-2585",
+    "thing_pose_frame": "physical_root93"
+  },
+  "geometry": {
+    "tool_root_pose": [
+      -0.33000000008945585,
+      -0.4400000072895319,
+      0.9150080021797687,
+      -0.4999999999999674,
+      0.5060978524558327,
+      0.4938268560332213,
+      0.4999999999999711
+    ],
+    "tool_center_local": [
+      0.0,
+      0.0,
+      0.013790000230073872
+    ],
+    "cylinder_radius_m": 0.025,
+    "cylinder_half_length_m": 0.035,
+    "tap_disk_top_m": 1.190000011920929,
+    "tap_axis_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "table_top_m": 0.89,
+    "bucket_inner_rim_m": 1.04
+  },
+  "ordinary_grasp": {
+    "query_file": "static_grasp_requests.json",
+    "chosen_index": 0,
+    "static_variants_used": 0,
+    "static_min_clearance_m": 0.009564472054365489,
+    "static_rows": 372,
+    "physical_capture": "unknown_until_execution"
+  },
+  "stages": [
+    {
+      "id": "pickup",
+      "controller": "ordinary",
+      "api": "grasp_scripted",
+      "parameters": {
+        "lift_m": 0.18,
+        "close_ticks": 50,
+        "palm_yaw_deg": 0.0,
+        "palm_gap_m": 0.035
+      },
+      "gate": "ok and verification.passed and diagnostics.held=yes; fresh estimate held=yes; tool lower surface above table by>=.04m"
+    },
+    {
+      "id": "settle",
+      "controller": "ordinary",
+      "api": "hold",
+      "parameters": {
+        "duration_s": 0.4
+      },
+      "gate": "retained held=yes and root translation drift<=.01m and orientation drift<=7deg"
+    },
+    {
+      "id": "align_vertical",
+      "controller": "s0",
+      "skill": "inhand_reorient",
+      "duration_s": 6.8,
+      "effect": "minimal90deg relative tilt with coordinated wrist translation through a high bypass to vertical cylinder center[-.3,-.24,1.265]",
+      "F": null,
+      "F_scope": "unknown_held_entry",
+      "entry_gate": "frozen expected palm/root poses, joints, held=yes, support separation, history and velocity gate",
+      "exit_gate": "verification.passed, fresh held=yes, tool upright<=15deg and center within.02m of goal"
+    },
+    {
+      "id": "seat_cap",
+      "controller": "ordinary",
+      "api": "tool_contact_path",
+      "parameters": {
+        "descent_m": 0.041,
+        "speed_m_s": 0.02,
+        "surface": 83
+      },
+      "gate": "retention, tool lower cap within.012m of disk top; axis<=15deg upright; xy center within.015m of disk center"
+    },
+    {
+      "id": "open_valve",
+      "controller": "s0",
+      "skill": "inhand_reorient",
+      "duration_s": 37.2,
+      "effect": "1080deg positiveworldZ relative rotation, mean30deg/s and smoothstep peak45deg/s, 0.6s stationary context at both ends",
+      "F": null,
+      "F_scope": "unknown_held_loaded_entry",
+      "surface_part_ids": [
+        248
+      ],
+      "entry_gate": "same held/support-separation gate plus observed cap seating and frozen arm/palm/root gates",
+      "exit_gate": "verification.passed and retained upright key; actual winding must be measured from public per-tick root/part poses"
+    },
+    {
+      "id": "fill_wait",
+      "controller": "ordinary",
+      "api": "hold",
+      "parameters": {
+        "max_holds": 4,
+        "duration_s_each": 5.0
+      },
+      "gate": "water top>=bucket rim-.015m, planner-defined visible filling criterion; stop waiting when observed"
+    },
+    {
+      "id": "release",
+      "controller": "ordinary",
+      "api": "release_in_place",
+      "parameters": {
+        "open_ticks": 40,
+        "back_m": 0.0,
+        "rise_m": 0.0,
+        "look": false
+      },
+      "gate": "observed empty hand and key still observed near supported cap; water criterion rechecked"
+    }
+  ],
+  "experience": {
+    "manifest": "s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+    "sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "matching_mesh_capabilities": 0,
+    "advisory_ids": [
+      "exp_032d63abb7543063",
+      "exp_1607777b52274b64"
+    ],
+    "use": "Nearest cylindrical geometry only suggests compact wrist distances; current public grasp places center approximately103mm from wrist. No recorded pose/path used. Published motion speeds are null, so30deg/s is a new conservative planning choice. Held, loaded and long-spin applicability remain unknown."
+  },
+  "assumptions": [
+    "The red physical cylindrical tool93 is the valve key; inactive decorative mesh91 is not selected.",
+    "Positive rotation about the visible vertical tap axis follows the usual opening direction.",
+    "Matching top disk and tool cap can transfer torque by physical contact; no hidden joint semantics or ideal attachment assumed.",
+    "Visible water part286 is a filling proxy, not a task verdict."
+  ],
+  "no_feedback_replanning": true,
+  "bounded_feedback": "Four5s ordinary waits at most; all reference rows and world targets frozen before first motion. No target change, new trajectory generation or candidate reselection after pickup.",
+  "measurement_scope": {
+    "ordinary": "capture/support separation, guarded cap seating, fill waiting and release",
+    "s0": "each reached interval separately: entry, signed relative rotation, retention, exit; unreached supplies no S0 label",
+    "F": "null; no calibrated held-entry model, no task-level probability",
+    "task": "public physical effect plus native record review; API ok is insufficient"
+  },
+  "preservation": {
+    "first_actual": "immutable first native execution",
+    "best_actual": "same if no later labelled execution improves physical goal; tracking alone never selects best",
+    "native_launch_owner": "parent"
+  },
+  "reference_checks": {
+    "align_rows": 341,
+    "spin_rows": 1861,
+    "quaternion_norm_max_error": 6.661338147750939e-16,
+    "numeric_literals_checked": true,
+    "native_rehearsal": false,
+    "peak_palm_speed_m_s": 0.09618777250571546,
+    "alignment_accumulated_rotation_deg": 89.9999999940122,
+    "spin_accumulated_rotation_deg": 1079.9999999630195,
+    "spin_peak_rad_s": 0.7853978401824717
+  },
+  "static_work_entry_checks": [
+    {
+      "variant": 0,
+      "palm_position": [
+        -0.383,
+        -0.24,
+        1.28400811695931
+      ],
+      "accepted": false,
+      "reason": "right_finger2_link4 at18.5506mm from tap, below default20mm free-space clearance; no margin relaxed",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t09_work_entry_ik/ik_result1.json"
+    },
+    {
+      "variant": 1,
+      "palm_position": [
+        -0.383,
+        -0.24,
+        1.29200811695931
+      ],
+      "accepted": true,
+      "reason": "targeted8mm palm rise retains nominal cap contact and changes facing gap35mm to43mm during S0 alignment",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t09_work_entry_ik_repair/ik_result1.json",
+      "collision_free_solutions": 2,
+      "margin_m": 0.02
+    }
+  ],
+  "status": "frozen_ready_for_first_native_execution",
+  "expected_spin_joints": [
+    -0.947622914934122,
+    -0.4586262456531817,
+    0.8272755297022775,
+    -2.3113912384664697,
+    -0.6165908049082819,
+    0.9722482913293178,
+    0.3548185766812189
+  ],
+  "expected_spin_joint_selection": {
+    "index": 0,
+    "distance_from_nominal_grasp_joints_rad": 2.1125522736630753,
+    "other_distance_rad": 2.8873892508046315,
+    "limitation": "Static goal collision freedom only; chain branch continuity remains conditional and actual0.15rad expected-entry gate is retained."
+  },
+  "fixed_feedback_limits": {
+    "regrasp_retries": 0,
+    "reference_reselection": 0,
+    "ordinary_fill_wait_max_s": 20.0,
+    "entry_joint_tolerance_rad": 0.15,
+    "entry_position_tolerance_m": 0.02,
+    "entry_rotation_tolerance_deg": 15.0,
+    "minimum_measured_relative_turn_deg": {
+      "align": 75.0,
+      "spin": 1000.0
+    }
+  }
+}

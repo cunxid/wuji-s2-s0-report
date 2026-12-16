@@ -1,0 +1,94 @@
+{
+  "instruction": "Crack the walnut with the hammer. Roll the hammer a quarter turn in your fingers on the way to the nut, so the flat striking face comes down on the walnut.",
+  "task": "daily50_t02_crack_walnut",
+  "budget": {
+    "start": "2026-12-16T10:05:39.616828Z",
+    "deadline": "2026-12-16T10:35:39.616828Z",
+    "clock_reset": false
+  },
+  "perception": "simulator_ground_truth",
+  "selected_objects": {
+    "hammer": 80,
+    "walnut": 83,
+    "support": 81,
+    "board_rim": 82
+  },
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "s0_F": {
+    "value": null,
+    "scope": "s0_interval",
+    "status": "unknown_held_entry_model_unvalidated"
+  },
+  "reference_design": {
+    "axis": "hammer physical root local +Z handle centerline",
+    "relative_turn_deg": 90,
+    "contact_face": "flat head +Y end of part319",
+    "initial_axis_world": [
+      0.066328,
+      0.997798,
+      2.8e-05
+    ],
+    "motion": "0.6s settle; 6s coordinated palm/root translation and +90deg object roll; 0.8s settle",
+    "interpolation": "50Hz inclusive; shared smoothstep xyz/fingers and quaternion SLERP",
+    "handoff": "nominal conditional future entry only; actual observed gates before execute",
+    "interpolation_verified": "neutral signature supplied by operator: shared smoothstep XYZ/fingers plus quaternion SLERP, 50Hz inclusive"
+  },
+  "advisory": {
+    "capability_ids": [
+      "exp_a4951461e08c52fd"
+    ],
+    "scope": "coarse turn speed and direction only; different geometry hash and reset-ground initialization; held acquisition remains unvalidated",
+    "mean_command_deg_s": 15,
+    "continuous_turn_active_seconds": 6
+  },
+  "geometry_reasoning": {
+    "observed_handle_region_world_xyz": [
+      -0.418954,
+      -0.430047,
+      0.901555
+    ],
+    "handle_root_local_grasp_z_m": 0.0195,
+    "initial_support_z_m": 0.89,
+    "walnut_top_z_m": 0.9360474,
+    "strike_face_local_m": [
+      0,
+      0.042629,
+      0.143
+    ],
+    "s0_exit_face_above_walnut_m": 0.06,
+    "ordinary_contact_descent_m": 0.068,
+    "contact_path_speed_m_s": 0.08,
+    "contact_stroke_limit": 2,
+    "task_effect": "Separate observed original-solid disappearance and at least two physical fragment bodies above support near walnut; retain unknown when evidence absent"
+  },
+  "stages": [
+    "tick0 localize #80/#83; plan selected grasp; prepare one frozen S0 interval",
+    "ordinary top handle grasp with whole hammer carried geometry; lift 150mm",
+    "observe retained object above support; hold 0.4s; require relative pose drift <=12mm/12deg and held=yes",
+    "execute once selected S0 interval; require measured retained and turn_success",
+    "ordinary two bounded down/up contact strokes at current walnut spatial surface, no replan/retry",
+    "hold and observe physical fracture; preserve unknown or failure separately from S0"
+  ],
+  "bounded_feedback": {
+    "post_s0_translation_correction_m": 0.04,
+    "purpose": "align observed flat face to frozen walnut hover point, orientation unchanged",
+    "nut_drift_limit_m": 0.012,
+    "contact_strokes": 2,
+    "early_stop": "observe physical fracture or any guard/retention failure after each stroke",
+    "no_reference_reselection": true
+  },
+  "status": "closed_static_grasp_refusal_unexecuted_unbound",
+  "selected_candidate": null,
+  "candidate_count": 4,
+  "entry_binding": {
+    "palm_pose": null,
+    "arm_joints": null,
+    "status": "unavailable_no_admitted_grasp"
+  },
+  "motion_ticks": 0,
+  "S0_outcome_label": null,
+  "F_outcome_label": null
+}

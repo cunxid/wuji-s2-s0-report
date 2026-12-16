@@ -1,0 +1,252 @@
+{
+  "task_id": "daily50_t07_battery_cover",
+  "label": "t07_first_development",
+  "status": "deferred_before_motion_selected_grasp_ik_refused_and_cover_path_unresolved",
+  "instruction": "Unscrew the toy's captive battery-cover screw about three full turns and open the cover. Put the screwdriver down afterwards.",
+  "execution_authorized": false,
+  "native_rollouts": 0,
+  "generation_rollouts": 0,
+  "task_motion_ticks": 0,
+  "rehearsal": false,
+  "whole_chain_freeze_complete": false,
+  "S0_reference_generated": false,
+  "S0_reference_hashes": [],
+  "input_manifest": "input_manifest.json",
+  "geometry_features": "geometry_features.json",
+  "grasp_preview_request": "grasp_preview_request.json",
+  "public_scope": "Only designated public observations, geometry arrays/images, signatures, mechanics, skill library, and harness AGENTS instructions. No implementation, task JSON, rules, judge, evaluation, snapshots, history, or model internals read.",
+  "blocked_compositions": [
+    {
+      "id": "selected_grasp_ik_refused",
+      "required": "A feasible nominal acquisition path and expected terminal wrist pose for the one declared grasp candidate.",
+      "available": {
+        "preview_error": {
+          "code": "ik_unreachable",
+          "message": "no inverse-kinematics solution: the best seed stays 12.4 mm and 131.8 degrees from the pose; joint 7 at the limit",
+          "recoverable": true,
+          "details": {
+            "seeds": 96,
+            "converged": 0,
+            "ik_solutions": 0,
+            "ik_iterations": 3813,
+            "goal_distance_from_shoulder_m": 0.6112269991041998,
+            "joint_positions": [
+              2.3913682933835885,
+              1.3438867939420764,
+              -1.4925609742399526,
+              -0.2366240268004178,
+              1.7734681906976526,
+              -0.20600656355307811,
+              1.3413599999999999
+            ],
+            "joint_positions_are": "nearest_found",
+            "joints_at_limit": [
+              7
+            ],
+            "best_residual_mm": 12.427000540312193,
+            "best_residual_deg": 131.76123340081435
+          }
+        },
+        "nominal_terminal_pose": null
+      },
+      "effect": "Do not execute this candidate or fabricate expected S0 entry. No alternate pose search or task motion follows."
+    },
+    {
+      "id": "cover_contact_purchase_unresolved",
+      "required": "A geometrically specified ordinary pulling/prying purchase on cover body90 with a frozen collision-checked path, followed by measured opening relative to housing89.",
+      "available": {
+        "free_edge_part_id": 339,
+        "free_edge_body_y_m": -0.044500010513665436,
+        "edge_half_width_m": 0.0295,
+        "maximum_free_edge_radius_from_disk_axis_m": 0.0396547852177142,
+        "disk_radius_m": 0.04,
+        "front_approach_edge_occluded_by_collision_disk": true,
+        "side_seam_m_approximately": 0.001,
+        "backing_housing_parts": [
+          324,
+          325,
+          326,
+          327,
+          328
+        ],
+        "conclusion": "A front approach to the complete free edge intersects disk377. The side seams are narrow and the cover rear is backed by housing. No specific retained-tool purchase and collision-checked pry path has been selected. This is an unresolved current composition, not proof that all ordinary cover-opening motions are impossible."
+      },
+      "effect": "tool_contact_path exists, but a viable cover-opening path has not been selected. No proxy-held cover, hidden joint axis or presumed opening effect is substituted."
+    }
+  ],
+  "intended_controller_choice": {
+    "ordinary_stages": [
+      "handle acquisition",
+      "lift and carry",
+      "rigid wrist alignment",
+      "guarded tip engagement",
+      "cover contact operation",
+      "support placement",
+      "release",
+      "withdrawal"
+    ],
+    "selected_S0_stage": "Three cumulative counterclockwise turns of screwdriver relative to palm with tip engagement; coordinated axial wrist motion and relative object rotation.",
+    "S0_mode": "object, conditional on the completed contact schema; no independent finger press is requested.",
+    "full_mode": "Not selected: no single-finger action while retaining the tool is required. If engineering requires explicit finger steering for this skill, the compatible full-mode references must be supplied before freeze; do not relabel an object-mode reference.",
+    "F": null,
+    "F_scope": "s0_interval_unknown; ordinary not_applicable"
+  },
+  "whole_chain_intent": [
+    {
+      "stage": 0,
+      "action": "Observe and bind all public IDs, loader, surface parts, initial supports and tool functional point. Preview grasp and use at most3 predeclared read-only IK variants if needed. Generate all S0 keys and prepare every interval at tick0.",
+      "gate": "Resolved public contact and loader interfaces, then feasible declared grasp preview and actual expected wrist pose/IK row0, then complete cover contact path. Current grasp candidate was refused, so no chain/reference freeze or motion."
+    },
+    {
+      "stage": 1,
+      "action": "Ordinary grasp_scripted on declared handle region with held_object95, lift0.08m.",
+      "gate": "Skill result plus measured removal from cradle, in-hand observation, grip load, tool identity and retained functional geometry."
+    },
+    {
+      "stage": 2,
+      "action": "Ordinary move/rigid reorientation to frozen staging pose, then bounded tool contact approach to selected screw surface.",
+      "gate": "Measured wrist and tool relative pose, tip-axis/position, stable grasp, collision/guard evidence; object-center arrival never substitutes for tip engagement."
+    },
+    {
+      "stage": 3,
+      "action": "One selected S0 interval would express entry settle, three cumulative turns, simultaneous bounded axial wrist movement and object/palm rotation, and stable exit; selected surface377 has per-tick pose trace. No reference generated because the current acquisition and opening composition are not viable.",
+      "gate": "Measured entry pose/joints/velocities/contact/load meet frozen tolerances; consume ID once. Stop for slip, contact loss, overload or unknown retention; no generation or reselection aftermotion."
+    },
+    {
+      "stage": 4,
+      "action": "Analyze selected part377 surface_path per tick for signed unwrapped cumulative rotation about the observed axis, separately from tool/controller tracking. Also inspect fresh housing/cover poses to detect bulk toy motion; then use a frozen ordinary withdrawal if gates pass.",
+      "gate": "Three-turn physical screw movement must be measured separately from screwdriver/controller tracking. Endpoint quaternion alone cannot establish3turns."
+    },
+    {
+      "stage": 5,
+      "action": "Ordinary tool_contact_path on a declared cover purchase would open the cover, followed by observed displacement/rotation relative to housing. This current composition has no justified purchase/path and remains unsupported.",
+      "gate": "Measured cover displacement/rotation relative to housing and exposed interior/edge gap, toy remains supported. Tool arrival or screw movement alone is insufficient."
+    },
+    {
+      "stage": 6,
+      "action": "Ordinary set_down(release=False) at a frozen observed free support region.",
+      "gate": "Measured support contact, low tool motion and intended placement; unknown support prevents release."
+    },
+    {
+      "stage": 7,
+      "action": "release_in_place and bounded retreat.",
+      "gate": "Hand empty plus screwdriver observed on support at intended location; stable cover remains open."
+    }
+  ],
+  "completion_evidence_required": [
+    "Screw rotation time series sufficient to unwrap approximately3turns relative to housing",
+    "Actual cover opening relative to housing",
+    "Toy supported throughout",
+    "Screwdriver supported after release and hand empty"
+  ],
+  "feedback_policy": "Only predeclared accept/stop checks and bounded frozen contact guards; no retry, alternative grasp, dynamic keypoint generation, candidate reselection, reset, attachment or ideal-grasp initialization.",
+  "pending": [
+    "A future separately labelled development plan would need a feasible acquisition and a geometrically justified ordinary cover-opening path. No new search or API expansion is requested in this pass."
+  ],
+  "checks": {
+    "geometry_tip_transform_assert": "passed",
+    "unit_axis_assert": "passed",
+    "missing_public_surface_flags_assert": "passed",
+    "actual_ProgramExecutor": "not_run_no_viable_program",
+    "native": "not_run",
+    "physical_validation": "unknown",
+    "original_initial_inputs_unchanged": "passed",
+    "loader_binding_sha256": "passed",
+    "part_body_and_collision_identity": "passed",
+    "free_edge_disk_overlap_geometry_assert": "passed",
+    "read_only_grasp_preview": "failed_ik_unreachable"
+  },
+  "risk": "The one declared grasp was refused before motion. Selected S0 contact and effect tracing are now specified, but physical screw torque transfer and a cover-opening purchase remain unknown. No complete executable chain or success is claimed.",
+  "revision_history": [
+    {
+      "revision": "initial_public_schema",
+      "status": "planning_blocked_before_motion",
+      "blocked_ids": [
+        "external_contact_S0",
+        "functional_surface_identity",
+        "cover_opening_composition",
+        "S0_loader_identity"
+      ],
+      "superseded_by": "contact_parts_schema"
+    }
+  ],
+  "current_revision": "contact_parts_schema",
+  "current_public_geometry": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_current_parts_preview/geometry.json",
+  "resolved_blockers": [
+    {
+      "id": "external_contact_S0",
+      "resolution": "V4 prepare accepts current surface89, selected collision part377 and bounded guard. Contact declarations and part region are frozen before motion."
+    },
+    {
+      "id": "functional_surface_identity",
+      "resolution": "Body/collision fields identify screw body92, collision375/377 and non-collision visual376. Cylinder377 outward face is selected geometrically; physical torque transfer remains unknown."
+    },
+    {
+      "id": "S0_loader_identity",
+      "resolution": "Exact operator loader95 hash verified; recipe/clip are loader-only and motion was not inspected."
+    },
+    {
+      "id": "cumulative_screw_rotation_observability",
+      "resolution": "One execute stores per-tick surface_path for selected part377; unwrapped signed part rotation can be measured without splitting solely for measurement."
+    }
+  ],
+  "grasp_preview": {
+    "candidate_count": 1,
+    "status": "ik_unreachable",
+    "actual_preview_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_current_parts_preview_v2/preview_result.json",
+    "integration": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_current_parts_preview_v2/integration.json",
+    "result_sha256": "5ed26167e676e2e38474869ffe6d3ed24c0aaeeeca1a45071f70d6ab6b2bbb1a",
+    "task_motion_ticks": 0,
+    "source_stable": true,
+    "best_residual_mm": 12.427000540312193,
+    "best_residual_deg": 131.76123340081435,
+    "joints_at_limit": [
+      7
+    ],
+    "nominal_terminal_pose": null,
+    "prior_wrapper_error": "Operator-reported adapter/API ledger mismatch occurred before the preview; corrected wrapper called the same declared candidate once. No grasp or S0 was run.",
+    "local_request_sha256": "16e78bdf1023de5403ea7b97656e2d3638a712e2e5466cacf09bc83eec763c21",
+    "integration_request_sha256": "16e78bdf1023de5403ea7b97656e2d3638a712e2e5466cacf09bc83eec763c21",
+    "request_hash_equal": true
+  },
+  "loader_binding": {
+    "public_object_id": 95,
+    "object_class": "screw_local_mocap",
+    "mesh_sha256": "bd617ffb663e16f8dd118c059e641ae66139817a80fe64a12f5a0ffb15f06b90",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c025.recipe.json",
+    "recipe_sha256": "3c7cbe9b23a51005351fd169d5606a82d05eab4bfbd7db13b491659fb47f96e0",
+    "clip_id": "local_mocap/capture0925_tools/screw_local_mocap/session_005__pick_screw__20260925T132717Z__f0-3754",
+    "loader_only": "The existing recipe and clip initialize the pinned runtime; all motion references must be overwritten by fresh compiled references before any step.",
+    "startup_env": {
+      "ENGINE": "v25",
+      "S0_MODE": "object",
+      "S0_PHYSICS": "train+step",
+      "S0_SHOWN": "thing",
+      "S0_SHOWN_ASSET": "scene_geometry/bd617ffb663e16f8dd118c059e641ae66139817a80fe64a12f5a0ffb15f06b90",
+      "V25_BANK": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_loader/bank",
+      "S0_GEOMETRY_MANIFEST": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_loader/compound_geometry.json"
+    },
+    "binding_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t07_loader/loader_binding.json",
+    "binding_sha256": "c2742fc88135e699f84bc030aad3895ec01bb42d0e00fb7dd74ccabe81463659"
+  },
+  "selected_S0_surface": {
+    "surface_segment_id": 89,
+    "surface_part_ids": [
+      377
+    ],
+    "body_id": 92,
+    "guard_threshold": 0.3,
+    "point_world": [
+      -0.1901162767997192,
+      -0.15731752879705133,
+      1.024
+    ],
+    "normal_outward_world": [
+      -0.50000549858385,
+      -0.8660222291522981,
+      0.0
+    ],
+    "prepared": false,
+    "F": null
+  }
+}

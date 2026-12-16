@@ -1,0 +1,133 @@
+{
+  "label": "hybrid_development",
+  "status": "blocked_unexecuted_draft_no_admissible_nominal_grasp",
+  "deadline_utc": "2026-12-16T07:21:31Z",
+  "first_planning_utc": "2026-12-16T06:51:31Z",
+  "instruction": "Load the tomato can through the rear opening beneath the upper rack shelf. Turn it crosswise in your fingers and release it on the rear rails so it rolls to the front.",
+  "outcomes": [
+    "Can enters the covered rear opening from negative X.",
+    "Can rotates relative to palm to lie crosswise (long axis Y).",
+    "Can is released supported on the rear rails.",
+    "Can rolls toward and reaches front of lane.",
+    "Hand is empty and clear at finish."
+  ],
+  "must_not": [
+    "Move rack #82 or upper shelf #90.",
+    "Disturb cans #79/#80/#81 or existing rack contents #83-87.",
+    "Replace in-hand rotation with wrist-only rotation.",
+    "Drop unsupported can or reset scene."
+  ],
+  "object_roles": {
+    "78": "red tomato can target",
+    "82": "sloped three-lane rack; covered lane has center Y=-0.240",
+    "90": "upper shelf and side walls over target lane",
+    "79-81": "nearby cans to preserve",
+    "83-87": "rack contents to preserve"
+  },
+  "chain": [
+    {
+      "step": 1,
+      "controller": "ordinary",
+      "skill": "grasp_scripted",
+      "ticks_estimate": 450,
+      "irreversible": false,
+      "gate": "Measured capture and support separation after 80 mm lift."
+    },
+    {
+      "step": 2,
+      "controller": "ordinary",
+      "skill": "hold",
+      "ticks_estimate": 25,
+      "irreversible": false,
+      "gate": "Retained fingertip load and stable target-to-palm pose."
+    },
+    {
+      "step": 3,
+      "controller": "ordinary",
+      "skill": "lift then wrist_reorient then move_to_pose",
+      "ticks_estimate": 400,
+      "irreversible": false,
+      "gate": "Raise retained can above shelf level before ordinary world-Z +90 deg turn. Then ordinary transport to rear opening staging center (-.405,-.240,1.011), preserving longitudinal can axis -X. Each call has retained-object gate. S0 begins only at observed stable staging pose."
+    },
+    {
+      "step": 4,
+      "controller": "s0",
+      "skill": "execute_inhand_interval",
+      "ticks_estimate": 450,
+      "irreversible": false,
+      "gate": "Paired wrist translation and object-relative world-Z -90 deg turn; can passes rear opening, finishes crosswise +Y with retained grasp."
+    },
+    {
+      "step": 5,
+      "controller": "ordinary",
+      "skill": "set_down release=False",
+      "ticks_estimate": 180,
+      "irreversible": false,
+      "gate": "Current geometry establishes can support on #399/#400 and clearance from rear rail crossbar."
+    },
+    {
+      "step": 6,
+      "controller": "ordinary",
+      "skill": "release_in_place(open_ticks=50, back_m=0, rise_m=0)",
+      "ticks_estimate": 70,
+      "irreversible": true,
+      "gate": "Open in place only after support; check can leaves hand and moves downhill."
+    },
+    {
+      "step": 7,
+      "controller": "ordinary",
+      "skill": "move_to_pose rearward then hold",
+      "ticks_estimate": 200,
+      "irreversible": false,
+      "gate": "Withdraw rearward through the same opening with open hand, then observe can roll forward and settle; rack/neighbors unchanged."
+    }
+  ],
+  "reserve_ticks": 700,
+  "tick_budget": 3000,
+  "F": {
+    "ordinary": "not_applicable",
+    "s0": null
+  },
+  "recovery": "No target-task retry or alternative candidate after motion. Stop dependent chain on missing evidence/refusal; retain first result and report unknown outcomes.",
+  "planning_refusals": [
+    {
+      "request": 1,
+      "physics_ticks": 0,
+      "code": "planning_failed",
+      "failure_kind": "goal_scene_collision",
+      "scene_object": 90,
+      "clearance_m": -0.005147027355395437,
+      "required_m": 0.02,
+      "revision": "grasp yaw90; no other parameter changes"
+    },
+    {
+      "request": 2,
+      "physics_ticks": 0,
+      "code": "ik_unreachable",
+      "ik_solutions": 0,
+      "joints_at_limit": [
+        3,
+        7
+      ],
+      "best_residual_mm": 9.130745880574551,
+      "best_residual_deg": 10.402114320168659,
+      "revision": "reverse fingers along same can axis: yaw +90 to -90; no tolerance changes"
+    },
+    {
+      "request": 3,
+      "physics_ticks": 0,
+      "code": "ik_unreachable",
+      "ik_solutions": 0,
+      "joints_at_limit": [
+        2,
+        7
+      ],
+      "best_residual_mm": 10.353991457178045,
+      "best_residual_deg": 4.90331502522623,
+      "revision": null
+    }
+  ],
+  "frozen_execution_program_available": false,
+  "why_no_program": "All three declared ordinary nominal requests were refused. No accepted nominal terminal pose/joint row exists, so no held entry or numeric paired palm reference was invented.",
+  "remaining_actions": "None. Declared final-candidate stop reached."
+}

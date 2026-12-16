@@ -1,0 +1,35 @@
+{
+  "status": "pending_nominal_palm_and_ik_anchor",
+  "complete_stage_order": [
+    "tick_zero_localize_seal_pad_document",
+    "compile_and_prepare_frozen_s0_before_any_motion",
+    "ordinary_grasp_and_lift_once",
+    "observed_support_separation_and_retained_relative_pose",
+    "ordinary_rigid_tilt_and_carry_to_ink_approach",
+    "ordinary_guarded_ink_contact_path",
+    "opposed_face_geometry_and_retention_gate_ink_transfer_unknown",
+    "ordinary_guarded_retraction_to_frozen_s0_entry",
+    "measured_s0_entry_gate_no_rebinding",
+    "frozen_s0_transverse_turn_with_60mm_wrist_translation",
+    "measured_turn_and_retention_gate",
+    "ordinary_carry_to_document_box_using_declared_bounded_exit_grasp_compensation",
+    "ordinary_guarded_stamp_contact_path",
+    "square_face_inside_box_and_contact_plane_gate",
+    "ordinary_guarded_stamp_retraction",
+    "ordinary_clear_inspection_pose_and_final_rgb_measurement"
+  ],
+  "bounded_feedback": {
+    "ordinary_ink_contact": "Compute rigid palm target from live grasp only if live object-to-palm differs from frozen nominal by at most 0.02m and 15deg. Contact world face/normal targets remain frozen. S0 entry is not rebound.",
+    "ordinary_post_s0_stamp": "Compute rigid palm target from live S0 exit grasp only if pose/retention/turn gates pass and live relative pose differs from selected nominal exit by at most 0.02m and 15deg. Fixed world document target, no new reference or candidate.",
+    "actual_s0_entry": "accept or stop the precompiled interval only; no generation or reselection",
+    "contact_gates": "Opposed face plane gap <=4mm, tangent offset <=5mm, normal mismatch <=8deg, retained grasp; print ink effect unknown. These are geometry measurements, not direct contact or ink-transfer proof.",
+    "final_effect": "Measure current RGB red-mark pixels within frozen image box against initial baseline after arm clears view; preserve raw measurements and unknowns. Do not map tool ok to task success."
+  },
+  "ordinary_F": null,
+  "ordinary_F_scope": "not_applicable",
+  "s0_F": null,
+  "s0_F_scope": "unknown_unvalidated_held_entry",
+  "grasp_preview_candidates_used": 1,
+  "native_motion_ticks": 0,
+  "fallback": "stop at first false/unknown required condition; no unplanned retry"
+}

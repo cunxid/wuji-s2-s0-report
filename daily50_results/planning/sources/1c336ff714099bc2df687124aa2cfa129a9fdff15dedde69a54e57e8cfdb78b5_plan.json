@@ -1,0 +1,95 @@
+{
+  "schema": "frozen_hybrid_task_plan_v1",
+  "task_id": "daily50_t10_mist_plant",
+  "attempt": "t10_first_development",
+  "deadline_utc": "2026-12-16T08:30:32.964024Z",
+  "instruction": "Mist the upper and lower leaves of the plant beside the window ledge. Change the bottle angle in your fingers to reach both groups, then set it down.",
+  "input_source": "fresh tick-zero simulator_ground_truth and current rendered image",
+  "selected_object_id": 89,
+  "support_id": 88,
+  "plant_id": 79,
+  "ledge_id": 236,
+  "grasp_choice": "batch2 candidate4; top-down central spray-head region; ordinary",
+  "endpoint_ik_choice": "candidate1; endpoint-only geometric feasibility",
+  "head_center_object_m": [
+    0.009999999999999978,
+    7.913934705315335e-18,
+    0.12199999999999998
+  ],
+  "head_center_palm_m": [
+    0.05000002821367211,
+    4.775623958092057e-08,
+    0.08299999553054334
+  ],
+  "nozzle_axis_object": [
+    1,
+    0,
+    0
+  ],
+  "nozzle_axis_evidence": "current long head geometry, front cap appearance, trigger below its forward side",
+  "upper_leaf_aim_m": [
+    -0.33,
+    0.475,
+    1.13
+  ],
+  "lower_leaf_aim_m": [
+    -0.36,
+    0.45,
+    1.065
+  ],
+  "upper_yaw_pitch_deg": [
+    91.98545815509962,
+    14.922850966490117
+  ],
+  "lower_yaw_pitch_deg": [
+    97.00409706439657,
+    25.075386724647675
+  ],
+  "s0_scope": "retained bottle-to-palm reorientation and two index pulses with coordinated wrist yaw/translation",
+  "ordinary_scope": [
+    "grasp and lift",
+    "upright whole-wrist return",
+    "set down",
+    "release"
+  ],
+  "F": {
+    "value": null,
+    "s0_scope": "unknown_held_entry_and_full_mode_unqualified",
+    "ordinary_scope": "not_applicable"
+  },
+  "experience": {
+    "pack": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "strategy": "acquire_before_reorientation",
+    "matching_full_mode_spray_bottle_capabilities": 0,
+    "application": "Require actual support separation, capture and host entry compatibility; no trajectory/pose replay.",
+    "limits": "All109 capability rows are object mode; no press-effect or SprayBottle qualification."
+  },
+  "bounds": {
+    "reference_rows": 851,
+    "reference_seconds": 17.0,
+    "grasp_nominal_ticks": 368,
+    "palm_peak_speed_m_s": 0.009843722852518078,
+    "thing_peak_speed_m_s": 0.040833222089574524,
+    "paired_head_pivot_max_error_m": 2.1439694952179993e-05,
+    "world_contact_permission": null,
+    "finger_pulses": 2,
+    "native_retry": false
+  },
+  "required_gates": [
+    "prepare before motion",
+    "grasp held=yes",
+    "host frozen measured entry",
+    "S0 retained and turn_success",
+    "ordinary upright verification",
+    "support verification before release",
+    "release verification"
+  ],
+  "effect_limits": [
+    "No movable trigger body was identified in public geometry.",
+    "Index reference is intent; it does not certify trigger contact or mist.",
+    "Endpoint IK and grasp planning do not establish continuous S0 path/capture.",
+    "Unreached S0 supplies no S0 outcome label."
+  ],
+  "loader_disclosure": "The nonmatching cylinder recipe initializes the pinned runtime only. The policy bank is the exact current SprayBottle visual union in the current body frame. Use fresh compiled references before any step; no acquisition clip was opened or replayed to build this binding.",
+  "forbidden_inputs_read": false
+}

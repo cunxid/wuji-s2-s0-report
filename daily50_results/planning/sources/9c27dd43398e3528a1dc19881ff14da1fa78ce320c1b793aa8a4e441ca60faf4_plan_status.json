@@ -1,0 +1,97 @@
+{
+  "status": "closed_before_motion_unsupported_frozen_chain",
+  "task": "t41_power_strip",
+  "observation_file": "s2/outputs/harness_round/geometry_integration_20261216/t41_initial/public_initial.json",
+  "instruction": "Turn the face-down power strip in your fingers inside the cable cradle, reconnect it and press its switch to light the desk lamp.",
+  "outcomes": [
+    "strip turns face up relative to palm while maintained inside cradle",
+    "connection restored",
+    "strip switch pressed once",
+    "desk lamp visibly lights",
+    "hands empty and clear"
+  ],
+  "must_preserve": [
+    "cradle position",
+    "desk lamp position",
+    "other tabletop objects"
+  ],
+  "primary_grasp": "primary_yaw120",
+  "preview_variant_count": 3,
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "s0_F": {
+    "value": null,
+    "scope": "unknown_held_entry_unvalidated"
+  },
+  "chain": [
+    {
+      "stage": 1,
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "estimated_ticks": 700,
+      "effect": "region capture and 25mm support separation inside cradle",
+      "entry": "selected read-only full path preview succeeds; complete downstream plan frozen",
+      "exit": "verification held=yes; place_left, seen_in_hand, grip_loaded positive; current object pose inside cradle",
+      "reversible": true
+    },
+    {
+      "stage": 2,
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "estimated_ticks": 950,
+      "instruction": "Keep the power strip held inside the cable cradle; roll it 180 degrees around its long axis from face down to face up, then settle.",
+      "reference_status": "not_generated_pending_nominal_grasp_and_geometry_binding",
+      "mode": "object",
+      "entry": "prepared before motion; measured retained grasp and expected entry matches",
+      "exit": "measured turn success and retained=true; current geometry remains inside cradle",
+      "reversible": true
+    },
+    {
+      "stage": 3,
+      "skill": "set_down then release_in_place",
+      "controller": "ordinary",
+      "estimated_ticks": 450,
+      "effect": "strip supported face up within cradle, hand empty",
+      "entry": "retained face-up strip",
+      "exit": "observed support, open hand and strip stable",
+      "reversible": false
+    },
+    {
+      "stage": 4,
+      "skill": "ordinary grasp, tool_contact_path, release",
+      "controller": "ordinary",
+      "estimated_ticks": 1100,
+      "effect": "reconnect observed plug and socket",
+      "status": "blocked: no grounded connector pair or contact geometry currently identified",
+      "reversible": false
+    },
+    {
+      "stage": 5,
+      "skill": "guarded_press",
+      "controller": "ordinary",
+      "estimated_ticks": 450,
+      "effect": "press observed switch once and observe lamp light",
+      "status": "blocked: switch landmark currently unavailable",
+      "reversible": false
+    },
+    {
+      "stage": 6,
+      "skill": "clear_view",
+      "controller": "ordinary",
+      "estimated_ticks": 350,
+      "effect": "verify all requested outcomes, stable placement and empty clear hand",
+      "reversible": true
+    }
+  ],
+  "tick_budget": 4500,
+  "scope_limit": "Do not execute a partial chain while connector/switch targets remain unsupported. No actual attempt yet.",
+  "experience": {
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "use": "capability_guidance",
+    "selected_s0_only_analogue": "exp_5ee50950929b3ba7",
+    "applicability": "Rectangular object long-axis relative -60deg turn with retained grip; no exact mesh match and reset/table entry differs from held cradle entry. Coarse wrist distance160mm; no validated speed. Other rect examples include retention failures. Not a prior ordinary-grasp input or qualified S0 prediction."
+  },
+  "closeout": "closeout.json"
+}

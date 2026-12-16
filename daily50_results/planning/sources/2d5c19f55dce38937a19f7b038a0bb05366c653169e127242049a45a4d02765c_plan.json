@@ -1,0 +1,435 @@
+{
+  "schema": "frozen_hybrid_task_plan_v1",
+  "status": "closed_before_motion_no_proven_acquisition",
+  "task": "t44_crush_garlic",
+  "current_look": "s2/outputs/harness_round/geometry_integration_20261216/t44_initial/public_initial.json",
+  "perception": "simulator_ground_truth",
+  "ordinary_memory": null,
+  "grasp_request": "grasp_requests_slanted_top.json",
+  "route": [
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "F": null,
+      "F_scope": "not_applicable",
+      "object_id": 81,
+      "gate": "ok and verification.passed is True and diagnostics.held == yes; fresh in-hand held yes"
+    },
+    {
+      "skill": "inhand_reorient",
+      "controller": "s0",
+      "F": null,
+      "F_scope": "unknown_held_entry",
+      "purpose": "While carrying above the mortar, swing bar 115 degrees counter-clockwise, then tip the away/wrist end up; meaningful tilt relative to fingers remains in the grip.",
+      "gate": "prepared before motion; observed entry compatibility; once-only execution; verified retained turn"
+    },
+    {
+      "skill": "tool_contact_path",
+      "controller": "ordinary",
+      "F": null,
+      "F_scope": "not_applicable",
+      "purpose": "Lower upright pestle tip to visible mortar floor z=.965, then withdraw slightly, with retained grasp and torque guard."
+    }
+  ],
+  "geometry": {
+    "pestle_id": 81,
+    "mortar_id": 83,
+    "pestle_root_to_center_local": [
+      0,
+      0,
+      0.05
+    ],
+    "pestle_tip_local": [
+      0,
+      0,
+      -0.05
+    ],
+    "pestle_away_end_local": [
+      0,
+      0,
+      0.15
+    ],
+    "pestle_diameter_m": 0.035,
+    "pestle_length_m": 0.2,
+    "mortar_center_xy": [
+      -0.325,
+      -0.2
+    ],
+    "mortar_floor_z": 0.965000004
+  },
+  "experience": {
+    "manifest": "s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+    "sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "scope": "S0 only",
+    "used": [
+      "exp_032d63abb7543063",
+      "exp_56726d3b51523046",
+      "exp_654a3cad32900db9"
+    ],
+    "interpretation": "Coarse cylindrical-object turns have conditional successful retention near90-100mm wrist/object spacing. Current35mm cylinder mesh, grasp acquisition, and held entry differ; no speed or current-task success probability is supplied. No source poses or recorded trajectories are reused."
+  },
+  "loader": {
+    "object_class": "cyl35x200z50_local_mocap",
+    "mesh_sha256": "40ab2260410c4acb68b994be4bafe1a5552b0752c5766c4015c8c6c281626d6b",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c004.recipe.json",
+    "clip_id": "local_mocap/capture0925_rotate/cyl35x200z50_local_mocap/session_006__rotate_cyl35x200z50__20260925T122301Z__f0-3318",
+    "binding_sha256": "202076e7ae6e3530cac64e813734b5eb43d357b224aabf9e6ed7961ef7e05ae8",
+    "use": "literal mesh loader binding; no recipe motion read"
+  },
+  "reference_design": {
+    "rate_hz": 50,
+    "mode": "object",
+    "paired_pose_order": "XYZWXYZ",
+    "finger_order": "current public hand_reference_interface right.names",
+    "finger_target": [
+      1,
+      -0.6,
+      1,
+      0.8,
+      1.2,
+      0,
+      1.1,
+      0.8,
+      1.2,
+      0,
+      1.1,
+      0.8,
+      1.2,
+      0,
+      1.1,
+      0.8,
+      1.2,
+      0,
+      1.1,
+      0.8
+    ],
+    "timing_s": {
+      "entry_settle": [
+        0,
+        0.6
+      ],
+      "swing_and_carry": [
+        0.6,
+        5.6
+      ],
+      "tip_and_carry": [
+        5.6,
+        10.6
+      ],
+      "exit_settle": [
+        10.6,
+        11.4
+      ]
+    },
+    "object_world_yaw_swing_deg": 115,
+    "palm_world_yaw_swing_deg": 75,
+    "object_tip_deg": 90,
+    "target_center": [
+      -0.325,
+      -0.2,
+      1.19
+    ],
+    "final_palm": [
+      -0.4025,
+      -0.2,
+      1.23,
+      0,
+      0.9238795325112867,
+      0,
+      0.3826834323650898
+    ],
+    "press_palm_z": 1.105,
+    "withdraw_palm_z": 1.13,
+    "bounded_feedback": "Accept or stop only; no new candidate, reference regeneration, retry, or dynamic retargeting.",
+    "generation_status": "not_generated_missing_accepted_nominal_entry"
+  },
+  "gates": {
+    "grasp": [
+      "ok",
+      "verification.passed is True",
+      "diagnostics.held == yes",
+      "fresh estimate_in_hand ok and diagnostics.held == yes"
+    ],
+    "s0_entry": {
+      "expected_not_observed": true,
+      "position_tolerance_m": 0.02,
+      "rotation_tolerance_deg": 15,
+      "joint_tolerance_rad": 0.15,
+      "speed_limit_m_s": 0.1,
+      "spin_limit_rad_s": 1
+    },
+    "s0_exit": [
+      "ok",
+      "verification.passed is True",
+      "fresh held yes",
+      "pestle local+Z points up within15deg",
+      "actual palm-relative pestle-axis change at least22.5deg"
+    ],
+    "contact": [
+      "ok",
+      "not stopped_on_guard",
+      "fresh held yes"
+    ]
+  },
+  "readonly_rejections": [
+    {
+      "request": "grasp_requests.json",
+      "request_sha256": "503cab6728175c50768ea9f7e566198f558fc962a75a6d1c8ba50529e835c807",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_fresh1/preview_result1.json",
+      "public_result_sha256": "5e60e8a67258350f916efbb2d22a0d170b3ffd9977709807216cef1452a8f69c",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 1.2 mm and 0.8 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "segment_index": 1,
+          "row": 9,
+          "at_fraction": 0.5294117647058824,
+          "line_length_m": 0.08012363144780904,
+          "joint_positions": [
+            -0.3584803787143357,
+            -0.1289258121791835,
+            -0.5999623594831388,
+            -1.3313440701856503,
+            -0.9491573275302021,
+            -0.6052629341082869,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 1.2128512682283281,
+          "best_residual_deg": 0.7852542261987081
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_repair.json",
+      "request_sha256": "f1810f8580a5d1d357c9d7dd2f0148addce3b5db4be29e1e44fc091787ce4e10",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_repair/preview_result1.json",
+      "public_result_sha256": "9c4aa0b3c630534ae2e634b76ec42ad250008cbe4c1a597fa58270caf491cb9a",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.5 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_1) is object #82 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.8235294117647058,
+          "line_length_m": 0.08002716899029341,
+          "joint_positions": [
+            -0.3325066455116726,
+            -0.10680166669561211,
+            -0.7487322557016892,
+            -1.4561033830849066,
+            -0.6578873759924915,
+            -0.3696743809007908,
+            -1.2317529412678647
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_excluded_1"
+          ],
+          "planner_contact_position_world_m": [
+            -0.4573028050867103,
+            -0.5052061323283192,
+            0.967486025482914
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.5168481040158042,
+              -0.5068484178437612,
+              0.899998456994171
+            ],
+            "upper_world_m": [
+              -0.3117871374717054,
+              -0.30178745129966245,
+              1.0250184569941712
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.0045054528681566335,
+          "segment_index": 1,
+          "row": 14,
+          "scene_object": 82,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_clear_rest.json",
+      "request_sha256": "a3eef3bee94fd442155d1ebfd56adbbc6439a41d080fc094c043c6dafc5168fc",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_clear_rest/preview_result1.json",
+      "public_result_sha256": "9467d96165af889dbc498b5e27ba478ad03ff6b72ce13a71e7615f06ffe47c62",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.9 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_0) is object #82 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.8235294117647058,
+          "line_length_m": 0.08002865903811425,
+          "joint_positions": [
+            -0.2821896139743093,
+            -0.10150986766139682,
+            -0.8219351399817301,
+            -1.4247722713716384,
+            -0.6715834108007914,
+            -0.38602220240699586,
+            -1.276921403513183
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_excluded_0"
+          ],
+          "planner_contact_position_world_m": [
+            -0.46333121383619075,
+            -0.5158392772510445,
+            0.9676451737237709
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.5243481040158041,
+              -0.5198387989005278,
+              0.899998456994171
+            ],
+            "upper_world_m": [
+              -0.31928713747170534,
+              -0.314777832356429,
+              1.0250184569941712
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.004903168057347949,
+          "segment_index": 1,
+          "row": 14,
+          "scene_object": 82,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    },
+    {
+      "request": "grasp_requests_slanted_top.json",
+      "request_sha256": "30b2d07cd4be5cb92c8fad1a2f5b349dc36755aba06615ac0527ad449fde798d",
+      "public_result": "s2/outputs/harness_round/geometry_integration_20261216/t44_grasp_preview_slanted_top/preview_result1.json",
+      "public_result_sha256": "9a5a026dcf8413c5fd4d2587cd31ba4af3dc0d93fb5095340d019ae3797ac5d5",
+      "ok": false,
+      "failed_phase": "grasp/approach",
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 0.7 mm and 0.4 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "segment_index": 1,
+          "row": 1,
+          "at_fraction": 0.0625,
+          "line_length_m": 0.07995646604706526,
+          "joint_positions": [
+            -0.41049630576951707,
+            0.1054508551908275,
+            -0.6573377422668757,
+            -1.6184433664639846,
+            -0.4773821946042681,
+            -0.39623535016087413,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 0.6701316825965575,
+          "best_residual_deg": 0.4384157153861279
+        }
+      },
+      "observation_tick": 0,
+      "physical_motion_ticks": 0,
+      "nominal_only": true
+    }
+  ],
+  "geometry_repair": "Choose a shallow15deg top approach toward the mortar along the bar axis, with yaw30 to free wrist roll and wrist on the away side. Keep the real middle region15mm toward the away end, max documented gap, full-tool estimate, and unchanged collision margins.",
+  "pinned_public_inputs": {
+    "s2/dexharness/cap/skills/library.json": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0",
+    "s2/outputs/harness_round/geometry_integration_20261216/neutral_hybrid_signatures_0838.txt": "fafed312fffd69c3d1481c140b810eba3a8ac95d1dd3a29ac382968014f0a53e",
+    "s2/outputs/harness_round/geometry_integration_20261216/t44_initial/public_initial.json": "6b456cc21903ba75d8e9921ed516c7c8680ed0ceab6a221b083ae1b01b67c8dc",
+    "s2/outputs/harness_round/geometry_integration_20261216/t44_initial/geometry.json": "09f58d5bcceb3df9977add7526ab067252c6b5fa2081ba65097b20b73e79d85a",
+    "s2/outputs/harness_round/geometry_integration_20261216/t44_initial/hand_reference_interface.json": "43eeff6c1994e3690b0eda6b9510e7a70ec3b50a41eece2eb7c1d80f144effc9",
+    "s2/outputs/harness_round/geometry_integration_20261216/public_scripted_finger_postures.json": "4fb359be98e9afb38491a469e7ea5a2f43602b815b05b9e3c07ba9cf4b959c6b"
+  },
+  "execution_allowed": false,
+  "closeout": "closeout.json",
+  "original_task_deadline_utc": "2026-12-16T09:37:11.693189Z",
+  "deadline_unchanged": true
+}

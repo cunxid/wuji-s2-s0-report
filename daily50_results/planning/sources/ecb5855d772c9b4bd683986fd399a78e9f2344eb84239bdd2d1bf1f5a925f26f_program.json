@@ -1,0 +1,317 @@
+{
+  "schema": "closed_declarative_hybrid_program_v1",
+  "status": "refused_before_motion",
+  "executable": false,
+  "reason": "All four bounded ordinary grasp candidates refused the flange/table corridor. No terminal palm/IK state exists to bind the remaining program.",
+  "controller_policy": "hybrid",
+  "tick_budget": 3750,
+  "all_S0_preparation_required_at_tick": 0,
+  "stages": [
+    {
+      "id": "static_admission",
+      "controller": "ordinary_planning",
+      "action": "plan_grasp_scripted",
+      "requests_file": "grasp_requests.json",
+      "acceptance": "one accepted whole-grasp corridor",
+      "observed": "none accepted; stop before any motion"
+    },
+    {
+      "id": "prepare_roll",
+      "controller": "planning",
+      "action": "prepare_inhand_interval",
+      "interval_id": "hammer_handle_roll_90",
+      "status": "not_called",
+      "expected_entry_palm": null,
+      "expected_arm_joints": null,
+      "mesh_sha256": "e71e53e32f09971239e742cb66f86616c2d51678c16e8caa2aaf5acf35299d54",
+      "position_tolerance_m": 0.02,
+      "rotation_tolerance_deg": 15,
+      "joint_tolerance_rad": 0.15,
+      "speed_limit_m_s": 0.1,
+      "spin_limit_rad_s": 1.0,
+      "transition_ticks": 10,
+      "history_ticks": 8,
+      "requires": "all frozen paired references and compatible current loader before first motion"
+    },
+    {
+      "id": "acquire",
+      "controller": "ordinary",
+      "action": "grasp_scripted",
+      "request": {
+        "label": "primary_handle_mid",
+        "target_pose": {
+          "position": [
+            -0.41997,
+            -0.44495,
+            0.901557
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "held_object_id": 82,
+        "args": {
+          "approach": [
+            0,
+            0,
+            -1
+          ],
+          "preshape": "cup",
+          "closure": "close",
+          "squeeze": 1.0,
+          "close_ticks": 40,
+          "lift_m": 0.14,
+          "size_m": [
+            0.03,
+            0.065,
+            0.0232
+          ],
+          "palm_yaw_deg": -3.76,
+          "palm_gap_m": 0.035
+        }
+      },
+      "status": "not_reached",
+      "held_geometry": "complete current #82 estimate including all10parts",
+      "exit": [
+        "held_yes",
+        "grip_loaded",
+        "whole_tool_separated_from_table_by_at_least12mm"
+      ]
+    },
+    {
+      "id": "settle_acquisition",
+      "controller": "ordinary",
+      "action": "hold",
+      "duration_s": 0.3,
+      "status": "not_reached",
+      "exit": [
+        "held_yes",
+        "grip_loaded",
+        "root_to_palm_translation_drift_at_most10mm",
+        "root_to_palm_rotation_drift_at_most8deg"
+      ]
+    },
+    {
+      "id": "carry_to_side",
+      "controller": "ordinary",
+      "action": "move_to_pose",
+      "status": "not_reached",
+      "functional_point_root": [
+        0,
+        0.04262946542508157,
+        0.14331269713441258
+      ],
+      "working_face_world": [
+        -0.282,
+        -0.2,
+        1.01
+      ],
+      "object_root_quaternion_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "palm_target": null,
+      "reason_palm_unbound": "no accepted grasp transform",
+      "entry": [
+        "retained full-tool geometry",
+        "clear full corridor"
+      ],
+      "exit": [
+        "palm arrival",
+        "retention"
+      ]
+    },
+    {
+      "id": "side_nail_work",
+      "controller": "ordinary",
+      "action": "tool_contact_path",
+      "status": "not_reached",
+      "surface_id": 86,
+      "working_point_world_path": [
+        [
+          -0.282,
+          -0.2,
+          1.01
+        ],
+        [
+          -0.252,
+          -0.2,
+          1.01
+        ],
+        [
+          -0.2302,
+          -0.2,
+          1.01
+        ],
+        [
+          -0.282,
+          -0.2,
+          1.01
+        ]
+      ],
+      "palm_path": null,
+      "speed_m_s": 0.03,
+      "guard_threshold": "public_default",
+      "feedback": "no retry or candidate change; guard stops chain",
+      "required_exit": [
+        "retention",
+        "clear withdrawal"
+      ],
+      "effect_measurement": "part352 outer head x against board350 minimum x; tool completion is not effect success"
+    },
+    {
+      "id": "withdraw_to_roll_entry",
+      "controller": "ordinary",
+      "action": "move_to_pose",
+      "status": "not_reached",
+      "object_root_pose": [
+        -0.35462946542508156,
+        -0.3433126971344126,
+        1.15,
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "palm_target": null,
+      "entry": [
+        "held_yes",
+        "grip_loaded"
+      ],
+      "exit": [
+        "support separation",
+        "stable relative pose",
+        "host controller entry gate"
+      ]
+    },
+    {
+      "id": "roll",
+      "controller": "s0",
+      "action": "execute_inhand_interval",
+      "interval_id": "hammer_handle_roll_90",
+      "status": "not_reached",
+      "instruction": "Retain the handle and turn the hammer +90 degrees about its physical root-local +Z handle axis, changing the striking face from world +X to world -Z while the palm and object translate together; stabilize at both ends.",
+      "timing_s": {
+        "entry_settle": 0.5,
+        "active_roll": 6.0,
+        "exit_settle": 0.5
+      },
+      "relative_axis_root": [
+        0,
+        0,
+        1
+      ],
+      "relative_degrees": 90,
+      "paired_translation_world_m": [
+        0.015,
+        0.015,
+        0.025
+      ],
+      "surface_contact": "none",
+      "finger_reference": "current scripted close posture; actual handoff compatibility required",
+      "exit": [
+        "diagnostics.s0_interval.measured.retained",
+        "relative_turn_deg",
+        "commanded_relative_deg",
+        "path_error_deg",
+        "turn_success",
+        "compatible ordinary controller exit"
+      ]
+    },
+    {
+      "id": "carry_to_top",
+      "controller": "ordinary",
+      "action": "move_to_pose",
+      "status": "not_reached",
+      "functional_point_root": [
+        0,
+        0.04262946542508157,
+        0.14331269713441258
+      ],
+      "working_face_world": [
+        -0.285,
+        -0.18,
+        0.9744987374271565
+      ],
+      "object_root_quaternion_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0,
+        0
+      ],
+      "palm_target": null,
+      "required_entry": [
+        "retained whole tool",
+        "verified S0 exit",
+        "whole-envelope collision clearance"
+      ]
+    },
+    {
+      "id": "top_nail_work",
+      "controller": "ordinary",
+      "action": "tool_contact_path",
+      "status": "not_reached",
+      "surface_id": 83,
+      "working_point_world_path": [
+        [
+          -0.285,
+          -0.18,
+          0.9744987374271565
+        ],
+        [
+          -0.285,
+          -0.18,
+          0.9494987374271565
+        ],
+        [
+          -0.285,
+          -0.18,
+          0.9282
+        ],
+        [
+          -0.285,
+          -0.18,
+          0.9744987374271565
+        ]
+      ],
+      "palm_path": null,
+      "speed_m_s": 0.03,
+      "guard_threshold": "public_default",
+      "required_exit": [
+        "retention",
+        "clear withdrawal"
+      ],
+      "effect_measurement": "part347 head top z against board345 top z; tool completion is not effect success"
+    },
+    {
+      "id": "final_observation",
+      "controller": "ordinary",
+      "action": "hold",
+      "duration_s": 0.3,
+      "status": "not_reached",
+      "measure": [
+        "both nail remaining gaps separately",
+        "retained hammer",
+        "actual relative rotation",
+        "any guard stop"
+      ],
+      "release": false
+    }
+  ],
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "S0_F": {
+    "value": null,
+    "scope": "held_entry_unknown"
+  },
+  "runtime_candidates": false,
+  "rehearsal": false,
+  "repairs_executed": 0
+}

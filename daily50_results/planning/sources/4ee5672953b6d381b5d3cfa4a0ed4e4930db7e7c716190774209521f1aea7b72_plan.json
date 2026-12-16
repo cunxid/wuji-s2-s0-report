@@ -1,0 +1,287 @@
+{
+  "schema": "frozen_hybrid_task_plan_v1",
+  "task_id": "daily50_t30_toggle_clamp",
+  "label": "t30_first_development",
+  "status": "closed_acquisition_blocked",
+  "frozen": true,
+  "deadline_utc": "2026-12-16T08:04:20Z",
+  "tick_budget": 3750,
+  "task_instruction": "Load the wood strip beneath the jig bridge and against the stop, turning it in your fingers to align the long edge. Lock the clamp and let go for the pull test.",
+  "scope": {
+    "writes": "this attempt directory only",
+    "runtime_edits": false,
+    "native_execution_owner": "root",
+    "rehearsal": false,
+    "downstream_callers": "frozen program runner only",
+    "tests": "offline reference/geometry assertions and sandbox syntax, physical outcomes remain conditional"
+  },
+  "inputs": {
+    "observation": "geometry_integration_20261216/t30_initial",
+    "perception": "simulator_ground_truth",
+    "current_target_ids": [
+      81,
+      82,
+      91
+    ],
+    "loader_binding": "geometry_integration_20261216/t30_loader/loader_binding.json",
+    "runtime_pins": "geometry_integration_20261216/shared_runtime_pins_surface_release.json",
+    "ordinary_memory_used": false,
+    "s0_memory_manifest_id": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec"
+  },
+  "outcomes": [
+    "strip under bridge #91 and against geometric stop in #82",
+    "requested in-finger orientation change during retained grip",
+    "clamp pad moved onto strip with mechanism locked appearance",
+    "robot releases and strip remains stationary during a bounded visible observation period"
+  ],
+  "must_not": [
+    "do not move the jig/bridge or neighboring tools/strips",
+    "do not infer task success from wrist arrival, contact or tracking alone",
+    "no attachment, reset, clip replay or candidate selection after motion",
+    "do not claim an observed pull force from a static pose"
+  ],
+  "geometry": {
+    "provenance": "current sealed simulator_ground_truth geometry, no task predicates",
+    "strip_id": 81,
+    "strip_local_long_axis": [
+      0,
+      0,
+      1
+    ],
+    "strip_world_long_axis_approx": [
+      0,
+      1,
+      0
+    ],
+    "strip_length_m": 0.25,
+    "strip_square_width_m": 0.02828427031636238,
+    "load_center_world": [
+      -0.2749999648418188,
+      -0.17,
+      0.9261421351581812
+    ],
+    "runner_top_z": 0.912,
+    "stop_near_y": -0.045000000000000005,
+    "bridge_bottom_z": 0.994,
+    "bridge_roof_y_extent": [
+      -0.26,
+      -0.18000000000000002
+    ],
+    "frame_clearances_m": {
+      "bridge_above_strip": 0.05371572968363758,
+      "post_beyond_strip": 0.01785782968363761
+    },
+    "clamp_pivot_visual_part": 623,
+    "clamp_pivot_world": [
+      -0.32,
+      -0.08500000000000002,
+      0.9622843
+    ],
+    "clamp_axis_world": [
+      0,
+      1,
+      0
+    ],
+    "assumption": "cylinder center/axis supplies a geometric pivot candidate, not a joint specification",
+    "selected_inhand_roll_deg": 90,
+    "long_edge_heading_change_deg": 0,
+    "inhand_reason": "perform requested in-finger turn while preserving the already aligned physical long-axis heading; square profile returns to a flat support face",
+    "self_checks": [
+      "runner/rail/stop-derived nominal fit",
+      "strip top below bridge roof",
+      "strip side clears bridge post",
+      "nominal strip left side meets rail"
+    ]
+  },
+  "stages": [
+    {
+      "step": 0,
+      "skill": "prepare_inhand_interval",
+      "controller": "offline",
+      "expected_ticks": 0,
+      "reversible": true,
+      "effect": "freeze selected paired reference after accepted acquisition preview; no motion",
+      "gate": "current geometry/runtime binding, complete reference and expected terminal arm row required"
+    },
+    {
+      "step": 1,
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "expected_ticks": 500,
+      "reversible": true,
+      "effect": "strip lifted 0.10m at retained trailing-region grasp",
+      "gate": "verified capture, observed support separation, in-hand content, grip load and expected pose; absent evidence stops"
+    },
+    {
+      "step": 2,
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "expected_ticks": 428,
+      "reversible": true,
+      "effect": "90deg axial turn while preserving physical long-axis heading and retaining grip",
+      "gate": "actual entry tolerances; signed turn/retained measurements and world geometry alignment at exit"
+    },
+    {
+      "step": 3,
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "expected_ticks": 450,
+      "reversible": true,
+      "effect": "carry strip to +Y insertion entry, with entire strip before bridge",
+      "gate": "whole carried geometry clearance, retained object and correct orientation"
+    },
+    {
+      "step": 4,
+      "skill": "tool_contact_path",
+      "controller": "ordinary",
+      "expected_ticks": 450,
+      "reversible": false,
+      "effect": "insert strip under bridge along +Y at support+4mm, then lower to support against stop",
+      "params": {
+        "speed_m_s": 0.03,
+        "guard_threshold": 0.3,
+        "surface_id": 82,
+        "max_total_path_m": 0.6
+      },
+      "gate": "guard must not stop; observed strip bounds fit measured runner/rail/stop and bridge; wrist arrival insufficient"
+    },
+    {
+      "step": 5,
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "expected_ticks": 180,
+      "reversible": false,
+      "effect": "supported strip left in place and hand opens/withdraws",
+      "gate": "support and placement geometry verified before release; empty-open verification and strip position after release"
+    },
+    {
+      "step": 6,
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "expected_ticks": 450,
+      "reversible": true,
+      "effect": "retained grip on current handle-tip region, without lift",
+      "gate": "supported mechanism-handle capture; other assembly geometry protected; unavailable whole-motion constraints stop"
+    },
+    {
+      "step": 7,
+      "skill": "orbit",
+      "controller": "ordinary",
+      "expected_ticks": 350,
+      "reversible": false,
+      "effect": "mechanism moves about visually measured pivot/axis toward clamp pad contact",
+      "params": {
+        "axis_point": [
+          -0.32,
+          -0.08500000000000002,
+          0.9622843
+        ],
+        "axis_dir": [
+          0,
+          1,
+          0
+        ],
+        "angle_deg": 90,
+        "turn_hand": true
+      },
+      "gate": "measured body83 rotation and pad678 position on strip; wrist arc alone does not establish locking"
+    },
+    {
+      "step": 8,
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "expected_ticks": 180,
+      "reversible": false,
+      "effect": "release supported clamp handle and withdraw",
+      "gate": "observed pad/strip state retained after empty-hand release"
+    },
+    {
+      "step": 9,
+      "skill": "hold",
+      "controller": "ordinary",
+      "expected_ticks": 100,
+      "reversible": true,
+      "effect": "Observe strip stability for 2 s with hand open and away.",
+      "gate": "compare current strip geometry and neighbors with pre-release/current initial state; pull force remains unobserved without physical evidence"
+    }
+  ],
+  "expected_total_ticks": 3088,
+  "reserve_ticks": 662,
+  "feedback": {
+    "selection_after_motion": false,
+    "retries": 0,
+    "binding": "ordinary carry/insert palm positions may be translated by measured current object-center offset using a fixed formula; no orientation candidate selection",
+    "stop": "any false or unknown required gate stops dependent calls"
+  },
+  "s0": {
+    "skill": "inhand_reorient",
+    "instruction": "Maintain the lifted trailing-end grasp and turn the wood strip 90 degrees about its own long centerline; retain its world long-axis direction and exit in a stable grasp.",
+    "mode": "object",
+    "relative_turn_deg": 90,
+    "reference_seconds": 8.0,
+    "reference_artifact": null,
+    "F": null,
+    "F_scope": "s0_interval",
+    "F_status": "unknown_held_entry_unvalidated",
+    "experience": {
+      "strategies": [
+        "acquire_before_reorientation",
+        "axial_tool_roll",
+        "preserve_reference_context"
+      ],
+      "capability_ids": [
+        "exp_5d7e500e02fe1f54",
+        "exp_ef5d5d0eef5942b7"
+      ],
+      "applicability": "Only coarse unloaded square-profile axial-turn guidance. Exact strip mesh and held-entry acquisition differ; no exact capability match or probability. Rates absent in cited measurements; chosen timing is unvalidated."
+    },
+    "selection_status": "proposed instruction only; no paired reference selected or generated, no interval prepared or executed"
+  },
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "planning_refusals": [
+    {
+      "request": "grasp_preview_request_1.json",
+      "approach": "top",
+      "variant": 1,
+      "ticks": 0,
+      "reason": "IK unreachable: 31.1036 mm / 147.828 degrees; joint 7 at limit",
+      "evidence": "geometry_integration_20261216/t30_grasp_preview1_schema_repair/preview_result.json"
+    },
+    {
+      "request": "grasp_preview_request_2.json",
+      "approach": "top",
+      "variant": 2,
+      "ticks": 0,
+      "reason": "Flange/table path clearance 3.36358 mm below required 5 mm",
+      "evidence": "geometry_integration_20261216/t30_grasp_preview2/preview_result.json"
+    },
+    {
+      "request": "grasp_preview_request_3.json",
+      "approach": "top",
+      "variant": 3,
+      "ticks": 0,
+      "reason": "Flange/table goal clearance 3.92618 mm below required 5 mm",
+      "evidence": "geometry_integration_20261216/t30_grasp_preview3/preview_result.json"
+    },
+    {
+      "request": "grasp_preview_request_oblique_1.json",
+      "approach": "oblique exposed -X/top edge",
+      "variant": 1,
+      "ticks": 0,
+      "reason": "IK unreachable: 8.85951 mm / 155.76072 degrees; joints 3 and 7 at limits",
+      "evidence": "geometry_integration_20261216/t30_grasp_preview_oblique1/preview_result.json"
+    }
+  ],
+  "blindness_disclosure": "A filename-only rg listing included host/task_snapshot names; no contents, rule, task.json, judge/evaluation, private channels, implementation bodies or old task cards were read.",
+  "physical_status": "No task motion, capture, S0 interval, insertion or clamp effect observed.",
+  "freeze_scope": "closed planning decision and evidence; program refuses before any motion",
+  "execution_authorized": false,
+  "closed_utc": "2026-12-16T07:42:44Z",
+  "elapsed_wall_s": 504,
+  "stages_status": "Intended whole chain retained for review; no stage was physically reached. Stage 0 was not prepared because no acquisition preview passed.",
+  "stop_reason": "Two distinct contact approaches refused by public zero-tick planning; three top-grasp variants exhausted and oblique IK refusal supplied no clear local repair.",
+  "future_policy": "Do not reopen this task through a new label. Root owns the ledger and any future owner-authorized continuation."
+}

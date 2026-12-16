@@ -1,0 +1,258 @@
+{
+  "schema": "s2_bounded_planning_closeout_v1",
+  "task_id": "daily50_t39_whiteboard_erase",
+  "status": "closed_before_physical_execution",
+  "controller_policy": "hybrid",
+  "initial_look": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_initial/public_initial.json",
+  "initial_look_sha256": "bcd81146a0219e93de3deab1ec06ebba30750e033636178ef9e008d37d5d0cc2",
+  "geometry_sha256": "e4d081cd2010139d364ced6475563c1d698366c4a1db89b35220e5ff6b5ac1f7",
+  "instruction": "Erase the broad horizontal writing and the narrow vertical margin, leaving the red annotation intact. Turn the eraser in your fingers to use its long face in each direction.",
+  "identified_objects": {
+    "eraser": 81,
+    "whiteboard": 76
+  },
+  "intended_chain": [
+    {
+      "stage": "acquire",
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "required_evidence": "Successful current-geometry arm plan, measured capture, support separation and retained tool."
+    },
+    {
+      "stage": "horizontal_wipe",
+      "skill": "tool_contact_path",
+      "controller": "ordinary",
+      "required_evidence": "Measured retained grasp, working-face alignment, safe red-annotation clearance and observable black-writing change."
+    },
+    {
+      "stage": "raise_and_turn",
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "skill_id": "inhand_reorient",
+      "required_effect": "90-degree object-to-palm turn about the current board normal while holding the eraser; the object root translates to keep its offset geometric centre at the declared pivot.",
+      "required_evidence": "Frozen fresh paired reference, actual compatible held entry, measured relative turn and retention.",
+      "F": null,
+      "F_status": "held_entry_prediction_unvalidated"
+    },
+    {
+      "stage": "vertical_margin_wipe",
+      "skill": "tool_contact_path",
+      "controller": "ordinary",
+      "required_evidence": "Observed post-turn working face and retained grasp; bounded margin stroke avoids red annotation; inspect physical writing state separately."
+    },
+    {
+      "stage": "withdraw",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "required_evidence": "Retained eraser and clear board view; no placement is required by the instruction."
+    }
+  ],
+  "freeze_status": "No executable motion chain selected: three top-approach variants and one distinct end-face preview were refused. No S0 reference or program was created or executed.",
+  "candidate_evidence": [
+    {
+      "candidate": 1,
+      "request_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t39_first_development/grasp_preview_request_1.json",
+      "request_sha256": "5ba764a38e5af5ced346868ac6d7f5995174b2c23e1cb6ef54ceab5042a25670",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_grasp_preview1/preview_result.json",
+      "result_sha256": "45ecc5d2cc32ce0443a667eab01ece76c4d9e6c9398b83b298a4b83d39c61d97",
+      "ok": false,
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the arm link (link5_right) is 1.2 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_552) is object #76 of the marked picture",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "arm",
+          "place": "path",
+          "at_fraction": 0.5625,
+          "line_length_m": 0.07999314706361066,
+          "joint_positions": [
+            -0.5061775858922649,
+            -0.8089334765337859,
+            -0.33756215928678085,
+            -1.3311447760994644,
+            0.3608689718236597,
+            0.576607989633009,
+            -0.9287459980270799
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "link5_right",
+            "world_box_552"
+          ],
+          "planner_contact_position_world_m": [
+            -0.40975795095989853,
+            -0.2841063216508023,
+            0.965546816847702
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.2659962988185891,
+              -0.4307988706278102,
+              0.8886985808565468
+            ],
+            "upper_world_m": [
+              -0.08955394500849323,
+              -0.167179520489116,
+              0.9786985808565469
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "link5_right",
+          "clearance_m": 0.0011957191105842271,
+          "segment_index": 1,
+          "row": 9,
+          "scene_object": 76,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "motion_ticks": 0
+    },
+    {
+      "candidate": 2,
+      "request_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t39_first_development/grasp_preview_request_2.json",
+      "request_sha256": "a9fc23a1f9817f719cf4391fdb438d9e2d99adcbb358dd62911a21067cbef4bc",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_grasp_preview2/preview_result.json",
+      "result_sha256": "d200e1115fd55bb096913b7eb5db4197a5c1c0e053a80a36481e069e19bc625e",
+      "ok": false,
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 58.3 mm and 94.8 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4001,
+          "goal_distance_from_shoulder_m": 0.6935651512819626,
+          "joint_positions": [
+            -0.3716984579206787,
+            -1.416916612786537,
+            1.1747438971601503,
+            -0.23011824195440694,
+            2.0963050870829036,
+            0.14221168214404367,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 58.25305495228316,
+          "best_residual_deg": 94.8292305502199
+        }
+      },
+      "motion_ticks": 0
+    },
+    {
+      "candidate": 3,
+      "request_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t39_first_development/grasp_preview_request_3.json",
+      "request_sha256": "dadb8f3da60392bfeee6a359296dac10b8aba89d7e8670232717d0059605567c",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_grasp_preview3/preview_result.json",
+      "result_sha256": "f345af4e1f35db3d14aa63ce36ec638ea5a59606054c9627860cfc4d0fabc0ac",
+      "ok": false,
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 89.4 mm and 105.3 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4085,
+          "goal_distance_from_shoulder_m": 0.7268293996567625,
+          "joint_positions": [
+            2.757640157125372,
+            1.554385483801867,
+            -1.1990288391878572,
+            -0.22876238969690776,
+            1.1433242849881975,
+            0.015439277941166556,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 89.40421556263526,
+          "best_residual_deg": 105.33601863783473
+        }
+      },
+      "motion_ticks": 0
+    },
+    {
+      "candidate": 4,
+      "new_contact_face": true,
+      "contact_face": "negative physical long-axis end face",
+      "request_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t39_first_development/grasp_preview_request_4.json",
+      "request_sha256": "42092120a09114b6733bae189b78b59a494577f38f116d6dd4e06c0fccf22d07",
+      "result_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_grasp_preview4/preview_result.json",
+      "result_sha256": "d948cf1edc71acb791dbd3b9846f39e434ecb24e5c04c3d71b2cbc0df29c9354",
+      "ok": false,
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 33.3 mm and 5.7 degrees from the pose; joint 6 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4015,
+          "goal_distance_from_shoulder_m": 0.6822053951983711,
+          "joint_positions": [
+            2.673799815796329,
+            1.0753490554011076,
+            -2.50566873068794,
+            -0.12960870322339593,
+            0.34992461886676157,
+            0.9922899999999999,
+            0.7127474539379224
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            6
+          ],
+          "best_residual_mm": 33.286544854792304,
+          "best_residual_deg": 5.678369584286633
+        }
+      },
+      "motion_ticks": 0
+    }
+  ],
+  "alternative_assessment": {
+    "side_or_end_grasp": "The operator clarified that one distinct supported end face was permitted without resetting the budget. Candidate4 tested that face with full-object geometry and was refused by joint6 IK limits:33.2865mm/5.6784deg nearest pose. No successful nominal entry exists for either tested contact face.",
+    "ordinary_only": "Push, slide, stroke or fixed-grasp wrist rotation would omit the explicit object-to-palm finger turn; ordinary-only substitution is not a complete route.",
+    "contact_constraint": "A raised held-end working-edge path is geometrically conditional. For the horizontal-start working point, exact clipping of the rotated tool box to the neighboring cup bounding XY gives only3.177mm vertical clearance at30deg tilt, below the5mm rigid clearance margin;35deg gives20.253mm. No complete arm/contact path was selected or physically tested.",
+    "conclusion": "No complete feasible route is established within the bounded candidate search. This is a planning refusal, not proof that all possible grasps are physically impossible."
+  },
+  "library_sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0",
+  "tool_contract_sha256": "fa528745b1a5e05b815b6a2351b0eb5c2804aae80f9eafcb99477a989aafed08",
+  "geometry_binding_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t39_loader/loader_binding.json",
+  "geometry_binding_sha256": "1c95ba9f9d9d9980f39b139cd0f6c91e11ebacfc26e38673310f818a2e87c5eb",
+  "operator_request": "Close the ledger as ordinary acquisition planning-blocked, preserve four zero-motion previews and both closeouts, and advance. No further candidate or native motion; no task/S0/F outcome label."
+}

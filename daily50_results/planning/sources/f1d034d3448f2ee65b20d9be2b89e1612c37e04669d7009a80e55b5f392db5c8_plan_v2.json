@@ -1,0 +1,166 @@
+{
+  "schema": "t42_frozen_chain_plan_v2",
+  "task_instruction": "Squeeze dish soap onto the sponge beneath the shelf. Turn the bottle narrow-end-down in your fingers, dispense onto the sponge and set it down safely.",
+  "task_objects": {
+    "86": "dish-soap bottle, narrow +Z end",
+    "85": "occluded sponge localized by current simulator-ground-truth geometry",
+    "652": "shelf, open -X side",
+    "71": "table support"
+  },
+  "must_preserve": [
+    "sponge remains under shelf",
+    "shelf and neighboring dishes remain in place",
+    "no object remains held at final completion"
+  ],
+  "first_attempt": true,
+  "no_rehearsal": true,
+  "primary_acquisition": "primary_side_y_fingers_x",
+  "offline_acquisition_alternative": "alternative_side_x_fingers_y refused IK; not selected",
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "s0_F": {
+    "value": null,
+    "scope": "unknown_held_entry"
+  },
+  "experience": {
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "capability_id": "exp_56726d3b51523046",
+    "use": "coarse approximately 90 mm wrist distance and grasp-axis guidance only",
+    "limits": "different mesh/acquisition; its longitudinal-axis turn outcome does not qualify this transverse pitch turn; no measured speed or held-entry qualification"
+  },
+  "steps": [
+    {
+      "stage": "prepare",
+      "skill": "prepare_inhand_interval",
+      "controller": "planning",
+      "ticks": 0,
+      "check": "paired reference and expected nominal grasp entry admitted before motion"
+    },
+    {
+      "stage": "pickup",
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "ticks": 383,
+      "check": "verification held=yes after 140 mm lift",
+      "reversible": true
+    },
+    {
+      "stage": "inhand_turn",
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "ticks": 420,
+      "check": "measured turn_success and retained true; world bottle narrow end downward",
+      "reversible": true
+    },
+    {
+      "stage": "exterior_carry",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "ticks": 400,
+      "check": "retained measured relative pose; bottle stays outside shelf opening",
+      "reversible": true
+    },
+    {
+      "stage": "opening_alignment",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "ticks": 400,
+      "check": "retained measured relative pose at -X opening",
+      "reversible": true
+    },
+    {
+      "stage": "dispense_alignment",
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "ticks": 250,
+      "check": "nozzle inside sponge footprint and above sponge, downward axis, retained grasp",
+      "reversible": true
+    },
+    {
+      "stage": "squeeze",
+      "skill": "hold",
+      "controller": "ordinary",
+      "ticks": 100,
+      "check": "renew inherited firm squeeze1.0 for 2s; record small-particle changes and visible fluid effect separately",
+      "reversible": false
+    },
+    {
+      "stage": "withdraw",
+      "skill": "move_to_pose twice",
+      "controller": "ordinary",
+      "ticks": 600,
+      "check": "retained grasp and bottle clear of shelf",
+      "reversible": true
+    },
+    {
+      "stage": "horizontal_for_support",
+      "skill": "wrist_reorient",
+      "controller": "ordinary",
+      "ticks": 200,
+      "parameters": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle_deg": -10
+      },
+      "check": "bottle long axis approximately horizontal and retained grasp",
+      "reversible": true
+    },
+    {
+      "stage": "support",
+      "skill": "set_down",
+      "controller": "ordinary",
+      "ticks": 350,
+      "parameters": {
+        "at": [
+          -0.36,
+          -0.42,
+          0.89
+        ],
+        "onto_id": 71,
+        "release": false
+      },
+      "check": "measured bottle bottom meets support and location clear",
+      "reversible": true
+    },
+    {
+      "stage": "release",
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "ticks": 200,
+      "check": "empty open hand and bottle stays at clear support location",
+      "reversible": false
+    },
+    {
+      "stage": "clear_view",
+      "skill": "clear_view",
+      "controller": "ordinary",
+      "ticks": 200,
+      "check": "fresh final scene and preservation checks",
+      "reversible": true
+    }
+  ],
+  "expected_total_ticks": 3503,
+  "settle_and_refusal_reserve_ticks": 2497,
+  "bounded_feedback": "No new reference generation/reselection or retries. Motion skill errors and S0 gates are never overridden. After measured S0 retention, current simulator-GT bottle/palm relative-pose drift must stay <=25mm and <=15 degrees from the actual post-S0 baseline. Estimated number of fingertips >=1N is reported separately, without a force-closure qualification threshold. Fixed ordinary targets remain unchanged.",
+  "geometry_revision": "Keep shelf lip outside hand margin; avoid folded-arm waypoint; same collision margins. S0 final object shifts additional 15 mm world +X and turns 100 rather than 110 degrees; wrist still turns 40 degrees. Exit raised 70 mm to clear unchanged source bottle in zero-tick endpoint query.",
+  "nozzle_goal_world": [
+    -0.37,
+    -0.19,
+    0.945
+  ],
+  "selected_reference": "paired_reference_v2.npz",
+  "selected_source": "program_v2.py",
+  "s0_relative_turn_deg": 60,
+  "read_only_checks": {
+    "acquisition_primary": "accepted",
+    "acquisition_alternative": "IK refused",
+    "initial_endpoints": "3 refused, no motion",
+    "geometry_revision_endpoints": "3 accepted, no motion",
+    "sandbox_hybrid_validation": "parent confirmed before final retention-consistency wording update"
+  }
+}

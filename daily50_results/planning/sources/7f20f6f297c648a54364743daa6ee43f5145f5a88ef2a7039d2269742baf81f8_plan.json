@@ -1,0 +1,320 @@
+{
+  "schema": "frozen_hybrid_plan_draft_v1",
+  "task": "daily50_t47_level_shelf",
+  "status": "frozen_before_motion",
+  "source_observation": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/public_initial.json",
+  "task_start_utc": "2026-12-16T09:07:11.693189Z",
+  "absolute_deadline_utc": "2026-12-16T09:37:11.693189Z",
+  "ordinary_experience": null,
+  "S0_experience": {
+    "manifest": "s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+    "sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "capability_id": "exp_5ee50950929b3ba7",
+    "use": "Coarse analogous rectangular-prism retained negative long-axis turn only. Different level mesh, ordinary held entry and 90 degree extent remain unvalidated. No recording or exact pose reused. No speed measurement available."
+  },
+  "program": [
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "F": null,
+      "target": "level #85 central grasp region with complete #85 held geometry",
+      "entry": "current initial geometry unchanged; chosen read-only candidate feasible",
+      "exit": "ok and verification.passed True and diagnostics.held yes; fresh estimate_in_hand held yes; current support separation"
+    },
+    {
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "F": null,
+      "F_scope": "held_entry_unknown",
+      "behavior": "Retain the rectangular level continuously. Roll it minus 90 degrees about its own long axis in the fingers while translating toward the shelf and yawing the wrist plus 45 degrees. Match the observed shelf tilt, keep every finger supporting the grasp, and settle at both ends.",
+      "paired_reference": "50 Hz XYZ+WXYZ palm and thing plus 20 fingers, all frozen before motion",
+      "entry": "prepared exact mesh/runtime; measured held-entry pose/joints/speed match frozen expected context",
+      "exit": "ok and verification.passed True; estimate_in_hand held yes; measured wide-face alignment to shelf normal and long-axis alignment"
+    },
+    {
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "F": null,
+      "target": "translate frozen terminal palm so level centroid is above shelf part244 center",
+      "exit": "verified wrist and retained level"
+    },
+    {
+      "skill": "set_down",
+      "controller": "ordinary",
+      "F": null,
+      "target": "shelf top at part244 center + half-thickness along current normal",
+      "args": {
+        "release": false,
+        "aim": "object"
+      },
+      "exit": "verified supported level; wide face parallel shelf"
+    },
+    {
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "F": null,
+      "args": {
+        "back_m": 0,
+        "rise_m": 0.1,
+        "look": false
+      },
+      "exit": "empty hand observed and level remains on shelf with wide-face and support checks"
+    },
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "F": null,
+      "target": "elevated rigid wheel flag part240 region; no entire assembly held geometry; lift0; orbit about part239 local+X",
+      "exit": "ok and verification.passed True and diagnostics.held yes"
+    },
+    {
+      "skill": "orbit",
+      "controller": "ordinary",
+      "F": null,
+      "target": "part239 center and local+X axis, each bound to fresh measured part pose",
+      "feedback": {
+        "initial_command_deg": 15,
+        "max_steps": 8,
+        "max_abs_step_deg": 15,
+        "max_total_abs_deg": 120,
+        "shelf_angle_target_deg": 0,
+        "shelf_angle_tolerance_deg": 0.6,
+        "minimum_observed_response_deg": 0.03,
+        "formula": "After first +15 degree step, gain=(new shelf tilt-old shelf tilt)/command. Stop if |delta tilt|<.03 degrees. Then command=clamp(-current_tilt/gain,-15,15). Update finite-difference gain after each nonzero step. Stop at tolerance, sign-inconsistent/unknown response, failed verification/retention, or bound.",
+        "effect_measure": "shelf part244 local length-axis world Z via atan2, plus level wide-face/placement and central bubble relative geometry",
+        "no_reselection": true
+      },
+      "exit": "measured shelf tilt within .6 deg and bubble centered; orbit pose verification alone is insufficient"
+    },
+    {
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "F": null,
+      "args": {
+        "back_m": 0,
+        "rise_m": 0.1,
+        "look": false
+      },
+      "exit": "fresh final public observation"
+    }
+  ],
+  "forbidden": [
+    "rehearsal",
+    "source clip motion",
+    "ideal grasp initialization",
+    "object attach",
+    "unknown treated as held",
+    "new candidates after motion"
+  ],
+  "notes": [
+    "The program stops on failed or unknown required checks.",
+    "Wheel gain is measured within a declared bounded feedback controller; no hidden mechanism coupling is assumed.",
+    "No whole-program F score."
+  ],
+  "loader_identity": {
+    "object_class": "rect12_local_mocap",
+    "mesh_sha256": "957a9a3252a451d6028edfa5dc7a8cfb81c75a15fb6c7ec5fbf16e01bcca5891",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c065.recipe.json",
+    "clip_id": "local_mocap/wuji_manus__batch13_20260921_pick_024/rect12_local_mocap/session_012__pick_rect12__20260921T031246Z__f0-3140",
+    "scope": "identity only; source recipe/clip motion not read",
+    "binding_sha256": "8aabc743ab5ccd39ce51580fab0e8b9d588e8e8baed6ba79812189da255d9346"
+  },
+  "nominal_grasp_preview": {
+    "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_geometry_batch/preview_result2.json",
+    "digest": "e92a0868516de9d9c65a70d0299ce8455349d4ed1189d1ca9e19f752cd232ffc",
+    "rows": 347,
+    "min_clearance_m": 0.00997152982977185,
+    "terminal_palm": [
+      -0.4298431781039595,
+      -0.44694445336294913,
+      1.1484727512510806,
+      0.683016478327517,
+      0.18302001288991962,
+      0.6830056851105497,
+      -0.18301748364983816
+    ],
+    "terminal_arm_joints": [
+      -0.15440292374929118,
+      0.0011881318358436992,
+      -0.5231477078742294,
+      -2.0450116370073674,
+      0.4852434842750171,
+      0.8353145796785547,
+      -0.9815721273066236
+    ],
+    "scope": "read-only nominal geometry; no observed grasp or physical attachment"
+  },
+  "selected_grasp": {
+    "target_pose": {
+      "position": [
+        -0.36,
+        -0.487320508,
+        0.9542687827420951
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "held_object_id": 85,
+    "args": {
+      "arm": "right",
+      "approach": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "preshape": "cup",
+      "closure": "close",
+      "squeeze": 1.0,
+      "close_ticks": 50,
+      "lift_m": 0.12,
+      "size_m": [
+        0.04,
+        0.05,
+        0.04854
+      ],
+      "palm_yaw_deg": -30.0,
+      "palm_gap_m": 0.05
+    }
+  },
+  "selected_wheel_grasp": {
+    "target_pose": {
+      "position": [
+        -0.19041233518848846,
+        -0.2717487027594949,
+        1.0375249881856419
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "args": {
+      "arm": "right",
+      "approach": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "preshape": "cup",
+      "closure": "close",
+      "squeeze": 1.0,
+      "close_ticks": 40,
+      "lift_m": 0.0,
+      "size_m": [
+        0.0165,
+        0.0737,
+        0.0547
+      ],
+      "palm_yaw_deg": 0.0,
+      "palm_gap_m": 0.035
+    }
+  },
+  "numerical_reference_checks": {
+    "rows": 351,
+    "duration_s": 7.0,
+    "relative_roll_deg": -90.0,
+    "wrist_peak_speed_m_s": 0.0478748067049814,
+    "object_peak_speed_m_s": 0.06109358775458585,
+    "wrist_peak_spin_rad_s": 0.19707883160080597,
+    "object_peak_spin_rad_s": 0.43357341079977935,
+    "unit_quaternions": true,
+    "finger_limits": true,
+    "final_wide_normal_dot_shelf_normal": 1.0000000000000002,
+    "final_long_axis_dot_negative_shelf_length": 0.999999999999993,
+    "geometry_self_check_only": true,
+    "IK_and_dynamic_feasibility": "Requires public prepare_inhand_interval and native observed gates; not claimed by numerical check"
+  },
+  "placement_feedback_bounds": {
+    "shelf_center_max_drift_m": 0.01,
+    "wheel_flag_center_max_drift_m": 0.02,
+    "level_orientation_tolerance_deg": 15.0,
+    "level_footprint_support_overhang_max_m": 0.003,
+    "level_center_height_above_shelf_center_m": [
+      0.006,
+      0.033
+    ],
+    "bubble_geometry_root_distance_max_m": 0.025,
+    "bubble_center_offset_max_m": 0.004
+  },
+  "frozen_reference_sha256": "b78877ec44ee91dd020640fe1c87c8b7db4288fb25bd0eb7662c80fbef1295e1",
+  "frozen_at_utc": "2026-12-16T09:17:48.805579+00:00",
+  "release_look": false,
+  "release_contract": "Fresh execution.final_observation is provided regardless of look. look=False omits extra clear-view retreat. Require actual Verification.passed True and separate observed empty hand plus supported placed geometry; unknown stops.",
+  "fixed_feedback_binding": "After frozen S0 completion, ordinary carry translates current measured palm by shelf-above target minus current measured level root. Shelf center drift limited to10mm; S0 orientation and retained grasp must already pass. Shelf set_down target is current part244 center +.0075m normal. Wheel grasp center binds current part240 within20mm initial center. Orbit center/local+X bind current part239 each bounded step. No post-motion references or alternatives generated.",
+  "ordinary_F": {
+    "value": null,
+    "scope": "not_applicable"
+  },
+  "S0_F": {
+    "value": null,
+    "scope": "held_entry_unknown",
+    "qualifies_physical_success": false
+  },
+  "failure_accounting": "Unreached S0 has no S0 outcome. Grasp and placement failures are ordinary; wheel pose verification is separate from shelf and bubble effect.",
+  "selected_wheel_nominal_preview": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_geometry_batch/preview_result3.json",
+  "preserved_readonly_refusals": [
+    "t47_grasp_preview_fresh1/preview_result1.json",
+    "t47_grasp_preview_fresh1/preview_result2.json",
+    "t47_grasp_preview_repair/preview_result1.json",
+    "t47_grasp_preview_repair/preview_result2.json",
+    "t47_grasp_preview_geometry_batch/preview_result1.json"
+  ],
+  "public_orbit_signature": "orbit(observation, *, axis_point, axis_dir, angle_deg, arm='right', turn_hand=True, limits=None) -> SkillResult; world axis, positive CCW seen against axis_dir; contact permissions only gripped cloud; pose verification not effect.",
+  "input_hashes": {
+    "library": {
+      "path": "s2/dexharness/cap/skills/library.json",
+      "sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0"
+    },
+    "public_signatures": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/neutral_hybrid_signatures_0838.txt",
+      "sha256": "fafed312fffd69c3d1481c140b810eba3a8ac95d1dd3a29ac382968014f0a53e"
+    },
+    "initial_look": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/public_initial.json",
+      "sha256": "87fc57c99e41fb0a36d82958c79c30136a635cc7f7471a6147ef5017d7a51053"
+    },
+    "initial_geometry": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/geometry.json",
+      "sha256": "96e7916a0758764319ebc38c047abc7ab3a57abd91e8ada31db5ced051863370"
+    },
+    "initial_geometry_arrays": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/geometry_arrays.npz",
+      "sha256": "d62bed6ebc788a6de06b64c298690d3529497e5c1f2139ddfd2674ae1c7dd42d"
+    },
+    "initial_robot": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/robot_initial.json",
+      "sha256": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a"
+    },
+    "hand_reference_interface": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_initial/hand_reference_interface.json",
+      "sha256": "43eeff6c1994e3690b0eda6b9510e7a70ec3b50a41eece2eb7c1d80f144effc9"
+    },
+    "finger_postures": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/public_scripted_finger_postures.json",
+      "sha256": "4fb359be98e9afb38491a469e7ea5a2f43602b815b05b9e3c07ba9cf4b959c6b"
+    },
+    "guidance": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+      "sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22"
+    },
+    "selected_level_preview": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_geometry_batch/preview_result2.json",
+      "sha256": "70b82081be6f0005c9e41f821ec9bcdc8302b75fffd99044e164d4ddc46af699"
+    },
+    "selected_wheel_preview": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_geometry_batch/preview_result3.json",
+      "sha256": "47ba270f5276fd1d6ba4db331c07c0087ac91f3b96dd45b4c1b55236ba878a08"
+    },
+    "selected_preview_arrays": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/t47_grasp_preview_geometry_batch/geometry_arrays.npz",
+      "sha256": "d881a748d03d49fa7349eb2e72eac98e5816029e4f3e88c37601ef5966bcacbf"
+    }
+  },
+  "prelaunch_serialization_fix": "Array literals re-emitted from paired_keypoints.json as plain Python floats; all four reference arrays pass ast.literal_eval and equal their original numerical values exactly. No chain or reference change, no native motion."
+}

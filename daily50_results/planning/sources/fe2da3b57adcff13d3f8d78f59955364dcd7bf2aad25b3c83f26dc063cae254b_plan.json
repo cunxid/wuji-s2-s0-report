@@ -1,0 +1,188 @@
+{
+  "schema": "frozen_hybrid_task_plan_v1",
+  "task": "daily50_t50_toy_bowling",
+  "attempt": "t50_first_development",
+  "start": "2026-12-16T10:05:20.877389Z",
+  "deadline": "2026-12-16T10:35:20.877389Z",
+  "perception": "simulator_ground_truth",
+  "native_execution_owner": "root",
+  "physical_validity": "unvalidated; static acceptance is not physical capture",
+  "candidate_policy": "one primary plus three targeted static variants; root selects once before motion; no online reselection",
+  "selected_grasp": "top_edge_more_clearance",
+  "orientation_hypothesis": {
+    "body_axis": [
+      1,
+      0,
+      0
+    ],
+    "relative_turn_deg": -180,
+    "presumed_hole_axis": [
+      0,
+      0,
+      1
+    ],
+    "semantic_axis_observed": false,
+    "meaning": "Identity/root +Z up is only a provisional hypothesis and cannot certify hole alignment."
+  },
+  "stages": [
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "whole_object": 86,
+      "expected": "lift .12m and retain ball clear of cradle",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "hold",
+      "controller": "ordinary",
+      "duration_s": 0.3,
+      "entry": "held yes and grip_loaded true; actual root geometry",
+      "completion": "relative drift <=.012m/12deg; sphere bottom at least .025m above cradle top",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "inhand_reorient",
+      "controller": "s0",
+      "interval_id": "t50_ball_half_turn",
+      "mode": "object",
+      "duration_s": 12.8,
+      "sampling_hz": 50,
+      "keys": 641,
+      "context_s": [
+        0.4,
+        0.4
+      ],
+      "turn_duration_s": 12,
+      "wrist_translation_m": [
+        0,
+        0,
+        0.06
+      ],
+      "reference_frame": "world physical root XYZ WXYZ, wrist XYZ WXYZ",
+      "expected_entry": "conditional planned full-grasp endpoint, not an observation",
+      "completion": "host measured retained and turn_success; actual palm-relative halfturn within30deg; retained ball",
+      "F": null,
+      "F_scope": "held_entry_unknown"
+    },
+    {
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "object_staging_center": [
+        -0.32,
+        -0.5,
+        1.1208415968158747
+      ],
+      "feedback": "translate measured wrist by current sphere-center error, bounded .30m; preserve measured wrist orientation",
+      "completion": "current sphere center within.025m; retained grip",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "set_down",
+      "controller": "ordinary",
+      "object": "sphere at upper ramp center x=-.32 y=-.50; physical 30deg plane tangency",
+      "release": false,
+      "completion": "sphere normal distance .034m +/- .010m; x error<=.012m; y within[-.52,-.46] and retained",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "open_ticks": 30,
+      "withdrawal": "none; freeze clearing motion to avoid dragging sphere",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "hold",
+      "controller": "ordinary",
+      "duration_s": 3,
+      "completion": "observe sphere in lane and each pin up-axis; all6 below cos60 required for full knockdown claim; hole alignment remains unknown",
+      "F": null,
+      "F_scope": "not_applicable"
+    }
+  ],
+  "guidance_use": {
+    "S0": "Pinned pack consulted; no exact surface match and no imported grasp/reference. Slow quintic 12s halfturn is a provisional cross-geometry speed hypothesis; no trained-domain claim.",
+    "ordinary": [
+      "whole_reference_corridor",
+      "phase_label_separation"
+    ],
+    "source_manifest": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22"
+  },
+  "source_disclosure": "Loader extraction key filter additionally displayed neutral runtime path/geometry_descriptor/root_topology names; disclosed to root. No judged/source scene/code/history access. Topology source names not used for planning.",
+  "input_sha256": {
+    "s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22",
+    "s2/outputs/harness_round/geometry_integration_20261216/ordinary_planning_guidance_0949.json": "f65b17ee7fae54032dc88070201272a157af5f1a4ed803d5481a8dda7b3a968f",
+    "s2/outputs/harness_round/geometry_integration_20261216/neutral_hybrid_signatures_0838.txt": "fafed312fffd69c3d1481c140b810eba3a8ac95d1dd3a29ac382968014f0a53e",
+    "s2/outputs/harness_round/geometry_integration_20261216/public_scripted_finger_postures.json": "4fb359be98e9afb38491a469e7ea5a2f43602b815b05b9e3c07ba9cf4b959c6b",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/public_initial.json": "44a84d3cd54454b93af8958281de1b774077698ba4f481f4c189629ec49bc573",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/geometry.json": "a682f10bde2da908edba801dc0ca7d29c1e486db29ff9e156a91ebcfebf37473",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/geometry_arrays.npz": "f3f3da1d87460c22f96d9d818f22efa0b21ea14d4e21f60d8d0d169c7fa232db",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/robot_initial.json": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/hand_reference_interface.json": "43eeff6c1994e3690b0eda6b9510e7a70ec3b50a41eece2eb7c1d80f144effc9",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/images/head_marked.jpg": "e4ce7db726e4532d76565887d80ba81efd5fc1bf1df318974800ebd473b21abe",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_initial/images/head_rgb.jpg": "dd411eae289481ccf48b3be3a4f8a77f333b869b1363a27e6d82e11d980b8bc4",
+    "s2/outputs/harness_round/geometry_integration_20261216/t50_loader/loader_binding.json": "3ced2cedf100be657df06f0d64110320c2e590713105ad3cbb7b5210ffca8f99"
+  },
+  "binding": {
+    "public_object_id": 86,
+    "public_geom_ids": [
+      242,
+      243
+    ],
+    "object_class": "sphere60_local_mocap",
+    "mesh_sha256": "89069127c197dd2e044a67f8ca0993b5d5ffd036c825d4a6a94983effee7db62",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c215.recipe.json",
+    "recipe_sha256": "d98b9b1ebca9119248be3f7ba546b2e34522913d788aedd083f48563b22ba7e2",
+    "clip_id": "local_mocap/wuji_manus__batch09_20260917_pick_rotate_3.04h/sphere60_local_mocap/session_001__pick_sphere60__20260917T120530Z__f0-2434",
+    "startup_env": {
+      "ENGINE": "v25",
+      "S0_MODE": "object",
+      "S0_PHYSICS": "train+step",
+      "S0_SHOWN": "thing",
+      "S0_SHOWN_ASSET": "scene_geometry/89069127c197dd2e044a67f8ca0993b5d5ffd036c825d4a6a94983effee7db62",
+      "V25_BANK": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t50_loader/bank",
+      "S0_GEOMETRY_MANIFEST": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t50_loader/compound_geometry.json"
+    },
+    "runtime_pins": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_entry_alignment.json",
+      "sha256": "0a77edcfc06fb8c3cd381ab99e7249df1b32453a51d1902d587ad4cfd68a32f3"
+    }
+  },
+  "repair_budget": "one separately labelled evidence-led repair maximum inside same deadline",
+  "first_best_policy": "first immutable; best based on observed physical task effect; no S0/F label if S0 unreached",
+  "grasp_static_evidence": {
+    "candidate": 3,
+    "gap_m": 0.03,
+    "nominal_only": true,
+    "preview_result_path": "s2/outputs/harness_round/geometry_integration_20261216/t50_grasp_preview_first/preview_result3.json",
+    "preview_result_sha256": "7a278a0544c29fa1ab39c843ae8df7945405c6894ac94105a9ef873fb2e50056",
+    "planned_duration_s": 7.92,
+    "nominal_min_clearance_m": 0.009490721723412808,
+    "expected_entry_palm": [
+      -0.5646,
+      -0.33,
+      1.120841596815875,
+      0.7071067811865476,
+      0.0,
+      0.7071067811865475,
+      0.0
+    ],
+    "expected_entry_arm_joints": [
+      -1.1073379454093228,
+      0.08990398003519337,
+      -0.07074696431958818,
+      -2.3948810608674087,
+      -0.008606645423763572,
+      0.7343936804279758,
+      -1.17208568944582
+    ],
+    "unselected_refusals": "1/2 palm-to-stand clearance;4 IK limit; supplied by root"
+  },
+  "reference_sha256": "df311c7dd930c174e255e355f7f43d673ac2dc3fadddacab80457aa2d988301a",
+  "program_sha256": "5510424353400670404594fbb7928eb40b327d32d52b655989624ac69b8220a0"
+}

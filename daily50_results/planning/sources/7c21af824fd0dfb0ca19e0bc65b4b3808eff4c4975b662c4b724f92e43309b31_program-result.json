@@ -1,0 +1,176 @@
+{
+  "$type": "ProgramExecutionResult",
+  "calls": [
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.7627208379562944,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 0,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": []
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "cameras": [
+          "head"
+        ],
+        "tick": 0,
+        "type": "DexObservation"
+      },
+      "positional_count": 0,
+      "provider": null,
+      "result_type": "DexObservation",
+      "tool": "get_observation"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.09398457710631192,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": "world",
+      "index": 1,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          }
+        ]
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "item_types": [
+          "ObjectEstimate"
+        ],
+        "length": 10,
+        "type": "tuple"
+      },
+      "positional_count": 1,
+      "provider": null,
+      "result_type": "tuple",
+      "tool": "locate_objects"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.3681638550478965,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 2,
+      "inputs_summary": {
+        "keywords": {
+          "arm": {
+            "length": 5,
+            "type": "str"
+          },
+          "hand": {
+            "length": 5,
+            "type": "str"
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "frame": "world",
+            "type": "Pose"
+          }
+        ]
+      },
+      "keyword_names": [
+        "arm",
+        "hand"
+      ],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "solutions": 15,
+        "type": "DexIKResult"
+      },
+      "positional_count": 2,
+      "provider": "tianji_planner/1",
+      "result_type": "DexIKResult",
+      "tool": "solve_ik"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.1316291270777583,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": "ik_unreachable",
+      "frame": null,
+      "index": 3,
+      "inputs_summary": {
+        "keywords": {
+          "arm": {
+            "length": 5,
+            "type": "str"
+          },
+          "hand": {
+            "length": 5,
+            "type": "str"
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "frame": "world",
+            "type": "Pose"
+          }
+        ]
+      },
+      "keyword_names": [
+        "arm",
+        "hand"
+      ],
+      "label": null,
+      "ok": false,
+      "outputs_summary": {
+        "ok": false,
+        "type": "DexIKResult"
+      },
+      "positional_count": 2,
+      "provider": "tianji_planner/1",
+      "result_type": "DexIKResult",
+      "tool": "solve_ik"
+    }
+  ],
+  "error": {
+    "$type": "ApiError",
+    "code": "execution_failed",
+    "details": {
+      "exception_type": "AssertionError"
+    },
+    "message": "program execution failed: AssertionError: ordinary S0 staging pre-motion IK [ik_unreachable]: no inverse-kinematics solution: the best seed stays 8.5 mm and 10.5 degrees from the pose; joints 3, 6, 7 at the limit",
+    "recoverable": true
+  },
+  "ok": false,
+  "result": null,
+  "stdout": ""
+}

@@ -1,0 +1,340 @@
+{
+  "schema": "frozen_hybrid_task_plan_v1",
+  "task_id": "daily50_t14_bulb_remove",
+  "attempt_label": "t14_first_development_repair1",
+  "budget": {
+    "registered_start_utc": "2026-12-16T09:34:14.855362Z",
+    "deadline_utc": "2026-12-16T10:04:14.855362Z",
+    "cumulative_wall_s": 1800,
+    "tick_budget": 4500,
+    "waits_and_repairs_count": true
+  },
+  "instruction": "Unscrew the old bulb from the lamp and put it in the box. It starts three full turns into the thread; turn it anticlockwise through those turns and another 5 degrees to release it, then lift it clear and leave it resting in the box.",
+  "perception": "simulator_ground_truth",
+  "physical_target": {
+    "root_id": 79,
+    "part_ids": [
+      212,
+      213,
+      214,
+      215,
+      216,
+      217
+    ],
+    "collision_part_ids": [
+      216,
+      217
+    ],
+    "initial_root_pose": [
+      -0.3,
+      -0.22,
+      1.057958193157996,
+      5.886283846338628e-19,
+      0.9999999999961264,
+      -0.0000027834042724732586,
+      -1.1027745835205229e-19
+    ],
+    "loader_binding": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t14_loader/loader_binding.json",
+    "mesh_sha256": "9a9881bf9691235d56d4a8f5dbc766b222784915830f57f6e725ecf0b9112388",
+    "object_class": "dengpao48h138"
+  },
+  "selection": {
+    "candidate": 3,
+    "basis": "Already accepted top-down yaw0 grasp aligns vertical bulb axis with a palm axis. This removes diagonal palm-box projection inflation near excluded lamp stem219 without widening contact permissions. Nominal clearance8.26mm.",
+    "static_attempt_count": 4,
+    "new_static_requests": 0,
+    "nominal_grasp_ticks": 234,
+    "alternate_execution": false
+  },
+  "stages": [
+    {
+      "order": 0,
+      "skill": "prepare_inhand_interval",
+      "controller": "planning_only",
+      "at_tick": 0,
+      "parameters": {
+        "interval_id": "t14_bulb_unscrew_1085_repair1",
+        "expected_arm_joints": [
+          -1.2949497597992776,
+          -0.6807789051774515,
+          0.740814524148405,
+          -2.055616953935842,
+          -0.7338189466330053,
+          0.8836888669331795,
+          -0.06817910568140388
+        ],
+        "position_tolerance_m": 0.02,
+        "rotation_tolerance_deg": 15,
+        "joint_tolerance_rad": 0.15,
+        "transition_ticks": 10,
+        "history_ticks": 8,
+        "speed_limit_m_s": 0.1,
+        "spin_limit_rad_s": 1,
+        "guard_threshold": 0.3,
+        "surface_root": 80,
+        "surface_part_ids": [
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334
+        ]
+      },
+      "exit": "preparation.ok; all references and parameters already chosen"
+    },
+    {
+      "order": 1,
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "parameters": {
+        "target_pose": {
+          "position": [
+            -0.3,
+            -0.22,
+            1.067
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "args": {
+          "arm": "right",
+          "approach": [
+            0,
+            0,
+            -1
+          ],
+          "preshape": "cup",
+          "closure": "close",
+          "squeeze": 1,
+          "close_ticks": 50,
+          "lift_m": 0,
+          "size_m": [
+            0.048,
+            0.048,
+            0.082
+          ],
+          "palm_yaw_deg": 0,
+          "palm_gap_m": 0.025
+        }
+      },
+      "exit": "SkillResult.ok and verification.passed exactly True; current estimate_in_hand ok, estimate present, held=yes. Mounted entry remains supported; no free-pickup/support-separation assumption."
+    },
+    {
+      "order": 2,
+      "skill": "inhand_reorient",
+      "api": "execute_inhand_interval",
+      "controller": "s0",
+      "mode": "object",
+      "instruction": "Keep the currently grasped mounted bulb centered on its observed vertical axis. Hold the palm steady while the bulb turns anticlockwise as viewed from above, +1085 degrees about world +Z, maintaining grasp; settle at entry and exit. Only the bulb may contact the frozen socket shapes. Do not lift until this interval has completed.",
+      "reference": "keypoints.json",
+      "dense_reference": "dense_reference.json",
+      "duration_s": 25.52,
+      "rows": 1277,
+      "object_turn_world_z_deg": 1085,
+      "palm_motion": "constant observed-geometry-derived nominal grasp pose",
+      "entry": "Measured retained grasp; palm position<=20mm/attitude<=15deg/right7<=.15rad from expected; bulb root<=20mm; host validates exact root geometry, history, speed, controller compatibility.",
+      "exit": "verification.passed True; measured retained and turn_success exactly True; cumulative relative_turn_deg>=1080. No claim of socket release from tracking alone."
+    },
+    {
+      "order": 3,
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "binding": "once-only +.16m worldZ from measured post-S0 palm, preserve orientation",
+      "exit": "arrival verified; held=yes; observed root79 rises>=.10m and full bulb lower world bound>=1.02m"
+    },
+    {
+      "order": 4,
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "binding": "once-only measured XY translation to place observed bulb center at [-.361,-.44], preserve palm height/attitude; XY correction norm<=.30m",
+      "exit": "arrival verified and held=yes"
+    },
+    {
+      "order": 5,
+      "skill": "set_down",
+      "controller": "ordinary",
+      "parameters": {
+        "at": [
+          -0.361,
+          -0.44,
+          0.9383
+        ],
+        "support_root": 85,
+        "support_geometric_basis": "upper face of current collision box part352; center x=-.361,y=-.44,z=.92015 and half-height .01815",
+        "approach_height_m": 0.1,
+        "release": false,
+        "press_m": 0,
+        "aim": "object"
+      },
+      "entry": "box root remains<=3mm from initial; retained object",
+      "exit": "verification.passed True, held=yes; bulb center XY<=30mm target and lower world bound within25mm of support face"
+    },
+    {
+      "order": 6,
+      "skill": "release_in_place",
+      "controller": "ordinary",
+      "parameters": {
+        "open_ticks": 40,
+        "back_m": 0,
+        "rise_m": 0.1,
+        "look": false
+      },
+      "exit": "verification.passed True"
+    },
+    {
+      "order": 7,
+      "skill": "hold",
+      "controller": "ordinary",
+      "parameters": {
+        "duration_s": 1
+      },
+      "purpose": "allow released bulb to settle"
+    },
+    {
+      "order": 8,
+      "skill": "hold",
+      "controller": "ordinary",
+      "parameters": {
+        "duration_s": 0.6
+      },
+      "exit": "empty hand held=no; root79 observed; bulb center drift<=10mm between observations; full XY bound inside box interior with6mm perception tolerance; lower world bound .892–.9533m; tick<=4500"
+    }
+  ],
+  "feedback": {
+    "allowed": "Only declared stage acceptance/stop, latest identity/localization, one measured relative lift and one bounded translation binding. No reference generation, candidate change, contact retry, grasp retry or reset after motion.",
+    "unknown": "Stop the dependent sequence; keep first native result immutable."
+  },
+  "experience": {
+    "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+    "use": "capability_guidance",
+    "reviewed_ids": [
+      "exp_2aee5721f2c10764",
+      "exp_3a4a8cd9b7126f90",
+      "exp_3a8f11968c6f57b8",
+      "exp_4dd621524d7d4e7a",
+      "exp_5696da84652cb050",
+      "exp_5e54b2d60a450dcb",
+      "exp_8538c582fc8e15b1",
+      "exp_8a156dab1fd576ba",
+      "exp_90dae53edd4124de",
+      "exp_f1a60f46f6e7229a",
+      "exp_feaf6af4ff6be41a"
+    ],
+    "used_ids": [
+      "exp_3a4a8cd9b7126f90",
+      "exp_5696da84652cb050"
+    ],
+    "applicability": "Coarse unloaded long-axis bulb-turn examples only; different current shape and mounted load remain unvalidated. No trajectory, recording or acquisition replay.",
+    "decision": "Existing coarse bulb-turn guidance remains conditional. Geometry isolation controls this repair: choose the previously checked top approach for an axis-aligned conservative tool envelope. No motion or physical success is inferred from the zero-tick refusal."
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "s0": {
+      "value": null,
+      "scope": "s0_interval",
+      "status": "unknown_held_entry_domain_unvalidated"
+    },
+    "whole_task": null
+  },
+  "outcomes": {
+    "first_attempt": "operator preserves exact native record/video/hash and original failure phase",
+    "best": "physical task effect only; tracking cannot replace task success",
+    "unreached_s0_outcome": null,
+    "first_actual_immutable": true,
+    "repair": "This is the one separately labelled geometry-grounded repair; no further repair is planned."
+  },
+  "limitations": [
+    "Mounted in-hand torque and continuous ordinary/S0 handoff are physically unqualified.",
+    "Reference commands1085deg; retained turn gate permits5deg tracking error, and independent extraction geometry must still pass.",
+    "Final geometric rest observation is distinct from automated task evaluation.",
+    "No target-task rehearsal or prior-attempt data accessed."
+  ],
+  "repair": {
+    "number": 1,
+    "first_program_sha256": "f0e175349b7df81b6a9216194cecc24a6dd73ede55ff5d48223d11561c91ad5b",
+    "first_record_sha256": "1da66404256cf40f39ad478c33bf4b069bfe2ea991df750712bf59ee53f5140f",
+    "first_status": "selected_contact_isolation_refusal",
+    "first_motion_ticks": 0,
+    "first_S0_outcome": null,
+    "first_F_training_label": null,
+    "contact_permission_changes": false,
+    "new_grasp_candidates": false,
+    "reason": "Oblique side-grasp palm AABB overestimated lower extent into unselected lamp stem219. Reuse top-grasp candidate3 to align envelope axes.",
+    "deadline_reset": false
+  }
+}

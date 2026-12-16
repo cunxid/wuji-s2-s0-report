@@ -1,0 +1,234 @@
+{
+  "schema": "frozen_hybrid_planner_package_v1",
+  "status": "frozen_for_one_authorized_release_approach_development_repair",
+  "task": "t17_shape_sorter",
+  "start_utc": "2026-12-16T06:59:41.942455Z",
+  "deadline_utc": "2026-12-16T07:29:41.942455Z",
+  "program_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_first_development/program_release_clearance_v2.py",
+  "program_sha256": "a1a0d5f118489e0283c6c0150f996c838948b07161f7fee531fa6e3b6117ab62",
+  "reference_identity": {
+    "interval_id": "t17_triangle_align_v1",
+    "conditional_expected_entry": true,
+    "expected_arm_joints": [
+      -0.16537105097297522,
+      0.12436943308321931,
+      -0.67409056306403,
+      -1.9294432755016815,
+      -0.08021692004382265,
+      0.26048449458582296,
+      -0.8149936130736832
+    ],
+    "nominal_palm_pose": [
+      -0.46800286151009945,
+      -0.4624984992953688,
+      1.1073956104855731,
+      0.7071067811865476,
+      0.0,
+      0.7071067811865475,
+      0.0
+    ],
+    "nominal_thing_pose": [
+      -0.3850025230276726,
+      -0.4549988009519385,
+      1.0511940686662795,
+      0.8660195972075654,
+      -7.700620978544538e-06,
+      -2.5707944194671914e-05,
+      0.5000100564311172
+    ],
+    "rows": 271,
+    "duration_s": 5.4,
+    "active_duration_s": 4.0,
+    "commanded_world_turn_deg": -60.0,
+    "palm_travel_m": 0.16596764497631322,
+    "nominal_object_to_palm_distance_m": 0.10051823200945033,
+    "reference_npz_sha256": "8932f830a20ea2ddda34ab3fb95be10c1fde6740cd19b3ca5e518e5950a86607",
+    "keypoints_json_sha256": "198b1b72066b051f5106b41ea6f6cf00ef5513305dc2a8023c584aae26b63762",
+    "preview_request_sha256": "0b48b7f1c743995ebf4bf3f8917c78e122e63681eabf03e8d7a43dc163c686f6",
+    "gates": "all prepare_inhand_interval entry tolerances remain defaults",
+    "F": null,
+    "F_scope": "s0_interval",
+    "F_status": "unknown held-entry domain",
+    "no_rehearsal": true
+  },
+  "controller_order": [
+    {
+      "skill": "solve_ik",
+      "phase": "read_only_nominal_release_gate_before_motion"
+    },
+    {
+      "skill": "prepare_inhand_interval",
+      "phase": "before_motion",
+      "default_entry_gates": true
+    },
+    {
+      "skill": "grasp_scripted",
+      "controller": "ordinary",
+      "request": "grasp_preview_request_2.json",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "execute_inhand_interval",
+      "controller": "s0",
+      "interval_id": "t17_triangle_align_v1",
+      "F": null,
+      "F_scope": "unknown_held_entry"
+    },
+    {
+      "skill": "move_to_pose",
+      "controller": "ordinary",
+      "purpose": "one bounded correction of measured object pose to frozen hole center and attitude",
+      "translation_bound_m": 0.03,
+      "rotation_bound_deg": 15,
+      "arrival_tolerance_m": 0.002,
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "place_release",
+      "controller": "ordinary",
+      "receiving_z_m": 0.99,
+      "drop_clear_m": 0.03,
+      "allowed_implementation_drop_raise_m": 0.08,
+      "release": "open",
+      "tilt_deg": 0,
+      "retreat_m": 0.12,
+      "receiving_xy_binding": "frozen hole centroid plus measured held-box-center minus current object origin; horizontal offset<=.020m and vertical offset<=.010m",
+      "physical_domain": "unvalidated_narrow_opening",
+      "F": null,
+      "F_scope": "not_applicable"
+    },
+    {
+      "skill": "get_observation",
+      "phase": "read_only_full_passage_effect_check"
+    }
+  ],
+  "safety_and_effect_gates": {
+    "sorter_translation_m": 0.001,
+    "sorter_rotation_deg": 0.5,
+    "post_acquisition_min_triangle_z_m": 0.995,
+    "S0_turn_success": true,
+    "S0_retained": true,
+    "pre_drop_max_object_attitude_error_deg": 2,
+    "pre_drop_min_throat_margin_m": 0.0005,
+    "full_passage_max_triangle_z_m": 0.977,
+    "floor_min_triangle_z_m": 0.895,
+    "interior_xy_bounds_m": [
+      [
+        -0.365,
+        -0.198
+      ],
+      [
+        -0.333,
+        -0.168
+      ]
+    ]
+  },
+  "offline_checks": {
+    "syntax": "pass",
+    "quaternion_and_profile_self_checks": "pass",
+    "paired_shapes_finite_unit_quaternions": "pass",
+    "reference_bottom_above_sorter": "pass",
+    "peak_wrist_speed_m_s": 0.062235792270556325,
+    "peak_object_turn_deg_s": 22.499749016935585,
+    "native_motion_ticks": 0,
+    "rehearsal": false,
+    "static_tool_order_and_reference_embedding": "pass",
+    "repair_syntax_and_three_line_diff": "pass",
+    "new_release_ik": "pending_preserved_tick_zero_check_before_motion"
+  },
+  "immutable_inputs": {
+    "look_sha256": {
+      "public_initial.json": "81b044fb4608504989284322bbd87dface89d7d90b0ac5e44860bcbdc5edadc5",
+      "robot_initial.json": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+      "geometry.json": "ac19897255b6996911256200fb99476d4d74a9783d751ec4c4a9e01c8aa1b8cd",
+      "geometry_arrays.npz": "a53b6575eb27cbef3300b1275b9465a54c386804bffcc3ddcdb7a96d128707a3",
+      "head_observation.npz": "70527e8b155a2ffd6e6550142741542cfe384010c706f413023decf7e1afd59a"
+    },
+    "loader_binding_sha256": "72959ffe8a1d03d03b5d197a0f300fda827f241c8987b42a5b656277531d1328",
+    "place_contract_sha256": "3d5fb3c22863b7df9e7e19697908f41733d61237a373ebe6d51c4a8f1b53f490",
+    "skill_library_sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0",
+    "public_tool_contracts_v13_sha256": "0048bfe81cefb2271a913baf717ec4d4147e3935391dbda56a190ab2c62edd12",
+    "public_tool_contracts_v14_sha256": "fa528745b1a5e05b815b6a2351b0eb5c2804aae80f9eafcb99477a989aafed08",
+    "shared_runtime_pins_surface_release_sha256": "74a7f10660ee2c9f3ce08f3ede04f827a3ea52426b0b3dac03d97990f62d53f8"
+  },
+  "risk": [
+    "Expected grasp entry is nominal, never observed; all default S0 entry gates remain active.",
+    "Exact triangle has no matching pinned S0 outcome evidence; nearby tri50 guidance is advisory.",
+    "Narrow-opening release may lose profile alignment during fall; observe full object below lid separately.",
+    "Ordinary acquisition or preflight failure supplies no S0 outcome label."
+  ],
+  "read_boundary": "Current public LOOK, neutral public docs and outputs, pinned capabilities.jsonl/strategies.json only; no judged side, implementation bodies or historical trajectory read.",
+  "frozen_utc": "2026-12-16T07:09:08.694372+00:00",
+  "runtime_pins_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_surface_release.json",
+  "same_candidate_repair_validation": {
+    "preview_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t17_grasp_preview2_surface_repair/preview_result.json",
+    "preview_sha256": "756881c4d56d1ff3350ca390be0e27a655d06b4c427c291c364103fea137aa8c",
+    "ok": true,
+    "native_motion_ticks": 0,
+    "nominal_palm_identical": true,
+    "all_seven_terminal_arm_joints_identical": true,
+    "max_arm_delta_rad": 0.0,
+    "reference_regeneration": false,
+    "program_sha256_unchanged": true
+  },
+  "candidate_accounting": {
+    "parameter_variants": 2,
+    "refused": [
+      1
+    ],
+    "selected": 2,
+    "same_variant_software_repair_rechecks": 1,
+    "native_rehearsal": false
+  },
+  "experience": {
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "exact_mesh_match": false,
+    "advisory_ids": [
+      "exp_04c83712f589dbc4",
+      "exp_f70157b9afefa41e"
+    ],
+    "use": "coarse small-prism turn example and retained-grasp checks only; no pose/reference replay",
+    "limitation": "different mesh and reset-ground evidence do not qualify current held entry"
+  },
+  "development_repair": {
+    "reason": "Original nominal release IK refused before motion: fingertip clearance16.605454mm versus20mm; use one documented10mm upward release step.",
+    "original_program_sha256": "4e9ebea70dd74b5ddf9e5bfe579b61ed10735ebc0b8b414b0588c4bd064305c9",
+    "first_result_path": "t17_first_execution_hybrid_20261216/runs/t17_first_execution_hybrid_20261216/20261216T070742Z-9a1a08fd/source/program-result.json",
+    "first_result_motion_ticks": 0,
+    "first_result_S0_reached": false,
+    "first_result_physical_success": false,
+    "old_drop_clear_m": 0.02,
+    "new_drop_clear_m": 0.03,
+    "release_pose_rise_m": 0.01,
+    "new_nominal_release_palm_xyz_wxyz": [
+      -0.40550033848242684,
+      -0.3087496983434303,
+      1.097401541196425,
+      0.7071067811865476,
+      0.0,
+      0.7071067811865475,
+      0.0
+    ],
+    "justification": {
+      "public_contact_point_world_m": [
+        -0.35712119261027664,
+        -0.29642158277367886,
+        1.0035908776259022
+      ],
+      "observed_lid_top_z_m": 0.99,
+      "reported_clearance_m": 0.01660545400097671,
+      "unchanged_required_clearance_m": 0.02,
+      "clearance_deficit_m": 0.00339454599902329,
+      "expected_effect": "Increase vertical separation from the observed lid; actual clearance remains unknown until the preserved solve_ik gate."
+    },
+    "all_thresholds_unchanged": true,
+    "S0_reference_arrays_unchanged": true,
+    "entry_tolerances_unchanged": true,
+    "frozen_tool_order_unchanged": true,
+    "raise_search_bound_unchanged_m": 0.08,
+    "public_object_attribution_note": "Reported scene_object78 is far from the reported contact point in current GT; obstacle identity is not corrected or used to bypass checks.",
+    "additional_repair_authorized": false
+  }
+}

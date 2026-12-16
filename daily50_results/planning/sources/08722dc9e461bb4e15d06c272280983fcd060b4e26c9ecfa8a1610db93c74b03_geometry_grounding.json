@@ -1,0 +1,111 @@
+{
+  "task": "daily50_t23_milk_microwave",
+  "instruction": "Put the milk carton into the microwave and close the door. Tip it through the low opening, then stand it upright on the turntable before closing the door.",
+  "scene_tick": 0,
+  "perception_source": "simulator_ground_truth",
+  "object_id": 83,
+  "object_pose": [
+    -0.2600003991691905,
+    -0.4200009008873836,
+    1.0169984582964522,
+    0.7070931245901526,
+    0.7071204374946906,
+    -0.000002369001513912398,
+    0.000005388857876044013
+  ],
+  "object_canonical_center_offset": [
+    0,
+    0,
+    0.008
+  ],
+  "nominal_selected_grasp": 1,
+  "nominal_grasp_terminal_arm": [
+    -0.18830438803613517,
+    -0.2211967889614246,
+    -0.4673606181520603,
+    -1.7148351803858135,
+    0.10506108123412254,
+    0.34042948999382877,
+    -0.6811196742980908
+  ],
+  "nominal_grasp_terminal_pose": {
+    "position": [
+      -0.3436008114049528,
+      -0.4280009012613223,
+      1.1289997981104827
+    ],
+    "quaternion_wxyz": [
+      0.7071067811865476,
+      0,
+      0.7071067811865475,
+      0
+    ],
+    "frame": "world"
+  },
+  "geometry": {
+    "opening": {
+      "x": [
+        -0.09,
+        -0.07
+      ],
+      "y": [
+        -0.36,
+        -0.08
+      ],
+      "z": [
+        0.994,
+        1.056
+      ]
+    },
+    "turntable": {
+      "part_ids": [
+        294,
+        295,
+        296,
+        297
+      ],
+      "initial_center": [
+        -0.19499957517924946,
+        -0.22,
+        0.987
+      ],
+      "top_z": 0.994
+    },
+    "door": {
+      "part_ids": [
+        299,
+        300
+      ],
+      "hinge_geometric_estimate": [
+        -0.1,
+        -0.07,
+        1.073
+      ],
+      "initial_planar_angle_deg": 174.89072497680198,
+      "closed_planar_angle_deg": 270,
+      "planned_angle_deg": 95.10927502319802
+    }
+  },
+  "stages": [
+    "prepare frozen S0 interval before motion",
+    "ordinary two bounded +X tray pushes; verify current part displacement",
+    "ordinary selected grasp plus50mm lift; require retained capture",
+    "ordinary move to frozen low-opening approach; verify object follow and S0 entry",
+    "selected S0 horizontal insertion then90deg palm-relative carton roll to upright; maintain grasp",
+    "ordinary set-down/release onto measured turntable; verify upright complete insertion and empty hand",
+    "ordinary observed door-handle region grasp and positive-Z orbit; verify door planar closure"
+  ],
+  "F": {
+    "ordinary": null,
+    "ordinary_scope": "not_applicable",
+    "s0": null,
+    "s0_scope": "unknown_held_entry_unvalidated"
+  },
+  "reference_status": "pending bounded final IK alternative; no motion authorized by this draft",
+  "limits": [
+    "No exact carton mesh capability in pinned compact memory.",
+    "Low opening nominal object clearance is only3-4mm; hand clearance and retention separate.",
+    "Tray direction and hinge are inferred from current visible geometry, not joint metadata.",
+    "No target rehearsal, policy rollout, hidden retry or source inspection."
+  ]
+}
