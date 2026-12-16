@@ -1,24 +1,26 @@
 <!doctype html><html lang='zh-CN'><head><base href="t02_clean_20261215_2325/"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>t02_crack_walnut · clean_20261215_2325</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:1250px;margin:24px auto;padding:0 18px;color:#202832;background:#f7f9fb}section{background:white;border:1px solid #d7dfe7;border-radius:10px;padding:18px;margin:18px 0}.traj{width:100%;height:580px;border:1px solid #cdd7e0;border-radius:8px}video{width:100%}a{color:#175fa5}</style></head><body>
 <aside id="v25-envelope-progress" aria-label="S0 模型开发进度" style="padding:14px 18px;margin:0 0 20px;border:1px solid #bdd3ed;border-radius:10px;background:#f2f7fd;color:#19202b">
 <strong>逐物体 probing 与新 F</strong>
-<p id="v25-envelope-progress-text" style="margin:6px 0">S0 探测进行中；新预测器尚未完成独立验证。</p>
-<a href="v25_object_envelope_20261215/index.html">查看全部物体、探测进度与预测结果</a>
+<p id="v25-envelope-progress-text" style="margin:6px 0">采集已结束，共享仿真已交还；新 F 使用现有记录训练。</p>
+<a href="/wuji-s2-s0-report/v25_object_envelope_20261215/index.html">查看全部物体、探测进度与预测结果</a>
 <small id="v25-envelope-progress-time" style="display:block;margin-top:6px"></small>
 </aside>
 <script>
 (() => {
   async function updateEnvelopeProgress() {
     try {
-      const response = await fetch('v25_object_envelope_20261215/status.json', {cache: 'no-store'});
+      const response = await fetch('/wuji-s2-s0-report/v25_object_envelope_20261215/status.json', {cache: 'no-store'});
       if (!response.ok) return;
       const state = await response.json();
       const completed = Number(state.completed_references);
       const planned = Number(state.planned_references);
       if (!Number.isFinite(completed) || !Number.isFinite(planned)) return;
       const stage = state.pipeline && state.pipeline.stage;
-      const progress = state.state === 'cooperative_pause_for_t02' ? '资源协调中，已完成记录保留' : '探测与学习进度';
-      const model = state.new_predictor_trained ? (state.accuracy_measured == null ? '新 F 已训练，独立验证待完成' : '新 F 的独立台面验证已完成；完整任务仍未验证') : (stage === 'training' ? '新 F 正在训练' : '新 F 待训练');
-      document.getElementById('v25-envelope-progress-text').textContent = `${progress}：${completed.toLocaleString()} / ${planned.toLocaleString()} 条，${state.physical_meshes} 种物体。${model}。`;
+      const closed = Boolean(state.collection_closed);
+      const progress = closed ? '采集已结束，共享仿真已交还' : (state.state === 'cooperative_pause_for_t02' ? '资源协调中，已完成记录保留' : '探测与学习进度');
+      const model = state.new_predictor_trained ? (closed ? '新 F 已训练；仅有开发集诊断，未做独立验证' : (state.accuracy_measured == null ? '新 F 已训练，独立验证待完成' : '新 F 的独立台面验证已完成；完整任务仍未验证')) : (stage === 'training' || stage === 'training_existing_records' ? '新 F 正在训练' : '新 F 待训练');
+      const total = closed ? completed.toLocaleString() : `${completed.toLocaleString()} / ${planned.toLocaleString()}`;
+      document.getElementById('v25-envelope-progress-text').textContent = `${progress}：${total} 条，${state.physical_meshes} 种物体。${model}。`;
       document.getElementById('v25-envelope-progress-time').textContent = `状态同步：${state.updated_utc}`;
     } catch (_) {}
   }

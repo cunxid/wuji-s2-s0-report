@@ -6114,18 +6114,18 @@
     "new_native_runs": 0
   },
   "v25_object_envelope": {
-    "updated_utc": "2026-12-16T01:02:32.485365+00:00",
-    "state": "stopped_on_error",
+    "updated_utc": "2026-12-16T01:06:30.599602+00:00",
+    "state": "training_existing_records",
     "planned_references": 29901,
     "original_references": 5461,
     "generated_references": 24440,
     "physical_meshes": 47,
     "asset_definitions": 70,
     "prepared_reference_files": 29901,
-    "completed_batches": 191,
-    "completed_references": 18336,
-    "native_passes": 6215,
-    "new_predictor_trained": false,
+    "completed_batches": 192,
+    "completed_references": 18432,
+    "native_passes": 6308,
+    "new_predictor_trained": true,
     "accuracy_target": 0.9,
     "accuracy_measured": null,
     "qualification_started": false,
@@ -6143,24 +6143,24 @@
     "label_audit": "Pre-fit correction: retained observed acquisition replaces readiness at one arbitrary handoff row; anticipatory turn included; prior extraction retained",
     "physical_measurements": {
       "acquisition": {
-        "observed": 17926,
-        "positive": 8604
+        "observed": 18017,
+        "positive": 8695
       },
       "retention": {
-        "observed": 8786,
-        "positive": 6517
+        "observed": 8879,
+        "positive": 6588
       },
       "relative_turn": {
-        "observed": 6044,
-        "positive": 2586
+        "observed": 6137,
+        "positive": 2626
       },
       "native_tracking": {
-        "observed": 18316,
-        "positive": 6215
+        "observed": 18412,
+        "positive": 6308
       },
       "whole_piece": {
-        "observed": 18316,
-        "positive": 4645
+        "observed": 18412,
+        "positive": 4679
       }
     },
     "excluded_nonfinite_records": 20,
@@ -6169,9 +6169,140 @@
     "qualification_references": 5710,
     "task_pose_supplement": 5640,
     "pipeline": {
-      "stage": "stopped_on_error",
-      "updated_utc": "2026-12-16T01:02:32.286435+00:00",
-      "error": "RuntimeError: operator stop marker present"
+      "stage": "training_existing_records",
+      "updated_utc": "2026-12-16T01:05:01.485336+00:00",
+      "collection_closed": true,
+      "shared_sim_lock_released": true
+    },
+    "collection_closed": {
+      "schema": "v25_owner_closed_collection_v1",
+      "closed_utc": "2026-12-16T01:05:01.485336+00:00",
+      "completed_batches": 192,
+      "completed_references": 18432,
+      "valid_measured_pieces": 18412,
+      "excluded_nonfinite": 20,
+      "roles_before_exclusion": {
+        "stop": 4154,
+        "fit": 10119,
+        "calibration": 4159
+      },
+      "original_replays": 3392,
+      "generated_probes": 15040,
+      "meshes": 47,
+      "physical_heads": {
+        "acquisition": {
+          "observed": 18017,
+          "positive": 8695
+        },
+        "retention": {
+          "observed": 8879,
+          "positive": 6588
+        },
+        "relative_turn": {
+          "observed": 6137,
+          "positive": 2626
+        },
+        "native_tracking": {
+          "observed": 18412,
+          "positive": 6308
+        },
+        "whole_piece": {
+          "observed": 18412,
+          "positive": 4679
+        }
+      },
+      "shared_sim_lock_released": true,
+      "shared_sim_scope": "This campaign released its lock; another thread may use it. Training does not acquire the simulation lock.",
+      "last_batch": "v25_envelope_development_20261215_b0191",
+      "snapshot": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/model/current_s0/v25_envelope_20261215_v1/closed_collection/protocol.json",
+      "snapshot_sha256": "791292161db0121a500dd49465a470ab8198f3159adb4300b8204e2ad994474c",
+      "new_collection_authorized": false,
+      "canceled_stages": [
+        "remaining main development",
+        "task-pose supplement",
+        "independent qualification",
+        "prospective generation"
+      ],
+      "assessment_scope": "development stopping/calibration only; no untouched independent assessment"
+    },
+    "new_collection_authorized": false,
+    "shared_sim_lock_released": true,
+    "training_counts": {
+      "fit": {
+        "pieces": 10108,
+        "heads": {
+          "acquisition": {
+            "observed": 9796,
+            "positive": 5347
+          },
+          "retention": {
+            "observed": 5497,
+            "positive": 4212
+          },
+          "relative_turn": {
+            "observed": 3916,
+            "positive": 1769
+          },
+          "native_tracking": {
+            "observed": 10108,
+            "positive": 4189
+          },
+          "whole_piece": {
+            "observed": 10108,
+            "positive": 3026
+          }
+        }
+      },
+      "stop": {
+        "pieces": 4148,
+        "heads": {
+          "acquisition": {
+            "observed": 4107,
+            "positive": 1756
+          },
+          "retention": {
+            "observed": 1777,
+            "positive": 1253
+          },
+          "relative_turn": {
+            "observed": 1163,
+            "positive": 438
+          },
+          "native_tracking": {
+            "observed": 4148,
+            "positive": 1140
+          },
+          "whole_piece": {
+            "observed": 4148,
+            "positive": 892
+          }
+        }
+      },
+      "calibration": {
+        "pieces": 4156,
+        "heads": {
+          "acquisition": {
+            "observed": 4114,
+            "positive": 1592
+          },
+          "retention": {
+            "observed": 1605,
+            "positive": 1123
+          },
+          "relative_turn": {
+            "observed": 1058,
+            "positive": 419
+          },
+          "native_tracking": {
+            "observed": 4156,
+            "positive": 979
+          },
+          "whole_piece": {
+            "observed": 4156,
+            "positive": 761
+          }
+        }
+      }
     },
     "experience_preview": {
       "objects": 47,
@@ -6352,27 +6483,27 @@
           "rect30x45x200z50_local_mocap"
         ],
         "planned": 619,
-        "executed": 363,
+        "executed": 402,
         "physical": {
           "acquisition": {
-            "observed": 362,
-            "positive": 132
+            "observed": 401,
+            "positive": 171
           },
           "retention": {
-            "observed": 132,
-            "positive": 74
+            "observed": 171,
+            "positive": 100
           },
           "relative_turn": {
-            "observed": 88,
-            "positive": 29
+            "observed": 127,
+            "positive": 45
           },
           "native_tracking": {
-            "observed": 362,
-            "positive": 86
+            "observed": 401,
+            "positive": 125
           },
           "whole_piece": {
-            "observed": 362,
-            "positive": 50
+            "observed": 401,
+            "positive": 59
           }
         }
       },
@@ -6737,27 +6868,27 @@
           "penta60h7_local_mocap"
         ],
         "planned": 618,
-        "executed": 339,
+        "executed": 356,
         "physical": {
           "acquisition": {
-            "observed": 337,
-            "positive": 78
+            "observed": 354,
+            "positive": 95
           },
           "retention": {
-            "observed": 78,
-            "positive": 56
+            "observed": 95,
+            "positive": 67
           },
           "relative_turn": {
-            "observed": 56,
-            "positive": 18
+            "observed": 73,
+            "positive": 21
           },
           "native_tracking": {
-            "observed": 337,
-            "positive": 50
+            "observed": 354,
+            "positive": 66
           },
           "whole_piece": {
-            "observed": 337,
-            "positive": 30
+            "observed": 354,
+            "positive": 33
           }
         }
       },
@@ -6768,27 +6899,27 @@
           "rect12_yuanke"
         ],
         "planned": 618,
-        "executed": 372,
+        "executed": 380,
         "physical": {
           "acquisition": {
-            "observed": 346,
-            "positive": 107
+            "observed": 352,
+            "positive": 113
           },
           "retention": {
-            "observed": 115,
-            "positive": 76
+            "observed": 122,
+            "positive": 82
           },
           "relative_turn": {
-            "observed": 74,
-            "positive": 19
+            "observed": 81,
+            "positive": 21
           },
           "native_tracking": {
-            "observed": 372,
-            "positive": 68
+            "observed": 380,
+            "positive": 76
           },
           "whole_piece": {
-            "observed": 372,
-            "positive": 42
+            "observed": 380,
+            "positive": 44
           }
         }
       },
@@ -6857,27 +6988,27 @@
           "cyl50_yuanke"
         ],
         "planned": 622,
-        "executed": 384,
+        "executed": 398,
         "physical": {
           "acquisition": {
-            "observed": 363,
-            "positive": 230
+            "observed": 374,
+            "positive": 241
           },
           "retention": {
-            "observed": 244,
-            "positive": 200
+            "observed": 256,
+            "positive": 212
           },
           "relative_turn": {
-            "observed": 162,
-            "positive": 107
+            "observed": 174,
+            "positive": 114
           },
           "native_tracking": {
-            "observed": 384,
-            "positive": 149
+            "observed": 398,
+            "positive": 162
           },
           "whole_piece": {
-            "observed": 384,
-            "positive": 129
+            "observed": 398,
+            "positive": 137
           }
         }
       },
@@ -6947,27 +7078,27 @@
           "tri60_local_mocap"
         ],
         "planned": 554,
-        "executed": 332,
+        "executed": 340,
         "physical": {
           "acquisition": {
-            "observed": 328,
-            "positive": 13
+            "observed": 336,
+            "positive": 21
           },
           "retention": {
-            "observed": 16,
-            "positive": 16
+            "observed": 24,
+            "positive": 23
           },
           "relative_turn": {
-            "observed": 13,
-            "positive": 9
+            "observed": 21,
+            "positive": 16
           },
           "native_tracking": {
-            "observed": 331,
-            "positive": 15
+            "observed": 339,
+            "positive": 22
           },
           "whole_piece": {
-            "observed": 331,
-            "positive": 11
+            "observed": 339,
+            "positive": 18
           }
         }
       },
@@ -7245,27 +7376,27 @@
           "penta60_noitom"
         ],
         "planned": 720,
-        "executed": 485,
+        "executed": 490,
         "physical": {
           "acquisition": {
-            "observed": 485,
-            "positive": 383
+            "observed": 490,
+            "positive": 388
           },
           "retention": {
-            "observed": 383,
-            "positive": 309
+            "observed": 388,
+            "positive": 314
           },
           "relative_turn": {
-            "observed": 261,
-            "positive": 150
+            "observed": 266,
+            "positive": 155
           },
           "native_tracking": {
-            "observed": 485,
-            "positive": 279
+            "observed": 490,
+            "positive": 284
           },
           "whole_piece": {
-            "observed": 485,
-            "positive": 246
+            "observed": 490,
+            "positive": 251
           }
         }
       },
@@ -7332,26 +7463,26 @@
           "hammerL_local_mocap"
         ],
         "planned": 533,
-        "executed": 323,
+        "executed": 328,
         "physical": {
           "acquisition": {
-            "observed": 323,
-            "positive": 235
+            "observed": 328,
+            "positive": 240
           },
           "retention": {
-            "observed": 235,
-            "positive": 122
+            "observed": 240,
+            "positive": 126
           },
           "relative_turn": {
-            "observed": 141,
+            "observed": 146,
             "positive": 21
           },
           "native_tracking": {
-            "observed": 323,
-            "positive": 118
+            "observed": 328,
+            "positive": 123
           },
           "whole_piece": {
-            "observed": 323,
+            "observed": 328,
             "positive": 88
           }
         }
