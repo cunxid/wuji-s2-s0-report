@@ -1,0 +1,308 @@
+{
+  "schema": "s2_blocked_static_plan_closeout_v1",
+  "task_id": "daily50_t32_umbrella_stand",
+  "label": "t32_first_development",
+  "status": "closed_pre_motion_geometric_refusal",
+  "start_utc": "2026-12-16T09:51:59.292041Z",
+  "deadline_utc": "2026-12-16T10:21:59.292041Z",
+  "closeout_utc": "2026-12-16T09:59:23.606114Z",
+  "elapsed_s_at_closeout": 444.314073,
+  "instruction": "Put the umbrella into the stand beneath the console. Feed it in from the side, turn it in your fingers, and lower one end into the stand.",
+  "perception": {
+    "source": "simulator_ground_truth",
+    "initial_directory": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_initial",
+    "tick": 0,
+    "geometry": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_initial/geometry.json",
+      "sha256": "88bc0ec3e0e0a01f51a3ae35a2be1e436d779a83f4fc7882e74705bd1eeef7f2"
+    },
+    "public_initial": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_initial/public_initial.json",
+      "sha256": "670ae6c4b4fc843c8c98218a36669a6e075e6c5cc68a05a221351de36e1792ea"
+    }
+  },
+  "physical_entities": {
+    "held_object_id": 79,
+    "physical_root_body_id": 79,
+    "geometry_part_ids": [
+      224,
+      225,
+      226
+    ],
+    "stand_id": 80,
+    "console_id": 83,
+    "console_collision_parts": [
+      304,
+      306,
+      308,
+      310
+    ],
+    "stand_floor_z_m": 0.895,
+    "stand_rim_z_m": 1.030363939318794,
+    "roof_underside_z_m": 1.16
+  },
+  "inputs": {
+    "ordinary_guidance": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/ordinary_planning_guidance_0949.json",
+      "sha256": "f65b17ee7fae54032dc88070201272a157af5f1a4ed803d5481a8dda7b3a968f"
+    },
+    "s0_guidance": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/planner_capability_guidance.json",
+      "sha256": "9b19b6a9e94771f37f17129a55cd7e79407fd3314d568a89b09ced11b19bdb22"
+    },
+    "skill_library": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/cap/skills/library.json",
+      "sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0"
+    },
+    "public_signatures": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/neutral_hybrid_signatures_0838.txt",
+      "sha256": "fafed312fffd69c3d1481c140b810eba3a8ac95d1dd3a29ac382968014f0a53e"
+    },
+    "finger_postures": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/public_scripted_finger_postures.json",
+      "sha256": "4fb359be98e9afb38491a469e7ea5a2f43602b815b05b9e3c07ba9cf4b959c6b"
+    },
+    "runtime_pins": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_entry_alignment.json",
+      "sha256": "0a77edcfc06fb8c3cd381ab99e7249df1b32453a51d1902d587ad4cfd68a32f3"
+    },
+    "loader_binding": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_loader/loader_binding.json",
+      "sha256": "2cbd63ba27e844caec3f1b11f7c9e9d211fb85f8fb5fc6fafbe4371d8b2cf23b",
+      "mesh_sha256": "7403e56b16e10b990e61026499fbe835aa207287c10ab68febe2911446750f36",
+      "object_class": "cylD40L250C_local_mocap",
+      "recipe_usage": "runtime initialization only; no clip motion inspected or replayed"
+    }
+  },
+  "guidance_use": {
+    "ordinary_rules": [
+      "whole_reference_corridor",
+      "phase_label_separation"
+    ],
+    "s0_capability_ids": [
+      "exp_032d63abb7543063",
+      "exp_1607777b52274b64",
+      "exp_46693dd9327cfb76"
+    ],
+    "scope": "Coarse cylindrical-object wrist distance and conditional retained-turn evidence only; current geometry defines every pose. Speed measurements in this guidance are null. No old pose or trajectory replay. Different mesh, continuous held entry and constrained loaded use remain unqualified."
+  },
+  "selection": {
+    "grasp_candidate_count": 4,
+    "accepted_candidate": 2,
+    "accepted_label": "top_fingers_positive_x",
+    "grasp_physical_success": null,
+    "static_corridors": 2,
+    "geometry_grounded_corridor_repairs": 1,
+    "additional_variants": 0,
+    "native_rehearsal": false,
+    "native_attempt_launched": false
+  },
+  "intended_program": [
+    {
+      "stage": "preflight",
+      "controller": "readonly",
+      "effect": "Check fixed grasp, all arm/wrist corridor endpoints, exact geometry binding and paired interval before any motion."
+    },
+    {
+      "stage": "acquire",
+      "controller": "ordinary",
+      "skill": "grasp_scripted",
+      "parameters_from": "grasp_preview_requests.json candidate2",
+      "gate": "ok, verification passed, measured held yes and support separation"
+    },
+    {
+      "stage": "left_clear",
+      "controller": "ordinary",
+      "skill": "move_to_pose",
+      "palm_pose": [
+        -0.563,
+        -0.36,
+        1.115,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "gate": "arrival and retained object"
+    },
+    {
+      "stage": "diagonal_wrist",
+      "controller": "ordinary",
+      "skill": "wrist_reorient",
+      "axis_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "successive_angles_deg": [
+        30.0,
+        15.0
+      ],
+      "gate": "fixed-grasp wrist rotation and measured retention"
+    },
+    {
+      "stage": "side_entry",
+      "controller": "ordinary",
+      "skill": "move_to_pose",
+      "palm_pose": [
+        -0.5236898628384835,
+        -0.13868986283848345,
+        1.115,
+        0.6532814824381883,
+        -0.2705980500730985,
+        0.6532814824381883,
+        0.2705980500730985
+      ],
+      "expected_object_position": [
+        -0.465,
+        -0.08,
+        1.05999
+      ],
+      "gate": "conditional future entry; actual root pose, joints, velocities and retained grip must match"
+    },
+    {
+      "stage": "feed_turn_lower",
+      "controller": "s0",
+      "skill": "inhand_reorient",
+      "mode": "object",
+      "reference": "paired_reference_dense.json",
+      "row_count": 631,
+      "duration_s": 12.6,
+      "gate": "full corridor must prepare; entry observed compatible; execute once; exit retained and requested relative turn measured"
+    },
+    {
+      "stage": "support_and_release",
+      "controller": "ordinary",
+      "skills": [
+        "set_down",
+        "release_in_place",
+        "hold"
+      ],
+      "at_world_surface": [
+        -0.24,
+        -0.08,
+        0.895
+      ],
+      "gate": "separately observe upright insertion, support, empty hand and stable endpoint; no task effect inferred from tracking"
+    }
+  ],
+  "static_findings": [
+    {
+      "stage": "first_corridor_entry",
+      "class": "arm",
+      "link": "link6_right",
+      "scene_object": 1,
+      "clearance_m": 0.0034757347590492066,
+      "required_m": 0.02,
+      "effect": "refused"
+    },
+    {
+      "stage": "first_corridor_exit",
+      "class": "fingers",
+      "link": "right_finger4_link4",
+      "scene_object": 80,
+      "clearance_m": -0.01731953564804749,
+      "required_m": 0.02,
+      "effect": "refused"
+    },
+    {
+      "stage": "repaired_corridor_entry",
+      "effect": "accepted",
+      "scope": "nominal static IK only; not observed grasp or connected-path qualification"
+    },
+    {
+      "stage": "repaired_corridor_exit",
+      "class": "flange",
+      "link": "attachment_right",
+      "scene_object": 80,
+      "clearance_m": -0.013416059658724163,
+      "required_m": 0.02,
+      "effect": "refused",
+      "world_contact_position": [
+        -0.3310450949243709,
+        -0.09513909336711657,
+        1.0258832805935494
+      ],
+      "scope": "Actual penetration also fails the paired follow 5mm margin; not a free-IK versus paired-margin ambiguity"
+    }
+  ],
+  "physical_result": {
+    "motion_ticks": 0,
+    "first_physical_progress": 0,
+    "best_physical_progress": 0,
+    "task_effect": "unknown_unattempted",
+    "ordinary_acquisition": "unreached",
+    "s0_interval": "unreached",
+    "s0_tracking_label": null,
+    "ordinary_F": null,
+    "ordinary_F_scope": "not_applicable",
+    "s0_F": null,
+    "s0_F_status": "unknown_held_entry_unvalidated_unreached",
+    "native_video": null,
+    "first_and_best_tie": true
+  },
+  "reusable_limitation": "An object-only route through a roof-limited stand does not establish wrist/hand feasibility. Forward diagonal entry cleared the base, but rolling the final hand sideways moved the wrist flange into the receiving stand. Check the complete flange/hand envelope at release depth; do not relax a clearance threshold to admit negative penetration.",
+  "unperformed": [
+    "No grasp or native task execution",
+    "No prepare_inhand_interval or S0 controller rollout",
+    "No physical retention, insertion, release or settling check",
+    "No target rehearsal, hidden retry, candidate grid or trajectory replay",
+    "No runnable frozen program emitted after the operator ordered closure at the failed corridor gate"
+  ],
+  "evidence": [
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_grasp_preview_first/preview_result2.json",
+      "sha256": "86f6ed8343a19ff5fc71ea423b164f7ab9d5ed0f7cf6c08349742b16832e869f"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_first/ik_result1.json",
+      "sha256": "24a000e17bdbd9d083027208e9821dfffd05c0b6759ac2444d9f20188594d4bc"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_first/ik_result2.json",
+      "sha256": "3879fde42c58d73eb6ecae74b74d53e5f9712332622e900d23d4fb045103ae01"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_first/ik_result3.json",
+      "sha256": "c7d02508dbafa623984b0a7e9e56c40f4fcef5e9d75881ad799b3bd9f8a175d1"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_repair/ik_result1.json",
+      "sha256": "1ad67a3330a4440f857f811f58587b52b2eecd84f59847ea4ebb5274518d4004"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_repair/ik_result2.json",
+      "sha256": "e6499fef3d92cfce47928a39e7c267be3c3af01ae0b11b5226447587a6711683"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t32_corridor_ik_repair/ik_result3.json",
+      "sha256": "6f381e17c17f86a4a9f0cc430d474b2cd673f3355257b69e2d8f125a22ad6391"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/grasp_preview_requests.json",
+      "sha256": "244fe259e3cb39f9446725bd6c0f8e1fa6d850add16e11165c0362d6280eaa0a"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/ik_preview_requests.json",
+      "sha256": "b65d9de361a9afc12f25c1398a2ef14ead75a8379b313e5dcf27b76af7c71a59"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/ik_preview_requests_corridor_repair.json",
+      "sha256": "3cc12590b18dec39745b78fbb01ae80c55c75a0c955cd823ec5362e8ed7c1edc"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/paired_keypoints.json",
+      "sha256": "00b3b9dc1b2d9282225418eed910d21ab8cbccd5c0b77a5d844b6d2ba1dee1c6"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/paired_reference_dense.json",
+      "sha256": "400eb86accddc7dd34c34f223a49804aa7dbaf2f23afb81e65cb2a8c2b0c2263"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/offline_geometry_checks.json",
+      "sha256": "cbf255d865bb072041bcca085c7d571c9e9766798e4a6986ead4444a3e4c05cb"
+    }
+  ]
+}

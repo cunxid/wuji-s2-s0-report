@@ -1,0 +1,275 @@
+{
+  "schema": "overnight_task_bounded_closeout_v1",
+  "task": "t29_lighter_candle",
+  "label": "t29_first_development",
+  "status": "closed_pre_motion_planning_refusal",
+  "started_at": "2026-12-16T09:49:40.814602+00:00",
+  "closed_at": "2026-12-16T09:52:21.413938+00:00",
+  "deadline": "2026-12-16T10:19:40.814602Z",
+  "elapsed_wall_s": 160.599336,
+  "stop_reason": "Primary plus three static variants all refused; operator directed bounded closeout without additional candidates.",
+  "source_stable": true,
+  "task_motion_ticks": 0,
+  "native_execution_count": 0,
+  "repair_execution_count": 0,
+  "rehearsal": false,
+  "automated_verdict": null,
+  "physical_task_success": false,
+  "provisional_pass": false,
+  "first": {
+    "status": "no_native_attempt",
+    "physical_task_progress": 0,
+    "record_sha256": null,
+    "video": null
+  },
+  "best": {
+    "status": "no_native_attempt",
+    "physical_task_progress": 0,
+    "record_sha256": null,
+    "video": null,
+    "comparison": "tie with first: no task motion or effect occurred"
+  },
+  "failure_phase": "ordinary_grasp_static_planning",
+  "refusals": [
+    {
+      "candidate": 1,
+      "label": "primary_cross_handle",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 1.0 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_247) is the support surface (the table top)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.8235294117647058,
+          "line_length_m": 0.08041575923743585,
+          "joint_positions": [
+            -0.5313417709616239,
+            -0.45062176176440677,
+            -0.7748472718914742,
+            -1.4705773580529131,
+            0.31763303223412304,
+            0.22137887564487096,
+            -1.3258060960760123
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_box_247"
+          ],
+          "planner_contact_position_world_m": [
+            -0.44976720205147036,
+            -0.48093159300792787,
+            0.8904933184679009
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.42300000000000004,
+              -0.52,
+              0.8562136270347364
+            ],
+            "upper_world_m": [
+              -0.273,
+              -0.36,
+              0.9462136270347364
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.0009866371173141222,
+          "segment_index": 1,
+          "row": 14,
+          "scene_object": null,
+          "scene_object_relation": "support",
+          "scene_object_distance_m": null,
+          "scene_object_remembered": false
+        }
+      },
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t29_grasp_preview_normalized/preview_result1.json",
+      "sha256": "c6f0aa8e5019b3dc7f4dbf0cc8b5483d2c6bacdd27188e60f0145f30ce9da724"
+    },
+    {
+      "candidate": 2,
+      "label": "reverse_cross_handle",
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 28.4 mm and 68.1 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4480,
+          "goal_distance_from_shoulder_m": 0.5864052675911904,
+          "joint_positions": [
+            -0.23871131332432635,
+            -1.2529705998665592,
+            -1.6674788087416788,
+            -0.35310473603453724,
+            -1.5964361750418,
+            0.3319510081705995,
+            -1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 28.43795637235161,
+          "best_residual_deg": 68.08220266211606
+        }
+      },
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t29_grasp_preview_normalized/preview_result2.json",
+      "sha256": "5f85a7506a80cf02154b268d821b1509504a261e259714ac0d41689c61394991"
+    },
+    {
+      "candidate": 3,
+      "label": "axial_handle",
+      "error": {
+        "code": "reach_limit",
+        "message": "target does not fit between the flange clearance and cupped fingertip reach",
+        "recoverable": true,
+        "details": {
+          "reason": "grasp_geometry_no_fit",
+          "half_along_fingers_m": 0.05,
+          "minimum_center_m": 0.09860000000000001,
+          "maximum_center_m": 0.07999999999999997
+        }
+      },
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t29_grasp_preview_normalized/preview_result3.json",
+      "sha256": "7585afd4e7f461debcd9aacee0eaafdcce8eef38af2d5f1e81401e6288b291ae"
+    },
+    {
+      "candidate": 4,
+      "label": "cross_handle_low_gap",
+      "error": {
+        "code": "planning_failed",
+        "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 0.4 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_247) is the support surface (the table top)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "flange",
+          "place": "path",
+          "at_fraction": 0.7058823529411765,
+          "line_length_m": 0.08031140813646175,
+          "joint_positions": [
+            -0.5663409515451662,
+            -0.43923017531689273,
+            -0.7245121400273028,
+            -1.4679301219970646,
+            0.29334525528886474,
+            0.22571801245523834,
+            -1.3091947409340532
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "commanded:cup",
+          "colliding_pair": [
+            "attachment_right",
+            "world_box_247"
+          ],
+          "planner_contact_position_world_m": [
+            -0.4497426595949098,
+            -0.4809858930808219,
+            0.8902062828751199
+          ],
+          "planner_contact_zone": {
+            "shape": "box",
+            "lower_world_m": [
+              -0.42300000000000004,
+              -0.52,
+              0.8562136270347364
+            ],
+            "upper_world_m": [
+              -0.2729999999999999,
+              -0.36,
+              0.9362136270347364
+            ]
+          },
+          "required_m": 0.005,
+          "failure_kind": "path_scene_collision",
+          "nearest_link": "attachment_right",
+          "clearance_m": 0.00041256593189676477,
+          "segment_index": 1,
+          "row": 12,
+          "scene_object": null,
+          "scene_object_relation": "support",
+          "scene_object_distance_m": null,
+          "scene_object_remembered": false
+        }
+      },
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t29_grasp_preview_normalized/preview_result4.json",
+      "sha256": "7eb42375e320c95900310aa5c0e7cd2f5994117db6e4f5843b66352bbf8edac9"
+    }
+  ],
+  "ordinary_learning": {
+    "scope": "nominal planning evidence only; no physical qualification",
+    "lesson": "For a thin table-supported handle, verify the entire approach flange clearance and region fit before S0 construction. Here cross-handle placements failed at 0.987 mm and 0.413 mm table clearance versus 5 mm required; the reverse approach hit joint7; the axial 100 mm region could not fit between flange clearance and fingertip reach.",
+    "generalization_limit": "This bounded set is not proof that every grasp of this object or other thin objects is impossible."
+  },
+  "S0_learning": {
+    "label": null,
+    "reason": "No feasible ordinary expected entry, no loader, preparation, handoff or reference rows executed."
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "S0": {
+      "value": null,
+      "scope": "unknown_held_entry",
+      "outcome_label": null
+    }
+  },
+  "unresolved": [
+    "Physically retaining this lighter with the ordinary grasp skill.",
+    "Side-button contact location is visually inferred and unverified.",
+    "In-hand relative turn, retained-finger press, insertion and ignition are untested."
+  ],
+  "forbidden_inputs_accessed": false,
+  "shared_ledgers_edited": false,
+  "native_dispatch_authorized": false
+}

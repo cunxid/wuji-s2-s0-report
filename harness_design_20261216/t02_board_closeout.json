@@ -1,0 +1,77 @@
+{
+  "task_id": "daily50_t02_crack_walnut",
+  "started_at": "2026-12-16T10:05:39.616828Z",
+  "deadline": "2026-12-16T10:35:39.616828Z",
+  "closed_at": "2026-12-16T10:19:39.503631+00:00",
+  "status": "closed_before_motion_static_grasp_refusal",
+  "first_attempt": {
+    "preserved": true,
+    "candidate": "handle_top_transverse_gap50",
+    "public_diagnostic": "s2/outputs/harness_round/geometry_integration_20261216/t02_grasp_preview_first/preview_result1.json",
+    "physical_motion": false
+  },
+  "best_observed_physical_result": {
+    "winner": null,
+    "tie": true,
+    "reason": "Every candidate stopped in static ordinary grasp planning; no object acquisition or task effect occurred.",
+    "native_video": null,
+    "native_record_sha256": null,
+    "remaining_gap": "Entire physical task remains unexecuted."
+  },
+  "candidate_budget": {
+    "allowed": 4,
+    "used": 4,
+    "native_rollouts": 0,
+    "repair_rollouts": 0
+  },
+  "ordinary_learning": [
+    {
+      "observation": "Top approach gap50 avoids the known support/flange conflict in this current geometry: reported flange clearance12.637mm, but thumb approach clearance4.8217mm is below the5mm requirement.",
+      "scope": "Static current-scene planner evidence only; physical capture remains unknown."
+    },
+    {
+      "observation": "Increasing declared handle-region Y span60\u219280mm did not change the reported contact zone or clearance.",
+      "scope": "No positive grasp or physical evidence."
+    },
+    {
+      "observation": "Reversing finger yaw0\u2192180deg encountered an IK refusal: residual33.5634mm/96.3153deg and joints5/6/7 at limits.",
+      "scope": "This frozen approach was refused; no universal reachability claim."
+    },
+    {
+      "observation": "Gap50\u219255mm on the reachable yaw0 branch still failed thumb clearance at4.9152mm vs5mm, at a later approach fraction.",
+      "scope": "Candidate budget exhausted; no further search or physical impossibility claim."
+    }
+  ],
+  "s0_experience": {
+    "reached": false,
+    "reference_rows_executed": 0,
+    "outcome_label": null,
+    "reason": "Ordinary grasp was not admitted. Advisory coarse turn guidance was consulted; no new S0 measurement exists."
+  },
+  "F": {
+    "ordinary_scope": "not_applicable",
+    "ordinary_value": null,
+    "s0_scope": "held_entry_unknown",
+    "s0_value": null,
+    "outcome_label": null
+  },
+  "task_effect": {
+    "confirmed": false,
+    "provisional_pass": false,
+    "status": "unobserved_no_motion"
+  },
+  "artifacts": {
+    "frozen_folder": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t02_first_development",
+    "manifest": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t02_first_development/manifest.json",
+    "manifest_sha256": "5b502ff31036bdf79a6cec69eb9ac4bdf67ec6ef360dc58da945b1ec65dc081c",
+    "intended_chain": "program_body.txt",
+    "reference_generator": "build_frozen.py",
+    "reference_binding": "unbound_no_fabricated_palm_or_joints"
+  },
+  "checks": [
+    "Allowed rendered initial scene and full current geometry inspected.",
+    "All named input hashes pinned.",
+    "Program and generator parsed; pure quaternion/distance helpers passed small self-check.",
+    "No implementation, task.json, judge/evaluation, source scene, prior task attempts, network, git or native execution inspected or run by this planner."
+  ]
+}

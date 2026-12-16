@@ -6,37 +6,16 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 43 / 50 个任务；实际动作涉及 12 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。41 项关闭、2 项进行中、7 项排队；已关闭任务中 29 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。当前共享入口修复仅软件验证。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">当前结果</a><a href="#task-result-board">全部 50 项</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。当前共享入口修复仅软件验证。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
-<p><strong>当前状态：本轮已启动 43 / 50 个任务；实际动作涉及 12 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。41 项关闭、2 项进行中、7 项排队；已关闭任务中 29 项在动作前停止。</strong> 关闭不等于通过。</p>
-<p><strong>预算快照（采集 2026-12-16T09:51:08.387696+00:00；账本更新时间 2026-12-16T09:29:51.678322+00:00）：</strong> 50 项中 41 项已关闭、2 项进行中、7 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
-<table>
-<thead>
-<tr>
-<th>进行中任务</th>
-<th>累计开始（UTC）</th>
-<th>截止（UTC）</th>
-<th>时间依据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>t29_lighter_candle</td>
-<td>2026-12-16T09:49:40.814602+00:00</td>
-<td>2026-12-16T10:19:40.814602+00:00</td>
-<td>启动登记</td>
-</tr>
-<tr>
-<td>t31_tube_lamp</td>
-<td>2026-12-16T09:49:40.814602+00:00</td>
-<td>2026-12-16T10:19:40.814602+00:00</td>
-<td>启动登记</td>
-</tr>
-</tbody>
-</table>
+<p><strong>当前状态：本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。</strong> 关闭不等于通过。</p>
+<p><strong>预算快照（采集 2026-12-16T10:20:29.908918+00:00；账本更新时间 2026-12-16T10:20:01.425554+00:00）：</strong> 50 项中 50 项已关闭、0 项进行中、0 项排队。关闭不等于通过。 <a href="task_budget.json">下载完整预算与首试 / 最佳结果清单</a>。</p>
+<p><strong>本轮没有实现 50 / 50。</strong> 关闭表示本次有界开发结束，不能代替任务成功；只读规划、IK 或准备拒绝也不证明物理任务不可能。历史主人接受记录单列，不计入今晚新增通过。</p>
+<p><a href="final_round_release_receipt.json">最终释放回执</a>记录 10:20:01 UTC 全部关闭、共享仿真锁可用、31 项 runtime pins 未变；这是退出检查，不是持续资源峰值或物理资格证明。</p>
+<p><strong>每任务从首次规划累计最多 30 分钟。</strong> 换 agent、修复、排队或重启均不续时；保存首试、最佳、原视频及剩余差距后推进。上限 <strong>2 个 native 槽位 / 4 个 agents</strong>，至少 14 GiB 可用 RAM；完整任务启动要求 28 GiB 空闲 GPU（含 4 GiB 余量），磁盘启动 / 运行停止门槛分别为 3072 / 1024 MiB。资源不足就排队，双 S0 策略内存峰值尚未验证。</p>
 <table>
 <thead>
 <tr>
@@ -47,24 +26,338 @@
 </thead>
 <tbody>
 <tr>
+<td>t37 美工刀</td>
+<td><a href="t37.html">首次静态拒绝与最佳原视频</a>：走廊修复后实际 357 ticks，普通抓取失败。</td>
+<td>未形成保持抓取；S0 与切割效果未到达。开发修复与 0-tick 首试分别保留。</td>
+</tr>
+<tr>
+<td>t43 粉笔画线</td>
+<td><a href="t43.html">首试 367 ticks 与侧面修复 373 ticks</a>：两次均未建立可靠持物；修复后粉笔落向地面。</td>
+<td>请求的画线效果均为零；首试保留为并列最佳代表，更多 ticks 不等于更好完成。两段原视频均保留。</td>
+</tr>
+<tr>
 <td>t14 拆灯泡</td>
 <td><a href="t14.html">最佳实际进展与原视频</a>：251 ticks = 234 ordinary + 17 交接。支撑状态抓持 held=yes、入口接纳，随后 travel guard 在参考第 0 行前停止；原始首试 0 ticks 另存。</td>
 <td><a href="t14_closeout.json">关闭记录</a>：未旋出、拔离、搬运或放置。1 次 S0 入口与 0 行参考执行分列；参考可跟踪性未知，S0 / F 标签为空，不计通过。</td>
 </tr>
 <tr>
-<td>t12 / t13</td>
-<td>t12 的<a href="t12_first_result.json">原始参考</a>与<a href="t12_repair_result.json">一次几何修复</a>均因未选灯杆包络重叠拒绝；<a href="t12_closeout.json">关闭记录</a>。t13 的<a href="t13_closeout.json">4 项静态抓取</a>均拒绝。</td>
-<td>均为 0 ticks，未取得物理任务效果；首试与最佳实际效果并列为零，不证明任务普遍不可行。</td>
-</tr>
-<tr>
-<td>t15 吊灯灯泡</td>
-<td><a href="t15_first_result.json">首试</a>在普通动作目标 IK 处拒绝；一次走廊 / 姿态修复仍有目标拒绝，未启动物理修复。<a href="t15_closeout.json">关闭记录</a>保存全部结果。</td>
-<td>0 ticks、无实际视频，抓取与旋入均未到达。静态可达前缀不计为物理进展。</td>
-</tr>
-<tr>
 <td>保留实际证据</td>
 <td><a href="t47.html">t47</a>、<a href="t34.html">t34</a>、<a href="t45.html">t45</a>、<a href="t42.html">t42</a>、<a href="t10.html">t10</a>、<a href="t18.html">t18</a>、<a href="t35.html">t35</a>、<a href="t17.html">t17</a>、<a href="t22.html">t22</a>、<a href="t27.html">t27</a>、<a href="t49.html">t49</a>的首试、最佳及原始视频保持原样。t34 辅助相机仍单列为同一记录动作、0 物理步。</td>
 <td><strong>关闭不等于通过。每任务累计最多 30 分钟；更换 planner、修复或基础设施恢复均不续时。</strong> 历史主人接受记录不变；上一轮 <a href="t44_closeout.json">t44 关闭记录</a>继续保留。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-result-board">全部 50 项：首试、最佳与剩余差距</h3>
+<p>每项都有独立页面；最佳由公开任务效果选定，动作更多不自动更好。未发生物理动作的条目明确列为“无动作”，不伪造视频。历史主人接受记录单独保留，不计入本轮通过数。<a href="task_result_board.json">下载本轮账本投影</a>。</p>
+<table>
+<thead>
+<tr>
+<th>任务 / 详情</th>
+<th>当前状态</th>
+<th>首试</th>
+<th>最佳公开结果 / 原视频</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="t01.html">t01_hammer_nail</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t02.html">t02_crack_walnut</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t03.html">t03_paint_lid_shut</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t04.html">t04_pull_nail</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t05.html">t05_hang_hammer</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t06.html">t06_hinge_screw</a></td>
+<td>已关闭；未完成</td>
+<td>未执行计划 / fixture；无物理动作</td>
+<td>未执行计划 / fixture；无物理动作；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t07.html">t07_battery_cover</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t08.html">t08_pry_paint_lid</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t09.html">t09_valve_key</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t10.html">t10_mist_plant</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 368 ticks；未完成 · <a href="t10_repair_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t11.html">t11_spray_mirror</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t12.html">t12_bulb_table_lamp</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t13.html">t13_bulb_vanity</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t14.html">t14_bulb_remove</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 251 ticks；未完成 · <a href="t14_repair_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t15.html">t15_bulb_pendant</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t16.html">t16_block_tower</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t17.html">t17_shape_sorter</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 351 ticks；未完成 · <a href="t17_repair_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t18.html">t18_hob_knob</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 371 ticks；未完成 · <a href="t18_repair_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t19.html">t19_jar_drawer</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t20.html">t20_sink_plug</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t21.html">t21_calendar_cube</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t22.html">t22_seal_stamp</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 360 ticks；未完成</td>
+<td>实际动作 360 ticks；未完成 · <a href="t22_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t23.html">t23_milk_microwave</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t24.html">t24_salt_shaker</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t25.html">t25_fish_food</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t26.html">t26_can_rack</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t27.html">t27_paperweight</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 421 ticks；未完成 · <a href="t27_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t28.html">t28_can_bin</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t29.html">t29_lighter_candle</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t30.html">t30_toggle_clamp</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t31.html">t31_tube_lamp</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t32.html">t32_umbrella_stand</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t33.html">t33_candle_holder</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t34.html">t34_crush_crackers</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 340 ticks；未完成 · <a href="t34_recovery_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t35.html">t35_flashlight</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 356 ticks；未完成</td>
+<td>实际动作 356 ticks；未完成 · <a href="t35_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t36.html">t36_thermos_pour</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t37.html">t37_box_cutter</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 357 ticks；未完成 · <a href="t37_board_best_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t38.html">t38_tv_remote</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t39.html">t39_whiteboard_erase</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t40.html">t40_scrape_crumbs</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t41.html">t41_power_strip</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t42.html">t42_dish_soap</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 383 ticks；未完成</td>
+<td>实际动作 383 ticks；未完成 · <a href="t42_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t43.html">t43_chalk_line</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 367 ticks；未完成</td>
+<td>实际动作 367 ticks；未完成 · <a href="t43_board_first_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t44.html">t44_crush_garlic</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t45.html">t45_pepper_mill</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>实际动作 385 ticks；未完成 · <a href="t45_repair_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t46.html">t46_table_leg</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t47.html">t47_level_shelf</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 347 ticks；未完成</td>
+<td>实际动作 347 ticks；未完成 · <a href="t47_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t48.html">t48_wheel_chock</a></td>
+<td>已关闭；未完成</td>
+<td>首试未单独绑定</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
+</tr>
+<tr>
+<td><a href="t49.html">t49_weigh_orange</a></td>
+<td>已关闭；未完成</td>
+<td>实际动作 417 ticks；未完成</td>
+<td>实际动作 417 ticks；未完成 · <a href="t49_actual.mp4">原视频</a></td>
+</tr>
+<tr>
+<td><a href="t50.html">t50_toy_bowling</a></td>
+<td>已关闭；未完成</td>
+<td>无物理动作；实际任务效果为零</td>
+<td>无物理动作；实际任务效果为零；无动作视频</td>
 </tr>
 </tbody>
 </table>

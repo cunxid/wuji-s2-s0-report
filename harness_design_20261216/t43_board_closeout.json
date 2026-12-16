@@ -1,0 +1,97 @@
+{
+  "schema": "planner_task_closeout_v1",
+  "task_id": "t43_chalk_line",
+  "status": "closed_after_final_allowed_repair",
+  "planning_start_utc": "2026-12-16T10:00:09.679884Z",
+  "deadline_utc": "2026-12-16T10:30:09.679884Z",
+  "closeout_observed_utc": "2026-12-16T10:11:55Z",
+  "remaining_authorized_attempts": 0,
+  "native_authority": "operator only; planner made no native calls",
+  "physical_task_effect": "not_reached",
+  "provisional_success": false,
+  "automatic_judge_verdict": null,
+  "first": {
+    "label": "t43_first_choice_hybrid_20261216",
+    "program_sha256": "3349f6701962fde37b6544593d527ea0ba5e7db2abb3374601cb58c141a331ee",
+    "ticks": 367,
+    "ordinary_skill": "grasp_scripted",
+    "static_choice": "top_yaw0_primary",
+    "skill_ok": true,
+    "verification_passed": null,
+    "held": "unknown",
+    "grip_loaded": true,
+    "operator_public_root_pose": [
+      -0.48943058,
+      -0.47850725,
+      0.9784382
+    ],
+    "root_expected_position_error_m": 0.176331,
+    "root_height_shortfall_m": 0.171061,
+    "root_orientation_error_deg": 11.7645,
+    "last_20_rows_drift_m": 0.014159,
+    "failed_phase": "ordinary acquisition / observed retained-grasp entry gate",
+    "s0_entered": false,
+    "evidence_source": "operator supplied current public skill/geometry measurements"
+  },
+  "repair1": {
+    "label": "t43_side_grasp_repair_hybrid_20261216",
+    "program_sha256": "25846b4a41fe723bc76225debbe300a82a133d4f071e3daf1dd9e8e9e21efeeb",
+    "ticks": 373,
+    "ordinary_skill": "grasp_scripted",
+    "static_choice": "outer_side_y_variant",
+    "skill_ok": false,
+    "verification_passed": false,
+    "error_code": "grasp_slip",
+    "error_message": "the target left its place and the hand is seen empty: it is not held",
+    "held": "no",
+    "grip_loaded": true,
+    "hand_visible_fraction": 0.552,
+    "points_in_hand": 0,
+    "target_left_place": true,
+    "failed_phase": "ordinary acquisition / grasp slip",
+    "s0_entered": false,
+    "public_call_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_side_grasp_repair_hybrid_20261216/runs/t43_side_grasp_repair_hybrid_20261216/20261216T101004Z-a4f9db09/skill_calls/0001-grasp_scripted/call.json",
+    "public_call_sha256": "e7b6421f44334037b1b84fce62f7329c918d04f737e4616f6b2041c58d616cd4"
+  },
+  "best_observed_task_result": {
+    "selection": "No task effect in either attempt; no physical-task winner inferred from ticks, load, or tracking. Operator retains both native records/videos and compares actual poses.",
+    "remaining_gap": "No retained pickup; required in-hand flip and connecting line were not reached."
+  },
+  "ordinary_skill_learning": {
+    "observation": "Two accepted current-geometry scripted grasp plans failed physical capture of the upright thin chalk. The side repair had a visible empty hand and zero points in hand despite finger stall and fingertip load.",
+    "advisory": "For this slender supported geometry, loaded fingers and nominal collision/IK feasibility do not establish capture; preserve observed retention and support-separation gates. Improve reusable thin-tool acquisition separately before future use.",
+    "scope": "Two current development acquisitions only; no general hard rejection or claimed physical qualification."
+  },
+  "s0_experience": {
+    "outcome": "unknown",
+    "reason": "Neither attempt entered or executed the frozen in-hand interval.",
+    "new_physical_lesson": null
+  },
+  "F_measurement": {
+    "ordinary_scope": "not_applicable",
+    "s0_interval_value": null,
+    "s0_interval_outcome_label": null,
+    "reason": "Held-entry F unqualified; S0 unreached in both attempts. Do not admit a negative S0/F training label."
+  },
+  "preservation": {
+    "first_and_repair_frozen_folders_unchanged": true,
+    "new_grasp_grid": false,
+    "target_rehearsal": false,
+    "further_native_request": false,
+    "native_video_and_record_retention": "operator responsibility; both original episodes remain required"
+  },
+  "inspection_disclosure": "Full current public loader binding was printed, exposing extra current identity provenance/source hashes and root topology. No linked sources, implementation bodies, clips, task/judge data, or prior outcomes were opened. The current repair skill call was read under explicit operator authorization.",
+  "operator_evidence_bindings": {
+    "first": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_first_choice_hybrid_20261216/public_result.json",
+      "sha256": "9937eccfcc2f1092e7556d98bdfb5fec342dee0b2488316c22cfe7268477e73c"
+    },
+    "repairs": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_side_grasp_repair_hybrid_20261216/public_result.json",
+        "sha256": "d02b0bdae85806e7918f837d73a479b246189bb93715630b288951a38ce92b3c"
+      }
+    ],
+    "best_selection": "Both attempts failed capture and tie at zero requested task effect. First retained as representative; repair dropped chalk toward floor. More ticks are not better completion."
+  }
+}

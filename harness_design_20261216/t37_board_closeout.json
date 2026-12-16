@@ -1,0 +1,112 @@
+{
+  "schema": "overnight_task_closeout_v1",
+  "task": "t37_box_cutter",
+  "status": "closed_acquisition_failure",
+  "close_reason": "Authorized single coherent geometry repair exhausted; operator instructed close despite remaining wall budget.",
+  "registered_start_utc": "2026-12-16T09:56:56.569585+00:00",
+  "hard_deadline_utc": "2026-12-16T10:26:56.569585Z",
+  "closed_utc": "2026-12-16T10:09:07.585576+00:00",
+  "elapsed_wall_s": 731.015991,
+  "wall_budget_s": 1800,
+  "physical_attempts": 1,
+  "native_steps": 357,
+  "rehearsal": false,
+  "grasp_variants_total": 4,
+  "coherent_geometry_repairs": 1,
+  "first_static_refusal": {
+    "path": "s2/outputs/harness_round/geometry_integration_20261216/t37_grasp_preview_first/preview_result1.json",
+    "failure": "Final approach flange/table clearance4.729mm below5mm minimum; no motion."
+  },
+  "first_complete_candidate_refusal": {
+    "path": "s2/outputs/harness_round/geometry_integration_20261216/t37_turn_ik_first/ik_result1.json",
+    "failure": "S0 expected entry IK unreachable:11.1009mm/3.1967degrees residual, joints4/6 atlimits; no motion.",
+    "references_preserved": [
+      "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_first_development/paired_keypoints_initial_unreachable.json",
+      "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_first_development/dense_reference_initial_unreachable.json",
+      "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_first_development/ik_requests_initial_unreachable.json",
+      "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_first_development/frozen_geometry_parameters_initial_unreachable.json"
+    ]
+  },
+  "best_observed_physical_result": {
+    "attempt": "t37_corridor_repair_hybrid_20261216",
+    "basis": "Only physical attempt; completed ordinary acquisition motion but capture failed. No task effect established.",
+    "phase": "ordinary_acquisition",
+    "error_code": "grasp_slip",
+    "held": "no",
+    "points_in_hand": 0,
+    "grip_loaded": true,
+    "native_steps": 357,
+    "native_video": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_corridor_repair_hybrid_20261216/runs/t37_corridor_repair_hybrid_20261216/20261216T100636Z-36958061/episode.mp4",
+      "sha256": "839d3815b8270d1a679a646a164677b4ffea242cba0d7393d5d532ce9ccb4356",
+      "status": "original_native_episode_bound_by_operator"
+    },
+    "native_record": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_corridor_repair_hybrid_20261216/runs/t37_corridor_repair_hybrid_20261216/20261216T100636Z-36958061/record.npz",
+      "sha256": "3590a18fdc0338500e44ef52daec9e0f2832c0edfb3932fdc08defaf78a9b491",
+      "status": "original_native_record_bound_by_operator"
+    },
+    "remaining_gap": "A retained cutter grasp was not established; three cuts, in-hand turn, knife set-down and flap opening were all unreached.",
+    "automatic_verdict": null,
+    "automatic_verdict_status": "not_read_by_planner",
+    "task_success": false,
+    "provisional_pass": false,
+    "pending_owner_review": false
+  },
+  "phase_labels": {
+    "ordinary_acquisition": "failure_by_public_capture_verification",
+    "ordinary_arm_path": "completed",
+    "s0_entry": "unreached",
+    "s0_reference_execution": "unreached",
+    "s0_tracking_label": null,
+    "s0_retention_label": null,
+    "ordinary_contact_work": "unreached",
+    "task_effect": "not_established"
+  },
+  "lessons": {
+    "ordinary": [
+      {
+        "scope": "Current narrow cutter, top cup/close grasp with50mm palm gap and130mm lift",
+        "observation": "Nominal collision/IK path passed and actual arm path completed, yet public depth verification found an empty hand after the target left its place. All five fingertips reported load.",
+        "reusable_lesson": "Keep observed contents/support separation gates independent of load and wrist arrival. Reusable grasp development needs a physical capture/retention domain for narrow handles; this task supplies no justification to relax the capture gate.",
+        "causal_limit": "No native frame review was performed by this planner; specific slip timing and contact mechanics remain unresolved."
+      }
+    ],
+    "s0": {
+      "lesson": null,
+      "reason": "S0 execute was not called; frozen reference and successful preparation do not supply a tracking/retention label."
+    },
+    "F": {
+      "ordinary": {
+        "value": null,
+        "scope": "not_applicable"
+      },
+      "s0": {
+        "value": null,
+        "scope": "unknown_held_entry",
+        "training_label": null,
+        "reason": "No actual S0 interval ran."
+      }
+    }
+  },
+  "frozen_program_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_first_development/program.py",
+  "frozen_program_sha256": "b1366a16988ee2684926342bc8ed634fa7eb3cd0242ef7cf63012c6809c45144",
+  "frozen_manifest_sha256": "fdcb669b4df56a8f29a98e888b3f14e9bdc74e7eb39879f230d9fd6cbaa93a30",
+  "frozen_folder_unchanged": true,
+  "public_diagnosis_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_closeout/public_acquisition_diagnosis.json",
+  "public_diagnosis_sha256": "cc6de5d0dc4f1810e28271df98e68fc8c644d2e464e77f9cfcd4b0baa733e2dc",
+  "operator_followup": [
+    "Bind original native video and record hashes.",
+    "Review actual physical cutter location/progress independently.",
+    "Record ordinary failure in shared operator ledger; do not label unreached S0 or F."
+  ],
+  "forbidden_inputs_read": false,
+  "operator_followup_completed": {
+    "public_receipt": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_corridor_repair_hybrid_20261216/public_result.json",
+      "sha256": "79cb867f7bed670897f004e2f72192a6b672bedc521d65990c8e48d000d293c2"
+    },
+    "visual_review": "Original video contact sheet reviewed: cutter disturbed and left on table; palm lifted without retained cutter. Actual root ended2.3micrometers above initial height. Specific contact mechanics remain unresolved.",
+    "labels": "Ordinary acquisition failure only; S0 and F outcome unknown."
+  }
+}

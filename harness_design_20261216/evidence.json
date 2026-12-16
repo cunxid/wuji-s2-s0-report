@@ -1,6 +1,6 @@
 {
   "schema": "overnight_report_evidence_v1",
-  "snapshot_updated_utc": "2026-12-16T09:51:08.387696+00:00",
+  "snapshot_updated_utc": "2026-12-16T10:20:29.908918+00:00",
   "scope": "Report export from public evidence only; no simulation, judged-side reads or physical qualification.",
   "counts": {
     "confirmed": 0,
@@ -10,9 +10,9 @@
     "t16_motion_ticks": 0,
     "t21_readonly_candidates": 3,
     "t21_motion_ticks": 0,
-    "distinct_physical_tasks": 12,
-    "planning_started": 43,
-    "deferred_before_motion": 29,
+    "distinct_physical_tasks": 14,
+    "planning_started": 50,
+    "deferred_before_motion": 36,
     "basis": "Task-budget rows and preserved first/best/furthest physical evidence; not progress aggregate fields.",
     "t24_readonly_candidates": 3,
     "t26_readonly_candidates": 3,
@@ -25,7 +25,9 @@
     "S0_handoff_ticks": 17,
     "S0_reference_rows_executed": 0,
     "S0_interval_count_scope": "Reference intervals executed; admitted entry and handoff ticks are counted separately.",
-    "physical_attempts": 15
+    "tasks_with_bound_best_result": 50,
+    "tasks_with_unbound_first_result": 16,
+    "physical_attempts": 18
   },
   "files": {
     "runtime_pins.json": {
@@ -138,11 +140,15 @@
     },
     "task_budget.json": {
       "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/task_budget.json",
-      "sha256": "20979f88c3c0ba60faa348395c356af6b2c16cf74ec732a40ee1ffa562e7176c"
+      "sha256": "db152168a96eaf64abdbb34762e3fb63581a8fb7890927d9935fb2c7ffa9d061"
     },
     "progress.json": {
       "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/progress.json",
       "sha256": "1841b27cfbe3681702883d09a398845f56e1c3860a794c464095a44a74998b70"
+    },
+    "final_round_release_receipt.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/final_round_release_receipt.json",
+      "sha256": "54fa38587fe69fe6edeca1cd5cd662a29acdccc82e961df795691396661afdb9"
     },
     "t24_closeout.json": {
       "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t24_first_development/closeout.json",
@@ -879,6 +885,94 @@
     "public_grasp_placement_contract_v1.md": {
       "source": "s2/outputs/harness_round/geometry_integration_20261216/public_grasp_placement_contract_v1.md",
       "sha256": "80385d69f4ad1934ac31b9dcbe20faf04124902c596080416f25e7cb0fde3fb3"
+    },
+    "t01_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t01_first_development/t01_closeout.json",
+      "sha256": "8d221d62516e932f811101255d753c63dd8d93a1986d52a8c5ac2031fffb28ee"
+    },
+    "t02_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t02_closeout.json",
+      "sha256": "9833edf441a67f619cd5dd3cda39eeb20d35b081ec2d7a54cdf69686f7ebe97f"
+    },
+    "t29_board_first_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t29_readonly_closeout/public_result.json",
+      "sha256": "5de1054fed518b7968747b6a24af7a563afb41a04c3a9890db008f58567c797c"
+    },
+    "t29_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t29_first_development/closeout.json",
+      "sha256": "73ee4b6b9b6150b604bb836e52d614903795df3c08e73a829fedd27a349fe0d8"
+    },
+    "t31_board_first_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t31_readonly_closeout/public_result.json",
+      "sha256": "bf5591cc5e8d689e07d2882ed1aeb205b2235670d2217a2393be19c632b0cbfd"
+    },
+    "t31_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t31_first_development/closeout.json",
+      "sha256": "c7e4ba3ce885bf621f736ec29236d8d571a61aa6ef9a27db28eaa7d4f1102f56"
+    },
+    "t32_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t32_first_development/manifest.json",
+      "sha256": "75c96603997a42e5fca12bd5471d3dc51a428d63ff8e959e9cb5a8b3f3035b1a"
+    },
+    "t36_board_first_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_first_choice_hybrid_20261216/public_result.json",
+      "sha256": "4ae6dd85325747a3659d7b7233e0236e86d9e738d8f57f5271fb99736e49f4fd"
+    },
+    "t36_board_repair1_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_split_interval_repair_hybrid_20261216/public_result.json",
+      "sha256": "e591a47fa54a0eaaa09a261df1a32d1a2672e74a0bb73f951996dd295e01abbf"
+    },
+    "t36_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_closeout/closeout.json",
+      "sha256": "6c087af0f5fb7b6c6fdb0c7291aa23fcee9588af01c94ff76d58ceba5c5f4654"
+    },
+    "t37_board_best_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_corridor_repair_hybrid_20261216/public_result.json",
+      "sha256": "79cb867f7bed670897f004e2f72192a6b672bedc521d65990c8e48d000d293c2"
+    },
+    "t37_board_best_actual.mp4": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_corridor_repair_hybrid_20261216/runs/t37_corridor_repair_hybrid_20261216/20261216T100636Z-36958061/episode.mp4",
+      "sha256": "839d3815b8270d1a679a646a164677b4ffea242cba0d7393d5d532ce9ccb4356"
+    },
+    "t37_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t37_closeout/closeout.json",
+      "sha256": "6f5d3d4aaf75ef4619178ea2fce883e090290bfb60d2e946f2b32375d10ba675"
+    },
+    "t43_board_first_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_first_choice_hybrid_20261216/public_result.json",
+      "sha256": "9937eccfcc2f1092e7556d98bdfb5fec342dee0b2488316c22cfe7268477e73c"
+    },
+    "t43_board_first_actual.mp4": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_first_choice_hybrid_20261216/runs/t43_first_choice_hybrid_20261216/20261216T100552Z-025b59b2/episode.mp4",
+      "sha256": "c63dce21f2f9af83fb9495d67ce2d039484f43789cf7c99da15ad44bf77109bc"
+    },
+    "t43_board_repair1_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_side_grasp_repair_hybrid_20261216/public_result.json",
+      "sha256": "d02b0bdae85806e7918f837d73a479b246189bb93715630b288951a38ce92b3c"
+    },
+    "t43_board_repair1_actual.mp4": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_side_grasp_repair_hybrid_20261216/runs/t43_side_grasp_repair_hybrid_20261216/20261216T101004Z-a4f9db09/episode.mp4",
+      "sha256": "3e6e6167874228f76bc605d624a9848c40a6f167339014efe4335d39b0cb444c"
+    },
+    "t43_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t43_closeout.json",
+      "sha256": "1816080c3f569b0d0bd49bc9ddd4b7149b63137af383f2de29faebaac1dcd4b5"
+    },
+    "t50_board_first_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_first_choice_hybrid_20261216/public_result.json",
+      "sha256": "4282d4ca698c0ed82a520a28ae10f7b9609ccaa183364a1bad6ee3a44b2c0e1e"
+    },
+    "t50_board_repair1_result.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_interface_repair_hybrid_20261216/public_result.json",
+      "sha256": "78bf2e60c5188070828d9be47fabae5c40b756afe4971780ee9ecc7478e77f53"
+    },
+    "t50_board_closeout.json": {
+      "source": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_closeout/closeout.json",
+      "sha256": "345d92cedb9c5efd837944589de1382ae494661e817e971779dfaddc94578960"
+    },
+    "task_result_board.json": {
+      "source": "s2/reports/dashboard/harness_design_20261216/task_result_board.json",
+      "sha256": "bb2644b71c4cad508432e0af1dbcae2e4c1216337e5df5445dc5d6e36f140c75"
     }
   },
   "parallel_startup": {
@@ -890,9 +984,9 @@
     "simultaneous_S0_memory_load_validated": false
   },
   "task_budget": {
-    "closed": 41,
-    "active": 2,
-    "queued": 7,
+    "closed": 50,
+    "active": 0,
+    "queued": 0,
     "parallel_native_status": "two_native_scene_sessions_overlapped_and_closed",
     "max_native_slots": 2
   },

@@ -1,0 +1,114 @@
+{
+  "schema": "bounded_hybrid_task_closeout_v1",
+  "task": "daily50_t36_thermos_pour",
+  "status": "closed_incomplete",
+  "start_utc": "2026-12-16T09:51:59.292041Z",
+  "hard_deadline_utc": "2026-12-16T10:21:59.292041Z",
+  "stop_reason": "One first candidate and one separately labelled repair both refused complete reference preparation before motion; permitted repair exhausted.",
+  "physical_progress": {
+    "first_ticks": 0,
+    "repair_ticks": 0,
+    "best": "tie_no_physical_progress",
+    "task_effect": "unreached",
+    "provisional_pass": false,
+    "confirmed_pass": false
+  },
+  "phases": {
+    "ordinary_acquisition": "unreached",
+    "S0_intervals": "unreached",
+    "ordinary_return": "unreached",
+    "water_transfer": "unreached"
+  },
+  "first": {
+    "program_sha256": "9c98b783557b2e9ef058f986626e73d3b7218c28dded6878cd90030abb4cd460",
+    "dense_reference_sha256": "fcda86bd70ba7e822c6056d894455885749fbe0be0c70ee802e95240dbd76812",
+    "failure_phase": "complete_reference_preparation",
+    "failure": {
+      "row": 164,
+      "nearest": "held_object conservative envelope vs mug #80",
+      "clearance_m": 0.004778199962029954,
+      "required_m": 0.005
+    },
+    "public_payload": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_first_choice_hybrid_20261216/runs/t36_first_choice_hybrid_20261216/20261216T095953Z-63b91f69/trace/calls/call-000008-planner-plan/output.json"
+  },
+  "repair": {
+    "label": "repair1",
+    "program_sha256": "faec93e381a68a1cbca3fe08f695b5c2e3d8c425e6b4e189443c617ad83df6fc",
+    "dense_reference_sha256": "95ecb8728a79b0abdc323913678dbfa178ef7bbe9158d57ac5245d4ea146a8ee",
+    "failure_phase": "complete_reference_preparation",
+    "failure": {
+      "row": 534,
+      "nearest": "held_object conservative envelope vs shelf #444",
+      "clearance_m": 0.004592699062650278,
+      "required_m": 0.005,
+      "contact_world_m": [
+        -0.4822963495173103,
+        -0.11464375552224104,
+        0.9662791197362861
+      ]
+    },
+    "public_payload": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_split_interval_repair_hybrid_20261216/runs/t36_split_interval_repair_hybrid_20261216/20261216T100702Z-134b1e9a/trace/calls/call-000012-planner-plan/output.json",
+    "provenance_status": "exact public payload and artifact reconciliation read; physical motion ticks zero",
+    "launch_bundle_status": "unstable_advisory_only"
+  },
+  "F": {
+    "ordinary": {
+      "value": null,
+      "scope": "not_applicable"
+    },
+    "S0": {
+      "value": null,
+      "scope": "held_entry_unknown"
+    },
+    "new_training_labels": []
+  },
+  "experience": {
+    "S0_observed_outcome": null,
+    "S0_failure_label": false,
+    "ordinary_physical_outcome": null,
+    "reuse": "Coarse pinned geometry/approach guidance only; no trajectory replay."
+  },
+  "ordinary_planning_lessons": [
+    {
+      "scope": "preparation_geometry_only",
+      "lesson": "Free-space endpoint IK and advisory sampled flask clearance do not prove continuous held-envelope clearance."
+    },
+    {
+      "scope": "preparation_geometry_only",
+      "lesson": "The conservative palm-local envelope changes with interval extent and wrist attitude; the split repair still failed the authoritative clearance check. No physical skill applicability was established."
+    }
+  ],
+  "coordination_defect": {
+    "type": "attempt_directory_changed_after_launch",
+    "file": "t36_first_development/repair1/envelope_selfcheck.json",
+    "change": "Advisory diagnostic was updated to final dense-reference hash during native launch; operator launch notification had not reached planner.",
+    "launcher_stability_check": "failed",
+    "program_and_references": "unchanged per exact artifact reconciliation and operator verification",
+    "concealment": false,
+    "remedy": "Once execution is handed off, keep the entire frozen attempt directory immutable and write all new diagnostics to a separate closeout directory.",
+    "reconciliation": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_split_interval_repair_hybrid_20261216/artifact_reconciliation.json",
+    "changed_artifacts": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t36_first_development/repair1/envelope_selfcheck.json",
+        "before_sha256": "4bea812066f4a6f6844bfead5db3418755b5d183f310837e90123e45ceb0eb5f",
+        "after_sha256": "7cdc8a1d38237f05bd11d85b4fd4ce24248c6859eb77515fcd5acb0a69d08410"
+      }
+    ],
+    "boundary_sources_unchanged": true,
+    "operator_reported_unchanged_source_count": 31
+  },
+  "record_provenance": {
+    "physical_motion_ticks": 0,
+    "run_artifacts": "Native first and repair public preparation traces retained at the cited paths.",
+    "actual_video": "not required by operator because no physical motion occurred"
+  },
+  "boundary": {
+    "no_target_rehearsal": true,
+    "no_private_task_or_judge_inputs": true,
+    "no_native_execution_by_planner": true,
+    "no_network_or_git": true,
+    "original_first_and_repair_folders_no_further_edits": true
+  },
+  "runtime_pins_sha256": "0a77edcfc06fb8c3cd381ab99e7249df1b32453a51d1902d587ad4cfd68a32f3",
+  "closed_utc": "2026-12-16T10:09:12Z"
+}

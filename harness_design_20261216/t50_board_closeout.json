@@ -1,0 +1,92 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task": "daily50_t50_toy_bowling",
+  "status": "closed_pre_motion_blocked",
+  "confirmed_pass": false,
+  "provisional_pass": false,
+  "start": "2026-12-16T10:05:20.877389+00:00",
+  "deadline": "2026-12-16T10:35:20.877389Z",
+  "last_execution_finished": "2026-12-16T10:17:23.905717+00:00",
+  "closed_at": "2026-12-16T10:18:07.273631+00:00",
+  "wall_s_through_last_execution": 723.028328,
+  "wall_s_through_closeout": 766.396242,
+  "clock_reset": false,
+  "stop_basis": "One authorized interface repair used; repaired frozen program refused at pre-motion S0 corridor preparation. No further candidate or run.",
+  "first": {
+    "label": "t50_first_choice_hybrid_20261216",
+    "run": "20261216T101447Z-84ded989",
+    "motion_ticks": 0,
+    "failure_phase": "nominal_terminal_pose interface gate",
+    "physical_progress": null,
+    "program_sha256": "5510424353400670404594fbb7928eb40b327d32d52b655989624ac69b8220a0",
+    "unchanged": true
+  },
+  "repair": {
+    "source": "root public execution report",
+    "label": "t50_interface_repair_hybrid_20261216",
+    "run": "20261216T101714Z-9557079f",
+    "completed_at": "2026-12-16T10:17:23.905717+00:00",
+    "motion_ticks": 0,
+    "phase": "prepare_inhand_interval",
+    "error": "ik_unreachable",
+    "details": {
+      "best_seed_position_residual_m": 0.0007,
+      "best_seed_rotation_residual_deg": 0.1,
+      "joint4": "at limit",
+      "failing_reference_row": "not supplied"
+    },
+    "S0_entry_reached": false,
+    "reference_rows_executed": 0,
+    "ordinary_physical_outcome": null,
+    "S0_outcome_label": null,
+    "F_outcome_label": null,
+    "source_artifact_hashes_stable": "confirmed by root",
+    "owned_cleanup_survivors": 0,
+    "program_sha256": "e240128ebcf2b527866f97d1f5973716cd45790c0f73711073ec72908622cf63",
+    "reference_sha256": "df311c7dd930c174e255e355f7f43d673ac2dc3fadddacab80457aa2d988301a"
+  },
+  "best_observed_physical_result": {
+    "selected_run": null,
+    "tie": true,
+    "runs": [
+      "20261216T101447Z-84ded989",
+      "20261216T101714Z-9557079f"
+    ],
+    "basis": "Both attempts have zero motion and no task effect; neither has a better observed physical result.",
+    "native_video_and_record": "Host/root to bind exact existing artifacts and hashes; no planner path or hash invented."
+  },
+  "remaining_gap": [
+    "No ordinary capture or lift observed.",
+    "No measured S0 host entry or reference motion.",
+    "No ball roll or pin knockdown produced.",
+    "Finger-hole orientation cue unresolved."
+  ],
+  "ordinary_physical_label": null,
+  "S0_physical_label": null,
+  "F_physical_label": null,
+  "task_effect": "unreached",
+  "lessons_files": [
+    "ordinary_lessons.json",
+    "s0_lessons.json",
+    "f_measurements.json"
+  ],
+  "input_compliance": "No judged side, task.json, source scene, implementation body or prior attempt was read. Broad loader-key extraction displayed extra neutral topology/runtime metadata and was disclosed; those names were not used for planning.",
+  "immutable_program_paths": [
+    "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_first_development/program.py",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_first_development/paired_reference.json",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_first_development/repair1/program.py"
+  ],
+  "operator_evidence_bindings": {
+    "first": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_first_choice_hybrid_20261216/public_result.json",
+      "sha256": "4282d4ca698c0ed82a520a28ae10f7b9609ccaa183364a1bad6ee3a44b2c0e1e"
+    },
+    "repairs": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t50_interface_repair_hybrid_20261216/public_result.json",
+        "sha256": "78bf2e60c5188070828d9be47fabae5c40b756afe4971780ee9ecc7478e77f53"
+      }
+    ],
+    "best_selection": "First and repair tie at zero physical effect; original preserved, interface failure acknowledged."
+  }
+}

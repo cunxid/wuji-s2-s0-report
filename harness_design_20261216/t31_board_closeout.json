@@ -1,0 +1,134 @@
+{
+  "schema": "bounded_task_closeout_v1",
+  "task_id": "daily50_t31_tube_lamp",
+  "development_label": "t31_first_development",
+  "registered_start_utc": "2026-12-16T09:49:40.814602+00:00",
+  "hard_deadline_utc": "2026-12-16T10:19:40.814602+00:00",
+  "closed_utc": "2026-12-16T09:52:33.400672+00:00",
+  "elapsed_wall_s": 172.58607,
+  "status": "closed_bounded_static_grasp_refusal",
+  "close_reason": "Primary plus three static variants were all refused; no additional candidate search or native launch.",
+  "native_task_motion_ticks": 0,
+  "native_S0_rollout": false,
+  "rehearsal": false,
+  "first_actual_execution": null,
+  "first_candidate_preserved": "central_cross_35",
+  "best_physical_result": {
+    "status": "tie_no_task_effect",
+    "candidate_indices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "record": null,
+    "video": null,
+    "measured_progress": null,
+    "remaining_goal": "Entire physical task remains unattempted."
+  },
+  "automated_verdict": "not_run",
+  "physical_task_effect": "not_attempted",
+  "candidates": [
+    {
+      "candidate_index": 1,
+      "label": "central_cross_35",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_phase": "grasp/approach",
+      "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 1.0 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_143) is object #84 of the marked picture",
+      "preview_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t31_grasp_preview_normalized/preview_result1.json",
+      "preview_sha256": "6eb1d792259f99b347957977571c21bda1a12575c18c6028e213773ffa5f03e7",
+      "clearance_m": 0.000997765952558384,
+      "required_m": 0.005
+    },
+    {
+      "candidate_index": 2,
+      "label": "central_cross_20",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_phase": "grasp/approach",
+      "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 0.1 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_box_143) is object #84 of the marked picture",
+      "preview_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t31_grasp_preview_normalized/preview_result2.json",
+      "preview_sha256": "9c1bfb4b11cff5d5ec4e8f3630a274d95375aea40a399259944fde899a10c3d6",
+      "clearance_m": 0.00010996450437520885,
+      "required_m": 0.005
+    },
+    {
+      "candidate_index": 3,
+      "label": "central_along_35",
+      "ok": false,
+      "error_code": "planning_failed",
+      "failure_phase": "grasp/approach",
+      "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.6 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_1) is object #84 of the marked picture (the target this skill excluded for its contact segments)",
+      "preview_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t31_grasp_preview_normalized/preview_result3.json",
+      "preview_sha256": "eba74cc07aec6eab98a95b3a6facb90f248155815e3a7d643cefe03902919188",
+      "clearance_m": 0.0046185281745218295,
+      "required_m": 0.005
+    },
+    {
+      "candidate_index": 4,
+      "label": "central_cross_reverse_35",
+      "ok": false,
+      "error_code": "ik_unreachable",
+      "failure_phase": "prepare",
+      "message": "no inverse-kinematics solution: the best seed stays 25.6 mm and 120.0 degrees from the pose; joints 2, 5, 6, 7 at the limit",
+      "preview_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t31_grasp_preview_normalized/preview_result4.json",
+      "preview_sha256": "e19505467aedc564180c3310c683ef08d9f9e378697fffb866adfa1ee4bb96b7",
+      "joints_at_limit": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "best_residual_mm": 25.616951835928845,
+      "best_residual_deg": 119.95233740605585
+    }
+  ],
+  "normalization": {
+    "original_planner_requests": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t31_first_development/grasp_preview_requests.json",
+    "note": "Operator losslessly normalized request wrapper and Pose syntax for the read-only preview; malformed wrapper rejection occurred before queries and no motion.",
+    "normalized_request_sha256": "3182c8357eafe84c811f1ec3e42251a0a06109918e3c931d6bf09695932c93a7",
+    "validation_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t31_grasp_preview_normalized/validation.json"
+  },
+  "ordinary_learning": [
+    {
+      "kind": "planning_refusal",
+      "lesson": "A narrow grasp region on a long tool still needs flange clearance against the entire current tool envelope along the full approach. Region contact permission does not permit flange contact.",
+      "scope": "Three current static approach refusals; no physical grasp trial and no general infeasibility claim."
+    },
+    {
+      "kind": "ik_refusal",
+      "lesson": "Reversing the surface-facing yaw may exceed several arm joint limits before grasp execution.",
+      "scope": "One current static orientation; alternative corridors remain untested."
+    }
+  ],
+  "s0_experience": {
+    "status": "unreached",
+    "outcome_label": null,
+    "tracking_rows_executed": 0,
+    "guidance_scope": "Only coarse cylinder-axis experience was consulted; no matching tube/held-entry physical qualification."
+  },
+  "F": {
+    "ordinary": null,
+    "ordinary_scope": "not_applicable",
+    "s0_interval": null,
+    "s0_scope": "unknown_unreached",
+    "training_label": null
+  },
+  "repair": {
+    "executed": false,
+    "reason": "Bounded pre-motion alternatives exhausted; no first native episode to repair."
+  },
+  "disclosures": {
+    "judged_or_private_inputs_read": false,
+    "implementation_or_history_read": false,
+    "source_or_ledger_edits": false,
+    "not_checked": [
+      "Actual capture and retention",
+      "Connected upright carry/insertion corridor",
+      "S0 loader and interval preparation",
+      "Insertion-roll alignment and physical illumination",
+      "Native task effect or automated judge"
+    ]
+  }
+}
