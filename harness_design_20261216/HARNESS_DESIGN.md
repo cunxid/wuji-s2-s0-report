@@ -10,17 +10,18 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：goal 持续执行中；本轮实际动作仍为 0 / 50。** t03 已通过接口和新覆盖手初始化，停在 S0 入口的离线 IK：第 7 关节到限位，最佳解仍差 15.5 mm / 10.8°。这不是 S0 跟踪失败。t04 的普通工具接触接口已补齐，完整计划正在冻结；t03 同时进行有针对性的入口姿态修正。
+**当前状态：goal 持续执行中；本轮实际动作仍为 0 / 50。** t03 的入口修正已能解出 IK，但随后普通搬运姿态仍到关节限位，已保留结果并转向后续任务。t04 正在完成动作前接口修复；t05 已取得公开 3D 场景并由独立规划 agent 编排。当前瓶颈是普通技能入口与规划接口，尚无 S0 跟踪失败证据。
 
 <details><summary>已经发生的工作与实测边界</summary>
 
 - 四条共用路径已有软件实现：GT 分割/3D、功能点动作、连续 handoff/配对参考、结果回流。接口与回归检查通过，但不等于物理任务通过。
-- t03 和 t04 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
+- t03、t04、t05 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
 - t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；数组修复后的下一次启动又发现 IK 参数类型错误，仍为 0 motion ticks。共享工具说明已改成精确类型签名，修复不改变原运动策略。
 - 本轮实际动作执行 **0 / 50**，S0 连续交接和单指效果尚未实测。自动 intake 对未到达的 S0 没有制造物理训练样本。历史主人接受的结果另行保留。
 - 右手解析几何已与当前训练覆盖手同步：旧简化边界最多漏出 21.5 mm。342 项组合回归通过，新原生启动已确认版本匹配；尚未验证动作接触。
 - 新增普通技能 `tool_contact_path`：显式 wrist 路径、整件工具几何、仅工具对指定表面的接触许可；过载停止整段路径。19 项针对性检查通过，实际工具接触效果仍待验证。
-- 最新 t03 开发记录 `20261216T053130Z-21e5645a`：真实 IK 拒绝，0 motion ticks，未进入 S0；运行前后固定源码 hash 一致。保留三次各自独立的结果，不制造 F 标签。
+- 最新 t03 开发记录 `20261216T054054Z-0256b4fa`：修正后的 S0 入口返回 15 个 IK 解，随后普通 staging 姿态仍不可达（8.5 mm / 10.5°，关节 3、6、7 到限位）。0 motion ticks；4 次原始结果均保留，固定源码未变。已用掉本轮有针对性的修复，先推进后续任务。
+- t04 首次启动因不存在的 `ctx` 命名空间在 0 次工具调用时退出。共享说明已明确全局函数；修复版本通过真实 ProgramExecutor 离线检查。离线检查使用的 IK/prepare 替身只检查调用，不证明可达性或物理执行；IK 多解矩阵需显式选一行再交给 prepare。
 
 </details>
 
@@ -713,7 +714,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | Source | What was checked |
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `3027a4fc3721` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `9cf82e86bca9` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `42ef62e0b1ce` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `b48dd670a999` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `6a3e32c80c6b` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
