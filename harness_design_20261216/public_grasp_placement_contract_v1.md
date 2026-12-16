@@ -1,0 +1,22 @@
+Ordinary scripted grasp placement contract, version 1 — 2026-12-16
+
+This describes `grasp_scripted` and its shared `plan_grasp_scripted` builder. An accepted preview checks the commanded hand path and declared collision/contact conditions. It does not simulate capture, rolling, slipping, contact-force balance or contact-induced wrist deflection. Nominal poses remain conditional until execution returns observed capture evidence.
+
+`approach` is a world direction pointing toward the target and is normalized. Palm local +X follows this direction; palm local +Z points along the fingers; palm local +Y completes the right-handed frame. For a normalized approach with absolute world-Z component greater than 0.9, yaw zero uses world +X projected perpendicular to approach as the finger direction. Otherwise it uses projected world +Z. Positive `palm_yaw_deg` rotates that finger direction around **negative approach**. With approach `(0,0,-1)`, yaw zero points fingers along world +X and yaw 90 along +Y. With approach `(1,0,0)`, yaw zero points fingers upward and yaw 90 along +Y. An unspecified yaw considers discrete 30-degree turns and selects a reachable orientation; it does not fix a preferred finger direction or optimize containment.
+
+`palm_gap_m` is the signed distance along palm +X from the palm coordinate origin to the selected facing surface. It is not the object-center distance and is not the minimum collision-mesh clearance. Its current accepted range is 0.010–0.060 m, with default 0.035 m. For an object with thickness behind its facing surface, the center lies farther along palm +X by that surface-to-center distance. Reducing the gap moves the commanded palm toward the target and can be refused by palm-shell, flange or other collision checks. The value does not authorize palm contact.
+
+The builder also places the target along palm +Z using its half-extent `h` in the chosen finger direction. With current construction constants, the facing-surface point starts at `[palm_gap_m, 0, s]` in palm coordinates, where all lengths below are metres:
+
+```
+s = max(0.075, 0.0386 + 0.010 + h)
+s must be <= 0.142 - 0.012 - h
+```
+
+An empty feasible interval is a geometry refusal. A later flange-clearance adjustment can move this point farther along +Z only within the remaining fingertip reach. Preview diagnostics expose `surface_offset_palm_m` and `flange_shift_m`; use the returned nominal poses rather than assuming a center at the palm origin. These are finite construction bounds, not a guarantee of a stable grasp. The overall requested grasp target must span no more than 0.25 m along its largest world-box dimension.
+
+An `ObjectEstimate` supplies the full object's bounds and cloud. A `Pose` target with `size_m` supplies a chosen grasp region: its position is the region center and `size_m` gives world-X/Y/Z extents; this path does not use the Pose quaternion to orient that box or hand. For a region on a larger object, `held_object` retains the observed whole object's collision geometry during lift/carry. This changes the region used by the same builder; it does not introduce another capture controller.
+
+The supported ordinary grasp declares a `contact_zone` during approach and closure: only finger links may contact the target inside that zone. Arm links, wrist flange and palm shell retain their clearance checks, including the target; the ordinary grasp uses a 0.005 m contact clearance for these rigid parts. General contact declarations accept only `fingers`, `attached` and `finger_links`, with permissions depending on the declared zone or surface. There is no palm-contact class. Consequently palm-supported capture is not a supported strategy of this skill; a smaller gap does not enable it. This statement concerns the ordinary scripted grasp, not legacy policy-driven exclusion behavior.
+
+The available preshapes are `cup`, `open` and `splay`; closures are `close` and `cup`. These are fixed scripted joint postures. The `firm` phase retains previous flexion targets or measured closure plus squeeze. The skill does not construct arbitrary thumb opposition. Changing approach, yaw, gap, region or posture changes this same strategy and requires the same planning and observed completion checks; none is a prescribed successful alternative. Loaded fingers alone do not prove retention. After a lift, retained capture requires observed place separation, visible in-hand content and grip load; unavailable evidence remains unknown.
