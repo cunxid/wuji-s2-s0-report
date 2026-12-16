@@ -1,0 +1,244 @@
+{
+  "schema": "s2_frozen_hybrid_entry_repair.v1",
+  "task_id": "daily50_t03_paint_lid_shut",
+  "development_label": "t03_entry_repair_hybrid_20261216",
+  "frozen_utc": "2026-12-16T05:38:30.389892+00:00",
+  "program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+  "program_sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+  "plan": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+  "selected_geometry": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/selected_geometry.json",
+  "repair": {
+    "current_feedback_only": {
+      "tick": 0,
+      "get_observation": "succeeded",
+      "locate_objects": "succeeded",
+      "first_solve_ik_hand": "close",
+      "first_solve_ik": "ik_unreachable",
+      "best_position_error_m": 0.0155,
+      "best_orientation_error_deg": 10.8,
+      "joint_at_limit": 7,
+      "motion_occurred": false,
+      "S0_occurred": false,
+      "task_effect_occurred": false
+    },
+    "prior_program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_contract_repair/t03_program.py",
+    "prior_program_sha256": "23f00dd5c8f17fb8ae195af3d15bd6512727459fca7007bd60ccc44856b40f1e",
+    "prior_artifacts_immutable": true,
+    "candidate_count": 1,
+    "candidate_id": "lower_inward_yaw_minus45",
+    "candidate_selection": "Single predeclared alternative; stop on any failed pre-motion check; no alternative selection or runtime reference regeneration",
+    "entry_position_offset_from_grip_m": [
+      0.12,
+      0.1,
+      0.2
+    ],
+    "entry_world_yaw_change_deg": -45.0,
+    "entry_palm_xyz_wxyz": [
+      -0.2850002856396389,
+      -0.3299999811174087,
+      1.1494271918574221,
+      0.2705880143139743,
+      0.270595847285899,
+      0.6532814914130035,
+      0.6532865427348457
+    ],
+    "IK_row_selection": "First row of nonempty ranked (N,7) matrix, nearest-current per public contract",
+    "reason": "Lower and translate the remote pickup-side stage toward the tin, and change common yaw in response to the observed joint-7-limited entry IK failure; feasibility remains unknown"
+  },
+  "chain": {
+    "controller_policy": "hybrid",
+    "ordinary_first_motion": "grasp_scripted",
+    "whole_chain_frozen": true,
+    "pre_motion_IK_calls": 60,
+    "ordinary_waypoints": 50,
+    "rim_contact_poses": 8,
+    "supported_rest_poses": 1,
+    "S0_interval_count": 1,
+    "S0_execution_count_max": 1,
+    "prepare_before_motion": true,
+    "selection_receipt": "print compact candidate/preparation mapping before grasp; retain same mapping in final result; prepare tool trace persists payload receipt",
+    "ordinary_max_planned_turn_deg": 20.0,
+    "ordinary_max_measured_call_turn_deg": 30.0,
+    "ordinary_move_limits": {
+      "speed_m_s": 0.12,
+      "angular_speed_rad_s": 0.5,
+      "palm_acceleration_m_s2": 0.5,
+      "joint_speed_rad_s": "pi/4",
+      "joint_acceleration_rad_s2": 3.0,
+      "enforcement": "operator-pinned ordinary-skill public contract; move_to_pose exposes no separate limits argument"
+    },
+    "tap_speed_m_s": 0.1,
+    "tap_order": [
+      {
+        "side": "east",
+        "part_id": 308,
+        "taps": 2
+      },
+      {
+        "side": "west",
+        "part_id": 320,
+        "taps": 2
+      },
+      {
+        "side": "south",
+        "part_id": 326,
+        "taps": 2
+      },
+      {
+        "side": "north",
+        "part_id": 314,
+        "taps": 2
+      }
+    ],
+    "physical_effect_measurement": "Public lid tilt, rim height span and lid/tin center offset before/after each side and after supported return; contact verification alone is insufficient",
+    "safe_completion": "Measured set_down(release=False) on original observed two-block rack, resting-pose gate, release_in_place verification and final resting-place gate",
+    "failure_policy": "Stop dependent chain on failed or unknown required evidence; no unplanned retry, new taps, reference re-selection or cleanup trajectory",
+    "tick_budget": 3000,
+    "runtime_duration_tested": false
+  },
+  "reference": {
+    "key_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_keys.json",
+    "key_sha256": "1540d6d0efacb922070e9a490165a4bcfa6cff6d85b08e4c852e626c85288bb3",
+    "dense_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_arrays.npz",
+    "dense_arrays": {
+      "palm_poses": {
+        "shape": [
+          191,
+          7
+        ],
+        "dtype": "<f8",
+        "sha256": "b1f6fe5d599fa6c6fb26e27273b245ff9191085fe91ec6ba44e0c9dfb5a05827"
+      },
+      "thing_poses": {
+        "shape": [
+          191,
+          7
+        ],
+        "dtype": "<f8",
+        "sha256": "2404209328ab141e0a9ca4d2545970ff7e9a7ea42aa9aad6cfece08fbabbe0ad"
+      },
+      "finger_reference": {
+        "shape": [
+          191,
+          20
+        ],
+        "dtype": "<f8",
+        "sha256": "dae72646e8f2a8bccdbe1cf41ce40969d16c9c879db5f2ae0bb3dba1b513f082"
+      }
+    },
+    "mode": "object",
+    "object_frame": "world",
+    "duration_s": 3.8,
+    "sample_rate_hz": 50,
+    "frames": 191,
+    "wrist_yaw_deg": -15,
+    "wrist_rise_m": 0.02,
+    "object_world_yaw_deg": 45,
+    "palm_relative_turn_deg": 60,
+    "translation_and_rotation_may_coincide": true,
+    "reference_choice_frozen_before_motion": true,
+    "finger_intent": "Repeated explicit 20-joint close posture; masked object-mode intent, not evidence of a measured grip"
+  },
+  "entry": {
+    "expected_state": "conditional_future_held_state_not_observed",
+    "position_tolerance_m": 0.02,
+    "rotation_tolerance_deg": 15,
+    "joint_tolerance_rad": 0.15,
+    "speed_limit_m_s": 0.1,
+    "spin_limit_rad_s": 1,
+    "history_ticks": 8,
+    "transition_ticks": 10,
+    "measured_grasp_and_controller_history_required": true,
+    "continuity": "One physical scene with ordinary acquisition; no reset, ideal grasp, attachment or recorded acquisition"
+  },
+  "geometry_loader": {
+    "binding_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_loader/loader_binding.json",
+    "binding_sha256": "c15fd51ab2d438540363c6d8610490466f17be4868347e4d99ff1113bf9e2c7d",
+    "mesh_sha256": "d85039c20e581ce83c097ddf3a082526cca06e37c56b92994469ce52c9d9bd26",
+    "object_class": "hammerL_local_mocap",
+    "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/data/recipes_local/hoi_pack_v1/c019.recipe.json",
+    "clip_id": "local_mocap/capture0925_tools/hammerL_local_mocap/session_002__pick_hammerL__20260925T140702Z__f0-2476",
+    "geometry_identity": "complete compound visual surface in the observed free-body frame",
+    "loader_only": "The existing recipe and clip initialize the pinned runtime; all motion references must be overwritten by fresh compiled references before any step.",
+    "motion_arrays_read": false,
+    "source_geometry_files_read": false
+  },
+  "experience": {
+    "pin": "93f89c5c",
+    "reviewed_held_entry_lessons": 0,
+    "applicable_lesson": false,
+    "learned_held_entry_guidance_used": false,
+    "historical_cards_read": false
+  },
+  "metrics": {
+    "S0_interval_F": null,
+    "S0_F_scope": "unknown_held_entry_unvalidated",
+    "ordinary_F": null,
+    "ordinary_F_scope": "not_applicable",
+    "reference_max_dense_grip_anchor_error_m": 0.0005924943550074003,
+    "reference_minimum_visual_mesh_height_over_initial_lid_m": 0.08077526221091502,
+    "geometric_clearance_scope": "Vertical public visual-mesh bound, not full arm or swept collision qualification"
+  },
+  "validation": {
+    "offline_status": "offline_static_and_pure_math_pass",
+    "receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/static_validation.json",
+    "syntax_and_public_signatures": "pass",
+    "real_pure_reference_helpers": "pass",
+    "actual_start_gate_assertion": "pass",
+    "IK_feasibility": "not_tested_typed_stub_only",
+    "host_prepare": "not_tested_typed_stub_only",
+    "runtime_program_validator": "pending_operator",
+    "native_execution": "not_run",
+    "physical_effect": "unobserved",
+    "no_forbidden_inputs_read": true
+  },
+  "runtime_source_pin": {
+    "status": "pending_operator_before_launch",
+    "planner_inspected_implementation": false
+  },
+  "launch_policy": {
+    "labelled_development": true,
+    "rehearsal": false,
+    "S0_NO_REHEARSAL": "1",
+    "RUN_BUNDLE_NO_TRIAL": "1",
+    "S0_EXEC_VIDEO": "1",
+    "scene_lock_required": true,
+    "candidate_rollout_or_rehearsal": false,
+    "reset_or_attachment": false,
+    "operator_native_execution_only": true
+  },
+  "known_limits": [
+    "No IK solution, native scene, grasp, S0 handoff, contact effect or task completion was tested.",
+    "Ordinary pickup may shift along the fingers; the conditional post-lift and held-entry gates may reject it.",
+    "Any ordinary or S0 waypoint may remain infeasible even if the repaired entry is reachable.",
+    "The physical ordinary/S0 handoff remains unqualified; held-entry F remains unknown.",
+    "The 3000-tick budget and public ordinary caps are declared; actual whole-chain duration has not been measured."
+  ],
+  "input_files": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/public_tool_contracts_v2.md": "fda09e7a8b5d5c791e998017c30dd300236a5e2123561b37044b24fe0e4f7dd3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/public_typed_signatures.md": "71a8746375ce368854c9f5fae3d9517dc24a1cb6bfcf78be9a0543d1e3cec8cf",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/public_typed_signatures.json": "64a1f585c434c60436960911e8d7c8cc10b6d5280bfa1af169b61c484adfc8f6",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/cap/skills/library.json": "3027a4fc3721f7a2804e74d2d181d5e113e6574c3e5a0366a622d474a45627a8",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_initial/public_initial.json": "9c18274f1d4342881b8918f2c2ae1a01c9b97d73b8788f4ee7875dd0ed57038d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_initial/geometry.json": "329b3fc0d9b6c78b17599e99a393b7354b922726d219d4907f755f0e4d453683",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_initial/geometry_arrays.npz": "f4da20ba396ba8ed56c54ff4c9aa409d52e271f05c149bda19acd1e5d0482ab6",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_initial/head_observation.npz": "5437e6f171255f54eb3acae609277d81427cfd5602eb327ae642f97ed67fa535",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_initial/images/head_marked.jpg": "83539e52c4d608986ceb672f36c94beecdf6446ef1bae77c0eb1820be984b34a",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t03_loader/loader_binding.json": "c15fd51ab2d438540363c6d8610490466f17be4868347e4d99ff1113bf9e2c7d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_contract_repair/t03_program.py": "23f00dd5c8f17fb8ae195af3d15bd6512727459fca7007bd60ccc44856b40f1e",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_contract_repair/plan.md": "a3e941ae6f072427cc4953b946ca06a6aff870dd9767d88e9227c091f018fdd6",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_contract_repair/selected_geometry.json": "41afdb24599cf58891f540c99cc9b58c414ffc4fdf8bdd9a57f12536b53156a0",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_contract_repair/frozen_manifest.json": "54cbdd7b45a54d99d7470b80bef73ccd779d3899161180114a2b8f9047e9610d",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/AGENTS.md": "77e04effba2793a629c85310462d55cd63d24c2bffe23817febbc0cf31fa8693"
+  },
+  "artifact_files": {
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md": "aaf434099a37c93b9b03d6ff358c105ac8a0a8468c5864effec4f52f7d2a2870",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/selected_geometry.json": "527581eda2fce9798f823d715b5f4718e07f10f554b029cdae74afcafc9e50b3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_keys.json": "1540d6d0efacb922070e9a490165a4bcfa6cff6d85b08e4c852e626c85288bb3",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_arrays.npz": "ebdf84c4b1ce9288204168617f9c5f1bd1d9988ae4ee0003a605a47557e61020",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/validate_frozen.py": "07ead02c768a5fc6482723c46041daba3d43408eb84c3642691e2b24c07cc494",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/static_validation.json": "df5af34f0fa973d234c2fab18fac97e72c5b5eaed5560fa2b815ab4126e47cb7",
+    "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/program.diff": "a4bbbd213c54a729c7e50dd3bb409c0221a769e11d83e5e6505b6aa2ce7c623c"
+  }
+}

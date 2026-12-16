@@ -1,0 +1,34 @@
+{
+  "schema": "daily50_t03_reference_recovery_check_v1",
+  "index_sha256": "dc722457a491a2edd97d5add406061723c0939d6b121f761c25dc89cdb0e730e",
+  "total_views": 95,
+  "preserved_payloads": 92,
+  "task": "t03",
+  "latest_attempt_id": "source/program-result.json",
+  "cause": "Inventory latest_plan was empty; the previous display exported only four retained IK requests deduplicated into two independent Q markers. It omitted the current frozen paired planning artifacts.",
+  "sparse_view": "savedkeys1",
+  "saved_paired_keypoints": 6,
+  "saved_key_times_s": [
+    0.0,
+    0.4,
+    1.4,
+    2.4,
+    3.4,
+    3.8
+  ],
+  "dense_view": "saveddense1",
+  "saved_dense_rows": 191,
+  "dense_sample_rate_hz_documented": 50,
+  "dense_timestamps_retained": false,
+  "scope": "Current entry-repair S0 interval only; latest attempt stopped before task motion. Not the complete ordinary skill chain.",
+  "checks": [
+    "all92 existing payload SHA values unchanged",
+    "current program SHA equals latest run source program",
+    "six sparse paired poses and times equal pinned source",
+    "191 dense paired rows equal pinned archive within six-decimal rounding",
+    "missing dense timestamps remain null",
+    "independent Q markers remain separate",
+    "original exact mesh binds public object99"
+  ],
+  "new_physics_runs": 0
+}

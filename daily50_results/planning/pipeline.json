@@ -1,10 +1,10 @@
 {
   "schema": "daily50_result_pipeline_v1",
-  "generated_utc": "2026-12-16T17:39:34.011911+00:00",
+  "generated_utc": "2026-12-16T17:56:48.149130+00:00",
   "source_inventory_sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
-  "source_motion_sha256": "dc7a21d602da49d0dcd570df56f3817dadd79ccef8175f8ad1c07d343c1a1f1b",
-  "source_steps_sha256": "6ba3815262e94103ae05078392df5064baa0640945b3924bbec57cdd335dc034",
-  "source_inspection_sha256": "dc335cbfb876d8b22aa9d30a6a99a5824a489bed7a11612fbcdd214e69cc70ce",
+  "source_motion_sha256": "dc722457a491a2edd97d5add406061723c0939d6b121f761c25dc89cdb0e730e",
+  "source_steps_sha256": "089452bbdfc619a52934b91c152593b630dcfa744078ed286817846501b75951",
+  "source_inspection_sha256": "10fd896633de4192486bc611a1fc47520791465d0b600347b7985aac5a2e5584",
   "scope": "只索引保存的公开计划与记录；不补造关键点、加密轨迹、技能 API 或实际动作。",
   "tasks": {
     "t01": {
@@ -512,42 +512,42 @@
     },
     "t03": {
       "attempt_id": "source/program-result.json",
-      "plan_scope": "展示本轮保存的基础动作计划；最新 entry repair 仍在动作前的 staging IK 检查停止，不能把基础参数视为已执行修订。",
+      "plan_scope": "展示最新 t03_entry_repair 冻结计划：普通抓取与 staging → 一次 S0 换向 → 四侧敲击 → 返回原支架并释放；最新尝试在动作前的 staging IK 检查停止。",
       "skills": [
         {
           "step": 1,
-          "name": "grasp_scripted → move_to_pose → hold",
+          "name": "grasp_scripted",
           "api_names": [
-            "grasp_scripted",
-            "move_to_pose",
-            "hold"
+            "grasp_scripted"
           ],
           "skill_labels": [],
           "name_basis": "saved_exact_names",
           "controller": "ordinary",
-          "instruction": "抓住锤柄，抬到开阔位置，把选定的圆锤面刚性转向下。",
-          "title": "抓取并摆正锤子",
+          "instruction": "抓住当前锤柄区域，绑定整把锤子的几何，闭合后抬升 12 cm；确认实际抓取和离开支撑。",
+          "title": "抓住锤柄并抬起",
           "interval_id": null,
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "locator": "lines 178–185; Python AST calls",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "locator": "lines 301–301; Python AST calls",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
           "note": ""
         },
         {
           "step": 2,
-          "name": "execute_inhand_interval",
+          "name": "move_to_pose → hold → execute_inhand_interval",
           "api_names": [
+            "move_to_pose",
+            "hold",
             "execute_inhand_interval"
           ],
           "skill_labels": [],
           "name_basis": "saved_exact_names",
-          "controller": "s0",
-          "instruction": "锤子与手腕同时转动，使锤子相对手掌改变 60°；手腕同时轻微抬高。",
-          "title": "在掌中换向",
+          "controller": "mixed",
+          "instruction": "普通技能沿冻结路径就位并保持 0.4 s，然后执行一次 S0 区间；手腕边抬高边转，锤子相对手掌转 60°。",
+          "title": "沿 staging 路径就位并在掌中换向",
           "interval_id": null,
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "locator": "lines 187–187; Python AST calls",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "locator": "lines 307–311; Python AST calls; run_path helper at line 174",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
           "note": ""
         },
         {
@@ -560,34 +560,70 @@
           "skill_labels": [],
           "name_basis": "saved_exact_names",
           "controller": "ordinary",
-          "instruction": "按东、西、南、北顺序调整把手朝外，每侧计划敲两下。",
+          "instruction": "按东、西、南、北顺序沿普通 staging 路径接近，每侧进行两次受保护的锤面敲击；每侧前后观察盖沿效果。",
           "title": "依次敲四侧盖沿",
           "interval_id": null,
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "locator": "lines 200–209; Python AST calls",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "locator": "lines 324–334; Python AST calls; run_path helper at line 174",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
           "note": ""
         },
         {
           "step": 4,
-          "name": "retreat → hold",
+          "name": "move_to_pose → set_down → release_in_place",
           "api_names": [
-            "retreat",
-            "hold"
+            "move_to_pose",
+            "set_down",
+            "release_in_place"
           ],
           "skill_labels": [],
           "name_basis": "saved_exact_names",
           "controller": "ordinary",
-          "instruction": "退出并稳定，观察四侧高度、盖子法向和盖/罐对中情况。",
-          "title": "退出并观察盖子",
+          "instruction": "沿冻结的高位路径退出，恢复原锤子姿态并移回原支架；确认支撑后放下、释放，再观察盖子和锤子是否保持到位。",
+          "title": "返回支架、放下并释放",
           "interval_id": null,
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "locator": "lines 217–218; Python AST calls",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "locator": "lines 342–355; Python AST calls; run_path helper at line 174",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
           "note": ""
         }
       ],
-      "keypoint_views": [],
+      "keypoint_views": [
+        {
+          "id": "savedkeys1",
+          "classification": "explicit_keypoints",
+          "scope": "same_attempt_saved_reference",
+          "note": "本次 S0 区间的 6 个腕部＋物体配对关键点，时间为 0、0.4、1.4、2.4、3.4、3.8 秒；普通技能有各自保存的路径参数。K1/K2 入场保持、K5/K6 退出保持重复姿态，因此部分 3D 标签重合；K1–K6 均可单独选择。",
+          "url": "daily50_results/motion/viewer.html?data=t03_savedkeys1.json.gz",
+          "inspection_url": "daily50_results/motion/viewer.html?data=t03_savedkeys1.json.gz&mode=keypoints",
+          "attempt_id": "source/program-result.json",
+          "has_wrist": true,
+          "object_names": [
+            "object99"
+          ],
+          "source_paths": [
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_keys.json",
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json"
+          ]
+        },
+        {
+          "id": "saveddense1",
+          "classification": "dense_saved_samples",
+          "scope": "same_attempt_saved_reference",
+          "note": "保存的加密参考采样；显示抽样点不冒充原始规划关键点。",
+          "url": "daily50_results/motion/viewer.html?data=t03_saveddense1.json.gz",
+          "inspection_url": "daily50_results/motion/viewer.html?data=t03_saveddense1.json.gz&mode=keypoints",
+          "attempt_id": "source/program-result.json",
+          "has_wrist": true,
+          "object_names": [
+            "object99"
+          ],
+          "source_paths": [
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_arrays.npz",
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json"
+          ]
+        }
+      ],
       "geometry_views": [
         {
           "id": "staticpreview",
@@ -609,16 +645,39 @@
           ]
         }
       ],
-      "dense_views": [],
+      "dense_views": [
+        {
+          "id": "saveddense1",
+          "classification": "dense_saved_samples",
+          "scope": "same_attempt_saved_reference",
+          "note": "保存的加密参考采样；显示抽样点不冒充原始规划关键点。",
+          "url": "daily50_results/motion/viewer.html?data=t03_saveddense1.json.gz",
+          "inspection_url": "daily50_results/motion/viewer.html?data=t03_saveddense1.json.gz&mode=keypoints",
+          "attempt_id": "source/program-result.json",
+          "has_wrist": true,
+          "object_names": [
+            "object99"
+          ],
+          "source_paths": [
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/paired_reference_arrays.npz",
+            "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json"
+          ]
+        }
+      ],
       "actual_views": [],
       "historical_views": [],
-      "keypoint_status": "当前索引尚无可直接查看的完整数值关键点链；下方展示已找回的静态目标或物体几何。",
-      "dense_status": "当前索引尚无可直接查看的腕部＋物体配对加密参考；稀疏点与静态目标在 Step 1 单独展示。",
+      "keypoint_status": "默认展示本次保存的 6 个 S0 配对关键点；两个旧 Q 标记只是独立 IK 查询。6 点仅覆盖 S0 区间，普通技能的路径参数另存于冻结程序。",
+      "dense_status": "本次 S0 区间保存了 191 行、50 Hz 的腕部＋物体配对参考；普通技能链另有路径参数，当前尝试仍在动作前停止。",
       "sources": [
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "sha256": "5cfd5f35741682b1bbe2f33d0f2ced3cdd706553b2c55cdf1e32267eac382c21",
-          "locator": "numbered plan 2; numbered plan 3; numbered plan 4; numbered plan 5"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "sha256": "aaf434099a37c93b9b03d6ff358c105ac8a0a8468c5864effec4f52f7d2a2870",
+          "locator": "Frozen chain 4; Frozen chain 5; Frozen chain 6; Frozen chain 7–8"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json",
+          "sha256": "fa0a633005cf1c8afae62822dfee8796e948c2f8cf8cdb9e229d87031f2c0610",
+          "locator": "/program_sha256; /artifact_files; /reference"
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
@@ -631,24 +690,24 @@
           "locator": "/error/message"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
-          "locator": "lines 178–185; Python AST calls"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+          "locator": "lines 301–301; Python AST calls"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
-          "locator": "lines 187–187; Python AST calls"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+          "locator": "lines 307–311; Python AST calls; run_path helper at line 174"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
-          "locator": "lines 200–209; Python AST calls"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+          "locator": "lines 324–334; Python AST calls; run_path helper at line 174"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-          "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03",
-          "locator": "lines 217–218; Python AST calls"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+          "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c",
+          "locator": "lines 342–355; Python AST calls; run_path helper at line 174"
         }
       ]
     },
@@ -10295,16 +10354,20 @@
       "sha256": "9d67221945e41f6153daf382f456d19fb7a0cb7b30da9362d01b9724631a6491"
     },
     {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json",
+      "sha256": "fa0a633005cf1c8afae62822dfee8796e948c2f8cf8cdb9e229d87031f2c0610"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+      "sha256": "aaf434099a37c93b9b03d6ff358c105ac8a0a8468c5864effec4f52f7d2a2870"
+    },
+    {
       "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/runs/t03_entry_repair_hybrid_20261216/20261216T054054Z-0256b4fa/source/program-result.json",
       "sha256": "7c21af824fd0dfb0ca19e0bc65b4b3808eff4c4975b662c4b724f92e43309b31"
     },
     {
-      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-      "sha256": "5cfd5f35741682b1bbe2f33d0f2ced3cdd706553b2c55cdf1e32267eac382c21"
-    },
-    {
-      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
-      "sha256": "546bc9b7c48ddea7c0dc6c275fa640749cb2283b5ff4dfbab160b79a40347d03"
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/t03_program.py",
+      "sha256": "318ffcf8c34386d5c779bcf6b2c208aa407d92e442dfeda4f26c7004b84e4b1c"
     },
     {
       "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t04_first_development/plan.md",

@@ -1,6 +1,6 @@
 {
   "schema": "daily50_saved_planning_steps_v1",
-  "generated_utc": "2026-12-16T17:23:09.129711+00:00",
+  "generated_utc": "2026-12-16T17:56:45.727920+00:00",
   "source_inventory_sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
   "scope": "Saved current-round plans, grouped into readable action steps. No new plans, execution, or task outcomes. Step numbers do not indicate execution.",
   "tasks": {
@@ -157,12 +157,17 @@
     },
     "t03": {
       "attempt_id": "source/program-result.json",
-      "scope": "展示本轮保存的基础动作计划；最新 entry repair 仍在动作前的 staging IK 检查停止，不能把基础参数视为已执行修订。",
+      "scope": "展示最新 t03_entry_repair 冻结计划：普通抓取与 staging → 一次 S0 换向 → 四侧敲击 → 返回原支架并释放；最新尝试在动作前的 staging IK 检查停止。",
       "sources": [
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "sha256": "5cfd5f35741682b1bbe2f33d0f2ced3cdd706553b2c55cdf1e32267eac382c21",
-          "locator": "numbered plan 2; numbered plan 3; numbered plan 4; numbered plan 5"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "sha256": "aaf434099a37c93b9b03d6ff358c105ac8a0a8468c5864effec4f52f7d2a2870",
+          "locator": "Frozen chain 4; Frozen chain 5; Frozen chain 6; Frozen chain 7–8"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json",
+          "sha256": "fa0a633005cf1c8afae62822dfee8796e948c2f8cf8cdb9e229d87031f2c0610",
+          "locator": "/program_sha256; /artifact_files; /reference"
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
@@ -183,49 +188,55 @@
       },
       "steps": [
         {
-          "title": "抓取并摆正锤子",
+          "title": "抓住锤柄并抬起",
           "controller": "ordinary",
-          "description": "抓住锤柄，抬到开阔位置，把选定的圆锤面刚性转向下。",
-          "details": [],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "locator": "numbered plan 2"
+          "description": "抓住当前锤柄区域，绑定整把锤子的几何，闭合后抬升 12 cm；确认实际抓取和离开支撑。",
+          "details": [
+            "计划抬升 0.12 m；进入后续路径前检查实际姿态。"
+          ],
+          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "locator": "Frozen chain 4"
         },
         {
-          "title": "在掌中换向",
-          "controller": "s0",
-          "description": "锤子与手腕同时转动，使锤子相对手掌改变 60°；手腕同时轻微抬高。",
+          "title": "沿 staging 路径就位并在掌中换向",
+          "controller": "mixed",
+          "description": "普通技能沿冻结路径就位并保持 0.4 s，然后执行一次 S0 区间；手腕边抬高边转，锤子相对手掌转 60°。",
           "details": [
-            "基础方案：手腕抬升 20 mm、偏航 -15°；锤子世界偏航 +45°。"
+            "S0：6 个配对关键点、3.8 s、191 行加密参考。",
+            "手腕抬升 20 mm、偏航 −15°；锤子世界偏航 +45°。"
           ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "locator": "numbered plan 3"
+          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "locator": "Frozen chain 5"
         },
         {
           "title": "依次敲四侧盖沿",
           "controller": "ordinary",
-          "description": "按东、西、南、北顺序调整把手朝外，每侧计划敲两下。",
+          "description": "按东、西、南、北顺序沿普通 staging 路径接近，每侧进行两次受保护的锤面敲击；每侧前后观察盖沿效果。",
           "details": [
-            "总计 8 次计划敲击；速度 0.30 m/s。"
+            "共 8 次计划敲击；最新修订速度 0.10 m/s。"
           ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "locator": "numbered plan 4"
+          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "locator": "Frozen chain 6"
         },
         {
-          "title": "退出并观察盖子",
+          "title": "返回支架、放下并释放",
           "controller": "ordinary",
-          "description": "退出并稳定，观察四侧高度、盖子法向和盖/罐对中情况。",
+          "description": "沿冻结的高位路径退出，恢复原锤子姿态并移回原支架；确认支撑后放下、释放，再观察盖子和锤子是否保持到位。",
           "details": [
-            "稳定 0.4 s；动作返回 ok 不代表盖子已平。"
+            "set_down 使用 release=False；支撑与放置检查通过后才 release_in_place。",
+            "最终记录四侧观察、盖子倾斜／高度差／对中，以及支架放置结果。"
           ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/plan.md",
-          "locator": "numbered plan 5"
+          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
+          "locator": "Frozen chain 7–8"
         }
       ],
-      "limitations": []
+      "limitations": [
+        "6 个数值关键点只覆盖 S0 区间；普通技能沿冻结程序保存的独立路径执行，不把两个 IK 查询目标当作完整任务关键点。"
+      ]
     },
     "t04": {
       "attempt_id": "t04_entry_ik_preflight/validation.json",
