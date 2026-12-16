@@ -10,7 +10,7 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：四条实现线正在推进；本轮新增任务执行 0 / 50。** 下表是执行计划，不是完成声明。已有历史结果与本轮计数分开。
+**当前状态：四条软件接线已落地；仿真 GT 感知已在 t03 真实启动验证。** 连续交接尚未获得物理验证。t03 首个冻结计划在动作前遇到几何数组索引错误（0 motion ticks），原结果已保存，正在做接口修复；本轮实际动作执行仍为 **0 / 50**。结果 intake 已自动运行，正确生成 0 条 S0 物理样本。已有历史结果与本轮计数分开。
 
 | 今晚补齐什么 | 最小可执行改动 | 怎样确认有用 |
 | --- | --- | --- |
@@ -38,13 +38,13 @@
 
 | 部分 | 负责什么 | 当前边界 |
 | --- | --- | --- |
-| S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 普通技能路由存在；完整混合执行仍待接通。 |
-| Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 有 17 个技能契约/实现；代码存在不代表已在当前条件下全部验证。 |
-| S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 现有工具可复用；新的统一接口是设计，尚未全部实现。 |
-| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | object/full 模式存在；ordinary → S0 → ordinary 连续切换未完成。 |
-| S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | 紧凑条件经验可检索；按 skill ID 路由及按压经验尚需接线/验证。 |
+| S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 完整混合调用链可编译、冻结；连续执行的物理验证正在进行。 |
+| Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 已有参数化技能与契约；strike 支持工具工作点和方向，grasp 可分别指定抓取区域与整件工具几何。代码存在不代表全部已物理验证。 |
+| S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 已接入 paired_keypoints → prepare_inhand_interval → execute_inhand_interval；准备必须在首个 motion tick 前完成。 |
+| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接仍待通过。 |
+| S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | typed skill_id 查询已接入；新 lesson 按 runtime/mesh/条件匹配。当前选中包没有已审核 held-entry lesson，按压迁移尚未验证。 |
 | F | 只估计 S0 片段的 trackability，不给普通技能或整个任务打成功概率。 | held-entry / full-mode 按压未验证，保持 unknown。 |
-| Runner + measurements | 按冻结链执行，检查实际阶段条件，记录首次结果、视频、失败阶段和耗时。 | 统一混合执行台账仍待接通。 |
+| Runner + measurements | 按冻结链执行，检查实际阶段条件，记录首次结果、视频、失败阶段和耗时。 | runner 已接入不可变结果 intake，分别产出普通技能提案、S0 lesson 与 F 样本候选。 |
 
 保留 motion planning、IK、碰撞检查、普通技能代码、wrist/object 配对参考、冻结 S0、匹配物理设置及已有证据。保留五个动作标签 `strike | press | shake | turn | lever`；它们是生成词汇，不直接决定控制器。现有 `turn` 是腕与物体一起转；`actions.press` 是持物工具的按压行程。
 
@@ -113,13 +113,13 @@ The existing `s2_reusable_skills_v1` library records `api`, `controller`, `avail
 }
 ```
 
-`inhand_reorient` currently has `api: null`, `availability: blocked_handoff`. Its required input includes measured grasp, poses, velocities, joints, contact evidence and compatible policy context. Adding a JSON row does not create a working skill. Version the library, implementation and router hashes together. Practice and validation precede library admission in the intended workflow. Record the tested hand/runtime, object conditions, parameter envelope and failure/unknown behavior; an existing implementation is not automatically an admitted skill. Target-task execution calls that frozen implementation without practicing it again.
+`inhand_reorient` and `inhand_finger_intent` now use `api: execute_inhand_interval`, `availability: implemented_unvalidated`. The latter requires explicit full-mode finger references. Software availability is not physical admission. Its required input includes measured grasp, poses, velocities, joints, contact evidence and compatible policy context. Adding a JSON row does not create a working skill. Version the library, implementation and router hashes together. Practice and validation precede library admission in the intended workflow. Record the tested hand/runtime, object conditions, parameter envelope and failure/unknown behavior; an existing implementation is not automatically an admitted skill. Target-task execution calls that frozen implementation without practicing it again.
 
 ### S0 skill experience = guidance for steering this controller
 
 Ordinary skill contracts are reusable code/API guidance. **S0 experience is different:** it tells the agent how to command the frozen S0 for a selected in-hand skill under particular conditions. It neither stores the whole task plan nor turns every ordinary skill into an S0 skill.
 
-The proposed planning boundary is `selected S0 skill + short instruction + timed keypoints + observed scene / explicitly expected entry + runtime/mode → relevant S0 experience → paired reference constructor → offline selection → frozen reference`. Execution later checks the actual entry against that frozen contract. A typed `skill_id` query is still to be implemented; the current effect-based call below is the actual API.
+The proposed planning boundary is `selected S0 skill + short instruction + timed keypoints + observed scene / explicitly expected entry + runtime/mode → relevant S0 experience → paired reference constructor → offline selection → frozen reference`. Execution later checks the actual entry against that frozen contract. The current API adds `ctx.experience(..., skill_id=...)` and `Memory.query_skill(skill_id, runtime_sha256=..., mesh_sha256=..., conditions=...)`. Unmatched or unreviewed held-entry evidence remains unknown.
 
 The last explicitly selected guidance snapshot is `atlas/experience/93f89c5c…/manifest.json`, with **109 configurations** and representation `grasp_speed_heuristics_v1`. Selection is per process through `TN_EXPERIENCE_MANIFEST`; this is not a universal automatic default. Exact path and a real item are in the downloadable interface snapshot.
 
@@ -130,6 +130,7 @@ The last explicitly selected guidance snapshot is `atlas/experience/93f89c5c…/
   capabilities.jsonl            # mesh, effect, conditions, coarse guidance, outcomes
   conditional_failures.jsonl    # scoped failure observations
   accepted_sources.json         # provenance; retained audit payloads stay separate
+  skill_lessons.jsonl           # optional reviewed, runtime-scoped S0 skill guidance
 ```
 
 Each capability binds a mesh hash, effect/axis, S0 command mode, support/load/initialization conditions, coarse grasp guidance, motion timing and **separate success/failure/unknown counts** for acquisition, retention, turn and sequence. The target organization is **S0 skill → applicable conditions → reference-construction guidance and measured evidence**. Reorientation experience concerns axis/pivot, relative pose, timing and coordinated wrist motion; finger-press experience must concern full-mode finger profiles, supporting contacts, contact targets and effect delivery. Coarse wrist offsets are rounded to 5 mm; they are observed configurations, not safe bounds. Copies of one configuration are not independent configurations.
@@ -248,51 +249,60 @@ Each capability binds a mesh hash, effect/axis, S0 command mode, support/load/in
 
 Current query results contain up to two selected examples and one matching failure, plus scoped observations, within an 8,000-byte budget. Exact-mesh and condition matching limit coverage; there is no proven general cross-object reasoning engine. A match reports `new_execution_prediction: unknown`. `apply_experience` records an evidence ID and plan hash and returns an unchanged plan. It neither fixes a trajectory automatically nor establishes a universal rejection rule.
 
-**Proposed stronger S0 skill experience rules:** store the S0 skill ID, runtime/mode, applicability, reference feature being checked, construction advice or rejection condition, supporting and contradicting evidence, and validation status. Promote a hard rejection only after measuring both caught failures and falsely rejected successes on independent groups. Unmatched or unvalidated rules remain advisory/unknown. The trained 47-object package's 428 successful examples and 29 conditional rules have not automatically replaced the selected guidance snapshot.
+**Implemented intake and optional typed lesson records; physical transfer not yet validated:** store the S0 skill ID, runtime/mode, applicability, reference feature being checked, construction advice or rejection condition, supporting and contradicting evidence, and validation status. Promote a hard rejection only after measuring both caught failures and falsely rejected successes on independent groups. Unmatched or unvalidated rules remain advisory/unknown. The trained 47-object package's 428 successful examples and 29 conditional rules have not automatically replaced the selected guidance snapshot.
 
-## 5. Exact interfaces and the missing connection {#interfaces}
+## 5. Exact interfaces and validation boundaries {#interfaces}
 
 <details><summary>Expand exact current signatures, extracted from source</summary>
 
 ```python
-def get_observation(self, camera_names: Sequence[str] | None=None) -> DexObservation
-# s2/dexharness/cap/api.py:2742
+def get_observation(self, camera_names: Sequence[str] | None=None) -> DexObservation:
+# s2/dexharness/cap/api.py:2747
 
-def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -> SkillResult
-# s2/dexharness/cap/api.py:3815
+def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -> SkillResult:
+# s2/dexharness/cap/api.py:3820
 
-def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M) -> SkillResult
-# s2/dexharness/cap/api.py:7468
+def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -> SkillResult:
+# s2/dexharness/cap/api.py:7473
 
-def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult
-# s2/dexharness/cap/api.py:8465
+def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult:
+# s2/dexharness/cap/api.py:8494
 
-def experience(self, thing, effect, grasp=None)
+def experience(self, thing, effect, grasp=None, *, skill_id=None):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:781
 
-def apply_experience(self, plan, result, recipe_id)
-# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:856
+def apply_experience(self, plan, result, recipe_id):
+# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:860
 
-def score_many(self, candidates, workers=2, timeout_s=120.0)
-# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:2771
+def strike(self, observation: DexObservation, target: ObjectEstimate | Pose, *, strikes: int=3, arm: str='right', speed_m_s: float | None=None, tool_point_palm: Sequence[float] | None=None, direction: Sequence[float] | None=None) -> SkillResult:
+# s2/dexharness/cap/api.py:9193
 
-def write_chosen(self, best, out_dir, name='chosen.json', extra=None)
-# s2/outputs/harness_round/s0skill/tracknet/search/tn.py:2991
+def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8) -> DexPlanResult:
+# s2/dexharness/cap/api.py:9462
+
+def execute_inhand_interval(self, observation: DexObservation, *, interval_id: str) -> SkillResult:
+# s2/dexharness/cap/api.py:9540
+
+def paired_keypoints(instruction: str, times_s: Sequence[float], palm_poses: Sequence[Sequence[float]], thing_poses: Sequence[Sequence[float]], finger_reference: Sequence[Sequence[float]], *, object_frame: str='world', mode: str='object') -> PairedReference:
+# s2/dexharness/cap/s0_interval.py:71
+
+def query_skill(self, skill_id, *, runtime_sha256, mesh_sha256, conditions):
+# s2/outputs/harness_round/s0skill/tracknet/search/experience.py:277
 ```
 
 </details>
 
 | Boundary | Existing contract | Important limitation |
 | --- | --- | --- |
-| Perception → ordinary skill | `DexObservation`, `ObjectEstimate`, `Pose(position, quaternion_wxyz, frame)` | Positions in metres; quaternion order **wxyz**, normalized. Name/calibrate the world, palm, S0 wrist and mesh frames explicitly. |
+| Perception → ordinary skill | `DexObservation.scene_geometry`, `ObjectEstimate`, `Pose(position, quaternion_wxyz, frame)` | Opt-in simulator GT: segmentation IDs, world pose, full mesh/primitive parts and source hashes; explicit `simulator_ground_truth` provenance. Metres / **wxyz**. No task-scoring metadata. |
 | Skill → caller | `SkillResult(ok, skill, plan, execution, verification, error, diagnostics)` | `verification.passed` is `true`, `false` or `null`. Read `execution.final_observation`, `steps_executed`, `stopped_on_guard` and physical effect; `ok` is insufficient. |
-| Selected S0 skill → experience | Current `ctx.experience(thing, effect, grasp=None)` | This is S0 evidence. Current effect kinds: `face_direction`, `shaft_direction`, `translation`, `acquire`; there is no explicit skill-ID/finger-press query contract yet. Ordinary skills skip this call. |
+| Selected S0 skill → experience | `ctx.experience(thing, effect, grasp=None, *, skill_id=None)`; `Memory.query_skill(...)` | Typed, scoped S0 advice. Runtime/mesh mismatch refuses applicability. Ordinary skills skip this call; no applicable lesson is a valid unknown result. |
 | Experience → planner | `query_id`, `memory_digest`, `capabilities`, `observations`, `unsupported` | Guidance mode returns empty executable `recipes`. `apply_experience(..., recipe_id)` uses a capability ID despite the legacy parameter name. |
 | Generator → S0 adapter | `thing[N,7]`, `wrist[N,7]`, `fingers[N,20]`, `has_interaction[N]`, at 50 Hz | Pose rows are xyz+wxyz; fingers are radians in the runtime joint order. `has_interaction` is a reference annotation, **not contact evidence**. Metadata must preserve frames, mesh, timing, mode and hashes. |
-| S2 → S0 reference planner | **Proposed planning request below:** skill, short instruction, paired keypoints, expected entry/exit and constraints | Instruction prompts the generator. Reference construction and selection finish before any task execution. |
-| Frozen reference + measured entry → S0 executor | **Proposed execution request below** | The actual entry is measured at this boundary. No candidate generation or reselection. No callable hybrid adapter currently accepts this request. |
+| S2 → S0 reference planner | `paired_keypoints(instruction, times_s, palm_poses, thing_poses, finger_reference, ...)` | Produces paired 50 Hz references; world or palm-relative object poses. Explicit fingers required; full mode builds consistent hand links. Instruction guides the generator, not the policy. |
+| Freeze → measured entry → S0 executor | `prepare_inhand_interval(observation, reference, target, ...)` then `execute_inhand_interval(observation, interval_id=...)` | Prepare at tick 0, verify geometry/runtime and arm path, freeze hash and expected entry. Execute ID once; measure actual entry and stop on incompatibility. Physical handoff remains unqualified. |
 
-The existing `tn.open → experience → score_many → write_chosen` chain is the **legacy full-reference generator**, not a completed hybrid executor. The ordinary program runner is `python -B -m s2.dexharness.cap.run ... --controller-policy hybrid`; it currently refuses the missing S0 handoff.
+The existing `tn.open → experience → score_many → write_chosen` chain is the **legacy full-reference generator**, not a completed hybrid executor. The ordinary program runner is `python -B -m s2.dexharness.cap.run ... --controller-policy hybrid`; it now permits the prepared interval route for explicitly labelled development. Unsupported geometry, entry or mode still refuses.
 
 <details><summary>S2 → S0 planner: short instruction + keypoints; design only</summary>
 
@@ -482,7 +492,7 @@ The S0 wrist reference is obtained using the calibrated wrist↔palm transform. 
 
 The hammer comparison demonstrated a 90° handle-axis roll during a 20 cm wrist translation over 6 seconds. Nominal overlap tracked; retained-turn/clearance checks were 4/6 overlap versus 3/6 sequential. This was a floating-hand study with all-S0 acquisition, not a hybrid scene success or proof that overlap is more reliable.
 
-**Specific generator changes needed:** expose paired wrist/object endpoints and timing; remove the compulsory stationary insertion for that declared interval; distinguish an axis line carried with the hand from an axis fixed in the scene. The current `axial_roll` guard permits translation along a fixed axis line, so blindly applying it would reject valid sideways carry-and-roll. For a screwdriver engaged in a screw, the scene-fixed axis may be correct. For a free carried hammer, compare shaft direction and axis position against the moving intended path. Keep dense collision/IK/support checks and one owner of wrist commands.
+**Implemented paired generator:** wrist/object endpoints and timing are explicit; simultaneous translation and rotation do not require a stationary insertion. Task constraints still distinguish a carried axis from a scene-fixed axis. The current `axial_roll` guard permits translation along a fixed axis line, so blindly applying it would reject valid sideways carry-and-roll. For a screwdriver engaged in a screw, the scene-fixed axis may be correct. For a free carried hammer, compare shaft direction and axis position against the moving intended path. Keep dense collision/IK/support checks and one owner of wrist commands.
 
 ## 7. Single-finger S0 steering: press means three different things {#finger}
 
@@ -490,11 +500,11 @@ The hammer comparison demonstrated a 90° handle-axis roll during a 20 cm wrist 
 | --- | --- | --- |
 | Empty-hand fingertip press | Ordinary `guarded_press`: point index, move along approach, bounded contact guard. | Implemented skill; guard/contact is not proof of button activation. |
 | Press with a held tool | Existing `actions[].kind = press`: wrist and tool move together and return. | Legacy reference primitive; not individual finger steering. |
-| One finger presses while other fingers retain an object | S0 **full mode**, with wrist/object references plus finger targets. | Requested hybrid extension; not exposed/admitted today. |
+| One finger presses while other fingers retain an object | S0 **full mode**, with wrist/object references plus explicit finger targets. | Compiler/API exposed as `inhand_finger_intent`; runtime regenerates consistent hand links. Physical contact/effect and admission remain unvalidated. |
 
 The current checkpoint's full mode exposes hand and object references (`availability=[1,1]`); object-only mode masks finger/hand-link references (`[0,1]`). The checkpoint does not receive the English word “press.” A compiler must translate the intention into geometry-grounded finger reference motion.
 
-**Proposed construction, before execution:** identify the target and chosen finger; declare the expected stable entry; construct the finger contact path/profile with hand kinematics; specify supporting-finger posture, a smooth bounded motion and a stable exit. Freeze the complete reference. At execution, measure the actual entry and check its compatibility before running it; do not synthesize a new profile after pickup. Conceptually:
+**Construction contract, before execution:** identify the target and chosen finger; declare the expected stable entry; construct the finger contact path/profile with hand kinematics; specify supporting-finger posture, a smooth bounded motion and a stable exit. Freeze the complete reference. At execution, measure the actual entry and check its compatibility before running it; do not synthesize a new profile after pickup. Conceptually:
 
 ```text
 q_ref(t) = q_expected_entry + finger_mask ⊙ joint_direction × amplitude × smooth_profile(t)
@@ -556,7 +566,7 @@ Use synchronized actual wrist/palm/object poses, hand joints, measured contacts,
 | In-hand turn | Compute `R_PO=R_WP⁻¹R_WO`; accumulate signed small rotation increments projected onto the declared, consistently transported axis; also compare final relative orientation and shaft/face alignment. | Legacy generated-piece labels require delivered/requested turn 0.8–1.2 and final increment error ≤20°, conditional on acquisition/retention. A falling object does not pass. |
 | Move + turn | Track wrist translation, relative-turn error, retention, phase overlap and time to both goals; report axial wobble against the moving intended shaft path. | Additional proposed standard report. Compare identical endpoint goals and matched speed profiles; retain longer-condition follow-up when assessing drops. |
 | Single-finger press | Selected joint/fingertip error, amplitude gain, lag; correct target contact; target displacement/activation; other-finger excursion; held-object drift/drop. | Proposed current-runtime skill assessment. No universal force/travel threshold yet; freeze values from the target mechanism before the trial. |
-| Controller handoff | Command discontinuity, joint/pose/velocity discontinuity, first-contact loss, history/mode validity; observed entry and stable exit. | Proposed required hybrid assessment. A reset or welded object is not a valid handoff. |
+| Controller handoff | Command discontinuity, joint/pose/velocity discontinuity, first-contact loss, history/mode validity; observed entry and stable exit. | Actual-state warmup, ramps and phase boundaries are recorded by the new host path. Physical qualification is pending. A reset or welded object is not a valid handoff. |
 | Whole task | Observe every requested physical effect and final state, preserving automated verdict and any owner acceptance separately. | Tracking or a high F is never a task pass. Keep automatic, explicitly owner-accepted and provisional-pending-review outcomes separate. Provisional completion advances the work queue; it does not establish an unobserved physical effect or change training labels. |
 
 Settling limits apply to the entry/exit windows, not to deliberate in-hand motion throughout the active interval. Precision requirements must come from the requested physical effect. Do not loosen a threshold after seeing the result; a new metric version leaves prior results intact.
@@ -578,19 +588,19 @@ Assess on independent source/mesh/task groups: AUROC/AUPRC, balanced accuracy, s
 
 Current legacy F used 18,432 references over 47 meshes (20 nonfinite records excluded): 10,108 fit, 4,148 stopping, 4,156 calibration. Its five heads are acquisition, retention, relative turn, native tracking and whole piece; input includes 256 sampled paired rows plus full-rate summaries. Stopping-set whole-piece AUROC **0.854**, balanced accuracy **0.770**, log loss **0.377** are development results, **not held-entry or independent task validation**. The earlier ~30-step idea is not this model's deployed input contract. No currently installed probability validates the proposed hybrid handoff or finger-press interval.
 
-## 9. Next implementation work, in order {#next}
+## 9. Implemented now; what must be demonstrated next {#next}
 
-1. **Compile the entire first-choice chain before execution:** ordinary calls bind existing skills; selected S0 intervals compile a short instruction plus paired keypoints into chosen, hashed references. Pin expected-entry conditions and execution gates. **Expose paired keypoint motion:** explicit frames, timing, axis/pivot and moving-axis semantics; generate both dense tracks; keep existing static checks. Verify software construction using recorded fixtures, without native rollout selection.
-2. **Implement the handoff for mixed tasks only:** ordinary pickup → measured ready state → S0 moving turn → measured exit → ordinary carry/release. Check real controller compatibility before expanding task coverage.
-3. **Add S0 finger intent as a separate skill:** full-mode request, expected-entry construction, actual-entry gate, geometry-grounded finger target, contact/effect postconditions. Do not overload the old `actions.press` meaning.
-4. **Wire compact S0-skill-specific experience into reference generation:** query by selected in-hand skill, runtime/mode and conditions; return bounded facts before constructing that S0 interval. Ordinary skills skip it. Validate failure rejection/transfer before promoting rules.
-5. **Qualify interval F and the first-attempt ledger:** new input/label contract, grouped independent assessment and immutable accounting. Keep F unknown where matching evidence is absent.
+1. **3D + functional points:** simulator GT connected through the normal API and checked in a live t03 startup. Exact compound-tool mesh identity is checked for S0. `grasp_scripted(..., held_object=...)` preserves full tool geometry while gripping a local region; `strike(..., tool_point_palm=..., direction=...)` preserves the chosen wrist orientation.
+2. **Frozen paired references and continuous handoff:** compiler, collision/IK planning, prepare/execute APIs, actual-state history, entry/exit gates and transitions implemented. Software tests pass; one actual continuous ordinary → S0 → ordinary execution must still establish compatibility.
+3. **Full-mode finger intent:** explicit finger references and FK links are wired. No new current-runtime press/retention effect has been demonstrated, so it is not an admitted pressing skill.
+4. **Result → learning:** automatic runner intake and typed compact S0 retrieval are wired. No applicable reviewed held-entry lesson is claimed for this first t03 attempt. New evidence needs review and transfer checks before promotion.
+5. **Remaining measurement:** actual task completion, handoff validity, transfer of learned guidance and held-entry F qualification. F remains unknown; no blanket training or new all-object probes tonight.
 
-This page specifies the development sequence. New native probes remain stopped; the currently closed campaign is not reopened. Ordinary-only execution does not depend on an S0 adapter. Mixed execution requires an implemented handoff; new native development work remains separately authorized.
+These implementation states do not replace native evidence. The authorized daily50 development queue preserves original attempts and uses new labels for repairs.
 
 ## 10. Learner 对照、纸面推演与吞吐量 {#review}
 
-**本轮结论：优先把现有组件接成可重复使用的技能学习循环。** 我们已有 ASPIRE 派生的 runtime、session、trace 和验证组件，当前普通技能路由和 S0 经验检索也存在。缺口主要在当前混合流程的衔接、功能点约束、学习产物的实际消费和验证，不是缺少另一套 agent 框架。以下为源码/文档对照与 thought experiment，没有运行这些项目或新任务。
+**本轮结论：优先把现有组件接成可重复使用的技能学习循环。** 我们已有 ASPIRE 派生的 runtime、session、trace 和验证组件，当前普通技能路由和 S0 经验检索也存在。缺口主要在当前混合流程的衔接、功能点约束、学习产物的实际消费和验证，不是缺少另一套 agent 框架。以下保留实施前的源码/文档对照与 thought experiment；最新实现与实际执行状态见顶部 dated plan。没有运行对照项目。
 
 ### 和哪些项目比较，借什么
 
@@ -623,7 +633,7 @@ This page specifies the development sequence. New native probes remain stopped; 
 ### Learner 真正需要补的五处
 
 1. **当前流程的技能更新出口。** 每次结果给出一个可执行的 shared-skill 修改、一个带适用条件的 S0 构造建议，或一条真实 F 样本；也可以明确“没有足够证据更新”。记录下一版哪个生成决策用了它。已有存储/验证代码可复用，报告文字本身不算学会。
-2. **功能点与入口/出口的契约。** 抓取要服务后续工作姿态，strike 对准锤面而非物体原点。相邻技能检查实际留下的握姿、工具功能点和控制器历史。当前 ordinary → S0 → ordinary handoff 仍是混合任务的直接执行阻塞。
+2. **功能点与入口/出口的契约。** 抓取要服务后续工作姿态，strike 对准锤面而非物体原点。相邻技能检查实际留下的握姿、工具功能点和控制器历史。ordinary → S0 → ordinary 已完成软件接线，当前关键检查是实际连续场景中的兼容性与保持抓持。
 3. **冻结策略内的有限反馈。** 提前固定动作序列、参考和反馈规则；运行时允许已有技能根据当前观测执行预声明的有界对准/接触控制。不能每次微小定位误差都停下等 S2 重写程序，也不能借此隐藏新候选选择。S0 的参考只允许预先约定的坐标绑定，超出适用范围就停止。
 4. **按原因学习失败。** 区分感知、生成/IK、普通技能、handoff、S0、数值物理和任务效果。已发现过的 solver 数值问题不能直接变成“S0 不会这种转动”的经验；检查运行版本和测量有效性。暂过待审也不能自动转成 F 的物理成功。
 5. **以迁移和解题速度选下一项工作。** 优先处理阻塞多个任务的共性问题；同一类小偏差入队，继续覆盖任务。每条技能保留来源、适用范围、在另一场景的复用结果；不是为了 50 个任务创建 50 个坐标脚本。
@@ -646,7 +656,7 @@ This page specifies the development sequence. New native probes remain stopped; 
 
 比较候选时看**联合运动**的速度/加速度、相对转动、保留接触和终点误差，不能分别说“单独搬得动”和“单独转得动”就当作组合通过。未来 F/experience 也需要记录这类联合条件。现有锤子实验说明一个配置可重叠执行，并缩短活动段时间；4/6 对 3/6 的小样本不能证明普遍提高成功率。
 
-### 今晚的推进方式（建议；未启动任务队列）
+### 推进方式（审查时提出，现已纳入顶部 dated plan）
 
 - **复用现有进程、技能和 trace。** 同一任务复用 scene/session；允许资源条件下复用模型进程，任务之间做明确 scene reset。普通任务不加载 S0。相同 observation/mesh 的可缓存静态工作复用；不同状态/版本不误用缓存。
 - **候选有上限，native 首试一次。** 建议先 1 个主方案，最多 3 个针对性离线变体，批量做 C/IK/适用 F；上限耗尽就记录原因。具体预算在下一次任务启动前冻结，不改变既有计分历史。F 未验证不伪造概率；它不应阻塞已验证普通技能。
@@ -662,7 +672,7 @@ This page specifies the development sequence. New native probes remain stopped; 
 
 记录分开：`progress = provisional_pass`、`review = pending_owner`、原始 task verdict、实测各阶段结果。审核后改审核状态并保留修订历史。已获主人明确接受的旧记录不降级为待审。暂过数和确认通过数同时可见；暂过/主人接受不自动改写 contact、fracture、retention、turn 等训练标签。
 
-**审查范围说明：**网页检索工具未返回结果，本轮改读官方 GitHub README/API 和论文 HTML。源码检索误包含旧版 host-side `admission.py` 的说明/部分实现；未读取任务 `rule.py`、`task.json` 或私有判分输出。本轮仅做架构与文档审查，不作为任务 planner 或执行验收。
+**审查范围说明：**网页检索工具未返回结果，本轮改读官方 GitHub README/API 和论文 HTML。源码检索误包含旧版 host-side `admission.py` 的说明/部分实现；未读取任务 `rule.py`、`task.json` 或私有判分输出。这段记录对应实施前审查，不作为任务 planner 或执行验收。后续实际执行由独立 fresh planner 规划，结果单独记录。
 
 ## 11. Source map and downloads {#sources}
 
@@ -681,12 +691,12 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 
 | Source | What was checked |
 | --- | --- |
-| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `2d7022319292` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `99f7ea42c15c` |
-| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `e49b7ec98b5c` |
-| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `7b4c8066beb1` |
-| `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `8243a6d5e758` |
-| `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `525c481bdeba` |
+| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `1258556d4dc8` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `25235cac4d92` |
+| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `2fcde2d96175` |
+| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `64c89b283c38` |
+| `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
+| `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
 | `s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py` | Coarse heuristic construction · SHA `745feefa0b72` |
 | `s2/outputs/harness_round/s0skill/tracknet/model/CURRENT_S0_CONTRACT.md` | Installed F identity, domain and measurements · SHA `481ef9f3aff1` |
 | `s2/outputs/harness_round/s0skill/tracknet/model/tn_envelope_data.py` | Whole-piece label construction · SHA `16c77c909fa9` |
@@ -696,3 +706,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md` | Legacy stationary turn restrictions · SHA `a032f1aa6757` |
 | `s0/README.md` | Current checkpoint and reference modes · SHA `24dee4b2baf1` |
 | `s0/v25/source/src/wuji_mjlab/tasks/single_hand_tracking/mdp/s0_mixed.py` | Full/object reference masking · SHA `00c151ca3465` |
+| `s2/dexharness/cap/s0_interval.py` | Overnight implementation · SHA `cf6f2aa4c56c` |
+| `s2/dexharness/cap/learning.py` | Overnight implementation · SHA `821d88de2dcf` |
+| `handson_bridge/s0_interval.py` | Overnight implementation · SHA `6c2e9a400afa` |
+| `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `92cbe7137739` |
