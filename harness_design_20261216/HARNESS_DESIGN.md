@@ -8,29 +8,32 @@
 
 ## 2026-12-16 · Overnight plan {#overnight-20261216}
 
-**当前状态：本轮已启动 24 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。22 项关闭、2 项进行中、26 项排队；已关闭任务中 16 项在动作前停止。** 关闭不等于通过。
+**当前状态：本轮已启动 26 / 50 个任务；实际动作涉及 6 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。24 项关闭、2 项进行中、24 项排队；已关闭任务中 18 项在动作前停止。** 关闭不等于通过。
 
-**预算快照（2026-12-16T07:50:40.488297+00:00）：** 50 项中 22 项已关闭、2 项进行中、26 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（2026-12-16T08:00:32.964024+00:00）：** 50 项中 24 项已关闭、2 项进行中、24 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
 | 进行中任务 | 累计开始（UTC） | 截止（UTC） | 时间依据 |
 | --- | --- | --- | --- |
-| t33_candle_holder | 2026-12-16T07:49:52.815607+00:00 | 2026-12-16T08:19:52.815607+00:00 | 启动登记 |
-| t48_wheel_chock | 2026-12-16T07:49:52.815607+00:00 | 2026-12-16T08:19:52.815607+00:00 | 启动登记 |
+| t10_mist_plant | 2026-12-16T08:00:32.964024+00:00 | 2026-12-16T08:30:32.964024+00:00 | 启动登记 |
+| t23_milk_microwave | 2026-12-16T08:00:32.964024+00:00 | 2026-12-16T08:30:32.964024+00:00 | 启动登记 |
 
 
 | 最新项 | 实际结果与证据 | 剩余差距 / 处理 |
 | --- | --- | --- |
-| t19 抽屉内罐子 | [closeout](t19_closeout.json)：两个罐子抓取检查和一个必需的抽屉把手检查均无可接受方案，完整任务链不能冻结。 | 已关闭，0 motion ticks，无实际视频或最佳物理结果；共享预姿态修复后没有重开复测。 |
-| t20 水槽塞 | [closeout](t20_closeout.json)：四次有界只读抓取请求均拒绝。 | 已关闭，0 motion ticks；抓取、掌内转动、落座、释放和集水均未执行。 |
-| t33 烛台 / t48 止轮块 | 两项新任务进行中，使用受控双槽位入口；初始采集不构成物理任务执行。 | 本快照没有新增实际结果；累计起点和截止见预算表。 |
-| [t18 炉灶旋钮 · 原始视频](t18.html) | 共享契约修复后完整 S0 准备通过，371 ticks 普通抓取仍返回 grasp_slip。 | [已关闭](t18_closeout.json)；首个 0-tick 拒绝与唯一实际视频分别保留，S0 控制器未执行。 |
-| 此前证据 | [t40](t40_closeout.json) / [t30](t30_closeout.json) / [t39](t39_closeout_final.json)的只读关闭记录，以及[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)原始视频全部保留。 | 首试 / 最佳 / 执行最远与历史状态不改写；没有新增确认通过、暂计通过或 S0 测量。 |
+| t10 喷雾浇植物 / t23 牛奶入微波炉 | [t10 采集](t10_capture_receipt.json) / [t23 采集](t23_capture_receipt.json)已完成且来源稳定；[t10 场景](t10_world_integration.json) / [t23 场景](t23_world_integration.json)均实际选择 GT 碰撞路径，分别 455 / 213 个保守障碍盒。 | 两项进行中；采集都是 0 motion ticks，不构成任务动作、捕获或 S0 物理证据。 |
+| t33 烛台 | [closeout](t33_closeout.json)：三个只读候选止于腕臂 IK 或预抓取场景净空检查。 | 已关闭，0 ticks，无实际视频或物理最佳结果；没有因共享修复重开。 |
+| t48 止轮块 | [closeout](t48_closeout.json)：三个只读候选拒绝；旧 RGB-D 遮挡占用问题已作为共享问题保留。 | 已关闭，0 ticks；抓取、穿过栏杆、转动与放置均未执行，GT 更新不回填旧任务结果。 |
+| 保留的物理证据 | [t18](t18.html)完整 S0 准备后 371 ticks 抓取滑落；[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)的首次 / 最佳 / 执行最远与原始视频均保留。 | 本轮仍无确认通过、暂计通过或 S0 控制器执行。历史只读关闭记录见完整任务预算。 |
 
-**最新共享修复：**抓取端点 IK 现在使用请求的手部预姿态（preshape）；完整规划仍检查实测起始姿态与手指转换过程。[修复回执](grasp_preshape_correction.json)报告 **80 项针对性检查通过**，操作者已检查代码。**没有改变净空、接触规则或物理设置；native 抓取 / 捕获验证仍待完成，未重开已关闭任务。** [当前源码快照](runtime_pins.json)为 grasp-preshape 版本；静态可行不等于实际保持抓持。
+**最新共享 GT 碰撞场景：**[修复回执](gt_collision_world_repair_receipt.json)记录 315 项合成夹具测试通过。新 host 必须明确当前几何完整，规划器才采用**每个部件的保守世界轴包围盒与平面半空间**；部件之间的间隙可保留，单个部件内部空腔仍可能被填满，不是精确 mesh 碰撞。t10 / t23 的 0-tick 回执验证了该路径实际接通，未验证物理任务效果。
+
+不支持的形状（含 hfield）、完整性或适用性未知、持物请求、接触云身份不匹配时，保留原 RGB-D 场景并记录回退原因。平面列可能保守合并以限制障碍数，超过总体界限也回退。净空和接触许可未改变；实际可见性仍与完整几何分开。[中立机制 v4](public_execution_mechanics_v4.md)与[当前源码快照](runtime_pins.json)记录范围。
+
+**完整任务 GPU 准入：**[回执](full_task_gpu_admission.json)规定每次 full-task 启动前至少 **28 GiB 空闲显存**（两个 12 GiB 保守估计 + 4 GiB 余量）；最多两个槽位和 14 GiB 可用 RAM 规则继续生效。这可能让加载策略的任务串行；只读 CPU 采集使用原有单独门槛，双策略峰值仍未验证。
 
 <details><summary>保留的抓取审计与机制边界</summary>
 
-前一版恢复接触准备的头部相机观察，并从精确发送的 IK 路径计算 guard travel；t18 只验证了完整准备通过，未执行 S0 控制器。[中立执行机制补充](public_execution_mechanics_v3.md)保留。
+[预姿态修复回执](grasp_preshape_correction.json)保留 80 项软件检查；端点使用请求姿态，完整起始与转换检查不变，捕获资格仍未证明。此前版本恢复接触准备的头部相机观察，并从精确发送的 IK 路径计算 guard travel；t18 只验证了完整准备通过，未执行 S0 控制器。[中立执行机制补充](public_execution_mechanics_v3.md)保留。
 
 [t35 审计](t35_audit.md)及[回执](t35_audit_receipt.json)未证明轴向、gap 或映射错误；其腕跟踪误差不能全归因于物体滑动。普通抓取不支持掌心承托，更小 gap 不授予接触权限，也没有行为修复或技能准入结论。[中立放置 / 接触契约](public_grasp_placement_contract_v1.md)、[此前共享审计](ordinary_capture_audit.md)和[回执](ordinary_capture_audit_receipt.json)继续保留。
 
@@ -44,7 +47,7 @@
 
 首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 grasp-preshape 快照，不能倒填成旧实验版本。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[grasp-preshape 历史快照](grasp_preshape_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 GT-world 快照，不能倒填成旧实验版本。
 
 <details><summary>共享软件更新与物理边界</summary>
 
@@ -754,7 +757,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0fd05e7b1aa6` |
 | `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `fd254f238de2` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `3186835c26cb` |
-| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `439b39d3077a` |
+| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `7dfb94b92dae` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
 | `s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py` | Coarse heuristic construction · SHA `745feefa0b72` |
@@ -771,11 +774,11 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `handson_bridge/s0_interval.py` | Overnight implementation · SHA `7119bd3dd14e` |
 | `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `6d73e10b671d` |
 | `handson_bridge/skill_server.py` | Overnight implementation · SHA `06f360060c1d` |
-| `handson_bridge/skill_wire.py` | Overnight implementation · SHA `0e1248426f1a` |
+| `handson_bridge/skill_wire.py` | Overnight implementation · SHA `8abd2843a842` |
 | `handson_bridge/s0_physics.py` | Overnight implementation · SHA `835928da09dc` |
 | `s2/dexharness/cap/adapters/wire_codec.py` | Overnight implementation · SHA `24b65be5becf` |
-| `handson_bridge/simulator_perception.py` | Overnight implementation · SHA `cb352827bbca` |
-| `s2/dexharness/cap/providers/simulator.py` | Overnight implementation · SHA `d2a39edc5fd6` |
+| `handson_bridge/simulator_perception.py` | Overnight implementation · SHA `df57f12ad561` |
+| `s2/dexharness/cap/providers/simulator.py` | Overnight implementation · SHA `e15dcf36969d` |
 | `s2/dexharness/cap/providers/collision.py` | Overnight implementation · SHA `3e03f7d9a6ed` |
 | `s2/dexharness/cap/providers/planner.py` | Overnight implementation · SHA `31b59e5ef82a` |
 | `s2/dexharness/cap/runtime.py` | Overnight implementation · SHA `f4ed3a8826d9` |

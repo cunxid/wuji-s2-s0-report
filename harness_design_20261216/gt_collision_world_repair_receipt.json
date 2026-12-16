@@ -1,0 +1,21 @@
+{
+  "completed_utc": "2026-12-16T08:02:51.367898+00:00",
+  "scope": "Shared certified simulator-GT collision world; no task-specific exclusions or margin changes",
+  "sha256": {
+    "handson_bridge/simulator_perception.py": "df57f12ad5616c770a22f76111cf2d338f7f06b08c95e3d5cbd4775076efe111",
+    "handson_bridge/skill_wire.py": "8abd2843a842376e1bcd79a6f1dbd2ee8a0a48a626dd2f4af68e1d89520bbeb7",
+    "s2/dexharness/cap/contracts.py": "7dfb94b92daed8307276c8170d5c592302be3912cfbd9f3ad22c1aaf2799bd3d",
+    "s2/dexharness/cap/providers/simulator.py": "e15dcf36969d2608aa40e06e239a1a4ef738887860e414f2e06fae0b29b8b759",
+    "s2/dexharness/cap/tests/test_simulator_perception.py": "068e6a7f9cc7656e18e7a28b085a19ef4911a5c47522680b6b7f3db9c7dc2036"
+  },
+  "test_command": "PYTHONDONTWRITEBYTECODE=1 .pixi/envs/default/bin/python -B -m pytest s2/dexharness/cap/tests/test_simulator_perception.py s2/dexharness/cap/tests/test_contracts.py s2/dexharness/cap/tests/test_skill_wire.py -q --disable-warnings --maxfail=2",
+  "test_result": "315 passed in 6.20s",
+  "native_task_runs": 0,
+  "tests_scope": "Synthetic unit fixtures only; no task episodes, probes or closed-task reruns",
+  "limitations": [
+    "Per-part world-axis bounds conservatively fill each part cavity; not exact mesh collision.",
+    "Unsupported collision shapes including hfields, missing eligibility/completeness, held requests and unmatched contact clouds use unchanged RGB-D world.",
+    "Plane occupancy may conservatively coarsen columns to bound obstacle count; excess total bounds fall back to RGB-D.",
+    "Requires a fresh current observation from the new host completeness contract to use GT free space."
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "s2_bounded_planner_closeout.v1",
+  "task_id": "daily50_t48_wheel_chock",
+  "label": "t48_first_development",
+  "status": "closed_acquisition_planning_unsupported",
+  "start_utc": "2026-12-16T07:49:52.815607+00:00",
+  "deadline_utc": "2026-12-16T08:19:52.815607+00:00",
+  "closed_utc": "2026-12-16T07:55:23.744019+00:00",
+  "elapsed_wall_s": 330.928412,
+  "stop_basis": "Operator-directed bounded close after the third and final declared acquisition preview refusal; no task reopening.",
+  "instruction": "Chock the drum on the ramp. Feed the chock through the gap in the side rail, turn it in your fingers and seat it on the downhill side before the pin releases.",
+  "current_objects": {
+    "chock": 104,
+    "drum": 100,
+    "ramp": 99,
+    "rails": 109,
+    "holder": [
+      105,
+      106,
+      107
+    ],
+    "pin_assembly": 101
+  },
+  "public_inputs": {
+    "public_initial.json": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_initial/public_initial.json",
+      "sha256": "95fd7e16e00678657958c695aa567e033bacc537dc02abc317756e767a6fd381",
+      "bytes": 7355
+    },
+    "robot_initial.json": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_initial/robot_initial.json",
+      "sha256": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+      "bytes": 6585
+    },
+    "geometry.json": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_initial/geometry.json",
+      "sha256": "97f476aece8c2ed7c6b2a576d61de0b0ce22199805658e509ef5aeb043424c72",
+      "bytes": 194800
+    },
+    "geometry_arrays.npz": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_initial/geometry_arrays.npz",
+      "sha256": "d3916e01fcff13d1fd73f8bbd4d7b6d5453dfcef293b09644aae7a0f3151c463",
+      "bytes": 2436177
+    }
+  },
+  "loader_binding": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_loader/loader_binding.json",
+    "sha256": "4314aecf92733f227cf775ab33dc197eb6d9a0a8c382a785b62ab6a770f273e5",
+    "bytes": 7891
+  },
+  "source_pin_receipt": {
+    "name": "shared_runtime_pins_grasp_preshape.json",
+    "sha256": "cfa6436440463146d1c6b055682f169ce82f208ae4d221693a6f2c3cca815291",
+    "source": "operator report",
+    "source_stable": true
+  },
+  "previews": [
+    {
+      "ordinal": 1,
+      "request": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t48_first_development/grasp_preview_request_1.json",
+        "sha256": "eceec44383b9ba83f0a7d3e10323ae40f88652ef1c0d5412ce3c5413d6cb36c6",
+        "bytes": 150
+      },
+      "result": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_grasp_preview1/preview_result.json",
+        "sha256": "608acdf36547dd9baf4be054afc47367f5d52932ac52770ab7f23e2cccb4a617",
+        "bytes": 1833
+      },
+      "ok": false,
+      "error": {
+        "code": "planning_failed",
+        "message": "at the goal of segment 0 (free) the finger (right_finger5_link3) is 19.4 mm inside the scene seen in the depth images; 20.0 mm of clearance are required; the scene there (world_excluded_0) is object #106 of the marked picture (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "fingers",
+          "place": "goal",
+          "ik_solutions": 2,
+          "goal_configurations": 2,
+          "joint_positions": [
+            1.1212441041859151,
+            0.7839000026941016,
+            -1.3119756734028214,
+            -1.1583064940135785,
+            0.9881738595615163,
+            -0.5123099935463326,
+            0.541789155527323
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "measured",
+          "colliding_pair": [
+            "right_finger5_link3",
+            "world_excluded_0"
+          ],
+          "planner_contact_position_world_m": [
+            -0.39029232343978415,
+            -0.5554983248506358,
+            0.9476448959006054
+          ],
+          "required_m": 0.02,
+          "failure_kind": "goal_scene_collision",
+          "nearest_link": "right_finger5_link3",
+          "clearance_m": -0.01941520724736558,
+          "segment_index": 0,
+          "scene_object": 106,
+          "scene_object_relation": "object",
+          "scene_object_distance_m": 0.0,
+          "scene_object_remembered": false
+        }
+      },
+      "motion_ticks": 0,
+      "physical_capture_observed": false
+    },
+    {
+      "ordinal": 2,
+      "request": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t48_first_development/grasp_preview_request_2.json",
+        "sha256": "da07d089f7b81db7b9d5b4fd88dea682b30e971666efad008cdb3881123b212b",
+        "bytes": 151
+      },
+      "result": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_grasp_preview2/preview_result.json",
+        "sha256": "22d7add54b3791ab7c2c9d24b4d8c9271d400f752573c3bbaec95042d3e681b8",
+        "bytes": 990
+      },
+      "ok": false,
+      "error": {
+        "code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 30.2 mm and 57.7 degrees from the pose; joint 7 at the limit",
+        "recoverable": true,
+        "details": {
+          "seeds": 96,
+          "converged": 0,
+          "ik_solutions": 0,
+          "ik_iterations": 4184,
+          "goal_distance_from_shoulder_m": 0.6592937212554156,
+          "joint_positions": [
+            -0.8448026979827572,
+            -1.037720637276764,
+            2.316447187473957,
+            -0.21954378110103795,
+            -0.21809895971383436,
+            -0.38342202268743947,
+            1.3413599999999999
+          ],
+          "joint_positions_are": "nearest_found",
+          "joints_at_limit": [
+            7
+          ],
+          "best_residual_mm": 30.204046956123094,
+          "best_residual_deg": 57.65318714374907
+        }
+      },
+      "motion_ticks": 0,
+      "physical_capture_observed": false
+    },
+    {
+      "ordinal": 3,
+      "request": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t48_first_development/grasp_preview_request_3.json",
+        "sha256": "a0097e4557947f7aa9d9d42c1b5da06ef631f3a66058a78edc5117c8a666bdbe",
+        "bytes": 396
+      },
+      "result": {
+        "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t48_grasp_preview3/preview_result.json",
+        "sha256": "b084fd793c8362ff0431ef351172ac908581cc08c30c01c3b1408d614fca938d",
+        "bytes": 1926
+      },
+      "ok": false,
+      "error": {
+        "code": "planning_failed",
+        "message": "at the goal of segment 0 (free) the finger (right_finger5_link4) is 17.7 mm inside the scene seen in the depth images; 20.0 mm of clearance are required; the scene there (world_excluded_4) is space the head camera cannot see behind object #104 (its shadow: occupied until seen otherwise), 5 cm from its outline (the target this skill excluded for its contact segments)",
+        "recoverable": true,
+        "details": {
+          "nearest_class": "fingers",
+          "place": "goal",
+          "ik_solutions": 3,
+          "goal_configurations": 3,
+          "joint_positions": [
+            0.8792555401379176,
+            0.6544202092923709,
+            -1.1987922147289933,
+            -1.390277607308591,
+            1.113297463962894,
+            -0.4668428472353293,
+            0.4151102655589957
+          ],
+          "hand_joint_positions": [
+            0.4,
+            -0.3,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3,
+            0.5,
+            0.0,
+            0.4,
+            0.3
+          ],
+          "hand_posture": "measured",
+          "colliding_pair": [
+            "right_finger5_link4",
+            "world_excluded_4"
+          ],
+          "planner_contact_position_world_m": [
+            -0.3788666703797549,
+            -0.5411582413998324,
+            1.0033701762701406
+          ],
+          "required_m": 0.02,
+          "failure_kind": "goal_scene_collision",
+          "nearest_link": "right_finger5_link4",
+          "clearance_m": -0.017683457098478603,
+          "segment_index": 0,
+          "scene_object": 104,
+          "scene_object_relation": "hidden_behind",
+          "scene_object_distance_m": 0.048,
+          "scene_object_remembered": false
+        }
+      },
+      "motion_ticks": 0,
+      "physical_capture_observed": false
+    }
+  ],
+  "first_result": {
+    "preview_ordinal": 1,
+    "phase": "acquisition planning",
+    "preserved": true
+  },
+  "best_physical_result": {
+    "selection": null,
+    "tie": "All three previews stopped before motion; no physical task effect exists to rank.",
+    "motion_ticks": 0,
+    "native_video": null,
+    "native_record_sha256": null,
+    "remaining_gap": "No acquisition, feed, turn or placement executed; no physical remaining gap was measured."
+  },
+  "composition": {
+    "planned_route": "ordinary acquisition and fixed-grasp feed/reorientation -> selected S0 in-hand turn -> ordinary seating/release",
+    "status": "not frozen for execution: complete acquisition was never accepted",
+    "s0_references_selected": 0,
+    "s0_intervals_prepared": 0,
+    "s0_intervals_executed": 0,
+    "no_rehearsal": true,
+    "no_native_retry": true
+  },
+  "measurements": {
+    "task_effect": "unobserved",
+    "automatic_verdict": null,
+    "owner_acceptance": null,
+    "provisional_pass": false,
+    "capture": "unobserved",
+    "retention": "unobserved",
+    "rail_passage": "unobserved",
+    "relative_turn": "unobserved",
+    "pin_release_timing": "unknown",
+    "S0_outcome_label": null,
+    "F": null,
+    "F_scope": "S0 interval unknown and unreached; ordinary skills not applicable"
+  },
+  "ordinary_learning": [
+    "Whole-object +Y/yaw-90 cup preview refused a conservative scene-envelope clearance attributed to holder #106; not a physical capture failure.",
+    "Whole-object -X/yaw-90 preview had no IK solution: nearest pose residual 30.204046956123094 mm and 57.65318714374907 degrees; joint 7 at limit.",
+    "Upper-region +Y/yaw-90 preview retained whole object #104 and found three IK solutions, then refused pregrasp finger5_link4 clearance against hidden-behind-104 occupancy, 48 mm from its outline. The public full-geometry/occlusion-world relationship warrants a shared neutral audit for future tasks."
+  ],
+  "s0_experience": {
+    "manifest": "93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec",
+    "use": "capability guidance inspected only; no recording replay or reference generated",
+    "matched_collision_mesh": "21700d3740cf3304819fea5d061f5f2c5b79a34cd89a333dbab6adea0e545bb5",
+    "guidance_limits": "Same collision mesh bench examples do not qualify held-entry control or loaded rail work. No current S0 outcome label."
+  },
+  "geometry_inferences": [
+    "Ramp rises toward +X at approximately 8 degrees; downhill is -X.",
+    "Near-side rail gap has a world-X envelope approximately [-0.322,-0.242] at y=-0.337.",
+    "The 0.200 m prism leaves roughly 0.004 m end clearance in the approximately 0.208 m cross-ramp interior when aligned with Y; full robot and held-tool planning is still required.",
+    "No actual gap-feed or seating geometry was validated by these acquisition-only previews."
+  ],
+  "compliance": {
+    "prohibited_files_read": false,
+    "task_judge_read": false,
+    "implementation_bodies_read": false,
+    "historical_task_outcomes_read": false,
+    "old_motion_arrays_read": false,
+    "native_process_launched_by_planner": false,
+    "writes_confined_to_assigned_folder": true
+  },
+  "limits": [
+    "Planning refusal does not establish physical impossibility.",
+    "No physical execution, native video, task verdict, S0 measurement or F sample was produced."
+  ]
+}
