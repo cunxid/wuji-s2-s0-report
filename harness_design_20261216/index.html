@@ -6,18 +6,18 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>执行已暂停，先看文档。</strong> 共用接口已有软件实现；本轮 0 个任务发生实际动作。连续 handoff、单指效果和 held-entry F 尚待验证。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
+</style></head><body><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">今晚计划</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>文档对应的 goal 已启动。</strong> 共用接口已有软件实现；当前进行动作前集成与共享技能补齐。本轮 0 个任务发生实际动作，连续 handoff、单指效果和 held-entry F 尚待验证。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
 <p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
 <p><strong>今晚目标：把 daily50 的实际完成率和复用率做上去。</strong> 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 <strong>暂计通过 · 待主人审核</strong>，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。</p>
-<p><strong>当前状态：按主人最新要求，执行已暂停，先审阅本文档。</strong> 没有正在运行的仿真任务；不继续修复或启动下一次执行。下面是恢复后采用的计划，不能当作已完成结果。</p>
+<p><strong>当前状态：主人已启动本文档对应的 goal，开发执行已恢复。</strong> t03 正在完成动作前接口修复；t04 的 fresh planner 与完整工具几何绑定已展开。本轮尚无实际动作执行，不能把接口检查当成任务通过。</p>
 <details><summary>已经发生的工作与实测边界</summary>
 
 - 四条共用路径已有软件实现：GT 分割/3D、功能点动作、连续 handoff/配对参考、结果回流。接口与回归检查通过，但不等于物理任务通过。
 - t03 和 t04 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
-- t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；修复草稿尚未执行。
+- t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；数组修复后的下一次启动又发现 IK 参数类型错误，仍为 0 motion ticks。共享工具说明已改成精确类型签名，修复不改变原运动策略。
 - 本轮实际动作执行 **0 / 50**，S0 连续交接和单指效果尚未实测。自动 intake 对未到达的 S0 没有制造物理训练样本。历史主人接受的结果另行保留。
 
 </details>
@@ -56,7 +56,7 @@
 </tr>
 </tbody>
 </table>
-<h3>恢复执行后，按这四步推进</h3>
+<h3>当前按这四步推进</h3>
 <ol>
 <li><strong>先验证共用路径。</strong> 利用已接线的代码，完成一个连续 ordinary → S0 → ordinary 任务片段。共享仿真一次只跑一个重任务。若失败是共用接口问题，修一次再复核；不要把同一问题复制到 50 个任务。</li>
 <li><strong>逐任务完成一个冻结计划。</strong> S2 从当前 scene 编排整件事，普通动作调用已开发技能；仅选中的 in-hand skill 走 S0。动作前完成所有 S0 候选生成、离线 C/I/适用 F 检查与选择，冻结完整调用链，然后执行一次。</li>
@@ -95,7 +95,7 @@
 <tr>
 <td>S0 + wrist adapter</td>
 <td>执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。</td>
-<td>连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接待恢复执行后验证。</td>
+<td>连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接仍待验证。</td>
 </tr>
 <tr>
 <td>S0 experience</td>
@@ -725,7 +725,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 <p>For held-entry reorientation, the proposed target is retained grasp <strong>and</strong> requested relative motion <strong>and</strong> stable exit during that S0 interval. Use actual entry, physical mesh, wrist/object trajectories, command mode and required reference/history context; add finger references/contact intent for a future pressing model. Train component outcomes with masks for unreached phases and an explicit whole-interval outcome. Ordinary stages have <code>F=null, not_applicable</code>; unqualified S0 stages have <code>F=null, unknown</code>.</p>
 <p>Assess on independent source/mesh/task groups: AUROC/AUPRC, balanced accuracy, success/failure recall, false acceptance, Brier score, log loss, calibration bins and abstention coverage. Fit calibration only on a separate calibration split; freeze thresholds before independent assessment. Calibrating probability scale cannot repair wrong labels or a missing held-entry domain.</p>
 <p>Current legacy F used 18,432 references over 47 meshes (20 nonfinite records excluded): 10,108 fit, 4,148 stopping, 4,156 calibration. Its five heads are acquisition, retention, relative turn, native tracking and whole piece; input includes 256 sampled paired rows plus full-rate summaries. Stopping-set whole-piece AUROC <strong>0.854</strong>, balanced accuracy <strong>0.770</strong>, log loss <strong>0.377</strong> are development results, <strong>not held-entry or independent task validation</strong>. The earlier ~30-step idea is not this model's deployed input contract. No currently installed probability validates the proposed hybrid handoff or finger-press interval.</p>
-<h2 id="next">9. 已实现什么；恢复后还要证明什么</h2>
+<h2 id="next">9. 已实现什么；还要证明什么</h2>
 <ol>
 <li><strong>3D + functional points:</strong> simulator GT connected through the normal API and checked in a live t03 startup. Exact compound-tool mesh identity is checked for S0. <code>grasp_scripted(..., held_object=...)</code> preserves full tool geometry while gripping a local region; <code>strike(..., tool_point_palm=..., direction=...)</code> preserves the chosen wrist orientation.</li>
 <li><strong>Frozen paired references and continuous handoff:</strong> compiler, collision/IK planning, prepare/execute APIs, actual-state history, entry/exit gates and transitions implemented. Software tests pass; one actual continuous ordinary → S0 → ordinary execution must still establish compatibility.</li>
@@ -934,7 +934,7 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/controller_policy.py</code></td>
-<td>Routing, unknown F and refusal · SHA <code>25235cac4d92</code></td>
+<td>Routing, unknown F and refusal · SHA <code>9cf82e86bca9</code></td>
 </tr>
 <tr>
 <td><code>s2/dexharness/cap/api.py</code></td>

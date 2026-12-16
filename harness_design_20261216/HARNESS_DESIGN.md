@@ -10,13 +10,13 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：按主人最新要求，执行已暂停，先审阅本文档。** 没有正在运行的仿真任务；不继续修复或启动下一次执行。下面是恢复后采用的计划，不能当作已完成结果。
+**当前状态：主人已启动本文档对应的 goal，开发执行已恢复。** t03 正在完成动作前接口修复；t04 的 fresh planner 与完整工具几何绑定已展开。本轮尚无实际动作执行，不能把接口检查当成任务通过。
 
 <details><summary>已经发生的工作与实测边界</summary>
 
 - 四条共用路径已有软件实现：GT 分割/3D、功能点动作、连续 handoff/配对参考、结果回流。接口与回归检查通过，但不等于物理任务通过。
 - t03 和 t04 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
-- t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；修复草稿尚未执行。
+- t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；数组修复后的下一次启动又发现 IK 参数类型错误，仍为 0 motion ticks。共享工具说明已改成精确类型签名，修复不改变原运动策略。
 - 本轮实际动作执行 **0 / 50**，S0 连续交接和单指效果尚未实测。自动 intake 对未到达的 S0 没有制造物理训练样本。历史主人接受的结果另行保留。
 
 </details>
@@ -34,7 +34,7 @@ S2 看当前场景，先排好整件事。普通动作调用已有普通技能�
 | 每次结果回流 | runner 自动保存公开阶段测量；分别形成普通技能改进、S0 条件经验、F 样本候选。经验包可检索、可版本化。 | 下一次规划能读到适用经验和来源；未执行阶段保持 unknown，待审核通过不改写物理训练标签。 |
 | 边移边转 | 短句 + 同时含位置/朝向变化的 keypoints，统一时钟加密 wrist/object；需要时明确 finger intent。 | 保存计划与实际对照；检查相对掌心转角、保持抓持和目标效果。F 未覆盖的入口保持 unknown。 |
 
-### 恢复执行后，按这四步推进
+### 当前按这四步推进
 
 1. **先验证共用路径。** 利用已接线的代码，完成一个连续 ordinary → S0 → ordinary 任务片段。共享仿真一次只跑一个重任务。若失败是共用接口问题，修一次再复核；不要把同一问题复制到 50 个任务。
 2. **逐任务完成一个冻结计划。** S2 从当前 scene 编排整件事，普通动作调用已开发技能；仅选中的 in-hand skill 走 S0。动作前完成所有 S0 候选生成、离线 C/I/适用 F 检查与选择，冻结完整调用链，然后执行一次。
@@ -56,7 +56,7 @@ S2 看当前场景，先排好整件事。普通动作调用已有普通技能�
 | S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 完整混合调用链可编译、冻结；连续执行的物理验证正在进行。 |
 | Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 已有参数化技能与契约；strike 支持工具工作点和方向，grasp 可分别指定抓取区域与整件工具几何。代码存在不代表全部已物理验证。 |
 | S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 已接入 paired_keypoints → prepare_inhand_interval → execute_inhand_interval；准备必须在首个 motion tick 前完成。 |
-| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接待恢复执行后验证。 |
+| S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接仍待验证。 |
 | S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | typed skill_id 查询已接入；新 lesson 按 runtime/mesh/条件匹配。当前选中包没有已审核 held-entry lesson，按压迁移尚未验证。 |
 | F | 只估计 S0 片段的 trackability，不给普通技能或整个任务打成功概率。 | held-entry / full-mode 按压未验证，保持 unknown。 |
 | Runner + measurements | 按冻结链执行，检查实际阶段条件，记录首次结果、视频、失败阶段和耗时。 | runner 已接入不可变结果 intake，分别产出普通技能提案、S0 lesson 与 F 样本候选。 |
@@ -603,7 +603,7 @@ Assess on independent source/mesh/task groups: AUROC/AUPRC, balanced accuracy, s
 
 Current legacy F used 18,432 references over 47 meshes (20 nonfinite records excluded): 10,108 fit, 4,148 stopping, 4,156 calibration. Its five heads are acquisition, retention, relative turn, native tracking and whole piece; input includes 256 sampled paired rows plus full-rate summaries. Stopping-set whole-piece AUROC **0.854**, balanced accuracy **0.770**, log loss **0.377** are development results, **not held-entry or independent task validation**. The earlier ~30-step idea is not this model's deployed input contract. No currently installed probability validates the proposed hybrid handoff or finger-press interval.
 
-## 9. 已实现什么；恢复后还要证明什么 {#next}
+## 9. 已实现什么；还要证明什么 {#next}
 
 1. **3D + functional points:** simulator GT connected through the normal API and checked in a live t03 startup. Exact compound-tool mesh identity is checked for S0. `grasp_scripted(..., held_object=...)` preserves full tool geometry while gripping a local region; `strike(..., tool_point_palm=..., direction=...)` preserves the chosen wrist orientation.
 2. **Frozen paired references and continuous handoff:** compiler, collision/IK planning, prepare/execute APIs, actual-state history, entry/exit gates and transitions implemented. Software tests pass; one actual continuous ordinary → S0 → ordinary execution must still establish compatibility.
@@ -707,7 +707,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | Source | What was checked |
 | --- | --- |
 | `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `1258556d4dc8` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `25235cac4d92` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `9cf82e86bca9` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `2fcde2d96175` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `64c89b283c38` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
