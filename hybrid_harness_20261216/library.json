@@ -1,0 +1,49 @@
+{
+  "schema": "s2_reusable_skills_v1",
+  "updated": "2026-12-16",
+  "procedure": "s2/PROCEDURE.md",
+  "scope": "Ordinary manipulation uses ordinary skills. S0 is reserved for maintained-grasp object rotation relative to the palm.",
+  "status": "ordinary_dispatch_implemented_s0_handoff_pending",
+  "experience": {
+    "representation": "parameterized_skill_logic_and_conditional_evidence",
+    "grounding": "Use current observed geometry; do not replay a recorded pickup or fixed task coordinates.",
+    "admission": "Software availability is separate from measured physical applicability. Unknown observations and untested object/physics combinations remain unknown.",
+    "learning": "Improve the shared skill after a development result; freeze its version and evidence before a new first attempt."
+  },
+  "execution": {
+    "precondition": "Use a fresh session observation and verified entry conditions.",
+    "completion": "Read SkillResult.verification and the physical outcome. ok alone does not prove the requested effect.",
+    "unknown": "Stop the dependent sequence when entry or completion evidence is missing; record the uncertainty.",
+    "rehearsal": false,
+    "retry": "No unplanned target-task retry, alternative candidate, or reset. Development attempts have separate labels.",
+    "first_attempt_ledger": "The ordinary cap.run CLI is a development entry point; unified first-attempt reservation is pending."
+  },
+  "observation_tools": ["get_observation", "get_robot_state", "get_task_context", "locate_objects", "localize_object", "point_at", "estimate_in_hand", "solve_ik"],
+  "skills": {
+    "grasp_scripted": {"api": "grasp_scripted", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Target and grasp region observed; approach and finger clearance checked.", "contact": "Choose an opposing grasp from present geometry; close and retain finger load.", "post": "Measured capture; when lifted, verify support separation and retained grip."},
+    "move_to_pose": {"api": "move_to_pose", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Current wrist pose and collision world; held-object estimate when loaded.", "contact": "Preserve an existing grasp while the arm follows an IK/collision-checked path.", "post": "Measured wrist arrival; retained object when loaded."},
+    "lift": {"api": "lift", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Observed grasp when lifting an object.", "contact": "Retain grasp while raising the wrist.", "post": "Observed support separation and retained grasp."},
+    "hold": {"api": "hold", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Current grasp and joint state.", "contact": "Maintain grasp without resetting finger targets to an unrelated posture.", "post": "Retained object and load; visibility uncertainty remains unknown."},
+    "wrist_reorient": {"api": "wrist_reorient", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Grasp retained; requested wrist attitude within measured grasp and arm limits.", "contact": "Object and palm rotate together; no deliberate object/palm slip.", "post": "Wrist attitude reached and grasp retained; this is not in-hand rotation."},
+    "guarded_press": {"api": "guarded_press", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Empty hand; current target surface and direction observed.", "contact": "Pointing finger approaches along the chosen direction with a bounded contact guard.", "post": "Guard/contact evidence and observed target effect; arrival alone is insufficient."},
+    "push": {"api": "push", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Empty hand; current target and clear stroke path.", "contact": "Push from the selected face along a bounded stroke.", "post": "Observed object displacement relative to the requested goal."},
+    "slide": {"api": "slide", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Current contact surface and allowed travel; empty hand where required.", "contact": "Move through the selected surface-contact direction.", "post": "Observed target state change; record unseen effects as unknown."},
+    "stroke": {"api": "stroke", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Observed work surface and path; empty fingertip or retained tool as selected.", "contact": "Approach the surface, perform the bounded stroke, and withdraw.", "post": "Observed work effect and retained tool where applicable."},
+    "strike": {"api": "strike", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Retained tool, working face and target aligned; collision-checked strike corridor.", "contact": "Deliver a bounded tool-face strike and return.", "post": "Observed target effect, tool retention and clear withdrawal; tracking alone is insufficient."},
+    "orbit": {"api": "orbit", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Observed mechanism axis and a retained handle grasp.", "contact": "Wrist and grasp follow the mechanism's axis together.", "post": "Observed mechanism movement with retained contact."},
+    "pour": {"api": "pour", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Retained container, current receiving opening and tilt clearance.", "contact": "Tilt the wrist while retaining the container.", "post": "Observed transfer and stable return; tilt alone does not establish transfer."},
+    "set_down": {"api": "set_down", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Retained object and current support geometry.", "contact": "Lower onto support before releasing; select release=False for a separate observed release.", "post": "Observed support and placement; retained grip if release=False."},
+    "release_in_place": {"api": "release_in_place", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Object supported at the intended place.", "contact": "Open without dragging the object; bounded withdrawal.", "post": "Hand empty and object observed at the place; an empty hand alone is insufficient."},
+    "retreat": {"api": "retreat", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Current pose, grasp state and clear withdrawal corridor.", "contact": "Withdraw while preserving the selected grasp/release state.", "post": "Measured clearance and retained object if loaded."},
+    "clear_view": {"api": "clear_view", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "A needed relation is occluded and a clear arm path exists.", "contact": "Move the arm while retaining any held object.", "post": "Fresh observation exposes the needed relation or reports it unknown."},
+    "go_home": {"api": "go_home", "controller": "ordinary", "availability": "implemented", "F_scope": null, "pre": "Use only when required by the goal; verify load and clear path.", "contact": "Checked arm motion with the current grasp state.", "post": "Measured home pose; verify any held object separately."},
+    "inhand_reorient": {"api": null, "controller": "s0", "availability": "blocked_handoff", "F_scope": "s0_interval", "pre": "Measured stable grasp, wrist/object poses and velocities, hand joints/contact evidence, compatible S0 runtime and history.", "contact": "Maintain grasp while the object turns relative to the palm; paired wrist/object reference includes settling, turn and stable exit.", "post": "Measured signed palm-relative turn, retained grasp and compatible ordinary-controller exit.", "blocker": "Ordinary-to-S0-to-ordinary handoff is not implemented or physically validated. Legacy spin_in_hand requires policy acquisition and verifies no turn; it is not this skill.", "predictor": "F remains null until held-entry interval inference is validated. Do not crop and relabel the installed whole-reference predictor as a turn probability."}
+  },
+  "handoff": {
+    "state": ["observed wrist/object pose and velocity", "observed hand joints and velocities", "grasp/contact evidence", "current actuator targets", "S0 controller/history initialization", "complete future-reference context"],
+    "continuity": "Same scene and physical object. No reset, teleport, weld or ideal-grasp initialization.",
+    "entry": "Validate ordinary grasp compatibility before S0 control.",
+    "exit": "Validate the ordinary hold controller against S0's measured terminal grasp before returning control.",
+    "status": "pending_implementation_and_physical_validation"
+  }
+}
