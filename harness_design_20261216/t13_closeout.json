@@ -1,0 +1,232 @@
+{
+  "schema": "bounded_blind_planner_closeout_v1",
+  "task_id": "daily50_t13_bulb_vanity",
+  "status": "bounded_ordinary_acquisition_refusal",
+  "registered_start_utc": "2026-12-16T09:32:12.157055Z",
+  "original_deadline_utc": "2026-12-16T10:02:12.157055Z",
+  "closed_at_utc": "2026-12-16T09:34:37.132Z",
+  "budget_reset": false,
+  "reason": "All four authorized static globe-grasp entries were refused by nominal IK/path checks. Operator requested closure without further variants.",
+  "geometry": {
+    "physical_root_id": 84,
+    "root_pose": [
+      -0.2700187200496879,
+      -0.28943346207974335,
+      0.9939057745927616,
+      0.7194628823987993,
+      0.694530826332921,
+      -0.00011234431307132588,
+      -0.00028196183783656267
+    ],
+    "collision_part_ids": [
+      255,
+      256,
+      257
+    ],
+    "grasp_region_world_m": [
+      -0.2700065868778165,
+      -0.2675190497427561,
+      0.9931327268131909
+    ],
+    "grasp_region_size_m": [
+      0.055,
+      0.054,
+      0.055
+    ],
+    "globe_center_root_m": [
+      -7.445631364602114e-18,
+      -8.673617379884035e-18,
+      -0.021928046382631988
+    ],
+    "base_axis_root": [
+      0,
+      0,
+      1
+    ],
+    "base_cylinder_center_root_m": [
+      0,
+      0,
+      0.024
+    ],
+    "base_tip_root_m": [
+      0,
+      0,
+      0.054
+    ],
+    "receiving_root_id": 87,
+    "socket_axis_world": [
+      0,
+      1,
+      0
+    ],
+    "socket_axis_xz_world": [
+      -0.27,
+      1.12
+    ],
+    "exact_loader": {
+      "status": "unbuilt_unreached",
+      "required_frame": "actual root84",
+      "proxy_allowed": false
+    }
+  },
+  "checks": {
+    "kind": "readonly_nominal_grasp_preview",
+    "candidate_count": 4,
+    "all_refused": true,
+    "task_motion_ticks": 0,
+    "native_S0_rollout": false,
+    "rehearsal": false,
+    "physical_qualification": false,
+    "validation_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/t13_grasp_preview_first/validation.json",
+    "validation": {
+      "kind": "readonly_nominal_grasp_preview",
+      "task_motion_ticks": 0,
+      "request_sha256": "1365b4acd1acd3f04ea00d33c70880f07f58c27f31d3bd0eca19b1fb1770cbb2",
+      "native_S0_rollout": false,
+      "rehearsal": false,
+      "candidate_count": 4,
+      "preview_ok": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "source_stable": true,
+      "physical_qualification": false
+    },
+    "results": [
+      {
+        "candidate": 1,
+        "palm_yaw_deg": 90,
+        "error_code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 8.0 mm and 15.1 degrees from the pose; joints 3, 6, 7 at the limit",
+        "stage": "prepare",
+        "failed_segment": null,
+        "nearest_found_only": "nearest_found",
+        "best_residual_mm": 7.957140433879344,
+        "best_residual_deg": 15.06029935139772,
+        "joints_at_limit": [
+          3,
+          6,
+          7
+        ],
+        "collision": null
+      },
+      {
+        "candidate": 2,
+        "palm_yaw_deg": 270,
+        "error_code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 17.8 mm and 40.9 degrees from the pose; joints 6, 7 at the limit",
+        "stage": "prepare",
+        "failed_segment": null,
+        "nearest_found_only": "nearest_found",
+        "best_residual_mm": 17.811022101288827,
+        "best_residual_deg": 40.87119329356934,
+        "joints_at_limit": [
+          6,
+          7
+        ],
+        "collision": null
+      },
+      {
+        "candidate": 3,
+        "palm_yaw_deg": 0,
+        "error_code": "planning_failed",
+        "message": "on the path of segment 4 (linear) the finger (right_finger5_link3) is 15.0 mm inside the scene seen in the depth images with the hand posture commanded:close; it starts this segment closer than the margin and may not come closer than -14.6 mm; the scene there (world_box_219) is object #90 of the marked picture",
+        "stage": "plan",
+        "failed_segment": "grasp/lift",
+        "nearest_found_only": null,
+        "best_residual_mm": null,
+        "best_residual_deg": null,
+        "joints_at_limit": null,
+        "collision": {
+          "kind": "path_scene_collision",
+          "pair": [
+            "right_finger5_link3",
+            "world_box_219"
+          ],
+          "scene_object": 90,
+          "clearance_m": -0.01501631253971399,
+          "required_m": -0.014629473564768219
+        }
+      },
+      {
+        "candidate": 4,
+        "palm_yaw_deg": 180,
+        "error_code": "ik_unreachable",
+        "message": "no inverse-kinematics solution: the best seed stays 17.0 mm and 84.9 degrees from the pose; joints 1, 7 at the limit",
+        "stage": "prepare",
+        "failed_segment": null,
+        "nearest_found_only": "nearest_found",
+        "best_residual_mm": 16.957075857520312,
+        "best_residual_deg": 84.85630089547107,
+        "joints_at_limit": [
+          1,
+          7
+        ],
+        "collision": null
+      }
+    ]
+  },
+  "complete_chain": {
+    "status": "not_frozen_or_executed",
+    "reason": "No supported tested ordinary entry remains for a complete chain.",
+    "conceptual_stages": [
+      "ordinary globe acquisition and lift",
+      "ordinary carry toward socket",
+      "S0 relative bulb flip and three axial turns with coordinated translation and declared socket contact",
+      "ordinary supported release"
+    ],
+    "reference_artifacts_generated": false,
+    "program_generated": false
+  },
+  "first_actual": {
+    "status": "not_attempted",
+    "path": null,
+    "video": null,
+    "record_sha256": null,
+    "task_progress": 0
+  },
+  "best_actual": {
+    "status": "not_attempted",
+    "path": null,
+    "video": null,
+    "record_sha256": null,
+    "task_progress": 0
+  },
+  "comparison": "First/best task progress tied at zero; no actual task run exists and no static candidate is a physical result.",
+  "ordinary_lesson": {
+    "scope": "current geometry and these four scripted top-grasp variants only",
+    "lesson": "For an exposed globe whose base remains in a close-fitting package, carry the full physical root geometry and check commanded closed-finger clearance through extraction. The one IK-reachable yaw failed package clearance during lift; the other three tested yaws did not yield IK solutions.",
+    "general_infeasibility_claim": false,
+    "reusable_followup": "Separate ordinary-skill development may examine package-aware extraction and approach selection; this task is closed without more variants."
+  },
+  "s0": {
+    "selected_skill_considered": "inhand_reorient",
+    "mode_considered": "object",
+    "reached": false,
+    "outcome": null,
+    "experience_outcome": null,
+    "reference_tracking": null,
+    "loaded_contact_validation": null
+  },
+  "F": {
+    "value": null,
+    "ordinary_scope": "not_applicable",
+    "s0_scope": "unreached_no_outcome_label"
+  },
+  "restrictions": {
+    "native_processes_by_planner": false,
+    "network": false,
+    "git": false,
+    "task_json_or_task_xml_read": false,
+    "implementation_read": false,
+    "judge_or_reward_read": false,
+    "history_or_prior_attempts_read": false,
+    "ledger_or_report_edits": false
+  },
+  "limitations": [
+    "Static preview failure is not physical qualification or a whole-task impossibility result.",
+    "No pickup, support separation, insertion, illumination, release or rest was observed."
+  ]
+}

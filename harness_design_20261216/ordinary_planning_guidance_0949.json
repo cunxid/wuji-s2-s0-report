@@ -1,0 +1,24 @@
+{
+  "schema": "ordinary_planning_guidance_v1",
+  "scope": "Coarse transferable planning guidance from observed current development; not a replay, universal physical qualification, or S0 tracking predictor.",
+  "rules": [
+    {
+      "id": "mounted_axial_grasp",
+      "condition": "An axially symmetric tool is still supported by a threaded mechanism.",
+      "guidance": "Consider an end approach with the palm frame aligned to the object axis. Choose from current geometry, preserve the mechanism constraint until unlocked, and require measured contents in hand plus grip load and the controller entry check.",
+      "evidence_scope": "One mounted-object top grasp reached a retained controller entry. Free pickup, turning, and generalization remain unqualified."
+    },
+    {
+      "id": "whole_reference_corridor",
+      "condition": "A retained tool changes attitude or location over a reference interval.",
+      "guidance": "Check the complete wrist corridor and whole object envelope. Accepted endpoint IK and cap-tip clearance alone do not establish connected joint-limit and collision feasibility.",
+      "evidence_scope": "Observed pre-motion corridor refusals. No claim that an untested corridor is impossible."
+    },
+    {
+      "id": "phase_label_separation",
+      "condition": "An execution stops before the requested reference motion.",
+      "guidance": "Preserve the first attempt and best actual progress. Record ordinary acquisition and controller handoff separately; leave reference trackability unknown when no reference rows execute.",
+      "evidence_scope": "Observed ordinary and handoff stops; these are not negative reference-tracking training labels."
+    }
+  ]
+}
