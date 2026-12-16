@@ -10,7 +10,7 @@
 
 **今晚目标：把 daily50 的实际完成率和复用率做上去。** 逐项实践 50 个任务，积累可复用普通技能、S0 控制经验和有来源的 F 数据；目标是全部完成，实际确认多少就报告多少。近成功先记 **暂计通过 · 待主人审核**，保存差距和视频后继续下一项；既有主人明确接受的记录继续保留。
 
-**当前状态：主人已启动本文档对应的 goal，开发执行已恢复。** t03 正在完成动作前接口修复；t04 的 fresh planner 与完整工具几何绑定已展开。本轮尚无实际动作执行，不能把接口检查当成任务通过。
+**当前状态：goal 持续执行中；本轮实际动作仍为 0 / 50。** t03 已通过接口和新覆盖手初始化，停在 S0 入口的离线 IK：第 7 关节到限位，最佳解仍差 15.5 mm / 10.8°。这不是 S0 跟踪失败。t04 的普通工具接触接口已补齐，完整计划正在冻结；t03 同时进行有针对性的入口姿态修正。
 
 <details><summary>已经发生的工作与实测边界</summary>
 
@@ -18,6 +18,9 @@
 - t03 和 t04 只读启动验证取得了公开分割、ID、pose 与 mesh，均为 **0 motion ticks**。数据标为 `simulator_ground_truth`，不是视觉模型推断。
 - t03 另一次冻结计划在动作前因 NumPy/list 坐标处理错误退出，同样 **0 motion ticks**。原结果保留；数组修复后的下一次启动又发现 IK 参数类型错误，仍为 0 motion ticks。共享工具说明已改成精确类型签名，修复不改变原运动策略。
 - 本轮实际动作执行 **0 / 50**，S0 连续交接和单指效果尚未实测。自动 intake 对未到达的 S0 没有制造物理训练样本。历史主人接受的结果另行保留。
+- 右手解析几何已与当前训练覆盖手同步：旧简化边界最多漏出 21.5 mm。342 项组合回归通过，新原生启动已确认版本匹配；尚未验证动作接触。
+- 新增普通技能 `tool_contact_path`：显式 wrist 路径、整件工具几何、仅工具对指定表面的接触许可；过载停止整段路径。19 项针对性检查通过，实际工具接触效果仍待验证。
+- 最新 t03 开发记录 `20261216T053130Z-21e5645a`：真实 IK 拒绝，0 motion ticks，未进入 S0；运行前后固定源码 hash 一致。保留三次各自独立的结果，不制造 F 标签。
 
 </details>
 
@@ -54,7 +57,7 @@ S2 看当前场景，先排好整件事。普通动作调用已有普通技能�
 | 部分 | 负责什么 | 当前边界 |
 | --- | --- | --- |
 | S2 | 看到 scene 后生成完整 first-choice plan：顺序、技能/控制器、参数、预期效果、入口与出口条件。 | 完整混合调用链可编译、冻结；连续执行的物理验证正在进行。 |
-| Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 已有参数化技能与契约；strike 支持工具工作点和方向，grasp 可分别指定抓取区域与整件工具几何。代码存在不代表全部已物理验证。 |
+| Ordinary skills | 使用提前开发、练习和验证的参数化代码，完成抓取、搬运、刚性持物转腕、接触作业、放下等。 | 已有参数化技能与契约；strike 支持工具工作点和方向，grasp 可分别指定抓取区域与整件工具几何；tool_contact_path 支持受保护的持工具接触路径。代码存在不代表全部已物理验证。 |
 | S0 harness | 接收短句 + keypoints，检索 S0 experience，生成/加密参考，做离线检查和候选选择。 | 已接入 paired_keypoints → prepare_inhand_interval → execute_inhand_interval；准备必须在首个 motion tick 前完成。 |
 | S0 + wrist adapter | 执行选定的 in-hand 参考：S0 控制手指，腕/臂适配器跟踪配套 wrist reference。 | 连续场景、真实状态/history、入口与出口检查、控制渐变均已实现；实际连续交接仍待验证。 |
 | S0 experience | 告诉生成器：在何种物体、握姿、模式下，怎样选轴、时序、腕运动和手指参考。 | typed skill_id 查询已接入；新 lesson 按 runtime/mesh/条件匹配。当前选中包没有已审核 held-entry lesson，按压迁移尚未验证。 |
@@ -272,16 +275,16 @@ Current query results contain up to two selected examples and one matching failu
 
 ```python
 def get_observation(self, camera_names: Sequence[str] | None=None) -> DexObservation:
-# s2/dexharness/cap/api.py:2747
+# s2/dexharness/cap/api.py:2791
 
 def move_to_pose(self, observation: DexObservation, target_pose: Pose, *, arm: str='right', hand: HandCommand | None=None, tolerance_m: float=0.02) -> SkillResult:
-# s2/dexharness/cap/api.py:3820
+# s2/dexharness/cap/api.py:3864
 
 def grasp_scripted(self, observation: DexObservation, target: ObjectEstimate | Pose, *, arm: str='right', approach: Sequence[float]=(0.0, 0.0, -1.0), preshape: str='cup', closure: str='close', squeeze: float=1.0, close_ticks: int=40, lift_m: float=0.0, size_m: Sequence[float] | None=None, palm_yaw_deg: float | None=None, palm_gap_m: float=GRASP_PALM_GAP_M, held_object: ObjectEstimate | None=None) -> SkillResult:
-# s2/dexharness/cap/api.py:7473
+# s2/dexharness/cap/api.py:7517
 
 def guarded_press(self, observation: DexObservation, target: ObjectEstimate | Pose, *, direction: Sequence[float]=(0.0, 0.0, -1.0), max_travel_m: float=PRESS_DEFAULT_TRAVEL_M, presses: int=1, arm: str='right', guard_threshold: float=GUARD_TORQUE_RISE_FRACTION, speed_m_s: float | None=None, stay_s: float=0.0, retract: bool=True) -> SkillResult:
-# s2/dexharness/cap/api.py:8494
+# s2/dexharness/cap/api.py:8635
 
 def experience(self, thing, effect, grasp=None, *, skill_id=None):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:781
@@ -290,19 +293,22 @@ def apply_experience(self, plan, result, recipe_id):
 # s2/outputs/harness_round/s0skill/tracknet/search/tn.py:860
 
 def strike(self, observation: DexObservation, target: ObjectEstimate | Pose, *, strikes: int=3, arm: str='right', speed_m_s: float | None=None, tool_point_palm: Sequence[float] | None=None, direction: Sequence[float] | None=None) -> SkillResult:
-# s2/dexharness/cap/api.py:9193
+# s2/dexharness/cap/api.py:9335
 
 def prepare_inhand_interval(self, observation: DexObservation, reference: PairedReference, target: ObjectEstimate, *, expected_arm_joints: Sequence[float], interval_id: str, recipe_path: str, clip_id: str, mesh_sha256: str, object_class: str, position_tolerance_m: float=0.02, rotation_tolerance_deg: float=15.0, joint_tolerance_rad: float=0.15, speed_limit_m_s: float=0.1, spin_limit_rad_s: float=1.0, transition_ticks: int=10, history_ticks: int=8) -> DexPlanResult:
-# s2/dexharness/cap/api.py:9462
+# s2/dexharness/cap/api.py:9604
 
 def execute_inhand_interval(self, observation: DexObservation, *, interval_id: str) -> SkillResult:
-# s2/dexharness/cap/api.py:9540
+# s2/dexharness/cap/api.py:9682
 
 def paired_keypoints(instruction: str, times_s: Sequence[float], palm_poses: Sequence[Sequence[float]], thing_poses: Sequence[Sequence[float]], finger_reference: Sequence[Sequence[float]], *, object_frame: str='world', mode: str='object') -> PairedReference:
 # s2/dexharness/cap/s0_interval.py:71
 
 def query_skill(self, skill_id, *, runtime_sha256, mesh_sha256, conditions):
 # s2/outputs/harness_round/s0skill/tracknet/search/experience.py:277
+
+def tool_contact_path(self, observation: DexObservation, path: Sequence[Pose], surface: ObjectEstimate, *, arm: str='right', speed_m_s: float=0.03, guard_threshold: float=GUARD_TORQUE_RISE_FRACTION) -> SkillResult:
+# s2/dexharness/cap/api.py:8400
 ```
 
 </details>
@@ -706,10 +712,10 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 
 | Source | What was checked |
 | --- | --- |
-| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `1258556d4dc8` |
+| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `3027a4fc3721` |
 | `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `9cf82e86bca9` |
-| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `2fcde2d96175` |
-| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `64c89b283c38` |
+| `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `b48dd670a999` |
+| `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `6a3e32c80c6b` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/experience.py` | Retrieval, byte limit and evidence-only apply · SHA `bacb76c8ab33` |
 | `s2/outputs/harness_round/s0skill/tracknet/probe/heuristic_memory.py` | Coarse heuristic construction · SHA `745feefa0b72` |
@@ -725,3 +731,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/dexharness/cap/learning.py` | Overnight implementation · SHA `821d88de2dcf` |
 | `handson_bridge/s0_interval.py` | Overnight implementation · SHA `6c2e9a400afa` |
 | `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `92cbe7137739` |
+| `handson_bridge/skill_server.py` | Overnight implementation · SHA `737d78f6db02` |
+| `handson_bridge/skill_wire.py` | Overnight implementation · SHA `9e20ffaddace` |
+| `handson_bridge/s0_physics.py` | Overnight implementation · SHA `835928da09dc` |
+| `s2/dexharness/cap/adapters/wire_codec.py` | Overnight implementation · SHA `24b65be5becf` |
