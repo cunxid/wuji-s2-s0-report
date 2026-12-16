@@ -22,7 +22,8 @@
 | --- | --- | --- |
 | t42 洗洁精 | [首试原始视频](t42.html)：383 ticks，瓶体被推倒、手抬起后为空，grasp_slip；376 行 S0 参考准备通过但未执行。 | 已关闭；首试也是唯一 / 最佳实际结果，无成功效果。唯一 open 预姿态修复被 1.576 mm / 要求 5 mm 的原有路径门槛拒绝，0 ticks。[closeout](t42_closeout.json)。 |
 | t25 鱼食 | [原始首试](t25_first_result.json)在参考准备阶段 IK 拒绝（0.6 mm / 0.4°，关节 6 到限），0 ticks。 | 已关闭；一次腕姿 / 路径只读修复仍只有 18.551 mm 手指 / 罩体净空，要求 20 mm。无实际视频、最佳物理结果或近完成；[closeout](t25_closeout.json)与[分流学习](t25_lessons.md)保留。 |
-| t46 桌腿垫片 | 新鲜[LOOK](t46_capture_receipt.json)和 3 个[抓取检查](t46_grasp_preview_validation.json)均为 0 ticks，3 个候选拒绝；[精确绑定](t46_loader_binding.json)已准备。 | 进行中；一个不同悬伸区域的有界检查待完成。绑定和[离线验证](t46_loader_validation.json)不授予物理资格。 |
+| t46 桌腿 | 首批 3 个[抓取检查](t46_grasp_preview_validation.json)及最后一个[悬伸区域检查](t46_overhang_validation.json)均拒绝，全部 0 ticks；最后 IK 残差 0.766 mm / 0.506°，关节 7 到限。 | 已完成本轮有界检查，关闭状态按上方账本；无实际视频或 S0 结果。[精确绑定](t46_loader_binding.json)与[离线验证](t46_loader_validation.json)不授予物理资格。 |
+| t34 压碎饼干 | 新鲜[LOOK](t34_capture_receipt.json)完成，来源稳定、0 ticks。 | 新任务已登记原始 30 分钟截止时间，尚无实际动作或任务结果。 |
 | 保留证据 | [t10](t10.html)、[t18](t18.html)、[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)的首次 / 最佳 / 执行最远及原始视频保持原样。[t41 关闭记录](t41_closeout.json)保留。 | **关闭不等于通过。每任务累计最多 30 分钟，首试与最佳分开；未进入 S0 不生成 S0 / F 标签。** 历史主人接受记录不变。 |
 
 **新绑定与静态范围：**[t42 身份绑定](t42_loader_loader_binding.json)和[t25 身份绑定](t25_loader_loader_binding.json)保留当前精确几何与 loader 路由；[t42 校验](t42_loader_validation.json) / [t25 校验](t25_loader_validation.json)分别拒绝 14 / 23 个身份负对照。它们未读取或重放 clip 动作，离线通过不授予物理资格；当前 31 项运行源码 pin 未变。
