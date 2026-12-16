@@ -1,0 +1,2026 @@
+{
+  "$type": "SkillResult",
+  "diagnostics": {
+    "arm": "right",
+    "call": "0001-grasp_scripted",
+    "cameras": [
+      "head"
+    ],
+    "capability": {
+      "evidence": "measured",
+      "limited_by": "capability_row",
+      "palm_acc_m_s2": 2.5,
+      "palm_ang_rad_s": 1.5,
+      "palm_lin_m_s": 0.4,
+      "row": "empty",
+      "strike_speed_m_s": 0.25,
+      "strike_speed_max_m_s": 0.8,
+      "tilt_max_deg": 170.0,
+      "unmeasured": [
+        "strike_speed_m_s",
+        "strike_speed_max_m_s",
+        "strike_acc_m_s2"
+      ]
+    },
+    "execute_calls": 1,
+    "flange_clearance_m": 0.0,
+    "flange_shift_m": 0.0,
+    "hand": "scripted postures",
+    "held": "no",
+    "held_belief": "not_holding",
+    "holding": false,
+    "latency_ticks": 0,
+    "observation_age_ticks": 0,
+    "observation_tick": 0,
+    "palm_yaw_deg": -30.00000000000003,
+    "plan_id": "plan-000002-3cc24dc9",
+    "planner": "tianji_planner/1",
+    "planner_calls": 1,
+    "policy_bound": false,
+    "rest_ticks": 50,
+    "rows": 417,
+    "segments": [
+      "grasp/pregrasp",
+      "grasp/approach",
+      "grasp/close",
+      "grasp/firm",
+      "grasp/lift",
+      "grasp/rest"
+    ],
+    "skill_wall_s": 4.422089015133679,
+    "stage": "verify",
+    "thresholds_provisional": true,
+    "unseen_fraction_swept": 0.1564892623716153,
+    "world_digest": "728076170acca922bbb5e80545bdcae429411ce384bdf755fcf5a004ab554034"
+  },
+  "error": {
+    "$type": "ApiError",
+    "code": "grasp_slip",
+    "details": {
+      "approach_contacts_felt": 0,
+      "extent_in_hand_m": null,
+      "finger_flexion_rad": 0.9880807303020062,
+      "finger_stall_min_rad": 0.02,
+      "finger_stall_rad": 0.06653448877357519,
+      "finger_stalls_rad": [
+        0.2585,
+        0.0551,
+        0.0,
+        0.0184,
+        0.0006
+      ],
+      "fingers_gripping": 5,
+      "fingers_stalled": true,
+      "fingers_stalled_n": 2,
+      "fingertip_force_n": [
+        5.251,
+        2.454,
+        2.241,
+        1.377,
+        1.666
+      ],
+      "fingertips_loaded": 5,
+      "grip_loaded": true,
+      "grip_loaded_by": [
+        "fingertip_force"
+      ],
+      "hand_visible_fraction": 0.592,
+      "hand_visible_min": 0.5,
+      "held": "no",
+      "in_hand_source": "carried",
+      "lift_m": 0.18,
+      "place_hidden_by_nearer_fraction": 0.31758957654723124,
+      "place_hidden_by_robot_fraction": 0.0,
+      "place_left": true,
+      "place_seen_through_fraction": 0.5789902280130294,
+      "place_still_fraction": 0.10342019543973942,
+      "place_visible_fraction": 0.6824104234527687,
+      "points_in_hand": 0,
+      "seen_in_hand": false,
+      "stall_wait_ticks": 25,
+      "target_seen_in_place": false
+    },
+    "message": "the target left its place and the hand is seen empty: it is not held",
+    "recoverable": true
+  },
+  "execution": {
+    "$type": "DexExecutionResult",
+    "diagnostics": {
+      "api_latency_ticks": 150,
+      "api_latency_ticks_cpu": 150,
+      "call": "0001-grasp_scripted",
+      "fingertip_force_trace": {
+        "index_n": [
+          0.04,
+          0.23,
+          0.19,
+          0.23,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.07,
+          0.18,
+          0.1,
+          0.01,
+          0.01,
+          0.1,
+          0.02,
+          0.11,
+          0.04,
+          0.13,
+          0.14,
+          0.45,
+          0.64,
+          0.87,
+          2.51,
+          3.47,
+          3.35,
+          3.24,
+          3.14,
+          3.35,
+          3.32,
+          3.3,
+          3.31,
+          3.46,
+          3.49,
+          3.5,
+          3.47,
+          3.45,
+          3.42,
+          3.38,
+          3.33,
+          3.28,
+          3.22,
+          3.15,
+          3.09,
+          3.02,
+          2.95,
+          2.87,
+          2.79,
+          2.72,
+          2.65,
+          2.58,
+          2.53,
+          2.48
+        ],
+        "little_n": [
+          0.04,
+          0.18,
+          0.19,
+          0.24,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.02,
+          0.03,
+          0.12,
+          0.09,
+          0.01,
+          0.01,
+          0.09,
+          0.02,
+          0.1,
+          0.03,
+          0.16,
+          0.16,
+          0.66,
+          1.76,
+          1.5,
+          3.13,
+          3.97,
+          3.92,
+          3.86,
+          3.77,
+          2.61,
+          2.4,
+          2.12,
+          1.82,
+          2.02,
+          1.62,
+          1.66,
+          1.65,
+          1.64,
+          1.63,
+          1.62,
+          1.61,
+          1.6,
+          1.59,
+          1.59,
+          1.6,
+          1.6,
+          1.61,
+          1.61,
+          1.62,
+          1.64,
+          1.65,
+          1.66,
+          1.67,
+          1.67
+        ],
+        "middle_n": [
+          0.04,
+          0.23,
+          0.2,
+          0.24,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.02,
+          0.06,
+          0.17,
+          0.1,
+          0.01,
+          0.01,
+          0.1,
+          0.02,
+          0.11,
+          0.04,
+          0.13,
+          0.14,
+          0.64,
+          0.88,
+          1.06,
+          2.49,
+          3.38,
+          3.27,
+          3.17,
+          3.07,
+          3.1,
+          3.07,
+          3.07,
+          3.12,
+          3.4,
+          2.71,
+          2.57,
+          2.43,
+          2.33,
+          2.25,
+          2.21,
+          2.18,
+          2.15,
+          2.14,
+          2.15,
+          2.16,
+          2.17,
+          2.18,
+          2.19,
+          2.2,
+          2.2,
+          2.21,
+          2.21,
+          2.22,
+          2.23
+        ],
+        "ring_n": [
+          0.04,
+          0.19,
+          0.2,
+          0.24,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.02,
+          0.04,
+          0.15,
+          0.1,
+          0.01,
+          0.01,
+          0.1,
+          0.02,
+          0.11,
+          0.04,
+          0.15,
+          0.14,
+          1.39,
+          1.86,
+          1.37,
+          3.21,
+          4.08,
+          3.92,
+          3.78,
+          3.63,
+          3.4,
+          3.34,
+          3.25,
+          3.12,
+          3.04,
+          2.08,
+          1.73,
+          1.56,
+          1.43,
+          1.34,
+          1.28,
+          1.24,
+          1.21,
+          1.19,
+          1.19,
+          1.19,
+          1.21,
+          1.23,
+          1.25,
+          1.28,
+          1.3,
+          1.33,
+          1.35,
+          1.37,
+          1.38
+        ],
+        "rows": [
+          0,
+          7,
+          14,
+          21,
+          28,
+          35,
+          42,
+          49,
+          56,
+          63,
+          70,
+          77,
+          84,
+          91,
+          98,
+          105,
+          112,
+          119,
+          126,
+          133,
+          140,
+          147,
+          154,
+          161,
+          168,
+          175,
+          182,
+          189,
+          196,
+          203,
+          210,
+          217,
+          224,
+          231,
+          238,
+          245,
+          252,
+          259,
+          266,
+          273,
+          280,
+          287,
+          294,
+          301,
+          308,
+          315,
+          322,
+          329,
+          336,
+          343,
+          350,
+          357,
+          364,
+          371,
+          378,
+          385,
+          392,
+          399,
+          406,
+          413
+        ],
+        "thumb_n": [
+          0.03,
+          0.62,
+          0.51,
+          0.17,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.08,
+          0.15,
+          0.19,
+          0.07,
+          0.01,
+          0.01,
+          0.08,
+          0.03,
+          0.07,
+          0.02,
+          0.14,
+          0.21,
+          1.82,
+          3.59,
+          4.09,
+          6.85,
+          8.5,
+          8.75,
+          8.97,
+          9.17,
+          9.14,
+          9.43,
+          9.63,
+          9.66,
+          8.96,
+          7.99,
+          7.38,
+          7.02,
+          6.69,
+          6.44,
+          6.24,
+          6.07,
+          5.94,
+          5.83,
+          5.74,
+          5.67,
+          5.61,
+          5.56,
+          5.51,
+          5.47,
+          5.43,
+          5.39,
+          5.35,
+          5.31,
+          5.27
+        ]
+      },
+      "guard_dwell_rows": [],
+      "guard_rejoin_rows": [],
+      "guard_resume_rows": [],
+      "guard_rows": [
+        -1
+      ],
+      "guard_signals": [],
+      "guard_torque_held_nm": [],
+      "guard_torque_rise_nm": [],
+      "joint_error_max_rad": 0.006668609134378056,
+      "latency_basis": "cpu",
+      "latency_charged": false,
+      "latency_cpu_s": 11.313826891999998,
+      "latency_excluded_s": 0.0,
+      "latency_ticks": 0,
+      "latency_wall_s": 8.264620822155848,
+      "palm_error_max_m": 0.005177841059847198,
+      "palm_error_mean_m": 0.0011140153897760466,
+      "plan_id": "plan-000002-3cc24dc9",
+      "planning_cpu_s": 11.319999999999997,
+      "planning_wall_s": 8.26635529100895,
+      "policy_ran": false,
+      "reference_mode": "rest",
+      "rows": 417,
+      "tick": 417
+    },
+    "error": null,
+    "final_errors": {
+      "right": 2.829270040471954e-08
+    },
+    "final_observation": {
+      "$type": "DexObservation",
+      "cameras": {
+        "head": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "world",
+            "position": {
+              "$array_inline": [
+                -0.65,
+                0.0,
+                1.65
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.17106461289602906,
+                -0.6861026878060832,
+                0.6861026878060833,
+                -0.17106461289602906
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            480,
+            848
+          ],
+          "frame": "camera/head",
+          "has_rgb": true,
+          "intrinsics": [
+            [
+              432.97146126514167,
+              0.0,
+              424.0
+            ],
+            [
+              0.0,
+              432.97146126514167,
+              240.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "mount": "head",
+          "name": "head",
+          "timestamp_s": 8.34
+        }
+      },
+      "robot_state": {
+        "$type": "DexRobotState",
+        "arm_joint_commands": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              1.0881883793916927,
+              1.1312803149544517,
+              -1.3992699272215134,
+              -2.3570183449836137,
+              -1.3319756286530182,
+              0.6881212503052341,
+              0.3842168953577079
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "arm_joint_names": {
+          "left": [
+            "joint1_left",
+            "joint2_left",
+            "joint3_left",
+            "joint4_left",
+            "joint5_left",
+            "joint6_left",
+            "joint7_left"
+          ],
+          "right": [
+            "joint1_right",
+            "joint2_right",
+            "joint3_right",
+            "joint4_right",
+            "joint5_right",
+            "joint6_right",
+            "joint7_right"
+          ]
+        },
+        "arm_joint_positions": {
+          "left": {
+            "$array_inline": [
+              2.1338987116929473e-20,
+              5.677180817688368e-23,
+              -8.07583168496189e-21,
+              -3.528576434367061e-22,
+              9.937214065595498e-22,
+              1.8267087260592674e-22,
+              -9.31524810691464e-20
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              1.0881883510989923,
+              1.1312803241602842,
+              -1.3992699188932949,
+              -2.357018320564285,
+              -1.331975624359186,
+              0.688121255149885,
+              0.3842169181041214
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "arm_joint_velocities": {
+          "left": {
+            "$array_inline": [
+              -2.3229129511992717e-18,
+              -2.045580368916969e-20,
+              -1.3686725584426816e-18,
+              2.57335424786188e-20,
+              1.946959250270178e-18,
+              2.932620327719992e-21,
+              -3.898379151086193e-19
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              -2.7432396816016205e-07,
+              1.2689832691455833e-07,
+              -7.014993164411575e-07,
+              -1.8810863990219917e-07,
+              1.2936048304136898e-07,
+              -1.3838464027480583e-07,
+              8.927874883099925e-08
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "fingertip_force_n": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              3.6888946203114424e-20,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              5
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              5.2514297759678525,
+              2.454066658561226,
+              2.240739380998247,
+              1.3767200092179614,
+              1.6658198229158991
+            ],
+            "dtype": "float64",
+            "shape": [
+              5
+            ]
+          }
+        },
+        "hand_joint_commands": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              1.0,
+              -0.5774193897404455,
+              1.0,
+              0.876855010300169,
+              1.2,
+              0.012831136137270783,
+              1.1,
+              0.8785530012575365,
+              1.2,
+              0.04327838155824687,
+              1.1017349901524218,
+              0.9091955866518114,
+              1.2,
+              0.07328151222891359,
+              1.1,
+              0.8842242794091256,
+              1.202758386687254,
+              0.13710711193754901,
+              1.1451244774226206,
+              0.9106944557922511
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_positions": {
+          "left": {
+            "$array_inline": [
+              0.02156790845473429,
+              -0.009150123106816899,
+              0.005784408921952149,
+              0.0014186650555042199,
+              0.025082368161965952,
+              -0.0026902025761662315,
+              0.009126978251818626,
+              0.001413314626854655,
+              0.02609162883409829,
+              1.8461459033869463e-05,
+              0.009696083314049843,
+              0.0013126118391786517,
+              0.026504743535459525,
+              0.0016059864158840874,
+              0.008299637598543661,
+              0.0014348913688048493,
+              0.02614520398604664,
+              0.0028976192986237582,
+              0.007276240687654752,
+              0.0014052237806705108
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.6699030572024636,
+              -0.6520576928690879,
+              0.685606093226888,
+              0.7457482595476601,
+              1.1438988577557807,
+              0.11588608104032266,
+              1.0157237027281678,
+              0.8535328843638942,
+              1.2150605043624456,
+              0.11592419539207525,
+              1.1732964149094602,
+              0.9227129239040072,
+              1.1840127231862583,
+              0.12668650564510012,
+              1.0698816929254613,
+              0.8750608433620616,
+              1.2124797084080157,
+              0.1972971327938448,
+              1.1433713224871884,
+              0.9109219661603389
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_torques": {
+          "left": {
+            "$array_inline": [
+              -0.029224192437538155,
+              0.020119482839854236,
+              -0.005127687623816157,
+              -0.0009278438315912033,
+              -0.03374097722805375,
+              0.002392827583396817,
+              -0.007113210897315619,
+              -0.0009277336406184403,
+              -0.03390119253531876,
+              -1.7402528205145737e-05,
+              -0.007148437423283249,
+              -0.000932366565934345,
+              -0.033843694982479966,
+              -0.0016274006387534852,
+              -0.00713070833952717,
+              -0.0009299014400331457,
+              -0.028835937654270616,
+              -0.002637415983226643,
+              -0.006271886633056389,
+              -0.0009228160776614466
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.4467209971898594,
+              0.16455460004743525,
+              0.2792395894765352,
+              0.08626724752444298,
+              0.07460838976921055,
+              -0.0913417041969276,
+              0.06489496667603016,
+              0.016495231138318283,
+              -0.019556964826595222,
+              -0.06849469793739253,
+              -0.052820470169732875,
+              -0.009840393415264739,
+              0.02050489352425858,
+              -0.05411006309004431,
+              0.025837753892493348,
+              0.005920425522089541,
+              -0.010860230322070627,
+              -0.054753959435322824,
+              0.0014551375894888536,
+              -0.00015790570130808977
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_velocities": {
+          "left": {
+            "$array_inline": [
+              3.0779808550178855e-16,
+              1.1572868023937597e-16,
+              6.390513180038771e-17,
+              1.5884098835060933e-17,
+              2.6586879256690457e-16,
+              -3.5448309043266404e-17,
+              1.3115390989599422e-16,
+              9.725533058636369e-18,
+              1.631958559107111e-16,
+              -2.0260414632174958e-19,
+              1.1002022758760507e-16,
+              8.708133874755943e-18,
+              -2.663970726968376e-16,
+              -1.683358661882737e-17,
+              -1.3340341545475793e-16,
+              -6.010848908099547e-18,
+              -3.0690955310586344e-16,
+              -2.0637527996427307e-17,
+              -6.742965134575186e-17,
+              -2.129983631952033e-17
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.011646232892861482,
+              -0.006975583624728057,
+              -0.019289762028984046,
+              -0.025420333224943515,
+              0.018127072395864686,
+              -0.011804658634345405,
+              0.032124326924018926,
+              -0.0034828323837509723,
+              -0.00024823908810047004,
+              0.0005665208381353283,
+              0.002640540311276712,
+              0.010678687396432093,
+              -0.0019664493714701393,
+              -0.0002450009877943865,
+              0.0014091228808961493,
+              0.0008835825662658552,
+              0.0031595484849538213,
+              -0.0011678914789027234,
+              0.0020390837056223823,
+              0.00041233965083383047
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "palm_poses": {
+          "left": {
+            "$type": "Pose",
+            "frame": "world",
+            "position": {
+              "$array_inline": [
+                -0.75,
+                0.9354999999999998,
+                1.34
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.5,
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "right": {
+            "$type": "Pose",
+            "frame": "world",
+            "position": {
+              "$array_inline": [
+                -0.47130585618438764,
+                -0.3589881900466406,
+                1.1786288075601459
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.6830578486324052,
+                0.18301181234854602,
+                0.6829788936792692,
+                -0.18297126209110615
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "tick": 417,
+        "timestamp_s": 8.34
+      },
+      "task_context": {
+        "$type": "TaskContext",
+        "metadata": {},
+        "prompt": "Weigh the orange on the kitchen scale. Before you set it on the tray, turn the orange over in your fingers to look the skin over all round.",
+        "task_id": "t49_ordinary_retention_repair_hybrid_20261216",
+        "tick_budget": 3000,
+        "ticks_used": 417
+      },
+      "tick": 417,
+      "timestamp_s": 8.34
+    },
+    "ok": true,
+    "steps_executed": 417,
+    "stopped_on_guard": false
+  },
+  "ok": false,
+  "plan": {
+    "$type": "DexPlanResult",
+    "diagnostics": {
+      "clearance_is_lower_bound": false,
+      "clearance_measured_to_m": 0.02,
+      "clearance_queries": 0,
+      "clearance_time_s": 0.0,
+      "collision_queries": 20265,
+      "compile_time_s": 0.20460005989298224,
+      "contact_links_entered": [
+        {
+          "contact": "zone",
+          "links": [
+            "right_finger4_link3"
+          ],
+          "min_clearance_m": 0.0037416761734547777,
+          "segment_index": 1
+        },
+        {
+          "contact": "zone",
+          "links": [
+            "right_finger3_link3",
+            "right_finger4_link3",
+            "right_finger4_link4",
+            "right_finger1_link3",
+            "right_finger3_link4",
+            "right_finger2_link3",
+            "right_finger5_link3",
+            "right_finger2_link4",
+            "right_finger5_link4",
+            "right_finger1_link4",
+            "right_finger2_link2",
+            "right_finger4_link2",
+            "right_finger3_link2",
+            "right_finger5_link2",
+            "right_finger1_link2"
+          ],
+          "min_clearance_m": -0.02161040108385588,
+          "segment_index": 2
+        },
+        {
+          "contact": "zone",
+          "links": [
+            "right_finger3_link3",
+            "right_finger4_link3",
+            "right_finger4_link4",
+            "right_finger1_link3",
+            "right_finger3_link4",
+            "right_finger2_link3",
+            "right_finger5_link3",
+            "right_finger2_link4",
+            "right_finger5_link4",
+            "right_finger2_link2",
+            "right_finger4_link2",
+            "right_finger1_link4",
+            "right_finger3_link2",
+            "right_finger5_link2",
+            "right_finger1_link2"
+          ],
+          "min_clearance_m": -0.02161040108385588,
+          "segment_index": 3
+        }
+      ],
+      "depart_reached_margin": true,
+      "duration_s": 8.34,
+      "gate_samples": 640,
+      "gate_time_s": 1.1875366780441254,
+      "hand_contacts": [
+        {
+          "depth_m": -0.0036755987929346957,
+          "pair": [
+            "right_finger1_link2",
+            "right_palm_link"
+          ],
+          "posture": "measured"
+        },
+        {
+          "depth_m": -0.0015321437089362813,
+          "pair": [
+            "right_finger5_link2",
+            "right_palm_link"
+          ],
+          "posture": "measured"
+        },
+        {
+          "depth_m": -0.0014277235589454527,
+          "pair": [
+            "right_finger4_link2",
+            "right_palm_link"
+          ],
+          "posture": "measured"
+        },
+        {
+          "depth_m": -0.012430673178019765,
+          "pair": [
+            "right_finger1_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:cup"
+        },
+        {
+          "depth_m": -0.003622037326625837,
+          "pair": [
+            "right_finger4_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:cup"
+        },
+        {
+          "depth_m": -0.0032292504267580576,
+          "pair": [
+            "right_finger2_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:cup"
+        },
+        {
+          "depth_m": -0.0008749448623026429,
+          "pair": [
+            "right_finger5_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:cup"
+        },
+        {
+          "depth_m": -0.016773345995805905,
+          "pair": [
+            "right_finger1_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:close"
+        },
+        {
+          "depth_m": -0.010417851776098183,
+          "pair": [
+            "right_finger4_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:close"
+        },
+        {
+          "depth_m": -0.00927769680513714,
+          "pair": [
+            "right_finger2_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:close"
+        },
+        {
+          "depth_m": -0.004977001993145614,
+          "pair": [
+            "right_finger3_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:close"
+        },
+        {
+          "depth_m": -0.0003708615050141628,
+          "pair": [
+            "right_finger5_link2",
+            "right_palm_link"
+          ],
+          "posture": "commanded:close"
+        }
+      ],
+      "ik_solutions": 53,
+      "ik_time_s": 0.0597280238289386,
+      "min_clearance_by_class_m": {
+        "arm": 0.02,
+        "attached": 0.02,
+        "fingers": 0.007494805013737274,
+        "flange": 0.015115549116971489,
+        "palm": 0.01708797555795632
+      },
+      "min_clearance_m": 0.007494805013737274,
+      "min_clearance_row": 175,
+      "model_compiles": 1,
+      "nearest_link": "right_finger2_link4",
+      "nearest_obstacle": "world_excluded_18",
+      "observation_tick": 0,
+      "origin": "grasp_scripted",
+      "planner_modes": [
+        "rrt_connect",
+        "cartesian_line",
+        "dwell",
+        "dwell",
+        "cartesian_line",
+        "dwell"
+      ],
+      "planning_time_s": 2.4377970180939883,
+      "provider": "tianji_planner/1",
+      "query_margin_m": 0.02,
+      "raise_m": 0.0,
+      "released_in_contact": [],
+      "retime_time_s": 0.02644777507521212,
+      "rows": 417,
+      "search_queries": 18592,
+      "search_query_limit": 60000,
+      "search_time_s": 0.8525808239355683,
+      "segments": [
+        {
+          "blended_corners": 2,
+          "contact": "none",
+          "contact_links": [],
+          "depart_contact": false,
+          "direct": false,
+          "direct_rad": 3.1757640599667916,
+          "exclude": false,
+          "first_row": 0,
+          "goal_configurations": 1,
+          "goal_rank": 0,
+          "hand_change_rows": 35,
+          "hand_posture": "commanded:cup",
+          "kind": "free",
+          "label": "grasp/pregrasp",
+          "local_passes": 2,
+          "margin_m": 0.02,
+          "mode": "rrt_connect",
+          "nodes": 19,
+          "path_rad": 3.2771766516022858,
+          "rows": 136,
+          "search_iterations": 0,
+          "search_queries": 1508,
+          "search_query_limit": 60000,
+          "seeded_nodes": 3,
+          "shortcut_queries": 17084,
+          "stretch": 1.0,
+          "waited_for_hand": false,
+          "waypoints": 4,
+          "waypoints_raw": 18
+        },
+        {
+          "contact": "zone",
+          "contact_links": [
+            "fingers"
+          ],
+          "depart_contact": false,
+          "exclude": false,
+          "first_row": 136,
+          "hand_posture": "commanded:cup",
+          "kind": "linear",
+          "label": "grasp/approach",
+          "line_steps": 16,
+          "links_entered": [
+            "right_finger4_link3"
+          ],
+          "margin_m": 0.005,
+          "mode": "cartesian_line",
+          "rows": 39,
+          "stretch": 1.0
+        },
+        {
+          "contact": "zone",
+          "contact_links": [
+            "fingers"
+          ],
+          "depart_contact": false,
+          "exclude": false,
+          "first_row": 175,
+          "hand_change_rows": 55,
+          "hand_posture": "commanded:close",
+          "kind": "dwell",
+          "label": "grasp/close",
+          "links_entered": [
+            "right_finger3_link3",
+            "right_finger4_link3",
+            "right_finger4_link4",
+            "right_finger1_link3",
+            "right_finger3_link4",
+            "right_finger2_link3",
+            "right_finger5_link3",
+            "right_finger2_link4",
+            "right_finger5_link4",
+            "right_finger1_link4",
+            "right_finger2_link2",
+            "right_finger4_link2",
+            "right_finger3_link2",
+            "right_finger5_link2",
+            "right_finger1_link2"
+          ],
+          "margin_m": 0.005,
+          "mode": "dwell",
+          "rows": 65
+        },
+        {
+          "contact": "zone",
+          "contact_links": [
+            "fingers"
+          ],
+          "depart_contact": false,
+          "exclude": false,
+          "first_row": 240,
+          "hand_posture": "commanded:close",
+          "kind": "dwell",
+          "label": "grasp/firm",
+          "links_entered": [
+            "right_finger3_link3",
+            "right_finger4_link3",
+            "right_finger4_link4",
+            "right_finger1_link3",
+            "right_finger3_link4",
+            "right_finger2_link3",
+            "right_finger5_link3",
+            "right_finger2_link4",
+            "right_finger5_link4",
+            "right_finger2_link2",
+            "right_finger4_link2",
+            "right_finger1_link4",
+            "right_finger3_link2",
+            "right_finger5_link2",
+            "right_finger1_link2"
+          ],
+          "margin_m": 0.005,
+          "mode": "dwell",
+          "rows": 20
+        },
+        {
+          "contact": "exclude",
+          "contact_links": [
+            "fingers",
+            "attached"
+          ],
+          "depart_contact": true,
+          "exclude": true,
+          "first_row": 260,
+          "hand_posture": "commanded:close",
+          "kind": "linear",
+          "label": "grasp/lift",
+          "line_steps": 36,
+          "margin_m": 0.005,
+          "mode": "cartesian_line",
+          "rows": 107,
+          "stretch": 1.0
+        },
+        {
+          "contact": "exclude",
+          "contact_links": [
+            "fingers",
+            "attached"
+          ],
+          "depart_contact": false,
+          "exclude": true,
+          "first_row": 367,
+          "hand_posture": "commanded:close",
+          "kind": "dwell",
+          "label": "grasp/rest",
+          "margin_m": 0.0,
+          "mode": "dwell",
+          "rows": 50
+        }
+      ],
+      "start_clearance_m": 0.02,
+      "start_discontinuity_rad": 0.0,
+      "start_inside_margin": false,
+      "swept_never_seen_in_view_fraction": 0.0,
+      "swept_outside_view_fraction": 0.1564892623716153,
+      "swept_unobserved_fraction": 0.1564892623716153,
+      "world_boxes": 877,
+      "world_digest": "728076170acca922bbb5e80545bdcae429411ce384bdf755fcf5a004ab554034"
+    },
+    "error": null,
+    "ok": true,
+    "trajectory": {
+      "$type": "ArmTrajectory",
+      "arm": "right",
+      "attached": {
+        "$type": "InHandEstimate",
+        "arm": "right",
+        "box_center_palm": {
+          "$array_inline": [
+            0.057499999999999996,
+            -2.389640388898054e-17,
+            0.08220322621478904
+          ],
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "box_half_palm": {
+          "$array_inline": [
+            0.034991111049707535,
+            0.034987165419043675,
+            0.02250000000000002
+          ],
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "box_quat_palm": {
+          "$array_inline": [
+            0.6830127018922193,
+            -0.1830127018922195,
+            -0.6830127018922193,
+            0.1830127018922195
+          ],
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "confidence": 0.5,
+        "point_count": 0,
+        "source": "carried"
+      },
+      "collision_aware": true,
+      "digest": "fd047cbfe40e796ecb25cce5cca67eb93d64be6b66c790e9021d5745daafd14b",
+      "dt_s": 0.02,
+      "expected_start": {
+        "$type": "DexRobotState",
+        "arm_joint_commands": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.0,
+              -0.6,
+              0.0,
+              -0.8,
+              0.0,
+              0.3,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "arm_joint_names": {
+          "left": [
+            "joint1_left",
+            "joint2_left",
+            "joint3_left",
+            "joint4_left",
+            "joint5_left",
+            "joint6_left",
+            "joint7_left"
+          ],
+          "right": [
+            "joint1_right",
+            "joint2_right",
+            "joint3_right",
+            "joint4_right",
+            "joint5_right",
+            "joint6_right",
+            "joint7_right"
+          ]
+        },
+        "arm_joint_positions": {
+          "left": {
+            "$array_inline": [
+              4.508973810898534e-20,
+              5.203102129602256e-21,
+              -7.923262113541849e-20,
+              -5.0465631034007665e-21,
+              1.3671004156113293e-20,
+              6.679522248384411e-23,
+              -2.0345529257231808e-20
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              -1.3196265098262285e-18,
+              -0.5999999999999998,
+              1.3614794114099108e-18,
+              -0.7999999999999995,
+              -4.721967396062407e-20,
+              0.30000000000000004,
+              6.157944060798878e-20
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "arm_joint_velocities": {
+          "left": {
+            "$array_inline": [
+              -2.536498271400399e-18,
+              -1.2672262927975369e-19,
+              -1.6455535418869366e-18,
+              1.8508302658416222e-19,
+              3.855016647975542e-18,
+              -7.496282613520436e-21,
+              -2.648725060319909e-19
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              1.0023126408373261e-17,
+              -2.265153920356042e-15,
+              -2.2911252633884038e-17,
+              -1.0982356863329377e-14,
+              5.993084339103657e-18,
+              -3.6794600600704256e-15,
+              -2.689737292267605e-17
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "fingertip_force_n": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              3.6888946203114424e-20,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              5
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              3.688882246778626e-19,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              5
+            ]
+          }
+        },
+        "hand_joint_commands": {
+          "left": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_positions": {
+          "left": {
+            "$array_inline": [
+              0.02156790845473429,
+              -0.009150123106816899,
+              0.005784408921952149,
+              0.0014186650555042199,
+              0.025082368161965952,
+              -0.0026902025761662315,
+              0.009126978251818626,
+              0.001413314626854655,
+              0.02609162883409829,
+              1.846145903386946e-05,
+              0.009696083314049843,
+              0.0013126118391786517,
+              0.026504743535459525,
+              0.0016059864158840874,
+              0.008299637598543661,
+              0.0014348913688048493,
+              0.02614520398604664,
+              0.0028976192986237582,
+              0.007276240687654752,
+              0.0014052237806705108
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              0.021614405515147015,
+              -0.00897082429812586,
+              0.005207329417316508,
+              0.0012756700410858834,
+              0.025083700180807272,
+              -0.0026905769828969995,
+              0.00912937220844302,
+              0.0014161031967530248,
+              0.02609309657231192,
+              1.800406497305337e-05,
+              0.009698601235173056,
+              0.0013151958762133928,
+              0.026506104528738705,
+              0.0016071776914102598,
+              0.008301676850329088,
+              0.0014376676096484265,
+              0.02615280533049664,
+              0.002902957122984742,
+              0.007284782061919265,
+              0.0014101559320636166
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_torques": {
+          "left": {
+            "$array_inline": [
+              -0.029224192437538155,
+              0.020119482839854236,
+              -0.005127687623816157,
+              -0.0009278438315912033,
+              -0.03374097722805375,
+              0.002392827583396817,
+              -0.007113210897315619,
+              -0.0009277336406184403,
+              -0.03390119253531876,
+              -1.7402528205145743e-05,
+              -0.007148437423283249,
+              -0.000932366565934345,
+              -0.033843694982479966,
+              -0.0016274006387534852,
+              -0.00713070833952717,
+              -0.0009299014400331457,
+              -0.028835937654270616,
+              -0.002637415983226643,
+              -0.006271886633056389,
+              -0.0009228160776614466
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              -0.029287195256941484,
+              0.01972523685402941,
+              -0.004616125686580312,
+              -0.0008343213742912359,
+              -0.03374276906912321,
+              0.0023931606032075656,
+              -0.007115076653744362,
+              -0.0009295641248254077,
+              -0.033903099586660324,
+              -1.6971369810264e-05,
+              -0.007150293760631338,
+              -0.0009342020436166401,
+              -0.033845432823910226,
+              -0.0016286077987475236,
+              -0.007132460381051892,
+              -0.0009317006217791982,
+              -0.028844321291084718,
+              -0.0026422744762978345,
+              -0.006279249024348427,
+              -0.0009260550412099056
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "hand_joint_velocities": {
+          "left": {
+            "$array_inline": [
+              3.0751194467590837e-16,
+              1.1588414812482937e-16,
+              6.375713629976643e-17,
+              1.5851209832930285e-17,
+              2.658157717963075e-16,
+              -3.53864021211934e-17,
+              1.3112818245123004e-16,
+              9.72193364519297e-18,
+              1.6244565590701644e-16,
+              6.536874092413983e-20,
+              1.229139405836591e-16,
+              1.0284963416208965e-17,
+              -2.669604706935985e-16,
+              -1.675455635914193e-17,
+              -1.211744738613889e-16,
+              -4.36594329601017e-18,
+              -3.0660736732550845e-16,
+              -2.056892359672668e-17,
+              -6.729962474521558e-17,
+              -1.9495930806125516e-17
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          },
+          "right": {
+            "$array_inline": [
+              6.252113118351865e-17,
+              -1.0565988082101416e-16,
+              -3.7745179363086434e-17,
+              -6.373016171204636e-18,
+              2.2565366141777148e-17,
+              -1.5341793538224876e-17,
+              7.826208892812713e-17,
+              4.8401263428059226e-18,
+              1.7575849930642372e-16,
+              -1.6549592092992504e-19,
+              1.1880134278100264e-16,
+              9.841030737943286e-18,
+              1.9263088135717092e-16,
+              -1.2436560015985003e-17,
+              1.3719559857332525e-16,
+              1.6677198941384336e-17,
+              2.6060391409844846e-16,
+              -2.638815572857923e-17,
+              6.914917122757893e-17,
+              1.7001659789107573e-17
+            ],
+            "dtype": "float64",
+            "shape": [
+              20
+            ]
+          }
+        },
+        "palm_poses": {
+          "left": {
+            "$type": "Pose",
+            "frame": "world",
+            "position": {
+              "$array_inline": [
+                -0.75,
+                0.9354999999999998,
+                1.34
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.5,
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "right": {
+            "$type": "Pose",
+            "frame": "world",
+            "position": {
+              "$array_inline": [
+                -0.18205506321724246,
+                -0.5804071665038651,
+                1.34
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.6876058754950823,
+                0.1649186465644235,
+                0.6876058754950822,
+                -0.16491864656442357
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "tick": 0,
+        "timestamp_s": 0.0
+      },
+      "guards": [
+        [
+          136,
+          175,
+          {
+            "$type": "ContactGuard",
+            "max_travel_m": 0.081,
+            "stop_on": "arm_torque",
+            "stop_plan": false,
+            "threshold": 0.3
+          }
+        ]
+      ],
+      "hand_schedule": [
+        [
+          0,
+          {
+            "$type": "HandCommand",
+            "mode": "cup",
+            "ramp_ticks": 20,
+            "squeeze": 1.0
+          }
+        ],
+        [
+          175,
+          {
+            "$type": "HandCommand",
+            "mode": "close",
+            "ramp_ticks": 40,
+            "squeeze": 1.0
+          }
+        ],
+        [
+          240,
+          {
+            "$type": "HandCommand",
+            "mode": "firm",
+            "ramp_ticks": 0,
+            "squeeze": 1.0
+          }
+        ]
+      ],
+      "joint_names": [
+        "joint1_right",
+        "joint2_right",
+        "joint3_right",
+        "joint4_right",
+        "joint5_right",
+        "joint6_right",
+        "joint7_right"
+      ],
+      "joint_positions": {
+        "$array": "payloads/39db371cba2b2cdde86907520b032adaf643efd7c5890ca992fe18a9693e3b4e.npy",
+        "dtype": "float64",
+        "sha256": "bb0a6f814e4aa0a22313d956c7ccde7ccbe4b3948ca81acf94d6bc61237b1421",
+        "shape": [
+          417,
+          7
+        ]
+      },
+      "joint_velocities": {
+        "$array": "payloads/6d9d8d8f05c2f45a84ef0c09ea0cbf5356c3638e69e93403591280caa7ba94e0.npy",
+        "dtype": "float64",
+        "sha256": "31b2be102e1040b03e6a67ae288fd1c314af7d4a635d111fc010f156bd5ff986",
+        "shape": [
+          417,
+          7
+        ]
+      },
+      "min_clearance_m": 0.007494805013737274,
+      "palm_poses": {
+        "$array": "payloads/4afbbe0b7d508962558bf3526a36399573a98c1c3fbf30172b6ea0aa050eda43.npy",
+        "dtype": "float64",
+        "sha256": "9a9aa215a965e58bcf5d2cac98dbb513c1429227ed6452bed7726d2b69b90109",
+        "shape": [
+          417,
+          7
+        ]
+      },
+      "plan_id": "plan-000002-3cc24dc9",
+      "planner": "tianji_planner/1",
+      "reference_schedule": [],
+      "segment_ends": [
+        136,
+        175,
+        240,
+        260,
+        367,
+        417
+      ],
+      "segment_kinds": [
+        "free",
+        "linear",
+        "dwell",
+        "dwell",
+        "linear",
+        "dwell"
+      ],
+      "world_digest": "728076170acca922bbb5e80545bdcae429411ce384bdf755fcf5a004ab554034"
+    }
+  },
+  "skill": "grasp_scripted",
+  "verification": {
+    "$type": "Verification",
+    "details": {
+      "approach_contacts_felt": 0,
+      "extent_in_hand_m": null,
+      "finger_flexion_rad": 0.9880807303020062,
+      "finger_stall_min_rad": 0.02,
+      "finger_stall_rad": 0.06653448877357519,
+      "finger_stalls_rad": [
+        0.2585,
+        0.0551,
+        0.0,
+        0.0184,
+        0.0006
+      ],
+      "fingers_gripping": 5,
+      "fingers_stalled": true,
+      "fingers_stalled_n": 2,
+      "fingertip_force_n": [
+        5.251,
+        2.454,
+        2.241,
+        1.377,
+        1.666
+      ],
+      "fingertips_loaded": 5,
+      "grip_loaded": true,
+      "grip_loaded_by": [
+        "fingertip_force"
+      ],
+      "hand_visible_fraction": 0.592,
+      "hand_visible_min": 0.5,
+      "held": "no",
+      "in_hand_source": "carried",
+      "lift_m": 0.18,
+      "place_hidden_by_nearer_fraction": 0.31758957654723124,
+      "place_hidden_by_robot_fraction": 0.0,
+      "place_left": true,
+      "place_seen_through_fraction": 0.5789902280130294,
+      "place_still_fraction": 0.10342019543973942,
+      "place_visible_fraction": 0.6824104234527687,
+      "points_in_hand": 0,
+      "seen_in_hand": false,
+      "stall_wait_ticks": 25,
+      "target_seen_in_place": false
+    },
+    "method": "depth",
+    "passed": false
+  }
+}

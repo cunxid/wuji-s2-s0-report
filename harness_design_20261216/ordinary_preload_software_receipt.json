@@ -1,0 +1,139 @@
+{
+  "schema": "ordinary_firm_preload_repair.v1",
+  "status": "implemented_offline_checks_passed_independent_review_pending",
+  "scope": "Shared ordinary hand control and capture verification; no task script, parameter, geometry, source clip or S0 policy changes.",
+  "ordinary_firm_rule": "Flexion target = max(previous command, measured-at-command-start + squeeze offset). Squeeze is not added to the prior command.",
+  "unchanged": [
+    "S0-driven firm = max(policy target, measured-at-command-start) + squeeze offset.",
+    "Ordinary abduction remains measured; S0 abduction remains policy-driven.",
+    "Existing ramps, explicit open/release commands and actuator clipping remain in place."
+  ],
+  "repeated_command_limit": "Identical measurements and squeeze do not accumulate target increments. New measured finger closure may renew squeeze; targets follow the envelope of measured closure plus squeeze and retain prior preload, subject to existing limits.",
+  "verification_revision": "No-lift held=yes requires grip load and seen-in-hand evidence. Visible empty or visible but unloaded is no; occluded is unknown. Target-at-place plus stall alone cannot confirm capture. Lifted verification already requires independent visual evidence and was retained.",
+  "source_and_test_sha256": {
+    "handson_bridge/skill_server.py": "06f360060c1d05d4c4cccd22e0657d4720b329117d911a27b5e8f5e01ce73ef3",
+    "s2/dexharness/cap/adapters/rig.py": "e042c4866097486b6bc67dc5f2d6e686f7eb5767e1c0c9b4ef523e6b3dfa8b73",
+    "s2/dexharness/cap/contracts.py": "0e8440f65d7053f4b41b0c0f353f421ac97000f9af60a0825c3d670461ae000b",
+    "s2/dexharness/cap/api.py": "e70aeb83b8c7609848402814f7a178583e70bac5851d8166cc1bd2a1c7a01432",
+    "s2/dexharness/cap/tests/test_hand_firm_preload.py": "eb0f5ff02f793d23f63bd258fecbc81d71fd57417db541042563cb8289b2fb1d",
+    "s2/dexharness/cap/tests/test_scripted_skills.py": "58ba89ea1f340dd377a293cfb3202a23fac20f52f546d464c866c3aad0eaa70e",
+    "s2/dexharness/cap/tests/test_fix4_hold_and_lift.py": "c57903154d85c3e33d5f845f5b4a241bff0abbfd7e001fd1c73106aa06e299e5",
+    "s2/dexharness/cap/tests/test_api_structure.py": "419a6f66ee0e290260ec6a27fdb054fb7c4ec33ea26ea78f72ccc91b9ccc8378"
+  },
+  "direct_firm_callers_in_api": [
+    {
+      "function": "transport.build",
+      "line": 4863
+    },
+    {
+      "function": "transport.build",
+      "line": 4868
+    },
+    {
+      "function": "transport.build",
+      "line": 4875
+    },
+    {
+      "function": "_commit_carry_pieces",
+      "line": 5376
+    },
+    {
+      "function": "_commit_carry_pieces",
+      "line": 5384
+    },
+    {
+      "function": "_commit_carry_pieces",
+      "line": 5388
+    },
+    {
+      "function": "_commit_carry_pieces",
+      "line": 5388
+    },
+    {
+      "function": "_commit_carry_pieces",
+      "line": 5389
+    },
+    {
+      "function": "_commit_hold_pieces",
+      "line": 6149
+    },
+    {
+      "function": "_commit_hold_pieces",
+      "line": 6151
+    },
+    {
+      "function": "_commit_hold_pieces",
+      "line": 6151
+    },
+    {
+      "function": "_grasp_segments",
+      "line": 7208
+    },
+    {
+      "function": "_grasp_segments",
+      "line": 7221
+    },
+    {
+      "function": "_grasp_scripted_parts.build",
+      "line": 7896
+    },
+    {
+      "function": "hold.build",
+      "line": 9707
+    },
+    {
+      "function": "hold.build",
+      "line": 9711
+    }
+  ],
+  "other_call_paths": [
+    "Public HandCommand firm through trajectory schedules; skill_server.op_execute and RigAdapter execute call _set_hand.",
+    "cap/examples/probes/ladder.py hand_for constructs firm; ordinary-only formula applies without changing its input contract."
+  ],
+  "offline_reproduction": {
+    "draft": "/tmp/ordinary_firm_preload_draft.patch",
+    "old_target_example_rad": 0.5,
+    "new_target_example_rad": 1.0,
+    "previous_target_rad": 1.0,
+    "measured_rad": 0.4,
+    "thumb_squeeze_offset_rad": 0.1,
+    "fixed_measurement_repetitions_checked": 12,
+    "moving_measurement_envelope_checked": true,
+    "S0_branch_byte_equal_output_checked": true
+  },
+  "validation": {
+    "affected_suite": {
+      "passed": 580,
+      "deselected": 1,
+      "duration_s": 4.49,
+      "command": ".pixi/envs/default/bin/python -B -m pytest -q -p no:cacheprovider s2/dexharness/cap/tests/test_hand_firm_preload.py s2/dexharness/cap/tests/test_scripted_skills.py s2/dexharness/cap/tests/test_contracts.py s2/dexharness/cap/tests/test_scripted_backend_runtime.py s2/dexharness/cap/tests/test_api_structure.py s2/dexharness/cap/tests/test_fix4_hold_and_lift.py -k \"not test_only_the_part_of_the_flange_over_the_named_thing_counts_for_a_tilted_palm\""
+    },
+    "latest_direct_controller_checks": {
+      "passed": 21,
+      "duration_s": 0.18,
+      "note": "After strengthening the unloaded-finger assertion to invoke the real grip_load verifier."
+    },
+    "known_separate_failure": {
+      "test": "test_fix4_hold_and_lift.py::test_only_the_part_of_the_flange_over_the_named_thing_counts_for_a_tilted_palm",
+      "assertion": "HandGeometry right/left rigid_points are assumed to mirror exactly at line199.",
+      "scope": "Geometry code was not edited by this repair. Initial expanded run:326 passed, this failure plus one now-corrected affected fake-grasp expectation.",
+      "baseline_confirmation": "Requested from the pre-repair snapshot owner; pending. No geometry fix made."
+    },
+    "native_scene_loaded": false,
+    "native_validation_run": false,
+    "task_parameters_changed": false
+  },
+  "supporting_current_public_evidence": {
+    "t27_diagnosis": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/ordinary_grasp_diagnosis.json",
+    "t27_pre_firm_thumb_force_N": 7.13,
+    "t27_post_firm_thumb_force_N": 2.65,
+    "t49_public_grasp_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/runs/t49_first_development_schema2_hybrid_20261216/20261216T061802Z-650f6b7c/trace/calls/call-000010-grasp-scripted/output.json",
+    "t49_pre_firm_thumb_force_N": 9.17,
+    "t49_post_firm_thumb_force_N": 3.37,
+    "t49_final_grip_loaded": true,
+    "t49_final_seen_in_hand": false,
+    "t49_final_held": "no",
+    "causal_limit": "Both public runs show command/force reduction at ordinary firm and loss before S0. This supports the shared continuity revision; it does not establish preload relaxation as the unique physical cause or qualify the repair."
+  },
+  "next_gate": "Independent source/test review, then root-owned native validation of the unchanged frozen task program under a distinct development label. Original failures remain preserved."
+}
