@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Current harness · reusable skills + S0</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#202832;background:#f7f9fb}main{background:white;padding:24px;border:1px solid #d7dfe7;border-radius:12px}h1{font-size:1.8rem}h2{font-size:1.25rem;margin-top:1.8em}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px;border:1px solid #d7dfe7}th{background:#eef6fc}a{color:#175fa5}code{overflow-wrap:anywhere}</style></head><body><nav><a href="../index.html">Report home</a> · <a href="README.md">Download Markdown with repository paths</a></nav><main><h1>Current harness: reusable skills + S0 reorientation</h1>
+<p>2026-12-16. <strong>Goal: improve S2's first generated plan and first execution.</strong>
+Ordinary skills handle routine manipulation; S0 handles object rotation relative
+to the palm during a maintained grasp, including coordinated wrist motion.</p>
+<p><strong>Observe → retrieve experience → compose skills and keypoints → densify and
+check → freeze → execute once → record and improve future experience.</strong></p>
+<h2>What does what</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2 agent</strong></td>
+<td>Understand the task, select skills, and generate scene-grounded targets and timed wrist/object keypoints.</td>
+</tr>
+<tr>
+<td><strong>Reusable skills</strong></td>
+<td>Parameterized logic with entry conditions, contact strategy and observable completion. Ordinary skills cover grasp, carry, fixed-grasp wrist rotation, contact work and release.</td>
+</tr>
+<tr>
+<td><strong>Generator / densifier</strong></td>
+<td>Expand keypoints into paired wrist/object references, preserving timing, axes, pivots and entry/future context.</td>
+</tr>
+<tr>
+<td><strong>C and I checks</strong></td>
+<td>Check collisions/clearance and arm reachability on the generated motion. These checks do not certify task success.</td>
+</tr>
+<tr>
+<td><strong>S0 controller</strong></td>
+<td>Execute the in-hand interval with coordinated wrist motion and settling. One paired reference controls it; ordinary skills must not issue competing wrist commands.</td>
+</tr>
+<tr>
+<td><strong>F predictor</strong></td>
+<td>Predict feasibility of the S0 interval from measured entry state, object geometry and paired references. Ordinary skills have no F score. Held-entry F remains unvalidated.</td>
+</tr>
+<tr>
+<td><strong>Runner</strong></td>
+<td>Execute the frozen program, check stage conditions, and preserve actual motion, timing, videos and outcomes.</td>
+</tr>
+<tr>
+<td><strong>Compact experience</strong></td>
+<td>Supply conditional construction rules and measured failure cases before generation. Improve subsequent plans and shared skills.</td>
+</tr>
+</tbody>
+</table>
+<h2>Keypoints can change position and orientation together</h2>
+<p>The planning contract is a timed <strong>wrist pose + object pose</strong>, with skill/contact
+intent. Both position and orientation can change between keypoints. Densify them
+together; do not force translation and in-hand rotation into separate stages.</p>
+<p>Route by <strong>object-to-palm rotation</strong>, not by world rotation or an action word:</p>
+<ul>
+<li>Relative orientation stays fixed: ordinary skills can translate and rotate
+  the held object together with the wrist.</li>
+<li>Relative orientation changes while grasp is retained: use S0, allowing the
+  wrist to translate and rotate during the same interval.</li>
+</ul>
+<p>Example: after pickup, move the hammer 20 cm while rolling it 90° around its
+handle within the grasp. Two endpoint keypoints can describe this interval.
+The <a href="../hammer_overlap_20261216/index.html">hammer comparison</a>
+demonstrated feasibility in one configuration, not universal reliability.
+This is the agreed generation contract; legacy generators still need an
+implementation audit.</p>
+<h2>What we keep</h2>
+<p>Keep motion planning, IK, ordinary skills, paired trajectory generation, frozen
+S0 and its documented physics, geometry checks, experience and recorded evidence.
+The five action labels <strong>strike, press, shake, turn, lever</strong> remain intent and
+generation vocabulary. The existing <code>turn</code> rotates wrist and object together;
+it does not itself request in-hand rotation.</p>
+<p>Keep legacy full-reference S0 code and trained F for their original domain;
+cropping old F inputs does not validate held-entry prediction. No target-task
+rehearsal or hidden rollout selects the first answer. Preserve first results;
+label subsequent development separately. Tracking, requested physical effect
+and task completion remain distinct measurements.</p>
+<h2>Current implementation boundary</h2>
+<p>Ordinary routing and a 17-skill library exist. Continuous <strong>ordinary → S0 →
+ordinary handoff</strong>, held-entry F validation and unified hybrid first-attempt
+accounting remain unfinished. Ordinary skills still need physical validation
+in the current setup. Mixed plans requiring the handoff report it as unsupported.</p>
+<p>Use PROCEDURE.md for calls and execution rules,
+the skill library for contracts,
+the predictor contract
+for F's status, and the development plan
+for remaining work. s0/README.md identifies S0 and its setup.
+This documentation update changes no controller or benchmark and restarts no collection.</p></main></body></html>
