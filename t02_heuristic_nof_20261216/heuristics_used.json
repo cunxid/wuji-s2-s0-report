@@ -1,0 +1,123 @@
+{
+  "fact": {
+    "asset": "hammerS_local_mocap",
+    "capability_id": "exp_a4951461e08c52fd",
+    "conditions": {
+      "command_mode": "object",
+      "initialization": "reference_reset_ground",
+      "load": "unloaded",
+      "scene_identity_status": null,
+      "support": "horizontal_table"
+    },
+    "configurations": 1,
+    "copies": 3,
+    "effect": {
+      "axis_convention": "physical_handle_centerline",
+      "axis_own": [
+        0,
+        0,
+        1
+      ],
+      "degrees": 90,
+      "effect": "face_direction",
+      "parts": [
+        "shaft",
+        "working_face"
+      ],
+      "point_own_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "heuristics": {
+      "grasp": {
+        "frame": "S0 wrist; object mesh origin",
+        "object_axis_in_wrist": [
+          0.46,
+          0.89,
+          -0.0
+        ],
+        "object_offset_mm": [
+          60.0,
+          -5.0,
+          135.0
+        ],
+        "wrist_distance_mm": 150
+      },
+      "limits": "Observed configuration, not a validated tolerance or safe-speed range. Check outcomes before treating it as positive evidence. No recording choice, pose sequence or pickup is supplied.",
+      "use": "Use the approximate wrist distance, approach direction and object-axis alignment to choose a new grasp from current geometry; use the observed turn speed as a starting value."
+    },
+    "limits": "Conditional measured example. Copies share one source configuration. Unknown phases are not successes; command speed is not measured object speed. Different grasp, scene acquisition or loaded use remains unvalidated.",
+    "mesh_sha256": "dca3dd85ee1cf8440e65b244319bc0be00d46d080023c2061464590ed666df8f",
+    "motion": {
+      "active_duration_s": 6.0,
+      "cycles": 3,
+      "mean_command_deg_s": 15.0,
+      "peak_relative_command_deg_s": 28.1242,
+      "profile": "continuous",
+      "seconds_per_cycle": 2.0,
+      "wrist": "still"
+    },
+    "observed": {
+      "acquisition": {
+        "failure": 0,
+        "success": 3,
+        "unknown": 0
+      },
+      "complete_sequence": {
+        "failure": 0,
+        "success": 3,
+        "unknown": 0
+      },
+      "exit_error_deg_each": [
+        15.8,
+        14.8,
+        15.2
+      ],
+      "held_at_turn_end": {
+        "failure": 0,
+        "success": 3,
+        "unknown": 0
+      },
+      "label_source": "public_measurement_review",
+      "relative_turn": {
+        "failure": 0,
+        "success": 3,
+        "unknown": 0
+      },
+      "relative_turn_deg_each": [
+        85.6,
+        87.4,
+        86.7
+      ],
+      "retention_through_reviewed_piece": {
+        "failure": 0,
+        "success": 0,
+        "unknown": null
+      },
+      "sampled_contact_through_turn": {
+        "failure": 0,
+        "success": 3,
+        "unknown": 0
+      }
+    },
+    "source_family": "ground_pickup_reference_252c10236e7109e5",
+    "applicability": {
+      "requested_initialization": "scene_ground_start",
+      "grasp_match": "not_established",
+      "new_execution_prediction": "unknown"
+    }
+  },
+  "selection": {
+    "grasp": "g01.p-120",
+    "reach_m": -0.015,
+    "height_m": 0.004,
+    "grasp_distance_error_mm": 3.3417999599699177,
+    "axis_error_deg": 0.2165113720159723,
+    "heuristic_cost": 0.711662266397178
+  },
+  "algorithm": "Closest coarse wrist-object position and shaft alignment among current generated grasps; C/IK admission, I tie break.",
+  "predictor": "Explicitly disabled by owner instruction; F unknown; no model inference.",
+  "experience_replay": false
+}
