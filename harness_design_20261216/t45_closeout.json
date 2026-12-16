@@ -1,0 +1,180 @@
+{
+  "schema": "t45_blind_task_closeout_v1",
+  "task": "t45_pepper_mill",
+  "status": "closed_incomplete_ordinary_grasp_slip",
+  "start_utc": "2026-12-16T08:42:28.940110Z",
+  "deadline_utc": "2026-12-16T09:12:28.940110Z",
+  "physical_completion_utc": "2026-12-16T09:02:55Z",
+  "closed_utc": "2026-12-16T09:04:32.309035+00:00",
+  "closed_within_original_budget": true,
+  "no_more_attempts": true,
+  "first_result_immutable": true,
+  "repair_result_immutable": true,
+  "original_and_repair_hashes_rechecked": true,
+  "attempts": [
+    {
+      "label": "first_choice",
+      "program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/program.py",
+      "program_sha256": "f1fd557f93fdcaf15c822ac634366cd6709dcc64843b2f6e198eb5166fbc3547",
+      "paired_keys_sha256": "f7d7b1a7dc9eec987fcabec4e005206f9459fdf4f7674d810fbdb5a90767e2b6",
+      "program_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_choice_hybrid_20261216/runs/t45_first_choice_hybrid_20261216/20261216T085405Z-448b5d74/source/program-result.json",
+      "program_result_sha256": "5f016a677a78e583cee87d422ef9bb8589b5a5e3b1fa769b6235114dafef8523",
+      "ticks_executed": 0,
+      "result": "prepare refused: tool envelope overlaps unselected geometry inside contact region",
+      "diagnostic": "Only offending current object95part311 box; seated bottom about4mm above its top violates existing5mm clearance. Conservative clearance refusal, not measured penetration.",
+      "ordinary_reached": false,
+      "s0_reached": false
+    },
+    {
+      "label": "sole_geometry_repair",
+      "program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/repair01_suspended_grind/program.py",
+      "program_sha256": "1444679ef855cb73592c8328068aeb254466276d77c677b88bfedfc683be43c6",
+      "paired_keys_sha256": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+      "program_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_bounded_clearance_repair_20261216/runs/t45_bounded_clearance_repair_20261216/20261216T085752Z-01fa3715/source/program-result.json",
+      "program_result_sha256": "0eb8161a953d4d247413abfc6e0f5bda085e5f9a30e7d807c5976829f559616b",
+      "ticks_executed": 0,
+      "result": "prepare refused: external S0 contact requires a finite supported shape",
+      "diagnostic": "Separate shared-contract issue involving unselected scene planes; no physical execution.",
+      "ordinary_reached": false,
+      "s0_reached": false
+    },
+    {
+      "label": "unchanged_repair_after_shared_plane_fix",
+      "program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/repair01_suspended_grind/program.py",
+      "program_sha256": "1444679ef855cb73592c8328068aeb254466276d77c677b88bfedfc683be43c6",
+      "paired_keys_sha256": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+      "program_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51/source/program-result.json",
+      "program_result_sha256": "e49bd7db6cba0ade3cc876a92a0bac6d4290d286a1e3f446d1364bf3e780bf8e",
+      "ticks_executed": 385,
+      "result": "grasp_slip",
+      "ordinary_reached": true,
+      "s0_reached": false,
+      "task_strategy_changed": false,
+      "only_physical_run": true
+    }
+  ],
+  "prepared_reference": {
+    "rows": 1671,
+    "reference_sha256": "4947968ed9bc492f2263bda2a70e40dc790de7b996b972f4c23bf5f2bcf24190",
+    "trajectory_digest": "9bea2a334d582b8b72a8cf7860b2d0b6720b7781d3b32e8a732353b2f443d957",
+    "duration_s": 33.42,
+    "minimum_planned_clearance_m": 0.00601846940856615,
+    "physical_rows_executed": 0,
+    "source": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51/trace/calls/call-000006-prepare-inhand-interval/output.json",
+    "source_sha256": "79b702c95fa9ba024d55a980c24e0877d4f58a3a82f9a89a3a952ee8cda98d9a",
+    "interpretation": "Planning acceptance only; no held-entry or S0 tracking evidence."
+  },
+  "ordinary_failure": {
+    "skill": "grasp_scripted",
+    "error_code": "grasp_slip",
+    "steps_executed": 385,
+    "verification_method": "depth",
+    "verification_passed": false,
+    "held": "no",
+    "target_left_place": true,
+    "points_in_hand": 0,
+    "hand_visible_fraction": 0.744,
+    "whole_object_geometry": "current_observation",
+    "source": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51/trace/calls/call-000010-grasp-scripted/output.json",
+    "source_sha256": "998e0a3b861cc2779a1211204274aafb50b9252fbf4857c10d7fbeb78e0587cc"
+  },
+  "s0_outcome": "unreached",
+  "s0_rows_executed": 0,
+  "s0_F_label": null,
+  "s0_F_label_reason": "No measured held entry or S0 execution; do not label this as an S0 failure.",
+  "ordinary_F": null,
+  "ordinary_F_scope": "not_applicable",
+  "ordinary_experience_used": false,
+  "physical_effect": {
+    "collar_placement": "unreached",
+    "clockwise_grinding": "unreached",
+    "release_in_collar": "unreached",
+    "near_completion": false,
+    "final_object_pose": "not present in the public grasp output; parent receipt may supply current geometry"
+  },
+  "repair_physical_implication": "The fixed reference leaves2mm above the floor while inside the collar and relies on ordinary release to settle. It has no validated loaded grinding effect and was never physically reached.",
+  "source_pins": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_contact_planes.json",
+    "sha256": "ea925fd04faca8b75dfce737340887c093695ebd127715d51442d0c7188afa77",
+    "change": "Handle unselected scene planes as oriented half-spaces retaining 5 mm rejection; finite part refusal includes public IDs. No physics/checkpoint/gate threshold change.",
+    "supersedes_runtime_pins": {
+      "path": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_gt_world.json",
+      "sha256": "b6debf2e2502d247787f9b8811e95d00e6fa937f1cc44096b77e65b42c8d3e29"
+    },
+    "boundary_source_sha256": {
+      "handson_bridge/s0_geometry.py": "6d73e10b671dec0db7a807af6c5ca01f12dc80a62e756715064e0760fba95a6b",
+      "handson_bridge/s0_interval.py": "7119bd3dd14e3c0cea714462e9e0076eb567f88d121c407253c5f48497df1ceb",
+      "handson_bridge/s0_physics.py": "835928da09dc42f475a216e4661caa65215663db1515d50cabe6f4fecc4e8630",
+      "handson_bridge/simulator_perception.py": "df57f12ad5616c770a22f76111cf2d338f7f06b08c95e3d5cbd4775076efe111",
+      "handson_bridge/skill_server.py": "06f360060c1d05d4c4cccd22e0657d4720b329117d911a27b5e8f5e01ce73ef3",
+      "handson_bridge/skill_wire.py": "8abd2843a842376e1bcd79a6f1dbd2ee8a0a48a626dd2f4af68e1d89520bbeb7",
+      "s0/checkpoints/s0_link64_v25/model_39999.pt": "cb14ed966d6046d2d2a6deeaaf3c914dbf3560147d6e2d6eb8fa5dd9a8856b8e",
+      "s2/PROCEDURE.md": "15fc0b5fd968727a8c48f8282fe41e44c3e6f7046da3ac64916579f112cb4f0b",
+      "s2/dexharness/cap/AGENTS.md": "661a5167bb0ef2a43a6842da58f1c7505fbd950f8e7e8b660f781746cefad70c",
+      "s2/dexharness/cap/adapters/rig.py": "e042c4866097486b6bc67dc5f2d6e686f7eb5767e1c0c9b4ef523e6b3dfa8b73",
+      "s2/dexharness/cap/adapters/wire_codec.py": "24b65be5becfdc744be3dc1ada47b182aebc42563903faaa0dfa86804501bb14",
+      "s2/dexharness/cap/agent/session.py": "25e2372068b1bf66a52867c87b843051972968ad3dcc805d78eb16d906a294db",
+      "s2/dexharness/cap/api.py": "3186835c26cba55c933d397f51c050a0a9ac24a60806bf0e40b3c2c734e9d5eb",
+      "s2/dexharness/cap/contracts.py": "7dfb94b92daed8307276c8170d5c592302be3912cfbd9f3ad22c1aaf2799bd3d",
+      "s2/dexharness/cap/controller_policy.py": "fd254f238de2246ecb6da2f22bd33397dfd46f7499303bcefb6a232368738b78",
+      "s2/dexharness/cap/geometry.py": "efcabcdc3df6bc894e323d83d9038aaaa63a6fc63245c5e5632c88ef32a1c615",
+      "s2/dexharness/cap/learning.py": "821d88de2dcf399719725eac2989fb1854bb1ede9c8e7690a31bebebb50fedc8",
+      "s2/dexharness/cap/providers/collision.py": "3e03f7d9a6edf7e3eb27b81e7248c8b856b30b22e9256b116c53c2624516d34b",
+      "s2/dexharness/cap/providers/ik.py": "92fa43d60c9dd743a9b59007de24f2bdad6b017cccb98849f996366fea7e0522",
+      "s2/dexharness/cap/providers/perception.py": "ffb4ba6a1362bf684cad91888e47e1041d9de7b4bf29c34ebb94265b5f50ac48",
+      "s2/dexharness/cap/providers/planner.py": "31b59e5ef82a634152b1b1dc412d43d6e738dc7f6ded2154a7e297323b1e7ada",
+      "s2/dexharness/cap/providers/simulator.py": "e15dcf36969d2608aa40e06e239a1a4ef738887860e414f2e06fae0b29b8b759",
+      "s2/dexharness/cap/providers/world.py": "b89726d531822494375f2ee14abb341a8a53ea064b54ffadeb63643047021e77",
+      "s2/dexharness/cap/registry.py": "976339db56b55456e1bf4e8e146a83dacb7a061713f614057a5e5d9bfa805abd",
+      "s2/dexharness/cap/run.py": "948e66b12b9fd08c1fb09a38b47a05b9f091769973f4a78403c4f5c502022188",
+      "s2/dexharness/cap/runtime.py": "f4ed3a8826d9a3c08411b26e7fe30daacaa6a3e088806855e2a0739b5f3f49da",
+      "s2/dexharness/cap/s0_interval.py": "7fd14aad383cf6cb0180471943226f940687289aff78e5e79dd7b9d6964f4fd1",
+      "s2/dexharness/cap/skills/library.json": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0",
+      "s2/dexharness/cap/tools/slots.py": "cd2a9cc53ee901f1d5df75466ab73b61180708544347b909502b3957826517d1",
+      "s2/outputs/harness_round/s0skill/tracknet/AGENTS.md": "b5484aa6751eead7433dc689764d37d769540c71d63e6afd827c84c762d7f62a",
+      "s2/outputs/harness_round/s0skill/tracknet/atlas/experience/93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec/manifest.json": "23bc14f389495d897052a3e65df2d2b47aba974c6876b62003717eaf4ed15670"
+    }
+  },
+  "frozen_artifacts": {
+    "first": {
+      "program.py": "f1fd557f93fdcaf15c822ac634366cd6709dcc64843b2f6e198eb5166fbc3547",
+      "plan.json": "bad2f6bd48a8b9d394678fe6b684ae599b4f3ade144af437cc79ae02f2c21676",
+      "paired_keys.json": "f7d7b1a7dc9eec987fcabec4e005206f9459fdf4f7674d810fbdb5a90767e2b6",
+      "planning_inputs.json": "81aaba811265e3b69899582e13b384f4e05e64ad6ea248d115feb76c42d2a346",
+      "full_geometry_grasp.json": "7ecac25395c6ae1439cdb4501b3453df597cdd012a83a413117511c9f42fd1be",
+      "nominal_selection.json": "0504233fe73145574b4dd40445d63ab773781b16fd353d7ff2e9efad714a913f",
+      "s0_guidance_used.json": "daa2734947ccb0e642055377cd856b89d8d148502bfcda41251df49e9aba008e",
+      "fixed_ik_requests_close.json": "e74ff30388006b6f1915bda001f42ed4a3b67452142970b1e6c34d882153158c"
+    },
+    "repair": {
+      "program.py": "1444679ef855cb73592c8328068aeb254466276d77c677b88bfedfc683be43c6",
+      "plan.json": "03ac180e6e81a587c3606c5fe41b73f4bd1ccfb1d64aa5915a8de8fbab9a2e78",
+      "paired_keys.json": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+      "planning_inputs.json": "57fd75408a58d7224e80d7f101909da726ed33d51ab66eaea9b0e0b962591768",
+      "full_geometry_grasp.json": "7ecac25395c6ae1439cdb4501b3453df597cdd012a83a413117511c9f42fd1be",
+      "nominal_selection.json": "0504233fe73145574b4dd40445d63ab773781b16fd353d7ff2e9efad714a913f",
+      "s0_guidance_used.json": "daa2734947ccb0e642055377cd856b89d8d148502bfcda41251df49e9aba008e",
+      "fixed_ik_requests_close.json": "e74ff30388006b6f1915bda001f42ed4a3b67452142970b1e6c34d882153158c",
+      "repair_basis.json": "13cad1814c0aa8bbdfade6586474c21c9eb12289657fc260b864ac5e6856d649"
+    }
+  },
+  "ordinary_lesson": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/ordinary_lesson.json",
+    "sha256": "06d35c9aa3591654718f75992196938a77a2b2f80b33eeecf7a51e67a198f41e",
+    "pool": "ordinary only"
+  },
+  "checks_completed": [
+    "Public phase traces read",
+    "Original and repaired file seals verified",
+    "Final prepared reference identity recorded",
+    "Only physical run separated from two static refusals",
+    "Original deadline retained"
+  ],
+  "checks_skipped": [
+    "No further native attempt",
+    "No alternate grasp or reference selection",
+    "No private judge/contact state or implementation inspection",
+    "No causal inference from wide-view video"
+  ],
+  "risk": "Task incomplete. Capture failed before collar placement, and S0 effectiveness remains unknown."
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "actual_task_result",
+  "task_id": "t45_pepper_mill",
+  "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51",
+  "motion_ticks": 385,
+  "status": "ordinary_grasp_slip",
+  "failure_phase": "ordinary_grasp_lift",
+  "frozen_s0_prepare_succeeded": true,
+  "S0_prepared_rows": 1671,
+  "S0_call_reached": false,
+  "S0_entered": false,
+  "S0_motion_ticks": 0,
+  "S0_labels": null,
+  "F_training_label": null,
+  "task_success": false,
+  "provisional_pass": false,
+  "source_stable": true,
+  "completed_utc": "2026-12-16T09:02:55.608429+00:00",
+  "public_program_result_sha256": "e49bd7db6cba0ade3cc876a92a0bac6d4290d286a1e3f446d1364bf3e780bf8e",
+  "record_sha256": "a8f58dd8461b7bf3be5e3066f817488920f94385bab28fb1c1a128c27037a6d2",
+  "video": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51/episode.mp4",
+    "sha256": "bf225990c842720935a4500469071ae0cbf44620616bda741f3a266438c77cbd",
+    "bytes": 678846,
+    "frames": 193,
+    "fps": 25.0
+  },
+  "error": {
+    "$type": "ApiError",
+    "code": "execution_failed",
+    "details": {
+      "exception_type": "AssertionError"
+    },
+    "message": "program execution failed: AssertionError: ('grasp', ApiError(code=<ErrorCode.GRASP_SLIP: 'grasp_slip'>, message='the target left its place and the hand is seen empty: it is not held', recoverable=True, details=mappingproxy({'place_visible_fraction': 0.7822222222222223, 'place_seen_through_fraction': 0.45222222222222225, 'place_still_fraction': 0.33, 'place_hidden_by_robot_fraction': 0.0, 'place_hidden_by_nearer_fraction': 0.21777777777777776, 'place_left': True, 'hand_visible_fraction': 0.744, 'hand_visible_min': 0.5, 'points_in_hand': 0, 'extent_in_hand_m': None, 'finger_stall_rad': 0.0805067381545466, 'finger_flexion_rad': 1.0193178801881262, 'finger_stalls_rad': (0.2493, 0.0034, 0.0, 0.0693, 0.0805), 'fingers_stalled_n': 3, 'fingertip_force_n': (4.484, 1.007, 2.256, 1.686, 2.654), 'fingertips_loaded': 5, 'fingers_gripping': 5, 'grip_loaded': True, 'grip_loaded_by': ('finger_stall', 'fingertip_force'), 'seen_in_hand': False, 'finger_stall_min_rad': 0.02, 'fingers_stalled': True, 'approach_contacts_felt': 0, 'lift_m': 0.2, 'stall_wait_ticks': 25, 'target_seen_in_place': False, 'whole_object_geometry': 'current_observation', 'in_hand_source': 'carried', 'held': 'no'})))",
+    "recoverable": true
+  },
+  "S0_experience_outcome": null,
+  "public_skill_result_sha256": "998e0a3b861cc2779a1211204274aafb50b9252fbf4857c10d7fbeb78e0587cc",
+  "remaining_gap": "Depth verification reports target displaced and empty hand. Collar placement, three grinding turns and release were unreached.",
+  "ordinary_skill_learning": "Nominal whole-path geometry/IK acceptance and five loaded fingertips did not establish retained object capture. Verify actual capture before dependent carry or S0 stages; the exact slip mechanism is unresolved.",
+  "selection_note": "The only physical result after two preserved static refusals. One 2 mm clearance repair was frozen before motion; shared plane handling was corrected without further task-strategy change.",
+  "video_review": "Six original frames reviewed. Wide camera shows approach, closure and lift but does not resolve the exact contact or loss mechanism; empty hand is reported by public depth verification.",
+  "first_attempt_case": "t45_first_choice_hybrid_20261216",
+  "prepared_reference": {
+    "rows": 1671,
+    "reference_sha256": "4947968ed9bc492f2263bda2a70e40dc790de7b996b972f4c23bf5f2bcf24190",
+    "trajectory_digest": "9bea2a334d582b8b72a8cf7860b2d0b6720b7781d3b32e8a732353b2f443d957",
+    "duration_s": 33.42,
+    "minimum_planned_clearance_m": 0.00601846940856615,
+    "physical_rows_executed": 0,
+    "source": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_unchanged_shared_plane_fix_20261216/runs/t45_unchanged_shared_plane_fix_20261216/20261216T090155Z-ee12da51/trace/calls/call-000006-prepare-inhand-interval/output.json",
+    "source_sha256": "79b702c95fa9ba024d55a980c24e0877d4f58a3a82f9a89a3a952ee8cda98d9a",
+    "interpretation": "Planning acceptance only; no held-entry or S0 tracking evidence."
+  },
+  "source_pins": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_contact_planes.json",
+    "sha256": "ea925fd04faca8b75dfce737340887c093695ebd127715d51442d0c7188afa77"
+  },
+  "closeout": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/closeout.json",
+    "sha256": "9ac976f0a3c02275bb94b562c2b02ed27ae8fd546601d406ac68f40a82e9fdf4"
+  },
+  "ordinary_lesson": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/ordinary_lesson.json",
+    "sha256": "06d35c9aa3591654718f75992196938a77a2b2f80b33eeecf7a51e67a198f41e",
+    "pool": "ordinary only"
+  }
+}

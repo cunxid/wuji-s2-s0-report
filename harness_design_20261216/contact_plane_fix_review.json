@@ -1,0 +1,25 @@
+{
+  "original": {
+    "status": "refused",
+    "message": "the tool envelope overlaps unselected geometry inside the contact region (object 95, part 311)",
+    "keyfile": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/paired_keys.json",
+    "key_sha256": "f7d7b1a7dc9eec987fcabec4e005206f9459fdf4f7674d810fbdb5a90767e2b6",
+    "reference_rows": 1671
+  },
+  "repair01": {
+    "status": "passed",
+    "keyfile": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t45_first_development/repair01_suspended_grind/paired_keys.json",
+    "key_sha256": "aa7ed22c0da7d8f6caa7099838b20e8b96174259af1f8480a9e4e351fb9f6efb",
+    "reference_rows": 1671
+  },
+  "unsupported_kind": {
+    "status": "refused",
+    "message": "external S0 contact requires a finite supported shape"
+  },
+  "scope": "Pure offline helper checks on current public geometry and already-authored paired references. No policy, physics step, model compilation or task rerun. Passing this isolation check is not full preparation, grasp or physical task qualification.",
+  "old_source_sha256": "0f1dd30f04b404e52a6e88547590d21fa264ae491135a77c35e7050f16e58ba8",
+  "new_source_sha256": "7fd14aad383cf6cb0180471943226f940687289aff78e5e79dd7b9d6964f4fd1",
+  "test_source_sha256": "442074b30b817fecedf50cbd7c8fd04e62eff40d39b8484c67542969e5d33808",
+  "parent_reported_test_result": "73 focused external-contact and interval tests PASS; nine plane cases first failed on prior source. This review did not repeat suite.",
+  "review": "No blocking issue. min signed distance is dot(where(n>=0, lower, upper)-plane_origin,n); rotation local +Z matches existing GT-world positive-free half-space. <=0.005 preserves clearance. Branch applies planes globally, conservatively; it grants no selected-plane permission and leaves unsupported finite kinds fail closed."
+}

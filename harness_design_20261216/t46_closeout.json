@@ -1,0 +1,94 @@
+{
+  "schema": "s2_bounded_task_closeout_v1",
+  "task": "daily50_t46_table_leg",
+  "attempt_label": "t46_first_development",
+  "status": "closed_without_physical_execution",
+  "closed_reason": "Four read-only acquisition candidates were refused. The operator closed the bounded search before motion; no supported acquisition had been selected.",
+  "registered_at": "2026-12-16T08:35:56.842848Z",
+  "deadline": "2026-12-16T09:05:56.842848Z",
+  "closed_at": "2026-12-16T08:40:18.487135Z",
+  "elapsed_wall_seconds": 261.644,
+  "budget_seconds": 1800,
+  "readonly_candidates": [
+    {
+      "name": "top_long_axis_neg120",
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t46_grasp_preview_batch1/preview_result1.json",
+      "result_sha256": "3371bbf63ddc3d6f6689edcc59292977425b2e25d3b0332424133dbb9fe1bfab",
+      "accepted": false,
+      "error_code": "reach_limit",
+      "message": "target does not fit between the flange clearance and cupped fingertip reach",
+      "scope": "readonly_nominal_planning_only"
+    },
+    {
+      "name": "top_long_axis_pos60",
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t46_grasp_preview_batch1/preview_result2.json",
+      "result_sha256": "1ae2c1c4d18f6fe2d011ad7b9ff92469a5a7adb347f88c933610e697ece6f630",
+      "accepted": false,
+      "error_code": "reach_limit",
+      "message": "target does not fit between the flange clearance and cupped fingertip reach",
+      "scope": "readonly_nominal_planning_only"
+    },
+    {
+      "name": "top_cross_axis_neg30",
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t46_grasp_preview_batch1/preview_result3.json",
+      "result_sha256": "1a9c740e3a18f777d577b4be4f524cecbcb8103e56adc4758c3b70accfb951c9",
+      "accepted": false,
+      "error_code": "planning_failed",
+      "message": "on the path of segment 1 (linear) the wrist flange (attachment_right) is 4.5 mm from the scene seen in the depth images with the hand posture commanded:cup; 5.0 mm of clearance are required; the scene there (world_excluded_0) is object #79 of the marked picture (the target this skill excluded for its contact segments)",
+      "scope": "readonly_nominal_planning_only"
+    },
+    {
+      "name": "cap_side_overhang_region",
+      "result_path": "s2/outputs/harness_round/geometry_integration_20261216/t46_grasp_preview_overhang/preview_result1.json",
+      "result_sha256": "8337d54c0e2cfe538151a06903ad129f53158b8aeed72f82c5088f2643a30887",
+      "accepted": false,
+      "error_code": "ik_unreachable",
+      "message": "no inverse-kinematics solution: the best seed stays 0.8 mm and 0.5 degrees from the pose; joint 7 at the limit",
+      "scope": "readonly_nominal_planning_only"
+    }
+  ],
+  "task_motion_ticks": 0,
+  "source_stable": true,
+  "rehearsal": false,
+  "physical_attempt_count": 0,
+  "first_physical_attempt": null,
+  "best_observed_physical_result": null,
+  "first_best_explanation": "Every preview refused before motion. There is no physical result or video to rank, preserve as first, or select as best. The first read-only refusal and all later refusals remain separately referenced.",
+  "native_video": null,
+  "native_record_sha256": null,
+  "automatic_task_verdict": "not_run",
+  "physical_task_success": "unmeasured",
+  "near_completion_provisional_pass": false,
+  "failure_phase": "ordinary_acquisition_readonly_planning",
+  "remaining_gap": "The loose leg remains in its initial rest pose; pickup, socket engagement, 1080-degree screw rotation, 6 mm advance, and release were not attempted.",
+  "ordinary_learning": "ordinary_lesson.json",
+  "s0": {
+    "selected_skill": "inhand_reorient",
+    "execution_reached": false,
+    "outcome_label": null,
+    "experience_manifest": "s2/outputs/harness_round/s0skill/tracknet/atlas/experience/93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec/manifest.json",
+    "new_experience_samples": 0
+  },
+  "F": {
+    "ordinary": null,
+    "ordinary_scope": "not_applicable",
+    "s0_interval": null,
+    "s0_status": "unknown_held_entry_model_unvalidated",
+    "new_training_labels": 0
+  },
+  "exact_geometry_binding": {
+    "path": "s2/outputs/harness_round/geometry_integration_20261216/t46_loader/loader_binding.json",
+    "status": "engineering_only",
+    "physical_validation": false,
+    "mesh_sha256": "a3a62992bcae0856f3472d7d9c10bce0263c808ace258c2051df86064296c766"
+  },
+  "unexecuted_intended_sequence": "intended_sequence.json",
+  "full_frozen_executable_program": null,
+  "dense_reference_artifacts": null,
+  "not_generated_reason": "Operator explicitly closed the task after the final acquisition refusal; further program/reference work was not authorized.",
+  "limitations": [
+    "These four specific planning refusals do not establish physical impossibility or exhaust all possible grasps.",
+    "No runtime/shared-source code was changed, collision margin relaxed, scene reset performed, or physical grasp verified.",
+    "No judged-side input, task metadata, hidden success predicate, historical task plan, historical trajectory, or implementation body/comment/docstring was inspected."
+  ]
+}

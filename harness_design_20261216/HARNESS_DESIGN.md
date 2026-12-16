@@ -8,25 +8,24 @@
 
 ## 2026-12-16 · Overnight plan {#overnight-20261216}
 
-**当前状态：本轮已启动 32 / 50 个任务；实际动作涉及 8 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。30 项关闭、2 项进行中、18 项排队；已关闭任务中 22 项在动作前停止。** 关闭不等于通过。
+**当前状态：本轮已启动 33 / 50 个任务；实际动作涉及 10 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。33 项关闭、0 项进行中、17 项排队；已关闭任务中 23 项在动作前停止。** 关闭不等于通过。
 
-**预算快照（2026-12-16T08:39:14.231108+00:00）：** 50 项中 30 项已关闭、2 项进行中、18 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（2026-12-16T09:05:51.836643+00:00）：** 50 项中 33 项已关闭、0 项进行中、17 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
-| 进行中任务 | 累计开始（UTC） | 截止（UTC） | 时间依据 |
-| --- | --- | --- | --- |
-| t34_crush_crackers | 2026-12-16T08:39:14.231108+00:00 | 2026-12-16T09:09:14.231108+00:00 | 启动登记 |
-| t46_table_leg | 2026-12-16T08:35:56.842848+00:00 | 2026-12-16T09:05:56.842848+00:00 | 启动登记 |
 
 
 | 最新项 | 实际结果与证据 | 剩余差距 / 处理 |
 | --- | --- | --- |
-| t42 洗洁精 | [首试原始视频](t42.html)：383 ticks，瓶体被推倒、手抬起后为空，grasp_slip；376 行 S0 参考准备通过但未执行。 | 已关闭；首试也是唯一 / 最佳实际结果，无成功效果。唯一 open 预姿态修复被 1.576 mm / 要求 5 mm 的原有路径门槛拒绝，0 ticks。[closeout](t42_closeout.json)。 |
-| t25 鱼食 | [原始首试](t25_first_result.json)在参考准备阶段 IK 拒绝（0.6 mm / 0.4°，关节 6 到限），0 ticks。 | 已关闭；一次腕姿 / 路径只读修复仍只有 18.551 mm 手指 / 罩体净空，要求 20 mm。无实际视频、最佳物理结果或近完成；[closeout](t25_closeout.json)与[分流学习](t25_lessons.md)保留。 |
-| t46 桌腿 | 首批 3 个[抓取检查](t46_grasp_preview_validation.json)及最后一个[悬伸区域检查](t46_overhang_validation.json)均拒绝，全部 0 ticks；最后 IK 残差 0.766 mm / 0.506°，关节 7 到限。 | 已完成本轮有界检查，关闭状态按上方账本；无实际视频或 S0 结果。[精确绑定](t46_loader_binding.json)与[离线验证](t46_loader_validation.json)不授予物理资格。 |
-| t34 压碎饼干 | 新鲜[LOOK](t34_capture_receipt.json)完成，来源稳定、0 ticks。 | 新任务已登记原始 30 分钟截止时间，尚无实际动作或任务结果。 |
-| 保留证据 | [t10](t10.html)、[t18](t18.html)、[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)的首次 / 最佳 / 执行最远及原始视频保持原样。[t41 关闭记录](t41_closeout.json)保留。 | **关闭不等于通过。每任务累计最多 30 分钟，首试与最佳分开；未进入 S0 不生成 S0 / F 标签。** 历史主人接受记录不变。 |
+| t34 压碎饼干 | [原始视频与首试 / 最佳](t34.html)：原启动存储中断，未进入程序执行器；同一冻结程序的恢复运行执行 340 ticks 后 grasp_slip，公开深度报告手中为空。 | 已关闭；原视频前方视角遗漏大部分抓取；页面另列同一 recorded motion 的辅助相机，0 物理步、当前外观、hook 外观未重放，不能据此判定外观效果。未滚压 / 压碎，S0 未选择；[closeout](t34_closeout.json)保留原始基础设施失败与唯一物理结果。 |
+| t45 胡椒磨 | [首试、唯一实际视频与最佳](t45.html)：原始两次准备拒绝均为 0 ticks；共享平面修复后沿用同一冻结几何修复，1671 行参考准备通过，普通抓取 385 ticks 后 grasp_slip / 手空，S0 执行 0 行。 | 已关闭；未入套环、研磨或释放，无近完成。唯一几何修复与共享代码修复分开，首试保留；[closeout](t45_closeout.json)及[普通技能记录](t45_ordinary_lesson.json)不生成 S0 / F 标签。 |
+| t46 桌腿 | 4 个只读抓取检查均拒绝，全部 0 ticks；[closeout](t46_closeout.json)已保存。 | 已关闭，无实际视频、最佳物理结果或 S0 标签。 |
+| 保留证据 | [t42](t42.html)、[t10](t10.html)、[t18](t18.html)、[t35](t35.html)、[t17](t17.html)、[t22](t22.html)、[t27](t27.html)、[t49](t49.html)的首次 / 最佳 / 执行最远及原始视频保持原样；[t25 closeout](t25_closeout.json)保留。 | **关闭不等于通过。每任务累计最多 30 分钟，首试与最佳分开；未进入 S0 不生成 S0 / F 标签。** 历史主人接受记录不变。 |
 
-**新绑定与静态范围：**[t42 身份绑定](t42_loader_loader_binding.json)和[t25 身份绑定](t25_loader_loader_binding.json)保留当前精确几何与 loader 路由；[t42 校验](t42_loader_validation.json) / [t25 校验](t25_loader_validation.json)分别拒绝 14 / 23 个身份负对照。它们未读取或重放 clip 动作，离线通过不授予物理资格；当前 31 项运行源码 pin 未变。
+**存储事件与恢复：**[操作员事件回执](storage_incident_receipt.json)记录 ENOSPC 后清理 30 个 pip 下载缓存文件和两个干净、已推送的临时报表 worktree，释放约 4.0 GiB；对应提交保留，未删除数据集、检查点或原始结果，未终止他人进程。[t34 恢复回执](t34_storage_recovery_receipt.json)保存原始部分产物、未改变的冻结身份及启动器 6 项边界自检。新增磁盘保护要求启动前至少 3072 MiB 空闲，运行中低于 1024 MiB 安全停止所属任务。存储恢复本身未改 31 项边界源码、任务预算、接触 / 物理门槛或结果口径。
+
+**共享接触平面修复：**[验证回执](contact_plane_fix_validation_receipt.json)与[独立复核](contact_plane_fix_review.json)记录 73 项软件检查通过（含 9 项平面边界用例，原实现的回归检查失败）。S0 准备将未选平面按半空间检查；原首试的 part 311 重叠仍拒绝，已冻结的抬高 2 mm 修复通过隔离及完整准备，随后实际普通抓取失败；未知形状继续拒绝。未改变 checkpoint、物理参数或净空门槛，也未授予物理资格。31 项边界源码中仅 `s0_interval.py` 改变；[此前 GT-world pin](gt_world_runtime_pins.json)与[当前 pin](runtime_pins.json)分开保存。
+
+**新绑定与静态范围：**[t42 身份绑定](t42_loader_loader_binding.json)和[t25 身份绑定](t25_loader_loader_binding.json)保留当前精确几何与 loader 路由；[t42 校验](t42_loader_validation.json) / [t25 校验](t25_loader_validation.json)分别拒绝 14 / 23 个身份负对照。它们未读取或重放 clip 动作，离线通过不授予物理资格；绑定对应的历史运行身份保留；当前源码 pin 的独立更新见下方平面修复。
 
 **操作员只读审计，不作 planner 输入：**[ordinary → S0 审计](ordinary_s0_entry_audit.md)未发现因果身份映射错误；[末 tick 接触摘录](ordinary_s0_entry_contact_excerpt.json)显示 t10 / t17 同时接触上游腕部附件，支持外部支撑导致 retention 拒绝的假设。摘录跨该 tick 子步聚合，缺少准确 gate 瞬时快照，不能证明当时的接触数或唯一原因；pose 偏差独立阻止入口。[预姿态审计](preshape_transition_audit.md)及[公开证据](preshape_transition_evidence.json)确认 t41 检查的是请求的 cup，而不是旧 open 手姿；诊断名称有误导性，碰撞拒绝本身未被推翻。两项审计均无源码修复、门槛放宽或新增 S0 资格。
 
@@ -60,7 +59,7 @@
 
 首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[grasp-preshape 历史快照](grasp_preshape_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 GT-world 快照，不能倒填成旧实验版本。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛；完整任务启动前要求 28 GiB 空闲显存，包含两份保守任务估计与 4 GiB 余量，不足就排队或降低并发。只读 CPU 采集沿用独立门槛。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[surface-release 历史快照](surface_release_runtime_pins.json)亦保留；[contact-travel 历史快照](contact_travel_runtime_pins.json)亦保留；[grasp-preshape 历史快照](grasp_preshape_runtime_pins.json)亦保留；[GT-world 历史快照](gt_world_runtime_pins.json)亦保留；[当前运行身份](runtime_pins.json)更新为 contact-plane 快照，不能倒填成旧实验版本。
 
 <details><summary>共享软件更新与物理边界</summary>
 
@@ -782,7 +781,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `s2/outputs/harness_round/s0skill/tracknet/runner/S2_PLAN.md` | Legacy stationary turn restrictions · SHA `a032f1aa6757` |
 | `s0/README.md` | Current checkpoint and reference modes · SHA `24dee4b2baf1` |
 | `s0/v25/source/src/wuji_mjlab/tasks/single_hand_tracking/mdp/s0_mixed.py` | Full/object reference masking · SHA `00c151ca3465` |
-| `s2/dexharness/cap/s0_interval.py` | Overnight implementation · SHA `0f1dd30f04b4` |
+| `s2/dexharness/cap/s0_interval.py` | Overnight implementation · SHA `7fd14aad383c` |
 | `s2/dexharness/cap/learning.py` | Overnight implementation · SHA `821d88de2dcf` |
 | `handson_bridge/s0_interval.py` | Overnight implementation · SHA `7119bd3dd14e` |
 | `handson_bridge/s0_geometry.py` | Overnight implementation · SHA `6d73e10b671d` |

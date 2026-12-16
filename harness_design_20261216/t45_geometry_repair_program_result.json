@@ -1,0 +1,241 @@
+{
+  "$type": "ProgramExecutionResult",
+  "calls": [
+    {
+      "$type": "CallTrace",
+      "duration_s": 1.3499697837978601,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": null,
+      "index": 0,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": []
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "cameras": [
+          "head"
+        ],
+        "tick": 0,
+        "type": "DexObservation"
+      },
+      "positional_count": 0,
+      "provider": null,
+      "result_type": "DexObservation",
+      "tool": "get_observation"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.09601437603123486,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": "world",
+      "index": 1,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "length": 3,
+            "type": "str"
+          }
+        ]
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "type": "LocalizationResult"
+      },
+      "positional_count": 2,
+      "provider": null,
+      "result_type": "LocalizationResult",
+      "tool": "localize_object"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.028805674985051155,
+      "error_message": null,
+      "error_type": null,
+      "failure_code": null,
+      "frame": "world",
+      "index": 2,
+      "inputs_summary": {
+        "keywords": {},
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "length": 3,
+            "type": "str"
+          }
+        ]
+      },
+      "keyword_names": [],
+      "label": null,
+      "ok": true,
+      "outputs_summary": {
+        "ok": true,
+        "type": "LocalizationResult"
+      },
+      "positional_count": 2,
+      "provider": null,
+      "result_type": "LocalizationResult",
+      "tool": "localize_object"
+    },
+    {
+      "$type": "CallTrace",
+      "duration_s": 0.19631091505289078,
+      "error_message": "external S0 contact requires a finite supported shape",
+      "error_type": "ValueError",
+      "failure_code": null,
+      "frame": null,
+      "index": 3,
+      "inputs_summary": {
+        "keywords": {
+          "clip_id": {
+            "length": 131,
+            "type": "str"
+          },
+          "expected_arm_joints": {
+            "item_types": [
+              "float"
+            ],
+            "length": 7,
+            "type": "list"
+          },
+          "history_ticks": {
+            "type": "int",
+            "value": 8
+          },
+          "interval_id": {
+            "length": 30,
+            "type": "str"
+          },
+          "joint_tolerance_rad": {
+            "type": "float",
+            "value": 0.15
+          },
+          "mesh_sha256": {
+            "length": 64,
+            "type": "str"
+          },
+          "object_class": {
+            "length": 19,
+            "type": "str"
+          },
+          "position_tolerance_m": {
+            "type": "float",
+            "value": 0.01
+          },
+          "recipe_path": {
+            "length": 81,
+            "type": "str"
+          },
+          "rotation_tolerance_deg": {
+            "type": "float",
+            "value": 10.0
+          },
+          "speed_limit_m_s": {
+            "type": "float",
+            "value": 0.1
+          },
+          "spin_limit_rad_s": {
+            "type": "float",
+            "value": 1.0
+          },
+          "surface": {
+            "frame": "world",
+            "object_class": "tbar110_local_mocap",
+            "point_count": 724,
+            "segment_id": 92,
+            "type": "ObjectEstimate"
+          },
+          "surface_part_ids": {
+            "item_types": [
+              "int"
+            ],
+            "length": 34,
+            "type": "list"
+          },
+          "transition_ticks": {
+            "type": "int",
+            "value": 10
+          }
+        },
+        "positional": [
+          {
+            "cameras": [
+              "head"
+            ],
+            "tick": 0,
+            "type": "DexObservation"
+          },
+          {
+            "type": "PairedReference"
+          },
+          {
+            "frame": "world",
+            "object_class": "dengpao48h138_local_mocap",
+            "point_count": 900,
+            "segment_id": 90,
+            "type": "ObjectEstimate"
+          }
+        ]
+      },
+      "keyword_names": [
+        "clip_id",
+        "expected_arm_joints",
+        "history_ticks",
+        "interval_id",
+        "joint_tolerance_rad",
+        "mesh_sha256",
+        "object_class",
+        "position_tolerance_m",
+        "recipe_path",
+        "rotation_tolerance_deg",
+        "speed_limit_m_s",
+        "spin_limit_rad_s",
+        "surface",
+        "surface_part_ids",
+        "transition_ticks"
+      ],
+      "label": null,
+      "ok": false,
+      "outputs_summary": null,
+      "positional_count": 3,
+      "provider": null,
+      "result_type": null,
+      "tool": "prepare_inhand_interval"
+    }
+  ],
+  "error": {
+    "$type": "ApiError",
+    "code": "execution_failed",
+    "details": {
+      "exception_type": "ValueError"
+    },
+    "message": "program execution failed: ValueError: external S0 contact requires a finite supported shape",
+    "recoverable": true
+  },
+  "ok": false,
+  "result": null,
+  "stdout": ""
+}
