@@ -1,8 +1,8 @@
 {
   "schema": "daily50_overnight_progress_v1",
   "date": "2026-12-16",
-  "updated_utc": "2026-12-16T07:00:14.988056+00:00",
-  "stage": "t24_t26_closed_t17_t22_fresh_planning",
+  "updated_utc": "2026-12-16T07:17:38.425299+00:00",
+  "stage": "four_physical_tasks_no_complete_effect_t35_planning",
   "counting": "This round only; historical first attempts and accepted records are preserved separately.",
   "tasks": [
     {
@@ -171,13 +171,66 @@
     },
     {
       "task_id": "t17_shape_sorter",
-      "status": "fresh_planning",
-      "attempts": [],
-      "budget_status": "active",
+      "status": "ordinary_pickup_retained_but_frozen_s0_entry_refused",
+      "attempts": [
+        {
+          "kind": "first_full_chain_stopped_before_motion",
+          "task_id": "t17_shape_sorter",
+          "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_first_execution_hybrid_20261216/runs/t17_first_execution_hybrid_20261216/20261216T070742Z-9a1a08fd",
+          "program_sha256": "4e9ebea70dd74b5ddf9e5bfe579b61ed10735ebc0b8b414b0588c4bd064305c9",
+          "motion_ticks": 0,
+          "S0_reached": false,
+          "S0_labels": null,
+          "F_training_label": null,
+          "status": "nominal_release_clearance_refused_before_motion",
+          "failure_phase": "ordinary_release_static_precheck",
+          "failure": "Finger2link4 clearance16.605454mm versus20mm required;11IKsolutions. DiagnosticobjectID not treated as reliable semantic identity.",
+          "source_stable": true,
+          "task_effect": "unobserved",
+          "record_sha256": "fd81e617ed1272464cd3106ea74667ae2635463f7a3202d54bf32ca7770411ff",
+          "public_program_result_sha256": "f8bdec9d271ab3f70c16df7b220861a64322298a0d5532f924d6b7d30beaf268",
+          "one_bounded_repair_authorized": true,
+          "task_deadline_utc": "2026-12-16T07:29:41.942455+00:00"
+        },
+        {
+          "label": "t17_release_clearance_repair_hybrid_20261216",
+          "kind": "bounded_development_repair",
+          "task_id": "t17_shape_sorter",
+          "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_release_clearance_repair_hybrid_20261216/runs/t17_release_clearance_repair_hybrid_20261216/20261216T071027Z-35f4d9c2",
+          "program_sha256": "a1a0d5f118489e0283c6c0150f996c838948b07161f7fee531fa6e3b6117ab62",
+          "motion_ticks": 351,
+          "ordinary_acquisition_observed": true,
+          "S0_call_reached": true,
+          "S0_entered": false,
+          "S0_motion_ticks": 0,
+          "S0_labels": null,
+          "F_training_label": null,
+          "status": "ordinary_pickup_retained_but_frozen_s0_entry_refused",
+          "failure_phase": "ordinary_to_S0_entry",
+          "entry_position_error_m": 0.04820019510375156,
+          "entry_rotation_error_deg": 52.71769858957181,
+          "task_effect": "pickup_lift_only_sorter_insertion_unreached",
+          "source_stable": true,
+          "record_sha256": "25c9ac440b8b2586cae3e421d08ad272ade44eb893b6840bfb293b2baecfaec3",
+          "public_program_result_sha256": "288705b3716a6916ad227527ebec27786209e8d8d07f373281b020c0ee2a5ef2",
+          "video": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_release_clearance_repair_hybrid_20261216/runs/t17_release_clearance_repair_hybrid_20261216/20261216T071027Z-35f4d9c2/episode.mp4",
+            "sha256": "0e1ce48f64c44fa904af52fb2e1d2156a57e1ce6eb5975b82cf76956d79586d5",
+            "bytes": 623741
+          },
+          "remaining_gap": "No S0 rotation or sorter insertion; observed held pose differs from frozen expected entry.",
+          "ordinary_skill_learning": "Successful pickup does not preserve initial object-to-palm transform; nominal kinematics cannot certify the S0 entry."
+        }
+      ],
+      "budget_status": "closed_deferred",
       "deadline_utc": "2026-12-16T07:29:41.942455+00:00",
       "planning_checks": [
-        "t17_initial"
-      ]
+        "t17_initial",
+        "t17_grasp_preview1",
+        "t17_grasp_preview2",
+        "t17_grasp_preview2_surface_repair"
+      ],
+      "latest_public_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_release_clearance_repair_hybrid_20261216/public_result.json"
     },
     {
       "task_id": "t18_hob_knob",
@@ -210,13 +263,84 @@
     },
     {
       "task_id": "t22_seal_stamp",
-      "status": "fresh_planning",
-      "attempts": [],
-      "budget_status": "active",
+      "status": "closed_partial_pickup_ink_contact_failed",
+      "attempts": [
+        {
+          "label": "t22_first_execution_hybrid_20261216",
+          "kind": "development_first_full_chain",
+          "task_id": "t22_seal_stamp",
+          "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/runs/t22_first_execution_hybrid_20261216/20261216T071130Z-c057572e",
+          "program_sha256": "3190201ce372edbfa61677790cecba4ce6da6c816c9c7a73765e90aca496123b",
+          "motion_ticks": 360,
+          "ordinary_acquisition_observed": true,
+          "S0_call_reached": false,
+          "S0_entered": false,
+          "S0_motion_ticks": 0,
+          "S0_labels": null,
+          "F_training_label": null,
+          "status": "lifted_object_pose_mismatch_before_ink_contact",
+          "failure_phase": "ordinary_acquisition_expected_exit",
+          "position_error_m": 0.05146687320152421,
+          "rotation_error_deg": 39.85850879726338,
+          "support_separation_m": 0.060645970828596685,
+          "task_effect": "pickup_lift_only_ink_and_stamp_unreached",
+          "source_stable": true,
+          "record_sha256": "5fa82df1dd4fe3aae0da11b2793ebb7c79ebd3ec8a36a2fdd00787713f39b46c",
+          "public_program_result_sha256": "20d2eb1a0fbfadaa3a46acf89542ed1216bef7bc262d1d6d719bdbb2ab8e2554",
+          "video": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/runs/t22_first_execution_hybrid_20261216/20261216T071130Z-c057572e/episode.mp4",
+            "sha256": "9a1039075f33edd4cccee573659fa80daa6653e18190834705dba952e09e05b1",
+            "bytes": 617058
+          },
+          "remaining_gap": "Lift succeeded but observed held pose differs from conditional rigid-pickup assumption; ink/stamp/S0 unreached.",
+          "repair_policy": "At most one bounded development repair under original deadline; first result immutable."
+        },
+        {
+          "label": "t22_observed_grasp_repair_hybrid_20261216",
+          "kind": "bounded_development_repair_not_zero_shot",
+          "task_id": "t22_seal_stamp",
+          "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_observed_grasp_repair_hybrid_20261216/runs/t22_observed_grasp_repair_hybrid_20261216/20261216T071605Z-d8b9cfe9",
+          "program_sha256": "a01ffea6dc02320ae7e5cf4c9d47071cf625ca60334e08ff79fc3fb3edafe7e1",
+          "motion_ticks": 689,
+          "ordinary_acquisition_observed": true,
+          "S0_call_reached": false,
+          "S0_entered": false,
+          "S0_motion_ticks": 0,
+          "S0_labels": null,
+          "F_training_label": null,
+          "status": "ink_working_face_contact_not_established",
+          "failure_phase": "ordinary_tool_contact_effect",
+          "post_grasp_expected_position_error_m": 0.0006049410584160782,
+          "post_grasp_expected_rotation_error_deg": 0.250556620982021,
+          "contact_wrist_position_error_m": 0.0007927283478647147,
+          "contact_wrist_rotation_error_deg": 0.09866591854637485,
+          "working_face_plane_gap_m": 0.02744875327161264,
+          "working_face_tangent_error_m": 0.08646294670426152,
+          "working_face_normal_error_deg": 93.59312704419592,
+          "contact_end_held": "unknown",
+          "task_effect": "pickup_retained_and_carry_achieved_ink_transfer_unobserved_stamp_unreached",
+          "source_stable": true,
+          "record_sha256": "d33c2c7e77090b64179bd8a32213856b81bed6a95c320bf8c9bacce6184fea36",
+          "public_program_result_sha256": "be2d714f5178fa48564cfe724099a24986235f80ecf9f6a9fc2a10fe13c4eb43",
+          "video": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_observed_grasp_repair_hybrid_20261216/runs/t22_observed_grasp_repair_hybrid_20261216/20261216T071605Z-d8b9cfe9/episode.mp4",
+            "sha256": "fd36c9d89bf09debfd667119474cfb581a1b6f7190871ce189e868dd30e6346c",
+            "bytes": 1180176
+          },
+          "remaining_gap": "Actual working faces do not oppose at contact; no ink, S0 or stamp completion.",
+          "selection_note": "Furthest execution retained separately; both attempts establish pickup only, earliest stable pickup remains tied best task-effect representative.",
+          "ordinary_skill_learning": "A measured expected acquisition transform improved entry prediction in this development repeat; accurate wrist/path completion did not preserve tool-face alignment or certify contact effect."
+        }
+      ],
+      "budget_status": "closed_deferred",
       "deadline_utc": "2026-12-16T07:29:41.942455+00:00",
       "planning_checks": [
-        "t22_initial"
-      ]
+        "t22_initial",
+        "t22_grasp_preview1",
+        "t22_grasp_preview1_surface_repair",
+        "t22_grasp_preview2"
+      ],
+      "latest_public_result": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_observed_grasp_repair_hybrid_20261216/public_result.json"
     },
     {
       "task_id": "t23_milk_microwave",
@@ -320,8 +444,15 @@
     },
     {
       "task_id": "t28_can_bin",
-      "status": "queued",
-      "attempts": []
+      "status": "closed_before_motion_three_nominal_grasp_refusals",
+      "attempts": [],
+      "budget_status": "closed_deferred",
+      "deadline_utc": "2026-12-16T07:41:25.901144+00:00",
+      "planning_checks": [
+        "t28_grasp_preview1",
+        "t28_grasp_preview2",
+        "t28_grasp_preview3"
+      ]
     },
     {
       "task_id": "t29_lighter_candle",
@@ -355,8 +486,10 @@
     },
     {
       "task_id": "t35_flashlight",
-      "status": "queued",
-      "attempts": []
+      "status": "fresh_initial_capture",
+      "attempts": [],
+      "budget_status": "active",
+      "deadline_utc": "2026-12-16T07:45:32.210086+00:00"
     },
     {
       "task_id": "t36_thermos_pour",
@@ -463,24 +596,24 @@
     }
   ],
   "counts": {
-    "entered": 4,
-    "executed": 2,
+    "entered": 6,
+    "executed": 4,
     "confirmed_pass": 0,
     "provisional_pending_review": 0,
     "failed": 4,
     "blocked": 2,
-    "planning_started": 13,
-    "physical_failed": 2,
-    "deferred_before_motion": 9
+    "planning_started": 15,
+    "physical_failed": 4,
+    "deferred_before_motion": 10
   },
   "integration": {
     "functional_point_strike": "implemented; full carried geometry; 501 scoped regressions passed; task motion pending",
     "simulator_ground_truth": "FullcurrentGT preserved; unsupported-shape objects omitted fromlocalization, directlookup explicitunsupported, occupancyunchanged.38focusedchecks; t24fixednativecapturepassed.",
-    "continuous_handoff": "implemented and 51 focused checks pass; actual continuous entry/turn/exit unvalidated",
+    "continuous_handoff": "t17 retained ordinary pickup; frozen S0 entry refused48.2mm/52.7deg; no S0 controller row executed. Actual continuous entry/turn/exit unvalidated.",
     "learning_intake": "runner integration ran on first failure; 0 unreached S0 samples created; typed retrieval available",
     "paired_references": "compiled 50 Hz wrist/object and explicit full-mode finger reference support; physical finger effect unvalidated",
     "covered_hand_geometry": "verified source/XML/mesh and arm-specific calibration selected in native startup; motion unvalidated",
-    "ordinary_tool_contact": "explicit tool-only contact path and stop-complete-path guard implemented;342 combined offline tests pass; native contact unvalidated",
+    "ordinary_tool_contact": "t22 development path wrist reached0.793mm/.099deg, but actual tool face27.45mm plane/86.46mm tangent/93.59deg error; ink/contact effect not established.",
     "grasp_preview": "implemented;998 affected tests pass; native t05 readonly preview refuses approach collision before motion; no capture claim",
     "s0_external_contact": "implemented;516 focused offline checks pass; selected-part pose timeline; no native physical qualification",
     "part_geometry": "implemented;15 rendered/wire tests; current t07,t27,t49 native GT confirms fields",
@@ -488,7 +621,7 @@
     "task_triage": "public instructions only; complete chains prioritized; t27 one bounded repair, t49 exact sphere gap",
     "result_contracts": "typed result layouts and sandbox semantics generated into tool_reference;17 tests pass",
     "exact_geometry": "Schema4 verifies exact cylinder/capsule parts;117 tests pass. t24/t26 native primitives bound offline; no S0 execution or qualification. Prior t27/t49 native S0 prepare passed.",
-    "ordinary_grasp": "Shared preload continuity passes580 affected/54 independent checks; unchanged t27 and t49 both still slip despite4/5 loaded fingers. Physical retention improvement unproven.",
+    "ordinary_grasp": "t17/t22 observed retainedpickup; expected object-to-palm pose changed during acquisition. t27/t49 still fail capture. Read-only audit found no joint-order or wrist-tracking defect.",
     "bounded_parallelism": "Two guarded native slots validated with real independent tick0sessions;25focusedpoolchecks; S0concurrentpeakunvalidated."
   },
   "native_task_success_claims": 0,
@@ -507,7 +640,9 @@
     "t24_salt_shaker",
     "t26_can_rack",
     "t17_shape_sorter",
-    "t22_seal_stamp"
+    "t22_seal_stamp",
+    "t28_can_bin",
+    "t35_flashlight"
   ],
   "budget_manifest": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/task_budget.json",
   "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json"

@@ -333,6 +333,15 @@
         "contact": "Open without dragging the object; bounded withdrawal.",
         "post": "Hand empty and object observed at the place; an empty hand alone is insufficient."
       },
+      "place_release": {
+        "api": "place_release",
+        "controller": "ordinary",
+        "availability": "implemented_unvalidated",
+        "F_scope": null,
+        "pre": "Retained object and an observed receiving surface or receptacle; planned release and withdrawal must clear the complete held geometry.",
+        "contact": "Lower the held box bottom to drop_clear_m above at, optionally tilt about its center, open and withdraw. This deliberately releases above the target; it does not establish support or preserve precise alignment during a fall.",
+        "post": "Check open empty hand and an observed landed object at the receiving place. Narrow-opening insertion and final task effect require separate observed geometry; generic landed alone does not establish insertion."
+      },
       "retreat": {
         "api": "retreat",
         "controller": "ordinary",
@@ -579,11 +588,11 @@
   "source_files": [
     {
       "path": "s2/dexharness/cap/skills/library.json",
-      "sha256": "0561a4c6f35f83e08d2d52f3c69e8f244a7dff1473372d4d9905694847b20d7b"
+      "sha256": "0fd05e7b1aa628743d0fd8a834648c3cb219a7ce6dd76ca51367e058bf861de0"
     },
     {
       "path": "s2/dexharness/cap/controller_policy.py",
-      "sha256": "636224047a784087510f1796909f774c153193cd310149cb45417059bf46caf5"
+      "sha256": "fd254f238de2246ecb6da2f22bd33397dfd46f7499303bcefb6a232368738b78"
     },
     {
       "path": "s2/dexharness/cap/api.py",
@@ -675,7 +684,7 @@
     },
     {
       "path": "s2/dexharness/cap/providers/simulator.py",
-      "sha256": "747865c72e054b584a93c2fbd18e103169685d3adb55bacf5850821734e71ead"
+      "sha256": "d2a39edc5fd646c658f52fa0ffe79e1b228ccce7688313085bb54f39f6abe394"
     },
     {
       "path": "s2/dexharness/cap/providers/collision.py",
@@ -826,7 +835,7 @@
     "return": "<selected dense wrist/object/finger reference, scores with scope/unknowns, provenance, pre/postconditions>",
     "timing": "Generate, densify, score and select before any task execution; no candidate rollout."
   },
-  "snapshot_updated_utc": "2026-12-16T07:01:31.607803+00:00",
+  "snapshot_updated_utc": "2026-12-16T07:19:01.434995+00:00",
   "selected_part_contact": {
     "status": "implemented_physical_validation_pending",
     "prepare_keywords": [
@@ -850,14 +859,13 @@
     "focused_checks": 134
   },
   "current_runtime_pins": {
-    "path": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_native_primitives.json",
-    "sha256": "5959a116293bed3d8653468751e386baeadbf1bd52106a3d720d375d182e1b12"
+    "path": "s2/outputs/harness_round/geometry_integration_20261216/shared_runtime_pins_surface_release.json",
+    "sha256": "74a7f10660ee2c9f3ce08f3ede04f827a3ea52426b0b3dac03d97990f62d53f8"
   },
   "latest_overnight_evidence": {
     "path": "evidence.json",
-    "sha256": "d4fb43c49a23de7e9bda98a2914612d41323ef1c0863f77d3befba432195cc8f",
-    "distinct_physical_tasks": 2,
-    "physical_attempts": 4,
+    "sha256": "30f002bb0c575ce9fdf2d4334405a50a730c5cb4b273ea948e1b10153e0d0372",
+    "physical_attempts": 7,
     "confirmed": 0,
     "provisional_pending_review": 0,
     "S0_intervals_executed": 0,
@@ -865,8 +873,12 @@
     "t16_motion_ticks": 0,
     "t21_readonly_candidates": 3,
     "t21_motion_ticks": 0,
-    "deferred_before_motion": 9,
+    "distinct_physical_tasks": 4,
+    "planning_started": 15,
+    "deferred_before_motion": 10,
+    "basis": "Task-budget rows and preserved first/best/furthest physical evidence; not progress aggregate fields.",
     "t24_readonly_candidates": 3,
-    "t26_readonly_candidates": 3
+    "t26_readonly_candidates": 3,
+    "t28_readonly_candidates": 3
   }
 }

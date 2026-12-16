@@ -213,12 +213,46 @@
       "budget_seconds": 1800,
       "started_utc": "2026-12-16T06:59:41.942455+00:00",
       "deadline_utc": "2026-12-16T07:29:41.942455+00:00",
-      "status": "active",
-      "first_result": null,
-      "best_result": null,
+      "status": "closed_deferred",
+      "first_result": {
+        "kind": "first_full_chain_stopped_before_motion",
+        "task_id": "t17_shape_sorter",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_first_execution_hybrid_20261216/runs/t17_first_execution_hybrid_20261216/20261216T070742Z-9a1a08fd",
+        "program_sha256": "4e9ebea70dd74b5ddf9e5bfe579b61ed10735ebc0b8b414b0588c4bd064305c9",
+        "motion_ticks": 0,
+        "S0_reached": false,
+        "S0_labels": null,
+        "F_training_label": null,
+        "status": "nominal_release_clearance_refused_before_motion",
+        "failure_phase": "ordinary_release_static_precheck",
+        "failure": "Finger2link4 clearance16.605454mm versus20mm required;11IKsolutions. DiagnosticobjectID not treated as reliable semantic identity.",
+        "source_stable": true,
+        "task_effect": "unobserved",
+        "record_sha256": "fd81e617ed1272464cd3106ea74667ae2635463f7a3202d54bf32ca7770411ff",
+        "public_program_result_sha256": "f8bdec9d271ab3f70c16df7b220861a64322298a0d5532f924d6b7d30beaf268",
+        "one_bounded_repair_authorized": true,
+        "task_deadline_utc": "2026-12-16T07:29:41.942455+00:00"
+      },
+      "best_result": {
+        "kind": "best_observed_partial_task_result",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_release_clearance_repair_hybrid_20261216/public_result.json",
+        "artifact_sha256": "4d2859b8aa602494116dfe3b05167b28485467fb9e7f96ef338d2516ec0576c6",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t17_release_clearance_repair_hybrid_20261216/runs/t17_release_clearance_repair_hybrid_20261216/20261216T071027Z-35f4d9c2/episode.mp4",
+          "sha256": "0e1ce48f64c44fa904af52fb2e1d2156a57e1ce6eb5975b82cf76956d79586d5",
+          "bytes": 623741
+        },
+        "motion_ticks": 351,
+        "remaining_gap": "No S0 rotation or sorter insertion; observed held pose differs from frozen expected entry.",
+        "ordinary_skill_learning": "Successful pickup does not preserve initial object-to-palm transform; nominal kinematics cannot certify the S0 entry.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
       "start_basis": {
         "kind": "exact_operator_registration_before_initial_scene"
-      }
+      },
+      "closed_utc": "2026-12-16T07:11:25.901144+00:00",
+      "close_reason": "One evidence-based release repair acquired target; frozen S0 entry mismatch stops chain. Preserve best observed pickup and move on."
     },
     {
       "task_id": "t18_hob_knob",
@@ -279,11 +313,66 @@
       "budget_seconds": 1800,
       "started_utc": "2026-12-16T06:59:41.942455+00:00",
       "deadline_utc": "2026-12-16T07:29:41.942455+00:00",
-      "status": "active",
-      "first_result": null,
-      "best_result": null,
+      "status": "closed_deferred",
+      "first_result": {
+        "kind": "development_first_full_chain",
+        "task_id": "t22_seal_stamp",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/runs/t22_first_execution_hybrid_20261216/20261216T071130Z-c057572e",
+        "program_sha256": "3190201ce372edbfa61677790cecba4ce6da6c816c9c7a73765e90aca496123b",
+        "motion_ticks": 360,
+        "ordinary_acquisition_observed": true,
+        "S0_call_reached": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "status": "lifted_object_pose_mismatch_before_ink_contact",
+        "failure_phase": "ordinary_acquisition_expected_exit",
+        "position_error_m": 0.05146687320152421,
+        "rotation_error_deg": 39.85850879726338,
+        "support_separation_m": 0.060645970828596685,
+        "task_effect": "pickup_lift_only_ink_and_stamp_unreached",
+        "source_stable": true,
+        "record_sha256": "5fa82df1dd4fe3aae0da11b2793ebb7c79ebd3ec8a36a2fdd00787713f39b46c",
+        "public_program_result_sha256": "20d2eb1a0fbfadaa3a46acf89542ed1216bef7bc262d1d6d719bdbb2ab8e2554",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/runs/t22_first_execution_hybrid_20261216/20261216T071130Z-c057572e/episode.mp4",
+          "sha256": "9a1039075f33edd4cccee573659fa80daa6653e18190834705dba952e09e05b1",
+          "bytes": 617058
+        },
+        "remaining_gap": "Lift succeeded but observed held pose differs from conditional rigid-pickup assumption; ink/stamp/S0 unreached.",
+        "repair_policy": "At most one bounded development repair under original deadline; first result immutable."
+      },
+      "best_result": {
+        "kind": "best_observed_partial_task_result_tied",
+        "selection_basis": "Furthest execution retained separately; both attempts establish pickup only, earliest stable pickup remains tied best task-effect representative.",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/public_result.json",
+        "artifact_sha256": "a34d0f6d2f3ae00464914d1f122e78e22d511e259afd975ad4b84bb4149bae86",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_first_execution_hybrid_20261216/runs/t22_first_execution_hybrid_20261216/20261216T071130Z-c057572e/episode.mp4",
+          "sha256": "9a1039075f33edd4cccee573659fa80daa6653e18190834705dba952e09e05b1",
+          "bytes": 617058
+        },
+        "motion_ticks": 360,
+        "remaining_gap": "Actual working faces do not oppose at contact; no ink, S0 or stamp completion.",
+        "ordinary_skill_learning": "A measured expected acquisition transform improved entry prediction in this development repeat; accurate wrist/path completion did not preserve tool-face alignment or certify contact effect.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
       "start_basis": {
         "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T07:17:38.425299+00:00",
+      "close_reason": "One physical development repair exhausted; pickup only, working-face contact failed. Preserve best and move on.",
+      "furthest_execution": {
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_observed_grasp_repair_hybrid_20261216/public_result.json",
+        "artifact_sha256": "23b0f438596b0f5766addcd9e390b356c6f5dc51b3241a7d6afc61b200c1e1c3",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t22_observed_grasp_repair_hybrid_20261216/runs/t22_observed_grasp_repair_hybrid_20261216/20261216T071605Z-d8b9cfe9/episode.mp4",
+          "sha256": "fd36c9d89bf09debfd667119474cfb581a1b6f7190871ce189e868dd30e6346c",
+          "bytes": 1180176
+        },
+        "motion_ticks": 689
       }
     },
     {
@@ -398,11 +487,24 @@
     {
       "task_id": "t28_can_bin",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T07:11:25.901144+00:00",
+      "deadline_utc": "2026-12-16T07:41:25.901144+00:00",
+      "status": "closed_deferred",
       "first_result": null,
-      "best_result": null
+      "best_result": {
+        "kind": "no_physical_result",
+        "artifact": "s2/outputs/harness_round/geometry_integration_20261216/t28_grasp_preview3/preview_result.json",
+        "video": null,
+        "remaining_gap": "No accepted complete acquisition path; S0 and bin transfer unreached.",
+        "ordinary_skill_learning": "Cylinder finite reach fit and full approach IK must both hold; a low endpoint residual does not certify the whole path.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T07:15:32.210086+00:00",
+      "close_reason": "Three declared readonly acquisition candidates refused; no physical motion. Stop before cap and move on."
     },
     {
       "task_id": "t29_lighter_candle",
@@ -461,11 +563,14 @@
     {
       "task_id": "t35_flashlight",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T07:15:32.210086+00:00",
+      "deadline_utc": "2026-12-16T07:45:32.210086+00:00",
+      "status": "active",
       "first_result": null,
-      "best_result": null
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
     },
     {
       "task_id": "t36_thermos_pour",
@@ -633,5 +738,5 @@
     }
   ],
   "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json",
-  "updated_utc": "2026-12-16T07:00:14.988056+00:00"
+  "updated_utc": "2026-12-16T07:17:38.425299+00:00"
 }

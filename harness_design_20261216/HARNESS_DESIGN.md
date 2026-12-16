@@ -8,24 +8,26 @@
 
 ## 2026-12-16 · Overnight plan {#overnight-20261216}
 
-**当前状态：本轮实际动作涉及 2 / 50 个任务，确认通过 0，暂计通过 0，S0 片段执行 0。** goal 持续推进；t24 / t26 已保存拒绝并关闭，t17 / t22 的初始公开 GT 采集完成，两个新规划进行中。已关闭任务中 9 项在动作前停止、2 项物理抓取失败；关闭不等于通过。
+**当前状态：本轮已启动 15 / 50 个任务；实际动作涉及 4 个，确认通过 0，暂计通过 0，S0 控制器执行 0 行。14 项关闭、1 项进行中、35 项排队；已关闭任务中 10 项在动作前停止。** 关闭不等于通过。
 
-**预算快照（2026-12-16T07:00:14.988056+00:00）：** 50 项中 11 项已关闭、2 项进行中、37 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
+**预算快照（2026-12-16T07:17:38.425299+00:00）：** 50 项中 14 项已关闭、1 项进行中、35 项排队。关闭不等于通过。 [下载完整预算与首试 / 最佳结果清单](task_budget.json)。
 
 | 进行中任务 | 累计开始（UTC） | 截止（UTC） | 时间依据 |
 | --- | --- | --- | --- |
-| t17_shape_sorter | 2026-12-16T06:59:41.942455+00:00 | 2026-12-16T07:29:41.942455+00:00 | 启动登记 |
-| t22_seal_stamp | 2026-12-16T06:59:41.942455+00:00 | 2026-12-16T07:29:41.942455+00:00 | 启动登记 |
+| t35_flashlight | 2026-12-16T07:15:32.210086+00:00 | 2026-12-16T07:45:32.210086+00:00 | 启动登记 |
 
 
-| 当前项 | 最新证据 | 状态 |
+| 最新项 | 实际结果与证据 | 剩余差距 / 处理 |
 | --- | --- | --- |
-| t17 形状分类 / t22 印章 | [t17 采集](t17_capture_receipt.json)与[t22 采集](t22_capture_receipt.json)在受控并行入口完成，来源稳定，均 0 motion ticks。 | 新规划进行中；两项从 06:59:41.942455 UTC 起计时，截止 07:29:41.942455 UTC。 |
-| t24 盐瓶 / t26 罐子入架 | 各三个只读候选拒绝。[t24 closeout](t24_closeout.json)：最终净空 13.925 mm / 要求 20 mm；[t26 closeout](t26_closeout.json)：最终 IK 残差 10.354 mm / 4.903°。 | 已关闭；0 motion ticks、未进入 S0、无实际动作视频。保存首个拒绝、最佳静态进展与剩余差距后转下一项。 |
-| [t27 纸镇](t27.html) / [t49 橙子](t49.html) | 各保留初始物理尝试和共享预载修复，共四段原始视频；两项都未保持抓持。 | 物理结果并列，无任务效果；较高指力不算更好完成。最早实际执行是并列代表，动作前首试拒绝也保留。 |
-| t03–t07 / t16 / t21 | 旧拒绝与软件阻塞均保留；t16、t21 各三个只读候选已关闭。 | 不因换标签、agent 或共用修复重置预算。t21 的[输入披露与规划记录](t21_planning_manifest.json)保持原样。 |
+| [t17 形状分类 · 原始视频](t17.html) | 首试 0 ticks 静态放置净空拒绝；唯一开发修复执行 351 ticks，抓起后保留物体，但冻结 S0 入口误差 48.200 mm / 52.718°。 | 已关闭；最佳只是 pickup。S0 控制器 0 行，未对孔或插入。[closeout](t17_closeout.json)保留首试与最佳。 |
+| [t22 印章 · 两次原始视频](t22.html) | 首试 360 ticks 抓起，期望 pose 偏差 51.467 mm / 39.859°；修复执行最远，689 ticks 到达接触路径终点，工作面仍有 27.449 mm 平面间距 / 86.463 mm 切向误差 / 93.593° 法向误差。 | 已关闭；未观察到蘸墨，S0 / 盖印未到达。首次稳定 pickup 仍是并列最佳任务效果；修复单列“执行最远”，不是 zero-shot。 |
+| t28 罐子入桶 | [closeout](t28_closeout.json)：三个只读候选均拒绝；最后完整接近路径 IK 残差 1.252 mm / 0.825°，关节 7 到限。 | 已关闭；0 motion ticks、无实际视频。较小静态残差不构成物理最佳结果。 |
+| t35 手电筒 | 新任务进行中，首次规划与截止以以下预算表为准。 | 尚无本报告可确认的物理任务效果。 |
+| [t27 纸镇](t27.html) / [t49 橙子](t49.html) | 四段初始 / 预载修复原视频保持原样；两项均未保持抓取。 | 物理结果并列；提高指力未证明改善任务效果。 |
 
-**证据口径：**原始视频、首次与最佳结果均不覆盖。抓取失败和只读拒绝不产生 S0 / F 物理标签；近完成仍单列“暂计通过 · 待主人审核”。t21 曾在第一份请求冻结后读取包含历史精确 pose / 参考路径的固定 recipe 行，已披露且未跟随引用文件；不宣称本项完全未接触精确参考来源。
+**本轮学到什么：**[共享只读审计](ordinary_capture_audit.md)及[审计回执](ordinary_capture_audit_receipt.json)确认 t27 / t49 的物体位移在闭合期间、预载改变前已发生；未证实关节映射或腕跟踪错误。t17 的腕准确到位，物体相对掌心仍变化。普通抓取的路径可行不等于形成稳定包持，准确腕路径也不等于工具工作面接触。审计未更改运行时、阈值或净空，未证明新的修复有效。
+
+**证据口径：**首试、最佳任务效果和执行最远分别保留。原始视频与 SHA-256 不覆盖；未进入 S0 不生成 S0 / F 标签，近完成仍须单列“暂计通过 · 待主人审核”。历史只读拒绝见预算与旧 closeout；t21 的[输入披露](t21_planning_manifest.json)继续保留：它曾在请求冻结后读取一个含历史精确 pose / 路径的 recipe 行，不宣称未接触精确参考来源。
 
 ### 主人追加执行规则：每任务最多 30 分钟 {#task-budget-20261216}
 
@@ -33,13 +35,13 @@
 
 首试与最佳公开任务效果分别保留，附原始实际视频 / SHA-256、剩余差距与停止阶段。只有只读拒绝就明确无实际动作视频。普通技能改进、S0 控制经验和 F 测量分别记录；未进入 S0 不生成 S0 结果标签。
 
-**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史验证版本与[当前运行身份](runtime_pins.json)分开保存。
+**并行上限先保持两个独立环境。** 旧单环境锁与槽位池互斥兼容；保留 14 GiB 可用 RAM 门槛和估算负载后至少 4 GiB 显存余量，不足就排队或降并发。已保存的[第二次启动回执](parallel_startup_receipt.json)记录 2.232385 秒重叠、采样 RAM ≥42,511 MiB / GPU free 30,599 MiB；[第一次回执](parallel_first_startup_receipt.json)和[启动前 ID 拒绝](parallel_pre_native_failure.json)也保留。它们均为 0 motion / 0 S0 的只读验证，**双 S0 policy 内存峰值尚未验证**；历史并行验证与[原生几何证明版本](native_primitives_validation_runtime_pins.json)均保留；[当前运行身份](runtime_pins.json)更新为 surface-release 快照，不能倒填成旧实验版本。
 
 <details><summary>共享软件更新与物理边界</summary>
 
 schema 4 新增原生 cylinder / capsule 的精确几何身份绑定，117 项相关检查通过；[t24](t24_schema4_validation.json)和[t26](t26_schema4_validation.json)只完成离线几何 / helper 校验，没有物理资格。普通控制审计未发现 S0 门控混入，未放宽抓取或净空阈值。连续 ordinary → S0 → ordinary、实际接触效果和 held-entry F 仍未验证。
 
-GT 保留全场景几何与实际可见性区分；不支持的 hfield 不能生成 ObjectEstimate，但原始几何、masks 和碰撞 occupancy 保留，不阻断其他对象枚举。共享预载修复未解决 t27 / t49 滑落；[完整形状放置修正](geometry_correction_receipt.json)的 64 项离线检查也不证明稳定抓握。原始测量见[证据与 SHA-256](evidence.json)，任务计数见[progress 快照](progress.json)。
+GT 保留全场景几何与实际可见性区分；不支持的 hfield 不能生成 ObjectEstimate，但原始几何、masks 和碰撞 occupancy 保留，不阻断其他对象枚举。共享预载修复未解决 t27 / t49 滑落；[完整形状放置修正](geometry_correction_receipt.json)的 64 项离线检查也不证明稳定抓握。原始测量见[证据与 SHA-256](evidence.json)。报告计数按[任务预算逐项记录](task_budget.json)重算；[progress 快照](progress.json)原样留存，不用其旧聚合字段代替当前账本。
 
 </details>
 
@@ -740,8 +742,8 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 
 | Source | What was checked |
 | --- | --- |
-| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0561a4c6f35f` |
-| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `636224047a78` |
+| `s2/dexharness/cap/skills/library.json` | Skill fields and availability · SHA `0fd05e7b1aa6` |
+| `s2/dexharness/cap/controller_policy.py` | Routing, unknown F and refusal · SHA `fd254f238de2` |
 | `s2/dexharness/cap/api.py` | Ordinary callable signatures · SHA `85426bfb3a24` |
 | `s2/dexharness/cap/contracts.py` | Pose and SkillResult fields · SHA `439b39d3077a` |
 | `s2/outputs/harness_round/s0skill/tracknet/search/tn.py` | Experience/planning calls · SHA `d1f1f5d42c0f` |
@@ -764,7 +766,7 @@ This report is grounded in inspected implementation and contract snapshots. **Im
 | `handson_bridge/s0_physics.py` | Overnight implementation · SHA `835928da09dc` |
 | `s2/dexharness/cap/adapters/wire_codec.py` | Overnight implementation · SHA `24b65be5becf` |
 | `handson_bridge/simulator_perception.py` | Overnight implementation · SHA `cb352827bbca` |
-| `s2/dexharness/cap/providers/simulator.py` | Overnight implementation · SHA `747865c72e05` |
+| `s2/dexharness/cap/providers/simulator.py` | Overnight implementation · SHA `d2a39edc5fd6` |
 | `s2/dexharness/cap/providers/collision.py` | Overnight implementation · SHA `3e03f7d9a6ed` |
 | `s2/dexharness/cap/providers/planner.py` | Overnight implementation · SHA `31b59e5ef82a` |
 | `s2/dexharness/cap/runtime.py` | Overnight implementation · SHA `f4ed3a8826d9` |
