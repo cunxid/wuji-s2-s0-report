@@ -1,0 +1,7 @@
+The sole actual attempt stopped after 383 ordinary ticks with `grasp_slip`. The bottle tipped during side approach and closure; the hand lifted empty. The first attempt is also the best actual attempt and its video remains unchanged. Finger force estimates and stalls showed load, but did not establish retained capture. The frozen 376-row in-hand interval passed preparation; execution never reached S0. No reorientation, dispensing, or setdown occurred, and no S0 outcome or F training label is assigned.
+
+The one authorized development repair changed only the approach preshape from cup to open. Its readonly preview used zero ticks and was refused on approach segment 1: `right_finger1_link3` had 1.576 mm clearance from bottle #86 where 5 mm was required. The reported contact was at z=1.086546 m, 6.546 mm above the declared contact region. The region and all gates remain unchanged. No further variant or native repair was attempted. This bounded closeout does not establish that the task is impossible.
+
+The ordinary lesson is to establish containment of a supported bottle before lifting and to keep observed capture separate from load estimates. The open-preshape proposal remains unexecuted because its approach failed the public geometry gate. Complete evidence paths, hashes, and separate ordinary/S0/F accounting are recorded in `closeout.json`.
+
+Not checked in execution: in-hand turn, fluid deposition, and safe setdown. Their feasibility and physical outcomes remain unestablished for this attempt.

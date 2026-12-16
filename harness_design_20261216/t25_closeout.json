@@ -1,0 +1,261 @@
+{
+  "schema": "s2_task_closeout_v1",
+  "task_id": "daily50_t25_fish_food",
+  "status": "closed_unsupported_before_motion",
+  "closed_early": true,
+  "start_utc": "2026-12-16T08:27:03.449159Z",
+  "deadline_utc": "2026-12-16T08:57:03.449159Z",
+  "closed_utc": "2026-12-16T08:37:49Z",
+  "elapsed_wall_s": 645.550841,
+  "budget_wall_s": 1800,
+  "basis": "First frozen program could not prepare the S0 path; the one allowed geometric wrist/route repair still failed unchanged closed-hand clearance at the feeding endpoint. No angle/position scan, gate relaxation or second program execution followed.",
+  "first_actual_attempt": {
+    "label": "t25_first_choice_hybrid_20261216",
+    "run_dir": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_choice_hybrid_20261216/runs/t25_first_choice_hybrid_20261216/20261216T083517Z-bfea7676",
+    "program_result_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_choice_hybrid_20261216/runs/t25_first_choice_hybrid_20261216/20261216T083517Z-bfea7676/source/program-result.json",
+    "program_result_sha256": "455b77ebdcbc1f3f2cebff671dffbfd4d49247efda69c502ae83de174a551a8e",
+    "program_sha256": "fcefa62b37e427da02a5cfc7c4dc771d36a3cfb4fa60ca0956d77740c330bee2",
+    "freeze_manifest_sha256": "cc3450d4d38105db2f3b45838607e5632b74837a2ce3ae5d027435073c859b68",
+    "motion_ticks": 0,
+    "failure_phase": "prepare_inhand_interval(t25_feed_down)",
+    "failure_code": "ik_unreachable",
+    "failure_details": "Best seed residual0.6mm/0.4degrees; joint6 at limit. Preparation raised ApiError before any ordinary skill or S0 control.",
+    "native_video": null,
+    "native_video_reason": "No actual motion/video per operator completion relay; first execution artifacts remain unchanged.",
+    "source_and_artifact_stability": "stable, reported by operator"
+  },
+  "best_observed_physical_result": {
+    "result": "none; initial scene unchanged",
+    "motion_ticks": 0,
+    "task_effect_observed": false,
+    "video": null,
+    "selection": "No physical candidate exists; read-only reachability is not a better task result."
+  },
+  "best_readonly_progress": {
+    "ordinary_grasp_query": 2,
+    "grasp_plan_accepted": true,
+    "expected_grasp_ticks": 359,
+    "capture_verified": false,
+    "repair_transit_pose_accepted": true,
+    "original_feed_clearance_m": 0.011289570905677705,
+    "repaired_feed_clearance_m": 0.018550544707371483,
+    "required_clearance_m": 0.02,
+    "remaining_clearance_gap_m": 0.0014494552926285172,
+    "nearest_link": "right_finger2_link4",
+    "obstacle_id": 325,
+    "contact_position_world_m": [
+      -0.31132463659554,
+      -0.09248328961402962,
+      1.0611195683976817
+    ],
+    "physical_near_completion": false
+  },
+  "repair": {
+    "label": "repair1_readonly_only",
+    "count": 1,
+    "proposal": "Keep nominal acquisition fixed; lower transit center1.22\u21921.18m and pitch the wrist+15degrees about worldY while preserving object-center offset in palm coordinates.",
+    "queries": [
+      {
+        "request_index": 1,
+        "ok": false,
+        "error": {
+          "code": "planning_failed",
+          "message": "at the goal of segment 0 (free) the finger (right_finger2_link4) is 11.3 mm from the scene seen in the depth images; 20.0 mm of clearance are required; the scene there (world_box_362) is object #325 of the marked picture",
+          "recoverable": true,
+          "details": {
+            "nearest_class": "fingers",
+            "place": "goal",
+            "ik_solutions": 2,
+            "goal_configurations": 2,
+            "joint_positions": [
+              -1.2126315040583506,
+              -1.0095519237168162,
+              0.6333612123016952,
+              -1.9888723023460295,
+              -1.174984718922592,
+              0.9922899999999999,
+              0.268979117517015
+            ],
+            "hand_joint_positions": [
+              1.0,
+              -0.6,
+              1.0,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8
+            ],
+            "hand_posture": "measured",
+            "colliding_pair": [
+              "right_finger2_link4",
+              "world_box_362"
+            ],
+            "planner_contact_position_world_m": [
+              -0.3347290480617475,
+              -0.10709267367717899,
+              1.0586447470983227
+            ],
+            "required_m": 0.02,
+            "failure_kind": "goal_scene_collision",
+            "nearest_link": "right_finger2_link4",
+            "clearance_m": 0.011289570905677705,
+            "segment_index": 0,
+            "scene_object": 325,
+            "scene_object_relation": "object",
+            "scene_object_distance_m": 0.0,
+            "scene_object_remembered": false
+          }
+        },
+        "evidence_path": "s2/outputs/harness_round/geometry_integration_20261216/t25_repair1_ik/preview_result1.json",
+        "evidence_sha256": "a46b35014cce26b81d7c0a100c078532092fd0d701962a8fe455cc0b2188ef94"
+      },
+      {
+        "request_index": 2,
+        "ok": true,
+        "error": null,
+        "evidence_path": "s2/outputs/harness_round/geometry_integration_20261216/t25_repair1_ik/preview_result2.json",
+        "evidence_sha256": "c759e5b3c325abdc0a94e30b496729b604246c3d87b26ac0f342a52fb59dc5a3"
+      },
+      {
+        "request_index": 3,
+        "ok": false,
+        "error": {
+          "code": "planning_failed",
+          "message": "at the goal of segment 0 (free) the finger (right_finger2_link4) is 18.6 mm from the scene seen in the depth images; 20.0 mm of clearance are required; the scene there (world_box_364) is object #325 of the marked picture",
+          "recoverable": true,
+          "details": {
+            "nearest_class": "fingers",
+            "place": "goal",
+            "ik_solutions": 2,
+            "goal_configurations": 2,
+            "joint_positions": [
+              0.5326055031856171,
+              -1.5362272865871591,
+              -1.1549635526805289,
+              -2.009429283043416,
+              1.7227931548904416,
+              0.38992038964778886,
+              -1.2377095001121583
+            ],
+            "hand_joint_positions": [
+              1.0,
+              -0.6,
+              1.0,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8,
+              1.2,
+              0.0,
+              1.1,
+              0.8
+            ],
+            "hand_posture": "measured",
+            "colliding_pair": [
+              "right_finger2_link4",
+              "world_box_364"
+            ],
+            "planner_contact_position_world_m": [
+              -0.31132463659554,
+              -0.09248328961402962,
+              1.0611195683976817
+            ],
+            "required_m": 0.02,
+            "failure_kind": "goal_scene_collision",
+            "nearest_link": "right_finger2_link4",
+            "clearance_m": 0.018550544707371483,
+            "segment_index": 0,
+            "scene_object": 325,
+            "scene_object_relation": "object",
+            "scene_object_distance_m": 0.0,
+            "scene_object_remembered": false
+          }
+        },
+        "evidence_path": "s2/outputs/harness_round/geometry_integration_20261216/t25_repair1_ik/preview_result3.json",
+        "evidence_sha256": "6689ef066deb3b174179a5e5f5cc126f62dfc511e12423304501262cf378524c"
+      }
+    ],
+    "motion_ticks": 0,
+    "refs_regenerated": false,
+    "executed_program": false,
+    "closure": "Repaired endpoint refused; stop as precommitted."
+  },
+  "outcomes": {
+    "in_finger_mouth_down_turn": "not executed",
+    "mouth_through_hood_opening": "not executed",
+    "fish_food_transfer": "not observed; no task motion",
+    "upright_return": "not executed; tub remains initially upright on its support",
+    "empty_clear_hand": "initial state unchanged; no grasp attempted",
+    "bowl_hood_support_neighbors": "unchanged under zero-motion captures, operator reported"
+  },
+  "reporting": {
+    "confirmed_pass": false,
+    "provisional_pass": false,
+    "owner_review_pending": false,
+    "automatic_verdict": "not provided to planner",
+    "whole_task_success": false
+  },
+  "learning": {
+    "ordinary": {
+      "scope": "offline geometry/applicability",
+      "lesson": "A tool mouth fitting the aperture does not establish full closed-hand clearance. Check the functional mouth target together with the complete preshape and unchanged scene margin; accepted grasp and transit IK do not establish capture or feeding applicability.",
+      "physical_outcome_label": null
+    },
+    "s0": {
+      "scope": "preparation only",
+      "executed_intervals": 0,
+      "tracking_outcome": null,
+      "retention_outcome": null,
+      "turn_outcome": null,
+      "lesson": "Coordinated wrist attitude is allowed in paired construction, but no handoff or controller evidence was obtained. Do not label an offline IK/clearance refusal as an S0 turn failure.",
+      "experience_admission": false
+    },
+    "F": {
+      "ordinary_value": null,
+      "ordinary_scope": "not_applicable",
+      "S0_value": null,
+      "S0_scope": "unknown_held_entry_unvalidated",
+      "sample_label": null,
+      "dataset_admission": false,
+      "lesson": "No actual held entry or executed interval exists; no F success/failure sample can be created."
+    }
+  },
+  "experience": {
+    "manifest_path": "s2/outputs/harness_round/s0skill/tracknet/atlas/experience/93f89c5cd1af6a92a2ab290046db949c6187a88eed6cd34bfc10ee464bfc7aec/manifest.json",
+    "use": "capability_guidance",
+    "applied_capability_ids": [],
+    "reason": "No matching short-tub mesh or transverse180degree held-entry evidence."
+  },
+  "input_boundary": {
+    "task_metadata_or_judge_contents_read": false,
+    "implementation_bodies_or_historical_cards_read": false,
+    "record_npz_read": false,
+    "filename_listing_note": "One scoped file-name listing returned host/task_snapshot file names. No task_snapshot file contents, task.json, rule.py, hidden record fields or judge outputs were opened; no information from them was used."
+  },
+  "skipped_and_risk": [
+    "No native call was launched by this planner. No physical pickup, S0 handoff, feeding or return was tested.",
+    "The geometry refusal remains1.449mm short of required hand clearance; it is not a near-complete physical feeding result."
+  ]
+}

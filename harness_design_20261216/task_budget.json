@@ -586,11 +586,46 @@
       "budget_seconds": 1800,
       "started_utc": "2026-12-16T08:27:03.449159+00:00",
       "deadline_utc": "2026-12-16T08:57:03.449159+00:00",
-      "status": "active",
-      "first_result": null,
-      "best_result": null,
+      "status": "closed_static_composition_refusal",
+      "first_result": {
+        "kind": "frozen_first_chain_refused_before_motion",
+        "task_id": "t25_fish_food",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_choice_hybrid_20261216/runs/t25_first_choice_hybrid_20261216/20261216T083517Z-bfea7676",
+        "motion_ticks": 0,
+        "failure_phase": "prepare_inhand_interval",
+        "failure_code": "ik_unreachable",
+        "failure": "Best seed residual0.6mm/0.4degrees; joint6 at limit. Preparation raised ApiError before any ordinary skill or S0 control.",
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "task_success": false,
+        "provisional_pass": false,
+        "video": null,
+        "source_stable": true,
+        "public_program_result_sha256": "455b77ebdcbc1f3f2cebff671dffbfd4d49247efda69c502ae83de174a551a8e",
+        "completed_utc": "2026-12-16T08:35:24.294540+00:00",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_choice_hybrid_20261216/public_result.json",
+        "artifact_sha256": "1c2835055c2326fb2a337ca6ad18ac7d49daf6085ee34e690b1243e6821c3569"
+      },
+      "best_result": {
+        "kind": "no_physical_result",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/closeout.json",
+        "video": null,
+        "remaining_gap": "Full selected feeding reference not admitted before motion; no pickup, feeding or return executed.",
+        "ordinary_skill_learning": "Aperture fit of the tool alone does not certify complete closed-hand reach and clearance.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
       "start_basis": {
         "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T08:37:49Z",
+      "elapsed_seconds": 645.550841,
+      "close_reason": "First frozen program could not prepare the S0 path; the one allowed geometric wrist/route repair still failed unchanged closed-hand clearance at the feeding endpoint. No angle/position scan, gate relaxation or second program execution followed.",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t25_first_development/closeout.json",
+        "sha256": "1ccd551a0c1a3fb7a787013aaa57da798c2702a156a5844dcc5a7efd5a31e4a3"
       }
     },
     {
@@ -765,11 +800,14 @@
     {
       "task_id": "t34_crush_crackers",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T08:39:14.231108+00:00",
+      "deadline_utc": "2026-12-16T09:09:14.231108+00:00",
+      "status": "active",
       "first_result": null,
-      "best_result": null
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
     },
     {
       "task_id": "t35_flashlight",
@@ -966,11 +1004,88 @@
       "budget_seconds": 1800,
       "started_utc": "2026-12-16T08:21:37.055740+00:00",
       "deadline_utc": "2026-12-16T08:51:37.055740+00:00",
-      "status": "active",
-      "first_result": null,
-      "best_result": null,
+      "status": "closed_deferred",
+      "first_result": {
+        "kind": "first_actual_task_result",
+        "task_id": "t42_dish_soap",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/runs/t42_first_choice_hybrid_20261216/20261216T083123Z-402e94ab",
+        "motion_ticks": 383,
+        "status": "ordinary_grasp_slip_before_s0",
+        "failure_phase": "ordinary_grasp_lift",
+        "frozen_s0_prepare_succeeded": true,
+        "frozen_reference_rows_prepared": 376,
+        "S0_call_reached": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "task_success": false,
+        "provisional_pass": false,
+        "source_stable": true,
+        "completed_utc": "2026-12-16T08:32:20.588322+00:00",
+        "public_program_result_sha256": "f1c9e86f309a6a5704cecfca8e8ae0efe4f966ed9b000425fade6b903f0732a8",
+        "public_skill_result_sha256": "884d556c1cb37f055aa99272c63953d811b8a07107d295e5157ede61e346198e",
+        "record_sha256": "b703f327001796bd88f136cbbd273968563887321104a1c0230bcfcf8a68af7c",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/runs/t42_first_choice_hybrid_20261216/20261216T083123Z-402e94ab/episode.mp4",
+          "sha256": "9a66481cf1993b569cc9d25635e8b49d3dfdecd8be6733acea94b416336871e3",
+          "bytes": 1378680,
+          "frames": 192,
+          "fps": 25
+        },
+        "remaining_gap": "Bottle was pushed and tipped during side acquisition; final hand is empty. No S0 reorientation, soap dispensing or setdown executed.",
+        "ordinary_skill_learning": "Static IK/collision acceptance and loaded finger estimates do not establish object capture. Side closure must capture the supported object before the lift, without pushing it out of the grasp.",
+        "S0_experience_outcome": null,
+        "selection_note": "Only actual execution so far; retain unchanged if a development repair is attempted.",
+        "video_review": "Operator inspected six evenly spaced frames from original video; target tips during approach/closure, hand lifts empty.",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/public_result.json",
+        "artifact_sha256": "1ef5f631c273c7a40ed413859ed58298f04368fcdaeaea00d3fc14ba4524f43a"
+      },
+      "best_result": {
+        "kind": "first_actual_task_result",
+        "task_id": "t42_dish_soap",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/runs/t42_first_choice_hybrid_20261216/20261216T083123Z-402e94ab",
+        "motion_ticks": 383,
+        "status": "ordinary_grasp_slip_before_s0",
+        "failure_phase": "ordinary_grasp_lift",
+        "frozen_s0_prepare_succeeded": true,
+        "frozen_reference_rows_prepared": 376,
+        "S0_call_reached": false,
+        "S0_entered": false,
+        "S0_motion_ticks": 0,
+        "S0_labels": null,
+        "F_training_label": null,
+        "task_success": false,
+        "provisional_pass": false,
+        "source_stable": true,
+        "completed_utc": "2026-12-16T08:32:20.588322+00:00",
+        "public_program_result_sha256": "f1c9e86f309a6a5704cecfca8e8ae0efe4f966ed9b000425fade6b903f0732a8",
+        "public_skill_result_sha256": "884d556c1cb37f055aa99272c63953d811b8a07107d295e5157ede61e346198e",
+        "record_sha256": "b703f327001796bd88f136cbbd273968563887321104a1c0230bcfcf8a68af7c",
+        "video": {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/runs/t42_first_choice_hybrid_20261216/20261216T083123Z-402e94ab/episode.mp4",
+          "sha256": "9a66481cf1993b569cc9d25635e8b49d3dfdecd8be6733acea94b416336871e3",
+          "bytes": 1378680,
+          "frames": 192,
+          "fps": 25
+        },
+        "remaining_gap": "Bottle was pushed and tipped during side acquisition; final hand is empty. No S0 reorientation, soap dispensing or setdown executed.",
+        "ordinary_skill_learning": "Static IK/collision acceptance and loaded finger estimates do not establish object capture. Side closure must capture the supported object before the lift, without pushing it out of the grasp.",
+        "S0_experience_outcome": null,
+        "selection_note": "Only actual execution so far; retain unchanged if a development repair is attempted.",
+        "video_review": "Operator inspected six evenly spaced frames from original video; target tips during approach/closure, hand lifts empty.",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_choice_hybrid_20261216/public_result.json",
+        "artifact_sha256": "1ef5f631c273c7a40ed413859ed58298f04368fcdaeaea00d3fc14ba4524f43a"
+      },
       "start_basis": {
         "kind": "exact_operator_registration_before_initial_scene"
+      },
+      "closed_utc": "2026-12-16T08:37:39.082969+00:00",
+      "elapsed_seconds": 962.027229,
+      "close_reason": "The single evidence-supported development repair was refused by the unchanged path/contact gate. No further variant or native attempt was authorized.",
+      "closeout": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t42_first_development/closeout.json",
+        "sha256": "bce9549cde8bbb591a216ecbea50f3561a169e599962123ba15ca61590620875"
       }
     },
     {
@@ -1003,11 +1118,14 @@
     {
       "task_id": "t46_table_leg",
       "budget_seconds": 1800,
-      "started_utc": null,
-      "deadline_utc": null,
-      "status": "queued",
+      "started_utc": "2026-12-16T08:35:56.842848+00:00",
+      "deadline_utc": "2026-12-16T09:05:56.842848+00:00",
+      "status": "active",
       "first_result": null,
-      "best_result": null
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
     },
     {
       "task_id": "t47_level_shelf",
@@ -1093,5 +1211,5 @@
     }
   ],
   "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json",
-  "updated_utc": "2026-12-16T08:27:03.449159+00:00"
+  "updated_utc": "2026-12-16T08:39:14.231108+00:00"
 }
