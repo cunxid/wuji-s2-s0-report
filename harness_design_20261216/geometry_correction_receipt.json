@@ -1,0 +1,169 @@
+{
+  "schema": "ordinary_full_shape_placement_repair_v1",
+  "written_at_utc": "2026-12-16T06:42:50.210078+00:00",
+  "status": "offline_geometry_checks_passed_physical_capture_unvalidated",
+  "scope": "Narrow shared placement correction; no opposition branch or new public control API.",
+  "changes": [
+    "Require current estimate and observation simulator_ground_truth provenance/tick and explicit full scope; source parts by segment ID from the issued observation. Occluded current GT is permitted.",
+    "Use exact analytic/mesh directional supports for facing offset and symmetric finger extent about the existing target center, across all observed visual and collision parts.",
+    "Preserve conservative world-box geometry for partial, stale, depth, Pose region or unsupported shape payloads.",
+    "Refuse empty flange/minimum-center/fingertip intervals with reach_limit and reason grasp_geometry_no_fit; skip infeasible internal yaw candidates.",
+    "Scope neutral library to surface-facing cup/close and explicit unsupported free-ball capture."
+  ],
+  "preserved": [
+    "Public method signatures and parameters",
+    "Preshape/close/firm control and squeeze",
+    "Collision world/IK checks",
+    "Contact zones, exclusions and contact links",
+    "Carried-object geometry construction, including full held_object for Pose regions",
+    "Capture verification requiring visible contents plus grip load"
+  ],
+  "validation": {
+    "baseline": "45 passed; 2 pre-existing preview assertions incorrectly expected success with a visibly empty fake hand.",
+    "after": "64 passed in 1.78s",
+    "command": "PYTHONDONTWRITEBYTECODE=1 .pixi/envs/default/bin/python -B -m pytest -q -p no:cacheprovider s2/dexharness/cap/tests/test_scripted_skills.py s2/dexharness/cap/tests/test_grasp_preview.py",
+    "new_cases": 17,
+    "affected_fixture_changes": [
+      "Two empty-hand execution assertions now require capture_missed and held=no.",
+      "Record-shape preview fixture explicitly selects cube; former objects[0] selected oversized bowl that now correctly has no fit."
+    ],
+    "diff_check": "git diff --check passed for tracked touched files",
+    "skipped": [
+      "No broad test suite",
+      "No native simulation or probes",
+      "No capture/force-closure physical qualification"
+    ]
+  },
+  "sources": {
+    "s2/dexharness/cap/api.py": {
+      "sha256": "85426bfb3a246f31b3144f05e7e03f39e2c977ce046ba02e74cce9d861485523"
+    },
+    "s2/dexharness/cap/tests/test_scripted_skills.py": {
+      "sha256": "0875e4180435b9226d5ed0d069e118e1ad2029f92f601a5950767666cc0f36d2"
+    },
+    "s2/dexharness/cap/tests/test_grasp_preview.py": {
+      "sha256": "24000952d2edc336b920145fcabb3778232c035209e9b8f16420ea9a8628104a"
+    },
+    "s2/dexharness/cap/skills/library.json": {
+      "sha256": "0561a4c6f35f83e08d2d52f3c69e8f244a7dff1473372d4d9905694847b20d7b"
+    }
+  },
+  "measurements": [
+    {
+      "task_label": "t27 historical development measurement only",
+      "locate_reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_ordinary_retention_repair/runs/t27_ordinary_retention_repair_hybrid_20261216/20261216T062624Z-b55bea32/trace/calls/call-000003-perception-locate/output.json",
+      "locate_sha256": "f8ff8257719244ceaed380375b63ef10eb6de2be00e3dec23fe1db01b80d9760",
+      "target_segment_id": 77,
+      "part_count": 2,
+      "parts": [
+        {
+          "id": 208,
+          "kind": "mesh",
+          "collision_enabled": false
+        },
+        {
+          "id": 209,
+          "kind": "mesh",
+          "collision_enabled": true
+        }
+      ],
+      "target_center_world_m": [
+        -0.36056774801175906,
+        -0.39668311720179183,
+        0.9162525276891688
+      ],
+      "finger_direction_world": [
+        0.8660254037844387,
+        -0.49999999999999994,
+        0.0
+      ],
+      "old_world_box_half_m": 0.059586318793052345,
+      "current_all_part_support_interval_m": [
+        -0.030115137313839014,
+        0.030115137313839028
+      ],
+      "new_symmetric_support_half_m": 0.030115137313839028,
+      "old_face_support_m": -0.02732421333066204,
+      "new_face_support_m": -0.027324213330662032,
+      "old_clearance_bounds_m": [
+        0.10818631879305235,
+        0.07041368120694763
+      ],
+      "old_selected_center_m": 0.075,
+      "new_clearance_bounds_m": [
+        0.07871513731383903,
+        0.09988486268616095
+      ],
+      "new_selected_center_before_existing_rigid_shift_m": 0.07871513731383903,
+      "nominal_center_change_m": 0.0037151373138390315,
+      "nominal_face_world_shift_m": [
+        0.0,
+        0.0,
+        -6.938893903907228e-18
+      ],
+      "physical_capture_established": false
+    },
+    {
+      "task_label": "t49 historical development measurement only",
+      "locate_reference": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_ordinary_retention_repair/runs/t49_ordinary_retention_repair_hybrid_20261216/20261216T062954Z-329922d8/trace/calls/call-000005-perception-locate/output.json",
+      "locate_sha256": "02ddd93fba25851872657e9b8451079aff4c4d2b0dae0bbce9a163131a875320",
+      "target_segment_id": 88,
+      "part_count": 2,
+      "parts": [
+        {
+          "id": 400,
+          "kind": "mesh",
+          "collision_enabled": false
+        },
+        {
+          "id": 401,
+          "kind": "sphere",
+          "collision_enabled": true
+        }
+      ],
+      "target_center_world_m": [
+        -0.4,
+        -0.4,
+        0.9289979032794354
+      ],
+      "finger_direction_world": [
+        0.8660254037844387,
+        -0.49999999999999994,
+        0.0
+      ],
+      "old_world_box_half_m": 0.04779677378521094,
+      "current_all_part_support_interval_m": [
+        -0.035,
+        0.035
+      ],
+      "new_symmetric_support_half_m": 0.035,
+      "old_face_support_m": -0.034986598492496745,
+      "new_face_support_m": -0.035,
+      "old_clearance_bounds_m": [
+        0.09639677378521094,
+        0.08220322621478904
+      ],
+      "old_selected_center_m": 0.08220322621478904,
+      "new_clearance_bounds_m": [
+        0.08360000000000001,
+        0.09499999999999997
+      ],
+      "new_selected_center_before_existing_rigid_shift_m": 0.08360000000000001,
+      "nominal_center_change_m": 0.0013967737852109696,
+      "nominal_face_world_shift_m": [
+        -0.0,
+        -0.0,
+        1.3401507503257859e-05
+      ],
+      "physical_capture_established": false
+    }
+  ],
+  "access_audit": {
+    "judged_side_reads": false,
+    "record_reads_for_this_patch": false,
+    "native_simulation": false,
+    "probes": false,
+    "task_metadata_used_in_source": false
+  },
+  "remaining_risk": "Exact placement and a nonempty reach interval do not construct opposition or establish object retention. Native outcomes remain unchanged, including the two prior missed captures."
+}

@@ -1,0 +1,609 @@
+{
+  "schema": "daily50_task_budget_v1",
+  "created_utc": "2026-12-16T06:46:38.833040+00:00",
+  "owner_rule": "At most 30 cumulative wall-clock minutes per task; preserve first and best results, learn, close and move on.",
+  "goal_reference": "s2/HARNESS_DESIGN.md: 2026-12-16 \u00b7 Overnight plan",
+  "accounting": "Planning, resource waiting, execution and repairs share one deadline across labels, agents and processes. New tasks must be registered before any task work.",
+  "enforcement": "Operator dispatch checks deadline before launch; owned processes are bounded by remaining wall time. No task reopens automatically after expiry.",
+  "max_native_slots": 2,
+  "parallel_native_status": "two_native_scene_sessions_overlapped_and_closed",
+  "tasks": [
+    {
+      "task_id": "t01_hammer_nail",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t02_crack_walnut",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t03_paint_lid_shut",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T04:50:08.155856+00:00",
+      "deadline_utc": "2026-12-16T05:20:08.155856+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": {
+        "label": "t03_first_choice_hybrid_20261216",
+        "run": "20261216T045333Z-b6ababbe",
+        "motion_ticks": 0,
+        "status": "program_error_before_motion",
+        "failure": "NumPy pose array used with list-concatenation syntax; IndexError",
+        "S0_reached": false,
+        "S0_labels": null
+      },
+      "best_result": null,
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_first_development/t03_program.py",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "staging_ik_refusal_deferred_after_bounded_repair"
+    },
+    {
+      "task_id": "t04_pull_nail",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T05:24:20.375987+00:00",
+      "deadline_utc": "2026-12-16T05:54:20.375987+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": {
+        "label": "t04_first_development_hybrid_20261216",
+        "run": "20261216T053610Z-7d0964fb",
+        "motion_ticks": 0,
+        "status": "namespace_error_before_calls",
+        "failure": "ctx namespace absent; tools are global callables",
+        "S0_reached": false,
+        "S0_labels": null
+      },
+      "best_result": null,
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t04_first_development/selected_geometry.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "three_predeclared_entry_variants_ik_refused_deferred"
+    },
+    {
+      "task_id": "t05_hang_hammer",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T05:42:37.346961+00:00",
+      "deadline_utc": "2026-12-16T06:12:37.346961+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": null,
+      "best_result": null,
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t05_first_development/reference_keypoints.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "deferred_before_motion_grasp_clearance_and_endpoint_ik"
+    },
+    {
+      "task_id": "t06_hinge_screw",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T05:42:34.805972+00:00",
+      "deadline_utc": "2026-12-16T06:12:34.805972+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": null,
+      "best_result": null,
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t06_first_development/program.py",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "selected_part_contact_software_ready_native_plan_validation_pending"
+    },
+    {
+      "task_id": "t07_battery_cover",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T05:50:35.743552+00:00",
+      "deadline_utc": "2026-12-16T06:20:35.743552+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": null,
+      "best_result": null,
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t07_first_development/toy_detail.png",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "deferred_before_motion_grasp_ik_and_cover_contact_gap"
+    },
+    {
+      "task_id": "t08_pry_paint_lid",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t09_valve_key",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t10_mist_plant",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t11_spray_mirror",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t12_bulb_table_lamp",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t13_bulb_vanity",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t14_bulb_remove",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t15_bulb_pendant",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t16_block_tower",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T06:26:10.918484+00:00",
+      "deadline_utc": "2026-12-16T06:56:10.918484+00:00",
+      "status": "closed_deferred",
+      "first_result": null,
+      "best_result": {
+        "kind": "readonly_refusal_no_physical_result",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t16_first_development/planning_refusal.json",
+        "video": null
+      },
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t16_first_development/grasp_preview_request.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "deferred_before_motion_three_grasp_previews_refused"
+    },
+    {
+      "task_id": "t17_shape_sorter",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t18_hob_knob",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t19_jar_drawer",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t20_sink_plug",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t21_calendar_cube",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T06:34:53.285878+00:00",
+      "deadline_utc": "2026-12-16T07:04:53.285878+00:00",
+      "status": "closed_deferred",
+      "first_result": null,
+      "best_result": {
+        "kind": "no_physical_result",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t21_first_development/planning_manifest.json",
+        "artifact_sha256": "72f09ab8d9c5f5de05248e2d263e943c27f624e3aeb76a1e4fd3aafadaa9cbff",
+        "video": null,
+        "remaining_gap": "No collision-free nominal acquisition or held-entry anchor; S0 and placement never reached.",
+        "ordinary_skill_learning": "Close IK/clearance refusals need a different compatible approach or ordinary grasp domain; none of the three tried approaches qualified.",
+        "S0_experience_outcome": null,
+        "F_training_label": null,
+        "input_exposure": "Exact recipe row read after request1freeze; disclosed development only."
+      },
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t21_first_development/readonly_request_01.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "fresh_planning_first_grasp_preview_refused",
+      "closed_utc": "2026-12-16T06:49:45.718381+00:00",
+      "close_reason": "Three declared readonly candidates refused; stop before cap, no fourthcandidate."
+    },
+    {
+      "task_id": "t22_seal_stamp",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t23_milk_microwave",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t24_salt_shaker",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T06:48:12.422838+00:00",
+      "deadline_utc": "2026-12-16T07:18:12.422838+00:00",
+      "status": "active",
+      "first_result": null,
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
+    },
+    {
+      "task_id": "t25_fish_food",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t26_can_rack",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T06:51:31.387303+00:00",
+      "deadline_utc": "2026-12-16T07:21:31.387303+00:00",
+      "status": "active",
+      "first_result": null,
+      "best_result": null,
+      "start_basis": {
+        "kind": "exact_operator_registration_before_initial_scene"
+      }
+    },
+    {
+      "task_id": "t27_paperweight",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T05:59:50.074482+00:00",
+      "deadline_utc": "2026-12-16T06:29:50.074482+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": {
+        "kind": "development_first_full_program",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_first_development/runs/t27_first_development_hybrid_20261216/20261216T061056Z-7efff58f",
+        "program_sha256": "163540376a018d960bcddba9dc19028c3ed4abbac46970047dcd9f27dd90d096",
+        "motion_ticks": 0,
+        "S0_reached": false,
+        "S0_labels": null,
+        "status": "exact_geometry_host_binding_refused_before_motion",
+        "failure": "unsupported: compound surface-bank proof failed: compound bank mesh is not the complete transformed visual triangle union",
+        "public_evidence": [
+          "logs/program.stdout",
+          "source/program-result.json"
+        ],
+        "source_stable": true,
+        "task_effect": "unobserved",
+        "next": "shared geometry verification precision diagnosis; reference remains frozen"
+      },
+      "best_result": {
+        "kind": "best_observed_physical_result_tied",
+        "selection_basis": "Both initial and preload-repair executions failed acquisition before any requested task effect; preserve the earliest actual execution as the tied representative. Higher grip load is not better task completion.",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/public_result.json",
+        "artifact_sha256": "f9dce730b9f4e06dabb1ecd8a13cddb9f4dc30554734bbd3cda1f25733f9eaad",
+        "video": {
+          "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_recipe_identity_repair/runs/t27_recipe_identity_repair_hybrid_20261216/20261216T061533Z-c9d62b6c/episode.mp4",
+          "sha256": "88075871a3bdb339f91c9e574e0101999a4b7e0eafc147c58719256bb9787101",
+          "bytes": 569416
+        },
+        "remaining_gap": "No retained grasp; S0 and final task effect unreached.",
+        "ordinary_skill_learning": "Face-facing close pushed target toward wrist before lift; higher effort did not establish retention. Exact shape support fixes placement bounds but capture remains unvalidated.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t27_first_development/public_inputs.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "ordinary_grasp_slip_after_shared_preload_repair_deferred"
+    },
+    {
+      "task_id": "t28_can_bin",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t29_lighter_candle",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t30_toggle_clamp",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t31_tube_lamp",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t32_umbrella_stand",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t33_candle_holder",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t34_crush_crackers",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t35_flashlight",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t36_thermos_pour",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t37_box_cutter",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t38_tv_remote",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t39_whiteboard_erase",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t40_scrape_crumbs",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t41_power_strip",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t42_dish_soap",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t43_chalk_line",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t44_crush_garlic",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t45_pepper_mill",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t46_table_leg",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t47_level_shelf",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t48_wheel_chock",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    },
+    {
+      "task_id": "t49_weigh_orange",
+      "budget_seconds": 1800,
+      "started_utc": "2026-12-16T06:04:17.252693+00:00",
+      "deadline_utc": "2026-12-16T06:34:17.252693+00:00",
+      "status": "closed_budget_exhausted",
+      "first_result": {
+        "label": "t49_first_development_schema2_hybrid_20261216",
+        "run": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/runs/t49_first_development_schema2_hybrid_20261216/20261216T061802Z-650f6b7c",
+        "motion_ticks": 417,
+        "status": "ordinary_grasp_slip_before_s0",
+        "first_failure_phase": "ordinary_grasp_lift",
+        "S0_executed": false,
+        "S0_labels": null,
+        "source_stable": true
+      },
+      "best_result": {
+        "kind": "best_observed_physical_result_tied",
+        "selection_basis": "Both initial and preload-repair executions failed acquisition before any requested task effect; preserve the earliest actual execution as the tied representative. Higher grip load is not better task completion.",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/public_result.json",
+        "artifact_sha256": "7ad6afb4c833934ceabbf0c697ec579425e503387e84032519c08d1137e1af16",
+        "video": {
+          "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/resumed_schema2/runs/t49_first_development_schema2_hybrid_20261216/20261216T061802Z-650f6b7c/episode.mp4",
+          "sha256": "71ac9da7198dc80c742068869ec5d43225df9166e11c5c7d32452758ba93a656",
+          "bytes": 715408
+        },
+        "remaining_gap": "No retained grasp; S0 and final task effect unreached.",
+        "ordinary_skill_learning": "Face-facing close pushed target toward wrist before lift; higher effort did not establish retention. Exact shape support fixes placement bounds but capture remains unvalidated.",
+        "S0_experience_outcome": null,
+        "F_training_label": null
+      },
+      "start_basis": {
+        "kind": "estimated_before_rule_from_earliest_retained_artifact_minus_120s",
+        "artifact": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t49_first_development/neutral_operator_clarifications.json",
+        "limitation": "Planning may have begun earlier; this is not an exact historical stopwatch."
+      },
+      "previous_task_status": "ordinary_grasp_slip_after_shared_preload_repair_deferred"
+    },
+    {
+      "task_id": "t50_toy_bowling",
+      "budget_seconds": 1800,
+      "started_utc": null,
+      "deadline_utc": null,
+      "status": "queued",
+      "first_result": null,
+      "best_result": null
+    }
+  ],
+  "parallel_native_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/geometry_integration_20261216/guarded_parallel_startup_02/receipt.json",
+  "updated_utc": "2026-12-16T06:52:15.079908+00:00"
+}

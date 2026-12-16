@@ -1,0 +1,21 @@
+{
+  "schema": "operator_launch_schema_failure_v1",
+  "created_utc": "2026-12-16T06:48:37.928946+00:00",
+  "failure": "Budget ledger uses folder task identity; native TaskRef.task_id differs. Fixed lookup to explicit requested task key; original task deadlines unchanged.",
+  "runs": [
+    {
+      "script_sha256": "3a545ca2817664146b4e82aa30140296c9775a8947084649bff43481f5266d35",
+      "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/tmp/wuji_t21_guarded_preview3.py\", line 34, in <module>\n    row=next(r for r in json.loads(budget_path.read_text())['tasks'] if r['task_id']==task.task.task_id)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
+      "task": "t21_calendar_cube",
+      "native_started": false,
+      "motion_ticks": 0
+    },
+    {
+      "script_sha256": "7c0a286c4a1327b0596fd67543b132d99970dcc4db32574480a8dd5981511f94",
+      "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/tmp/wuji_t24_guarded_initial.py\", line 26, in <module>\n    row=next(r for r in json.loads(budget_path.read_text())['tasks'] if r['task_id']==task.task.task_id)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
+      "task": "t24_salt_shaker",
+      "native_started": false,
+      "motion_ticks": 0
+    }
+  ]
+}
