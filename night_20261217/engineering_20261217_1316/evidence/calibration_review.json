@@ -1,0 +1,106 @@
+{
+  "schema": "independent_readonly_calibration_review.v1",
+  "created_utc": "2026-12-17T13:08:33.762551+00:00",
+  "reviewer": "night_t42_planner",
+  "decision": "approve_staged_patch",
+  "blocking_findings": [],
+  "change": "One-line copy of d_palm before SciPy Rotation.apply. This extends valid read-only array support without changing frame math, direction, validation, quaternions, input state, or writable-input outputs.",
+  "minimum_scope": true,
+  "source_before": {
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t01_transformer60/operator/learned_reference.py": "fb12677846fe35995ed5ba084916f384ae6d678828672afc4c2538a59e05094a",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t01_transformer60/operator/test_learned_reference.py": "a92f241a1e9960588356c662dfdc6d925999e9c0bdfbcaee66cd8fd055006474"
+  },
+  "source_before_still_matches_live": true,
+  "staged_sources": [
+    {
+      "path": "/tmp/night_readonly_frame_fix_20261217_1303/learned_reference.py",
+      "sha256": "d7ce107c94ab91361859be99cd73b464f17046e7bc8743e6486321ddae3fb292"
+    },
+    {
+      "path": "/tmp/night_readonly_frame_fix_20261217_1303/test_learned_reference.py",
+      "sha256": "b3541e601d4471bd3d8b8427eeee6f19493973604acdd3bcbb0748e445e04fe6"
+    }
+  ],
+  "patch": {
+    "path": "/tmp/night_readonly_frame_fix_20261217_1303/independent_review.patch",
+    "sha256": "24f54a3ea3898894c15225573ebb2e60c0a4ec0d75ab84237436f8318b25ef7f"
+  },
+  "independent_checks": {
+    "path": "/tmp/night_readonly_frame_fix_20261217_1303/independent_checks.json",
+    "sha256": "4c488e9442eaa39a834e3919ace9d655d4259a2013b53ae546ec077ea20f108d"
+  },
+  "test_log": {
+    "path": "/tmp/night_readonly_frame_fix_20261217_1303/independent_tests.log",
+    "sha256": "f00877ab70b18bb648b2fb2a08416ea410ee97b42e5acac10de2465a5fe4425d"
+  },
+  "focused_tests_passed": 55,
+  "tests_explicitly_loaded_staged_module": true,
+  "actual_model_functions_blocked_in_test_process": true,
+  "callers_checked": [
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/runtime/learned_reference.py",
+      "finding": "Reexports shared helper; generation converts native wrist to API palm and back with unchanged d_palm.",
+      "sha256": "fdd3a76d270abefad260ea8cb31081ec3241e949b727af02a57ca4896a21d05b"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/runtime/acquisition_reference.py",
+      "finding": "Already copies SessionInfo.d_palm; prefix/suffix seam and frame roundtrip contracts remain unchanged.",
+      "sha256": "27063b4b5904a926d0be89a94c6eef9acecc88ae175b1a976fb2826eb72f8b1d"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/runtime/prepare_freeze.py",
+      "finding": "Checks saved API palms against native wrists using interface d_palm; central copying is compatible.",
+      "sha256": "7d60ccb39b1bed46c10abf0522b599e4ecb51ee80aed0a1d16f76bde8e65b16f"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t01_transformer60/operator/execute_frozen_chain.py",
+      "finding": "Uses the same -1 conversion for exact frozen reference verification.",
+      "sha256": "d7265c3722d2bb17e56b4f1e2ceafbebccd6546581ff550d611798886fba15fe"
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/dexharness/cap/contracts.py",
+      "finding": "SessionInfo validates d_palm through _array, which returns immutable arrays; the baseline failure is a real public-contract mismatch.",
+      "sha256": "ab37cd4aaf6b5d3b560d1c7513bdf7538a07c861186d1f3d096610592b37f5dd"
+    }
+  ],
+  "model_frame_report_readiness": {
+    "ready_for_report": true,
+    "protocol": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/operator_analysis/model_frame_regression_v1/protocol.json",
+      "sha256": "dfde8705224932cd17e8a877ac2116e8801e292cb721cdd9e1d57516aecddeb1"
+    },
+    "result": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/operator_analysis/model_frame_regression_v1/result.json",
+      "sha256": "07b88544d00a9444ce94943cd8fcc59f0a170742ceb225d5b82a4cccb49ae47d"
+    },
+    "predictions": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/operator_analysis/model_frame_regression_v1/predictions.npz",
+      "sha256": "18d192e7e42535653e2cae03cff8c5cf546d4f8c9f49663f2a6bd5eb89669a51"
+    },
+    "code": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/operator_analysis/model_frame_audit.py",
+      "sha256": "7e231cc9baf91cc6eb42a943dc48431031cb1ab69e7ae8941d585e36d53b59dc"
+    },
+    "source_hashes_reverified": 37,
+    "case_count": 30,
+    "transformed_predictions": 120,
+    "passed": 120,
+    "max_equivariance_position_m": 2.548830992196135e-08,
+    "max_equivariance_rotation_deg": 1.6441382703757936e-05,
+    "max_gpu_vs_preserved_position_m": 7.790689282270078e-05,
+    "max_gpu_vs_preserved_rotation_deg": 0.040955954339410953,
+    "scope": "Numerical horizontal translation/yaw equivariance on 30 existing development goals; vertical height remains a deliberate feature. Not physical trackability, new task success, or independent held-out generalization.",
+    "native_episodes": 0,
+    "training_steps": 0,
+    "model_weights_unchanged": true
+  },
+  "common_engineering_report_readiness": "Await root final installed common-source / experience receipt; no final engineering summary is present yet. Keep software fixes separate from task success.",
+  "live_edits": false,
+  "report_rebuilt": false,
+  "native_execution": false,
+  "model_inference_by_reviewer": false,
+  "training_by_reviewer": false,
+  "historical_updates": false,
+  "judged_data_read": false,
+  "owned_processes_active": 0
+}

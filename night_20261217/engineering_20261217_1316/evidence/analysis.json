@@ -1,0 +1,4798 @@
+{
+  "checks": {
+    "actual_reference_measurement_rows_verified": 20,
+    "all_sources_rehashed": 376,
+    "public_interval_observations": 24,
+    "retime_original_wrist_knots_preserved": 38,
+    "retime_row_mapping_verified": 38,
+    "retime_source_hashes_verified": 38,
+    "selected_reference_matches_frozen_hash": 48
+  },
+  "definitions": {
+    "executed_model_future_row": "Executed reference row beyond the exact supplied initial wrist or shared authored/model join; includes interpolation during execution retiming",
+    "model": "Epoch60 wrist reference generator, distinct from the learned S0 tracking controller; counts describe row origin, not causal attribution",
+    "model_assisted_plan": "Frozen selected chain contains an epoch60-derived wrist reference; it may remain unreached",
+    "native_row_extent": "Zero-based reference prefix [0, reference_rows_executed-1], verified against public measurement count",
+    "raw_model_knot": "Original generator row retained by the retiming mapping, excluding exact initial wrist/shared join",
+    "scene": "Unique task directory within this campaign, not unique object mesh"
+  },
+  "episodes": [
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t01/native_ordinary_opposition",
+      "executed_model_future_rows": 0,
+      "interval_ids": [],
+      "recorded_motion_steps": 359,
+      "selected_authored_reference": false,
+      "selected_model_reference": false,
+      "selected_reference_category": "ordinary_only",
+      "sources": {
+        "closed.json": {
+          "path": "t01/native_ordinary_opposition/closed.json",
+          "sha256": "6d328a5c5e29573eea9c9acf854ab99d30b9fa73b521538e5ff3168df7872de0"
+        },
+        "frozen_chain": {
+          "path": "t01/native_ordinary_opposition/frozen_chain.json",
+          "sha256": "09f2d78154d8bbd94af569adf9a8226b84fe17fb3e814092b0f6b99ecebce058"
+        },
+        "public_stop.json": {
+          "path": "t01/native_ordinary_opposition/public_stop.json",
+          "sha256": "6e00c0a7f363263b735caa5351a2338a44065dce9fd929c1d53081e9c13ba0de"
+        }
+      },
+      "task": "t01"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t01/native_v2b",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t01_handle_roll_v2"
+      ],
+      "recorded_motion_steps": 364,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t01/native_v2b/closed.json",
+          "sha256": "513a2447a0aba48ee219f125907c50291deb97282cd24f933099b9cb6061afb3"
+        },
+        "frozen_chain": {
+          "path": "t01/native_v2b/frozen_chain.json",
+          "sha256": "0b77c3370157c228a509911d0378d152f866a614c9772290a8d708b97a512789"
+        },
+        "public_stop.json": {
+          "path": "t01/native_v2b/public_stop.json",
+          "sha256": "9bc8bddbc1a83679f4c851d8072fefde43be8dffa7fcb8d783bc756db7e743da"
+        }
+      },
+      "task": "t01"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t02/native_v1",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t02_quarter_shaft_roll"
+      ],
+      "recorded_motion_steps": 332,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t02/native_v1/closed.json",
+          "sha256": "8015582d82b081b530492a11e1f2863f3addfd678b11d5ffbed36fc2b58ccbe6"
+        },
+        "frozen_chain": {
+          "path": "t02/native_v1/frozen_chain.json",
+          "sha256": "8a64cee097abaed2eca301340b13ead3fa2757b1f97ff76a3b7393336e0f1d0b"
+        },
+        "public_stop.json": {
+          "path": "t02/native_v1/public_stop.json",
+          "sha256": "6e76f776d9ca9de25165156990f3143c4c5c3085d251332b181eb9ca52727a9e"
+        }
+      },
+      "task": "t02"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t02/native_v2b",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t02_v2_quarter_shaft_roll"
+      ],
+      "recorded_motion_steps": 335,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t02/native_v2b/closed.json",
+          "sha256": "1287e543342673971122d425fe318446fa1e3f0bfb504e25ebf7d5ab87c08cce"
+        },
+        "frozen_chain": {
+          "path": "t02/native_v2b/frozen_chain.json",
+          "sha256": "bad0e6577862e4500e5790d2f8b9b2ea99ed3e9aaf07455cdc68de690b7d502f"
+        },
+        "public_stop.json": {
+          "path": "t02/native_v2b/public_stop.json",
+          "sha256": "8462114cf8da760e9bdd6aafd06690215d68a227cc87cfc001177262434f55ee"
+        }
+      },
+      "task": "t02"
+    },
+    {
+      "actual_motion": false,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t03/native_v1",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t03_shaft_roll_90"
+      ],
+      "recorded_motion_steps": 0,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t03/native_v1/closed.json",
+          "sha256": "09337bdbcee497bc5acd6e1bf01c5d3eea1ef994b738d5233c9ca689849820b2"
+        },
+        "frozen_chain": {
+          "path": "t03/native_v1/frozen_chain.json",
+          "sha256": "c8901326e6435a787fb0cb7c62293c3d10b05002eac7224aa34b3e3d0241bdde"
+        },
+        "public_stop.json": {
+          "path": "t03/native_v1/public_stop.json",
+          "sha256": "ff837cfb8038b30d15f8e04b5e9d9d1a7be862dff45f32dae9e36c77863b1fba"
+        }
+      },
+      "task": "t03"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t03/native_v1_wirefix",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t03_shaft_roll_90"
+      ],
+      "recorded_motion_steps": 1122,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t03/native_v1_wirefix/closed.json",
+          "sha256": "4d84fe5b1babd93e0ea04aca1e202679f9583c4b779cc04d706ccabbbc6aeb0b"
+        },
+        "frozen_chain": {
+          "path": "t03/native_v1_wirefix/frozen_chain.json",
+          "sha256": "059d7318c45afc4c5228ec2e7bcb176b942594ec959676fa3e3435e1fea36ad6"
+        },
+        "public_stop.json": {
+          "path": "t03/native_v1_wirefix/public_stop.json",
+          "sha256": "b27f83e9fb1a2b935d7172e4fc5f826021b9fe998100eb28fcf72ec4ebc7b6d9"
+        }
+      },
+      "task": "t03"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t04/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t04_claw_roll_v1"
+      ],
+      "recorded_motion_steps": 459,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t04/native_v3/closed.json",
+          "sha256": "55c6c754c90c9f0094acba7f40a7ea22a50deb12aa8f2f98ca8b3f821b71e6f9"
+        },
+        "frozen_chain": {
+          "path": "t04/native_v3/frozen_chain.json",
+          "sha256": "957be596457cadae6bcfe29ca5737aa252277a9b1dd813ec8c602a7de0125588"
+        },
+        "public_stop.json": {
+          "path": "t04/native_v3/public_stop.json",
+          "sha256": "a1593c504930c604a7d88b36634309ee4da7642dc7e3adc954b58b0ba0642f9f"
+        }
+      },
+      "task": "t04"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t05/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t05_hammer_head_first_v3"
+      ],
+      "recorded_motion_steps": 360,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t05/native_v3/closed.json",
+          "sha256": "28938c876f436e3cf3891326aa52f6d4187ba010f783dd9e40f0aea657f09dd4"
+        },
+        "frozen_chain": {
+          "path": "t05/native_v3/frozen_chain.json",
+          "sha256": "bddd84ecfa7bc33db63f4f91d558bf774aece69be4f74a52c742bca878f8bd4c"
+        },
+        "public_stop.json": {
+          "path": "t05/native_v3/public_stop.json",
+          "sha256": "7f402594fb20c9a40590745a4bef5727dcc5ca894717978365d05f0aab65faa3"
+        }
+      },
+      "task": "t05"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t06/native_acquisition_diagnostic_v3",
+      "executed_model_future_rows": 540,
+      "interval_ids": [
+        "t06_v2b_acquisition_model60"
+      ],
+      "recorded_motion_steps": 627,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t06/native_acquisition_diagnostic_v3/closed.json",
+          "sha256": "08f8b2e1ca9abad095c0b4d7bc64c534c3fd307c979724531c738d4cb67936bc"
+        },
+        "frozen_chain": {
+          "path": "t06/native_acquisition_diagnostic_v3/frozen_chain.json",
+          "sha256": "974b213d872970c99fc15de453a96b81083160c570bb9e1316a81040da3a9969"
+        },
+        "public_stop.json": {
+          "path": "t06/native_acquisition_diagnostic_v3/public_stop.json",
+          "sha256": "6d2acd08b455bdd94d846af5351f29e207ecf14e29b89db899fd9a62d867bef0"
+        }
+      },
+      "task": "t06"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t07/native_acquisition_diagnostic_v3",
+      "executed_model_future_rows": 85,
+      "interval_ids": [
+        "pickup_screwdriver"
+      ],
+      "recorded_motion_steps": 262,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t07/native_acquisition_diagnostic_v3/closed.json",
+          "sha256": "4223f6be235e01098d99911bfccd06ed8c034304053210d0a7e427c82d434941"
+        },
+        "frozen_chain": {
+          "path": "t07/native_acquisition_diagnostic_v3/frozen_chain.json",
+          "sha256": "eb01d56c040d867ae4a72e2c429763545f9e97469842f885339564ebcce1586a"
+        },
+        "public_stop.json": {
+          "path": "t07/native_acquisition_diagnostic_v3/public_stop.json",
+          "sha256": "92580d86058365e20719a355ddd978b03021121362b9da53aab2e7cd4ee8c7b4"
+        }
+      },
+      "task": "t07"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t08/native_diagnostic_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t08_north_blade_roll",
+        "t08_north_to_west_v2",
+        "t08_west_to_south_diagonal_v2"
+      ],
+      "recorded_motion_steps": 348,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t08/native_diagnostic_v3/closed.json",
+          "sha256": "30cf277c324a5b9e3dc0583dbe5f1b83ac6fcb4802721edb33ae4fe19dc8a22b"
+        },
+        "frozen_chain": {
+          "path": "t08/native_diagnostic_v3/frozen_chain.json",
+          "sha256": "542bc24b78b1ebf935cb6d33363f60ff9ba2d8e3c7345df3c597fd3c0c09b890"
+        },
+        "public_stop.json": {
+          "path": "t08/native_diagnostic_v3/public_stop.json",
+          "sha256": "6cfb9b9aed4062bdabd20f63f889b600bc5eaca05b7da045d52d830d3f42f1cb"
+        }
+      },
+      "task": "t08"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t09/native_ordinary_acquisition",
+      "executed_model_future_rows": 0,
+      "interval_ids": [],
+      "recorded_motion_steps": 352,
+      "selected_authored_reference": false,
+      "selected_model_reference": false,
+      "selected_reference_category": "ordinary_only",
+      "sources": {
+        "closed.json": {
+          "path": "t09/native_ordinary_acquisition/closed.json",
+          "sha256": "0e21f0ccb324d5c78975ecbcceb95f121c6b4da204a35a822e6925a3c82a7ab0"
+        },
+        "frozen_chain": {
+          "path": "t09/native_ordinary_acquisition/frozen_chain.json",
+          "sha256": "e49899a0949e39476391e36c167735e4e632bdb984a9a73a8264b721fe794193"
+        },
+        "public_stop.json": {
+          "path": "t09/native_ordinary_acquisition/public_stop.json",
+          "sha256": "52aec576575980d66d4aa9caeac62d316130811b8fd6b4193769a7ebb4eb3cb1"
+        }
+      },
+      "task": "t09"
+    },
+    {
+      "actual_motion": false,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t10/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t10_mist_angle_trigger"
+      ],
+      "recorded_motion_steps": 0,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t10/native_v2/closed.json",
+          "sha256": "46595eb23cf42405f241c2ea459bad75b133857e03fd835ecad096f156b2ec49"
+        },
+        "frozen_chain": {
+          "path": "t10/native_v2/frozen_chain.json",
+          "sha256": "23aba2297c5518d595268d0cf38a1ad454606d6ca4d0db9bb5ceb4106a4409f0"
+        },
+        "public_stop.json": {
+          "path": "t10/native_v2/public_stop.json",
+          "sha256": "979dcd9603b75a3587d0c90cc5b89f67ec21f5a6518493bbc8235c658afe1693"
+        }
+      },
+      "task": "t10"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t10/native_v2b",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t10_mist_angle_trigger"
+      ],
+      "recorded_motion_steps": 416,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t10/native_v2b/closed.json",
+          "sha256": "9cf08ed4def4727258126362c973edf3cb5ae48ff211705cd2f748fdfd38947b"
+        },
+        "frozen_chain": {
+          "path": "t10/native_v2b/frozen_chain.json",
+          "sha256": "c1934ffad95426d9ad586b6879503b604309e1a7dcee02fe14d3498ab471f381"
+        },
+        "public_stop.json": {
+          "path": "t10/native_v2b/public_stop.json",
+          "sha256": "724234edc13f8b47252db70cd97f1ea3f4429445f6b3c020e8acb01046425493"
+        }
+      },
+      "task": "t10"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t12/native_development_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "bulb_flip_and_three_turns"
+      ],
+      "recorded_motion_steps": 385,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t12/native_development_v2/closed.json",
+          "sha256": "7bf98d69cb54ea7829accd611a526fd30c9078d440a421aaaf975f1c30df0281"
+        },
+        "frozen_chain": {
+          "path": "t12/native_development_v2/frozen_chain.json",
+          "sha256": "b150e47edbcaaa9d88f9713a809fcf6d09a0401be238a6cd2ef35075f4c2494e"
+        },
+        "public_stop.json": {
+          "path": "t12/native_development_v2/public_stop.json",
+          "sha256": "710b8be8ad01e6225e997ee6e3949c793177cd1322e88e24dfb51b533af81c42"
+        }
+      },
+      "task": "t12"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t12/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t12_invert_seat_screw_v2"
+      ],
+      "recorded_motion_steps": 344,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t12/native_v2/closed.json",
+          "sha256": "578a872c2747da4415fd72eb598853fb3391b7231531efa0e7826d8991f96610"
+        },
+        "frozen_chain": {
+          "path": "t12/native_v2/frozen_chain.json",
+          "sha256": "9bc99ec27be8603be73cba1d863ec501ea1e06570a98db11faaa10e2e5dbe8a8"
+        },
+        "public_stop.json": {
+          "path": "t12/native_v2/public_stop.json",
+          "sha256": "bedc3d61cb22ada813cffac620d6c71ccf2ee0fe3fb5415c12b230fddb79bc98"
+        }
+      },
+      "task": "t12"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t14/native_development_v2",
+      "executed_model_future_rows": 220,
+      "interval_ids": [
+        "bulb_unscrew_1085"
+      ],
+      "recorded_motion_steps": 493,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t14/native_development_v2/closed.json",
+          "sha256": "3aeac88017d06aa268188d840c18e8d30359eb73ddfe0d01e2425a565dd432cf"
+        },
+        "frozen_chain": {
+          "path": "t14/native_development_v2/frozen_chain.json",
+          "sha256": "f8f81f0a913de6baf6a5fbedb212e099557e40ddd29187799dbb59014f278264"
+        },
+        "public_stop.json": {
+          "path": "t14/native_development_v2/public_stop.json",
+          "sha256": "5c5bbe6ed2526725320c93f61da5de25680dddb253b3e515a685e922b84761fc"
+        }
+      },
+      "task": "t14"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t16/native_v4",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t16_v3_authored_acquire_roll"
+      ],
+      "recorded_motion_steps": 345,
+      "selected_authored_reference": true,
+      "selected_model_reference": false,
+      "selected_reference_category": "authored_selected_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t16/native_v4/closed.json",
+          "sha256": "f4ff22e63e8b117de75996affa3c04573366e98b9fa3aa36f8eab1ba13148cd9"
+        },
+        "frozen_chain": {
+          "path": "t16/native_v4/frozen_chain.json",
+          "sha256": "84d5b35e1182ccf9246532eac4b088cf1f6317fb1b44281ebe42a410b061d667"
+        },
+        "public_stop.json": {
+          "path": "t16/native_v4/public_stop.json",
+          "sha256": "49d9e8e3edb94e51af052567ca34fd2722c81802020167ec161bee3569fb3138"
+        }
+      },
+      "task": "t16"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t17/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t17_acquire_align"
+      ],
+      "recorded_motion_steps": 171,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t17/native_v2/closed.json",
+          "sha256": "cea948e9cf9cc2056905635ba127f07a2172dce334f199e0de62bdcb39cb3e2e"
+        },
+        "frozen_chain": {
+          "path": "t17/native_v2/frozen_chain.json",
+          "sha256": "c5b2cd462ca3809cbc7d4c0d20189824239c58483254a5dbc8d82021c5342a62"
+        },
+        "public_stop.json": {
+          "path": "t17/native_v2/public_stop.json",
+          "sha256": "3234b6bfd22474e43a3638670aae3192152f9e3f9473eaae02333bd7baabbb62"
+        }
+      },
+      "task": "t17"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t17/native_v3",
+      "executed_model_future_rows": 163,
+      "interval_ids": [
+        "t17_dev3_compact_acquire_align"
+      ],
+      "recorded_motion_steps": 534,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t17/native_v3/closed.json",
+          "sha256": "03f0c55547595a9b96c48062b9fd380e972bca669e94e8e872367aec06c10c35"
+        },
+        "frozen_chain": {
+          "path": "t17/native_v3/frozen_chain.json",
+          "sha256": "ceeeea85a5876b64190572d7f6bb3aefa1024e4cbb536803faa0253424aec7cf"
+        },
+        "public_stop.json": {
+          "path": "t17/native_v3/public_stop.json",
+          "sha256": "8c59369de8b5b105fae97b0934c2e80a0bd336ff3e118fbc7a694894ee0b9ccf"
+        }
+      },
+      "task": "t17"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t17/native_v4",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t17_dev4_overlap_acquire_align"
+      ],
+      "recorded_motion_steps": 249,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t17/native_v4/closed.json",
+          "sha256": "2e06e3d37b3b2868940449d615c287a09fc182462ab704fade57270fd69311f2"
+        },
+        "frozen_chain": {
+          "path": "t17/native_v4/frozen_chain.json",
+          "sha256": "c351ad665e9c7431f06a0a1a6d46d3ca08499c8156753080d338faf65a89a300"
+        },
+        "public_stop.json": {
+          "path": "t17/native_v4/public_stop.json",
+          "sha256": "ffc9c0a6fbb55da82bd3d61853fd69a160b78998f53d5494da5a636ed9522a7c"
+        }
+      },
+      "task": "t17"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t21/native_partial_diagnostic_v3",
+      "executed_model_future_rows": 254,
+      "interval_ids": [
+        "t21_oblique_acquire_clockwise"
+      ],
+      "recorded_motion_steps": 434,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t21/native_partial_diagnostic_v3/closed.json",
+          "sha256": "b2ca07151c75801ae9625785f1887ed7de8cce576974705d1e61cc0def2cf068"
+        },
+        "frozen_chain": {
+          "path": "t21/native_partial_diagnostic_v3/frozen_chain.json",
+          "sha256": "04486e3a68379fa63b84b07f1a2fb704d196e198d68604cca6cff582d477a263"
+        },
+        "public_stop.json": {
+          "path": "t21/native_partial_diagnostic_v3/public_stop.json",
+          "sha256": "eda9394f94b0c087c6163936760cb1cd3f0fbe7dde6fbfa4cf67c2b6e3bf5b26"
+        }
+      },
+      "task": "t21"
+    },
+    {
+      "actual_motion": false,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t23/native_acquisition_diagnostic",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t23_acquire_r2"
+      ],
+      "recorded_motion_steps": 0,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t23/native_acquisition_diagnostic/closed.json",
+          "sha256": "90c133fb52759087b35ab125d72e824b3d9a69e8de25821c5da782a44a1d1529"
+        },
+        "frozen_chain": {
+          "path": "t23/native_acquisition_diagnostic/frozen_chain.json",
+          "sha256": "d26143a0bf301f0977cdb1efc12361d81522c47d9e6e964cad9db4f7118d6690"
+        },
+        "public_stop.json": {
+          "path": "t23/native_acquisition_diagnostic/public_stop.json",
+          "sha256": "d1fc55931056e3ff81c9b234d4ae5c42e6a0407df01e0d59cbaf0f91a97f8b6e"
+        }
+      },
+      "task": "t23"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t23/native_acquisition_diagnostic_v2",
+      "executed_model_future_rows": 86,
+      "interval_ids": [
+        "t23_acquire_r2"
+      ],
+      "recorded_motion_steps": 233,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t23/native_acquisition_diagnostic_v2/closed.json",
+          "sha256": "a98c125730e3fbe04df275d544f8527a99b51b7662ebf1700186f636eb51a4b4"
+        },
+        "frozen_chain": {
+          "path": "t23/native_acquisition_diagnostic_v2/frozen_chain.json",
+          "sha256": "0f9119d9d50b6b941d5d0c28fc6f359a26a2c673c4c2e2f6ba50874f71dc699e"
+        },
+        "public_stop.json": {
+          "path": "t23/native_acquisition_diagnostic_v2/public_stop.json",
+          "sha256": "a244e8d81280fca569a6a53a0d581711a48ee3429a93f9c3a88942d145ec93c5"
+        }
+      },
+      "task": "t23"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t24/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t24_v2_acquire_tip",
+        "t24_v2_salt_roll",
+        "t24_v2_restore_upright"
+      ],
+      "recorded_motion_steps": 417,
+      "selected_authored_reference": true,
+      "selected_model_reference": false,
+      "selected_reference_category": "authored_selected_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t24/native_v3/closed.json",
+          "sha256": "1f33083629278714749a1f039f5a80c434a702e112055a2986331b6c4eca75fd"
+        },
+        "frozen_chain": {
+          "path": "t24/native_v3/frozen_chain.json",
+          "sha256": "7ed8733909f3b5b2ba666baf9e064871802ca2d93a56ff781dfb87d61207e29d"
+        },
+        "public_stop.json": {
+          "path": "t24/native_v3/public_stop.json",
+          "sha256": "c6edd2d39a2a3d7b5cec6a0604a507df3623847850ca77040643f70682a1ba45"
+        }
+      },
+      "task": "t24"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t25/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "pickup_invert_v2",
+        "return_upright_v2"
+      ],
+      "recorded_motion_steps": 121,
+      "selected_authored_reference": true,
+      "selected_model_reference": false,
+      "selected_reference_category": "authored_selected_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t25/native_v2/closed.json",
+          "sha256": "e809e9bb0b64b585cca7f2f7ac63fd5124f41e7bc3784f19aa3d344d59c47d1f"
+        },
+        "frozen_chain": {
+          "path": "t25/native_v2/frozen_chain.json",
+          "sha256": "6cc06c85afb71e94056cbfcbb512146a43db756f80bb4fe740d66ab7b8f5f916"
+        },
+        "public_stop.json": {
+          "path": "t25/native_v2/public_stop.json",
+          "sha256": "6e4e5dfe4b90414065bbce10e922428f0e9d1a913e13b8a5d58fc3607af8c11e"
+        }
+      },
+      "task": "t25"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t35/native_development_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t35_pickup_tail_press_full_v2"
+      ],
+      "recorded_motion_steps": 400,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t35/native_development_v2/closed.json",
+          "sha256": "d576d19bc450b57a02fdb68c32f93fd617e08380427877ecbfef567b27784c22"
+        },
+        "frozen_chain": {
+          "path": "t35/native_development_v2/frozen_chain.json",
+          "sha256": "10322da5362757708d684a6fc9ff3cb15d58523aeed00c382899fd1b32741215"
+        },
+        "public_stop.json": {
+          "path": "t35/native_development_v2/public_stop.json",
+          "sha256": "0b71e5ba6e264279a2074d1a113befba4c1c653f56ddb11d9196b878e209cd66"
+        }
+      },
+      "task": "t35"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t39/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t39_v3_turn"
+      ],
+      "recorded_motion_steps": 302,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t39/native_v3/closed.json",
+          "sha256": "c48d7b14d87a291a7c26a68fdc22a1cb44ea58736134c11f7dbc0535b337e9cd"
+        },
+        "frozen_chain": {
+          "path": "t39/native_v3/frozen_chain.json",
+          "sha256": "9506564851d87129d903a11f1f54782ece615de356072746428d71817e47a858"
+        },
+        "public_stop.json": {
+          "path": "t39/native_v3/public_stop.json",
+          "sha256": "f7c45c9f4619f1da0b867dfdd81749bbd4357cc7cf150333322c0387968e4aa3"
+        }
+      },
+      "task": "t39"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t42/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t42_p3_acquire_turn",
+        "t42_p3_squeeze"
+      ],
+      "recorded_motion_steps": 92,
+      "selected_authored_reference": true,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_with_authored_interval",
+      "sources": {
+        "closed.json": {
+          "path": "t42/native_v3/closed.json",
+          "sha256": "15da4697fcb6c8580a1510296ac25d3501298ef7709dc616d4c9d73d47364e22"
+        },
+        "frozen_chain": {
+          "path": "t42/native_v3/frozen_chain.json",
+          "sha256": "bd505f0e1dab2440ad59b83317158870256b964bd89fa586bb07cdace4c94b72"
+        },
+        "public_stop.json": {
+          "path": "t42/native_v3/public_stop.json",
+          "sha256": "966e02fcc332ef85d7b100dbba30882c88b08fd607384f46e87b4c2723649c3a"
+        }
+      },
+      "task": "t42"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": false,
+      "episode": "t42/native_v4",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t42_p3_acquire_turn",
+        "t42_p3_squeeze"
+      ],
+      "recorded_motion_steps": 157,
+      "selected_authored_reference": true,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_with_authored_interval",
+      "sources": {
+        "closed.json": {
+          "path": "t42/native_v4/closed.json",
+          "sha256": "926da9f24623a94a97751b86d1c776abf7dad07d16378cc184144e5736a18568"
+        },
+        "frozen_chain": {
+          "path": "t42/native_v4/frozen_chain.json",
+          "sha256": "e678d806a61424d785327b30aa2b5083c57742f6fe423aea4be6982ceaa3ea95"
+        },
+        "public_stop.json": {
+          "path": "t42/native_v4/public_stop.json",
+          "sha256": "b1edd76dbbdf6cb4607fd6f797dc75b905dfb7d7f1468a4d11164252f06de4b1"
+        }
+      },
+      "task": "t42"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t45/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t45_acquire",
+        "t45_grind"
+      ],
+      "recorded_motion_steps": 109,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t45/native_v2/closed.json",
+          "sha256": "b46836dd8c23e0aa3bc915b9e397e034bc5654ddbd5905c0fbc153f1feb35059"
+        },
+        "frozen_chain": {
+          "path": "t45/native_v2/frozen_chain.json",
+          "sha256": "7ff6c4225534e09b018ff2b42c8c75be53b98f96976088b8b368bd5e86a5677f"
+        },
+        "public_stop.json": {
+          "path": "t45/native_v2/public_stop.json",
+          "sha256": "8a5c2dc98f41c7ed26bfc5361eb08d04308de6464eb68a85a63f2420cc192d5f"
+        }
+      },
+      "task": "t45"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t45/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t45_p3_acquire",
+        "t45_p3_grind"
+      ],
+      "recorded_motion_steps": 359,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t45/native_v3/closed.json",
+          "sha256": "50a7d8695f00c0f1f2b789b6cc4b8b15e28a165b1508b5e7d29a8cc730d904c5"
+        },
+        "frozen_chain": {
+          "path": "t45/native_v3/frozen_chain.json",
+          "sha256": "2e4f8f25a5d8b2d2d17d287d01d36ef890bf5807c7090eb4c52793fdd587ecaa"
+        },
+        "public_stop.json": {
+          "path": "t45/native_v3/public_stop.json",
+          "sha256": "22c17e5051fbf5ad19bb49508ed43011803b6c20d8cddb8b99b891b326238d50"
+        }
+      },
+      "task": "t45"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t46/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t46_p2_acquisition",
+        "t46_p2_thread"
+      ],
+      "recorded_motion_steps": 171,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t46/native_v2/closed.json",
+          "sha256": "c4901cb73be67c35881da6c42feb4296195fbfc010e2a4c2935e1ee9a99042d8"
+        },
+        "frozen_chain": {
+          "path": "t46/native_v2/frozen_chain.json",
+          "sha256": "ceff8e23439274831202277fc0953de420dfc668c17791f5d35a2afc60d3e7dd"
+        },
+        "public_stop.json": {
+          "path": "t46/native_v2/public_stop.json",
+          "sha256": "878f7529b5fe839a619f3367e97860aab5f032d70c6bd74ff4091e6d216b1369"
+        }
+      },
+      "task": "t46"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t46/native_v3",
+      "executed_model_future_rows": 51,
+      "interval_ids": [
+        "t46_p3_acquisition",
+        "t46_p2_thread"
+      ],
+      "recorded_motion_steps": 434,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t46/native_v3/closed.json",
+          "sha256": "d3e33565ed16b276cdbda063d8a29f83fb28597e4ac06904988e315bb02c839f"
+        },
+        "frozen_chain": {
+          "path": "t46/native_v3/frozen_chain.json",
+          "sha256": "388a4a0cd9c255b9f102c75c1a1da62619b21b4c83e1308426ee0ad6abd4e363"
+        },
+        "public_stop.json": {
+          "path": "t46/native_v3/public_stop.json",
+          "sha256": "41645b43dabbc3bfd4a221ce44a5d3823d0d4cf62997de8d242defb1d29ef58c"
+        }
+      },
+      "task": "t46"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": false,
+      "any_s0_reference_rows": false,
+      "episode": "t47/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "t47_acquire_roll_pass2"
+      ],
+      "recorded_motion_steps": 83,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t47/native_v2/closed.json",
+          "sha256": "297a43259b3254a3e6943b814bdd4e592b1fbc640e87c370a7c7007eced4f258"
+        },
+        "frozen_chain": {
+          "path": "t47/native_v2/frozen_chain.json",
+          "sha256": "6f7141ea90991807ec466c809cce3660e189567815e595c558ca64d6015b4003"
+        },
+        "public_stop.json": {
+          "path": "t47/native_v2/public_stop.json",
+          "sha256": "5acd23975f3d105c80ed8533ac021b2b747e482b92b060c34fdff28c175992f7"
+        }
+      },
+      "task": "t47"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t47/native_v3",
+      "executed_model_future_rows": 153,
+      "interval_ids": [
+        "t47_acquire_roll_pass2"
+      ],
+      "recorded_motion_steps": 492,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t47/native_v3/closed.json",
+          "sha256": "1fd4db550b07aa3a6ba736c0018cb75fcd835494807488b88d6e70eeeff34198"
+        },
+        "frozen_chain": {
+          "path": "t47/native_v3/frozen_chain.json",
+          "sha256": "d37fc287d43b7b58cb8bcdff79b2b47e24092368caca104cfe1cb3450a1ca092"
+        },
+        "public_stop.json": {
+          "path": "t47/native_v3/public_stop.json",
+          "sha256": "f9eff29035a941a16c7fe79beace54f09da51c01cf71c9351213d3ad5da32f93"
+        }
+      },
+      "task": "t47"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t47/native_v4",
+      "executed_model_future_rows": 126,
+      "interval_ids": [
+        "t47_acquire_roll_object_pass4"
+      ],
+      "recorded_motion_steps": 465,
+      "selected_authored_reference": false,
+      "selected_model_reference": true,
+      "selected_reference_category": "model_assisted_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t47/native_v4/closed.json",
+          "sha256": "ea0f1600da95f28b5434f4fcab83d1db10639de149ac71332cd85022a13d3d61"
+        },
+        "frozen_chain": {
+          "path": "t47/native_v4/frozen_chain.json",
+          "sha256": "2bcec2c359d5e4725c8b41f0f0b6b9bf53f09c8aa493ca812d98bfecf3f753f2"
+        },
+        "public_stop.json": {
+          "path": "t47/native_v4/public_stop.json",
+          "sha256": "cad02e85c81a92c5a0ad0f58aca68d5c6c43400bcfcc9ffa9ba3b8a7ba31e2a8"
+        }
+      },
+      "task": "t47"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t50/native_v2",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "v2_authored"
+      ],
+      "recorded_motion_steps": 187,
+      "selected_authored_reference": true,
+      "selected_model_reference": false,
+      "selected_reference_category": "authored_selected_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t50/native_v2/closed.json",
+          "sha256": "c3657897e2dcb9f40b98bf4cb268ee1503dbae326a151a92f327c69e6a5e54a8"
+        },
+        "frozen_chain": {
+          "path": "t50/native_v2/frozen_chain.json",
+          "sha256": "b86ee7d85aae037423268557dff4a0189d7431f7e72d0ab90b0ca1a0f5a7b65d"
+        },
+        "public_stop.json": {
+          "path": "t50/native_v2/public_stop.json",
+          "sha256": "5127808a1db7426b4affae4d2a4d1d4feba1f06e3c800444a0efd316221bd994"
+        }
+      },
+      "task": "t50"
+    },
+    {
+      "actual_motion": true,
+      "any_s0_entered": true,
+      "any_s0_reference_rows": true,
+      "episode": "t50/native_v3",
+      "executed_model_future_rows": 0,
+      "interval_ids": [
+        "v3_authored_contact_phase"
+      ],
+      "recorded_motion_steps": 672,
+      "selected_authored_reference": true,
+      "selected_model_reference": false,
+      "selected_reference_category": "authored_selected_plan",
+      "sources": {
+        "closed.json": {
+          "path": "t50/native_v3/closed.json",
+          "sha256": "67a9f335f9a6d957c2f6d27266e79a744aa170396b57ca5651bbc6a9f5e2c10a"
+        },
+        "frozen_chain": {
+          "path": "t50/native_v3/frozen_chain.json",
+          "sha256": "3c5371c3d6c269feefb458b5fd595c867732a3546edbcc25b2131ae31c9ebfb1"
+        },
+        "public_stop.json": {
+          "path": "t50/native_v3/public_stop.json",
+          "sha256": "e05752cf3ed5d1fe1522aa759bb936d13a0d2dd77f7f3ec99ad8a22ff66e8e22"
+        }
+      },
+      "task": "t50"
+    }
+  ],
+  "intervals": [
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t01/native_v2b",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "bf29523806399a64e0ce745fd3358630f27354a0207f53e2750572e9a403d0cf",
+      "interval_id": "t01_handle_roll_v2",
+      "mesh_sha256": "e71e53e32f09971239e742cb66f86616c2d51678c16e8caa2aaf5acf35299d54",
+      "model_segment_rows_inclusive": [
+        0,
+        360
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 361,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t01/operator/learned_v2.json",
+          "sha256": "c4620c35101cbeb66e654a604c41df3b3dc5b63809f7dbecd2603232984b1795"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t01/operator/learned_v2.npz",
+          "sha256": "504b3fc883c1107541abda132ffc05f6f488129fcd824050ab85ccba44afa59e"
+        },
+        "retime_source": []
+      },
+      "task": "t01",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t02/native_v1",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "ec4f7bea5bfdcc743542d51bb9fc0d6793667c1ba59116fa9eaee07acff87137",
+      "interval_id": "t02_quarter_shaft_roll",
+      "mesh_sha256": "e71e53e32f09971239e742cb66f86616c2d51678c16e8caa2aaf5acf35299d54",
+      "model_segment_rows_inclusive": [
+        0,
+        500
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 501,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t02/operator/learned_v2.json",
+          "sha256": "8e6231ef86c377b55308cc7957d3d6f72ee6e794bd0f1265e43f098ac0783d33"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t02/operator/learned_v2.npz",
+          "sha256": "1d01762b021c068a67a33df83bfcc4015c902612eb4c5b384d62ce775e1c607e"
+        },
+        "retime_source": [
+          {
+            "path": "t02/operator/learned_v1.npz",
+            "sha256": "261ba190033ab9f5d163a8c5fd47f2ddb6ef07c279594c448cc4300fbbb243ee"
+          },
+          {
+            "path": "t02/operator/learned_v1.json",
+            "sha256": "05cf9609a6af8e945d53fbf337b73d1088e5a221c79f81b597317c888fcc6a85"
+          }
+        ]
+      },
+      "task": "t02",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "entry_not_established",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": false,
+      "entry_kind": null,
+      "episode": "t02/native_v2b",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "a49b4c04ad3c34b3d4122b42882d4cee18f1634afebdcc67fa98661747e80812",
+      "interval_id": "t02_v2_quarter_shaft_roll",
+      "mesh_sha256": "e71e53e32f09971239e742cb66f86616c2d51678c16e8caa2aaf5acf35299d54",
+      "model_segment_rows_inclusive": [
+        0,
+        500
+      ],
+      "native_measurements": {
+        "contact_success": null,
+        "turn_success": null
+      },
+      "native_phase": "entry_refused",
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 501,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t02/native_v2b/skill_calls/0002-execute_inhand_interval/call.json",
+          "sha256": "9c9bcaf4a86f1a45996ceadbe3d4dd2163203cca5db22926d39f688de13cc4b6"
+        },
+        "metadata": {
+          "path": "t02/operator/learned_v4.json",
+          "sha256": "6b7894d04ed4b1d9c671d163f598bf5d359d959fb3b3e4a48d88f7d5cd659e21"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t02/operator/learned_v4.npz",
+          "sha256": "eade8191aae170a8c016c4b48e0b1d0d67814e5e34d20ce844dafb02b645e261"
+        },
+        "retime_source": [
+          {
+            "path": "t02/operator/learned_v3.npz",
+            "sha256": "0a1d6f18cd0d7b8326b8a1c742e0595b1704b5293de16b19217964f0fab214ab"
+          },
+          {
+            "path": "t02/operator/learned_v3.json",
+            "sha256": "c8a0b45ffe4cd7b488ac419c51ac99c301199dd9569708100cc7640f19d4fa46"
+          }
+        ]
+      },
+      "task": "t02",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t03/native_v1",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "8209680758919c9f538e7408d676a9ccc8bb4de248e639ab7b12a5f8301b5b1c",
+      "interval_id": "t03_shaft_roll_90",
+      "mesh_sha256": "f55b32289083d7ba073634b7e310444037d6154f2bcb921770bd510d44f33a6f",
+      "model_segment_rows_inclusive": [
+        0,
+        440
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 441,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t03/operator/learned_v1_retimed.json",
+          "sha256": "ec9ce6cbb5d917457874383ae5eb75861302e0f735275bc3f4548eff9a93fba9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t03/operator/learned_v1_retimed.npz",
+          "sha256": "4a0d47c9da60bdca268f76f9d2e3498912432221f96adf93901d326ba93b0ae3"
+        },
+        "retime_source": [
+          {
+            "path": "t03/operator/learned_v1.npz",
+            "sha256": "4e24d44f53753b2924334aabe0e7139d20d9b4aaac2e38dfa3d02a70651ca7b7"
+          },
+          {
+            "path": "t03/operator/learned_v1.json",
+            "sha256": "019d0b7aa159a094ec086f1903a55acb8c809e161cbd57a967c82f0a81776c85"
+          }
+        ]
+      },
+      "task": "t03",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t03/native_v1_wirefix",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "8209680758919c9f538e7408d676a9ccc8bb4de248e639ab7b12a5f8301b5b1c",
+      "interval_id": "t03_shaft_roll_90",
+      "mesh_sha256": "f55b32289083d7ba073634b7e310444037d6154f2bcb921770bd510d44f33a6f",
+      "model_segment_rows_inclusive": [
+        0,
+        440
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 441,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t03/operator/learned_v1_retimed.json",
+          "sha256": "ec9ce6cbb5d917457874383ae5eb75861302e0f735275bc3f4548eff9a93fba9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t03/operator/learned_v1_retimed.npz",
+          "sha256": "4a0d47c9da60bdca268f76f9d2e3498912432221f96adf93901d326ba93b0ae3"
+        },
+        "retime_source": [
+          {
+            "path": "t03/operator/learned_v1.npz",
+            "sha256": "4e24d44f53753b2924334aabe0e7139d20d9b4aaac2e38dfa3d02a70651ca7b7"
+          },
+          {
+            "path": "t03/operator/learned_v1.json",
+            "sha256": "019d0b7aa159a094ec086f1903a55acb8c809e161cbd57a967c82f0a81776c85"
+          }
+        ]
+      },
+      "task": "t03",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t04/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "5774f583c24e9e6ff4497c90fc907e483674bfdbd7ee53fafec13eede8cf0e70",
+      "interval_id": "t04_claw_roll_v1",
+      "mesh_sha256": "f55b32289083d7ba073634b7e310444037d6154f2bcb921770bd510d44f33a6f",
+      "model_segment_rows_inclusive": [
+        0,
+        786
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 787,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t04/operator/learned_v2.json",
+          "sha256": "13c2ecad6531dc9b6676dfcbe1201ea60f59af63fecd1bdabe92343aaaac9eed"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t04/operator/learned_v2.npz",
+          "sha256": "868174093bf025e309677e0161323ec2b834fe5206d8a39706f4367fa214c2cc"
+        },
+        "retime_source": [
+          {
+            "path": "t04/operator/learned_v1.npz",
+            "sha256": "663162cb89e54ad668b474a50d939e61b860912c156beb1375ffd2c2f4929311"
+          },
+          {
+            "path": "t04/operator/learned_v1.json",
+            "sha256": "7726a681891dc02a00fe8c354b03e2b3c32e272963aceff08be067a9d534f147"
+          }
+        ]
+      },
+      "task": "t04",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": null,
+      "entered": null,
+      "entry_kind": null,
+      "episode": "t05/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "326bf5032818be1872ca7925a4754740ac531f1234d037471e752ff07f270862",
+      "interval_id": "t05_hammer_head_first_v3",
+      "mesh_sha256": "f55b32289083d7ba073634b7e310444037d6154f2bcb921770bd510d44f33a6f",
+      "model_segment_rows_inclusive": [
+        0,
+        620
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 621,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t05/operator/learned_v6.json",
+          "sha256": "3159bb11c7f9863b993877daa0129e3c6406fbbb6a7c58c98c89b922d5bec447"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t05/operator/learned_v6.npz",
+          "sha256": "7611973da48ba65e1c2bbc9f15df5176b30358b1d55fe99745ab2a6834e13da3"
+        },
+        "retime_source": [
+          {
+            "path": "t05/operator/learned_v5.npz",
+            "sha256": "6304f55f728cf520493f6c96e527fe90dece172b972ad3efbd38ac3277c93930"
+          },
+          {
+            "path": "t05/operator/learned_v5.json",
+            "sha256": "ec555a6a574e3ac38a337dbae19f6df02491cbeb8d80267ac8b68a2b567f1fe2"
+          }
+        ]
+      },
+      "task": "t05",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 540,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t06/native_acquisition_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 540,
+      "executed_model_segment_rows_including_shared_initial": 541,
+      "executed_original_model_knots_excluding_initial": 180,
+      "executed_reference_rows": 541,
+      "executed_row_range": [
+        0,
+        540
+      ],
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 540,
+        "signal": "acquisition_deadline_missed",
+        "tick": 627
+      },
+      "initial_native_wrist_input_sha256": "f7f1ba09c9de91c1034239ea151399914f5a5b598872a8db75ccc8bc5be6234d",
+      "interval_id": "t06_v2b_acquisition_model60",
+      "mesh_sha256": "89ceab71b01b085e2dec464f0836b7402bb891d437cd79528f2fc88ce7ce79ed",
+      "model_segment_rows_inclusive": [
+        0,
+        660
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 541
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 661,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t06/native_acquisition_diagnostic_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "30fc33e04fad284bdb06a4797dc53eeeed9a4349340d1aea78984993e93b1794"
+        },
+        "metadata": {
+          "path": "t06/operator/acquisition_v2b.json",
+          "sha256": "e798ed9fb877ec6e989de1fb00636b6c6d4528a1971031f064dd880b67cff092"
+        },
+        "public_measurements": {
+          "path": "t06/native_acquisition_diagnostic_v3/host/s0-t06_v2b_acquisition_model60-measurements.json",
+          "sha256": "5354384437b52afa76046b6c4f5c9a8def7e3403c2049abac4e899932107dc43"
+        },
+        "reference": {
+          "path": "t06/operator/acquisition_v2b.npz",
+          "sha256": "b7874dfe29b83ef1bce01610893972939117d59418c40460f9ccaf36dbee8636"
+        },
+        "retime_source": [
+          {
+            "path": "t06/operator/acquisition_raw_v2b.npz",
+            "sha256": "94f43b85f293e71d14fbd7258e32769164907958c5fddd8df1bc03af89cf1530"
+          },
+          {
+            "path": "t06/operator/acquisition_raw_v2b.json",
+            "sha256": "67ae7cb721a186390df5aa5b0c1becc1e7386036c86c07887490c914a331b47c"
+          }
+        ]
+      },
+      "task": "t06",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 420,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t07/native_acquisition_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 85,
+      "executed_model_segment_rows_including_shared_initial": 86,
+      "executed_original_model_knots_excluding_initial": 28,
+      "executed_reference_rows": 86,
+      "executed_row_range": [
+        0,
+        85
+      ],
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 85,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 262
+      },
+      "initial_native_wrist_input_sha256": "b89f230d7127e02239985d6094dc4b202a6ef971aa75cd18916a3f42358ae353",
+      "interval_id": "pickup_screwdriver",
+      "mesh_sha256": "89ceab71b01b085e2dec464f0836b7402bb891d437cd79528f2fc88ce7ce79ed",
+      "model_segment_rows_inclusive": [
+        0,
+        840
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 86
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 841,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t07/native_acquisition_diagnostic_v3/skill_calls/0004-execute_acquisition_interval/call.json",
+          "sha256": "98d0197239a9dfc9b16060ae79b6f7be721f727ba7fc3d905a8a0e2383480e69"
+        },
+        "metadata": {
+          "path": "t07/operator/acquisition_v2.json",
+          "sha256": "c1f6b379a188fba38d734d5ee4fd3c44f787ed2ec59b30e7c95e285e04c87ccc"
+        },
+        "public_measurements": {
+          "path": "t07/native_acquisition_diagnostic_v3/host/s0-pickup_screwdriver-measurements.json",
+          "sha256": "0804a2892747fb1f47a6a683dbd60fe74c9c16869536da5bd10d8322fa5e962a"
+        },
+        "reference": {
+          "path": "t07/operator/acquisition_v2.npz",
+          "sha256": "991c6155f77c681aa1d901509dfa5b42b3ddd026308e97d0edc17bce325b8dae"
+        },
+        "retime_source": [
+          {
+            "path": "t07/operator/acquisition_raw_v2.npz",
+            "sha256": "cc1c356cafd561445215ae9d36c660146d64a6ce592a664309616d8fcae4ab7a"
+          },
+          {
+            "path": "t07/operator/acquisition_raw_v2.json",
+            "sha256": "16a37d554c654304cef698476d2efd0652f8b3a325c2e6cee4d850c874edaab1"
+          }
+        ]
+      },
+      "task": "t07",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t08/native_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "fd9c68a64f62e9006525c20d8797902df7f2ba2676403705be7ebeaa95ff3ad4",
+      "interval_id": "t08_north_blade_roll",
+      "mesh_sha256": "89ceab71b01b085e2dec464f0836b7402bb891d437cd79528f2fc88ce7ce79ed",
+      "model_segment_rows_inclusive": [
+        0,
+        534
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 535,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t08/operator/north_v2.json",
+          "sha256": "50d46a954b018e3785dae56c93b3f4314332e6b8cd41b57d6ad3c37418c5913f"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t08/operator/north_v2.npz",
+          "sha256": "199ec691a21f802505918166a65d3be067cd4a027bd1f43daa1e470cc4601890"
+        },
+        "retime_source": [
+          {
+            "path": "t08/operator/north_raw_v2.npz",
+            "sha256": "d8e62ca84b82768dd1807444b7807a328491ca768dccc09f82d7e241f880304c"
+          },
+          {
+            "path": "t08/operator/north_raw_v2.json",
+            "sha256": "b41a02eb53e56aafe080e097cc8768aedc432cf5e45ecb9354e608173197b5c2"
+          }
+        ]
+      },
+      "task": "t08",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t08/native_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "3bf0d4a0c1d9cc4016892e364de396c248c9de478baf5e144b7b63d32314da68",
+      "interval_id": "t08_north_to_west_v2",
+      "mesh_sha256": "89ceab71b01b085e2dec464f0836b7402bb891d437cd79528f2fc88ce7ce79ed",
+      "model_segment_rows_inclusive": [
+        0,
+        277
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 278,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t08/operator/west_v2.json",
+          "sha256": "0b3e088304acada61aabbb45681b9ea9d0d64a266c2837b1b3eac70aa673d72b"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t08/operator/west_v2.npz",
+          "sha256": "097c460cee092bd980f6601a60c7773ae1b8f0bd63c6a58eca4bcb8d8c35d65d"
+        },
+        "retime_source": [
+          {
+            "path": "t08/operator/west_raw_v2.npz",
+            "sha256": "67f4b363ca278e87bf34324fa2f1a68e8bd7b257acc67925957ad4ba4e2195fb"
+          },
+          {
+            "path": "t08/operator/west_raw_v2.json",
+            "sha256": "06378dea3cc4666109a191a07544223db5c32a9ce0a48d16f6aeeda501c1d32e"
+          }
+        ]
+      },
+      "task": "t08",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t08/native_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "37479883f2d4477b8ba2936d6f24a16bc7d40721d4fae204ef9fd74668dbeecc",
+      "interval_id": "t08_west_to_south_diagonal_v2",
+      "mesh_sha256": "89ceab71b01b085e2dec464f0836b7402bb891d437cd79528f2fc88ce7ce79ed",
+      "model_segment_rows_inclusive": [
+        0,
+        245
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 246,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t08/operator/south_diagonal_v2.json",
+          "sha256": "a510ad4cd16aacad9d516eac4013ad23a4d32851387f8205c966a89e11d56f36"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t08/operator/south_diagonal_v2.npz",
+          "sha256": "9e9d665ba0b6ee6530dddf7819e9e0b8ade453009f044b76b9decfe0e9c9d8ef"
+        },
+        "retime_source": [
+          {
+            "path": "t08/operator/south_diagonal_raw_v2.npz",
+            "sha256": "6a43ef102d6bfb1fe93ecd4bee94f8cfcc7990d4b7dbe163f05a969bb72a0465"
+          },
+          {
+            "path": "t08/operator/south_diagonal_raw_v2.json",
+            "sha256": "108a2ee4e0d7a3afe6a15d4a1d0a1649ec0564558ea3fd8c41be897241356f9a"
+          }
+        ]
+      },
+      "task": "t08",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t10/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "737d5e0847dc1bf1bff77710c09d2dc8267143828dfa2df6f6f9797a95059988",
+      "interval_id": "t10_mist_angle_trigger",
+      "mesh_sha256": "6dfb9ef084fdfd834b514359b4e93b29329dd5f38afac55fc5e6f085c1686d5e",
+      "model_segment_rows_inclusive": [
+        0,
+        692
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 693,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t10/operator/learned_v1.json",
+          "sha256": "36b7dca7fab1f9225f374b43d891eec015847dc46daf4217786d53d95b3cd346"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t10/operator/learned_v1.npz",
+          "sha256": "9f119744d237b6e0ae65267e41a18e602d8e7b5282a1143e335e8b9b447ea0d3"
+        },
+        "retime_source": [
+          {
+            "path": "t10/operator/learned_v1_raw.npz",
+            "sha256": "9707afdcb86a543596b324a8d817db514773275607642bbfca60a4428d4f375b"
+          },
+          {
+            "path": "t10/operator/learned_v1_raw.json",
+            "sha256": "b7e198c7715303582e4c01c79a76baebba6c2acb9466b9da11cd707f9593e87a"
+          }
+        ]
+      },
+      "task": "t10",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t10/native_v2b",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "737d5e0847dc1bf1bff77710c09d2dc8267143828dfa2df6f6f9797a95059988",
+      "interval_id": "t10_mist_angle_trigger",
+      "mesh_sha256": "6dfb9ef084fdfd834b514359b4e93b29329dd5f38afac55fc5e6f085c1686d5e",
+      "model_segment_rows_inclusive": [
+        0,
+        692
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 693,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t10/operator/learned_v1.json",
+          "sha256": "36b7dca7fab1f9225f374b43d891eec015847dc46daf4217786d53d95b3cd346"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t10/operator/learned_v1.npz",
+          "sha256": "9f119744d237b6e0ae65267e41a18e602d8e7b5282a1143e335e8b9b447ea0d3"
+        },
+        "retime_source": [
+          {
+            "path": "t10/operator/learned_v1_raw.npz",
+            "sha256": "9707afdcb86a543596b324a8d817db514773275607642bbfca60a4428d4f375b"
+          },
+          {
+            "path": "t10/operator/learned_v1_raw.json",
+            "sha256": "b7e198c7715303582e4c01c79a76baebba6c2acb9466b9da11cd707f9593e87a"
+          }
+        ]
+      },
+      "task": "t10",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t12/native_development_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "b4e359b16d1a9bb031fa1ac9ce594611aadaba77549e2ec6d6713f6d1ac1c391",
+      "interval_id": "bulb_flip_and_three_turns",
+      "mesh_sha256": "2553237c4b0c1e0c1b6ff3cf0f91da4fa4b4c361f8db8806f8cb58c3cdbcdeb8",
+      "model_segment_rows_inclusive": [
+        0,
+        1544
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 1545,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t12/planner_development_v2/reference_yflip.json",
+          "sha256": "295d17a03088cbf5a7c2029ea8efb17131ca993d4b9067ae75eb5e66c1fdf07b"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t12/planner_development_v2/reference_yflip.npz",
+          "sha256": "1eba47b1b4557adc1babfe812f7926a2bcc97b3803ee46baf3a2f3fdfc12e786"
+        },
+        "retime_source": [
+          {
+            "path": "t12/planner_development_v2/raw_yflip.npz",
+            "sha256": "75651687a667aee5cc640be783a1d36acb169a5244fc26f653abbda3aa3a6938"
+          },
+          {
+            "path": "t12/planner_development_v2/raw_yflip.json",
+            "sha256": "a353eeee553e25998f08e86713aa36827e00a3088382842ca35b558bea8e3fdf"
+          }
+        ]
+      },
+      "task": "t12",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t12/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "d5953e7f5bb5eaeb194b6c67b2068511666897aae76973ae290a707243fc1310",
+      "interval_id": "t12_invert_seat_screw_v2",
+      "mesh_sha256": "2553237c4b0c1e0c1b6ff3cf0f91da4fa4b4c361f8db8806f8cb58c3cdbcdeb8",
+      "model_segment_rows_inclusive": [
+        0,
+        1754
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 1755,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t12/planner/retimed_v2.json",
+          "sha256": "d3da6aa98a461facf99f37988ef164a28d06422aaa67ddd26a981352f869d4f9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t12/planner/retimed_v2.npz",
+          "sha256": "57171adb42b95e2f172b7a518fc577723c351e1d7ac647b47cf58e4fa02a9019"
+        },
+        "retime_source": [
+          {
+            "path": "t12/planner/raw_v2.npz",
+            "sha256": "bc5d14ae3f6b3b9490ed6b59c009e63d5982192fe628ca9e6a23f4abd713ecd2"
+          },
+          {
+            "path": "t12/planner/raw_v2.json",
+            "sha256": "2c4b95cde8288d5458e725de96b7e4f8781658d1ad3b02f35e141c7898b1abbb"
+          }
+        ]
+      },
+      "task": "t12",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "held",
+      "episode": "t14/native_development_v2",
+      "executed_exclusive_model_derived_rows": 220,
+      "executed_model_segment_rows_including_shared_initial": 221,
+      "executed_original_model_knots_excluding_initial": 187,
+      "executed_reference_rows": 221,
+      "executed_row_range": [
+        0,
+        220
+      ],
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 220,
+        "signal": "external_contract",
+        "tick": 493,
+        "travel_m": 0.16226094697485705
+      },
+      "initial_native_wrist_input_sha256": "0001a41917e0c009e5e96c5fd8e5ce299e2cf3a2ca179ee3e2d44a7f6a58a8db",
+      "interval_id": "bulb_unscrew_1085",
+      "mesh_sha256": "9a9881bf9691235d56d4a8f5dbc766b222784915830f57f6e725ecf0b9112388",
+      "model_segment_rows_inclusive": [
+        0,
+        1443
+      ],
+      "native_measurements": {
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": true,
+        "turn_success": false
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 221
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 1444,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t14/native_development_v2/skill_calls/0002-execute_inhand_interval/call.json",
+          "sha256": "51f278a976af35f544c0a66be3464c88a244a7aa9a7b646469a3c515dc805a6f"
+        },
+        "metadata": {
+          "path": "t14/planner/closed_reference.json",
+          "sha256": "814211d0d94dcb780526c57a8314f683b1d7dd5d35eef6ca9a20ba632d43c48b"
+        },
+        "public_measurements": {
+          "path": "t14/native_development_v2/host/s0-bulb_unscrew_1085-measurements.json",
+          "sha256": "2b73548bafda402648d71fe38d1a3073b7a34fa21a4aa4047f14720b44d8e67f"
+        },
+        "reference": {
+          "path": "t14/planner/closed_reference.npz",
+          "sha256": "3bd4b66300de8f3fefcd2c6a49e027fa4fd59d4ab517c7f24705c0236cce4493"
+        },
+        "retime_source": [
+          {
+            "path": "t14/planner/learned_reference.npz",
+            "sha256": "420429169de4454dd7a18ef2d4fd1d7a1dc91b74de99ebad27d45178dd6dfb22"
+          },
+          {
+            "path": "t14/planner/learned_reference.json",
+            "sha256": "39a1df6f56ee88643fdbd84e1750e3f29f1719c414cbd91763e206d7129d50aa"
+          }
+        ]
+      },
+      "task": "t14",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 240,
+      "attribution": "authored_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t16/native_v4",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 241,
+      "executed_row_range": [
+        0,
+        240
+      ],
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 240,
+        "signal": "acquisition_deadline_missed",
+        "tick": 345
+      },
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t16_v3_authored_acquire_roll",
+      "mesh_sha256": "908fd8bbf5a483f88e302127018b5cb7cd2c3db9c130cd989707b3ea26bdd409",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 5,
+        "exit_transition": 0,
+        "history": 5,
+        "reference": 241
+      },
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 481,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t16/native_v4/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "6929c9b696b2bfd4e95d6a346604cb183952b69e827c5c0cfd79a0eccd93bf66"
+        },
+        "metadata": {
+          "path": "t16/planner_v3/authored_reference.json",
+          "sha256": "2ec35d987cec61a19efcfbfd506b46b1dba995216f3587c67a3a5e0ab7e6787f"
+        },
+        "public_measurements": {
+          "path": "t16/native_v4/host/s0-t16_v3_authored_acquire_roll-measurements.json",
+          "sha256": "269bf014e03162d04d503b6ecf14cb353fbbc04b6198b18d023e77e96874afe8"
+        },
+        "reference": {
+          "path": "t16/planner_v3/authored_reference.npz",
+          "sha256": "e3b85865d3949e8764ad527bdb8d7b350e57d4b543677d693bc84c1b97b48fb8"
+        },
+        "retime_source": []
+      },
+      "task": "t16",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 236,
+      "attribution": "authored_prefix_only",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t17/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 67,
+      "executed_row_range": [
+        0,
+        66
+      ],
+      "first_exclusive_model_derived_row": 237,
+      "guard_stop": {
+        "contact_reason": "unselected_robot_scene_contact",
+        "phase": "reference",
+        "reference_row": 66,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 171
+      },
+      "initial_native_wrist_input_sha256": "d80086695b243af6a73faa08837f7aa2286f0b796611bbb3ed360660052dd240",
+      "interval_id": "t17_acquire_align",
+      "mesh_sha256": "5556ef1fd07fb361261b50e99ff1fe8831efe47e56c6e82a79b1cbf89e8de10b",
+      "model_segment_rows_inclusive": [
+        236,
+        402
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 10,
+        "reference": 67
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 403,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 236,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            236
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            236,
+            402
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t17/native_v2/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "9ed9d8a18e2343a992a7c73ed05f50722045e50440a27c4cf4867922e640c0a5"
+        },
+        "metadata": {
+          "path": "t17/planner/learned_retimed.json",
+          "sha256": "57b41d179a02f1dbc1c30a1eddea19fdaeff9c208c508ba98eb25307815b9872"
+        },
+        "public_measurements": {
+          "path": "t17/native_v2/host/s0-t17_acquire_align-measurements.json",
+          "sha256": "aba4643ad05e3d4ef589012f62d0bc09405bc3c88e0f497082909af9fe1fc8c3"
+        },
+        "reference": {
+          "path": "t17/planner/learned_retimed.npz",
+          "sha256": "dce2ac0f32f1a6647becf9b9a99e9ede38e6db1a55f96fcb428a1b6132021449"
+        },
+        "retime_source": [
+          {
+            "path": "t17/planner/learned_acquisition.npz",
+            "sha256": "0cb48d8ce1c6c05dc9d5c5d701edc5dd8f592fba744e16cbbd1936b321182a5f"
+          },
+          {
+            "path": "t17/planner/learned_acquisition.json",
+            "sha256": "8c5da56f5d60824ceefd0b0b66d7cb4826f9deb6dcbc77242833c652163b3955"
+          }
+        ]
+      },
+      "task": "t17",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 266,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t17/native_v3",
+      "executed_exclusive_model_derived_rows": 163,
+      "executed_model_segment_rows_including_shared_initial": 164,
+      "executed_original_model_knots_excluding_initial": 147,
+      "executed_reference_rows": 430,
+      "executed_row_range": [
+        0,
+        429
+      ],
+      "first_exclusive_model_derived_row": 267,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 429,
+        "signal": "max_travel",
+        "tick": 534
+      },
+      "initial_native_wrist_input_sha256": "d80086695b243af6a73faa08837f7aa2286f0b796611bbb3ed360660052dd240",
+      "interval_id": "t17_dev3_compact_acquire_align",
+      "mesh_sha256": "5556ef1fd07fb361261b50e99ff1fe8831efe47e56c6e82a79b1cbf89e8de10b",
+      "model_segment_rows_inclusive": [
+        266,
+        432
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": true,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": true,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 10,
+        "reference": 430
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 433,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 266,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            266
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            266,
+            432
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t17/native_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "3cf6e3565b0461755e0ad06b735299537be28419c30a227071bd8012dfd14c74"
+        },
+        "metadata": {
+          "path": "t17/planner_v3/contact_early/learned_retimed.json",
+          "sha256": "924aa379b28c2020ae7fc85682bd052d3e0724bbc658e62382ed7550c8ad2c3a"
+        },
+        "public_measurements": {
+          "path": "t17/native_v3/host/s0-t17_dev3_compact_acquire_align-measurements.json",
+          "sha256": "55515f1274ee01062bd18ae4b4987da167a22a79955bde65687e518cdc7fe791"
+        },
+        "reference": {
+          "path": "t17/planner_v3/contact_early/learned_retimed.npz",
+          "sha256": "00a10b658da2bbdeba674ce01e64121e711ef12a7d7cd68b8dd12cf80511ce34"
+        },
+        "retime_source": [
+          {
+            "path": "t17/planner_v3/contact_early/learned_acquisition.npz",
+            "sha256": "d475b81ec4c4ee30ac5b622716af5d616dce0fe126691d15d0cf5caba7728476"
+          },
+          {
+            "path": "t17/planner_v3/contact_early/learned_acquisition.json",
+            "sha256": "2a60b7f7b196112b20c3b6bbca5af6862fa411e1653151c6e278b8c029436e50"
+          }
+        ]
+      },
+      "task": "t17",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 266,
+      "attribution": "authored_prefix_only",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t17/native_v4",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 145,
+      "executed_row_range": [
+        0,
+        144
+      ],
+      "first_exclusive_model_derived_row": 267,
+      "guard_stop": {
+        "contact_reason": "nonfinger_robot_scene_contact",
+        "phase": "reference",
+        "reference_row": 144,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 249
+      },
+      "initial_native_wrist_input_sha256": "d80086695b243af6a73faa08837f7aa2286f0b796611bbb3ed360660052dd240",
+      "interval_id": "t17_dev4_overlap_acquire_align",
+      "mesh_sha256": "5556ef1fd07fb361261b50e99ff1fe8831efe47e56c6e82a79b1cbf89e8de10b",
+      "model_segment_rows_inclusive": [
+        266,
+        432
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 10,
+        "reference": 145
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 433,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 266,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            266
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            266,
+            432
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t17/native_v4/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "c21e1c789e7d4a8a798a573eff90065dba21842bc9361d3eccb7a51dffc451c5"
+        },
+        "metadata": {
+          "path": "t17/planner_v4/learned_retimed.json",
+          "sha256": "9cd8b63055f3551a27b6ab3321cb8acbc044c148eee5b95dd5d258d9d3604a24"
+        },
+        "public_measurements": {
+          "path": "t17/native_v4/host/s0-t17_dev4_overlap_acquire_align-measurements.json",
+          "sha256": "a46a4f79ac3d75b570da866525802e1399b757731fda634a578ee998d7b47a3d"
+        },
+        "reference": {
+          "path": "t17/planner_v4/learned_retimed.npz",
+          "sha256": "ef5d220f299b6a67995cc873c510ac25965ea088b4e3cb593d62ccf2a8b03ac2"
+        },
+        "retime_source": [
+          {
+            "path": "t17/planner_v4/learned_acquisition.npz",
+            "sha256": "8915d7785585c1a1bb51f4c54fb61ce4d4fe438463379e76ff9df6729bd3e3af"
+          },
+          {
+            "path": "t17/planner_v4/learned_acquisition.json",
+            "sha256": "c6eff85eed342ef8d79111e63a5009ad5e416c6b7ecff7ee51d798bc3dc89af4"
+          }
+        ]
+      },
+      "task": "t17",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 254,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t21/native_partial_diagnostic_v3",
+      "executed_exclusive_model_derived_rows": 254,
+      "executed_model_segment_rows_including_shared_initial": 255,
+      "executed_original_model_knots_excluding_initial": 140,
+      "executed_reference_rows": 255,
+      "executed_row_range": [
+        0,
+        254
+      ],
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 254,
+        "signal": "acquisition_deadline_missed",
+        "tick": 434
+      },
+      "initial_native_wrist_input_sha256": "27ea8320e40afea8fe34a8ca27a1d132051f01dc8c419793c9c87b1dad51275d",
+      "interval_id": "t21_oblique_acquire_clockwise",
+      "mesh_sha256": "908fd8bbf5a483f88e302127018b5cb7cd2c3db9c130cd989707b3ea26bdd409",
+      "model_segment_rows_inclusive": [
+        0,
+        474
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 255
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 475,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t21/native_partial_diagnostic_v3/skill_calls/0004-execute_acquisition_interval/call.json",
+          "sha256": "7602e8ee182da244977482e909811075b339b0973e05ce630518fdc91bb12d73"
+        },
+        "metadata": {
+          "path": "t21/planner/pass2/acquire_turn_retimed.json",
+          "sha256": "8a860956ac5875ecb91df8ee5312ff2557dee8864aaf9fd3add5453d4221e4ce"
+        },
+        "public_measurements": {
+          "path": "t21/native_partial_diagnostic_v3/host/s0-t21_oblique_acquire_clockwise-measurements.json",
+          "sha256": "88b03508db05cf39fb446787c95000727f52c31af04f968c7d35e2d11a1d39b4"
+        },
+        "reference": {
+          "path": "t21/planner/pass2/acquire_turn_retimed.npz",
+          "sha256": "32f8cf0038f668c69080cd31442ed881af53d53d2a74fea5145bf9313a1cf76d"
+        },
+        "retime_source": [
+          {
+            "path": "t21/planner/pass2/acquire_turn.npz",
+            "sha256": "b77f3c83f262b910e1515ec437995bb47125cd69cd19967d5b3b12631a2abbdc"
+          },
+          {
+            "path": "t21/planner/pass2/acquire_turn.json",
+            "sha256": "3db81f17f8ab711787874f95b0f27eacae559dbea747ae5feaf3a25caa6321dc"
+          }
+        ]
+      },
+      "task": "t21",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 300,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t23/native_acquisition_diagnostic",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "135ab2d02db2946e4f8b74c4af46fc317cea6ee76b709e50861f42ce98f92246",
+      "interval_id": "t23_acquire_r2",
+      "mesh_sha256": "21217d045ec87e940c84a120912a1fc2aefd431587e4098b211c61f8a4fa9853",
+      "model_segment_rows_inclusive": [
+        0,
+        420
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 421,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t23/planner/acquisition_r2_slow.json",
+          "sha256": "9d4ea895a096304bcc5ba52237a16e1c2d0c580c342bd3784485a3f71336d6c1"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t23/planner/acquisition_r2_slow.npz",
+          "sha256": "4c2398aefec211b4425e7771d9074a50708be13284547ed68b045b21c2789350"
+        },
+        "retime_source": [
+          {
+            "path": "t23/planner/acquisition_r2.npz",
+            "sha256": "7c89fdeb0b8643df0e51db63b4865c856d44308c163637eff99bccc21fac53fa"
+          },
+          {
+            "path": "t23/planner/acquisition_r2.json",
+            "sha256": "662e3ad40f173b0db8fb686f3e29489231ba6e757bfe8f978cb37eb08b662c7c"
+          }
+        ]
+      },
+      "task": "t23",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 300,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t23/native_acquisition_diagnostic_v2",
+      "executed_exclusive_model_derived_rows": 86,
+      "executed_model_segment_rows_including_shared_initial": 87,
+      "executed_original_model_knots_excluding_initial": 21,
+      "executed_reference_rows": 87,
+      "executed_row_range": [
+        0,
+        86
+      ],
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 86,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 233
+      },
+      "initial_native_wrist_input_sha256": "135ab2d02db2946e4f8b74c4af46fc317cea6ee76b709e50861f42ce98f92246",
+      "interval_id": "t23_acquire_r2",
+      "mesh_sha256": "21217d045ec87e940c84a120912a1fc2aefd431587e4098b211c61f8a4fa9853",
+      "model_segment_rows_inclusive": [
+        0,
+        420
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 87
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 421,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t23/native_acquisition_diagnostic_v2/skill_calls/0004-execute_acquisition_interval/call.json",
+          "sha256": "3de62c2b1beffbd0103178e7a1714d6362c36d680ff56dbb876975473be18ad2"
+        },
+        "metadata": {
+          "path": "t23/planner/acquisition_r2_slow.json",
+          "sha256": "9d4ea895a096304bcc5ba52237a16e1c2d0c580c342bd3784485a3f71336d6c1"
+        },
+        "public_measurements": {
+          "path": "t23/native_acquisition_diagnostic_v2/host/s0-t23_acquire_r2-measurements.json",
+          "sha256": "2daa7e076a083faeed40608ea6a4239d4801de7d6df9bb610bdb22c020aa1da7"
+        },
+        "reference": {
+          "path": "t23/planner/acquisition_r2_slow.npz",
+          "sha256": "4c2398aefec211b4425e7771d9074a50708be13284547ed68b045b21c2789350"
+        },
+        "retime_source": [
+          {
+            "path": "t23/planner/acquisition_r2.npz",
+            "sha256": "7c89fdeb0b8643df0e51db63b4865c856d44308c163637eff99bccc21fac53fa"
+          },
+          {
+            "path": "t23/planner/acquisition_r2.json",
+            "sha256": "662e3ad40f173b0db8fb686f3e29489231ba6e757bfe8f978cb37eb08b662c7c"
+          }
+        ]
+      },
+      "task": "t23",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 195,
+      "attribution": "authored_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t24/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 316,
+      "executed_row_range": [
+        0,
+        315
+      ],
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 315,
+        "signal": "max_travel",
+        "tick": 417
+      },
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t24_v2_acquire_tip",
+      "mesh_sha256": "30de5af49134786de50b350a86c88be1ab602b043fa418863dca6ba38fe87005",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {
+        "F": null,
+        "acquired": true,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": true,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 316
+      },
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference_model_informed_endpoint",
+      "reference_rows": 366,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t24/native_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "a74931353b8ba84b62bae1b3ca8c10f4b724ffb547298fa1a71639a39e57f35e"
+        },
+        "metadata": {
+          "path": "t24/planner_v2/acquisition_authored_02.json",
+          "sha256": "475835a77f0683245e6e030257b1bea4e60f0530fdd082a67ed3241abc31e692"
+        },
+        "public_measurements": {
+          "path": "t24/native_v3/host/s0-t24_v2_acquire_tip-measurements.json",
+          "sha256": "0cb678d9cb96bf9130c89cca3537d078b2c864b16edeb5e8e88ad7798e4d22ab"
+        },
+        "reference": {
+          "path": "t24/planner_v2/acquisition_authored_02.npz",
+          "sha256": "1e3038fb7432356bdf2e01f4c47caf092a3f73ab65850270a627bbcc93e6d4e0"
+        },
+        "retime_source": []
+      },
+      "task": "t24",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "authored_interval_not_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t24/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t24_v2_salt_roll",
+      "mesh_sha256": null,
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 121,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t24/planner_v2/salt_roll_authored_03.json",
+          "sha256": "d6a89dd1fe0141873c8d97c3f2d912713815aed3722d6602fffb1f7ff1b6d8cb"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t24/planner_v2/salt_roll_authored_03.npz",
+          "sha256": "2d795c06ee7ddbfec9bea6a51a2100c812d74999f5eeb28eee46d396bf017fdd"
+        },
+        "retime_source": []
+      },
+      "task": "t24",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "authored_interval_not_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t24/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t24_v2_restore_upright",
+      "mesh_sha256": null,
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 291,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t24/planner_v2/restore_upright_authored_03.json",
+          "sha256": "eb23346724c77cdd2288d96fa41699dffa6fee1e1272f933a087dbd007494fce"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t24/planner_v2/restore_upright_authored_03.npz",
+          "sha256": "e3a4b43d20a50799a2a19bb8ee937f168bc4a04fbf7f03a5fca3707e292a8bc5"
+        },
+        "retime_source": []
+      },
+      "task": "t24",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 184,
+      "attribution": "authored_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t25/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 16,
+      "executed_row_range": [
+        0,
+        15
+      ],
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {
+        "contact_reason": "target_contact_before_frozen_phase",
+        "phase": "reference",
+        "reference_row": 15,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 121
+      },
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "pickup_invert_v2",
+      "mesh_sha256": "2a16351ab7b3dce83acee093ad96145bc22d30488602f583fdb0c6b90d24f808",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 16
+      },
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 511,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t25/native_v2/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "08047c53b63d175d52786876eff45d5e60a955537f11d85defed23fb534b4197"
+        },
+        "metadata": {
+          "path": "t25/planner_v2/selected_pickup_retimed.json",
+          "sha256": "0acc25400d4702527ec6031de52f44e3334644770633baeeabc1a689fe0c9d64"
+        },
+        "public_measurements": {
+          "path": "t25/native_v2/host/s0-pickup_invert_v2-measurements.json",
+          "sha256": "7573763650c4644522bc6c82906f14a286caf10c545b5026768ef57663bf4912"
+        },
+        "reference": {
+          "path": "t25/planner_v2/selected_pickup_retimed.npz",
+          "sha256": "bafc6ccc7e3394231d67c982d620def38a72c272d884a94a56de1c69ffbbea32"
+        },
+        "retime_source": [
+          {
+            "path": "t25/planner_v2/selected_pickup.npz",
+            "sha256": "d3f26159d75970848bcb68bd71ac231ed4029aeff5a6abb8643f481359fa986e"
+          },
+          {
+            "path": "t25/planner_v2/selected_pickup.json",
+            "sha256": "7bbb2e86cc24aaa9403a0870d28daed459ab2988bffb64e89b48962482d99d69"
+          }
+        ]
+      },
+      "task": "t25",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "authored_interval_not_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t25/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "return_upright_v2",
+      "mesh_sha256": "2a16351ab7b3dce83acee093ad96145bc22d30488602f583fdb0c6b90d24f808",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 327,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t25/planner_v2/selected_return_retimed.json",
+          "sha256": "fe8cb45b16881109ab021e2d0480b1544a0a09420d52cfec8dc84966ce243991"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t25/planner_v2/selected_return_retimed.npz",
+          "sha256": "41823b28ea218cc8f4423763403fbaa1a4730b9c33066d0ec3ee91d7c6eabfdc"
+        },
+        "retime_source": [
+          {
+            "path": "t25/planner_v2/selected_return.npz",
+            "sha256": "d1e2453cc5ed476434cba9996dd497b0b9248ea82fb57f67aca2f9cccdd8108d"
+          },
+          {
+            "path": "t25/planner_v2/selected_return.json",
+            "sha256": "2c6d2e5d7a37dfc789cbc393ca8d151a896ab2b2b607e046f8b5b7d7723eea44"
+          }
+        ]
+      },
+      "task": "t25",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 286,
+      "attribution": "shared_initial_or_join_row_only",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t35/native_development_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 1,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 287,
+      "executed_row_range": [
+        0,
+        286
+      ],
+      "first_exclusive_model_derived_row": 287,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 286,
+        "signal": "acquisition_deadline_missed",
+        "tick": 400
+      },
+      "initial_native_wrist_input_sha256": "e2d1e4896c0a051c2646d6c37c4782206d4457fd239e9ce3898ba130e1d0f10c",
+      "interval_id": "t35_pickup_tail_press_full_v2",
+      "mesh_sha256": "bc0a72a48f86e7d475ca44f86db468a39c6a4dd1d0a477f3dbda5a8f603e2ff3",
+      "model_segment_rows_inclusive": [
+        286,
+        530
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 287
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 531,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 286,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            286
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            286,
+            530
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t35/native_development_v2/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "44824dd4221f999859f206dd923cc0d09ba0b0446eea445d599999d5793edace"
+        },
+        "metadata": {
+          "path": "t35/planner/pass2/retimed.json",
+          "sha256": "3ab82fac08fc29fa6b3fb5352ca7265f83859f3f8080ee8f47d5889ec4c66a01"
+        },
+        "public_measurements": {
+          "path": "t35/native_development_v2/host/s0-t35_pickup_tail_press_full_v2-measurements.json",
+          "sha256": "0a9ddfdc961da38999a0be9f3d5da0f1dc0ff19a7eeab502498ebfe7655df305"
+        },
+        "reference": {
+          "path": "t35/planner/pass2/retimed.npz",
+          "sha256": "996b4b29116be47aa0eb3b6fdc0648da931a47df50c0d1ee15c4b1cd43b1e0e0"
+        },
+        "retime_source": [
+          {
+            "path": "t35/planner/pass2/raw.npz",
+            "sha256": "9f5f6c612b701b3c8d6a80713d73c8ac12630adfd481bc48f7f677c82be9bb34"
+          },
+          {
+            "path": "t35/planner/pass2/raw.json",
+            "sha256": "d91b689e709a722d56e3819fd22d9ccae30f384c32d480ddb8ac86548063bddf"
+          }
+        ]
+      },
+      "task": "t35",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t39/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "4aca1a07660cf6dacb3a4785d1e6bb983d88061b98dab58c6cf7cb8a488e91a1",
+      "interval_id": "t39_v3_turn",
+      "mesh_sha256": "c256fdebf40e66947acb058e9275b8e38ab10b69cfcae20b623f094a65de73db",
+      "model_segment_rows_inclusive": [
+        0,
+        450
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 451,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t39/planner/pass3/turn_reference_final.json",
+          "sha256": "a33aaac6764a3639668b91ee78316c39912438165f7102a3b53d7a461d80b33c"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t39/planner/pass3/turn_reference_final.npz",
+          "sha256": "9453a112598c958557446588e9125caa629ad2114099a491992a41dc57e04d8a"
+        },
+        "retime_source": []
+      },
+      "task": "t39",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 1000,
+      "attribution": "entry_not_established",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": false,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t42/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "11a6615a43eda9d5ee3442fb32895cc40b6297d5beb9216a08f285aa488b81db",
+      "interval_id": "t42_p3_acquire_turn",
+      "mesh_sha256": "a094630b3cfc48f84d9f285426b1f16e9cb8dae4f99cad5104d2b4937b141e58",
+      "model_segment_rows_inclusive": [
+        0,
+        2600
+      ],
+      "native_measurements": {
+        "contact_success": null,
+        "turn_success": null
+      },
+      "native_phase": "entry_refused",
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 2601,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t42/native_v3/skill_calls/0002-execute_acquisition_interval/call.json",
+          "sha256": "5baec5a8e3c1c9ae545d8f7351064d7a22225b6b477435d6118f66735698d956"
+        },
+        "metadata": {
+          "path": "t42/planner/pass3/acquire_turn_uniform_final.json",
+          "sha256": "c12b752448c4f8086bbdc642ebaa0e7c3b0254744406919c155be7b30510d4e0"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t42/planner/pass3/acquire_turn_uniform_final.npz",
+          "sha256": "02f78e62025ca23428fd453db6ee17b534fd1cff47e73e60ed55f558045a44fa"
+        },
+        "retime_source": [
+          {
+            "path": "t42/planner/acquire_turn.npz",
+            "sha256": "d2cec85a3780ec184f0f2a378b3585fa786361e09c44ec8e451dd808b2de4546"
+          },
+          {
+            "path": "t42/planner/acquire_turn.json",
+            "sha256": "b4d7abf54346afe492fefa0dfcc8109c3cb8c597463f2965f70daa4cea2d038f"
+          }
+        ]
+      },
+      "task": "t42",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "authored_interval_not_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t42/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t42_p3_squeeze",
+      "mesh_sha256": null,
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 81,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t42/planner/pass3/squeeze_fixed.json",
+          "sha256": "3016c3805c6af2ad640c0bbc80a6e4344f9d37c81d08efed8c622c71afad68c9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t42/planner/pass3/squeeze_fixed.npz",
+          "sha256": "583d3367ab382a914c2b2065e12818cd9bbb9ede84d7c1e5cba68140eb282ef6"
+        },
+        "retime_source": []
+      },
+      "task": "t42",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 1000,
+      "attribution": "entry_context_only_no_reference_rows",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t42/native_v4",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {
+        "phase": "entry_transition",
+        "reference_row": null,
+        "signal": "empty_entry_changed",
+        "tick": 157
+      },
+      "initial_native_wrist_input_sha256": "11a6615a43eda9d5ee3442fb32895cc40b6297d5beb9216a08f285aa488b81db",
+      "interval_id": "t42_p3_acquire_turn",
+      "mesh_sha256": "a094630b3cfc48f84d9f285426b1f16e9cb8dae4f99cad5104d2b4937b141e58",
+      "model_segment_rows_inclusive": [
+        0,
+        2600
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 0
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 2601,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t42/native_v4/skill_calls/0004-execute_acquisition_interval/call.json",
+          "sha256": "670c82d826fdd4dfc70d50b62a79920968bfc64cbfc60c1652512573eed1a460"
+        },
+        "metadata": {
+          "path": "t42/planner/pass3/acquire_turn_uniform_final.json",
+          "sha256": "c12b752448c4f8086bbdc642ebaa0e7c3b0254744406919c155be7b30510d4e0"
+        },
+        "public_measurements": {
+          "path": "t42/native_v4/host/s0-t42_p3_acquire_turn-measurements.json",
+          "sha256": "ca88dd72da51e48c1dcb5ecaec43c11f20311a1bd2f79a44596b7f16c08a0135"
+        },
+        "reference": {
+          "path": "t42/planner/pass3/acquire_turn_uniform_final.npz",
+          "sha256": "02f78e62025ca23428fd453db6ee17b534fd1cff47e73e60ed55f558045a44fa"
+        },
+        "retime_source": [
+          {
+            "path": "t42/planner/acquire_turn.npz",
+            "sha256": "d2cec85a3780ec184f0f2a378b3585fa786361e09c44ec8e451dd808b2de4546"
+          },
+          {
+            "path": "t42/planner/acquire_turn.json",
+            "sha256": "b4d7abf54346afe492fefa0dfcc8109c3cb8c597463f2965f70daa4cea2d038f"
+          }
+        ]
+      },
+      "task": "t42",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "authored_interval_not_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t42/native_v4",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "t42_p3_squeeze",
+      "mesh_sha256": null,
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 81,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t42/planner/pass3/squeeze_fixed.json",
+          "sha256": "3016c3805c6af2ad640c0bbc80a6e4344f9d37c81d08efed8c622c71afad68c9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t42/planner/pass3/squeeze_fixed.npz",
+          "sha256": "583d3367ab382a914c2b2065e12818cd9bbb9ede84d7c1e5cba68140eb282ef6"
+        },
+        "retime_source": []
+      },
+      "task": "t42",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 440,
+      "attribution": "entry_not_established",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t45/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 441,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "539475c76b63ddea80f507c72dc63be2409a101d81752512126ed52dec00082e",
+      "interval_id": "t45_acquire",
+      "mesh_sha256": "919be53de717b19a716ff35c984b7f500e3688280840fad4f2f63c1b92cccc3c",
+      "model_segment_rows_inclusive": [
+        440,
+        500
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 501,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 440,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            440
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            440,
+            500
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t45/native_v2/skill_results/acquire.json",
+          "sha256": "69aa2cd36a61bf9771066c7757e0283843226cda088233f9bc10c4ea5140c486"
+        },
+        "metadata": {
+          "path": "t45/planner/pass2/repaired/acquisition_slow.json",
+          "sha256": "43f70dcfbc0cb995712141498913b7399472a46889b05564fb8bfcae599b0fe9"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t45/planner/pass2/repaired/acquisition_slow.npz",
+          "sha256": "a1fd847241a26a36d7518ce0f04577689372e9e825a345ea194ae39525b55d99"
+        },
+        "retime_source": [
+          {
+            "path": "t45/planner/pass2/repaired/acquisition.npz",
+            "sha256": "79e48dd3e98fa5df892c945a656d276c46fdcdc3a5e9a7883593e664a61668e6"
+          },
+          {
+            "path": "t45/planner/pass2/repaired/acquisition.json",
+            "sha256": "292c4f8de0f60026f2604608b09e2b8cc501fa0b27a4702ff5989d7e0aaca726"
+          }
+        ]
+      },
+      "task": "t45",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t45/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "c536f0271c78a2651a3d8f1ec93e0a7cb07d52440744537cd1b3999a983e73d8",
+      "interval_id": "t45_grind",
+      "mesh_sha256": "919be53de717b19a716ff35c984b7f500e3688280840fad4f2f63c1b92cccc3c",
+      "model_segment_rows_inclusive": [
+        0,
+        1369
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 1370,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t45/planner/pass2/repaired/grind_slow.json",
+          "sha256": "e02e795a5d61af13c23b940a8604b8e7676b1d03ce90b388ee1bf704e894d845"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t45/planner/pass2/repaired/grind_slow.npz",
+          "sha256": "83368fecbfb716d76ae50bca0a28682fd391d4d7c70389bce7cf31dcca4a7195"
+        },
+        "retime_source": [
+          {
+            "path": "t45/planner/pass2/repaired/grind.npz",
+            "sha256": "b4c04944b5d785d313bffc9c11043f2f8c086953c4164379208a7c24cae57045"
+          },
+          {
+            "path": "t45/planner/pass2/repaired/grind.json",
+            "sha256": "829a69ac33eaf4c297116f31de90626988848025762be9ad0585614c4f17324f"
+          }
+        ]
+      },
+      "task": "t45",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 440,
+      "attribution": "authored_prefix_only",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t45/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 232,
+      "executed_row_range": [
+        0,
+        231
+      ],
+      "first_exclusive_model_derived_row": 441,
+      "guard_stop": {
+        "contact_reason": "nonfinger_robot_scene_contact",
+        "phase": "reference",
+        "reference_row": 231,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 359
+      },
+      "initial_native_wrist_input_sha256": "539475c76b63ddea80f507c72dc63be2409a101d81752512126ed52dec00082e",
+      "interval_id": "t45_p3_acquire",
+      "mesh_sha256": "919be53de717b19a716ff35c984b7f500e3688280840fad4f2f63c1b92cccc3c",
+      "model_segment_rows_inclusive": [
+        440,
+        500
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 232
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 501,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 440,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            440
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            440,
+            500
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t45/native_v3/skill_calls/0004-execute_acquisition_interval/call.json",
+          "sha256": "1aeecb09cb429773b7516fd7c9b7031c3245c5c1a8770a5c80a0e1c81e856a46"
+        },
+        "metadata": {
+          "path": "t45/planner/pass3/acquisition_slow.json",
+          "sha256": "141e8d4fb61aa9c233cf2f278efbba3f9595a29a68c1b4ee8c07c3e7a39c79bf"
+        },
+        "public_measurements": {
+          "path": "t45/native_v3/host/s0-t45_p3_acquire-measurements.json",
+          "sha256": "fca3d0d83516ba0e921d911e10804650523750b0c4016d8c799cd60eb1539e31"
+        },
+        "reference": {
+          "path": "t45/planner/pass3/acquisition_slow.npz",
+          "sha256": "a1fd847241a26a36d7518ce0f04577689372e9e825a345ea194ae39525b55d99"
+        },
+        "retime_source": [
+          {
+            "path": "t45/planner/pass3/acquisition.npz",
+            "sha256": "79e48dd3e98fa5df892c945a656d276c46fdcdc3a5e9a7883593e664a61668e6"
+          },
+          {
+            "path": "t45/planner/pass3/acquisition.json",
+            "sha256": "e5e56c7da6934ebcf30015a304c0e03d6025b3283236adfe7d3d8e67a6b015dd"
+          }
+        ]
+      },
+      "task": "t45",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t45/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "c536f0271c78a2651a3d8f1ec93e0a7cb07d52440744537cd1b3999a983e73d8",
+      "interval_id": "t45_p3_grind",
+      "mesh_sha256": "919be53de717b19a716ff35c984b7f500e3688280840fad4f2f63c1b92cccc3c",
+      "model_segment_rows_inclusive": [
+        0,
+        1369
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 1370,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t45/planner/pass2/repaired/grind_slow.json",
+          "sha256": "e02e795a5d61af13c23b940a8604b8e7676b1d03ce90b388ee1bf704e894d845"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t45/planner/pass2/repaired/grind_slow.npz",
+          "sha256": "83368fecbfb716d76ae50bca0a28682fd391d4d7c70389bce7cf31dcca4a7195"
+        },
+        "retime_source": [
+          {
+            "path": "t45/planner/pass2/repaired/grind.npz",
+            "sha256": "b4c04944b5d785d313bffc9c11043f2f8c086953c4164379208a7c24cae57045"
+          },
+          {
+            "path": "t45/planner/pass2/repaired/grind.json",
+            "sha256": "829a69ac33eaf4c297116f31de90626988848025762be9ad0585614c4f17324f"
+          }
+        ]
+      },
+      "task": "t45",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 268,
+      "attribution": "authored_prefix_only",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t46/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 67,
+      "executed_row_range": [
+        0,
+        66
+      ],
+      "first_exclusive_model_derived_row": 269,
+      "guard_stop": {
+        "contact_reason": "target_contact_before_frozen_phase",
+        "phase": "reference",
+        "reference_row": 66,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 171
+      },
+      "initial_native_wrist_input_sha256": "98b82ce99ad548a5c9213deb1b22efaaf1144ee9c7c149d2b35fde56b5669ea3",
+      "interval_id": "t46_p2_acquisition",
+      "mesh_sha256": "983261d367865a617d0ace027587c9e557ae27c04996394f01698339c14a3797",
+      "model_segment_rows_inclusive": [
+        268,
+        319
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 67
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 320,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 268,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            268,
+            319
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t46/native_v2/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "ec68e46c7d666a4517d501de09352f3b64c04f8eecfe4affb6e9697f336360b2"
+        },
+        "metadata": {
+          "path": "t46/operator/source_refresh_1202/acquisition_retimed.json",
+          "sha256": "f5c6048e9771403ae3a042a8b3db51965c97e3c638a66a36fd7b981f624335c9"
+        },
+        "public_measurements": {
+          "path": "t46/native_v2/host/s0-t46_p2_acquisition-measurements.json",
+          "sha256": "b670cde3234ed16f4db05a28c3b58de41fcc1549687528721d101d63280cecb4"
+        },
+        "reference": {
+          "path": "t46/operator/source_refresh_1202/acquisition_retimed.npz",
+          "sha256": "3003493c86e72fababf4519867e08abbdd0af9aa69e3f3be953ed954a58469ae"
+        },
+        "retime_source": [
+          {
+            "path": "t46/operator/source_refresh_1202/acquisition.npz",
+            "sha256": "63b60399dcb7a38e5a61d3ccb13e0a48a9b292825ff7fa227634b0f7f9e65bbc"
+          },
+          {
+            "path": "t46/operator/source_refresh_1202/acquisition.json",
+            "sha256": "84c2aad90c934c6f84f838d79d97672f9fa649208d1992a01bbbcf8f314fdd7e"
+          }
+        ]
+      },
+      "task": "t46",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t46/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "1a6ee248be54f0b735a6e9d858c6420b433386981b78fc8ab194aa43b31962a1",
+      "interval_id": "t46_p2_thread",
+      "mesh_sha256": "983261d367865a617d0ace027587c9e557ae27c04996394f01698339c14a3797",
+      "model_segment_rows_inclusive": [
+        0,
+        2477
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 2478,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t46/planner/pass2/thread_local_retimed.json",
+          "sha256": "26e86a64f3e1376feffc7db43dcdb557c5f9eedfaf7beda97ca8c72731804bc1"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t46/planner/pass2/thread_local_retimed.npz",
+          "sha256": "de1045cb7a54829c21fa0a7b8bf6805731389bc8384174c08823d22a77d5f9e3"
+        },
+        "retime_source": [
+          {
+            "path": "t46/planner/pass2/thread.npz",
+            "sha256": "660b5d6b47b18cfb202b11c76c1511f2b6fd16b6540ee72fa7d77301dad6c81c"
+          },
+          {
+            "path": "t46/planner/pass2/thread.json",
+            "sha256": "5304b02ac97cc1a434c449b791ba7f8d4870e0f37511375173601ab53d5ff09f"
+          }
+        ]
+      },
+      "task": "t46",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_attribution_note": "Measured acquisition row160 precedes first exclusive learned suffix row269.",
+      "acquisition_deadline_row": 268,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t46/native_v3",
+      "executed_exclusive_model_derived_rows": 51,
+      "executed_model_segment_rows_including_shared_initial": 52,
+      "executed_original_model_knots_excluding_initial": 50,
+      "executed_reference_rows": 320,
+      "executed_row_range": [
+        0,
+        319
+      ],
+      "first_exclusive_model_derived_row": 269,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "98b82ce99ad548a5c9213deb1b22efaaf1144ee9c7c149d2b35fde56b5669ea3",
+      "interval_id": "t46_p3_acquisition",
+      "mesh_sha256": "983261d367865a617d0ace027587c9e557ae27c04996394f01698339c14a3797",
+      "model_segment_rows_inclusive": [
+        268,
+        319
+      ],
+      "native_measurements": {
+        "F": null,
+        "F_status": "unknown",
+        "acquired": true,
+        "acquired_row": 160,
+        "actual_lift_m": 0.12513736520648377,
+        "commanded_relative_deg": 9.492269183850349,
+        "contact_success": null,
+        "failure": null,
+        "finger_effect": null,
+        "path_error_deg": 7.498561206472532,
+        "relative_turn_deg": -2.5705821839177534,
+        "retained": true,
+        "retained_at_exit": true,
+        "rows_observed": 320,
+        "settled": true,
+        "turn_success": true
+      },
+      "native_phase": "executed",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 10,
+        "history": 8,
+        "reference": 320
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 320,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 268,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            268,
+            319
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t46/native_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "911b5b0433c9349f2db84d205b3611a56b987a08f816045a71aac2fcb26601b9"
+        },
+        "metadata": {
+          "path": "t46/planner/pass3/acquisition_retimed.json",
+          "sha256": "dcee1631a57eb5e83bf557584c0f787001f9f65a344adcc537acb0c7146c13fd"
+        },
+        "public_measurements": {
+          "path": "t46/native_v3/host/s0-t46_p3_acquisition-measurements.json",
+          "sha256": "661ba9b3e8ff8f8d33c97ae6aec8ee1dba17801b3febb45d5758ae171c37f5eb"
+        },
+        "reference": {
+          "path": "t46/planner/pass3/acquisition_retimed.npz",
+          "sha256": "58b560a473bc4d01715be297f28d267b4d9f70dd20f87b4fd4ccdfbc19ff54fe"
+        },
+        "retime_source": [
+          {
+            "path": "t46/planner/pass3/acquisition.npz",
+            "sha256": "d2e1168d2312f22102960da3792b79afca4f3e8af9a34d429ad124a33d26fe0b"
+          },
+          {
+            "path": "t46/planner/pass3/acquisition.json",
+            "sha256": "72b6d3b2416c3511b8973db9e3d893f42a307bbf2848af3854fa5e6d5f2879e4"
+          }
+        ]
+      },
+      "task": "t46",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": null,
+      "attribution": "interval_unreached",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": null,
+      "entry_kind": "held",
+      "episode": "t46/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 1,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "1a6ee248be54f0b735a6e9d858c6420b433386981b78fc8ab194aa43b31962a1",
+      "interval_id": "t46_p2_thread",
+      "mesh_sha256": "983261d367865a617d0ace027587c9e557ae27c04996394f01698339c14a3797",
+      "model_segment_rows_inclusive": [
+        0,
+        2477
+      ],
+      "native_measurements": {},
+      "native_phase": null,
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "epoch60_wrist_reference",
+      "reference_rows": 2478,
+      "runtime_sha256": null,
+      "shared_initial_or_join_row_excluded_from_model_future_count": 0,
+      "source_segments": [],
+      "sources": {
+        "execution": null,
+        "metadata": {
+          "path": "t46/planner/pass2/thread_local_retimed.json",
+          "sha256": "26e86a64f3e1376feffc7db43dcdb557c5f9eedfaf7beda97ca8c72731804bc1"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t46/planner/pass2/thread_local_retimed.npz",
+          "sha256": "de1045cb7a54829c21fa0a7b8bf6805731389bc8384174c08823d22a77d5f9e3"
+        },
+        "retime_source": [
+          {
+            "path": "t46/planner/pass2/thread.npz",
+            "sha256": "660b5d6b47b18cfb202b11c76c1511f2b6fd16b6540ee72fa7d77301dad6c81c"
+          },
+          {
+            "path": "t46/planner/pass2/thread.json",
+            "sha256": "5304b02ac97cc1a434c449b791ba7f8d4870e0f37511375173601ab53d5ff09f"
+          }
+        ]
+      },
+      "task": "t46",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 238,
+      "attribution": "entry_not_established",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": false,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t47/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": 0,
+      "executed_reference_rows": 0,
+      "executed_row_range": null,
+      "first_exclusive_model_derived_row": 239,
+      "guard_stop": {},
+      "initial_native_wrist_input_sha256": "bd89ac0fa7d59098798ca8e5a75c6e34acef1bf36425e22b897ba9eaa43960d4",
+      "interval_id": "t47_acquire_roll_pass2",
+      "mesh_sha256": "957a9a3252a451d6028edfa5dc7a8cfb81c75a15fb6c7ec5fbf16e01bcca5891",
+      "model_segment_rows_inclusive": [
+        238,
+        454
+      ],
+      "native_measurements": {
+        "contact_success": null,
+        "turn_success": null
+      },
+      "native_phase": "entry_refused",
+      "phase_steps": null,
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 455,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 238,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            238
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            238,
+            454
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t47/native_v2/skill_calls/0002-execute_acquisition_interval/call.json",
+          "sha256": "774ddf26fb144a3646b64f0aa061ac85ecbff0d97e9ec90d770b8939dc479ee0"
+        },
+        "metadata": {
+          "path": "t47/planner/pass2/reference.json",
+          "sha256": "082ae7dd6cd3c4f0e4438d4df30c03c211b5734e6d80709106057e2d15a16646"
+        },
+        "public_measurements": null,
+        "reference": {
+          "path": "t47/planner/pass2/reference.npz",
+          "sha256": "eee17bba03788e5e736e0e6fe2360034ce234efe1ea610c1eb2aa0a7df6c4d70"
+        },
+        "retime_source": [
+          {
+            "path": "t47/planner/pass2/proposal.npz",
+            "sha256": "bab0e4baae62d96373d024d148b90c5f18fb63a0b32895e31d528c0c4d3dc3a9"
+          },
+          {
+            "path": "t47/planner/pass2/proposal.json",
+            "sha256": "75c3b50d38aa354fec37b236803e2f5fe5aa092f4bd246197a1046c3f946468a"
+          }
+        ]
+      },
+      "task": "t47",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 238,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "full",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t47/native_v3",
+      "executed_exclusive_model_derived_rows": 153,
+      "executed_model_segment_rows_including_shared_initial": 154,
+      "executed_original_model_knots_excluding_initial": 137,
+      "executed_reference_rows": 392,
+      "executed_row_range": [
+        0,
+        391
+      ],
+      "first_exclusive_model_derived_row": 239,
+      "guard_stop": {
+        "contact_reason": "nonfinger_robot_scene_contact",
+        "phase": "reference",
+        "reference_row": 391,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 492
+      },
+      "initial_native_wrist_input_sha256": "bd89ac0fa7d59098798ca8e5a75c6e34acef1bf36425e22b897ba9eaa43960d4",
+      "interval_id": "t47_acquire_roll_pass2",
+      "mesh_sha256": "957a9a3252a451d6028edfa5dc7a8cfb81c75a15fb6c7ec5fbf16e01bcca5891",
+      "model_segment_rows_inclusive": [
+        238,
+        454
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": true,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 392
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 455,
+      "runtime_sha256": "8a88f535c08ef0e0b30b583bd1f4a600f708656dae8525f17e0e1a820b8fc92f",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 238,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            238
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            238,
+            454
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t47/native_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "70bb3eb17bb0824d67369902f950531a3cd818557bb8427fdfef42085ed72a64"
+        },
+        "metadata": {
+          "path": "t47/planner/pass2/reference.json",
+          "sha256": "082ae7dd6cd3c4f0e4438d4df30c03c211b5734e6d80709106057e2d15a16646"
+        },
+        "public_measurements": {
+          "path": "t47/native_v3/host/s0-t47_acquire_roll_pass2-measurements.json",
+          "sha256": "7d3643cfa8bb6f3652178ed17d074df4f09f3b137d41c77f1796680662914ca9"
+        },
+        "reference": {
+          "path": "t47/planner/pass2/reference.npz",
+          "sha256": "eee17bba03788e5e736e0e6fe2360034ce234efe1ea610c1eb2aa0a7df6c4d70"
+        },
+        "retime_source": [
+          {
+            "path": "t47/planner/pass2/proposal.npz",
+            "sha256": "bab0e4baae62d96373d024d148b90c5f18fb63a0b32895e31d528c0c4d3dc3a9"
+          },
+          {
+            "path": "t47/planner/pass2/proposal.json",
+            "sha256": "75c3b50d38aa354fec37b236803e2f5fe5aa092f4bd246197a1046c3f946468a"
+          }
+        ]
+      },
+      "task": "t47",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 238,
+      "attribution": "model_derived_future_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t47/native_v4",
+      "executed_exclusive_model_derived_rows": 126,
+      "executed_model_segment_rows_including_shared_initial": 127,
+      "executed_original_model_knots_excluding_initial": 115,
+      "executed_reference_rows": 365,
+      "executed_row_range": [
+        0,
+        364
+      ],
+      "first_exclusive_model_derived_row": 239,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 364,
+        "signal": "retention_lost_after_acquisition",
+        "tick": 465
+      },
+      "initial_native_wrist_input_sha256": "bd89ac0fa7d59098798ca8e5a75c6e34acef1bf36425e22b897ba9eaa43960d4",
+      "interval_id": "t47_acquire_roll_object_pass4",
+      "mesh_sha256": "957a9a3252a451d6028edfa5dc7a8cfb81c75a15fb6c7ec5fbf16e01bcca5891",
+      "model_segment_rows_inclusive": [
+        238,
+        454
+      ],
+      "native_measurements": {
+        "F": null,
+        "acquired": true,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 365
+      },
+      "proposal_checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+      "reference_route": "authored_acquisition_then_epoch60_held_suffix",
+      "reference_rows": 455,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": 238,
+      "source_segments": [
+        {
+          "kind": "fresh_paired_geometry",
+          "rows": [
+            0,
+            238
+          ]
+        },
+        {
+          "kind": "epoch60_held_proposal",
+          "rows": [
+            238,
+            454
+          ]
+        }
+      ],
+      "sources": {
+        "execution": {
+          "path": "t47/native_v4/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "644ab13b9cf28561a0a22dcbb1d4990007a61c0ff6bed66c8ae9b8819b66dded"
+        },
+        "metadata": {
+          "path": "t47/operator/pass4_object_mode/reference.json",
+          "sha256": "57da4840c16a1e71c9c5f5f772c4390edfb08e40c9759a5148026a38c472cc43"
+        },
+        "public_measurements": {
+          "path": "t47/native_v4/host/s0-t47_acquire_roll_object_pass4-measurements.json",
+          "sha256": "b48d4092d55ab938916028bec90cc7d05d22064a3b9b0ed1bf56be1c930e917c"
+        },
+        "reference": {
+          "path": "t47/operator/pass4_object_mode/reference.npz",
+          "sha256": "6ae59cad78594c5b50b16f02cfe006e2da1a62f976802440bf7d1b1a346a557b"
+        },
+        "retime_source": [
+          {
+            "path": "t47/operator/pass4_object_mode/proposal.npz",
+            "sha256": "c1d884f77a2265e248da932397c40b6d879555a1fc72a2bc57bcf392b3ee02d0"
+          },
+          {
+            "path": "t47/operator/pass4_object_mode/proposal.json",
+            "sha256": "a82c655c5b60cd2f88d008d14435c6940119c834329f20a1a2f45f55c4426351"
+          }
+        ]
+      },
+      "task": "t47",
+      "whole_future_preserved": true
+    },
+    {
+      "acquisition_deadline_row": 250,
+      "attribution": "authored_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t50/native_v2",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 73,
+      "executed_row_range": [
+        0,
+        72
+      ],
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {
+        "contact_reason": "target_contact_before_frozen_phase",
+        "phase": "reference",
+        "reference_row": 72,
+        "signal": "invalid_or_forbidden_contact",
+        "tick": 187
+      },
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "v2_authored",
+      "mesh_sha256": "89069127c197dd2e044a67f8ca0993b5d5ffd036c825d4a6a94983effee7db62",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {
+        "F": null,
+        "acquired": false,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": false,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 73
+      },
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 641,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t50/native_v2/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "6f8acbc1aa6a72821e7ffc04bfa77f56f70734f5f46c93e06f7ab1e216de594d"
+        },
+        "metadata": {
+          "path": "t50/planner/development_v2/authored.json",
+          "sha256": "1cd71e5e25c799c1117345453a21695856355764c26be9ee3a734a9964507a0c"
+        },
+        "public_measurements": {
+          "path": "t50/native_v2/host/s0-v2_authored-measurements.json",
+          "sha256": "418cbfe8b1f1ffc1abcd3db6670ddb2104a8480f4480fd90b31e7b54deb7a887"
+        },
+        "reference": {
+          "path": "t50/planner/development_v2/authored.npz",
+          "sha256": "85c4cc11fd18f3c2ce5b8c1139ba269b7d574001f3edcde9752f447abb108b75"
+        },
+        "retime_source": []
+      },
+      "task": "t50",
+      "whole_future_preserved": null
+    },
+    {
+      "acquisition_deadline_row": 250,
+      "attribution": "authored_rows_executed",
+      "claim_limit": "Execution of model-derived reference rows does not isolate causal model performance or establish task success.",
+      "command_mode": "object",
+      "entered": true,
+      "entry_kind": "unheld_acquisition",
+      "episode": "t50/native_v3",
+      "executed_exclusive_model_derived_rows": 0,
+      "executed_model_segment_rows_including_shared_initial": 0,
+      "executed_original_model_knots_excluding_initial": null,
+      "executed_reference_rows": 558,
+      "executed_row_range": [
+        0,
+        557
+      ],
+      "first_exclusive_model_derived_row": null,
+      "guard_stop": {
+        "phase": "reference",
+        "reference_row": 557,
+        "signal": "max_travel",
+        "tick": 672
+      },
+      "initial_native_wrist_input_sha256": null,
+      "interval_id": "v3_authored_contact_phase",
+      "mesh_sha256": "89069127c197dd2e044a67f8ca0993b5d5ffd036c825d4a6a94983effee7db62",
+      "model_segment_rows_inclusive": null,
+      "native_measurements": {
+        "F": null,
+        "acquired": true,
+        "contact_success": null,
+        "finger_effect": null,
+        "retained": true,
+        "turn_success": null
+      },
+      "native_phase": "guard_stopped",
+      "phase_steps": {
+        "entry_transition": 10,
+        "exit_transition": 0,
+        "history": 8,
+        "reference": 558
+      },
+      "proposal_checkpoint_sha256": null,
+      "reference_route": "authored_selected_reference",
+      "reference_rows": 641,
+      "runtime_sha256": "87cc48e189f6c2c4dfc8bd619493b58be9c203ca8eaccee80b1be3a34dea3c5c",
+      "shared_initial_or_join_row_excluded_from_model_future_count": null,
+      "source_segments": [],
+      "sources": {
+        "execution": {
+          "path": "t50/native_v3/skill_calls/0003-execute_acquisition_interval/call.json",
+          "sha256": "f43a21b8fbb286923b67cfa9e5e3b62eaa7fdf29494321f4323e5c2f2ba8bf27"
+        },
+        "metadata": {
+          "path": "t50/planner/development_v3/authored.json",
+          "sha256": "40c414199bcd7f4cc06754b38ad573d81485677af2e100a2660163387225dcc8"
+        },
+        "public_measurements": {
+          "path": "t50/native_v3/host/s0-v3_authored_contact_phase-measurements.json",
+          "sha256": "9c2188cf53f06dd1c298f022eb228e67c57e81fb9da0fca8a4cef23e2f484c36"
+        },
+        "reference": {
+          "path": "t50/planner/development_v3/authored.npz",
+          "sha256": "85c4cc11fd18f3c2ce5b8c1139ba269b7d574001f3edcde9752f447abb108b75"
+        },
+        "retime_source": []
+      },
+      "task": "t50",
+      "whole_future_preserved": null
+    }
+  ],
+  "limits": [
+    "Reference exposure is not causal attribution: planner geometry, authored object/finger intentions and S0 tracking remain involved",
+    "Whole frozen future context can be visible before a model segment is executed; no causal anticipation claim is made",
+    "Authored-prefix stops and refused entries are not executed wrist-model failures; future-context influence means they neither blame nor exonerate the wrist model causally",
+    "No numeric lookahead exposure boundary is inferred from the public contracts used here",
+    "Acquisition, retention, turn-gate labels and task success remain separate; no task-success labels are inferred",
+    "T46 reports a narrow +9.49-degree command / -2.57-degree measured turn gate, not nontrivial threading success",
+    "No inference, native rollout, training, promotion or live-source edit occurred"
+  ],
+  "schema": "model_reference_execution_attribution_v1",
+  "scope": "All available t*/native* frozen public episodes in this campaign; no earlier campaigns or offline-only model calls counted",
+  "summary": {
+    "actual_motion": {
+      "episode_ids": [
+        "t01/native_ordinary_opposition",
+        "t01/native_v2b",
+        "t02/native_v1",
+        "t02/native_v2b",
+        "t03/native_v1_wirefix",
+        "t04/native_v3",
+        "t05/native_v3",
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t08/native_diagnostic_v3",
+        "t09/native_ordinary_acquisition",
+        "t10/native_v2b",
+        "t12/native_development_v2",
+        "t12/native_v2",
+        "t14/native_development_v2",
+        "t16/native_v4",
+        "t17/native_v2",
+        "t17/native_v3",
+        "t17/native_v4",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2",
+        "t24/native_v3",
+        "t25/native_v2",
+        "t35/native_development_v2",
+        "t39/native_v3",
+        "t42/native_v3",
+        "t42/native_v4",
+        "t45/native_v2",
+        "t45/native_v3",
+        "t46/native_v2",
+        "t46/native_v3",
+        "t47/native_v2",
+        "t47/native_v3",
+        "t47/native_v4",
+        "t50/native_v2",
+        "t50/native_v3"
+      ],
+      "episodes": 36,
+      "scene_ids": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t07",
+        "t08",
+        "t09",
+        "t10",
+        "t12",
+        "t14",
+        "t16",
+        "t17",
+        "t21",
+        "t23",
+        "t24",
+        "t25",
+        "t35",
+        "t39",
+        "t42",
+        "t45",
+        "t46",
+        "t47",
+        "t50"
+      ],
+      "scenes": 25
+    },
+    "all_S0_entered": {
+      "episode_ids": [
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t14/native_development_v2",
+        "t16/native_v4",
+        "t17/native_v2",
+        "t17/native_v3",
+        "t17/native_v4",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2",
+        "t24/native_v3",
+        "t25/native_v2",
+        "t35/native_development_v2",
+        "t42/native_v4",
+        "t45/native_v3",
+        "t46/native_v2",
+        "t46/native_v3",
+        "t47/native_v3",
+        "t47/native_v4",
+        "t50/native_v2",
+        "t50/native_v3"
+      ],
+      "episodes": 20,
+      "scene_ids": [
+        "t06",
+        "t07",
+        "t14",
+        "t16",
+        "t17",
+        "t21",
+        "t23",
+        "t24",
+        "t25",
+        "t35",
+        "t42",
+        "t45",
+        "t46",
+        "t47",
+        "t50"
+      ],
+      "scenes": 15
+    },
+    "all_S0_reference_rows_executed": {
+      "episode_ids": [
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t14/native_development_v2",
+        "t16/native_v4",
+        "t17/native_v2",
+        "t17/native_v3",
+        "t17/native_v4",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2",
+        "t24/native_v3",
+        "t25/native_v2",
+        "t35/native_development_v2",
+        "t45/native_v3",
+        "t46/native_v2",
+        "t46/native_v3",
+        "t47/native_v3",
+        "t47/native_v4",
+        "t50/native_v2",
+        "t50/native_v3"
+      ],
+      "episodes": 19,
+      "scene_ids": [
+        "t06",
+        "t07",
+        "t14",
+        "t16",
+        "t17",
+        "t21",
+        "t23",
+        "t24",
+        "t25",
+        "t35",
+        "t45",
+        "t46",
+        "t47",
+        "t50"
+      ],
+      "scenes": 14
+    },
+    "frozen_native_folders": 39,
+    "hybrid_acquisition_intervals": 11,
+    "hybrid_attribution_counts": {
+      "authored_prefix_only": 4,
+      "entry_not_established": 2,
+      "model_derived_future_rows_executed": 4,
+      "shared_initial_or_join_row_only": 1
+    },
+    "hybrid_model_suffix_executed": {
+      "episodes": 4,
+      "scenes": 3
+    },
+    "missing_frozen_motion_evidence": [],
+    "model_future_rows_actually_executed": {
+      "episode_ids": [
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t14/native_development_v2",
+        "t17/native_v3",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2",
+        "t46/native_v3",
+        "t47/native_v3",
+        "t47/native_v4"
+      ],
+      "episodes": 9,
+      "scene_ids": [
+        "t06",
+        "t07",
+        "t14",
+        "t17",
+        "t21",
+        "t23",
+        "t46",
+        "t47"
+      ],
+      "scenes": 8
+    },
+    "model_row_domain_observations": {
+      "hybrid_suffix_interval_acquired_true": 4,
+      "hybrid_suffix_interval_retained_true": 2,
+      "native_interval_phase_executed": [
+        "t46/native_v3"
+      ],
+      "task_success": null,
+      "whole_reference_acquisition_acquired_true": 0,
+      "whole_reference_acquisition_episodes": [
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2"
+      ]
+    },
+    "model_selected_but_no_model_future_row_executed": {
+      "episode_ids": [
+        "t01/native_v2b",
+        "t02/native_v1",
+        "t02/native_v2b",
+        "t03/native_v1_wirefix",
+        "t04/native_v3",
+        "t05/native_v3",
+        "t08/native_diagnostic_v3",
+        "t10/native_v2b",
+        "t12/native_development_v2",
+        "t12/native_v2",
+        "t17/native_v2",
+        "t17/native_v4",
+        "t35/native_development_v2",
+        "t39/native_v3",
+        "t42/native_v3",
+        "t42/native_v4",
+        "t45/native_v2",
+        "t45/native_v3",
+        "t46/native_v2",
+        "t47/native_v2"
+      ],
+      "episodes": 20,
+      "scene_ids": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t08",
+        "t10",
+        "t12",
+        "t17",
+        "t35",
+        "t39",
+        "t42",
+        "t45",
+        "t46",
+        "t47"
+      ],
+      "scenes": 15
+    },
+    "ordinary_only_plans": {
+      "episode_ids": [
+        "t01/native_ordinary_opposition",
+        "t09/native_ordinary_acquisition"
+      ],
+      "episodes": 2,
+      "scene_ids": [
+        "t01",
+        "t09"
+      ],
+      "scenes": 2
+    },
+    "selected_authored_only_plans": {
+      "episode_ids": [
+        "t16/native_v4",
+        "t24/native_v3",
+        "t25/native_v2",
+        "t50/native_v2",
+        "t50/native_v3"
+      ],
+      "episodes": 5,
+      "scene_ids": [
+        "t16",
+        "t24",
+        "t25",
+        "t50"
+      ],
+      "scenes": 4
+    },
+    "selected_model_assisted_plans": {
+      "episode_ids": [
+        "t01/native_v2b",
+        "t02/native_v1",
+        "t02/native_v2b",
+        "t03/native_v1_wirefix",
+        "t04/native_v3",
+        "t05/native_v3",
+        "t06/native_acquisition_diagnostic_v3",
+        "t07/native_acquisition_diagnostic_v3",
+        "t08/native_diagnostic_v3",
+        "t10/native_v2b",
+        "t12/native_development_v2",
+        "t12/native_v2",
+        "t14/native_development_v2",
+        "t17/native_v2",
+        "t17/native_v3",
+        "t17/native_v4",
+        "t21/native_partial_diagnostic_v3",
+        "t23/native_acquisition_diagnostic_v2",
+        "t35/native_development_v2",
+        "t39/native_v3",
+        "t42/native_v3",
+        "t42/native_v4",
+        "t45/native_v2",
+        "t45/native_v3",
+        "t46/native_v2",
+        "t46/native_v3",
+        "t47/native_v2",
+        "t47/native_v3",
+        "t47/native_v4"
+      ],
+      "episodes": 29,
+      "scene_ids": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t07",
+        "t08",
+        "t10",
+        "t12",
+        "t14",
+        "t17",
+        "t21",
+        "t23",
+        "t35",
+        "t39",
+        "t42",
+        "t45",
+        "t46",
+        "t47"
+      ],
+      "scenes": 20
+    },
+    "unresolved_reference_lineage": [],
+    "zero_motion_folders": [
+      "t03/native_v1",
+      "t10/native_v2",
+      "t23/native_acquisition_diagnostic"
+    ]
+  }
+}

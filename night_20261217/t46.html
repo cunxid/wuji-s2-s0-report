@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t46 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><section class="latest" style="border:3px solid #237a5b;background:#e5f4ee"><h2>最新规划尝试 · 执行前停止：development_v4 · 2026-12-17T12:07:59+00:00</h2><p><code>t46/development_v4</code></p><p><a href="../night_20261217_latest/t46.html#latest">打开此任务当前页面：最新计划、实际 3D 和视频 →</a></p><p>下面保留的是 13:03 历史快照；其较早视频顺序不是最新尝试排序。</p></section><nav><a href="index.html">今晚进度</a><a href="../index.html">50任务总板／历史</a></nav><h1>T46 · t46</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Screw the last leg onto the upturned stool. Pick it up from its rest with the bare threaded end toward the empty socket, engage the thread, and screw it fully home: three full turns advance it 6 mm. Let go and leave the leg upright on the stool.</p><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_best_partial_acquisition · 18.0 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>Best observed attempt: native_v3. Whole-task success is not established by this partial result.</p><p>First actual attempt: native_v2.</p><p>Retained and settled acquisition with0.12513736520648377m lift; no socket engagement, screw turns, or upright release established.</p><p>Carry upright above the socket, engage thread with valid contact composition, complete three full turns and6mm advance, release upright.</p><p>Measured acquisition lift: 125.1 mm; retained=true, settled=true. Successful acquisition is partial progress, not whole-task success.</p><p>Ordinary continuation stopped: at the goal of segment 0 (free) the held object (held_object) is 19.4 mm inside the scene seen in the depth images; 10.0 mm of clearance are required; the scene there (world_box_219) is object #85 of the marked picture</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="t46_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. pregrasp</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>2. pickup</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>3. upright socket entry</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>4. thread full home</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>5. release upright</b><code>release_in_place</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;pregrasp&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.27851955727620825,
+        0.29666144412136514,
+        -0.6423431547766945,
+        -1.9748460023141923,
+        0.21635463973250912,
+        0.44642597465425704,
+        -0.9913773407230598
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.5366218188508292,
+        -0.5282754977575685,
+        1.107674981250524,
+        0.6876059328662212,
+        0.16491867238552285,
+        0.6876058182540227,
+        -0.16491862020095358
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.27851955727620825,
+        0.29666144412136514,
+        -0.6423431547766945,
+        -1.9748460023141923,
+        0.21635463973250912,
+        0.44642597465425704,
+        -0.9913773407230598
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.05,
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 5
+    }
+  },
+  {
+    &quot;id&quot;: &quot;pickup&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t46_p3_acquisition&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.420001759360847,
+        -0.5260030888319484,
+        1.0676869181586879,
+        0.3535197737892952,
+        0.6124314236909264,
+        0.35358802678519785,
+        -0.6123128515146639
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 12,
+      &quot;min_object_z&quot;: 1.04
+    }
+  },
+  {
+    &quot;id&quot;: &quot;upright_socket_entry&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.37311365862859247,
+        -0.1955255188674544,
+        -0.44472446188609105,
+        -1.487773325356096,
+        -1.6089272449471506,
+        0.8003812965672511,
+        -1.0645743064230997
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_palm_pose&quot;: [
+        -0.4372715122489925,
+        -0.4172810648202102,
+        1.076341917810131,
+        0.6893122034369746,
+        -0.7028118762415764,
+        0.12696431996523347,
+        -0.1215903543149038
+      ],
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.34,
+        1.021,
+        0.9815224605645294,
+        0.0,
+        0.0,
+        -0.1913469607998828
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.37311365862859247,
+        -0.1955255188674544,
+        -0.44472446188609105,
+        -1.487773325356096,
+        -1.6089272449471506,
+        0.8003812965672511,
+        -1.0645743064230997
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.05,
+      &quot;position_tolerance_m&quot;: 0.012,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  },
+  {
+    &quot;id&quot;: &quot;thread_full_home&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t46_p2_thread&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.34,
+        1.015,
+        -0.9815224605645295,
+        0.0,
+        0.0,
+        0.19134696079988245
+      ],
+      &quot;position_tolerance_m&quot;: 0.006,
+      &quot;rotation_tolerance_deg&quot;: 12
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_upright&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 30,
+      &quot;back_m&quot;: 0.06,
+      &quot;rise_m&quot;: 0.04
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 80,
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.34,
+        1.015,
+        -0.9815224605645295,
+        0.0,
+        0.0,
+        0.19134696079988245
+      ],
+      &quot;position_tolerance_m&quot;: 0.008,
+      &quot;rotation_tolerance_deg&quot;: 12
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：operator · 5 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 2798 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="motion/viewer.html?data=t46_full_plan_frozen_v3.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="motion/viewer.html?data=t46_full_plan_frozen_v3.json.gz&mode=keypoints"></iframe><p><a href="motion/viewer.html?data=t46_full_plan_frozen_v3.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="motion/viewer.html?data=t46_full_plan_frozen_v3.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="motion/viewer.html?data=t46_partial_planner_acquisition_f6efd406f802.json.gz" target="_blank">打开 3D · acquisition · exact interval rows</a></p><iframe loading="lazy" title="acquisition · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_acquisition_f6efd406f802.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_thread_55857e0d33eb.json.gz" target="_blank">打开 3D · thread · exact interval rows</a></p><iframe loading="lazy" title="thread · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_thread_55857e0d33eb.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_thread_yaw90_5edf08616238.json.gz" target="_blank">打开 3D · thread_yaw90 · exact interval rows</a></p><iframe loading="lazy" title="thread_yaw90 · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_thread_yaw90_5edf08616238.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_acquisition_retimed_458b6498b137.json.gz" target="_blank">打开 3D · acquisition_retimed · exact interval rows</a></p><iframe loading="lazy" title="acquisition_retimed · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_acquisition_retimed_458b6498b137.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass2_acquisition_63b60399dcb7.json.gz" target="_blank">打开 3D · acquisition · exact interval rows</a></p><iframe loading="lazy" title="acquisition · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass2_acquisition_63b60399dcb7.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass2_acquisition_retimed_3003493c86e7.json.gz" target="_blank">打开 3D · acquisition_retimed · exact interval rows</a></p><iframe loading="lazy" title="acquisition_retimed · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass2_acquisition_retimed_3003493c86e7.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass2_thread_660b5d6b47b1.json.gz" target="_blank">打开 3D · thread · exact interval rows</a></p><iframe loading="lazy" title="thread · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass2_thread_660b5d6b47b1.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass2_thread_retimed_76abd0bca47d.json.gz" target="_blank">打开 3D · thread_retimed · exact interval rows</a></p><iframe loading="lazy" title="thread_retimed · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass2_thread_retimed_76abd0bca47d.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass2_thread_local_retimed_de1045cb7a54.json.gz" target="_blank">打开 3D · thread_local_retimed · exact interval rows</a></p><iframe loading="lazy" title="thread_local_retimed · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass2_thread_local_retimed_de1045cb7a54.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass3_acquisition_d2e1168d2312.json.gz" target="_blank">打开 3D · acquisition · exact interval rows</a></p><iframe loading="lazy" title="acquisition · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass3_acquisition_d2e1168d2312.json.gz"></iframe><p><a href="motion/viewer.html?data=t46_partial_planner_pass3_acquisition_retimed_58b560a473bc.json.gz" target="_blank">打开 3D · acquisition_retimed · exact interval rows</a></p><iframe loading="lazy" title="acquisition_retimed · exact interval rows" src="motion/viewer.html?data=t46_partial_planner_pass3_acquisition_retimed_58b560a473bc.json.gz"></iframe></details><p>S0 instruction: Acquire the leg near its capped end with the wrist flange clear, lift from the rest, and stabilize the retained grasp.</p><p>S0 instruction: Engage the bare tip in the empty stool socket and screw clockwise three full turns while advancing 6 mm down, keeping the cap upward.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><h3>native_v2 · 任务开发尝试</h3><p>171 retained record rows · policy 标记 77 行（包含入口过渡）；实际参考执行 67 行。测量结果与 Step 2 规划分开保存。</p><p>Observed acquisition: acquired=false; retained at stop=false. This does not establish whole-task success.</p><p>Measured S0 guard stop: {&quot;external_contract_violation&quot;: {&quot;object_ids&quot;: [2, 80], &quot;part_ids&quot;: [97, 237], &quot;position_world_m&quot;: [-0.4402145294463848, -0.5964005209790284, 0.9651597507476652], &quot;reason&quot;: &quot;target_contact_before_frozen_phase&quot;}, &quot;phase&quot;: &quot;reference&quot;, &quot;reference_row&quot;: 66, &quot;signal&quot;: &quot;invalid_or_forbidden_contact&quot;, &quot;tick&quot;: 171}</p><p><a href="motion/viewer.html?data=t46_night_native_v2.json.gz" target="_blank">打开 3D · Actual recorded execution · native_v2</a></p><iframe loading="lazy" title="Actual recorded execution · native_v2" src="motion/viewer.html?data=t46_night_native_v2.json.gz"></iframe><h3>native_v3 · 任务开发尝试</h3><p>434 retained record rows · policy 标记 330 行（包含入口过渡）；实际参考执行 320 行。测量结果与 Step 2 规划分开保存。</p><p>Observed acquisition: acquired=true; retained at stop=true. This does not establish whole-task success.</p><p><a href="motion/viewer.html?data=t46_night_native_v3.json.gz" target="_blank">打开 3D · Actual recorded execution · native_v3</a></p><iframe loading="lazy" title="Actual recorded execution · native_v3" src="motion/viewer.html?data=t46_night_native_v3.json.gz"></iframe></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><h3>native_v2</h3><video controls preload="metadata" src="t46_native_v2.mp4"></video><p><b>停止原因：</b>frozen stage failed; no further motion: pickup</p><p>policy 标记行数：77（包含入口过渡）。未到达的 S0 段没有成功／失败标签。</p><details><summary>Public stage measurements</summary><pre>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;RuntimeError&quot;,
+    &quot;message&quot;: &quot;frozen stage failed; no further motion: pickup&quot;
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;pregrasp&quot;,
+      &quot;operation&quot;: &quot;move_to_joints&quot;,
+      &quot;ok&quot;: true,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 86,
+        &quot;object_id&quot;: 80,
+        &quot;object_pose&quot;: [
+          -0.42000297697347955,
+          -0.526005212024573,
+          0.9476939112514866,
+          0.3534976547880134,
+          0.6124702055346991,
+          0.3536107592696437,
+          -0.6122737021303483
+        ],
+        &quot;palm_pose&quot;: [
+          -0.5366914269999598,
+          -0.528313938480872,
+          1.1076948532667779,
+          0.6875990989198795,
+          0.1649785161608781,
+          0.6875823540357866,
+          -0.16498507444169247
+        ],
+        &quot;arm_joint_max_error_rad&quot;: 0.0002532115211711927,
+        &quot;palm_error&quot;: {
+          &quot;position_m&quot;: 8.845620093626492e-05,
+          &quot;rotation_deg&quot;: 0.010676741958255903
+        },
+        &quot;accepted&quot;: true
+      }
+    },
+    {
+      &quot;stage&quot;: &quot;pickup&quot;,
+      &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+      &quot;ok&quot;: false,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 171,
+        &quot;object_id&quot;: 80,
+        &quot;object_pose&quot;: [
+          -0.420004231844468,
+          -0.5260073999769918,
+          0.9477008666845252,
+          0.35347565010090864,
+          0.6125087774236185,
+          0.35363337014703977,
+          -0.6122347604336179
+        ],
+        &quot;palm_pose&quot;: [
+          -0.5363595848054876,
+          -0.5281323226615711,
+          1.0186261638076908,
+          0.6823543079015135,
+          0.16613797058103874,
+          0.6929013877686088,
+          -0.16333536067795096
+        ],
+        &quot;retained&quot;: false,
+        &quot;object_error&quot;: {
+          &quot;position_m&quot;: 0.11998605157708771,
+          &quot;rotation_deg&quot;: 0.014533145237218815
+        },
+        &quot;accepted&quot;: false
+      }
+    }
+  ]
+}</pre></details><h3>native_v3</h3><video controls preload="metadata" src="t46_native_v3.mp4"></video><p><b>停止原因：</b>fixed joint-target path refused: upright_socket_entry</p><p>policy 标记行数：330（包含入口过渡）。未到达的 S0 段没有成功／失败标签。</p><details><summary>Public stage measurements</summary><pre>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;RuntimeError&quot;,
+    &quot;message&quot;: &quot;fixed joint-target path refused: upright_socket_entry&quot;
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;pregrasp&quot;,
+      &quot;operation&quot;: &quot;move_to_joints&quot;,
+      &quot;ok&quot;: true,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 86,
+        &quot;object_id&quot;: 80,
+        &quot;object_pose&quot;: [
+          -0.42000297697347955,
+          -0.526005212024573,
+          0.9476939112514866,
+          0.3534976547880134,
+          0.6124702055346991,
+          0.3536107592696437,
+          -0.6122737021303483
+        ],
+        &quot;palm_pose&quot;: [
+          -0.5366914269999598,
+          -0.528313938480872,
+          1.1076948532667779,
+          0.6875990989198795,
+          0.1649785161608781,
+          0.6875823540357866,
+          -0.16498507444169247
+        ],
+        &quot;arm_joint_max_error_rad&quot;: 0.0002532115211711927,
+        &quot;palm_error&quot;: {
+          &quot;position_m&quot;: 8.196267847915524e-05,
+          &quot;rotation_deg&quot;: 0.010623518818576615
+        },
+        &quot;accepted&quot;: true
+      }
+    },
+    {
+      &quot;stage&quot;: &quot;pickup&quot;,
+      &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+      &quot;ok&quot;: true,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 434,
+        &quot;object_id&quot;: 80,
+        &quot;object_pose&quot;: [
+          -0.4223993034255143,
+          -0.5208966238046201,
+          1.0728312968505451,
+          0.31296417555272527,
+          0.6347370227726931,
+          0.32241891740901923,
+          -0.628656009626136
+        ],
+        &quot;palm_pose&quot;: [
+          -0.5351039722153814,
+          -0.5234886760488483,
+          1.1097709981112542,
+          0.695165749818172,
+          0.17460321295131057,
+          0.6743293933421797,
+          -0.17758988592142738
+        ],
+        &quot;retained&quot;: true,
+        &quot;object_error&quot;: {
+          &quot;position_m&quot;: 0.007634712485914764,
+          &quot;rotation_deg&quot;: 6.663931664790245
+        },
+        &quot;accepted&quot;: true
+      }
+    }
+  ]
+}</pre></details><p>本轮状态：closed_best_partial_acquisition。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../daily50_results/t46.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

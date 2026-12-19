@@ -1,0 +1,385 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t02 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><p class="history-note">历史页面：保留原始结果和更新时间。<a href="../index.html">查看当前逐任务最新尝试 →</a></p><nav><a href="../../night_20261217/index.html">今晚进度</a><a href="../../index.html">50任务总板／历史</a></nav><h1>T02 · t02_crack_walnut</h1><span class="badge">历史成功 · 主人确认 · 保留</span><p>Crack the walnut with the hammer. Roll the hammer a quarter turn in your fingers on the way to the nut, so the flat striking face comes down on the walnut.</p><nav><a href="../../night_20261217/#step1">Step 1</a><a href="../../night_20261217/#step2">Step 2</a><a href="../../night_20261217/#step3">Step 3</a><a href="../../night_20261217/#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_no_new_task_success · 14.1 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>v2b retained hammer fully clear of support; v1 lacked retained support separation. Neither reached task effect. Geometry-builder and mesh-region changes co-varied; no isolated causal attribution.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../../night_20261217/t02_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. pickup</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="s0"><b>2. quarter roll</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>3. aligned strike approach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>4. crack walnut</b><code>strike</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. return above support</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. supported setdown</b><code>set_down</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. release</b><code>release_in_place</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;pickup&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.42057133821260984,
+          -0.4346101637352938,
+          0.9015521853011411
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 80,
+      &quot;approach&quot;: [
+        -0.17364817766693033,
+        0.0,
+        -0.984807753012208
+      ],
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;size_m&quot;: [
+        0.03295607342003992,
+        0.041522259950818374,
+        0.022603451989967605
+      ],
+      &quot;palm_yaw_deg&quot;: 0,
+      &quot;lift_m&quot;: 0.1,
+      &quot;placement&quot;: &quot;opposition&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          &quot;support_part_id&quot;: 258,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.04
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;quarter_roll&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t02_v2_quarter_shaft_roll&quot;
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          &quot;support_part_id&quot;: 258,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.04
+        }
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;aligned_strike_approach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.38042760404489206,
+          -0.39253911777266914,
+          1.1613923888119793
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.674401826266694,
+          -0.18998520615768735,
+          0.7129069386732165,
+          0.029180386579886114
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;working_point&quot;: {
+        &quot;point_object&quot;: [
+          0.0008160039813326274,
+          0.042593356521422085,
+          0.1433588556947202
+        ],
+        &quot;normal_object&quot;: [
+          0.010728360430092,
+          0.9999300021037903,
+          0.004989306083598125
+        ],
+        &quot;target_world&quot;: [
+          -0.2899996868498781,
+          -0.17999948551052403,
+          0.9360472349030496
+        ],
+        &quot;direction_world&quot;: [
+          0,
+          0,
+          -1
+        ],
+        &quot;lateral_tolerance_m&quot;: 0.008,
+        &quot;angular_tolerance_deg&quot;: 12
+      }
+    }
+  },
+  {
+    &quot;id&quot;: &quot;crack_walnut&quot;,
+    &quot;operation&quot;: &quot;strike&quot;,
+    &quot;args&quot;: {
+      &quot;target_id&quot;: 83,
+      &quot;target_center&quot;: [
+        -0.2899996868498781,
+        -0.17999948551052403,
+        0.9360472349030496
+      ],
+      &quot;strikes&quot;: 1,
+      &quot;speed_m_s&quot;: 1.0,
+      &quot;tool_point_palm&quot;: [
+        0.05161312447071886,
+        0.19139217049313698,
+        0.15859705986791922
+      ],
+      &quot;direction&quot;: [
+        0,
+        0,
+        -1
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;return_above_support&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.5003534384919424,
+          -0.519075748452171,
+          1.1358811172431658
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.674401826266694,
+          -0.18998520615768735,
+          0.7129069386732165,
+          0.029180386579886114
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;supported_setdown&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.4167926495685346,
+          -0.3971494966206098,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;arm&quot;: &quot;right&quot;,
+      &quot;approach_height_m&quot;: 0.04,
+      &quot;release&quot;: false,
+      &quot;guard_threshold&quot;: 0.3,
+      &quot;aim&quot;: &quot;object&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.4202489846940456,
+        -0.4495262951569709,
+        0.9331253541592706,
+        -0.7067270074200699,
+        0.7067077737622633,
+        -0.02345898391040896,
+        0.023467755771468868
+      ],
+      &quot;position_tolerance_m&quot;: 0.012,
+      &quot;rotation_tolerance_deg&quot;: 12
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 40,
+      &quot;back_m&quot;: 0.04,
+      &quot;rise_m&quot;: 0.08,
+      &quot;look&quot;: true
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner_v2 · 7 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 501 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="../../night_20261217/motion/viewer.html?data=t02_full_plan_planner_v2.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../../night_20261217/motion/viewer.html?data=t02_full_plan_planner_v2.json.gz&mode=keypoints"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t02_full_plan_planner_v2.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../../night_20261217/motion/viewer.html?data=t02_full_plan_planner_v2.json.gz"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t02_s0_exact_learned_v4.json.gz" target="_blank">打开 3D · Exact generated S0 wrist/object reference</a></p><iframe loading="lazy" title="Exact generated S0 wrist/object reference" src="../../night_20261217/motion/viewer.html?data=t02_s0_exact_learned_v4.json.gz"></iframe><p>当前执行准备使用经过放慢的配对参考；原始模型输出另行保留。显示的行是保存参考，不是实际 S0 rollout。</p><p><a href="../../night_20261217/motion/viewer.html?data=t02_s0_exact_learned_v3.json.gz">查看原始模型参考 →</a></p><p>S0 instruction: Retain the hammer while rolling it +90 degrees around its local shaft Z axis in the fingers, coordinating translation toward the walnut. Preserve shaft direction, bring the positive-Y flat striking face downward, and settle before ordinary striking.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><h3>native_v1 · 任务开发尝试</h3><p>332 retained record rows · policy 标记 0 行（包含入口过渡）；实际参考执行 未提供独立计数 行。测量结果与 Step 2 规划分开保存。</p><p><a href="../../night_20261217/motion/viewer.html?data=t02_night_native_v1.json.gz" target="_blank">打开 3D · Actual recorded execution · native_v1</a></p><iframe loading="lazy" title="Actual recorded execution · native_v1" src="../../night_20261217/motion/viewer.html?data=t02_night_native_v1.json.gz"></iframe><h3>native_v2b · 任务开发尝试</h3><p>335 retained record rows · policy 标记 0 行（包含入口过渡）；实际参考执行 未提供独立计数 行。测量结果与 Step 2 规划分开保存。</p><p>S0 entry refused: None.</p><p><a href="../../night_20261217/motion/viewer.html?data=t02_night_native_v2b.json.gz" target="_blank">打开 3D · Actual recorded execution · native_v2b</a></p><iframe loading="lazy" title="Actual recorded execution · native_v2b" src="../../night_20261217/motion/viewer.html?data=t02_night_native_v2b.json.gz"></iframe></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><h3>native_v1</h3><video controls preload="metadata" src="../../night_20261217/t02_native_v1.mp4"></video><p><b>停止原因：</b>frozen stage failed; no further motion: pickup</p><p>policy 标记行数：0（包含入口过渡）。未到达的 S0 段没有成功／失败标签。</p><details><summary>Public stage measurements</summary><pre>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;RuntimeError&quot;,
+    &quot;message&quot;: &quot;frozen stage failed; no further motion: pickup&quot;
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;pickup&quot;,
+      &quot;operation&quot;: &quot;grasp_scripted&quot;,
+      &quot;ok&quot;: true,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 332,
+        &quot;object_pose&quot;: [
+          -0.4659601863258182,
+          -0.4646141516413312,
+          0.9845014192682933,
+          -0.3562164255345916,
+          0.17994062107541153,
+          0.8213231454503757,
+          0.40762669418703995
+        ],
+        &quot;palm_pose&quot;: [
+          -0.4805462676362597,
+          -0.4345287656590039,
+          1.068407830902123,
+          0.6426840730015337,
+          -1.4212816085601432e-05,
+          0.766131307677234,
+          -3.8793378109802656e-05
+        ],
+        &quot;retained&quot;: false,
+        &quot;support_clearance&quot;: [
+          {
+            &quot;moving_part_ids&quot;: [
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324
+            ],
+            &quot;support_part_id&quot;: 258,
+            &quot;clearance_m&quot;: -0.00930761606190822,
+            &quot;minimum_required_m&quot;: 0.04
+          }
+        ],
+        &quot;accepted&quot;: false
+      }
+    }
+  ]
+}</pre></details><p><b>部分抓起，入口不稳定：</b>物体中心升高 82.95 mm、水平位移 48.14 mm，物体明显转动；整件工具底部相对桌面参考为 −9.31 mm，retained=false。抓取 API 返回 ok，但观察门未通过；S0 未执行。</p><h3>native_v2b</h3><video controls preload="metadata" src="../../night_20261217/t02_native_v2b.mp4"></video><p><b>停止原因：</b>frozen stage failed; no further motion: quarter_roll</p><p>policy 标记行数：0（包含入口过渡）。未到达的 S0 段没有成功／失败标签。</p><details><summary>Public stage measurements</summary><pre>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;RuntimeError&quot;,
+    &quot;message&quot;: &quot;frozen stage failed; no further motion: quarter_roll&quot;
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;pickup&quot;,
+      &quot;operation&quot;: &quot;grasp_scripted&quot;,
+      &quot;ok&quot;: true,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 335,
+        &quot;object_pose&quot;: [
+          -0.46322799358124944,
+          -0.44396958680581605,
+          1.0216661010717332,
+          -0.17917579066290157,
+          0.6657394172548191,
+          0.49767911433042994,
+          0.5263103300457038
+        ],
+        &quot;palm_pose&quot;: [
+          -0.51857544020889,
+          -0.4679838643357323,
+          1.076837391405088,
+          0.6424023177909406,
+          -4.0037961319905335e-05,
+          0.7663675701593122,
+          -8.889263671513215e-05
+        ],
+        &quot;retained&quot;: true,
+        &quot;support_clearance&quot;: [
+          {
+            &quot;moving_part_ids&quot;: [
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324
+            ],
+            &quot;support_part_id&quot;: 258,
+            &quot;clearance_m&quot;: 0.04943348468478104,
+            &quot;minimum_required_m&quot;: 0.04
+          }
+        ],
+        &quot;accepted&quot;: true
+      }
+    },
+    {
+      &quot;stage&quot;: &quot;quarter_roll&quot;,
+      &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+      &quot;ok&quot;: false,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 335,
+        &quot;object_pose&quot;: [
+          -0.46322566750595745,
+          -0.4439655782393992,
+          1.021662448064884,
+          -0.17914696784977227,
+          0.6657128696628142,
+          0.4977297656460957,
+          0.526305823134627
+        ],
+        &quot;palm_pose&quot;: [
+          -0.51857544020889,
+          -0.4679838643357323,
+          1.076837391405088,
+          0.6424023177909406,
+          -4.0037961319905335e-05,
+          0.7663675701593122,
+          -8.889263671513215e-05
+        ],
+        &quot;retained&quot;: true,
+        &quot;s0_turn&quot;: null,
+        &quot;accepted&quot;: false
+      }
+    }
+  ]
+}</pre></details><p><b>已抓起并保持，S0 入口姿态不符：</b>物体中心升高 120.11 mm，整件工具离桌 49.43 mm，retained=true。实测物体与预定入口相差 47.77 mm、39.06°，超过冻结的 30 mm / 20° 限制，因此 S0 尚未驱动。普通抓取有进展，任务未完成。</p><p>本轮状态：closed_no_new_task_success。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../../daily50_results/t02.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

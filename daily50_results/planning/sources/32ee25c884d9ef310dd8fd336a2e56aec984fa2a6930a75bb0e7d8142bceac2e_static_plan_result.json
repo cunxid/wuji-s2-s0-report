@@ -1,0 +1,86 @@
+{
+  "kind": "current_model_raw_static_admission",
+  "native_run": false,
+  "physical_ticks": 0,
+  "raw_prediction_sha256": "48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502",
+  "raw_paired_sha256": "412972e1bd972f6a62538d0b88d9e304cce5bc3773fa35ad63dc05300e299e7a",
+  "mapping_sha256": "a46f249ce488417d313392ec203ca367496a24b53f3c82a68ddc2b96c3b7679d",
+  "public_snapshot_sha256": {
+    "robot_initial.json": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+    "geometry.json": "0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e",
+    "geometry_arrays.npz": "4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5",
+    "head_observation.npz": "23e9237bcf68198d6037a5f2576af2139ea75c9ca438d331b48b7f4e0b3fcb15",
+    "hand_reference_interface.json": "43eeff6c1994e3690b0eda6b9510e7a70ec3b50a41eece2eb7c1d80f144effc9"
+  },
+  "reused_checker": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/offline_public_check.py",
+  "reused_checker_sha256": "887bc39519e8b21516ca3fd4b9e070f644a032e2f2181aa42206c1b3761a1956",
+  "raw_native_reference_gate": {
+    "ok": true,
+    "maximum_wrist_step_m": 0.008318540129520501,
+    "minimum_native_pitch_margin_deg": 52.02946551699796,
+    "bad_row": null,
+    "reason": "",
+    "actual_Server_check_reference": true,
+    "actual_float32_wrist_conversion": true,
+    "transform_rotation_yaw_zero_from_native_log": true,
+    "constant_transform_translation_omitted_as_invariant_to_gate": true
+  },
+  "raw_rows_unmodified": true,
+  "hand_posture_source": "measured initial hand only",
+  "predicted_fingers": false,
+  "source_grasp_invariant_applied": false,
+  "hand_posture_limitation": "S0 controls fingers; future policy finger motion is not predicted by this model or static posture",
+  "plan_ok": false,
+  "error": {
+    "code": "planning_failed",
+    "message": "following the path of segment 0 needs 5.43 rad/s at row 1; 2.83 rad/s are allowed",
+    "recoverable": true,
+    "details": {
+      "joint_speed_rad_s": 5.430951878517087,
+      "failure_kind": "velocity_limit",
+      "segment_index": 0,
+      "row": 1
+    }
+  },
+  "diagnostics": {
+    "provider": "tianji_planner/1",
+    "planning_time_s": 0.17240309505723417,
+    "ik_solutions": 2,
+    "ik_time_s": 0.0,
+    "search_time_s": 0.0,
+    "retime_time_s": 0.0,
+    "gate_time_s": 0.0,
+    "compile_time_s": 0.17100243479944766,
+    "search_queries": 0,
+    "hand_contacts": [
+      {
+        "posture": "stated",
+        "pair": [
+          "right_finger1_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0036755987929346957
+      },
+      {
+        "posture": "stated",
+        "pair": [
+          "right_finger5_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0015321437089362813
+      },
+      {
+        "posture": "stated",
+        "pair": [
+          "right_finger4_link2",
+          "right_palm_link"
+        ],
+        "depth_m": -0.0014277235589454527
+      }
+    ],
+    "origin": "owner_wrist_model_diagnostic",
+    "world_digest": "77465dbea88dee0c410794bcdaf7b3686b335b6800e82e86447f56584f06f3f6",
+    "observation_tick": 0
+  },
+  "ok": false
+}

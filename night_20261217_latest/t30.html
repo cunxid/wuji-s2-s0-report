@@ -1,0 +1,343 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T30 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T30 · t30</h1><p>Load the wood strip beneath the jig bridge and against the stop, turning it in your fingers to align the long edge. Lock the clamp and let go for the pull test.</p><section class="latest" id="latest"><h2>最新规划尝试 · 执行前停止：development_v2 · 2026-12-17T10:23:40.501210+00:00</h2><p>Latest attempt ID: <code>t30/development_v2</code></p><p>规划 pass：development_v2 · 2026-12-17T10:23:40.501210+00:00。状态：closed_blocked_before_motion。</p><p>最近实际 run ID：无（本轮执行前停止）。</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t30_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. open preapproach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. entry joints</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. wood acquire roll v2</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>4. above channel</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. insert beneath bridge</b><code>tool_contact_path</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. release supported strip</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. lock toggle clamp</b><code>slide</code><span>Ordinary skill</span></article><article class="ordinary"><b>8. let go for pull test</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>9. released pull test settle</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;open_preapproach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.39907788887245466,
+          -0.5241653629,
+          1.0586973358014786
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.6427876096865394,
+          0.0,
+          0.766044443118978,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;open&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.39907788887245466,
+        -0.5241653629,
+        1.0586973358014786,
+        0.6427876096865394,
+        0.0,
+        0.766044443118978,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 8
+    }
+  },
+  {
+    &quot;id&quot;: &quot;entry_joints&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.4741758358236459,
+        -0.13779450843097973,
+        -0.36652656254470367,
+        -1.4906170936570893,
+        0.04931366772866866,
+        0.048538235353326235,
+        -0.66540643484254
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.39907788887245466,
+        -0.5241653629,
+        1.0586973358014786,
+        0.6427876096865394,
+        0.0,
+        0.766044443118978,
+        0.0
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.4741758358236459,
+        -0.13779450843097973,
+        -0.36652656254470367,
+        -1.4906170936570893,
+        0.04931366772866866,
+        0.048538235353326235,
+        -0.66540643484254
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 8,
+      &quot;joint_tolerance_rad&quot;: 0.15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;wood_acquire_roll_v2&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;wood_acquire_roll_v2&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.3,
+        -0.43,
+        1.09,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;above_channel&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.3500356374562974,
+          -0.49474702895818706,
+          1.136419140789583
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.740698651399267,
+          -0.10330085568388842,
+          0.650564192911436,
+          0.13213883581966163
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.268,
+        -0.402,
+        1.09,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  },
+  {
+    &quot;id&quot;: &quot;insert_beneath_bridge&quot;,
+    &quot;operation&quot;: &quot;tool_contact_path&quot;,
+    &quot;args&quot;: {
+      &quot;path&quot;: [
+        {
+          &quot;position&quot;: [
+            -0.3500356374562974,
+            -0.49474702895818706,
+            1.136419140789583
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.740698651399267,
+            -0.10330085568388842,
+            0.650564192911436,
+            0.13213883581966163
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.3500356374562974,
+            -0.49474702895818706,
+            0.9755612807895828
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.740698651399267,
+            -0.10330085568388842,
+            0.650564192911436,
+            0.13213883581966163
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.3500356374562974,
+            -0.262747028958187,
+            0.9725612807895828
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.740698651399267,
+            -0.10330085568388842,
+            0.650564192911436,
+            0.13213883581966163
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        }
+      ],
+      &quot;surface_id&quot;: 82,
+      &quot;speed_m_s&quot;: 0.04,
+      &quot;guard_threshold&quot;: 0.3
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.268,
+        -0.17,
+        0.92614214,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.006,
+      &quot;rotation_tolerance_deg&quot;: 5
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_supported_strip&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 35,
+      &quot;back_m&quot;: 0.02,
+      &quot;rise_m&quot;: 0.12
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 81,
+      &quot;expected_object_pose&quot;: [
+        -0.268,
+        -0.17,
+        0.92614214,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.008,
+      &quot;rotation_tolerance_deg&quot;: 6
+    }
+  },
+  {
+    &quot;id&quot;: &quot;lock_toggle_clamp&quot;,
+    &quot;operation&quot;: &quot;slide&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.3695072769562713,
+          -0.085,
+          1.0117720211121612
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.9238419510220494,
+          0.0,
+          -0.3827741495082621,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;direction&quot;: [
+        0.9999999804882321,
+        0.0,
+        0.00019754375584690194
+      ],
+      &quot;distance_m&quot;: 0.098995,
+      &quot;height_m&quot;: 1.0117720211121612,
+      &quot;face&quot;: &quot;fist_side&quot;,
+      &quot;guard_threshold&quot;: 0.3,
+      &quot;start_from&quot;: &quot;above&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 82,
+      &quot;part_poses&quot;: [
+        {
+          &quot;part_id&quot;: 657,
+          &quot;expected_pose&quot;: [
+            -0.2955000004780383,
+            -0.085,
+            0.9622891398220182,
+            0.7071766200023325,
+            0.0,
+            0.707036935472311,
+            0.0
+          ],
+          &quot;position_tolerance_m&quot;: 0.012,
+          &quot;rotation_tolerance_deg&quot;: 12
+        },
+        {
+          &quot;part_id&quot;: 658,
+          &quot;expected_pose&quot;: [
+            -0.27051227888783874,
+            -0.085,
+            1.0117915769562713,
+            0.923917105092507,
+            0.0,
+            0.38259271153209584,
+            0.0
+          ],
+          &quot;position_tolerance_m&quot;: 0.012,
+          &quot;rotation_tolerance_deg&quot;: 12
+        },
+        {
+          &quot;part_id&quot;: 678,
+          &quot;expected_pose&quot;: [
+            -0.27499605000472177,
+            -0.085,
+            0.9422931990180299,
+            0.7071766200023325,
+            0.0,
+            0.707036935472311,
+            0.0
+          ],
+          &quot;position_tolerance_m&quot;: 0.012,
+          &quot;rotation_tolerance_deg&quot;: 12
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;let_go_for_pull_test&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 35,
+      &quot;back_m&quot;: 0.03,
+      &quot;rise_m&quot;: 0.12
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 81,
+      &quot;expected_object_pose&quot;: [
+        -0.268,
+        -0.17,
+        0.92614214,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.008,
+      &quot;rotation_tolerance_deg&quot;: 6
+    }
+  },
+  {
+    &quot;id&quot;: &quot;released_pull_test_settle&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 1.0
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 81,
+      &quot;expected_object_pose&quot;: [
+        -0.268,
+        -0.17,
+        0.92614214,
+        0.7071060470198827,
+        -0.707107515343991,
+        3.4440334744645362e-06,
+        3.189534070191513e-07
+      ],
+      &quot;position_tolerance_m&quot;: 0.008,
+      &quot;rotation_tolerance_deg&quot;: 6
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：pass2 · 9 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 618 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="../night_20261217/motion/viewer.html?data=t30_full_plan_chain.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t30_full_plan_chain.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t30_full_plan_chain.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t30_full_plan_chain.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../night_20261217/motion/viewer.html?data=t30_partial_planner_raw_reference_76c319703cb2.json.gz" target="_blank">打开 3D · raw_reference · exact interval rows</a></p><iframe loading="lazy" title="raw_reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t30_partial_planner_raw_reference_76c319703cb2.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t30_partial_planner_reference_f92a89b5ca97.json.gz" target="_blank">打开 3D · reference · exact interval rows</a></p><iframe loading="lazy" title="reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t30_partial_planner_reference_f92a89b5ca97.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t30_partial_planner_pass2_raw_reference_ea9e7193e810.json.gz" target="_blank">打开 3D · raw_reference · exact interval rows</a></p><iframe loading="lazy" title="raw_reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t30_partial_planner_pass2_raw_reference_ea9e7193e810.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t30_partial_planner_pass2_reference_bc7695a7185c.json.gz" target="_blank">打开 3D · reference · exact interval rows</a></p><iframe loading="lazy" title="reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t30_partial_planner_pass2_reference_bc7695a7185c.json.gz"></iframe></details><p>S0 instruction: Acquire the wood strip, lift clear, and roll it a quarter-turn about its long axis in the fingers to present a flat long face to the jig channel.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t30.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t30.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

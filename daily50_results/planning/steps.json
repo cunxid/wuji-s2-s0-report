@@ -1,7 +1,7 @@
 {
   "schema": "daily50_saved_planning_steps_v1",
   "generated_utc": "2026-12-16T17:56:45.727920+00:00",
-  "source_inventory_sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+  "source_inventory_sha256": "2d3f617d0ed3117a13462b61f5782e92305ca016962c6acad26e52ada584939c",
   "scope": "Saved current-round plans, grouped into readable action steps. No new plans, execution, or task outcomes. Step numbers do not indicate execution.",
   "tasks": {
     "t01": {
@@ -15,7 +15,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t01/latest_attempt"
         }
       ],
@@ -97,7 +97,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t02/latest_attempt"
         }
       ],
@@ -156,86 +156,249 @@
       ]
     },
     "t03": {
-      "attempt_id": "source/program-result.json",
-      "scope": "展示最新 t03_entry_repair 冻结计划：普通抓取与 staging → 一次 S0 换向 → 四侧敲击 → 返回原支架并释放；最新尝试在动作前的 staging IK 检查停止。",
+      "attempt_id": "t03_handle_midshift_35mm/20261217T021707Z-05a33293",
+      "owner_revision": 13,
+      "scope": "本次简化完整计划：持续S0手指抓取 → 左侧 → 右侧 → 搬运中绕柄长轴90° → 中心轻敲与退出。腕部走冻结参考，不返回原抓取点，不切换hold或firm。",
       "sources": [
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
-          "sha256": "aaf434099a37c93b9b03d6ff358c105ac8a0a8468c5864effec4f52f7d2a2870",
-          "locator": "Frozen chain 4; Frozen chain 5; Frozen chain 6; Frozen chain 7–8"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "sha256": "5d97ea4f66d2022f02e03e5daa235239d9ecc551bb5f61b6402d2805298a65d7",
+          "locator": "/stages; /hand_schedule; /files"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/frozen_manifest.json",
-          "sha256": "fa0a633005cf1c8afae62822dfee8796e948c2f8cf8cdb9e229d87031f2c0610",
-          "locator": "/program_sha256; /artifact_files; /reference"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/planner/report_plan.json",
+          "sha256": "3cad372f2e2c27c2fd358e872d314f7813e17dc165a461a1b00bfd06fbe0100b",
+          "locator": "/paired_anchors; /controllers; /contact_targets; /limitations; /grasp_shift"
         },
         {
-          "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
-          "locator": "/tasks/t03/latest_attempt"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339"
         },
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/runs/t03_entry_repair_hybrid_20261216/20261216T054054Z-0256b4fa/source/program-result.json",
-          "sha256": "7c21af824fd0dfb0ca19e0bc65b4b3808eff4c4975b662c4b724f92e43309b31",
-          "locator": "/error/message"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/full_reference.py",
+          "sha256": "3121353c69998b1ce314633d24bceb1de6b8c5f989c431638e160bbb2511e218",
+          "locator": "saved simplified stage construction and paired reference generation"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/public_result.json",
+          "sha256": "10eeed1cdcb403b4f70e91b92cfffbca5bf9bc3a63be251bd0337648c02292d4",
+          "locator": "/status; /task_success; /measurements; /artifacts; /limitations"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/owner_review_decision.json",
+          "sha256": "574a21a838e8bf1bbdbe7554f492eb51c1c0888155ef233e683e1733fe1f467c",
+          "locator": "/status; /basis; /remaining_gap; /record; /video"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/experience_used.json",
+          "sha256": "403e7578db00c8409b4a4cd64bec36e7c268fa53c6465984b33f6b86ff208d14",
+          "locator": "/memory; /queries; /applications"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/atlas/experience/d09870e59370a4766dd300c21578951faba51050bc09f87e820e5b3e8d048c08/manifest.json",
+          "sha256": "a30f304c550c307d32e13ba511be514219568361c997f177c6d066b63293fc57",
+          "locator": "/"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_acceptances/t03_paint_lid_shut.json",
+          "sha256": "98bb8a75ed59fed0e4dbb45af254ea5e2f26624c06dec79178cc06ec9ad53496",
+          "locator": "/decision; /owner_instruction; /record_sha256; /scope"
+        }
+      ],
+      "saved_skills": [
+        {
+          "step": 1,
+          "name": "TrackReference / MotionSegment(follow, linear)",
+          "api_names": [],
+          "skill_labels": [
+            "pickup/approach",
+            "pickup/descent",
+            "pickup/acquire",
+            "pickup/settle",
+            "pickup/lift",
+            "pickup/hold",
+            "pickup/lookahead_context",
+            "pickup/paired_pose_context"
+          ],
+          "name_basis": "saved_exact_names",
+          "controller": "s0",
+          "title": "沿柄前移35毫米，S0抓取",
+          "instruction": "本次腕部沿初始锤柄长轴朝锤头移动35毫米（约世界+Y），首次接近时平滑增加到全偏移。这是新抓取位置，不代表重现过去的实际成功抓取。按保存参考接近、下探、抓取、抬升并保留配对上下文；手指持续由S0驱动。",
+          "interval_id": "plan-000001-66d397e2",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339; pickup/approach, pickup/descent, pickup/acquire, pickup/settle, pickup/lift, pickup/hold, pickup/lookahead_context, pickup/paired_pose_context",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+        },
+        {
+          "step": 2,
+          "name": "TrackReference / MotionSegment(follow, linear)",
+          "api_names": [],
+          "skill_labels": [
+            "left/clearance_rise",
+            "left/transit",
+            "left/approach",
+            "left/tap",
+            "left/withdraw"
+          ],
+          "name_basis": "saved_exact_names",
+          "controller": "mixed",
+          "title": "左侧轻敲：腕部路径＋持续S0手指",
+          "instruction": "腕部沿冻结笛卡尔路径抬高、移至左侧、接近、轻敲并退出；手指持续S0，不切换hold或firm。",
+          "interval_id": "plan-000001-66d397e2",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339; left/clearance_rise, left/transit, left/approach, left/tap, left/withdraw",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+        },
+        {
+          "step": 3,
+          "name": "TrackReference / MotionSegment(follow, linear)",
+          "api_names": [],
+          "skill_labels": [
+            "right/clearance_rise",
+            "right/transit",
+            "right/approach",
+            "right/tap",
+            "right/withdraw"
+          ],
+          "name_basis": "saved_exact_names",
+          "controller": "mixed",
+          "title": "右侧轻敲：腕部路径＋持续S0手指",
+          "instruction": "直接沿保存路径转至右侧轻敲并退出，持续使用S0手指控制。",
+          "interval_id": "plan-000001-66d397e2",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339; right/clearance_rise, right/transit, right/approach, right/tap, right/withdraw",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+        },
+        {
+          "step": 4,
+          "name": "TrackReference / MotionSegment(follow)",
+          "api_names": [],
+          "skill_labels": [
+            "roll/clearance_rise",
+            "roll/handle_axis_plus90"
+          ],
+          "name_basis": "saved_exact_names",
+          "controller": "s0",
+          "title": "搬运中绕锤柄长轴旋转90°",
+          "instruction": "从右侧退出后沿保存路径向中心搬运，同时按配对参考绕锤柄长轴旋转+90°；不返回原抓取点。",
+          "interval_id": "plan-000001-66d397e2",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339; roll/clearance_rise, roll/handle_axis_plus90",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+        },
+        {
+          "step": 5,
+          "name": "TrackReference / MotionSegment(follow, linear)",
+          "api_names": [],
+          "skill_labels": [
+            "center/approach",
+            "center/tap",
+            "center/withdraw",
+            "final/settle"
+          ],
+          "name_basis": "saved_exact_names",
+          "controller": "mixed",
+          "title": "中心轻敲、退出并稳定",
+          "instruction": "沿冻结腕部参考到中心轻敲、抬起退出并稳定；手指仍由S0控制，最后不释放。",
+          "interval_id": "plan-000001-66d397e2",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/driver.py",
+          "locator": "MotionSegment at lines 277, 280; TrackReference at lines 338; _skill at lines 339; center/approach, center/tap, center/withdraw, final/settle",
+          "sha256": "92749c369ba0c4cfb2f23e3bd410df1bf2b6b0b79b45dd4b06c0d8a87699769b",
+          "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "沿柄前移35毫米，S0抓取",
+          "controller": "s0",
+          "description": "本次腕部沿初始锤柄长轴朝锤头移动35毫米（约世界+Y），首次接近时平滑增加到全偏移。这是新抓取位置，不代表重现过去的实际成功抓取。按保存参考接近、下探、抓取、抬升并保留配对上下文；手指持续由S0驱动。",
+          "details": [
+            "S0 接近：源行0–83，手指模式s0。",
+            "S0 下探：源行84–126，手指模式s0。",
+            "S0 获取持握：源行127–201，手指模式s0。",
+            "S0 稳定：源行202–221，手指模式s0。",
+            "S0 抬升：源行222–302，手指模式s0。",
+            "S0 保持：源行303–352，手指模式s0。",
+            "S0 抓取尾部上下文：源行353–392，手指模式s0。",
+            "S0 配对姿态上下文：源行393–432，手指模式s0。"
+          ],
+          "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "locator": "/stages/0–7; /hand_schedule"
+        },
+        {
+          "title": "左侧轻敲：腕部路径＋持续S0手指",
+          "controller": "mixed",
+          "description": "腕部沿冻结笛卡尔路径抬高、移至左侧、接近、轻敲并退出；手指持续S0，不切换hold或firm。",
+          "details": [
+            "左侧：抬高避让：源行433–479，手指模式s0。",
+            "左侧：移至上方：源行480–638，手指模式s0。",
+            "左侧：接近：源行639–683，手指模式s0。",
+            "左侧：轻敲：源行684–739，手指模式s0。",
+            "左侧：退出：源行740–794，手指模式s0。"
+          ],
+          "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "locator": "/stages/8–12; /hand_schedule"
+        },
+        {
+          "title": "右侧轻敲：腕部路径＋持续S0手指",
+          "controller": "mixed",
+          "description": "直接沿保存路径转至右侧轻敲并退出，持续使用S0手指控制。",
+          "details": [
+            "右侧：抬高避让：源行795–839，手指模式s0。",
+            "右侧：移至上方：源行840–895，手指模式s0。",
+            "右侧：接近：源行896–937，手指模式s0。",
+            "右侧：轻敲：源行938–992，手指模式s0。",
+            "右侧：退出：源行993–1047，手指模式s0。"
+          ],
+          "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "locator": "/stages/13–17; /hand_schedule"
+        },
+        {
+          "title": "搬运中绕锤柄长轴旋转90°",
+          "controller": "s0",
+          "description": "从右侧退出后沿保存路径向中心搬运，同时按配对参考绕锤柄长轴旋转+90°；不返回原抓取点。",
+          "details": [
+            "旋转前：抬高避让：源行1048–1089，手指模式s0。",
+            "S0 绕柄长轴 +90°：源行1090–1289，手指模式s0。"
+          ],
+          "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "locator": "/stages/18–19; /hand_schedule"
+        },
+        {
+          "title": "中心轻敲、退出并稳定",
+          "controller": "mixed",
+          "description": "沿冻结腕部参考到中心轻敲、抬起退出并稳定；手指仍由S0控制，最后不释放。",
+          "details": [
+            "中心：接近：源行1290–1309，手指模式s0。",
+            "中心：轻敲：源行1310–1365，手指模式s0。",
+            "中心：退出：源行1366–1421，手指模式s0。",
+            "最终稳定：源行1422–1441，手指模式s0。"
+          ],
+          "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t03_handle_midshift_35mm/execution/frozen/manifest.json",
+          "locator": "/stages/20–23; /hand_schedule"
         }
       ],
       "stop": {
-        "summary": "最新修订在普通技能的 S0 staging 目标 IK 检查失败，残差约 8.5 mm / 10.5°，没有动作。",
-        "phase": "planning",
-        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/runs/t03_entry_repair_hybrid_20261216/20261216T054054Z-0256b4fa/source/program-result.json",
-        "locator": "/error/message"
+        "summary": "主人已明确确认本次35毫米结果成功（“算成功吧这个”）。本次原生实跑1442行、28.84秒，全程持握，左、右、中心三个预定敲击段均有盖面接触；单独旋转约73.82°、最终完全盖合未获物理确认等原始限制保留。",
+        "phase": "execution"
       },
-      "steps": [
-        {
-          "title": "抓住锤柄并抬起",
-          "controller": "ordinary",
-          "description": "抓住当前锤柄区域，绑定整把锤子的几何，闭合后抬升 12 cm；确认实际抓取和离开支撑。",
-          "details": [
-            "计划抬升 0.12 m；进入后续路径前检查实际姿态。"
-          ],
-          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
-          "locator": "Frozen chain 4"
-        },
-        {
-          "title": "沿 staging 路径就位并在掌中换向",
-          "controller": "mixed",
-          "description": "普通技能沿冻结路径就位并保持 0.4 s，然后执行一次 S0 区间；手腕边抬高边转，锤子相对手掌转 60°。",
-          "details": [
-            "S0：6 个配对关键点、3.8 s、191 行加密参考。",
-            "手腕抬升 20 mm、偏航 −15°；锤子世界偏航 +45°。"
-          ],
-          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
-          "locator": "Frozen chain 5"
-        },
-        {
-          "title": "依次敲四侧盖沿",
-          "controller": "ordinary",
-          "description": "按东、西、南、北顺序沿普通 staging 路径接近，每侧进行两次受保护的锤面敲击；每侧前后观察盖沿效果。",
-          "details": [
-            "共 8 次计划敲击；最新修订速度 0.10 m/s。"
-          ],
-          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
-          "locator": "Frozen chain 6"
-        },
-        {
-          "title": "返回支架、放下并释放",
-          "controller": "ordinary",
-          "description": "沿冻结的高位路径退出，恢复原锤子姿态并移回原支架；确认支撑后放下、释放，再观察盖子和锤子是否保持到位。",
-          "details": [
-            "set_down 使用 release=False；支撑与放置检查通过后才 release_in_place。",
-            "最终记录四侧观察、盖子倾斜／高度差／对中，以及支架放置结果。"
-          ],
-          "availability": "最新冻结方案与 S0 关键点／加密参考均已保存；实际仍在动作前停止。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t03_entry_repair/plan.md",
-          "locator": "Frozen chain 7–8"
-        }
-      ],
+      "keypoint_status": "完整24阶段，检查25个密集参考边界样本。各样本保留实际源行和时间；不是另行生成的稀疏关键点。",
+      "dense_status": "默认播放实际下发的完整1442行配对参考；另列原始请求1438行。冻结笛卡尔腕部路径配合持续S0手指；向中心搬运与+90°绕柄旋转同时规划。",
       "limitations": [
-        "6 个数值关键点只覆盖 S0 区间；普通技能沿冻结程序保存的独立路径执行，不把两个 IK 查询目标当作完整任务关键点。"
+        "计划姿态与时间来自保存数组，不代表真实持握或任务成功。",
+        "持续S0手指控制不等于全部腕部动作都是手内旋转技能；两者分别标明。",
+        "没有中途观察后重规划或理想姿态重置；普通腕部运动段不切换hold/firm。",
+        "保留此前完整任务与单独抓取结果，不用旧成功替代本次实际结果。"
       ]
     },
     "t04": {
@@ -249,7 +412,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t04/latest_attempt"
         },
         {
@@ -343,7 +506,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t05/latest_attempt"
         }
       ],
@@ -425,7 +588,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t06/latest_attempt"
         }
       ],
@@ -501,7 +664,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t07/latest_attempt"
         }
       ],
@@ -577,7 +740,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t08/latest_attempt"
         }
       ],
@@ -641,84 +804,154 @@
       "limitations": []
     },
     "t09": {
-      "attempt_id": "t09_alignment_height_repair_20261216",
-      "scope": "展示保存的完整基础动作顺序；最新修订仅降低后段对齐路径，仍在准备阶段拒绝，修订轨迹另看最新 3D。",
+      "attempt_id": "t09_wrist_model60_20261217",
+      "owner_revision": "20261217",
+      "scope": "当前模型原始推理与获取／抬升／保持目标；全任务未尝试。",
       "sources": [
         {
-          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "sha256": "d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694",
-          "locator": "/stages/0; /stages/1; /stages/2; /stages/3; /stages/4; /stages/5; /stages/6"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "sha256": "5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a"
         },
         {
-          "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
-          "locator": "/tasks/t09/latest_attempt"
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/freeze.json",
+          "sha256": "d95de3602848b361898fb01897bacbdc90065917aa4068b82da39af31248628b"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/predictor_interface.json",
+          "sha256": "b3ec40d29440ddce1128762a0fa3fd45ded133cd589a371a2ae454855be38bf1"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/inference_receipt.json",
+          "sha256": "d1b63050a7d33c526185909a84e5dd79aa4c9efbe55524df3f87503bc4f1a846"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/static_plan_result.json",
+          "sha256": "32ee25c884d9ef310dd8fd336a2e56aec984fa2a6930a75bb0e7d8142bceac2e"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/first_step_ik.json",
+          "sha256": "bf6ded347ab37b1c3533f39b811e93fa8f822fc0d5bb9d60619e05cace511d4f"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/hypothetical_raw_native_float32.json",
+          "sha256": "73b4c4a77cd2bfde7c3f01898748c6257f6efcd4d9e868aec85f94f2b03a840a"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/review/final_review.json",
+          "sha256": "af154f1dd38321ef769bae83c2d9a401c853567697b757594bef4f7c5bbf1461"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/report/prediction_pairs.json",
+          "sha256": "bc6a7cd9b608c34cedcaab55b80b829304d27d0c9baf04a3be92132079d0b4c2"
+        }
+      ],
+      "saved_skills": [
+        {
+          "step": 1,
+          "name": "run.predict",
+          "controller": "planning",
+          "title": "实测初始状态 → 模型推理",
+          "instruction": "当前60-epoch模型；输入当前初始 wrist、T形几何与完整物体路径，生成未来 wrist。",
+          "api_names": [],
+          "skill_labels": [],
+          "name_basis": "saved_controller_reference",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "sha256": "5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a",
+          "locator": "/wrist_predictor"
+        },
+        {
+          "step": 2,
+          "name": "selected_s0_acquisition (not executed)",
+          "controller": "s0",
+          "title": "获取意图 · 0–3 秒",
+          "instruction": "物体保持测得支撑姿态；腕部为原始模型预测。获取仅为目标，未发生物理接触。",
+          "api_names": [],
+          "skill_labels": [],
+          "name_basis": "saved_controller_reference",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "sha256": "5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a",
+          "locator": "/phases/0"
+        },
+        {
+          "step": 3,
+          "name": "selected_s0_acquisition (not executed)",
+          "controller": "s0",
+          "title": "抬升意图 · 3–5 秒",
+          "instruction": "物体目标以 minimum-jerk 沿世界 +Z 抬升 80 mm，x/y/方向不变；腕部未修改。",
+          "api_names": [],
+          "skill_labels": [],
+          "name_basis": "saved_controller_reference",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "sha256": "5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a",
+          "locator": "/phases/1"
+        },
+        {
+          "step": 4,
+          "name": "selected_s0_acquisition (not executed)",
+          "controller": "s0",
+          "title": "保持意图 · 5–7 秒",
+          "instruction": "物体目标保持最终位姿；原始腕部预测继续。全部阶段因静态拒绝而未执行。",
+          "api_names": [],
+          "skill_labels": [],
+          "name_basis": "saved_controller_reference",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "sha256": "5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a",
+          "locator": "/phases/2"
+        }
+      ],
+      "steps": [
+        {
+          "title": "实测初始状态 → 模型推理",
+          "controller": "planning",
+          "description": "当前60-epoch模型；输入当前初始 wrist、T形几何与完整物体路径，生成未来 wrist。",
+          "details": [],
+          "availability": "STATIC_STOP；未下发、未执行。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "locator": "/wrist_predictor"
+        },
+        {
+          "title": "获取意图 · 0–3 秒",
+          "controller": "s0",
+          "description": "物体保持测得支撑姿态；腕部为原始模型预测。获取仅为目标，未发生物理接触。",
+          "details": [],
+          "availability": "STATIC_STOP；未下发、未执行。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "locator": "/phases/0"
+        },
+        {
+          "title": "抬升意图 · 3–5 秒",
+          "controller": "s0",
+          "description": "物体目标以 minimum-jerk 沿世界 +Z 抬升 80 mm，x/y/方向不变；腕部未修改。",
+          "details": [],
+          "availability": "STATIC_STOP；未下发、未执行。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "locator": "/phases/1"
+        },
+        {
+          "title": "保持意图 · 5–7 秒",
+          "controller": "s0",
+          "description": "物体目标保持最终位姿；原始腕部预测继续。全部阶段因静态拒绝而未执行。",
+          "details": [],
+          "availability": "STATIC_STOP；未下发、未执行。",
+          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json",
+          "locator": "/phases/2"
         }
       ],
       "stop": {
-        "summary": "最新对齐高度修订在参考第 278 行达到关节 6 限位；没有实际动作。",
-        "phase": "planning",
-        "source_path": "s2/reports/dashboard/daily50_results/manifest.json",
-        "locator": "/tasks/t09/latest_attempt/summary"
+        "summary": "60-epoch 当前腕部模型生成 351 行／7 秒原始配对参考。首个移动行的 joint7_right 需要 5.431 rad/s，超过 2.827 rad/s（1.921 倍），静态检查停止；未下发参考，未启动 S0，0 个物理回合。",
+        "phase": "planning"
       },
-      "steps": [
-        {
-          "title": "抓起阀门钥匙并稳定",
-          "controller": "ordinary",
-          "description": "抓起圆柱形钥匙，抬离桌面并短暂停稳。",
-          "details": [
-            "计划抬升 180 mm；保持 0.4 s。"
-          ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "locator": "/stages/0; /stages/1"
-        },
-        {
-          "title": "边移动边转成竖直",
-          "controller": "s0",
-          "description": "让钥匙相对手掌倾转 90°，同时从上方绕行到阀门上方。",
-          "details": [
-            "基础参考 6.8 s；目标中心 [-0.30,-0.24,1.265] m。"
-          ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "locator": "/stages/2"
-        },
-        {
-          "title": "将钥匙压到阀门上",
-          "controller": "ordinary",
-          "description": "沿声明的接触路径下降，使钥匙底部贴住阀门圆盘。",
-          "details": [
-            "基础下降 41 mm；速度 0.02 m/s。"
-          ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "locator": "/stages/3"
-        },
-        {
-          "title": "保持接触转动三圈",
-          "controller": "s0",
-          "description": "保持钥匙竖直和抓握，绕世界 +Z 相对手掌累计转动三圈以开阀。",
-          "details": [
-            "1080°；37.2 s；平均 30°/s。"
-          ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "locator": "/stages/4"
-        },
-        {
-          "title": "等待加水并松手",
-          "controller": "ordinary",
-          "description": "最多进行四次固定等待，观察水位；达到观察条件后在支持位置释放钥匙。",
-          "details": [
-            "最多 4×5 s 等待。"
-          ],
-          "availability": "已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。",
-          "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json",
-          "locator": "/stages/5; /stages/6"
-        }
-      ],
-      "limitations": []
+      "keypoint_status": "6 个报告采样锚点逐行取自原始预测（含第1行速度拒绝位置）；不是人工生成的未来腕部目标。",
+      "dense_status": "全部351行、50Hz、0–7秒的原始模型 wrist 与原样 object 目标；模型预测不代表物理动作。",
+      "limitations": [
+        "这是模型预测与规划物体目标，不是实际运动；没有执行录像或物理成功／失败标签。",
+        "初始腕部来自同一场景封存的 tick-zero 开手观测，经 28.658 mm palm-to-wrist 校准；没有用数据集持物姿态初始化。",
+        "未来腕部全为 checkpoint 4e620fa4… 的原始输出；物体路径逐行保持输入，未平滑、重定时、手工校正或重选。",
+        "橙色轴是模型浮动 wrist root，不是 public palm；模型没有预测手指，不绘制假设闭指。",
+        "获取时预测 palm 离工具表面至少 392.79 mm；全段最小 311.11 mm。固定测得开手姿态的保守手部间隙至少 124.07 mm，不能外推未来 S0 手指动作。",
+        "假设原生 float32 序列化的最大世界坐标误差为腕部 16.6 nm、物体 48.6 nm；该文件没有下发，也不是实际控制证据。",
+        "开阀、注水、释放均未尝试；F 为空。此前实际记录和原始录像另列为历史。"
+      ]
     },
     "t10": {
       "attempt_id": "t10_bounded_geometry_repair_hybrid_20261216",
@@ -731,7 +964,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t10/latest_attempt"
         }
       ],
@@ -798,7 +1031,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t11/latest_attempt"
         }
       ],
@@ -867,7 +1100,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t12/latest_attempt"
         }
       ],
@@ -945,7 +1178,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t13/latest_attempt"
         }
       ],
@@ -1008,7 +1241,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t14/latest_attempt"
         }
       ],
@@ -1088,7 +1321,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t15/latest_attempt"
         }
       ],
@@ -1168,7 +1401,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t16/latest_attempt"
         },
         {
@@ -1234,7 +1467,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t17/latest_attempt"
         }
       ],
@@ -1301,7 +1534,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t18/latest_attempt"
         }
       ],
@@ -1368,7 +1601,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t19/latest_attempt"
         }
       ],
@@ -1444,7 +1677,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t20/latest_attempt"
         }
       ],
@@ -1520,7 +1753,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t21/latest_attempt"
         }
       ],
@@ -1594,7 +1827,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t22/latest_attempt"
         }
       ],
@@ -1675,7 +1908,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t23/latest_attempt"
         }
       ],
@@ -1749,7 +1982,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t24/latest_attempt"
         }
       ],
@@ -1829,7 +2062,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t25/latest_attempt"
         }
       ],
@@ -1907,7 +2140,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t26/latest_attempt"
         }
       ],
@@ -1984,7 +2217,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t27/latest_attempt"
         }
       ],
@@ -2047,7 +2280,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t28/latest_attempt"
         }
       ],
@@ -2108,7 +2341,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t29/latest_attempt"
         }
       ],
@@ -2174,7 +2407,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t30/latest_attempt"
         }
       ],
@@ -2271,7 +2504,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t31/latest_attempt"
         }
       ],
@@ -2345,7 +2578,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t32/latest_attempt"
         }
       ],
@@ -2421,7 +2654,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t33/latest_attempt"
         }
       ],
@@ -2486,7 +2719,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t34/latest_attempt"
         }
       ],
@@ -2562,7 +2795,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t35/latest_attempt"
         }
       ],
@@ -2642,7 +2875,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t36/latest_attempt"
         }
       ],
@@ -2721,7 +2954,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t37/latest_attempt"
         }
       ],
@@ -2829,7 +3062,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t38/latest_attempt"
         }
       ],
@@ -2905,7 +3138,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t39/latest_attempt"
         }
       ],
@@ -2975,7 +3208,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t40/latest_attempt"
         }
       ],
@@ -3047,7 +3280,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t41/latest_attempt"
         }
       ],
@@ -3130,7 +3363,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t42/latest_attempt"
         }
       ],
@@ -3217,7 +3450,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t43/latest_attempt"
         }
       ],
@@ -3280,7 +3513,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t44/latest_attempt"
         }
       ],
@@ -3349,7 +3582,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t45/latest_attempt"
         }
       ],
@@ -3419,7 +3652,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t46/latest_attempt"
         }
       ],
@@ -3485,7 +3718,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t47/latest_attempt"
         }
       ],
@@ -3560,7 +3793,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t48/latest_attempt"
         }
       ],
@@ -3621,7 +3854,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t49/latest_attempt"
         }
       ],
@@ -3689,7 +3922,7 @@
         },
         {
           "path": "s2/reports/dashboard/daily50_results/manifest.json",
-          "sha256": "771edfa723441adffb15c6fc595d7b31bcd633ffbf8ced5a753ef9e70945e238",
+          "sha256": "aec44b262374fbf8ea5f557bc5f7f9e3a4ae9b6a55befe40cc7926c9a72f6f19",
           "locator": "/tasks/t50/latest_attempt"
         }
       ],

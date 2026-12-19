@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04.py", line 235, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--name',default='attempt01');parser.add_argument('--variant',type=int,default=1);run(parser.parse_args())
+                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04.py", line 153, in run
+    fresh,check=ik(pcmd,rcmd,qcmd)
+                ^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04.py", line 78, in ik
+    opt=least_squares(residual,np.clip(initial,limits[:,0]+.002,limits[:,1]-.002),bounds=(limits[:,0]+.001,limits[:,1]-.001),max_nfev=160,ftol=1e-8,xtol=1e-8,gtol=1e-8)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/_lib/_util.py", line 717, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_lsq/least_squares.py", line 1019, in least_squares
+    result = trf(vector_fun.fun, vector_fun.jac, x0, f0, J0, lb, ub, ftol, xtol,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_lsq/trf.py", line 124, in trf
+    return trf_bounds(
+           ^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_lsq/trf.py", line 376, in trf_bounds
+    J = jac(x)
+        ^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py", line 750, in jac
+    self._update_jac()
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py", line 719, in _update_jac
+    self.J = self.jac_wrapped(xp_copy(self.x), f0=self.f)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py", line 454, in __call__
+    J, dct = approx_derivative(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_numdiff.py", line 593, in approx_derivative
+    J, _nfev = _dense_difference(fun_wrapped, x0, f0, h,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_numdiff.py", line 686, in _dense_difference
+    df = [f_eval - f0 for f_eval in f_evals]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_numdiff.py", line 686, in <listcomp>
+    df = [f_eval - f0 for f_eval in f_evals]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_numdiff.py", line 879, in __call__
+    f = np.atleast_1d(self.fun(x, *self.args, **self.kwargs))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py", line 424, in __call__
+    return np.atleast_1d(self.fun(x))
+                         ^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/optimize/_lsq/least_squares.py", line 263, in __call__
+    return self.f(x, *self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04.py", line 74, in residual
+    return np.r_[k.xpos[palm]-p,.16*Rotation.from_matrix(R@k.xmat[palm].reshape(3,3).T).as_rotvec()]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jimmy/workspace/wuji-rl-gmt/.pixi/envs/default/lib/python3.11/site-packages/scipy/spatial/transform/_rotation.py", line 476, in from_matrix
+    @staticmethod
+
+KeyboardInterrupt

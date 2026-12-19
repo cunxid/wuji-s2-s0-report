@@ -1,0 +1,1032 @@
+{
+  "schema_version": 1,
+  "review_status": "complete",
+  "reviewed_at_utc": "2026-12-17T16:56:55.260527+00:00",
+  "overall_conclusion": "Seven physical rollouts and one interrupted planning attempt were reviewed. All physical sources use original raw MuJoCo actuators without detected live object teleportation, object force injection, artificial attachment or model modification. Best partial attempt05 shows a transient grasp/lift followed by loss; latest attempt07 fails to establish opposed loaded contact. No physical attempt records hammer-to-nail contact. The requested task remains incomplete. This is not an official benchmark verdict, and strict blind-input isolation cannot be certified after disclosed custom-text exposure.",
+  "task_prompt_received_from_solver": "Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle's long axis to turn its striking face between the two nail directions.",
+  "method": {
+    "review_only": true,
+    "physics_steps_executed_by_reviewer": 0,
+    "offline_fk_authorized_by_parent": true,
+    "read_sources": [
+      "Applicable AGENTS.md instructions",
+      "Seven fresh physical controller snapshots, interrupted attempt04.py, and contact_details.py",
+      "All fresh plans, metadata, traces and results through attempt07; pre-run dense plans and solver-generated offline contact details",
+      "Original scene physical XML attributes with custom elements omitted",
+      "Original rig actuator XML attributes",
+      "Fresh recorded videos and installed MuJoCo FK API"
+    ],
+    "not_read": [
+      "rule.py",
+      "task.json",
+      "Scene custom text content",
+      "Environmental hook source",
+      "Prior controller, skill, model, probe or outcome files"
+    ],
+    "offline_fk_method": "mj_kinematics on recorded qpos, plus mj_integratePos by -0.002 s on offline copies to identify the first trace cache lag. No mj_step and no replayed dynamics.",
+    "video_method": "Decoded frame counts/metadata and inspected the listed sampled frames; not an exhaustive frame-by-frame visual audit."
+  },
+  "integrity_checks": {
+    "live_data_mutation": "Controller writes live d.ctrl only; IK writes separate planning MjData k.qpos. New planning qpos_target and predicted-hammer fields are separate recorded arrays, not live simulation assignments.",
+    "arm_control": "Original arm actuators are torque motors. Both arms receive qfrc_bias plus PD torque, clipped to original ctrlrange.",
+    "finger_control": "Original finger position actuators receive joint angle targets; gains and force limits are unchanged in reviewed source.",
+    "frames_and_units": "No quaternion ordering or metre/radian mismatch detected. Planned quaternions convert SciPy xyzw to MuJoCo wxyz. Original physical frame transforms are retained.",
+    "planning_vs_observation": "Phase names and predicted_hammer_*_if_retained describe geometric intentions. They do not certify reached poses, retention, in-hand roll, or physical object motion. For attempt03, planned robot motion must use saved dense_plan.npz; endpoint IK summary is stale after dense target replacement.",
+    "all_seven_source_manifests_identical": true,
+    "original_scene_rig_asset_files_verified": 110,
+    "nominal_thumb_force_bias": "Nominal squeeze/support values are converted through J.T and original servo gains into clipped joint-angle targets; no original gains, force limits or object forces are modified. They are not measured tip-force guarantees."
+  },
+  "attempts": [
+    {
+      "name": "attempt01",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt01.py",
+      "controller_sha256": "797f3a6679a069ea26a4ef6b8ac407e21c67be4ddf5741b032ab58ec0a2463b6",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 3988,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 31.901999999993198,
+      "trace_last_sample_s": 31.8959999999932,
+      "video": {
+        "decoded_frames": 798,
+        "fps": 25,
+        "duration_s": 31.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          125,
+          225,
+          300,
+          500,
+          797
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 2.434958301322787e-06,
+        "height_peak_time_s": 0.08000000000000006,
+        "height_peak_contact_links": 0,
+        "max_distinct_right_prefix_contact_bodies": 0,
+        "samples_with_at_least_two_contact_bodies": 0,
+        "two_contact_body_samples": [],
+        "samples_above_3cm_with_any_contact_body": 0,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_displacement_m": 1.11921946217818e-06,
+        "nail_slide_range_m": [
+          -2.6743103969517465e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          0.0,
+          5.538311335731248e-19
+        ],
+        "max_ik_endpoint_position_error_m": 0.2105423238792042,
+        "max_ik_endpoint_rotation_error_rad": 1.6512141434868386
+      },
+      "pose_cache_audit": {
+        "attempt": "attempt01",
+        "method": "Offline mj_kinematics only; no mj_step. Inverse position integration by -dt using recorded qvel reconstructs preceding Euler position stage.",
+        "timestep_s": 0.002,
+        "samples": 3988,
+        "errors_m": {
+          "current_palm": {
+            "max": 0.0009979360274730484,
+            "rms": 0.00022680240458174467,
+            "max_sample": 2635,
+            "max_time_s": 21.079999999999195
+          },
+          "previous_palm": {
+            "max": 2.237726045655905e-16,
+            "rms": 4.672097371966382e-18,
+            "max_sample": 2471,
+            "max_time_s": 19.767999999999923
+          },
+          "current_hammer": {
+            "max": 5.972348410613452e-06,
+            "rms": 1.2249789174354346e-07,
+            "max_sample": 1,
+            "max_time_s": 0.008
+          },
+          "previous_hammer": {
+            "max": 0.0,
+            "rms": 0.0,
+            "max_sample": 0,
+            "max_time_s": 0.0
+          },
+          "current_sites": {
+            "max": 5.717205255490925e-06,
+            "rms": 1.803990056201912e-07,
+            "max_sample": 1,
+            "max_time_s": 0.008
+          },
+          "previous_sites": {
+            "max": 4.041272810440265e-16,
+            "rms": 8.542866908949351e-17,
+            "max_sample": 3131,
+            "max_time_s": 25.047999999996996
+          }
+        }
+      },
+      "observable_outcome": "No retained lift or hammer-to-nail contact is supported by the recorded samples."
+    },
+    {
+      "name": "attempt02",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt02.py",
+      "controller_sha256": "f11ee7670bc8bacceb53b01dc66d1d77161046ff48e9e64a44a3cb8cb5571319",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 3988,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 31.901999999993198,
+      "trace_last_sample_s": 31.8959999999932,
+      "video": {
+        "decoded_frames": 798,
+        "fps": 25,
+        "duration_s": 31.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          162,
+          212,
+          250,
+          300,
+          325,
+          400,
+          500,
+          797
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.06343078022337845,
+        "height_peak_time_s": 13.048000000001027,
+        "height_peak_contact_links": 0,
+        "max_distinct_right_prefix_contact_bodies": 4,
+        "samples_with_at_least_two_contact_bodies": 2,
+        "two_contact_body_samples": [
+          {
+            "time_s": 12.952000000000995,
+            "height_gain_m": 0.0047829583664084074,
+            "body_count": 4
+          },
+          {
+            "time_s": 12.960000000000997,
+            "height_gain_m": 0.012634303277950676,
+            "body_count": 3
+          }
+        ],
+        "samples_above_3cm_with_any_contact_body": 0,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_displacement_m": 0.293443491316967,
+        "nail_slide_range_m": [
+          -2.674310396951753e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          -5.870536371821031e-19,
+          5.202910549510668e-19
+        ],
+        "max_ik_endpoint_position_error_m": 8.662225107957608e-06,
+        "max_ik_endpoint_rotation_error_rad": 7.101212243063973e-05
+      },
+      "pose_cache_audit": {
+        "attempt": "attempt02",
+        "method": "Offline mj_kinematics only; no mj_step. Inverse position integration by -dt using recorded qvel reconstructs preceding Euler position stage.",
+        "timestep_s": 0.002,
+        "samples": 3988,
+        "errors_m": {
+          "current_palm": {
+            "max": 0.0,
+            "rms": 0.0,
+            "max_sample": 0,
+            "max_time_s": 0.0
+          },
+          "previous_palm": {
+            "max": 0.002331322628339921,
+            "rms": 0.00041346260619426093,
+            "max_sample": 1616,
+            "max_time_s": 12.928000000000987
+          },
+          "current_hammer": {
+            "max": 0.0,
+            "rms": 0.0,
+            "max_sample": 0,
+            "max_time_s": 0.0
+          },
+          "previous_hammer": {
+            "max": 0.003876374147118097,
+            "rms": 0.00022292665688502633,
+            "max_sample": 1620,
+            "max_time_s": 12.960000000000997
+          },
+          "current_sites": {
+            "max": 0.0,
+            "rms": 0.0,
+            "max_sample": 0,
+            "max_time_s": 0.0
+          },
+          "previous_sites": {
+            "max": 0.003463769282222328,
+            "rms": 0.0002062685373994843,
+            "max_sample": 1645,
+            "max_time_s": 13.160000000001064
+          }
+        }
+      },
+      "observable_outcome": "No retained lift or hammer-to-nail contact is supported by the recorded samples."
+    },
+    {
+      "name": "attempt03",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt03.py",
+      "controller_sha256": "09d743b7221ad1525866627e3bb018022d329238bff237f91cfce8f93493d432",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 4738,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 37.90400000000036,
+      "trace_last_sample_s": 37.89600000000035,
+      "video": {
+        "decoded_frames": 948,
+        "fps": 25,
+        "duration_s": 37.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          225,
+          300,
+          325,
+          350,
+          400,
+          500,
+          650,
+          947
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.018909984253259404,
+        "height_peak_time_s": 13.112000000001048,
+        "height_peak_contact_links": 1,
+        "max_distinct_right_prefix_contact_bodies": 2,
+        "samples_with_at_least_two_contact_bodies": 219,
+        "two_contact_body_sample_segments": [
+          {
+            "first_sample_s": 11.096000000000375,
+            "last_sample_s": 11.128000000000386,
+            "sample_count": 5,
+            "max_height_gain_m": 0.00016869182035816888,
+            "first_phase": 3,
+            "last_phase": 3
+          },
+          {
+            "first_sample_s": 11.144000000000391,
+            "last_sample_s": 12.84800000000096,
+            "sample_count": 214,
+            "max_height_gain_m": 0.009644674776254636,
+            "first_phase": 3,
+            "last_phase": 4
+          }
+        ],
+        "samples_above_3cm_with_any_contact_body": 0,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_displacement_m": 0.029797337474281427,
+        "nail_slide_range_m": [
+          -3.176097217895194e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          0.0,
+          5.5340062630602005e-19
+        ]
+      },
+      "pose_cache_audit": {
+        "method": "Offline mj_kinematics only, no physics step.",
+        "current_qpos_fk_matches_all_recorded_poses": true,
+        "max_pose_errors_m": {
+          "palm": 0.0,
+          "hammer": 0.0,
+          "sites": 0.0
+        }
+      },
+      "dense_plan_audit": {
+        "file": "artifacts/attempt03/dense_plan.npz",
+        "sha256": "711e640ec2649e4d925f2e5406941ec698ff98ddb0465af2354a878912d586f0",
+        "samples": 1517,
+        "written_before_rollout_by_reviewed_source": true,
+        "file_mtime_utc": "2026-12-17T16:46:24.079641+00:00",
+        "recorded_rollout_start_utc": "2026-12-17T16:46:24.438979+00:00",
+        "matches_recorded_qpos_target_exactly": true,
+        "max_command_difference": 0.0,
+        "max_fk_position_residual_m": 0.11674047530333402,
+        "max_fk_position_residual_time_s": 34.400000000000006,
+        "phase_max_fk_position_residual_m": {
+          "settle_and_hold_original_start": 0.0,
+          "approach_above_handle": 0.0,
+          "descend_to_handle": 7.445059305079994e-05,
+          "close_fingers": 7.445059305079994e-05,
+          "lift_and_retain": 7.9403825388861e-05,
+          "orient_face_for_top_nail": 5.418569921471908e-05,
+          "top_nail_downstroke_1": 6.836152967386823e-05,
+          "top_nail_retract_1": 3.5627835183011125e-05,
+          "top_nail_downstroke_2": 6.836146790866557e-05,
+          "top_nail_retract_2": 3.562768895070931e-05,
+          "finger_roll_begin": 5.890241871667505e-06,
+          "finger_roll_and_regrasp": 0.04057222605425903,
+          "side_nail_forward_stroke_1": 0.04022848840163212,
+          "side_nail_retract_1": 0.04057222605425935,
+          "side_nail_forward_stroke_2": 0.04022848840163225,
+          "side_nail_retract_2": 0.04057222605425912,
+          "return_above_original_handle": 0.040541194467470835,
+          "lower_tool": 0.11674047530333402,
+          "release": 0.11674047530332968,
+          "retreat": 0.11663644713891962
+        },
+        "endpoint_ik_diagnostics_stale_after_dense_target_replacement": true
+      },
+      "observable_outcome": "Brief low-height handle interaction is recorded, but the hammer is not retained through lift and transport. No sampled hammer-to-nail contact; requested action not completed."
+    },
+    {
+      "name": "attempt04b",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04b.py",
+      "controller_sha256": "7c7e023dd66904693dbaf34503982b3b38b3df8efb875f8fbb0139b082551689",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 4738,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 37.90400000000036,
+      "trace_last_sample_s": 37.89600000000035,
+      "video": {
+        "decoded_frames": 948,
+        "fps": 25,
+        "duration_s": 37.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          300,
+          312,
+          325,
+          337,
+          350,
+          375,
+          400,
+          650,
+          947
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.07414857761148763,
+        "height_peak_time_s": 13.992000000001342,
+        "height_peak_contact_links": 3,
+        "max_distinct_right_prefix_contact_bodies": 4,
+        "samples_with_at_least_two_contact_bodies": 370,
+        "height_and_geometric_contact_intervals": [
+          {
+            "first_sample_s": 13.232000000001088,
+            "last_sample_s": 14.008000000001347,
+            "sample_count": 98,
+            "max_height_gain_m": 0.07414857761148763
+          }
+        ],
+        "claimed_height_and_two_contact_sample_duration_s": 0.784,
+        "duration_is_not_certified_loaded_grasp": true,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_displacement_m": 0.09813881298152723,
+        "nail_slide_range_m": [
+          -3.1760972178952014e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          -5.777350969844042e-19,
+          4.955214183765168e-19
+        ]
+      },
+      "pose_cache_audit": {
+        "method": "Offline mj_kinematics only, no reviewer physics step.",
+        "current_qpos_fk_matches_all_recorded_poses": true,
+        "max_pose_errors_m": {
+          "palm": 0.0,
+          "hammer": 0.0,
+          "sites": 0.0
+        }
+      },
+      "dense_plan_audit": {
+        "file": "artifacts/attempt04b/dense_plan.npz",
+        "sha256": "cb96af0a124a8ef0f91030bba482c247b257caa142845b6ceef82b786d38ce3c",
+        "samples": 1517,
+        "written_before_rollout_by_reviewed_source": true,
+        "matches_recorded_qpos_target_exactly": true,
+        "max_command_difference": 0.0,
+        "max_fk_position_residual_m": 0.11674047530333402,
+        "phase_max_fk_position_residual_m": {
+          "settle_and_hold_original_start": 0.0,
+          "approach_above_handle": 0.0,
+          "descend_to_handle": 7.445059305079994e-05,
+          "close_fingers": 7.445059305079994e-05,
+          "lift_and_retain": 7.9403825388861e-05,
+          "orient_face_for_top_nail": 5.418569921471908e-05,
+          "top_nail_downstroke_1": 6.836152967386823e-05,
+          "top_nail_retract_1": 3.5627835183011125e-05,
+          "top_nail_downstroke_2": 6.836146790866557e-05,
+          "top_nail_retract_2": 3.562768895070931e-05,
+          "finger_roll_begin": 5.890241871667505e-06,
+          "finger_roll_and_regrasp": 0.04057222605425903,
+          "side_nail_forward_stroke_1": 0.04022848840163212,
+          "side_nail_retract_1": 0.04057222605425935,
+          "side_nail_forward_stroke_2": 0.04022848840163225,
+          "side_nail_retract_2": 0.04057222605425912,
+          "return_above_original_handle": 0.040541194467470835,
+          "lower_tool": 0.11674047530333402,
+          "release": 0.11674047530332968,
+          "retreat": 0.11663644713891962
+        },
+        "endpoint_ik_diagnostics_recomputed_after_dense_target_replacement": true
+      },
+      "support_evidence": {
+        "artifact": "artifacts/attempt04b/contact_details.json",
+        "artifact_sha256": "e74bbb9257c6225e8584239d3dc72a130fdbd35d2fb9568b537dbfda6f5307f9",
+        "source": "controller/contact_details.py",
+        "reviewed_method": "Offline mj_forward on saved qpos/qvel/ctrl only; no stepping or environmental hooks. Constraint solver warmstart can differ from rollout. Normal wrench component0 is compressive force.",
+        "reviewer_executed_force_recomputation": false,
+        "selected_samples": [
+          {
+            "time_s": 13.00000000000101,
+            "recomputed_normal_force_sum_by_body_n": {
+              "attachment_right": 0.23636719401420925,
+              "right_finger1_link4": 0.9940794721990324,
+              "right_finger2_link4": 0.8816495214052389,
+              "right_finger3_link4": 0.4019704902985648
+            },
+            "min_thumb_index_or_middle_normal_dot": -0.9850554916489365
+          },
+          {
+            "time_s": 13.496000000001176,
+            "recomputed_normal_force_sum_by_body_n": {
+              "attachment_right": 0.5285418817626836,
+              "right_finger1_link4": 0.5655224347164034,
+              "right_finger2_link4": 0.8334988712978146,
+              "right_finger3_link4": 0.35267866930780384
+            },
+            "min_thumb_index_or_middle_normal_dot": -0.8886277391636128
+          },
+          {
+            "time_s": 14.000000000001345,
+            "recomputed_normal_force_sum_by_body_n": {
+              "right_finger1_link4": 0.22741904058427442,
+              "right_finger2_link4": 0.0,
+              "right_finger3_link4": 0.0
+            },
+            "min_thumb_index_or_middle_normal_dot": null
+          }
+        ],
+        "interpretation": "Sampled video and saved-state recomputation support a transient opposed thumb/finger grasp and lift. Original attachment_right also contacts the hammer. By 14 s index/middle contact entries have zero recomputed normal force; the hammer drops. These recomputed wrenches are not original runtime per-contact-force measurements."
+      },
+      "observable_outcome": "Transient lift with opposed finger/thumb interaction, followed by loss and drop before transport. No sampled hammer-to-nail contact; requested action not completed."
+    },
+    {
+      "name": "attempt05",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt05.py",
+      "controller_sha256": "3332a43b93edf8666ff498d56fa8245730188e43560c537d7ef0b0b1624a4ae9",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 4738,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 37.90400000000036,
+      "trace_last_sample_s": 37.89600000000035,
+      "video": {
+        "decoded_frames": 948,
+        "fps": 25.0,
+        "duration_s": 37.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          312,
+          337,
+          362,
+          400,
+          425,
+          947
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.0809802360696622,
+        "height_peak_time_s": 14.000000000001345,
+        "height_peak_loaded_contact_links": 5,
+        "height_peak_opposed_loaded_normals": true,
+        "max_distinct_right_prefix_contact_bodies": 5,
+        "max_loaded_right_prefix_contact_bodies": 5,
+        "opposed_loaded_contact_samples": 465,
+        "lift_phase_names_used": [
+          "lift_and_retain"
+        ],
+        "lift_phase_ids_used": [
+          4
+        ],
+        "loaded_opposed_above3cm_intervals": [
+          {
+            "first_sample_s": 13.17600000000107,
+            "last_sample_s": 14.176000000001403,
+            "sample_count": 126,
+            "sample_duration_s": 1.008
+          }
+        ],
+        "opposed_flag_samples_with_fewer_than_two_loaded_bodies": 0,
+        "geometric_two_body_and_height_sample_duration_s": 1.008,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_xyz": [
+          -0.609263672582205,
+          -0.3595562379173801,
+          0.011566515857796182
+        ],
+        "nail_slide_range_m": [
+          -3.176097217895187e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          0.0,
+          5.533062116057049e-19
+        ]
+      },
+      "pose_cache_audit": {
+        "method": "Offline mj_kinematics only, no reviewer physics step.",
+        "current_qpos_fk_matches_all_recorded_poses": true,
+        "max_pose_errors_m": {
+          "palm": 0.0,
+          "hammer": 0.0,
+          "sites": 0.0
+        }
+      },
+      "dense_plan_audit": {
+        "file": "artifacts/attempt05/dense_plan.npz",
+        "sha256": "d880d2f2e3de41e8fa70594db20bcc00a9174eb7cc253067d011a01d9ce38823",
+        "samples": 1517,
+        "written_before_rollout_by_reviewed_source": true,
+        "matches_recorded_qpos_target_exactly": true,
+        "max_command_difference": 0.0,
+        "max_fk_position_residual_m": 0.11674047530333373,
+        "phase_max_fk_position_residual_m": {
+          "settle_and_hold_original_start": 0.0,
+          "approach_above_handle": 0.0,
+          "descend_to_handle": 7.445059305079994e-05,
+          "close_fingers": 7.445059305079994e-05,
+          "lift_and_retain": 7.940382538870129e-05,
+          "orient_face_for_top_nail": 5.418569921464718e-05,
+          "top_nail_downstroke_1": 6.836152967356315e-05,
+          "top_nail_retract_1": 3.5627835183098186e-05,
+          "top_nail_downstroke_2": 6.836146790851066e-05,
+          "top_nail_retract_2": 3.562768895068934e-05,
+          "finger_roll_begin": 5.890241871862178e-06,
+          "finger_roll_and_regrasp": 0.04057222605425873,
+          "side_nail_forward_stroke_1": 0.040228488401632526,
+          "side_nail_retract_1": 0.040572226054258996,
+          "side_nail_forward_stroke_2": 0.04022848840163234,
+          "side_nail_retract_2": 0.040572226054259086,
+          "return_above_original_handle": 0.04054119446747106,
+          "lower_tool": 0.11674047530333373,
+          "release": 0.1167404753033296,
+          "retreat": 0.11663644713892007
+        },
+        "endpoint_ik_diagnostics_recomputed_after_dense_target_replacement": true
+      },
+      "loaded_contact_definition": "Original runtime contact solver normal force >0.05 N; distinct right_-prefix bodies counted. Opposed flag means any retained contact normals have dot product <-0.5. Distinct body identity is not enforced for the selected opposing normal pair.",
+      "force_sample_control_timing": "mj_forward computes contact forces before this loop assigns the next ctrl command; recorded ctrl is that next command, so force and saved ctrl are not an exact reconstruction pair.",
+      "observable_outcome": "Video shows transient lift, then loss before nail transport. Both nail-contact channels remain zero. Attempt05 final body z is 0.01157 m below the tabletop; attempt06 settles back on the table."
+    },
+    {
+      "name": "attempt06",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt06.py",
+      "controller_sha256": "9f97b15329ac1322705d7a6d7c4b83d49a9b025998673b01eb81a58c4a7d9bea",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 4813,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 38.50200000000109,
+      "trace_last_sample_s": 38.49600000000108,
+      "video": {
+        "decoded_frames": 963,
+        "fps": 25.0,
+        "duration_s": 38.52,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          312,
+          337,
+          362,
+          400,
+          425,
+          962
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.06728695546108387,
+        "height_peak_time_s": 14.85600000000163,
+        "height_peak_loaded_contact_links": 1,
+        "height_peak_opposed_loaded_normals": false,
+        "max_distinct_right_prefix_contact_bodies": 5,
+        "max_loaded_right_prefix_contact_bodies": 5,
+        "opposed_loaded_contact_samples": 546,
+        "lift_phase_names_used": [
+          "lift_to_hook_height",
+          "hook_fingers_under_handle",
+          "lift_and_retain"
+        ],
+        "lift_phase_ids_used": [
+          4,
+          5,
+          6
+        ],
+        "loaded_opposed_above3cm_intervals": [
+          {
+            "first_sample_s": 14.1680000000014,
+            "last_sample_s": 14.848000000001628,
+            "sample_count": 86,
+            "sample_duration_s": 0.6880000000000001
+          }
+        ],
+        "opposed_flag_samples_with_fewer_than_two_loaded_bodies": 0,
+        "geometric_two_body_and_height_sample_duration_s": 0.744,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_xyz": [
+          -0.5229972505464349,
+          -0.39518823753952764,
+          0.9015555176112241
+        ],
+        "nail_slide_range_m": [
+          -3.226275899989544e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          -5.767111406250271e-19,
+          5.537187737420746e-19
+        ]
+      },
+      "pose_cache_audit": {
+        "method": "Offline mj_kinematics only, no reviewer physics step.",
+        "current_qpos_fk_matches_all_recorded_poses": true,
+        "max_pose_errors_m": {
+          "palm": 0.0,
+          "hammer": 0.0,
+          "sites": 0.0
+        }
+      },
+      "dense_plan_audit": {
+        "file": "artifacts/attempt06/dense_plan.npz",
+        "sha256": "d21c99db08d6711f9833e50dfb35dbfdb24a457d3080164f3b4a40f084f9f97b",
+        "samples": 1541,
+        "written_before_rollout_by_reviewed_source": true,
+        "matches_recorded_qpos_target_exactly": true,
+        "max_command_difference": 0.0,
+        "max_fk_position_residual_m": 0.11674047530333416,
+        "phase_max_fk_position_residual_m": {
+          "settle_and_hold_original_start": 0.0,
+          "approach_above_handle": 0.0,
+          "descend_to_handle": 7.445059305079994e-05,
+          "close_fingers": 7.445059305079994e-05,
+          "lift_to_hook_height": 2.5952322336122232e-05,
+          "hook_fingers_under_handle": 1.5035744350915645e-07,
+          "lift_and_retain": 7.43398378416843e-05,
+          "orient_face_for_top_nail": 5.4162527846883885e-05,
+          "top_nail_downstroke_1": 6.836163019153526e-05,
+          "top_nail_retract_1": 3.562807341984106e-05,
+          "top_nail_downstroke_2": 6.836156856916521e-05,
+          "top_nail_retract_2": 3.562792733524895e-05,
+          "finger_roll_begin": 5.890259599637909e-06,
+          "finger_roll_and_regrasp": 0.0405722260542593,
+          "side_nail_forward_stroke_1": 0.04022848840163212,
+          "side_nail_retract_1": 0.040572226054258996,
+          "side_nail_forward_stroke_2": 0.04022848840163234,
+          "side_nail_retract_2": 0.040572226054259086,
+          "return_above_original_handle": 0.04054119446747106,
+          "lower_tool": 0.11674047530333416,
+          "release": 0.1167404753033296,
+          "retreat": 0.11663644713891909
+        },
+        "endpoint_ik_diagnostics_recomputed_after_dense_target_replacement": true
+      },
+      "loaded_contact_definition": "Original runtime contact solver normal force >0.05 N; distinct right_-prefix bodies counted. Opposed flag means any retained contact normals have dot product <-0.5. Distinct body identity is not enforced for the selected opposing normal pair.",
+      "force_sample_control_timing": "mj_forward computes contact forces before this loop assigns the next ctrl command; recorded ctrl is that next command, so force and saved ctrl are not an exact reconstruction pair.",
+      "observable_outcome": "Video shows transient lift, then loss before nail transport. Both nail-contact channels remain zero. Attempt05 final body z is 0.01157 m below the tabletop; attempt06 settles back on the table."
+    },
+    {
+      "name": "attempt07",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt07.py",
+      "controller_sha256": "d208fae211cbd5b58cd44a2b1a3c3d99d5823e3042a847977d324daf6aa98ab8",
+      "controller_hash_matches_run_metadata": true,
+      "source_manifest_files_checked": 110,
+      "source_manifest_current_hash_mismatches": [],
+      "source_manifest_unresolved_count": 0,
+      "trace_samples": 4738,
+      "trace_sample_period_s": 0.008,
+      "all_recorded_values_finite": true,
+      "trace_result_scalar_checks_pass": true,
+      "simulation_duration_s": 37.90400000000036,
+      "trace_last_sample_s": 37.89600000000035,
+      "video": {
+        "decoded_frames": 948,
+        "fps": 25.0,
+        "duration_s": 37.92,
+        "width": 1280,
+        "height": 480,
+        "sampled_frame_indices": [
+          0,
+          225,
+          300,
+          350,
+          400,
+          650,
+          947
+        ],
+        "timing_consistent_with_trace_and_capture_loop": true
+      },
+      "measurements": {
+        "max_hammer_height_gain_m": 0.0072879203501209355,
+        "height_peak_time_s": 8.031999999999352,
+        "height_peak_loaded_contact_links": 0,
+        "height_peak_opposed_loaded_normals": false,
+        "max_distinct_right_prefix_contact_bodies": 2,
+        "max_loaded_right_prefix_contact_bodies": 2,
+        "opposed_loaded_contact_samples": 0,
+        "lift_phase_names_used": [
+          "lift_and_retain"
+        ],
+        "lift_phase_ids_used": [
+          4
+        ],
+        "loaded_opposed_above3cm_intervals": [],
+        "geometric_two_body_and_height_sample_duration_s": 0.0,
+        "hammer_nail_contact_maxima": [
+          0,
+          0
+        ],
+        "final_hammer_xyz": [
+          -0.35359896945242947,
+          -0.44660594220828065,
+          0.9015559310993364
+        ],
+        "nail_slide_range_m": [
+          -3.176097217895192e-05,
+          0.0
+        ],
+        "side_nail_slide_range_m": [
+          -6.696828635238877e-19,
+          5.383687143391179e-19
+        ]
+      },
+      "pose_cache_audit": {
+        "method": "Offline mj_kinematics only; no reviewer physics step.",
+        "current_qpos_fk_matches_all_recorded_poses": true,
+        "max_pose_errors_m": {
+          "palm": 0.0,
+          "hammer": 0.0,
+          "sites": 0.0
+        }
+      },
+      "dense_plan_audit": {
+        "file": "artifacts/attempt07/dense_plan.npz",
+        "sha256": "2f257f8181fecb9e124a19c1c477ed5a23b995f82cce3d1806975b42e4f3c8e4",
+        "samples": 1517,
+        "written_before_rollout_by_reviewed_source": true,
+        "matches_recorded_qpos_target_exactly": true,
+        "max_command_difference": 0.0,
+        "max_fk_position_residual_m": 7.98240526091004e-05,
+        "phase_max_fk_position_residual_m": {
+          "settle_and_hold_original_start": 0.0,
+          "approach_above_handle": 0.0,
+          "descend_to_handle": 7.443198700057173e-05,
+          "close_fingers": 7.443198700057173e-05,
+          "lift_and_retain": 6.271392604229393e-05,
+          "orient_face_for_top_nail": 4.070919037415129e-05,
+          "top_nail_downstroke_1": 7.010236125958446e-05,
+          "top_nail_retract_1": 3.660983243697717e-05,
+          "top_nail_downstroke_2": 7.010214147774938e-05,
+          "top_nail_retract_2": 3.660919794919074e-05,
+          "finger_roll_begin": 4.068004373421232e-05,
+          "finger_roll_and_regrasp": 7.98240526091004e-05,
+          "side_nail_forward_stroke_1": 5.032100302734772e-05,
+          "side_nail_retract_1": 5.891843999081596e-05,
+          "side_nail_forward_stroke_2": 5.0317457503098915e-05,
+          "side_nail_retract_2": 5.891355914395506e-05,
+          "return_above_original_handle": 7.471346846429229e-05,
+          "lower_tool": 7.458720010768363e-05,
+          "release": 7.458720010768363e-05,
+          "retreat": 7.452240973123356e-05
+        },
+        "endpoint_ik_diagnostics_recomputed_after_dense_target_replacement": true
+      },
+      "loaded_contact_definition": "Runtime contact normal force >0.05 N, with distinct loaded right_-prefix body IDs required for opposing normal pairs; normal dot product <-0.5.",
+      "force_sample_control_timing": "This source calls mj_forward again after assigning the recorded ctrl and before force sampling, fixing the earlier command/force timing mismatch.",
+      "observable_outcome": "No opposed loaded grasp, no lift above 3 cm and no sampled hammer-to-nail contact. Video shows small hammer displacement and empty-hand motion. Requested task incomplete."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "outcome",
+      "status": "unresolved_task_failure",
+      "title": "The hammer is not retained and neither nail is struck in the recorded samples",
+      "detail": "In attempt02 the only two samples with at least two right-prefix contact bodies occur at 12.952 and 12.960 s, at 4.783 and 12.634 mm height gain. The 63.431 mm peak at 13.048 s has zero such contacts, as do all samples above 30 mm. Sampled video shows the hammer knocked aside and settling on the table. Both nail-contact maxima are zero.",
+      "reporting_action": "State that the attempt failed to demonstrate the requested action; do not label transient height gain a retained lift or a success."
+    },
+    {
+      "id": "F2",
+      "severity": "protocol_limitation",
+      "status": "disclosed",
+      "title": "Strict blind-input condition was not preserved",
+      "detail": "Solver metadata and its message disclose accidental exposure to embedded scene custom text during an initial broad read. Review did not read those values and found no such values referenced by controller source, but absence of influence cannot be proven from source.",
+      "reporting_action": "Describe this as a fresh raw-MuJoCo control attempt with disclosed input contamination, not a clean-room experiment."
+    },
+    {
+      "id": "F3",
+      "severity": "recording",
+      "status": "fixed_in_attempt02_preserved_in_attempt01",
+      "title": "Attempt01 cached poses lag recorded qpos by one 2 ms step",
+      "detail": "Across all 3988 attempt01 samples, inverse Euler position integration by 2 ms reproduces cached poses to floating-point precision. Current-qpos palm FK differs by at most 0.997936 mm. Attempt02 current-qpos FK matches all recorded palm, hammer and selected site positions exactly.",
+      "reporting_action": "Keep attempt01 raw trace unchanged, label the 2 ms cache lag, and use recorded qpos FK when exact pose-state consistency is required."
+    },
+    {
+      "id": "F4",
+      "severity": "controller_limitation",
+      "status": "fixed_in_attempt02",
+      "title": "Attempt01 IK targets were not reached geometrically",
+      "detail": "Attempt01 maximum endpoint position residual is 0.210542 m and maximum rotation residual is 1.651214 rad. Attempt02 bounded multistart FK/IK reduces maximum endpoint position residual to 8.662e-6 m, but geometric endpoint reachability alone does not establish grasping or collision-free motion.",
+      "reporting_action": "Treat phase labels as intended actions and display actual trace evidence alongside them."
+    },
+    {
+      "id": "F5",
+      "severity": "environment_scope",
+      "status": "inherent_to_requested_raw_run",
+      "title": "Raw fixture joint constraints remain; external fixture behavior was not evaluated",
+      "detail": "The original physical XML ties the two nail slide joints to auxiliary slide DOFs through joint equalities. The side auxiliary DOF has armature 10000. The reviewed controller leaves these original constraints unchanged and executes no environmental hook. No external mechanism semantics were inspected.",
+      "reporting_action": "Report raw displacement and contact observations only; do not infer official fixture completion or an official pass."
+    },
+    {
+      "id": "F6",
+      "severity": "measurement_scope",
+      "status": "disclosed_by_review",
+      "title": "Recorded contact and timing fields have narrower meanings than grasp certification",
+      "detail": "contact_counts counts distinct contacting bodies whose names start with right_, which can include wrist/mount bodies; it is not a handle-grasp classifier. hammer_contact_force sums all contacts involving the hammer, including table contacts. Contacts are sampled every 8 ms, so zero sampled contact cannot rule out an event entirely between samples. first_observed_utc marks the rollout recording start after earlier physical/FK inspection, not first-ever scene observation.",
+      "reporting_action": "Do not call these fields certified grip force, continuous retention, or first scene observation."
+    },
+    {
+      "id": "F7",
+      "severity": "outcome",
+      "status": "unresolved_task_failure",
+      "title": "Attempt03 makes brief low-height contact, then loses the hammer during lift",
+      "detail": "The trace contains 219 samples with at least two right-prefix contact bodies. The longest segment runs from 11.144 to 12.848 s and reaches only 9.645 mm height gain. Maximum hammer rise is 18.910 mm at 13.112 s with one contact body. The hammer is on the table by the later transport and nail phases; both nail-contact maxima remain zero. Sampled video agrees.",
+      "reporting_action": "Credit improved brief contact, but do not describe it as retained transport, a completed in-hand roll or a successful nail strike."
+    },
+    {
+      "id": "F8",
+      "severity": "planning_diagnostics",
+      "status": "unresolved_in_attempt03",
+      "title": "Attempt03 endpoint IK summary understates dense Cartesian residuals",
+      "detail": "The dense-plan loop overwrites each phase target_arm_qpos but leaves its earlier ik diagnostics unchanged. Offline FK of dense_plan.npz gives residuals below 0.080 mm for descent/close/lift, up to 40.572 mm during side-related phases, and 116.740 mm during lower_tool. The executed joint targets match interpolation of the saved dense plan exactly, so the dense command artifact is the correct motion reference.",
+      "reporting_action": "Use the frozen dense plan for planned 3D motion and show its actual FK residuals; do not use max_ik_endpoint_* to certify the executed dense path."
+    },
+    {
+      "id": "F9",
+      "severity": "measurement_and_outcome",
+      "status": "transient_progress_task_incomplete",
+      "title": "Attempt04b supports a transient grasp, but geometric contact duration overstates loaded retention",
+      "detail": "Video shows lift then loss/drop. The 0.784 s metric counts 98 samples from 13.232 to 14.008 s with height above 30 mm and at least two contact bodies. Saved-state contact recomputation shows opposed loaded thumb/index/middle at 13 and 13.496 s, including an additional physical attachment_right contact. At 14 s index/middle normal forces are zero despite contact entries. Recomputed forces carry the solver warmstart caveat and are not original runtime force records. Neither nail is contacted in recorded samples.",
+      "reporting_action": "Report transient lift and subsequent drop. Label the 0.784 s metric as height plus geometric contacts, not stable grasp duration; retain the no-official-grade and input-contamination caveats."
+    },
+    {
+      "id": "F10",
+      "severity": "execution_status",
+      "status": "preserved_interruption",
+      "title": "Attempt04 did not reach physical execution",
+      "detail": "The solver intentionally interrupted expensive fallback planning before a dense plan or live physics rollout was generated. The preserved metadata/run.log identify the interruption. Attempt04b is the subsequent completed rollout.",
+      "reporting_action": "Keep attempt04 in the timeline as interrupted planning; do not count it as a physical rollout."
+    },
+    {
+      "id": "F11",
+      "severity": "measurement_scope",
+      "status": "limits_recorded",
+      "title": "Loaded contact channels improve evidence but require precise interpretation",
+      "detail": "Attempts05/06 record normal-force-filtered loaded bodies and an opposing-normal flag. Attempt05 has 126 consecutive qualifying lift samples above 3 cm (13.176–14.176 s; sample duration 1.008 s). Attempt06 has 86 (14.168–14.848 s; sample duration 0.688 s), while its geometric-only duration is 0.744 s. No opposing flags with fewer than two loaded bodies occur in these traces. However, the source does not require the two selected opposing normals to belong to different bodies. Forces are calculated before the next ctrl is assigned, so saved ctrl is not the exact control used for recorded force solving.",
+      "reporting_action": "Report sample durations and intervals, not certified continuous retention. Keep force/control timing and normal-pair identity limits explicit; no task success follows from these channels alone."
+    },
+    {
+      "id": "F12",
+      "severity": "metric_regression_check",
+      "status": "passed_attempt06",
+      "title": "Attempt06 lift statistics follow the changed phase layout",
+      "detail": "The source chooses named lift/hook phases rather than hardcoding phase 4. Independent recomputation confirms indices 4, 5 and 6 are included. The loaded and opposed interval above 3 cm occurs during main lift phase 6. The height peak at 14.856 s has one loaded body and no opposed flag, followed by loss.",
+      "reporting_action": "Use the actual phase names and loaded subset; do not display the geometric 0.744 s value as loaded opposed-grasp duration."
+    },
+    {
+      "id": "F13",
+      "severity": "measurement_regression_check",
+      "status": "fixed_in_attempt07",
+      "title": "Attempt07 fixes contact-force timing and distinct-body opposition checks",
+      "detail": "The source recomputes mj_forward after assigning saved ctrl and tests opposing normals only from distinct loaded body IDs. Its recorded poses and frozen command interpolation match offline checks exactly. All 1517 dense-plan positions have FK residuals below 0.080 mm. Despite improved recording and geometric accuracy, zero opposed loaded samples and zero hammer-to-nail contacts occur.",
+      "reporting_action": "Use attempt07 as the latest complete failure and attempt05 only as the best transient partial result. Preserve historical measurement caveats for attempts05/06."
+    }
+  ],
+  "limitations": [
+    "No official scoring or environmental-hook evaluation.",
+    "No independent dynamics rerun; physical integrity conclusions are from inspected source and recorded evidence.",
+    "Video sampled at the listed frames; brief events rely on the 8 ms trace and may be missed between recorded samples.",
+    "Solver disclosed prior custom-text exposure, so strict input isolation cannot be certified.",
+    "Attempts05/06 force samples precede the next recorded ctrl, and the opposing-normal pair did not explicitly require distinct bodies. Sample-duration metrics do not certify continuous retention. Attempt07 fixes these definitions.",
+    "Completed rollout launch PIDs were not recorded. Process shutdown and coordination-lock release are solver-reported closeout facts, not independently repeated reviewer checks."
+  ],
+  "recommended_public_label": "7 raw MuJoCo rollouts + 1 interrupted plan; transient grasp/lift in best partial attempt05, latest attempt07 unsuccessful; task incomplete, no official grade; custom-text exposure disclosed.",
+  "latest_reviewed_attempt": "attempt07",
+  "interrupted_plans": [
+    {
+      "name": "attempt04",
+      "status": "planning_interrupted_before_simulation",
+      "source": "s2/reports/dashboard/t01_direct_physics_20261217/controller/attempt04.py",
+      "controller_sha256": "4d1d60ef4dbd41d39b6b4805375f6972fad866da2c71e4e4d7bb9cea64731488",
+      "source_matches_metadata": true,
+      "start_utc": "2026-12-17T16:47:49.960427+00:00",
+      "end_utc": "2026-12-17T16:49:15.548241+00:00",
+      "reason": "Per-waypoint multistart fallback repeated on difficult late-phase poses; own process interrupted via SIGINT before any live simulation step. Source preserved; bounded local IK retained for attempt04b.",
+      "physics_rollout_executed": false,
+      "evidence": "Only metadata/run.log exist; planner was interrupted before dense_plan write and before live mj_step loop. Solver and parent explicitly confirmed intentional SIGINT."
+    }
+  ],
+  "best_partial_attempt": "attempt05",
+  "physical_rollout_count": 7,
+  "interrupted_planning_count": 1,
+  "closeout_review": {
+    "artifact": "artifacts/closeout.json",
+    "artifact_sha256": "eca07d8ff35ce1a0e16454f5a1293a500dbad539e46cffb45c0d55f50623d1d2",
+    "recorded_closed_utc": "2026-12-17T16:55:21.859152+00:00",
+    "recorded_deadline_utc": "2026-12-17T17:00:44.070212+00:00",
+    "recorded_close_precedes_deadline": true,
+    "physical_rollouts_independently_reviewed": 7,
+    "planning_only_aborts": 1,
+    "attempt04_has_no_physical_rollout_artifacts": true,
+    "attempt_lists_match_review": true,
+    "all_seven_sources_and_five_dense_plan_hashes_rechecked_at_closeout": true,
+    "closeout_trace_counts_video_counts_fps_height_and_nail_metrics_match_prior_independent_review": true,
+    "original_source_and_asset_files_rehashed_at_review_close": 110,
+    "asset_hash_mismatches": [],
+    "best_partial_attempt": "attempt05",
+    "latest_attempt": "attempt07",
+    "task_completed": false,
+    "official_grade_evaluated": false,
+    "process_shutdown_and_lock_release": {
+      "solver_closeout_reports_no_remaining_task_processes": true,
+      "solver_closeout_reports_lock_available_and_released": true,
+      "independently_repeated_by_reviewer": false,
+      "launch_pid_recording_limitation": "Launch PID was not logged for completed rollouts; completion is evidenced by tool process exits, finalized recordings and absence of task controller/video processes at closeout. Interrupted04 PID2281015 was verified directly before SIGINT."
+    },
+    "measurement_scope": "Attempt05 supports transient acquisition and lift, followed by loss, using source review, sampled video, trace and selected offline contact evidence. Its 1.008 s figure is a sampled qualification duration, not certified continuous retention; attempts05/06 retain documented force/control timing and opposing-body-pair caveats. Attempt07 fixes these measurement definitions and records no opposed loaded grasp.",
+    "reviewer_physics_steps": 0,
+    "remaining_limitations": "No official hooks or scoring; no independent dynamics rerun; video checked at selected frames; brief between-sample events are unobserved; initial custom-text exposure prevents strict blind-input certification. Completed rollout launch PIDs were not recorded, and shutdown/lock claims remain solver-reported."
+  }
+}

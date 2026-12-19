@@ -1,0 +1,570 @@
+{
+  "schema": "daily50_owner_revision_descriptor_v1",
+  "task_id": "t03",
+  "revision": 13,
+  "local_only": true,
+  "label": "简化连续S0试验（未成功）",
+  "summary": "简化连续S0试验未成功：抓取重现，随后按直接左→右→搬运中90°→中心的冻结路径执行；搬运末段碰罐、短暂触盖，右侧抬高阶段失去持握。三个预定敲击段均未接触盖子，旋转时已脱手，不能计为完成或接近完成。",
+  "task_patch": {
+    "best_pickup_result": {
+      "id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "kind": "native_s0_pickup_diagnostic",
+      "summary": "本次 S0 抓取＋保持诊断成功：353/353 行均由 S0 驱动（7.06 秒），锤子脱离支撑并持续持握。仅验证抓取，整项 t03 未执行，未运行任务判定，也不增加整任务通过数。",
+      "motion_ticks": 353,
+      "occurred_at": "2026-12-16T21:31:39Z",
+      "selection_basis": "Latest owner-authorized isolated S0 pickup/hold diagnostic; no full-task scoring or post-pickup lid work.",
+      "source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+        "sha256": "85bc3bf72373fd827085fd1c7fd1c720ddba08304c84febd3ba896f541fd02d2",
+        "url": "owner_revisions/t03_v13_b3de8fd8a7fe_public_result.json"
+      },
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/record.npz",
+        "sha256": "7cb5e871089e0db4ae8333ee816fdb5e7cf9195505c16a025c43f2c154de5b2c"
+      },
+      "plan_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+          "sha256": "fc8b4202604b3a42e98cc5070ac477fa02e1c8415f947c84d86ecb7bc52172c2",
+          "kind": "issued_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/requested_paired_reference.npz",
+          "sha256": "c99529fc91f1c47a81539db2a9d8e2a8ae05af248cb1d6a1ec6e18fe6660f489",
+          "kind": "requested_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+          "sha256": "70337b1a1e41a18190f151512820ba823408c1415b34c9b92c5b925f630e48e9",
+          "kind": "frozen_reference_manifest"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+          "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+          "kind": "frozen_s0_diagnostic_driver"
+        }
+      ],
+      "video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+        "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04"
+      },
+      "public_verdict": "not_run_for_pickup_diagnostic",
+      "automatic_verdict_status": "not_run_for_pickup_diagnostic",
+      "task_success": null,
+      "pickup_success": true,
+      "full_task_executed": false,
+      "s0_policy_rows": 353,
+      "tap_phases_entered": 0,
+      "requested_reorientation_executed": false,
+      "grasp_verification": {
+        "skill_ok": true,
+        "motion_ok": true,
+        "passed": null,
+        "api_verification_method": "none",
+        "held": "physically_observed",
+        "physical_retention": true,
+        "reason": "353 actual S0 rows; final0.5s finger contact25/25ticks, no support contacts, object stays128mm or more above initial root height. Dynamic retention, not precision pose qualification."
+      },
+      "measurement_summary": "锤子末态抬高 129.64 mm，最高 139.83 mm；最后 0.5 秒最低仍抬高 128.15 mm，25/25 ticks 有手指接触、没有支撑接触。相对手掌位置漂移 7.21 mm、转角漂移 12.56°，属于本次动态持握证据，不是精确姿态跟踪资格。",
+      "translation_comparison": "相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。"
+    },
+    "status": "incomplete",
+    "status_label": "简化连续S0试验（未成功）",
+    "latest_attempt": {
+      "id": "t03_simple_continuous_s0/20261216T222112Z-680d89ad",
+      "kind": "native_full_task_development",
+      "summary": "简化连续S0试验未成功：抓取重现，随后按直接左→右→搬运中90°→中心的冻结路径执行；搬运末段碰罐、短暂触盖，右侧抬高阶段失去持握。三个预定敲击段均未接触盖子，旋转时已脱手，不能计为完成或接近完成。",
+      "motion_ticks": 1443,
+      "occurred_at": "2026-12-16T22:25:02.450201+00:00",
+      "selection_basis": "Latest owner-authorized complete-task development; original attempt and previous successful pickup remain separate history.",
+      "source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/public_result.json",
+        "sha256": "6c31f6b4796173267ef096b0b5b379cf9ec3c909151546edce08710514eb96ea"
+      },
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/record.npz",
+        "sha256": "10745b80b259e0bdb7f16309042344a793966093852305aebd0198b915da8d0c"
+      },
+      "plan_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/executed_paired_reference.npz",
+          "sha256": "4bc73925a20501495194acdba3369e8904f8cd4b4d0220ecc35b4c612e715345",
+          "kind": "issued_complete_paired_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/requested_full_reference.npz",
+          "sha256": "372ab0d7d9477ab297f8cf2b6262dc39bdb68c8db98e22725fe976a40eb7c3fe",
+          "kind": "requested_complete_paired_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+          "sha256": "3f408b61818b38f844f04fe3bac9f38337e545cd483bc85bf553a41e90ef1830",
+          "kind": "frozen_continuous_s0_manifest"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+          "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+          "kind": "frozen_development_driver"
+        }
+      ],
+      "video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/episode.mp4",
+        "sha256": "19627171071b55eafb3d9ad49a365f5b7b0db12230ba1cf63d1c391f3874eb7d"
+      },
+      "public_verdict": "not_available",
+      "automatic_verdict_status": "not_available",
+      "task_success": false,
+      "full_task_executed": true,
+      "s0_policy_rows": 1443,
+      "tap_phases_entered": 3,
+      "grasp_verification": {
+        "skill_ok": null,
+        "motion_ok": true,
+        "passed": null,
+        "held": "no",
+        "physical_retention": false,
+        "reason": "Successful first353 pickup rows reproduce exactly. Continuous S0 retains tool into left tap, then loses contact by817; no held roll."
+      },
+      "measurement_summary": "实际1443行／28.86秒，1443行均由S0驱动手指；腕部沿冻结笛卡尔路径，无hold/firm切换。前353行实际抓取与此前成功抓取一致。锤子在第628 tick碰罐，第639–640 tick触盖共2 tick；左／右／中心敲击段触盖均为0。最后手接触为第817 tick（16.34秒），持物90°旋转未验证。",
+      "motion_observed": true,
+      "record_available": true
+    },
+    "videos": [
+      {
+        "url": "owner_revisions/t03_v13_b3de8fd8a7fe_actual.mp4",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+        "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04",
+        "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+        "roles": [
+          "earlier",
+          "best_pickup"
+        ],
+        "label": "v13 新尝试 · 原始录像",
+        "provenance_kind": "native_capture",
+        "provenance_note": "本次实际运行保存的原始视频；未重演、未插帧。"
+      }
+    ],
+    "thumbnail": {
+      "url": "thumbnails/t03_simple_continuous_s0.jpg",
+      "sha256": "523ec8b9a7ca1e5f39438928902534998a98983ca89ce13aa7cf413b91789462",
+      "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/analysis/poster.png",
+      "source_sha256": "25c7596faead47628aeeaaf667cc3cfb3fe291409ebcaeeeea6d723dbc18f646",
+      "source_video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/episode.mp4",
+        "sha256": "19627171071b55eafb3d9ad49a365f5b7b0db12230ba1cf63d1c391f3874eb7d"
+      },
+      "kind": "actual_video_frame",
+      "attempt_id": "t03_simple_continuous_s0/20261216T222112Z-680d89ad",
+      "scope": "本次原生视频截图；结果以公开执行收据为准。",
+      "provenance_kind": "native_capture",
+      "provenance_note": "原生录像截图，未重演、未插帧。"
+    },
+    "motion_sources": {
+      "latest_plan": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/executed_paired_reference.npz",
+          "sha256": "4bc73925a20501495194acdba3369e8904f8cd4b4d0220ecc35b4c612e715345",
+          "kind": "issued_complete_paired_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/requested_full_reference.npz",
+          "sha256": "372ab0d7d9477ab297f8cf2b6262dc39bdb68c8db98e22725fe976a40eb7c3fe",
+          "kind": "requested_complete_paired_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+          "sha256": "3f408b61818b38f844f04fe3bac9f38337e545cd483bc85bf553a41e90ef1830",
+          "kind": "frozen_continuous_s0_manifest"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+          "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+          "kind": "frozen_development_driver"
+        }
+      ],
+      "latest_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/record.npz",
+        "sha256": "10745b80b259e0bdb7f16309042344a793966093852305aebd0198b915da8d0c"
+      },
+      "latest_physical_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/record.npz",
+        "sha256": "10745b80b259e0bdb7f16309042344a793966093852305aebd0198b915da8d0c"
+      },
+      "accepted_record": null,
+      "best_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/native/t03_s0_full_task_firm_retention/20261216T220254Z-fa7759ac/record.npz",
+        "sha256": "f721ab56db321f3431d6575826d8db08e5ce6b3f65df1146bc58c8563815b3cf"
+      },
+      "scene_geometry": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/look/geometry.json",
+          "sha256": "2b1abe8fc00c9405a9662e03daaeb63178ea0e098bfadc943b3b6521fdf1a417"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/look/geometry_arrays.npz",
+          "sha256": "57e5620441962abb9c74b013c6a2586363c5061fc11a20ae63b2a98f67dd2687"
+        }
+      ]
+    },
+    "limitations": [
+      "计划姿态与时间来自保存数组，不代表真实持握或任务成功。",
+      "持续S0手指控制不等于全部腕部动作都是手内旋转技能；两者分别标明。",
+      "没有中途观察后重规划或理想姿态重置；普通腕部运动段不切换hold/firm。",
+      "保留此前完整任务与单独抓取结果，不用旧成功替代本次实际结果。"
+    ],
+    "operator_notes": [
+      "简化连续S0试验未成功：抓取重现，随后按直接左→右→搬运中90°→中心的冻结路径执行；搬运末段碰罐、短暂触盖，右侧抬高阶段失去持握。三个预定敲击段均未接触盖子，旋转时已脱手，不能计为完成或接近完成。",
+      "实际1443行／28.86秒，1443行均由S0驱动手指；腕部沿冻结笛卡尔路径，无hold/firm切换。前353行实际抓取与此前成功抓取一致。锤子在第628 tick碰罐，第639–640 tick触盖共2 tick；左／右／中心敲击段触盖均为0。最后手接触为第817 tick（16.34秒），持物90°旋转未验证。"
+    ],
+    "public_result": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/public_result.json",
+      "sha256": "6c31f6b4796173267ef096b0b5b379cf9ec3c909151546edce08710514eb96ea"
+    },
+    "best_selection_note": "最佳整任务进展仍保留上一轮firm辅助持握结果，本次简化连续S0试验不替换它；单独抓取成功另列，均不混为整任务通过。"
+  },
+  "planning": {
+    "attempt_id": "t03_simple_continuous_s0/20261216T222112Z-680d89ad",
+    "owner_revision": 13,
+    "scope": "本次简化完整计划：持续S0手指抓取 → 左侧 → 右侧 → 搬运中绕柄长轴90° → 中心轻敲与退出。腕部走冻结参考，不返回原抓取点，不切换hold或firm。",
+    "sources": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "sha256": "3f408b61818b38f844f04fe3bac9f38337e545cd483bc85bf553a41e90ef1830",
+        "locator": "/stages; /hand_schedule; /files"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/report_plan.json",
+        "sha256": "f47b4b052cc7c1a0ba75f2a8cb02658f0a33142bfb1bae1bc3eb30c7d1f8f29a",
+        "locator": "/paired_anchors; /controllers; /contact_targets; /limitations"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/full_reference.py",
+        "sha256": "a3417e8f64acc3a675b73ac2caae3835c0d344493932f4e86dfa59320a8a449a",
+        "locator": "saved simplified stage construction and paired reference generation"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/public_result.json",
+        "sha256": "6c31f6b4796173267ef096b0b5b379cf9ec3c909151546edce08710514eb96ea",
+        "locator": "/status; /task_success; /measurements; /artifacts; /limitations"
+      }
+    ],
+    "saved_skills": [
+      {
+        "step": 1,
+        "name": "TrackReference / MotionSegment(follow, linear)",
+        "api_names": [],
+        "skill_labels": [
+          "pickup/approach",
+          "pickup/descent",
+          "pickup/acquire",
+          "pickup/settle",
+          "pickup/lift",
+          "pickup/hold",
+          "pickup/lookahead_context",
+          "pickup/paired_pose_context"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "s0",
+        "title": "S0 抓取并抬升",
+        "instruction": "按保存参考接近、下探、抓取、抬升并保留配对上下文；手指持续由S0驱动。",
+        "interval_id": "plan-000001-b893078d",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361; pickup/approach, pickup/descent, pickup/acquire, pickup/settle, pickup/lift, pickup/hold, pickup/lookahead_context, pickup/paired_pose_context",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+      },
+      {
+        "step": 2,
+        "name": "TrackReference / MotionSegment(follow, linear)",
+        "api_names": [],
+        "skill_labels": [
+          "left/clearance_rise",
+          "left/transit",
+          "left/approach",
+          "left/tap",
+          "left/withdraw"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "mixed",
+        "title": "左侧轻敲：腕部路径＋持续S0手指",
+        "instruction": "腕部沿冻结笛卡尔路径抬高、移至左侧、接近、轻敲并退出；手指持续S0，不切换hold或firm。",
+        "interval_id": "plan-000001-b893078d",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361; left/clearance_rise, left/transit, left/approach, left/tap, left/withdraw",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+      },
+      {
+        "step": 3,
+        "name": "TrackReference / MotionSegment(follow, linear)",
+        "api_names": [],
+        "skill_labels": [
+          "right/clearance_rise",
+          "right/transit",
+          "right/approach",
+          "right/tap",
+          "right/withdraw"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "mixed",
+        "title": "右侧轻敲：腕部路径＋持续S0手指",
+        "instruction": "直接沿保存路径转至右侧轻敲并退出，持续使用S0手指控制。",
+        "interval_id": "plan-000001-b893078d",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361; right/clearance_rise, right/transit, right/approach, right/tap, right/withdraw",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+      },
+      {
+        "step": 4,
+        "name": "TrackReference / MotionSegment(follow)",
+        "api_names": [],
+        "skill_labels": [
+          "roll/clearance_rise",
+          "roll/handle_axis_plus90"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "s0",
+        "title": "搬运中绕锤柄长轴旋转90°",
+        "instruction": "从右侧退出后沿保存路径向中心搬运，同时按配对参考绕锤柄长轴旋转+90°；不返回原抓取点。",
+        "interval_id": "plan-000001-b893078d",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361; roll/clearance_rise, roll/handle_axis_plus90",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+      },
+      {
+        "step": 5,
+        "name": "TrackReference / MotionSegment(follow, linear)",
+        "api_names": [],
+        "skill_labels": [
+          "center/approach",
+          "center/tap",
+          "center/withdraw",
+          "final/settle"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "mixed",
+        "title": "中心轻敲、退出并稳定",
+        "instruction": "沿冻结腕部参考到中心轻敲、抬起退出并稳定；手指仍由S0控制，最后不释放。",
+        "interval_id": "plan-000001-b893078d",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "locator": "MotionSegment at lines 278, 281; TrackReference at lines 360; _skill at lines 361; center/approach, center/tap, center/withdraw, final/settle",
+        "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb",
+        "note": "同一次冻结TrackReference内部的阶段分组。普通腕部笛卡尔路径不等于普通手指控制；全程手指模式为s0。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "S0 抓取并抬升",
+        "controller": "s0",
+        "description": "按保存参考接近、下探、抓取、抬升并保留配对上下文；手指持续由S0驱动。",
+        "details": [
+          "S0 接近：源行0–83，手指模式s0。",
+          "S0 下探：源行84–126，手指模式s0。",
+          "S0 获取持握：源行127–201，手指模式s0。",
+          "S0 稳定：源行202–221，手指模式s0。",
+          "S0 抬升：源行222–302，手指模式s0。",
+          "S0 保持：源行303–352，手指模式s0。",
+          "S0 抓取尾部上下文：源行353–392，手指模式s0。",
+          "S0 配对姿态上下文：源行393–432，手指模式s0。"
+        ],
+        "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "locator": "/stages/0–7; /hand_schedule"
+      },
+      {
+        "title": "左侧轻敲：腕部路径＋持续S0手指",
+        "controller": "mixed",
+        "description": "腕部沿冻结笛卡尔路径抬高、移至左侧、接近、轻敲并退出；手指持续S0，不切换hold或firm。",
+        "details": [
+          "左侧：抬高避让：源行433–479，手指模式s0。",
+          "左侧：移至上方：源行480–638，手指模式s0。",
+          "左侧：接近：源行639–683，手指模式s0。",
+          "左侧：轻敲：源行684–739，手指模式s0。",
+          "左侧：退出：源行740–794，手指模式s0。"
+        ],
+        "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "locator": "/stages/8–12; /hand_schedule"
+      },
+      {
+        "title": "右侧轻敲：腕部路径＋持续S0手指",
+        "controller": "mixed",
+        "description": "直接沿保存路径转至右侧轻敲并退出，持续使用S0手指控制。",
+        "details": [
+          "右侧：抬高避让：源行795–839，手指模式s0。",
+          "右侧：移至上方：源行840–895，手指模式s0。",
+          "右侧：接近：源行896–937，手指模式s0。",
+          "右侧：轻敲：源行938–992，手指模式s0。",
+          "右侧：退出：源行993–1048，手指模式s0。"
+        ],
+        "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "locator": "/stages/13–17; /hand_schedule"
+      },
+      {
+        "title": "搬运中绕锤柄长轴旋转90°",
+        "controller": "s0",
+        "description": "从右侧退出后沿保存路径向中心搬运，同时按配对参考绕锤柄长轴旋转+90°；不返回原抓取点。",
+        "details": [
+          "旋转前：抬高避让：源行1049–1090，手指模式s0。",
+          "S0 绕柄长轴 +90°：源行1091–1290，手指模式s0。"
+        ],
+        "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "locator": "/stages/18–19; /hand_schedule"
+      },
+      {
+        "title": "中心轻敲、退出并稳定",
+        "controller": "mixed",
+        "description": "沿冻结腕部参考到中心轻敲、抬起退出并稳定；手指仍由S0控制，最后不释放。",
+        "details": [
+          "中心：接近：源行1291–1310，手指模式s0。",
+          "中心：轻敲：源行1311–1366，手指模式s0。",
+          "中心：退出：源行1367–1422，手指模式s0。",
+          "最终稳定：源行1423–1442，手指模式s0。"
+        ],
+        "availability": "保存的完整计划；真实持握、敲击与旋转效果分别由实际记录和录像判断。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "locator": "/stages/20–23; /hand_schedule"
+      }
+    ],
+    "stop": {
+      "summary": "简化连续S0试验未成功：抓取重现，随后按直接左→右→搬运中90°→中心的冻结路径执行；搬运末段碰罐、短暂触盖，右侧抬高阶段失去持握。三个预定敲击段均未接触盖子，旋转时已脱手，不能计为完成或接近完成。",
+      "phase": "execution"
+    },
+    "keypoint_status": "完整24阶段，检查25个密集参考边界样本。各样本保留实际源行和时间；不是另行生成的稀疏关键点。",
+    "dense_status": "默认播放实际下发的完整1443行配对参考；另列原始请求1438行。冻结笛卡尔腕部路径配合持续S0手指；向中心搬运与+90°绕柄旋转同时规划。",
+    "limitations": [
+      "计划姿态与时间来自保存数组，不代表真实持握或任务成功。",
+      "持续S0手指控制不等于全部腕部动作都是手内旋转技能；两者分别标明。",
+      "没有中途观察后重规划或理想姿态重置；普通腕部运动段不切换hold/firm。",
+      "保留此前完整任务与单独抓取结果，不用旧成功替代本次实际结果。"
+    ]
+  },
+  "planned_views": [
+    {
+      "id": "revisiondense13_simple_continuous_s0",
+      "label": "实际下发的完整配对参考 · 1443行／24阶段（计划）",
+      "kind": "planned",
+      "scope": "latest_owner_revision",
+      "owner_revision": 13,
+      "attempt_id": "t03_simple_continuous_s0/20261216T222112Z-680d89ad",
+      "url": "daily50_results/motion/viewer.html?data=t03_revisiondense13_simple_continuous_s0.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/executed_paired_reference.npz",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/report_plan.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/full_reference.py",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/initial_public_geometry.json"
+      ],
+      "limitations": [
+        "简化完整配对计划：S0抓取 → 左侧 → 右侧 → 搬运中绕柄长轴90° → 中心轻敲与退出；不返回原抓取点，最后不释放。",
+        "这里逐行复制保存的腕部／锤子参考；未生成新姿态、补充手指轨迹或模拟盖子变化。真实物体效果见实际记录和原始视频。",
+        "executed_paired_reference 是送入执行器的计划参考文件名，不是实际物体或腕部轨迹。",
+        "腕部沿冻结笛卡尔参考运动，手指全程持续S0；没有hold/firm切换。真实policy_drove标记与实际接触效果分别报告。",
+        "整个计划一次冻结下发，没有阶段间反馈重规划或理想状态重置；局部接触保护不等于整条计划停止。",
+        "25个检查点取自密集参考的初始行和24个阶段末行，不是另行规划的稀疏关键点。",
+        "场景沿用同一 v13 公开 LOOK 网格，台面、支架、铁罐和盖子在计划中保持初始位置；本次只调整计划接触点。"
+      ],
+      "frames": 1443,
+      "source_frame_count": 1443,
+      "saved_complete_reference": true
+    },
+    {
+      "id": "revisionrequested13_simple_continuous_s0",
+      "label": "原始请求的完整配对参考 · 1438行／24阶段（计划）",
+      "kind": "planned",
+      "scope": "latest_owner_revision",
+      "owner_revision": 13,
+      "attempt_id": "t03_simple_continuous_s0/20261216T222112Z-680d89ad",
+      "url": "daily50_results/motion/viewer.html?data=t03_revisionrequested13_simple_continuous_s0.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/requested_full_reference.npz",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/report_plan.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/full_reference.py",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/initial_public_geometry.json"
+      ],
+      "limitations": [
+        "简化完整配对计划：S0抓取 → 左侧 → 右侧 → 搬运中绕柄长轴90° → 中心轻敲与退出；不返回原抓取点，最后不释放。",
+        "这里逐行复制保存的腕部／锤子参考；未生成新姿态、补充手指轨迹或模拟盖子变化。真实物体效果见实际记录和原始视频。",
+        "executed_paired_reference 是送入执行器的计划参考文件名，不是实际物体或腕部轨迹。",
+        "腕部沿冻结笛卡尔参考运动，手指全程持续S0；没有hold/firm切换。真实policy_drove标记与实际接触效果分别报告。",
+        "整个计划一次冻结下发，没有阶段间反馈重规划或理想状态重置；局部接触保护不等于整条计划停止。",
+        "25个检查点取自密集参考的初始行和24个阶段末行，不是另行规划的稀疏关键点。",
+        "场景沿用同一 v13 公开 LOOK 网格，台面、支架、铁罐和盖子在计划中保持初始位置；本次只调整计划接触点。"
+      ],
+      "frames": 1438,
+      "source_frame_count": 1438,
+      "saved_complete_reference": true
+    }
+  ],
+  "video": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/episode.mp4",
+    "sha256": "19627171071b55eafb3d9ad49a365f5b7b0db12230ba1cf63d1c391f3874eb7d"
+  },
+  "source_pins": [
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/planner/report_plan.json",
+      "sha256": "f47b4b052cc7c1a0ba75f2a8cb02658f0a33142bfb1bae1bc3eb30c7d1f8f29a"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/manifest.json",
+      "sha256": "3f408b61818b38f844f04fe3bac9f38337e545cd483bc85bf553a41e90ef1830"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/driver.py",
+      "sha256": "2c460628b1b6f107b1d725c3a4c016c4061a2b4e0df9f93b2f7aae628a3b4dbb"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/full_reference.py",
+      "sha256": "a3417e8f64acc3a675b73ac2caae3835c0d344493932f4e86dfa59320a8a449a"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/execution/frozen/initial_public_geometry.json",
+      "sha256": "b903aaa4bdc700f64171f2d7ad5f53f85fede8e4dd31a771526eaa4a9c5737e6"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/look/geometry.json",
+      "sha256": "2b1abe8fc00c9405a9662e03daaeb63178ea0e098bfadc943b3b6521fdf1a417"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/look/geometry_arrays.npz",
+      "sha256": "57e5620441962abb9c74b013c6a2586363c5061fc11a20ae63b2a98f67dd2687"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/public_result.json",
+      "sha256": "6c31f6b4796173267ef096b0b5b379cf9ec3c909151546edce08710514eb96ea"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/episode.mp4",
+      "sha256": "19627171071b55eafb3d9ad49a365f5b7b0db12230ba1cf63d1c391f3874eb7d"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/native/t03_simple_continuous_s0/20261216T222112Z-680d89ad/record.npz",
+      "sha256": "10745b80b259e0bdb7f16309042344a793966093852305aebd0198b915da8d0c"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_simple_continuous_s0/analysis/poster.png",
+      "sha256": "25c7596faead47628aeeaaf667cc3cfb3fe291409ebcaeeeea6d723dbc18f646"
+    }
+  ],
+  "actual_all_rows": true,
+  "actual_dt_s": 0.02,
+  "motion_limitations": [
+    "计划姿态与时间来自保存数组，不代表真实持握或任务成功。",
+    "持续S0手指控制不等于全部腕部动作都是手内旋转技能；两者分别标明。",
+    "没有中途观察后重规划或理想姿态重置；普通腕部运动段不切换hold/firm。",
+    "保留此前完整任务与单独抓取结果，不用旧成功替代本次实际结果。"
+  ],
+  "motion_unavailable": []
+}

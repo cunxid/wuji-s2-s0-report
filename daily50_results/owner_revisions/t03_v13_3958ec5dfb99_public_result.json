@@ -1,0 +1,142 @@
+{
+  "schema": "daily50_owner_revision_result.v1",
+  "created_utc": "2026-12-16T22:00:03.580813+00:00",
+  "task_id": "t03_paint_lid_shut",
+  "task_version": 13,
+  "attempt_id": "t03_s0_full_task_timeout_attempt1",
+  "run_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/native/t03_s0_full_task/20261216T215212Z-855fcd66",
+  "status": "timed_out_after_visible_motion; partial_video_recovered_losslessly",
+  "label_zh": "S0抓起后，首次上移途中锤子脱落；后续空手动作，执行240秒超时，保留52.08秒视频，无物理记录",
+  "judged_word": null,
+  "task_success": false,
+  "task_success_basis": "Operator visual failure: hammer is lost before the lid work and remains absent from the hand during later motion; no automated verdict claimed.",
+  "near_completion_pending_review": false,
+  "program_error": "execute request timed out after240s; owned session closed",
+  "first_failure_phase": "Visible loss during initial upward travel, before the first lid tap; last sampled frame with hammer at fingers9.6s, visibly separate/falling by10.0s. Exact controller/issued-row boundary unavailable.",
+  "native_episode_count": 1,
+  "native_ticks": null,
+  "native_time_s": null,
+  "s0_prepared": true,
+  "s0_executed": null,
+  "s0_policy_rows": null,
+  "tap_phases_entered": null,
+  "grasp_verification": {
+    "skill_ok": false,
+    "motion_ok": null,
+    "passed": null,
+    "held": "no",
+    "physical_retention": false,
+    "reason": "Video shows lifted hammer at7–9.6s, then a visibly falling hammer by10.0s and empty hand during later motion. Exact contact/3D retention metrics are unavailable."
+  },
+  "measurements": {
+    "record_sha256": null,
+    "record_exists": false,
+    "ticks": null,
+    "policy_rows": null,
+    "hammer_lid_contact_ticks": null,
+    "palm_relative_axial_turn_deg": null,
+    "final_lid_tilt_deg": null,
+    "video_duration_s": 52.08,
+    "video_frames": 1302,
+    "video_fps": 25.0,
+    "adapter_steps_executed_reported": 0,
+    "adapter_zero_is_not_no_motion": true
+  },
+  "visual_observations": [
+    {
+      "video_time_s": [
+        7.6,
+        8.0,
+        8.4
+      ],
+      "observation": "Hammer visibly meets the fingers while the hand is nearly stationary."
+    },
+    {
+      "video_time_s": [
+        8.8,
+        9.2,
+        9.6
+      ],
+      "observation": "Hand moves upward; hammer hangs increasingly downward and still meets the finger area at9.6s."
+    },
+    {
+      "video_time_s": 10.0,
+      "observation": "Hammer is visibly separate from the fingers and falling below the hand."
+    },
+    {
+      "video_time_s": 10.4,
+      "observation": "Hammer continues below the hand near the left-side tabletop objects."
+    },
+    {
+      "video_time_s": [
+        15.5,
+        17.0,
+        24.0,
+        25.5,
+        35.0,
+        40.0,
+        47.0,
+        49.5,
+        51.9
+      ],
+      "observation": "Hand is visibly empty during the sampled later travel, rotation and tap-like motions."
+    }
+  ],
+  "ordinary_skill_lesson": "A visually successful S0 pickup does not establish retention after switching to frozen finger targets or while accelerating the wrist. Require maintained enclosure through the handoff and first travel before interpreting later tool work.",
+  "s0_experience_update": "No held-entry turn qualification or clean S0 turn-failure sample: the hammer is already absent from the hand before the planned turn. Exact policy drive and turn measurements are unavailable without record.npz.",
+  "F": {
+    "s0_interval": null,
+    "ordinary_scope": "not_applicable",
+    "new_s0_outcome_label": false,
+    "held_entry_qualified": false,
+    "training_admitted": false
+  },
+  "frozen_plan": {
+    "freeze_manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/execution/frozen/manifest.json",
+    "freeze_manifest_sha256": "f282fd476bd34a67a67fb4e1a1e5865154c34656c3ab94871152ec075edfd849",
+    "issued_rows": 2664,
+    "program": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/execution/driver.py",
+    "program_sha256": "f524bcc8cb4590a790b3a7819dd9e411a2cea7bae7805ff05ed714d85a6420f9",
+    "references_unchanged_for_timeout_recovery": true
+  },
+  "artifacts": {
+    "record.npz": null,
+    "episode.part.mp4": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/native/t03_s0_full_task/20261216T215212Z-855fcd66/episode.part.mp4",
+      "sha256": "9e2c637248698c685f5cd4981f3e38d79e9c6bd7fda7d108548e0154ee042c8c"
+    },
+    "episode.mp4": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/analysis/timeout_attempt1/episode_recovered_lossless.mp4",
+      "sha256": "431d9ed777e27d63482a452564eee2fbe94a8d728a97f2ed2c4b7c36bd41165b"
+    },
+    "poster.png": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/analysis/timeout_attempt1/poster.png",
+      "sha256": "e2165e8c6f8a44a2869a161d072ed1b6b453633545723fda81d00d45c4dc59ca"
+    },
+    "recovery_receipt.json": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/analysis/timeout_attempt1/recovery_receipt.json",
+      "sha256": "e64e183316688fedd174a5c57bcede4be5aef4a11bd3f571520daa6339ea6132"
+    },
+    "contact_sheet.jpg": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/analysis/timeout_attempt1/contact_sheet.jpg",
+      "sha256": "3d06f5aa26cef5a64da2d0241338a0136f0939b0f38167417edbac406d5461cb"
+    },
+    "handoff_travel_contact_sheet.jpg": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_full_task/analysis/timeout_attempt1/handoff_travel_contact_sheet.jpg",
+      "sha256": "1e7d478fc3035841c6016a1bd770a1bf9e2392456ea599a20eb34ad973e3d8b9"
+    }
+  },
+  "video_recovery": {
+    "method": "stream-copy remux; no re-encoding; original unchanged",
+    "encoded_stream_sha256": "cdb336a73fb1f30cae11a4a5def0d9ae7a3da776f72409992da9a52ec2be1973",
+    "encoded_stream_hashes_equal": true
+  },
+  "limitations": [
+    "No physical record exists for this attempt, so no3D positions, measured contact counts, axial angle, or final lid tilt are reported.",
+    "Video timestamps are exact sampled media times; their mapping to issued stages is unconfirmed because guards can shorten segments.",
+    "The stationary-to-rising-hand distinction is visual. It does not prove which controller command caused the loss."
+  ],
+  "attempt_kind": "owner_authorized_labelled_full_task_development; timeout_attempt_preserved",
+  "publication": "localhost_only_no_commit_or_push",
+  "judged_side_read": false
+}

@@ -1,0 +1,639 @@
+{
+  "schema": "owner_dataset_acquisition_plan.v1",
+  "task_id": "t09_valve_key",
+  "status": "frozen_for_one_authorized_native_episode",
+  "instruction": "Acquire the current T-shaped valve key from the actual open empty hand, lift its origin80mm, and hold for2s. This acquisition diagnostic does not attempt valve rotation, filling, or release.",
+  "source_has_demonstrated_open_hand_pickup": false,
+  "source_phase": "Source87s late placement frame4122 used as an exact paired grasp hypothesis, with a new generated approach. Continuous source interaction flags do not prove this row has physical contact.",
+  "source": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v25/local_mocap/trajectories/teleopall_TscrewD35L200_local_mocap/TscrewD35L200_local_mocap/TscrewD35L200_20261020_210229_87s.npz",
+    "sha256": "82b09bc5428146bb1da8ca3d3190ce391f355f266fb17b5585870d6e185f23e4",
+    "frame": 4122,
+    "time_s": 82.44,
+    "source_to_body_pose": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "scene_from_source_at_grasp": [
+      -0.28695534644452697,
+      -0.376017664318736,
+      0.8769718203446465,
+      0.9992352872683972,
+      -0.03205945397944041,
+      0.011966371766545135,
+      0.018916607384225227
+    ]
+  },
+  "initial": {
+    "object_id": 93,
+    "object_pose": [
+      -0.3300016420871134,
+      -0.44000003914321817,
+      0.9075083633345342,
+      0.7071067804060097,
+      0.7070278645164644,
+      0.010564033344186157,
+      3.317586352797122e-05
+    ],
+    "right_palm": {
+      "position": [
+        -0.18205506321724246,
+        -0.5804071665038651,
+        1.34
+      ],
+      "quaternion_wxyz": [
+        0.6876058754950823,
+        0.1649186465644235,
+        0.6876058754950822,
+        -0.16491864656442357
+      ],
+      "frame": "world"
+    },
+    "right_fingers_measured": [
+      0.021614405515147015,
+      -0.00897082429812586,
+      0.005207329417316508,
+      0.0012756700410858834,
+      0.025083700180807272,
+      -0.0026905769828969995,
+      0.00912937220844302,
+      0.0014161031967530248,
+      0.02609309657231192,
+      1.800406497305337e-05,
+      0.009698601235173056,
+      0.0013151958762133928,
+      0.026506104528738705,
+      0.0016071776914102598,
+      0.008301676850329088,
+      0.0014376676096484265,
+      0.02615280533049664,
+      0.002902957122984742,
+      0.007284782061919265,
+      0.0014101559320636166
+    ],
+    "no_reset_or_physical_attachment": true
+  },
+  "stages": [
+    {
+      "name": "approach",
+      "first_row": 0,
+      "end_row_exclusive": 112
+    },
+    {
+      "name": "acquire",
+      "first_row": 112,
+      "end_row_exclusive": 162
+    },
+    {
+      "name": "lift",
+      "first_row": 162,
+      "end_row_exclusive": 312
+    },
+    {
+      "name": "hold",
+      "first_row": 312,
+      "end_row_exclusive": 412
+    }
+  ],
+  "controller": {
+    "policy": "frozen Link64 V25 model39999 object mode",
+    "J_K": "Exact donor buffers and static geometry; actor masks donor J/K and future J. No claim that source fingers are commanded.",
+    "closure_timing": "S0 policy determines finger actions from current measured hand/object and paired wrist/object reference.",
+    "F": null,
+    "F_status": "unknown",
+    "ordinary_skill_execution": false
+  },
+  "admission": {
+    "full_arm_hand_support": "passed existing full path gate",
+    "raw_source_relative_translation_error_m": 2.1062797586096634e-16,
+    "raw_source_relative_rotation_error_deg": 3.555968236953807e-15,
+    "issued_source_relative_translation_error_m": 0.000492698056772619,
+    "issued_source_relative_rotation_error_deg": 0.004401115491527991,
+    "native_wrist_max_step_m": 0.006095793609942518,
+    "native_min_pitch_margin_deg": 59.07586091009288,
+    "native_physics_used": false,
+    "independent_raw_issued_native": "passed_all300protected_rows",
+    "boundary_pins_sha256": "24a4e50b2a204fbca7503b2b6607140e1c5f053cf05af79bf59ded2a7bc18b99"
+  },
+  "reference_files": {
+    "raw": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/reference.npz",
+      "sha256": "9af614d10c14478a29b77a04b6f181b471695de31a3fcb42c2c3cfcdc8a560f3"
+    },
+    "mapping": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/mapping.json",
+      "sha256": "08eae069a332eac9bfcafb67f04c97db19af0c8d59289105a13f662c5e3fe7e1"
+    },
+    "issued": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/issued_reference.npz",
+      "sha256": "621f59cb48390b8e7079180439f815aee464f061d782d6465406a2c5bf0934d2"
+    },
+    "native_float32": {
+      "kind": "actual_native_reference_serialization_static_buffers",
+      "native_run": false,
+      "physical_ticks": 0,
+      "actual_methods": [
+        "Server._palm_to_wrist",
+        "Server._row_specs",
+        "Server._write_rows",
+        "Server._check_reference",
+        "current_V25_trajectory_reader.read_trajectory",
+        "Server._ensure_lookahead"
+      ],
+      "array_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/native_float32_reference.npz",
+      "array_sha256": "79c0b56396c9d87185382442d8eb563f70be2adf0a5c813df31eafc0fa6b7c11",
+      "arrays": {
+        "W": {
+          "shape": [
+            412,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "O": {
+          "shape": [
+            412,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "J": {
+          "shape": [
+            412,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "K": {
+          "shape": [
+            412,
+            21,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "H": {
+          "shape": [
+            412
+          ],
+          "dtype": "bool"
+        },
+        "wrist_joint_positions": {
+          "shape": [
+            412,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "wrist_joint_velocities": {
+          "shape": [
+            412,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_W": {
+          "shape": [
+            64,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_O": {
+          "shape": [
+            64,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_J": {
+          "shape": [
+            64,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_K": {
+          "shape": [
+            64,
+            21,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_H": {
+          "shape": [
+            64
+          ],
+          "dtype": "bool"
+        },
+        "terminal_lookahead_wrist_joint_positions": {
+          "shape": [
+            64,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "terminal_lookahead_wrist_joint_velocities": {
+          "shape": [
+            64,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "clip_frames": {
+          "shape": [
+            412
+          ],
+          "dtype": "int32"
+        },
+        "palm_world": {
+          "shape": [
+            412,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "object_world": {
+          "shape": [
+            412,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "T_h2m_p": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64"
+        },
+        "T_h2m_q": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64"
+        },
+        "D_PALM": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64"
+        },
+        "env_origin": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64"
+        },
+        "execution_buffer_rows": {
+          "shape": [
+            412
+          ],
+          "dtype": "int64"
+        },
+        "terminal_lookahead_buffer_rows": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64"
+        },
+        "bound_row0_W": {
+          "shape": [
+            1,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "bound_row0_O": {
+          "shape": [
+            1,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "bound_row0_J": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "bound_row0_K": {
+          "shape": [
+            1,
+            21,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "bound_row0_H": {
+          "shape": [
+            1
+          ],
+          "dtype": "bool"
+        },
+        "bound_row0_wrist_joint_positions": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "bound_row0_wrist_joint_velocities": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "float32"
+        }
+      },
+      "source_npz_sha256": "82b09bc5428146bb1da8ca3d3190ce391f355f266fb17b5585870d6e185f23e4",
+      "native_server_sha256": "dad3aa1827e6a3ef72c0c4b7235147d8cfd2f22ea2a299942bda991b8626c5c6",
+      "native_cosim_pose_algebra_sha256": "c6e2b1f9be49df61a5f5341dfed6adb0403cb14190383a006374010d24392af9",
+      "runtime_reader_sha256": "e97f188dc7c880cb2b61677dcdf79d239e7fd0407375367704fc10a3170eb8f8",
+      "script_sha256": "53d03e365e55eef8d087fc28faa9000c1d90e61db77d6b4eba64628046e2e4e2",
+      "T_h2m_direction": "harness world -> policy world; translation in metres, quaternion WXYZ; policy W excludes env_origin",
+      "T_h2m_binding": "expected first bind anchor=current initial object origin, psi=0, measured current D; actual bind dump checked after execution",
+      "O_semantics": "object in floating-wrist coordinates, pose xyz+WXYZ",
+      "K_semantics": "21 link positions in floating-wrist coordinates",
+      "J_semantics": "20 ordered right finger joints in radians",
+      "H_semantics": "source interaction annotation, not physical contact",
+      "first_write_at_cursor": true,
+      "execution_write_cursor_offset_rows": 1,
+      "terminal_lookahead_rows": 64,
+      "native_gate": {
+        "ok": true,
+        "max_step_m": 0.006095793609942518,
+        "min_pitch_margin_deg": 59.07586091009288
+      },
+      "J_K_H_exact_current_runtime_source": true,
+      "bind_initial_row": 0,
+      "first_execution_buffer_row": 1,
+      "last_execution_buffer_row": 412,
+      "terminal_lookahead_actual_readback": true,
+      "terminal_lookahead_buffer_rows": [
+        413,
+        476
+      ],
+      "terminal_lookahead_equal_last_reference": true,
+      "terminal_lookahead_wrist_velocity_zero": true,
+      "cursor_advanced_without_physics": true,
+      "startup_context": {
+        "first_actor_current_reference_buffer_row": 0,
+        "first_actor_future_reference_rows": "1,4,16,40 from issued rows",
+        "reference_cursor_advance": "after first physical tick",
+        "bound_W_is_measured_initial_wrist": true,
+        "bound_O_is_measured_initial_object": true,
+        "bound_J_K_H_remain_source0_and_J_K_masked_in_object_mode": true,
+        "bound_object_position_error_to_measured_m": 2.0939221516668254e-08,
+        "bound_object_rotation_error_to_measured_deg": 1.7075472925031877e-06,
+        "issued_row1_object_is_measured_initial_object": true,
+        "native_delivery_dump_untouched_by_static_export": true,
+        "independent_check": "Passed; measured initial object and wrist, unchanged issued/protected/future arrays, actual64terminal rows and cursor verified. Only bound row0 O changed from rejected startup export."
+      }
+    },
+    "source_pair": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/selected_source_pair.npz",
+      "sha256": "7bd9904d36af330bd0da1a4bd4eb7e350e98a503015a447a22a1b4e50fb906db"
+    }
+  },
+  "experience": {
+    "manifest_digest": "324afcdcb57dce9a048eb29839e7ad21d0e8b5e73af81c91d9e4cbe1fc751a23",
+    "query_id": "skill_1f636ed3e040a8844ee5",
+    "selected_capability": "lesson_89b3a56be10c9d312348",
+    "scope": "selected_s0_acquisition",
+    "use": "Generic synchronized source/relative-pose comparison and separate support/retention measurement advice only."
+  },
+  "budget": {
+    "deadline_utc": "2026-12-17T06:00:15Z",
+    "max_native_episodes": 1,
+    "rehearsal": false,
+    "outcome_driven_physical_iteration": false
+  },
+  "limitations": [
+    "Source placement pose is a grasp hypothesis, not demonstrated forward pickup or verified force closure.",
+    "Generated approach cannot inherit physical success from the donor, and object-mode closure timing is unknown before execution.",
+    "Issued static arm residuals remain finite and bounded; geometric admission is not controller tracking or retention.",
+    "Valve opening, filling and release are not performed or claimed."
+  ],
+  "frozen_utc": "2026-12-17T05:44:52.464631+00:00",
+  "startup_context": {
+    "first_actor_current_reference_buffer_row": 0,
+    "first_actor_future_reference_rows": "1,4,16,40 from issued rows",
+    "reference_cursor_advance": "after first physical tick",
+    "bound_W_is_measured_initial_wrist": true,
+    "bound_O_is_measured_initial_object": true,
+    "bound_J_K_H_remain_source0_and_J_K_masked_in_object_mode": true,
+    "bound_object_position_error_to_measured_m": 2.0939221516668254e-08,
+    "bound_object_rotation_error_to_measured_deg": 1.7075472925031877e-06,
+    "issued_row1_object_is_measured_initial_object": true,
+    "native_delivery_dump_untouched_by_static_export": true,
+    "independent_check": "Passed; measured initial object and wrist, unchanged issued/protected/future arrays, actual64terminal rows and cursor verified. Only bound row0 O changed from rejected startup export."
+  },
+  "reference_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/issued_reference.npz",
+  "reference_sha256": "621f59cb48390b8e7079180439f815aee464f061d782d6465406a2c5bf0934d2",
+  "reference_dt_s": 0.02,
+  "requested_execution_duration_s": 8.22,
+  "provenance": "Final issued reference frozen before motion; segment boundaries from its saved segment_ends. Original proposal retained separately.",
+  "proposal_source": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/plan.json",
+    "sha256": "6a10250c9993ee76a95f32b1db9008dfdaed46e632bb9e3a371f72dead86ac70"
+  },
+  "selection_source": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/report/issued_reference_selection.json",
+    "sha256": "5050586814a2c8353fc796e61c14f4c42c4f49d72232cce6ce7ab47ad455e1e4"
+  },
+  "keypoints": [
+    {
+      "t": 0.0,
+      "wrist_pose": [
+        -0.20881517460034302,
+        -0.5701533461581005,
+        1.3402502607984597,
+        0.6876058754950825,
+        0.1649186465644232,
+        0.6876058754950826,
+        -0.16491864656442326
+      ],
+      "palm_pose": [
+        -0.18205506321724252,
+        -0.5804071665038644,
+        1.34,
+        0.6876058754950825,
+        0.1649186465644232,
+        0.6876058754950826,
+        -0.16491864656442326
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9075083633345342,
+        0.7071067804060098,
+        0.7070278645164645,
+        0.01056403334418616,
+        3.317586352797123e-05
+      ],
+      "source_row": 0
+    },
+    {
+      "t": 1.46,
+      "wrist_pose": [
+        -0.3371859090072325,
+        -0.534693915496533,
+        1.1284158557074309,
+        0.3810244751246105,
+        -0.06697704617570582,
+        0.8654483426661169,
+        0.3183293747332532
+      ],
+      "palm_pose": [
+        -0.320855993823686,
+        -0.5151391950143137,
+        1.1152913061781387,
+        0.3810244751246105,
+        -0.06697704617570582,
+        0.8654483426661169,
+        0.3183293747332532
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9075083633345342,
+        0.7071067804060098,
+        0.7070278645164645,
+        0.01056403334418616,
+        3.317586352797123e-05
+      ],
+      "source_row": 73
+    },
+    {
+      "t": 2.22,
+      "wrist_pose": [
+        -0.33721564145855654,
+        -0.5347310777306594,
+        1.048372939343582,
+        0.3810431248477036,
+        -0.06698737740610067,
+        0.8654341639448253,
+        0.3183434248601207
+      ],
+      "palm_pose": [
+        -0.3208854632190459,
+        -0.5151756861687278,
+        1.035249717067337,
+        0.3810431248477036,
+        -0.06698737740610067,
+        0.8654341639448253,
+        0.3183434248601207
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9075083633345342,
+        0.7071067804060098,
+        0.7070278645164645,
+        0.01056403334418616,
+        3.317586352797123e-05
+      ],
+      "source_row": 111
+    },
+    {
+      "t": 3.22,
+      "wrist_pose": [
+        -0.33721564145855654,
+        -0.5347310777306594,
+        1.048372939343582,
+        0.3810431248477036,
+        -0.06698737740610067,
+        0.8654341639448253,
+        0.3183434248601207
+      ],
+      "palm_pose": [
+        -0.3208854632190459,
+        -0.5151756861687278,
+        1.035249717067337,
+        0.3810431248477036,
+        -0.06698737740610067,
+        0.8654341639448253,
+        0.3183434248601207
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9075083633345342,
+        0.7071067804060097,
+        0.7070278645164644,
+        0.010564033344186157,
+        3.317586352797122e-05
+      ],
+      "source_row": 161
+    },
+    {
+      "t": 6.22,
+      "wrist_pose": [
+        -0.3369954400385763,
+        -0.5349276652609235,
+        1.1278850803675282,
+        0.38101845919272415,
+        -0.06698050183304644,
+        0.8654357507796284,
+        0.318370079311949
+      ],
+      "palm_pose": [
+        -0.32066640971203547,
+        -0.5153712657762428,
+        1.1147619316913575,
+        0.38101845919272415,
+        -0.06698050183304644,
+        0.8654357507796284,
+        0.318370079311949
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9875083633345342,
+        0.7071067804060097,
+        0.7070278645164644,
+        0.010564033344186157,
+        3.317586352797122e-05
+      ],
+      "source_row": 311
+    },
+    {
+      "t": 8.22,
+      "wrist_pose": [
+        -0.3369954400385763,
+        -0.5349276652609235,
+        1.1278850803675282,
+        0.38101845919272415,
+        -0.06698050183304644,
+        0.8654357507796284,
+        0.318370079311949
+      ],
+      "palm_pose": [
+        -0.32066640971203547,
+        -0.5153712657762428,
+        1.1147619316913575,
+        0.38101845919272415,
+        -0.06698050183304644,
+        0.8654357507796284,
+        0.318370079311949
+      ],
+      "object_pose": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9875083633345342,
+        0.7071067804060097,
+        0.7070278645164644,
+        0.010564033344186157,
+        3.317586352797122e-05
+      ],
+      "source_row": 411
+    }
+  ]
+}

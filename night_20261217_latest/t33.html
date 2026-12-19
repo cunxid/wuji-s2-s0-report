@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T33 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T33 · t33</h1><p>Stand the candle in the candlestick inside the lantern. Feed it through the side opening, turn it foot-down in your fingers and seat it in the cup.</p><section class="latest" id="latest"><h2>最新规划尝试 · 执行前停止：development_v1 · 2026-12-17T10:31:54.434895+00:00</h2><p>Latest attempt ID: <code>t33/development_v1</code></p><p>规划 pass：development_v1 · 2026-12-17T10:31:54.434895+00:00。状态：closed_static_ik_refused。</p><p>最近实际 run ID：无（本轮执行前停止）。</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t33_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. empty entry</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>2. acquire feed turn</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>3. seat in cup</b><code>tool_contact_path</code><span>Ordinary skill</span></article><article class="ordinary"><b>4. supported release</b><code>release_in_place</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;empty_entry&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        0.6633013453611487,
+        -0.9548496512952593,
+        -1.8201372194957135,
+        -1.6417326997764863,
+        -2.2120359281127375,
+        0.16058471513208994,
+        -0.8082935877185725
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.44,
+        -0.47,
+        1.11,
+        6.030208312509489e-17,
+        0.9848077530122081,
+        1.0632884247878858e-17,
+        -0.17364817766693036
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 5
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquire_feed_turn&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t33_candle_acquire_feed_turn&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.27,
+        -0.2,
+        1.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  },
+  {
+    &quot;id&quot;: &quot;seat_in_cup&quot;,
+    &quot;operation&quot;: &quot;tool_contact_path&quot;,
+    &quot;args&quot;: {
+      &quot;path&quot;: [
+        {
+          &quot;position&quot;: [
+            -0.43659692598989047,
+            -0.2927155568473729,
+            1.0711407958537225
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.049551882430870546,
+            0.8036498158144977,
+            0.1730415154291774,
+            -0.5672285416186803
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        }
+      ],
+      &quot;surface_id&quot;: 85,
+      &quot;speed_m_s&quot;: 0.02,
+      &quot;guard_threshold&quot;: 0.7
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_in_palm&quot;: [
+        0.10712991584612633,
+        -0.02634244082130797,
+        -0.16055746296717197,
+        0.049551882430870546,
+        -0.8036498158144977,
+        -0.1730415154291774,
+        0.5672285416186803
+      ],
+      &quot;position_tolerance_m&quot;: 0.01,
+      &quot;rotation_tolerance_deg&quot;: 5
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.27,
+        -0.2,
+        1.0311566522305617,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.005,
+      &quot;rotation_tolerance_deg&quot;: 5
+    }
+  },
+  {
+    &quot;id&quot;: &quot;supported_release&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 30,
+      &quot;back_m&quot;: 0.1,
+      &quot;rise_m&quot;: 0.0,
+      &quot;look&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 84,
+      &quot;expected_object_pose&quot;: [
+        -0.27,
+        -0.2,
+        1.0311566522305617,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.008,
+      &quot;rotation_tolerance_deg&quot;: 8
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 4 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 940 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="../night_20261217/motion/viewer.html?data=t33_full_plan_chain_draft_not_admitted.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t33_full_plan_chain_draft_not_admitted.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t33_full_plan_chain_draft_not_admitted.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t33_full_plan_chain_draft_not_admitted.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../night_20261217/motion/viewer.html?data=t33_partial_planner_proposal_d_raw_d8f14d4699b4.json.gz" target="_blank">打开 3D · proposal_d_raw · exact interval rows</a></p><iframe loading="lazy" title="proposal_d_raw · exact interval rows" src="../night_20261217/motion/viewer.html?data=t33_partial_planner_proposal_d_raw_d8f14d4699b4.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t33_partial_planner_proposal_d_retimed_c09c909a6726.json.gz" target="_blank">打开 3D · proposal_d_retimed · exact interval rows</a></p><iframe loading="lazy" title="proposal_d_retimed · exact interval rows" src="../night_20261217/motion/viewer.html?data=t33_partial_planner_proposal_d_retimed_c09c909a6726.json.gz"></iframe></details><p>S0 instruction: Acquire the candle, feed its horizontal shaft through the negative-X side opening, turn the foot downward inside while retaining it, and settle above the cup.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t33.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t33.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

@@ -1,0 +1,287 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T14 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T14 · t14_bulb_remove</h1><p>Unscrew the old bulb from the lamp and put it in the box. It starts three full turns into the thread; turn it anticlockwise through those turns and another 5 degrees to release it, then lift it clear and leave it resting in the box.</p><section class="latest" id="latest"><h2>最新实际尝试：native_development_v2 · 2026-12-17T09:14:30.374143Z</h2><p>Latest attempt ID: <code>run-20261217T091430.373974Z-cb6818f1</code></p><p>规划 pass：development_v2 · 2026-12-17T09:13:57.306577+00:00。状态：closed_partial_s0_contact_guard。</p><p>最近实际 run ID：<code>run-20261217T091430.373974Z-cb6818f1</code> · 2026-12-17T09:14:30.374143Z</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t14_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. grasp supported bulb</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="s0"><b>2. unscrew three turns and release</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>3. lift clear of socket</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>4. carry over box</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. set bulb on box insert</b><code>set_down</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. release bulb in box</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. observe rest</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;grasp_supported_bulb&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.3,
+          -0.22,
+          1.078
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 79,
+      &quot;approach&quot;: [
+        1,
+        0,
+        -0.4
+      ],
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;squeeze&quot;: 0.85,
+      &quot;close_ticks&quot;: 55,
+      &quot;lift_m&quot;: 0.0,
+      &quot;size_m&quot;: [
+        0.048,
+        0.048,
+        0.05
+      ],
+      &quot;palm_yaw_deg&quot;: 90,
+      &quot;placement&quot;: &quot;surface&quot;
+    },
+    &quot;report_preview&quot;: &quot;/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/planner/grasp_preview_10.json&quot;,
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.3,
+        -0.22,
+        1.057958193157996,
+        5.886283846338628e-19,
+        0.9999999999961264,
+        -2.7834042724732586e-06,
+        -1.1027745835205229e-19
+      ],
+      &quot;expected_palm_pose&quot;: [
+        -0.3618583754455673,
+        -0.3001961688087719,
+        1.1027564719479601,
+        0.6943463457745476,
+        -0.6943499379048036,
+        0.13372143084962687,
+        0.13371572373006888
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    },
+    &quot;minimum_wall_s&quot;: 6
+  },
+  {
+    &quot;id&quot;: &quot;unscrew_three_turns_and_release&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;bulb_unscrew_1085&quot;
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.3,
+        -0.22,
+        1.057958193157996,
+        5.886283846338628e-19,
+        0.9999999999961264,
+        -2.7834042724732586e-06,
+        -1.1027745835205229e-19
+      ],
+      &quot;expected_palm_pose&quot;: [
+        -0.3618583754455673,
+        -0.3001961688087719,
+        1.1027564719479601,
+        0.6943463457745476,
+        -0.6943499379048036,
+        0.13372143084962687,
+        0.13371572373006888
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.3,
+        -0.22,
+        1.057958193157996,
+        -5.928783760145853e-19,
+        -0.999048342988377,
+        -0.04361660661007915,
+        8.449688912360849e-20
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    },
+    &quot;minimum_wall_s&quot;: 31.88
+  },
+  {
+    &quot;id&quot;: &quot;lift_clear_of_socket&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.38775281418677593,
+          -0.27606131071008444,
+          1.2431876610747081
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.5410622541417897,
+          0.824146807589511,
+          0.07215030525970277,
+          0.15108941105833626
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_palm_pose&quot;: [
+        -0.38775281418677593,
+        -0.27606131071008444,
+        1.2431876610747081,
+        -0.5410622541417897,
+        0.824146807589511,
+        0.07215030525970277,
+        0.15108941105833626
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            216,
+            217
+          ],
+          &quot;support_part_id&quot;: 220,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.04
+        }
+      ]
+    },
+    &quot;minimum_wall_s&quot;: 4
+  },
+  {
+    &quot;id&quot;: &quot;carry_over_box&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.44775281418677587,
+          -0.4960613107100844,
+          1.2431876610747081
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.5410622541417897,
+          0.824146807589511,
+          0.07215030525970277,
+          0.15108941105833626
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_palm_pose&quot;: [
+        -0.44775281418677587,
+        -0.4960613107100844,
+        1.2431876610747081,
+        -0.5410622541417897,
+        0.824146807589511,
+        0.07215030525970277,
+        0.15108941105833626
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    },
+    &quot;minimum_wall_s&quot;: 5
+  },
+  {
+    &quot;id&quot;: &quot;set_bulb_on_box_insert&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.36,
+          -0.44,
+          0.9383
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: false,
+      &quot;approach_height_m&quot;: 0.08,
+      &quot;press_m&quot;: 0.0
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.44,
+        1.0263000007,
+        -5.928783760145853e-19,
+        -0.999048342988377,
+        -0.04361660661007915,
+        8.449688912360849e-20
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 20
+    },
+    &quot;minimum_wall_s&quot;: 6
+  },
+  {
+    &quot;id&quot;: &quot;release_bulb_in_box&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 35,
+      &quot;back_m&quot;: 0.03,
+      &quot;rise_m&quot;: 0.06,
+      &quot;look&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.44,
+        1.0263000007,
+        -5.928783760145853e-19,
+        -0.999048342988377,
+        -0.04361660661007915,
+        8.449688912360849e-20
+      ],
+      &quot;position_tolerance_m&quot;: 0.045,
+      &quot;rotation_tolerance_deg&quot;: 90
+    },
+    &quot;minimum_wall_s&quot;: 4
+  },
+  {
+    &quot;id&quot;: &quot;observe_rest&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 1.0
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.36,
+        -0.44,
+        1.0263000007,
+        -5.928783760145853e-19,
+        -0.999048342988377,
+        -0.04361660661007915,
+        8.449688912360849e-20
+      ],
+      &quot;position_tolerance_m&quot;: 0.045,
+      &quot;rotation_tolerance_deg&quot;: 90
+    },
+    &quot;minimum_wall_s&quot;: 2
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：t14 · 7 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 1444 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="../night_20261217/motion/viewer.html?data=t14_full_plan_chain_development_v2.frozen.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t14_full_plan_chain_development_v2.frozen.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t14_full_plan_chain_development_v2.frozen.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t14_full_plan_chain_development_v2.frozen.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../night_20261217/motion/viewer.html?data=t14_partial_planner_learned_reference_420429169de4.json.gz" target="_blank">打开 3D · learned_reference · exact interval rows</a></p><iframe loading="lazy" title="learned_reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t14_partial_planner_learned_reference_420429169de4.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t14_partial_planner_retimed_reference_22d8aeb00996.json.gz" target="_blank">打开 3D · retimed_reference · exact interval rows</a></p><iframe loading="lazy" title="retimed_reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t14_partial_planner_retimed_reference_22d8aeb00996.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t14_partial_planner_closed_reference_3bd4b66300de.json.gz" target="_blank">打开 3D · closed_reference · exact interval rows</a></p><iframe loading="lazy" title="closed_reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t14_partial_planner_closed_reference_3bd4b66300de.json.gz"></iframe></details><p>S0 instruction: Retain the upright bulb in its lamp socket and turn it anticlockwise viewed from above through three full revolutions and five further degrees. Keep the bulb axis vertical and its center over the socket, allow coordinated wrist motion without losing grip, then settle in the released orientation for ordinary lift and placement. Do not assume the bulb is already unthreaded.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><h3>native_development_v2</h3><p><code>run-20261217T091430.373974Z-cb6818f1</code> · 2026-12-17T09:14:30.374143Z</p><p>493 条实际记录；S0 参考实际执行 221 行。未执行的规划行没有算作实际动作。</p><p>Observed acquisition: None; retained at interval stop: True. This does not establish whole-task success.</p><iframe loading="lazy" src="../night_20261217/motion/viewer.html?data=t14_night_native_development_v2.json.gz" title="Latest actual recorded motion"></iframe></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><h3>native_development_v2</h3><p><code>run-20261217T091430.373974Z-cb6818f1</code> · 2026-12-17T09:14:30.374143Z</p><video controls preload="metadata" src="../night_20261217/t14_native_development_v2.mp4"></video><p>Public stop: frozen stage failed; no further motion: unscrew_three_turns_and_release</p><p>实际抓取、保持或转动进展与完整任务成功分开。本轮没有新增完整任务成功。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t14.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t14.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

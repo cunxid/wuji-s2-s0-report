@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t32 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><p class="history-note">历史页面：保留原始结果和更新时间。<a href="../index.html">查看当前逐任务最新尝试 →</a></p><nav><a href="../../night_20261217/index.html">今晚进度</a><a href="../../index.html">50任务总板／历史</a></nav><h1>T32 · t32</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Put the umbrella into the stand beneath the console. Feed it in from the side, turn it in your fingers, and lower one end into the stand.</p><nav><a href="../../night_20261217/#step1">Step 1</a><a href="../../night_20261217/#step2">Step 2</a><a href="../../night_20261217/#step3">Step 3</a><a href="../../night_20261217/#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_blocked_before_motion · 5.9 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>No successful physical best result is established.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../../night_20261217/t32_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. empty hand preapproach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. empty hand entry joint selection</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. acquire then turn</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>4. ordinary retained settle</b><code>hold</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. feed from open console side</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. diagonal insertion and lower</b><code>tool_contact_path</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. supported release and withdraw</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>8. observe stable stand placement</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;empty_hand_preapproach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.4294908103850442,
+          -0.39335140616297315,
+          1.04742123014515
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865475,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;arm&quot;: &quot;right&quot;,
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;open&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.4294908103850442,
+        -0.39335140616297315,
+        1.04742123014515,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.624099555693275,
+        -0.2290525052108263,
+        -0.3279232357662416,
+        -1.809254129413434,
+        0.08143317204659672,
+        0.4543796792513999,
+        -0.9797908337330583
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.15,
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;empty_hand_entry_joint_selection&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.624099555693275,
+        -0.2290525052108263,
+        -0.3279232357662416,
+        -1.809254129413434,
+        0.08143317204659672,
+        0.4543796792513999,
+        -0.9797908337330583
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.4294908103850442,
+        -0.39335140616297315,
+        1.04742123014515,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.624099555693275,
+        -0.2290525052108263,
+        -0.3279232357662416,
+        -1.809254129413434,
+        0.08143317204659672,
+        0.4543796792513999,
+        -0.9797908337330583
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.15,
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquire_then_turn&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t32_umbrella_acquire_side_turn_v1&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.5,
+        -0.08,
+        1.065,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      &quot;expected_palm_pose&quot;: [
+        -0.4909870409872274,
+        -0.18027831152218282,
+        1.1196180155552944,
+        -0.6739369149165555,
+        0.6811215524074072,
+        -0.18346662433902736,
+        -0.219596136834238
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            225,
+            226
+          ],
+          &quot;support_part_id&quot;: 184,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.003
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;ordinary_retained_settle&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.4
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;feed_from_open_console_side&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.3559870409872274,
+          -0.18027831152218282,
+          1.1196180155552944
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.6739369149165555,
+          0.6811215524074072,
+          -0.18346662433902736,
+          -0.21959613683423798
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      },
+      &quot;arm&quot;: &quot;right&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.365,
+        -0.08,
+        1.065,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  },
+  {
+    &quot;id&quot;: &quot;diagonal_insertion_and_lower&quot;,
+    &quot;operation&quot;: &quot;tool_contact_path&quot;,
+    &quot;args&quot;: {
+      &quot;path&quot;: [
+        {
+          &quot;position&quot;: [
+            -0.3378986957729957,
+            -0.18027831152218282,
+            1.1127766069980982
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.6442240913096979,
+            0.6466314155380699,
+            -0.26986346123511484,
+            -0.30662166411659464
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.3131387162270786,
+            -0.18027831152218282,
+            1.1102941094687921
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.6034884148878694,
+            0.6010772358687778,
+            -0.3516428594891828,
+            -0.38840080971433033
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.2833944540377295,
+            -0.18027831152218282,
+            1.0836359923859316
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.5524268843687106,
+            0.5452384580436772,
+            -0.42740555092357135,
+            -0.46353430977280535
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.2617869745352292,
+            -0.18027831152218282,
+            1.0583386284584901
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.5130738850462353,
+            0.5027639840415579,
+            -0.47392631918597306,
+            -0.5092910845646701
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.22834575820309158,
+            -0.18027831152218285,
+            1.0316726280308757
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.44682466899797724,
+            0.43198694246198033,
+            -0.5368413943693707,
+            -0.5705578971574642
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.18538198444470558,
+            -0.18027831152218282,
+            1.0129870409872275
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.34681486843790654,
+            0.3263477510417274,
+            -0.6062758568209689,
+            -0.6369035859974448
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        }
+      ],
+      &quot;surface_id&quot;: 80,
+      &quot;speed_m_s&quot;: 0.04,
+      &quot;guard_threshold&quot;: 0.3
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.24000000000000002,
+        -0.08,
+        1.022,
+        6.123233995736766e-17,
+        0.0,
+        1.0,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.01,
+      &quot;rotation_tolerance_deg&quot;: 8,
+      &quot;working_point&quot;: {
+        &quot;point_object&quot;: [
+          0,
+          0,
+          0.125
+        ],
+        &quot;normal_object&quot;: [
+          0,
+          0,
+          1
+        ],
+        &quot;target_world&quot;: [
+          -0.24,
+          -0.08,
+          0.897
+        ],
+        &quot;direction_world&quot;: [
+          0,
+          0,
+          -1
+        ],
+        &quot;lateral_tolerance_m&quot;: 0.012,
+        &quot;angular_tolerance_deg&quot;: 8
+      }
+    }
+  },
+  {
+    &quot;id&quot;: &quot;supported_release_and_withdraw&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;arm&quot;: &quot;right&quot;,
+      &quot;open_ticks&quot;: 25,
+      &quot;back_m&quot;: 0.08,
+      &quot;rise_m&quot;: 0.0,
+      &quot;look&quot;: false
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.24000000000000002,
+        -0.08,
+        1.022,
+        6.123233995736766e-17,
+        0.0,
+        1.0,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.01,
+      &quot;rotation_tolerance_deg&quot;: 8
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.24000000000000002,
+        -0.08,
+        1.022,
+        6.123233995736766e-17,
+        0.0,
+        1.0,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;observe_stable_stand_placement&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.5
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.24000000000000002,
+        -0.08,
+        1.022,
+        6.123233995736766e-17,
+        0.0,
+        1.0,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15,
+      &quot;working_point&quot;: {
+        &quot;point_object&quot;: [
+          0,
+          0,
+          0.125
+        ],
+        &quot;normal_object&quot;: [
+          0,
+          0,
+          1
+        ],
+        &quot;target_world&quot;: [
+          -0.24,
+          -0.08,
+          0.897
+        ],
+        &quot;direction_world&quot;: [
+          0,
+          0,
+          -1
+        ],
+        &quot;lateral_tolerance_m&quot;: 0.025,
+        &quot;angular_tolerance_deg&quot;: 15
+      }
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 8 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 790 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="../../night_20261217/motion/viewer.html?data=t32_full_plan_complete_chain.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../../night_20261217/motion/viewer.html?data=t32_full_plan_complete_chain.json.gz&mode=keypoints"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t32_full_plan_complete_chain.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../../night_20261217/motion/viewer.html?data=t32_full_plan_complete_chain.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../../night_20261217/motion/viewer.html?data=t32_partial_planner_reference_raw_855b09ff1984.json.gz" target="_blank">打开 3D · reference_raw · exact interval rows</a></p><iframe loading="lazy" title="reference_raw · exact interval rows" src="../../night_20261217/motion/viewer.html?data=t32_partial_planner_reference_raw_855b09ff1984.json.gz"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t32_partial_planner_reference_retimed_ec01e41ff4a1.json.gz" target="_blank">打开 3D · reference_retimed · exact interval rows</a></p><iframe loading="lazy" title="reference_retimed · exact interval rows" src="../../night_20261217/motion/viewer.html?data=t32_partial_planner_reference_retimed_ec01e41ff4a1.json.gz"></iframe></details><p>S0 instruction: Acquire the folded umbrella from the table, retain it while translating to the open side of the console and turning its long axis in the fingers toward the stand; settle for ordinary diagonal insertion and supported release.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><p>本轮在执行前停止，没有实际动作记录。</p></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><p>执行前停止，因此没有原生执行视频；上方保留完整计划。</p><h3>可复用经验</h3><pre>[
+  &quot;Full S0 path, not just terminal IK, requires fixture clearance: finger versus console at row543.&quot;,
+  &quot;Initial-scene ordinary IK reports collisions/unreachable future goals; conditional held continuation still lacks its proper preview interface. Do not infer universal impossibility.&quot;
+]</pre><p>本轮状态：closed_blocked_before_motion。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../../daily50_results/t32.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

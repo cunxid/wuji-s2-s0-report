@@ -1,0 +1,381 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t11 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><section class="latest" style="border:3px solid #237a5b;background:#e5f4ee"><h2>最新规划尝试 · 执行前停止：development_v2 · 2026-12-17T08:55:32.194498+00:00</h2><p><code>t11/development_v2</code></p><p><a href="../night_20261217_latest/t11.html#latest">打开此任务当前页面：最新计划、实际 3D 和视频 →</a></p><p>下面保留的是 13:03 历史快照；其较早视频顺序不是最新尝试排序。</p></section><nav><a href="index.html">今晚进度</a><a href="../index.html">50任务总板／历史</a></nav><h1>T11 · t11</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Spray glass cleaner on the mirror. No finger is needed on the trigger: the bottle sprays by itself while a hand holds it with its nozzle close to the mirror&#x27;s glass and facing it. Lift, turn, and carry the bottle: grip the bottle where it stands (it stands firmly on its stand until the hand grips it, and its nozzle faces away from the mirror), lift it clear of the stand, turn it in your fingers to face the mirror, then bring it about 8 cm straight towards the mirror (the nozzle is then about 20 cm from the glass), hold it there for a moment, then put it down on the counter and let go of it; it may lie. Put it down a hand&#x27;s width or more further in from the counter&#x27;s edge on the robot&#x27;s side than its stand is, not back on the stand: the stand is close to that edge. The bottle stands turned the wrong way round: before spraying, turn it round in your fingers — about half a turn — so the nozzle faces the mirror glass.</p><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_blocked_before_motion · 10.9 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>Blocked before motion:353-row S0 admits, but goal-correct ordinary continuation exceeds arm joint limits and selected surface-grasp applicability remains unresolved.</p><p>No native execution occurred. Physical task outcome remains unobserved.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="t11_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. grasp bottle</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. tilt to s0 entry</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. turn bottle in fingers</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>4. restore bottle upright</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. carry eight cm to mirror</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. hold nozzle toward glass</b><code>hold</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. carry inside counter</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>8. support bottle on counter</b><code>set_down</code><span>Ordinary skill</span></article><article class="ordinary"><b>9. release bottle inside counter</b><code>release_in_place</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;grasp_bottle&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;report_preview&quot;: &quot;/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t11/planner/grasp_preview_v19.json&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.44,
+          0.2,
+          1.162
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;approach&quot;: [
+        0,
+        1,
+        0
+      ],
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;squeeze&quot;: 0.8,
+      &quot;close_ticks&quot;: 60,
+      &quot;lift_m&quot;: 0.07,
+      &quot;size_m&quot;: [
+        0.03,
+        0.04,
+        0.03
+      ],
+      &quot;palm_yaw_deg&quot;: 180,
+      &quot;palm_gap_m&quot;: 0.06,
+      &quot;held_object_id&quot;: 88
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;min_object_z&quot;: 1.08,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          &quot;support_part_id&quot;: 312,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.015
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;tilt_to_s0_entry&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -2.1943222395310507,
+        1.8424334341664947,
+        2.036692798559315,
+        -1.9615180260991403,
+        -2.5611270980474297,
+        0.401955198600388,
+        0.3683913428840373
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;expected_palm_pose&quot;: [
+        -0.4400366540135457,
+        0.007292684380801551,
+        1.215552241063135,
+        0.24183609389002836,
+        -0.6644346915901025,
+        -0.6644782464728399,
+        -0.24188944637573281
+      ],
+      &quot;expected_object_pose&quot;: [
+        -0.44000000000000006,
+        0.2,
+        1.1104900394279524,
+        0.5720381545330898,
+        0.20823712186901963,
+        0.2713647094989817,
+        -0.745500399243768
+      ],
+      &quot;position_tolerance_m&quot;: 0.035,
+      &quot;rotation_tolerance_deg&quot;: 20,
+      &quot;expected_arm_joints&quot;: [
+        -2.1943222395310507,
+        1.8424334341664947,
+        2.036692798559315,
+        -1.9615180260991403,
+        -2.5611270980474297,
+        0.401955198600388,
+        0.3683913428840373
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.2
+    }
+  },
+  {
+    &quot;id&quot;: &quot;turn_bottle_in_fingers&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t11_turn_v2&quot;
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;require_s0_turn&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;restore_bottle_upright&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.4765818641791241,
+          0.12301759407386027,
+          1.2463955180937598
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.2095887012518188,
+          0.6440696956519704,
+          0.7189096901627806,
+          -0.15625511460559932
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;tolerance_m&quot;: 0.018
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;require_s0_turn&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;expected_object_pose&quot;: [
+        -0.44000000000000006,
+        0.2,
+        1.1104900394279524,
+        0.7933534207986875,
+        -2.326165920804713e-05,
+        3.0315192855256843e-05,
+        0.6087613228901004
+      ],
+      &quot;position_tolerance_m&quot;: 0.035,
+      &quot;rotation_tolerance_deg&quot;: 22
+    }
+  },
+  {
+    &quot;id&quot;: &quot;carry_eight_cm_to_mirror&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.4765818641791241,
+          0.20301759407386027,
+          1.2463955180937598
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.2095887012518188,
+          0.6440696956519704,
+          0.7189096901627806,
+          -0.15625511460559932
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;tolerance_m&quot;: 0.018
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;expected_object_pose&quot;: [
+        -0.44000000000000006,
+        0.28,
+        1.1104900394279524,
+        0.7933534207986875,
+        -2.326165920804713e-05,
+        3.0315192855256843e-05,
+        0.6087613228901004
+      ],
+      &quot;position_tolerance_m&quot;: 0.035,
+      &quot;rotation_tolerance_deg&quot;: 22,
+      &quot;working_point&quot;: {
+        &quot;point_object&quot;: [
+          0.055,
+          7.971220553967487e-18,
+          0.12200000000000005
+        ],
+        &quot;normal_object&quot;: [
+          1.0000000000000004,
+          -3.76644117661208e-17,
+          1.9718801494592114e-17
+        ],
+        &quot;target_world&quot;: [
+          -0.4257625252815515,
+          0.33313492240040776,
+          1.2324858358110418
+        ],
+        &quot;direction_world&quot;: [
+          0.25881930166816824,
+          0.9659257545192281,
+          -7.642292077197912e-05
+        ],
+        &quot;lateral_tolerance_m&quot;: 0.035,
+        &quot;angular_tolerance_deg&quot;: 22
+      }
+    }
+  },
+  {
+    &quot;id&quot;: &quot;hold_nozzle_toward_glass&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 2.0
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28,
+      &quot;working_point&quot;: {
+        &quot;point_object&quot;: [
+          0.055,
+          7.971220553967487e-18,
+          0.12200000000000005
+        ],
+        &quot;normal_object&quot;: [
+          1.0000000000000004,
+          -3.76644117661208e-17,
+          1.9718801494592114e-17
+        ],
+        &quot;target_world&quot;: [
+          -0.4257625252815515,
+          0.33313492240040776,
+          1.2324858358110418
+        ],
+        &quot;direction_world&quot;: [
+          0.25881930166816824,
+          0.9659257545192281,
+          -7.642292077197912e-05
+        ],
+        &quot;lateral_tolerance_m&quot;: 0.035,
+        &quot;angular_tolerance_deg&quot;: 22
+      }
+    }
+  },
+  {
+    &quot;id&quot;: &quot;carry_inside_counter&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.31658186417912415,
+          -0.02698240592613972,
+          1.2463955180937598
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.2095887012518188,
+          0.6440696956519704,
+          0.7189096901627806,
+          -0.15625511460559932
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;tolerance_m&quot;: 0.02
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    }
+  },
+  {
+    &quot;id&quot;: &quot;support_bottle_on_counter&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.28,
+          0.05,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;onto_id&quot;: 70,
+      &quot;approach_height_m&quot;: 0.03,
+      &quot;release&quot;: false,
+      &quot;press_m&quot;: 0.0,
+      &quot;aim&quot;: &quot;object&quot;
+    },
+    &quot;pre_gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;require_retained&quot;: true,
+      &quot;max_object_palm_distance_m&quot;: 0.28
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_bottle_inside_counter&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 50,
+      &quot;back_m&quot;: 0.03,
+      &quot;rise_m&quot;: 0.1,
+      &quot;look&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 88,
+      &quot;expected_object_pose&quot;: [
+        -0.28,
+        0.05,
+        0.95,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.06,
+      &quot;rotation_tolerance_deg&quot;: 180
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 9 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 353 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="motion/viewer.html?data=t11_full_plan_chain_template_v2_branch.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="motion/viewer.html?data=t11_full_plan_chain_template_v2_branch.json.gz&mode=keypoints"></iframe><p><a href="motion/viewer.html?data=t11_full_plan_chain_template_v2_branch.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="motion/viewer.html?data=t11_full_plan_chain_template_v2_branch.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="motion/viewer.html?data=t11_partial_operator_learned_v1_raw_a67aad0504ad.json.gz" target="_blank">打开 3D · learned_v1_raw · exact interval rows</a></p><iframe loading="lazy" title="learned_v1_raw · exact interval rows" src="motion/viewer.html?data=t11_partial_operator_learned_v1_raw_a67aad0504ad.json.gz"></iframe><p><a href="motion/viewer.html?data=t11_partial_operator_learned_v1_a2f57b20cd86.json.gz" target="_blank">打开 3D · learned_v1 · exact interval rows</a></p><iframe loading="lazy" title="learned_v1 · exact interval rows" src="motion/viewer.html?data=t11_partial_operator_learned_v1_a2f57b20cd86.json.gz"></iframe><p><a href="motion/viewer.html?data=t11_partial_operator_learned_v2_raw_e7e21b119935.json.gz" target="_blank">打开 3D · learned_v2_raw · exact interval rows</a></p><iframe loading="lazy" title="learned_v2_raw · exact interval rows" src="motion/viewer.html?data=t11_partial_operator_learned_v2_raw_e7e21b119935.json.gz"></iframe><p><a href="motion/viewer.html?data=t11_partial_operator_learned_v2_d0c96da8fb5d.json.gz" target="_blank">打开 3D · learned_v2 · exact interval rows</a></p><iframe loading="lazy" title="learned_v2 · exact interval rows" src="motion/viewer.html?data=t11_partial_operator_learned_v2_d0c96da8fb5d.json.gz"></iframe></details><p>S0 instruction: Maintain the lifted bottle grasp and the current 40 degree bottle tilt away from the mirror. Turn the bottle half a turn about its own tilted long axis in the fingers, retaining the tilt and center height. Keep palm tilt comfortably away from vertical-down wrist singularity throughout; avoid palm co-rotation through the half turn. Settle held. Ordinary wrist reorientation afterward restores the bottle upright before carrying toward the mirror. No trigger press is needed.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><p>本轮在执行前停止，没有实际动作记录。</p></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><p>执行前停止，因此没有原生执行视频；上方保留完整计划。</p><p>本轮状态：closed_blocked_before_motion。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../daily50_results/t11.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

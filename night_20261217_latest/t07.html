@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T07 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T07 · t07_battery_cover</h1><p>Unscrew the toy&#x27;s captive battery-cover screw about three full turns and open the cover. Put the screwdriver down afterwards.</p><section class="latest" id="latest"><h2>最新实际尝试：native_acquisition_diagnostic_v3 · 2026-12-17T08:35:10.351069Z</h2><p>Latest attempt ID: <code>run-20261217T083510.350896Z-9c8d8e34</code></p><p>规划 pass：pass_v3_budget · 2026-12-17T08:29:07.762260+00:00。状态：closed_no_new_task_success。</p><p>最近实际 run ID：<code>run-20261217T083510.350896Z-9c8d8e34</code> · 2026-12-17T08:35:10.351069Z</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 最新实际尝试使用的冻结链</h2><img class="scene" src="../night_20261217/t07_scene.jpg" alt="Public initial scene"><p>下面只列这次实际尝试的冻结阶段。完整任务意图和较早规划在历史页保留。</p><div class="chain"><article class="ordinary"><b>1. open empty hand at home</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. empty hand preapproach</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. acquire screwdriver</b><code>execute_acquisition_interval</code><span>S0</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;open_empty_hand_at_home&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.18205506321724246,
+          -0.5804071665038651,
+          1.34
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.6876058754950823,
+          0.1649186465644235,
+          0.6876058754950822,
+          -0.16491864656442357
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;open&quot;
+      }
+    }
+  },
+  {
+    &quot;id&quot;: &quot;empty_hand_preapproach&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        1.4224088444697223,
+        1.3647715228600974,
+        -1.6163776977205049,
+        -1.8225021397177363,
+        -1.4366913524279084,
+        0.6154518181194343,
+        0.10941518869096006
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.37788482364677417,
+        -0.31849727771688613,
+        1.07,
+        0.6830127018922194,
+        0.18301270189221927,
+        0.6830127018922193,
+        -0.18301270189221927
+      ],
+      &quot;expected_arm_joints&quot;: [
+        1.4224088444697223,
+        1.3647715228600974,
+        -1.6163776977205049,
+        -1.8225021397177363,
+        -1.4366913524279084,
+        0.6154518181194343,
+        0.10941518869096006
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 10,
+      &quot;joint_tolerance_rad&quot;: 0.15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquire_screwdriver&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;pickup_screwdriver&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406
+          ],
+          &quot;support_part_id&quot;: 384,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.006
+        }
+      ]
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 与最新冻结链对应的计划 3D</h2><p>实际选用的部分诊断链：3 阶段；全部 841 行保存 S0 参考。这里是计划，实际执行行数见 Step 3。</p><iframe loading="lazy" src="motion/viewer.html?data=t07_full_plan_frozen_chain.json.gz&amp;mode=keypoints" title="冻结阶段锚点"></iframe><iframe loading="lazy" src="motion/viewer.html?data=t07_full_plan_frozen_chain.json.gz" title="部分诊断计划 · 非完整任务"></iframe><p><a href="history/t07.html#step2">单独查看此前完整任务提案与全部参考 →</a></p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><h3>native_acquisition_diagnostic_v3</h3><p><code>run-20261217T083510.350896Z-9c8d8e34</code> · 2026-12-17T08:35:10.351069Z</p><p>262 条实际记录；S0 参考实际执行 86 行。未执行的规划行没有算作实际动作。</p><p>Observed acquisition: False; retained at interval stop: False. This does not establish whole-task success.</p><iframe loading="lazy" src="../night_20261217/motion/viewer.html?data=t07_night_native_acquisition_diagnostic_v3.json.gz" title="Latest actual recorded motion"></iframe></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><h3>native_acquisition_diagnostic_v3</h3><p><code>run-20261217T083510.350896Z-9c8d8e34</code> · 2026-12-17T08:35:10.351069Z</p><video controls preload="metadata" src="../night_20261217/t07_native_acquisition_diagnostic_v3.mp4"></video><p>Public stop: frozen stage failed; no further motion: acquire_screwdriver</p><p>实际抓取、保持或转动进展与完整任务成功分开。本轮没有新增完整任务成功。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t07.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t07.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

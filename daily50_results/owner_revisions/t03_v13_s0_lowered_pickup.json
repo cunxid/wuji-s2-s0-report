@@ -1,0 +1,441 @@
+{
+  "schema": "daily50_owner_revision_descriptor_v1",
+  "task_id": "t03",
+  "revision": 13,
+  "local_only": true,
+  "label": "S0 降低腕部抓取成功（整任务未执行）",
+  "summary": "腕部竖直降低 10 mm，改由 S0 直接抓取并保持；锤子末态抬高约 13 cm。左右侧敲击、绕柄旋转和中心敲击均未执行。",
+  "task_patch": {
+    "status": "incomplete",
+    "status_label": "S0抓取成功；整任务未执行",
+    "latest_attempt": {
+      "id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "kind": "native_s0_pickup_diagnostic",
+      "summary": "本次 S0 抓取＋保持诊断成功：353/353 行均由 S0 驱动（7.06 秒），锤子脱离支撑并持续持握。仅验证抓取，整项 t03 未执行，未运行任务判定，也不增加整任务通过数。",
+      "motion_ticks": 353,
+      "occurred_at": "2026-12-16T21:31:39Z",
+      "selection_basis": "Latest owner-authorized isolated S0 pickup/hold diagnostic; no full-task scoring or post-pickup lid work.",
+      "source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+        "sha256": "85bc3bf72373fd827085fd1c7fd1c720ddba08304c84febd3ba896f541fd02d2"
+      },
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/record.npz",
+        "sha256": "7cb5e871089e0db4ae8333ee816fdb5e7cf9195505c16a025c43f2c154de5b2c"
+      },
+      "plan_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+          "sha256": "fc8b4202604b3a42e98cc5070ac477fa02e1c8415f947c84d86ecb7bc52172c2",
+          "kind": "issued_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/requested_paired_reference.npz",
+          "sha256": "c99529fc91f1c47a81539db2a9d8e2a8ae05af248cb1d6a1ec6e18fe6660f489",
+          "kind": "requested_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+          "sha256": "70337b1a1e41a18190f151512820ba823408c1415b34c9b92c5b925f630e48e9",
+          "kind": "frozen_reference_manifest"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+          "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+          "kind": "frozen_s0_diagnostic_driver"
+        }
+      ],
+      "video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+        "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04"
+      },
+      "public_verdict": "not_run_for_pickup_diagnostic",
+      "automatic_verdict_status": "not_run_for_pickup_diagnostic",
+      "task_success": null,
+      "pickup_success": true,
+      "full_task_executed": false,
+      "s0_policy_rows": 353,
+      "tap_phases_entered": 0,
+      "requested_reorientation_executed": false,
+      "grasp_verification": {
+        "skill_ok": true,
+        "motion_ok": true,
+        "passed": null,
+        "api_verification_method": "none",
+        "held": "physically_observed",
+        "physical_retention": true,
+        "reason": "353 actual S0 rows; final0.5s finger contact25/25ticks, no support contacts, object stays128mm or more above initial root height. Dynamic retention, not precision pose qualification."
+      },
+      "measurement_summary": "锤子末态抬高 129.64 mm，最高 139.83 mm；最后 0.5 秒最低仍抬高 128.15 mm，25/25 ticks 有手指接触、没有支撑接触。相对手掌位置漂移 7.21 mm、转角漂移 12.56°，属于本次动态持握证据，不是精确姿态跟踪资格。",
+      "translation_comparison": "相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。"
+    },
+    "best_result": {
+      "id": "t03_sides_center_v13_once_launcher_fixed/20261216T185040Z-dabae05d",
+      "kind": "native_execution_record",
+      "summary": "抓取未确认，执行后停止；S0 未进入。记录保留 349 个普通动作 tick（6.98 秒），没有进入敲击阶段。",
+      "motion_ticks": 349,
+      "occurred_at": "2026-12-16T18:50:40Z",
+      "selection_basis": "Retain the historical full-task comparator separately. The current S0 acquisition diagnostic has successful pickup retention but executes no lid work or requested axial roll, and does not establish a full-task result.",
+      "source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/public_result.json",
+        "sha256": "136937f18745fe5483d99e2162399608ef75ac415e5e0cb61ead8c1098924581"
+      },
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/t03_sides_center_v13_once_launcher_fixed/runs/t03_sides_center_v13_once_launcher_fixed/20261216T185040Z-dabae05d/record.npz",
+        "sha256": "da0360efb9050e801aa31b6e999a2ce7c02c67b2c7a0ce0c5f953f3d873358af"
+      },
+      "plan_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/planner/paired_keypoints.json",
+          "sha256": "70f1d1dba9c18e979c81cd82d4f6edcbffe9adacc8cb97a957975417bfcd0b7d",
+          "kind": "paired_keypoints"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/planner/paired_reference.npz",
+          "sha256": "22570270349f592c8fc98d1a840d352383d1513f5d4b590aad5cf0bf9094194c",
+          "kind": "paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/planner/report_plan.json",
+          "sha256": "4715a73371ffe1df6ce261c9c5d942dd9d04e4c477514b04305e428b51aa95d2",
+          "kind": "nominal_complete_plan"
+        }
+      ],
+      "video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/t03_sides_center_v13_once_launcher_fixed/runs/t03_sides_center_v13_once_launcher_fixed/20261216T185040Z-dabae05d/episode.mp4",
+        "sha256": "50c6300fbb93b525c0c3598d00a2d073eac71edb7edb3f767e14edfc85e66430"
+      },
+      "public_verdict": "FAIL",
+      "s0_policy_rows": 0,
+      "tap_phases_entered": 0,
+      "measurement_summary": "锤子根部最终抬高 113.18 mm（最高 124.15 mm），但末态物体相对手掌的位置误差为 60.69 mm、转角误差为 80.95°，最后仍保留与桌面的接触；抓取未确认，不能当作已获得计划中的持握。"
+    },
+    "videos": [],
+    "thumbnail": {
+      "url": "thumbnails/t03_s0_lowered_pickup.jpg",
+      "sha256": "bc600f866afd2ef575a672a6f93da16748b6e8c073a60214814dfa8bfd9ce9ce",
+      "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/pickup_poster.png",
+      "source_sha256": "be46ace2677b41b6912c72cfd246879cea97fa446c497208efd0b7d349aa56d5",
+      "source_video": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+        "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04"
+      },
+      "kind": "actual_video_frame",
+      "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "frame_seconds": 7.04,
+      "scope": "本次S0抓取原始录像末帧；锤子保持离开支撑。整任务后续未执行。",
+      "provenance_kind": "native_capture",
+      "provenance_note": "原始视频末帧；未重演、未插帧。"
+    },
+    "motion_sources": {
+      "latest_plan": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+          "sha256": "fc8b4202604b3a42e98cc5070ac477fa02e1c8415f947c84d86ecb7bc52172c2",
+          "kind": "issued_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/requested_paired_reference.npz",
+          "sha256": "c99529fc91f1c47a81539db2a9d8e2a8ae05af248cb1d6a1ec6e18fe6660f489",
+          "kind": "requested_s0_pickup_paired_dense_reference"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+          "sha256": "70337b1a1e41a18190f151512820ba823408c1415b34c9b92c5b925f630e48e9",
+          "kind": "frozen_reference_manifest"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+          "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+          "kind": "frozen_s0_diagnostic_driver"
+        }
+      ],
+      "latest_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/record.npz",
+        "sha256": "7cb5e871089e0db4ae8333ee816fdb5e7cf9195505c16a025c43f2c154de5b2c"
+      },
+      "latest_physical_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/record.npz",
+        "sha256": "7cb5e871089e0db4ae8333ee816fdb5e7cf9195505c16a025c43f2c154de5b2c"
+      },
+      "accepted_record": null,
+      "best_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_sides_center/t03_sides_center_v13_once_launcher_fixed/runs/t03_sides_center_v13_once_launcher_fixed/20261216T185040Z-dabae05d/record.npz",
+        "sha256": "da0360efb9050e801aa31b6e999a2ce7c02c67b2c7a0ce0c5f953f3d873358af"
+      },
+      "scene_geometry": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/look/geometry.json",
+        "sha256": "2b1abe8fc00c9405a9662e03daaeb63178ea0e098bfadc943b3b6521fdf1a417"
+      }
+    },
+    "limitations": [
+      "锤子末态抬高 129.64 mm，最高 139.83 mm；最后 0.5 秒最低仍抬高 128.15 mm，25/25 ticks 有手指接触、没有支撑接触。相对手掌位置漂移 7.21 mm、转角漂移 12.56°，属于本次动态持握证据，不是精确姿态跟踪资格。",
+      "相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。",
+      "原始请求352行；实际送入S0的参考353行，下探阶段增加1行20ms。保存阶段为接近／下探／获取持握／稳定／抬升／保持；12个边界点只是密集参考的保存样本，不是另行规划的稀疏关键点。",
+      "原完整任务意图：抓取 → 左右侧盖沿轻敲 → 绕柄长轴转90° → 中心轻敲 → 抬起保持。上一轮781行完整预览保留为历史背景；本次只执行S0抓取＋保持，没有把后续动作补成实际轨迹。",
+      "本次S0抓取成功是获取持握的阶段进展；整任务没有执行。原整任务 best 记录保留作历史对照，与本次抓取诊断分开，不将抓取成功计为任务通过。"
+    ],
+    "operator_notes": [
+      "Isolated owner-authorized S0 pickup+hold diagnostic; actual353 policy rows. No whole-task judge, axial roll or tap stage was executed.",
+      "Three setup-only native sessions retained zero motion rows. No setup-only session is displayed as an actual S0 episode.",
+      "Prior six native videos and all full-task reference histories remain independent.",
+      "The reference uses the current geometric wrist trajectory, not a t01 trajectory replay."
+    ],
+    "public_result": {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+      "sha256": "85bc3bf72373fd827085fd1c7fd1c720ddba08304c84febd3ba896f541fd02d2"
+    },
+    "best_selection_note": "本次S0抓取成功是获取持握的阶段进展；整任务没有执行。原整任务 best 记录保留作历史对照，与本次抓取诊断分开，不将抓取成功计为任务通过。"
+  },
+  "planning": {
+    "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+    "owner_revision": 13,
+    "scope": "当前仅执行 S0 抓取＋保持：接近 → 下探 → 获取持握 → 稳定 → 抬升 → 保持。原完整任务意图：抓取 → 左右侧盖沿轻敲 → 绕柄长轴转90° → 中心轻敲 → 抬起保持。上一轮781行完整预览保留为历史背景；本次只执行S0抓取＋保持，没有把后续动作补成实际轨迹。",
+    "sources": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+        "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+        "locator": "TrackReference at line291; acquire at292–294; six source phase labels at231"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "sha256": "70337b1a1e41a18190f151512820ba823408c1415b34c9b92c5b925f630e48e9",
+        "locator": "/segment_ends; /files; /hand_schedule; /allowed_retiming"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+        "sha256": "85bc3bf72373fd827085fd1c7fd1c720ddba08304c84febd3ba896f541fd02d2",
+        "locator": "/pickup_success; /full_task_executed; /measurements; /requested_change; /comparison_limit"
+      }
+    ],
+    "saved_skills": [
+      {
+        "step": 1,
+        "name": "TrackReference",
+        "api_names": [],
+        "skill_labels": [
+          "TrackReference",
+          "acquire"
+        ],
+        "name_basis": "saved_exact_names",
+        "controller": "s0",
+        "instruction": "一次S0 object模式参考跟踪，依次包含六个保存阶段。相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。 原始请求352行；实际送入S0的参考353行，下探阶段增加1行20ms。保存阶段为接近／下探／获取持握／稳定／抬升／保持；12个边界点只是密集参考的保存样本，不是另行规划的稀疏关键点。",
+        "title": "S0 抓取并保持（独立诊断）",
+        "interval_id": "plan-000001-134872d9",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+        "locator": "TrackReference at line291; acquire at292–294; six source phase labels at231",
+        "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+        "note": "冻结driver中的TrackReference动作名称；不是普通cap技能或整任务执行。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "S0 接近",
+        "controller": "s0",
+        "description": "按保存的腕部／锤子配对参考接近当前锤柄。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行0–83，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/0; driver.py:231"
+      },
+      {
+        "title": "S0 下探",
+        "controller": "s0",
+        "description": "下降到本次降低10mm的抓取位；保留保存的腕部姿态与受保护下探。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行84–126，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/1; driver.py:231"
+      },
+      {
+        "title": "S0 获取持握",
+        "controller": "s0",
+        "description": "在保存的获取持握阶段由S0控制手指，不执行普通脚本闭合。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行127–201，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/2; driver.py:231"
+      },
+      {
+        "title": "S0 稳定",
+        "controller": "s0",
+        "description": "按保存参考保持抓取位并稳定。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行202–221，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/3; driver.py:231"
+      },
+      {
+        "title": "S0 抬升",
+        "controller": "s0",
+        "description": "跟随保存参考抬升120mm；物体是否随手抬起由真实记录判断。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行222–302，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/4; driver.py:231"
+      },
+      {
+        "title": "S0 保持",
+        "controller": "s0",
+        "description": "在最终参考保持50行（1秒），观察真实持握；本次在这里结束。",
+        "details": [
+          "同一次 TrackReference 的保存阶段：源行303–352，20ms/行。"
+        ],
+        "availability": "本次保存的参考阶段；实际全程353行S0，物理持握结果见Step3。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "locator": "/segment_ends/5; driver.py:231"
+      }
+    ],
+    "stop": {
+      "summary": "本次 S0 抓取＋保持诊断成功：353/353 行均由 S0 驱动（7.06 秒），锤子脱离支撑并持续持握。仅验证抓取，整项 t03 未执行，未运行任务判定，也不增加整任务通过数。 锤子末态抬高 129.64 mm，最高 139.83 mm；最后 0.5 秒最低仍抬高 128.15 mm，25/25 ticks 有手指接触、没有支撑接触。相对手掌位置漂移 7.21 mm、转角漂移 12.56°，属于本次动态持握证据，不是精确姿态跟踪资格。 相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。",
+      "phase": "execution",
+      "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+      "locator": "/pickup_success; /full_task_executed; /measurements; /requested_change; /comparison_limit"
+    },
+    "keypoint_status": "默认展示353行送入参考中的12个保存阶段边界样本；它们不是原始稀疏关键点。可切换全部请求／送入参考，旧完整任务预览标为历史未执行背景。",
+    "dense_status": "默认播放实际送入S0的353行腕部＋锤子计划参考，另列原始352行请求；dt=20ms。真实执行只在Step3展示。原完整任务意图：抓取 → 左右侧盖沿轻敲 → 绕柄长轴转90° → 中心轻敲 → 抬起保持。上一轮781行完整预览保留为历史背景；本次只执行S0抓取＋保持，没有把后续动作补成实际轨迹。",
+    "limitations": [
+      "原始请求352行；实际送入S0的参考353行，下探阶段增加1行20ms。保存阶段为接近／下探／获取持握／稳定／抬升／保持；12个边界点只是密集参考的保存样本，不是另行规划的稀疏关键点。",
+      "相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。",
+      "原完整任务意图：抓取 → 左右侧盖沿轻敲 → 绕柄长轴转90° → 中心轻敲 → 抬起保持。上一轮781行完整预览保留为历史背景；本次只执行S0抓取＋保持，没有把后续动作补成实际轨迹。",
+      "本次未运行完整任务判定；pickup_success不等于整项t03通过。"
+    ]
+  },
+  "planned_views": [
+    {
+      "id": "revisionkeys13_s0_lowered_pickup",
+      "label": "本次 S0 抓取 · 12 个阶段边界样本（非原始关键点）",
+      "kind": "planned",
+      "scope": "latest_owner_revision",
+      "owner_revision": 13,
+      "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "url": "daily50_results/motion/viewer.html?data=t03_revisionkeys13_s0_lowered_pickup.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py"
+      ],
+      "limitations": [
+        "本次仅为 S0 抓取＋保持诊断；参考不包含左右侧敲击、绕柄旋转或中心敲击。",
+        "这里显示保存的计划腕部／锤子姿态；真实执行见 Step 3，保存的手指参考或实际关节姿态不在本计划视图中补造。",
+        "executed_paired_reference 是实际送入 S0 的计划参考文件名，并非物体或手腕的实际记录。",
+        "原始请求为352行；适配后的下探阶段增加1行20ms，送入参考353行。阶段对齐的腕部差异不超过0.4994mm与0.08493°。",
+        "原完整任务计划单独保留为历史背景；本次未执行后续任务链。",
+        "仅选取保存段的首／末行，12行都可追溯到密集参考原行；不是另行规划的稀疏关键点。"
+      ],
+      "frames": 12,
+      "source_frame_count": 353,
+      "sampled_phase_boundaries": true
+    },
+    {
+      "id": "revisiondense13_s0_lowered_pickup",
+      "label": "本次送入 S0 的抓取参考 · 353 行（计划）",
+      "kind": "planned",
+      "scope": "latest_owner_revision",
+      "owner_revision": 13,
+      "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "url": "daily50_results/motion/viewer.html?data=t03_revisiondense13_s0_lowered_pickup.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py"
+      ],
+      "limitations": [
+        "本次仅为 S0 抓取＋保持诊断；参考不包含左右侧敲击、绕柄旋转或中心敲击。",
+        "这里显示保存的计划腕部／锤子姿态；真实执行见 Step 3，保存的手指参考或实际关节姿态不在本计划视图中补造。",
+        "executed_paired_reference 是实际送入 S0 的计划参考文件名，并非物体或手腕的实际记录。",
+        "原始请求为352行；适配后的下探阶段增加1行20ms，送入参考353行。阶段对齐的腕部差异不超过0.4994mm与0.08493°。",
+        "原完整任务计划单独保留为历史背景；本次未执行后续任务链。"
+      ],
+      "frames": 353,
+      "source_frame_count": 353,
+      "sampled_phase_boundaries": false
+    },
+    {
+      "id": "revisionrequested13_s0_lowered_pickup",
+      "label": "本次原始请求参考 · 352 行（计划）",
+      "kind": "planned",
+      "scope": "latest_owner_revision",
+      "owner_revision": 13,
+      "attempt_id": "t03_v13_s0_lowered_pickup_once/20261216T213139Z-15e3a884",
+      "url": "daily50_results/motion/viewer.html?data=t03_revisionrequested13_s0_lowered_pickup.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/requested_paired_reference.npz",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py"
+      ],
+      "limitations": [
+        "本次仅为 S0 抓取＋保持诊断；参考不包含左右侧敲击、绕柄旋转或中心敲击。",
+        "这里显示保存的计划腕部／锤子姿态；真实执行见 Step 3，保存的手指参考或实际关节姿态不在本计划视图中补造。",
+        "executed_paired_reference 是实际送入 S0 的计划参考文件名，并非物体或手腕的实际记录。",
+        "原始请求为352行；适配后的下探阶段增加1行20ms，送入参考353行。阶段对齐的腕部差异不超过0.4994mm与0.08493°。",
+        "原完整任务计划单独保留为历史背景；本次未执行后续任务链。"
+      ],
+      "frames": 352,
+      "source_frame_count": 352,
+      "sampled_phase_boundaries": false
+    }
+  ],
+  "video": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+    "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04"
+  },
+  "source_pins": [
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public_result.json",
+      "sha256": "85bc3bf72373fd827085fd1c7fd1c720ddba08304c84febd3ba896f541fd02d2"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/record.npz",
+      "sha256": "7cb5e871089e0db4ae8333ee816fdb5e7cf9195505c16a025c43f2c154de5b2c"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/native/t03_s0_lowered_pickup/20261216T213139Z-15e3a884/episode.mp4",
+      "sha256": "c83287f7105a3119d09e360146c3c4e5ad7c6c445fac48fe4eea88d4f2cfaf04"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/public/pickup_poster.png",
+      "sha256": "be46ace2677b41b6912c72cfd246879cea97fa446c497208efd0b7d349aa56d5"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/execution4/driver.py",
+      "sha256": "62d031e74511e682777e4ac49438f961d3c7108f74e18babf2666b78195cec6a",
+      "locator": "TrackReference at line291; acquire at292–294; six source phase labels at231"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/manifest.json",
+      "sha256": "70337b1a1e41a18190f151512820ba823408c1415b34c9b92c5b925f630e48e9",
+      "locator": "/segment_ends; /files; /hand_schedule; /allowed_retiming"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/requested_paired_reference.npz",
+      "sha256": "c99529fc91f1c47a81539db2a9d8e2a8ae05af248cb1d6a1ec6e18fe6660f489"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/frozen_v4/executed_paired_reference.npz",
+      "sha256": "fc8b4202604b3a42e98cc5070ac477fa02e1c8415f947c84d86ecb7bc52172c2"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261216/t03_s0_lowered_pickup/physical_measurements.json",
+      "sha256": "5b48f1174003ef8ce6b784859e44dcf6652ddaacc363afee2a7c7aea7192d5db"
+    }
+  ],
+  "motion_limitations": [
+    "本次 S0 抓取＋保持诊断成功：353/353 行均由 S0 驱动（7.06 秒），锤子脱离支撑并持续持握。仅验证抓取，整项 t03 未执行，未运行任务判定，也不增加整任务通过数。",
+    "锤子末态抬高 129.64 mm，最高 139.83 mm；最后 0.5 秒最低仍抬高 128.15 mm，25/25 ticks 有手指接触、没有支撑接触。相对手掌位置漂移 7.21 mm、转角漂移 12.56°，属于本次动态持握证据，不是精确姿态跟踪资格。",
+    "相对上一轮，保持 X=−0.510 m、Y=−0.495 m 和腕部姿态，将抓取腕部 Z 降低 10 mm；控制器同时由普通脚本闭合换为 S0 object 模式。高度和控制器同时变化，不能将改善单独归因于降低 10 mm。",
+    "原始请求352行；实际送入S0的参考353行，下探阶段增加1行20ms。保存阶段为接近／下探／获取持握／稳定／抬升／保持；12个边界点只是密集参考的保存样本，不是另行规划的稀疏关键点。",
+    "原完整任务意图：抓取 → 左右侧盖沿轻敲 → 绕柄长轴转90° → 中心轻敲 → 抬起保持。上一轮781行完整预览保留为历史背景；本次只执行S0抓取＋保持，没有把后续动作补成实际轨迹。"
+  ],
+  "motion_unavailable": []
+}

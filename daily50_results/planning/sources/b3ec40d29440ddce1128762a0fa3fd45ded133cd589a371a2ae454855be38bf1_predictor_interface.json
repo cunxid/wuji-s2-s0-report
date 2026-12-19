@@ -1,0 +1,38 @@
+{
+  "schema": "neutral_wrist_predictor_interface.v1",
+  "model": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/bps_wrist_transformer_20261217/all_data60_20261217/model.pt",
+  "model_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+  "training_status": "complete",
+  "epoch": 60,
+  "training_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/bps_wrist_transformer_20261217/all_data60_20261217/training.json",
+  "training_receipt_sha256": "815cfde50155de0d9cf071f402243eeab8ae066163b688d1df905f25f79dd181",
+  "inference_module": "s2.outputs.harness_round.s0skill.tracknet.gap.bps_wrist_transformer_20261217.run",
+  "arguments": "predict --checkpoint MODEL --mesh OBJECT_LOCAL_METRE_MESH --input INPUT.npz --output NEW_OUTPUT.npz",
+  "input": {
+    "object_pose_w": "[N,7] float; world xyz metres + unit quaternion WXYZ,50Hz",
+    "initial_wrist_pose_w": "[7] actual observed floating-wrist root world xyz+WXYZ; not cap palm"
+  },
+  "output": {
+    "object_pose_w": "exact input objectposes",
+    "wrist_pose_w": "[N,7] model predictions world xyz+WXYZ; first row exactly inputinitial",
+    "fps": 50
+  },
+  "palm_to_wrist": {
+    "position": "p_wrist=p_palm\u2212R(q_palm)@D",
+    "orientation": "q_wrist=q_palm",
+    "D_m": [
+      0.00025026079845953794,
+      0.003000002571398403,
+      0.028499901359316116
+    ]
+  },
+  "initial_snapshot": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/initial",
+  "initial_source": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/initial",
+  "scene_sha256": "bd33490e9a3b11f215291311b0dd82b26a8cb2145be2a2ae83b51f6a08750eed",
+  "native_recheck_required": true,
+  "future_wrist_manual_correction_allowed": false,
+  "rollout_window_frames": 128,
+  "continuation": "Each later window uses the preceding predicted endpoint, not source wrist resets",
+  "F": null,
+  "checkpoint_or_S0_training_requested": false
+}

@@ -1,0 +1,887 @@
+{
+  "status": "CLOSED_UNSUCCESSFUL_TASK_ATTEMPT_WITH_TRANSIENT_GRASP_PROGRESS",
+  "start": {
+    "start_utc": "2026-12-17T16:40:44.070212+00:00",
+    "start_monotonic": 2127376.029435756,
+    "deadline_monotonic": 2128576.029435756,
+    "deadline_utc": "2026-12-17T17:00:44.070212+00:00",
+    "authorization": "independent raw MuJoCo T01 attempt; task prompt and original scene/assets only; no harness or existing solution content"
+  },
+  "closed_utc": "2026-12-17T16:55:21.859152+00:00",
+  "closed_monotonic": 2128253.818395241,
+  "within_original_deadline": true,
+  "completed_physics_rollouts": 7,
+  "planning_only_aborts": [
+    {
+      "name": "attempt04",
+      "pid": 2281015,
+      "stop": "Own SIGINT before any mj_step; process exit130, lock released by finally.",
+      "metadata": "artifacts/attempt04/metadata.json",
+      "source": "controller/attempt04.py"
+    }
+  ],
+  "attempts": [
+    {
+      "name": "attempt01",
+      "start_utc": "2026-12-17T16:42:25.963255+00:00",
+      "first_planned_utc": "2026-12-17T16:42:27.949878+00:00",
+      "first_observed_utc": "2026-12-17T16:42:28.283096+00:00",
+      "finish_utc": "2026-12-17T16:42:33.965369+00:00",
+      "wall_seconds": 8.002109582070261,
+      "simulation_seconds": 31.901999999993198,
+      "source": "controller/attempt01.py",
+      "source_sha256": "797f3a6679a069ea26a4ef6b8ac407e21c67be4ddf5741b032ab58ec0a2463b6",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 3988,
+      "qpos_shape": [
+        3988,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 798,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 31.92,
+      "result": "artifacts/attempt01/result.json",
+      "video": "artifacts/attempt01/attempt.mp4",
+      "trace": "artifacts/attempt01/trace.npz",
+      "plan": "artifacts/attempt01/plan.json",
+      "max_height_gain_m": 2.434958301322787e-06,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "No hand-hammer contact. Endpoint IK residuals were6.8\u201321.1cm; hammer stayed still."
+    },
+    {
+      "name": "attempt02",
+      "start_utc": "2026-12-17T16:44:38.166666+00:00",
+      "first_planned_utc": "2026-12-17T16:44:40.797018+00:00",
+      "first_observed_utc": "2026-12-17T16:44:41.140015+00:00",
+      "finish_utc": "2026-12-17T16:44:47.325300+00:00",
+      "wall_seconds": 9.158629024401307,
+      "simulation_seconds": 31.901999999993198,
+      "source": "controller/attempt02.py",
+      "source_sha256": "f11ee7670bc8bacceb53b01dc66d1d77161046ff48e9e64a44a3cb8cb5571319",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 3988,
+      "qpos_shape": [
+        3988,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 798,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 31.92,
+      "result": "artifacts/attempt02/result.json",
+      "video": "artifacts/attempt02/attempt.mp4",
+      "trace": "artifacts/attempt02/trace.npz",
+      "plan": "artifacts/attempt02/plan.json",
+      "max_height_gain_m": 0.06343078022337845,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Accurate endpoint IK, but intermediate hand/table collisions prevented acquisition. Later empty-hand contact knocked the hammer; height peak had no hand contact."
+    },
+    {
+      "name": "attempt03",
+      "start_utc": "2026-12-17T16:46:17.288625+00:00",
+      "first_planned_utc": "2026-12-17T16:46:24.080284+00:00",
+      "first_observed_utc": "2026-12-17T16:46:24.438979+00:00",
+      "finish_utc": "2026-12-17T16:46:31.424678+00:00",
+      "wall_seconds": 14.136048335116357,
+      "simulation_seconds": 37.90400000000036,
+      "source": "controller/attempt03.py",
+      "source_sha256": "09d743b7221ad1525866627e3bb018022d329238bff237f91cfce8f93493d432",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 4738,
+      "qpos_shape": [
+        4738,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 948,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 37.92,
+      "result": "artifacts/attempt03/result.json",
+      "video": "artifacts/attempt03/attempt.mp4",
+      "trace": "artifacts/attempt03/trace.npz",
+      "plan": "artifacts/attempt03/plan.json",
+      "max_height_gain_m": 0.018909984253259404,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Continuous Cartesian acquisition reached correctly. Ring/pinky contacts were same-side without opposing thumb; tool slid toward wrist and slipped.",
+      "dense_plan": "artifacts/attempt03/dense_plan.npz",
+      "dense_plan_sha256": "711e640ec2649e4d925f2e5406941ec698ff98ddb0465af2354a878912d586f0"
+    },
+    {
+      "name": "attempt04b",
+      "start_utc": "2026-12-17T16:49:15.762054+00:00",
+      "first_planned_utc": "2026-12-17T16:49:22.394269+00:00",
+      "first_observed_utc": "2026-12-17T16:49:22.743848+00:00",
+      "finish_utc": "2026-12-17T16:49:29.734999+00:00",
+      "wall_seconds": 13.972940094769001,
+      "simulation_seconds": 37.90400000000036,
+      "source": "controller/attempt04b.py",
+      "source_sha256": "7c7e023dd66904693dbaf34503982b3b38b3df8efb875f8fbb0139b082551689",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 4738,
+      "qpos_shape": [
+        4738,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 948,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 37.92,
+      "result": "artifacts/attempt04b/result.json",
+      "video": "artifacts/attempt04b/attempt.mp4",
+      "trace": "artifacts/attempt04b/trace.npz",
+      "plan": "artifacts/attempt04b/plan.json",
+      "max_height_gain_m": 0.07414857761148763,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Opposing thumb produced a brief supported lift, then the grasp slipped before transport.",
+      "dense_plan": "artifacts/attempt04b/dense_plan.npz",
+      "dense_plan_sha256": "cb96af0a124a8ef0f91030bba482c247b257caa142845b6ceef82b786d38ce3c"
+    },
+    {
+      "name": "attempt05",
+      "start_utc": "2026-12-17T16:51:09.319692+00:00",
+      "first_planned_utc": "2026-12-17T16:51:16.522157+00:00",
+      "first_observed_utc": "2026-12-17T16:51:16.859307+00:00",
+      "finish_utc": "2026-12-17T16:51:23.716270+00:00",
+      "wall_seconds": 14.396572554949671,
+      "simulation_seconds": 37.90400000000036,
+      "source": "controller/attempt05.py",
+      "source_sha256": "3332a43b93edf8666ff498d56fa8245730188e43560c537d7ef0b0b1624a4ae9",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 4738,
+      "qpos_shape": [
+        4738,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 948,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 37.92,
+      "result": "artifacts/attempt05/result.json",
+      "video": "artifacts/attempt05/attempt.mp4",
+      "trace": "artifacts/attempt05/trace.npz",
+      "plan": "artifacts/attempt05/plan.json",
+      "max_height_gain_m": 0.0809802360696622,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Best partial: loaded opposed hand contacts support an airborne hammer around13\u201314s; peak body rise8.10cm. It drops by14.5s and lands on floor. No nail contact.",
+      "dense_plan": "artifacts/attempt05/dense_plan.npz",
+      "dense_plan_sha256": "d880d2f2e3de41e8fa70594db20bcc00a9174eb7cc253067d011a01d9ce38823"
+    },
+    {
+      "name": "attempt06",
+      "start_utc": "2026-12-17T16:52:06.039240+00:00",
+      "first_planned_utc": "2026-12-17T16:52:13.163473+00:00",
+      "first_observed_utc": "2026-12-17T16:52:13.507415+00:00",
+      "finish_utc": "2026-12-17T16:52:20.481559+00:00",
+      "wall_seconds": 14.442316494882107,
+      "simulation_seconds": 38.50200000000109,
+      "source": "controller/attempt06.py",
+      "source_sha256": "9f97b15329ac1322705d7a6d7c4b83d49a9b025998673b01eb81a58c4a7d9bea",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 4813,
+      "qpos_shape": [
+        4813,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 963,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 38.52,
+      "result": "artifacts/attempt06/result.json",
+      "video": "artifacts/attempt06/attempt.mp4",
+      "trace": "artifacts/attempt06/trace.npz",
+      "plan": "artifacts/attempt06/plan.json",
+      "max_height_gain_m": 0.06728695546108387,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Added fingertips-under-handle phase did not stabilize retention; transient supported lift then slip.",
+      "dense_plan": "artifacts/attempt06/dense_plan.npz",
+      "dense_plan_sha256": "d21c99db08d6711f9833e50dfb35dbfdb24a457d3080164f3b4a40f084f9f97b"
+    },
+    {
+      "name": "attempt07",
+      "start_utc": "2026-12-17T16:53:21.227827+00:00",
+      "first_planned_utc": "2026-12-17T16:53:26.961269+00:00",
+      "first_observed_utc": "2026-12-17T16:53:27.310253+00:00",
+      "finish_utc": "2026-12-17T16:53:36.099050+00:00",
+      "wall_seconds": 14.871216360013932,
+      "simulation_seconds": 37.90400000000036,
+      "source": "controller/attempt07.py",
+      "source_sha256": "d208fae211cbd5b58cd44a2b1a3c3d99d5823e3042a847977d324daf6aa98ab8",
+      "source_matches_recorded_sha": true,
+      "trace_samples": 4738,
+      "qpos_shape": [
+        4738,
+        65
+      ],
+      "trace_finite": true,
+      "time_strictly_increasing": true,
+      "video_frames": 948,
+      "video_fps": 25.0,
+      "video_size": [
+        1280,
+        480
+      ],
+      "video_duration_s": 37.92,
+      "result": "artifacts/attempt07/result.json",
+      "video": "artifacts/attempt07/attempt.mp4",
+      "trace": "artifacts/attempt07/trace.npz",
+      "plan": "artifacts/attempt07/plan.json",
+      "max_height_gain_m": 0.0072879203501209355,
+      "max_hammer_top_nail_contacts": 0,
+      "max_hammer_side_nail_contacts": 0,
+      "diagnosis": "Tighter flexed-thumb posture failed to acquire opposed loaded contact. Dense IK path remained within0.08mm; no retained lift or strike.",
+      "dense_plan": "artifacts/attempt07/dense_plan.npz",
+      "dense_plan_sha256": "2f257f8181fecb9e124a19c1c477ed5a23b995f82cce3d1806975b42e4f3c8e4"
+    }
+  ],
+  "best_partial": "attempt05",
+  "latest": "attempt07",
+  "best_partial_observation": "At13.0,13.496 and14.0s offline raw contact checks find loaded thumb and finger contacts and no loaded table contact. Hammer body rises8.10cm, then leaves the hand and falls to floor. This is transient acquisition, not retained transport or task completion.",
+  "latest_observation": "Tighter flexed-thumb posture failed to acquire opposed loaded contact. Dense IK path remained within0.08mm; no retained lift or strike.",
+  "task_effects": {
+    "retained_grasp_through_transport": false,
+    "verified_in_hand_axial_roll": false,
+    "hammer_top_nail_contact": false,
+    "hammer_side_nail_contact": false,
+    "nails_driven_flush": false,
+    "official_grade_run": false
+  },
+  "model": {
+    "mujoco_version": "3.8.0",
+    "nq": 65,
+    "nv": 64,
+    "nu": 54,
+    "nbody": 90,
+    "ngeom": 298,
+    "timestep": 0.002,
+    "integrator": 0,
+    "solver": 2,
+    "iterations": 100,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "environmental_custom_text_present": true,
+    "environmental_hooks_executed": false
+  },
+  "original_scene_and_asset_files_checked": 110,
+  "original_scene_and_assets_unchanged": true,
+  "asset_verification": [
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/base.stl",
+      "sha256": "cfeaae921871390c32503e873cd0bd3eabd27152ea3c1c3a2439af0071b26f9c",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/desktop_base.stl",
+      "sha256": "ed73abdb432a6ce3e6ef26a86cb39b25cbc9fa911d37b0dd4bfb03bb473b0b78",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link1.stl",
+      "sha256": "066cabcf74f2b54ffc4d000691b25f9f600caa60738367e8eab6b09d0797e0fa",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link2.stl",
+      "sha256": "dc19e1951802f4d0c593811ec962d6b7bda24702b2857b9254afb8c4b49455a2",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link3.stl",
+      "sha256": "dca0411ae732ae1082a5e72b42a0d170ef7a30c78b7e0900180af9100621b677",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link4.stl",
+      "sha256": "f7c830917ff21e348f9e8f8af5e7fe49786cd38d5c6142d974601de1f0364c6b",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link5.stl",
+      "sha256": "8c7ed370c73a49d9a7dec5f69f4f81fb304a1500e63abb6d5c5c2c065a74ae8e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link6.stl",
+      "sha256": "79ecb716352f83da7356a68ec1e53c4ce8b950bf6d48a72ae6e1b97d03d8f367",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link7.stl",
+      "sha256": "1b576875759db53bb9cf17372a82a02815cd4ce1ad783de8baf94247cb953ef7",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_arm/meshes/link7_r.stl",
+      "sha256": "bd257a74d4ced298634380be1ecb4b601de20310c9d3e4c1da257c33b977e39b",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_bimanual_v2.xml",
+      "sha256": "d1368cc1d719669b7bb3ac2f4bdb54e9db8197be98ab93d95996ce55e217425f",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_left_v2.xml",
+      "sha256": "8fe78d6474544be93812d2939c693bda7a8aac2310553bfbb8b12dd9b6189a41",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/tianji_wuji2_right_v2.xml",
+      "sha256": "831f7f1abdd0f5484014a13d269f08a281987eb7a49815988c6e424789d63dce",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wrist_fisheye/meshes/wrist_fisheye_flange_assembly.stl",
+      "sha256": "81007ca10b773904635bc1c2eccb35926330765517a73ee4161c3f8258d84a5d",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_attachment/direct_adapter/meshes/Direct-Adapter-Mount-binary.stl",
+      "sha256": "7b2fbf1c998d424bb9023ed711e50a49e47c2da1d27043bfa69a198eb2b928c8",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_distal.STL",
+      "sha256": "88073f1d4223a746dea7aa271abe3a33db72baeb7bcc3c69fe5e67496898b603",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_middle.STL",
+      "sha256": "c7f8ca28f2fa973d4279acd49b07322053eb6dd8404a8f503f43ba8ee1a30c03",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_proximal.STL",
+      "sha256": "bf935ef489598daa56b49cb0ac6aeb5c9b2827ce8476803332f427eecee64c7a",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_index_finger_proximal_abd.STL",
+      "sha256": "49e25d1cf82ae9585cc0473783ed6a1c3253ac01b0c001c9d237c19980fe030e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_distal.STL",
+      "sha256": "e9fbb382b15a11b8f47ad7992722c387e2b917636a154623eb6717d210848ae3",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_middle.STL",
+      "sha256": "1bbeb7aed7685f8cb37f94996bfb53d611f6db7ff3c8cc13e83a7f8d9d6048ab",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_proximal.STL",
+      "sha256": "8094b18da5c57109c90179116dc780c1ee984a957e0ef88cb09e50faa87bb931",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_middle_finger_proximal_abd.STL",
+      "sha256": "9c27f542865f96d5ca0b00e01e8004ecba0860040d8abbd10dc72c980f433a61",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_distal.STL",
+      "sha256": "cdaaf5601c0d8b3ac94da35e6e1ddc5ea21e1593e9a1d7e2988dd97d9a040745",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_middle.STL",
+      "sha256": "c19b3b46d170a87e08beb309307fcbcc11b89fc52061f6d8ad63a6692c0c33d5",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_proximal.STL",
+      "sha256": "df5bbe36bbd592c8913ea3c6c31af5cda0011f801de184815672b2fbe4f429b1",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_pinky_proximal_abd.STL",
+      "sha256": "af1e1a26483fac1b030b3bec7fe6a96b1705c8b1f1410095ecb6fb09751ad641",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_distal.STL",
+      "sha256": "9a6d8d6ff2baa590fce40ad8e29f3d133bb8ef718ef4cfbeb24c71c39512b49e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_middle.STL",
+      "sha256": "48f08ce36e752b1b8c922b93dfc2df9a30270250b8a9aeb62bad890d7f177a37",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_proximal.STL",
+      "sha256": "6379c0f29351b3a59fbc80cdab021a441710050bfc000aa83d315f91884a5204",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_ring_finger_proximal_abd.STL",
+      "sha256": "6190e180e0f58f745b709eb9feb6dd822affb69827a9f9ad9791d2fbf57b1534",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_distal.STL",
+      "sha256": "fc9ca88a403dedbe2afa8fd25fe1c622d986bc290cab2803cfd6806198e00e75",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_middle.STL",
+      "sha256": "33cafea989a21445ceb51fee5bc6777b23c6ded88183ad2103946108efdbc292",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_proximal.STL",
+      "sha256": "115227446584dd51e3ae77113063f97dc9e88cf4ce5db201eef2b81c17dd939c",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_thumb_proximal_abd.STL",
+      "sha256": "3528478e63b18ee73b4170d03b6cf2df5bbf00f31bca2c1b03eccdfde0f5caa4",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/left/l_wrist.STL",
+      "sha256": "b37d7bbcb3c8888e7179f27e8c87e436358adad9cf30d7cb86bc46ee696a7ee8",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_distal.STL",
+      "sha256": "778ca04891678c9d124817cb66d74c5deb0d00bff78d927f15fa26a8a2585a1b",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_middle.STL",
+      "sha256": "dc42d5c512f1d124fe7160f78e72c11161053e794036a80963a8f4a4492f01cf",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_proximal.STL",
+      "sha256": "0f924f11cf7ce9a431ca3f2395762e65cc44a036128a2ccb80638996b64c8a06",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_index_finger_proximal_abd.STL",
+      "sha256": "f46cf96ed29ab98143a43eb4aee0cc727a739b8f2e104e54896f8d2c5570927c",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_distal.STL",
+      "sha256": "e3097f0b48ccc87ea371b71a4fca9a94f09f84aff25a3fd0f757699eaeacf787",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_middle.STL",
+      "sha256": "f9294d81a3795fd63a55abf0c00ca43326a09b8e43b8308fc92135e0ae9fdb07",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_proximal.STL",
+      "sha256": "9b552c22b645272ed0f2a3728cbf3fd5c2cb9541c2d6970521e94394cf17bc29",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_middle_finger_proximal_abd.STL",
+      "sha256": "ff459d71637c3a5fddac62f85f86c485f273ab079092233a9a29d0affb9db502",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_distal.STL",
+      "sha256": "1ffc4d7591623a895d81de76c0db30af2199d64e4506371dd561829989461390",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_middle.STL",
+      "sha256": "12466b870cf8cc47aacdc02a535474d65bce3bf128840a8e471c4fede43d57ee",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_proximal.STL",
+      "sha256": "6a5696573c69e37467e3ba3b722d92ecd0078f0e18ae8e1e2c49ad118800ea8b",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_pinky_proximal_abd.STL",
+      "sha256": "321e9e615166eab4cd87ad4bc8609a7c19944fd7200f957d11bb020fa255bb72",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_distal.STL",
+      "sha256": "8659910ddc8b5275576363946a337f13cd60cde3abdda091adf58a7948547be3",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_middle.STL",
+      "sha256": "c7cbabcc9dfe6eba74af3255554757b4d18d49566711eb6717f7e656ac882002",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_proximal.STL",
+      "sha256": "650b7aac177e26a2d42cc7f14aee79d3e4a9d344e8de688e2b6fb18ba5bdf50b",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_ring_finger_proximal_abd.STL",
+      "sha256": "1a90fcaa2aae3569d8343d4be31a489d630d302f3a0feebc531fc60a9dd2a2fb",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_distal.STL",
+      "sha256": "f19c6077ca17e52f2801593880684c0347370669e9661d47c163f0b56eea99e4",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_middle.STL",
+      "sha256": "d14ddc9d7ce2543ab14a59dd456eef8aaa5cebe0d4bafd61dd412a0b18938ddb",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_proximal.STL",
+      "sha256": "e5f4c7dbffeddf626e5d6c7883e10a6c1de0e2d8213a9122dba5ee29a488345f",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_thumb_proximal_abd.STL",
+      "sha256": "d9e28b15b054ede554f23524c32f430fefa3622eb9fa10016c39fec10a2638e8",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/HandsOn/handson/handson/sim/envs/xmls/wuji_hand2/meshes/right/r_wrist.STL",
+      "sha256": "748cf6a16bc5bfedf9c7e2ee489459f726740680db1449221133be570f9ee505",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_00.stl",
+      "sha256": "75aec00da1e87325531ef5e6016f9e12737ddf593cef3e72ca0dd81f7378bc69",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_01.stl",
+      "sha256": "cfe59c4110de5acd9147f6cefec0f917e0ba24e8f85fb1d0b13e03be85c43f81",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_02.stl",
+      "sha256": "55fdd6334b1dedc72ec6c5c19e9b7bc74853465d29e70b11dc33188a1935252a",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_03.stl",
+      "sha256": "c1b5942a9c96ceab65b92c89c6016626132f35d15f857465bee056f18500032d",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_04.stl",
+      "sha256": "c389745079a88e274155f77224ab38001eba507c3f364108f8c31a6b690550d7",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_05.stl",
+      "sha256": "647053a2d2a1da2f5b5cdcd0a94229d01b5d95d77de732a9c4efdcb30aed0439",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_06.stl",
+      "sha256": "bd53e1ac362ea22f2e70461b28d232a2637d73aa8b2afb20d87e698da7f31ae1",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/collision_07.stl",
+      "sha256": "d074baedf073da01579ea1d6af2d6bf1ad65742ea7317a7ba9c1d66d64d9a496",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/visual_hires_handle.stl",
+      "sha256": "c6302b8496d40ce921d3c05b10880cf8395d8b1e3a851db0fe65636456a60dfd",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/objects/d50_hammerS/visual_hires_head.stl",
+      "sha256": "7dd1cdd99de74b52706e724ec045fdd3df32baa28643aacee1feac3266f9e7b5",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_floor.obj",
+      "sha256": "9a704f1f24b1f8787490442e9f8004815ae39a3268896cf66cab5b085b45a34c",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_pano.png",
+      "sha256": "d9e0b242206b1a7e9c8c6dfb3d1e14d53364fe525b157abbdd51354ed7870840",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/dome_wall.obj",
+      "sha256": "a74388bf35cb4e6994cd36a23112144ead92fa63b1ca499050560a07bf0a5dcd",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_bench_vice_01_0.obj",
+      "sha256": "6e3302b6022748c78434b02811eec29f1be0b2b4584a65fb87159c8db9c26e75",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_bench_vice_01_0.png",
+      "sha256": "634e8afd46bf673b46f32f023c6c594bd422dcfbef0a89166e121b1d14d808a4",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_cleaner_tin_01_0.obj",
+      "sha256": "d43a4dcc586bfef306364382539adef675c7a8847627dd635a022bcd437d5c2f",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_cleaner_tin_01_0.png",
+      "sha256": "7228d424de71d52e6e416ed1e488c74022ad32463abdc7b1ddb073091061e277",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_combination_wrench_0.obj",
+      "sha256": "09151eaaeaefbc2e03bddc3319a0ca033bc99b008a8eeef706776f798ea44cf7",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_combination_wrench_0.png",
+      "sha256": "b70fd35c3e6261b6ec6eafab2391c153122a61c972415d67f9c0ff5b3ca000a7",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_garden_gloves_01_0.obj",
+      "sha256": "bd6b9b5323a1f7f95e47a2e6ba1c05ae397945263e08f016c32c76f742a1610e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_garden_gloves_01_0.png",
+      "sha256": "ae440f5ed23188a1549cda13d60a3a5f1f292704c229356cdced7d0cdea1f576",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_hand_plane_no4_0.obj",
+      "sha256": "c9b321451934468976221766e971171de4e98aea8f6dbbd405bca8dbec49f35e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_hand_plane_no4_0.png",
+      "sha256": "722fed253af2350f70e615749267d1c921c902a3faba4663c955f9356852c04a",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_handsaw_wood_0.obj",
+      "sha256": "26ca46b7183bde357629491184da52078fb442aa47b070325dc04d2c30dc2b9e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_handsaw_wood_0.png",
+      "sha256": "d9efc33e27bb3fee157d80a1f4f7fe9ef708e0bf14805aca2ff0520b4be69455",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_measuring_tape_01_0.obj",
+      "sha256": "d5b1ce6e9ccd2a341b50dd7864eae7ce33fa27814a588ff08cfd36956a1eb671",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_measuring_tape_01_0.png",
+      "sha256": "42afca6853e74d12d56550d5b33cdbcdfd0bd73d69ef710bc6365564fd8e82b5",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_metal_toolbox_0.obj",
+      "sha256": "1e577a4b3b193ba6b0b1bd072206d7310ab2f716c913287d64bcf85543baf4df",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_metal_toolbox_0.png",
+      "sha256": "7c1554afc7c3ef5c04057e64214149221d9a5e3f46f090855b4edbee5f965795",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_pliers_0.obj",
+      "sha256": "87011c057b6b6949e40a5f18351ca0fd9632489e6740516069a6ec349ab1146f",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/m_pliers_0.png",
+      "sha256": "7d2af197856a3d17ff5365ac4e72dec6e6590f6fc4536ffa2638104d54419c24",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg1.obj",
+      "sha256": "9f7546cbaf7ee44dce2b894ef1ba3883973177ea78ebd928f2f9995ad346ee02",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg2.obj",
+      "sha256": "f65d469ed1c09435e28729faff39d82acd7dde6c9ca3e8108420ee4dfaec60ff",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg3.obj",
+      "sha256": "9b987b2be4b509c0299deb6df49b8a7917d6a8ce32d7a897f0457a984ffac34e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_leg4.obj",
+      "sha256": "d719e6c36dd71e243f6991bb145524f4e840bee165211a3d5bab71ad268a0127",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_long1.obj",
+      "sha256": "de489301717e5b1d5c524eaa5025c411b0a2bb5fecab591eb2db6052e9d5ff32",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_long2.obj",
+      "sha256": "bb584f40ee4754757380fa519a760349e810de4a09c2aaebf818826156c89a0e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_side1.obj",
+      "sha256": "f1cd5e50c7d639a0d4ad7b682aaaa6427e6bfdfd27ae05b47af4bf8ff87abe8e",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_rail_side2.obj",
+      "sha256": "298534b882d1a17a99a5ccf4b54680e3f88c8fab5e3b669920c2e30600ce2e03",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_shelf.obj",
+      "sha256": "1cdf8a8ee3e7171fc2517968c735922537ba6f5c64dca7993bbeaafdc976c44c",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_long1.obj",
+      "sha256": "cb9e04462ba048eff14ea90b5194ced4d8520ab93259c4a978f082847748aefc",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_long2.obj",
+      "sha256": "fbe994e05b91377a706f60e97b8c9cbc71a8cf7f5999b195c007ce6998637a6f",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_side1.obj",
+      "sha256": "b6ceafda24d3794094aacf67875219d34eac2e5584009c3557180158b22cfece",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_stretcher_side2.obj",
+      "sha256": "01c302396ecb5d31a9a5744a125f61a89457f8c5629638d7a75e1210d689a315",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/slab_table_top.obj",
+      "sha256": "7683096d935480f278780526839b418d6feda6f907efc79b3c81c56b4fc21b82",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_bench_top.png",
+      "sha256": "2a1796e1328fe6d5b3f9e9738f286b3f848cda8e3c7315631330022724b29449",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_floor_concrete.png",
+      "sha256": "d79ca7c180675adadd932d0daf4f36d71516dc4a89e036a47d790e42e7c84fbf",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_frame_steel.png",
+      "sha256": "266bc75f475f556183de2cf3e4abb9618801c99a768d339d8596f9cca4113844",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_kit_workshop/tex_shelf_ply.png",
+      "sha256": "ec288f8c05cd0bd1b2ea469806a9d8845d5be5ff2c654a9ffecb9f11bd98c2a7",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_pine_offcut/pine_native.png",
+      "sha256": "22da35f6bcf9fdf2cc6234e17a48796989fdbbd3a2f9327f72a96a10535e3100",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_t01_wood_block/block.obj",
+      "sha256": "79e8c2306c395afb6b71c7715e79c7359c5251db3891b5b1ab6548f27a0f1454",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/assets/props/d50_t01_wood_block/block_albedo.png",
+      "sha256": "cf1a5fbb86786d70e27d5d5f8c2ad509d7088a663130faf7ca1088a0a96652b4",
+      "matches_original": true
+    },
+    {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/benchmark/InHouse/daily50/t01_hammer_nail/scene.xml",
+      "sha256": "1d8e2520232fef5c534301f8689aa9c24b8d036424ddf112ccaf111856dd4cf5",
+      "matches_original": true
+    }
+  ],
+  "sources_match_recorded_sha": true,
+  "all_recordings_finite": true,
+  "active_task_controller_or_video_processes": [],
+  "all_task_processes_closed": true,
+  "coordination_lock_available_and_released_after_check": true,
+  "completed_exec_sessions": [
+    6001,
+    89591,
+    88844,
+    22894,
+    64838,
+    28671,
+    17590
+  ],
+  "interrupted_exec_sessions": [
+    65171
+  ],
+  "pid_recording_limitation": "Launch PID was not logged for completed rollouts; completion is evidenced by tool process exits, finalized recordings and absence of task controller/video processes at closeout. Interrupted04 PID2281015 was verified directly before SIGINT.",
+  "limitations": [
+    "Raw MuJoCo only; embedded environmental hooks never executed, so task-state effects are not equivalent to the benchmark runtime.",
+    "Initial broad scene.xml read accidentally exposed custom text. This was disclosed immediately; no custom conditions/values were used in controller or grading.",
+    "No harness, existing solution content, trained policy, prior trajectory, probe or scoring rule was read or imported. Required AGENTS content was read.",
+    "No official success criterion was evaluated; all claims are physical observations.",
+    "Attempt01 cached pose/render state lags qpos by one2ms step; qpos is canonical for replay. Later attempts synchronize pose caches.",
+    "Attempt03 endpoint IK summary fields were computed before dense-plan endpoint rewrite; dense-plan errors and offline FK are authoritative. Corrected in04b onward.",
+    "Attempts05/06 loaded-force channels precede the next ctrl assignment and opposition did not explicitly require distinct bodies; contact_details.json provides conservative offline checks. Attempt07 fixes both measurement semantics.",
+    "Contact-count entries can include inactive margin contacts; multiple entries alone do not demonstrate retained grasp."
+  ],
+  "concrete_next_change": "A new separately authorized experiment should use fingertip feedback to maintain physical opposed contact as the handle slips/rotates, with a sustained airborne grasp gate before transport. The present batch stops after07; no further tuning or environmental hook integration was attempted."
+}

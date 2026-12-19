@@ -1,0 +1,188 @@
+{
+  "question": "Does94-degree difference between donor O0 and current O0 imply another missing object-local transform?",
+  "conclusion": "No evidence of a missing C_OBJ in the current body-frame geometry path. Difference is physical world pose of the same body-local mesh. The legacy C forces current object orientation to donor orientation; applying it without inverse-transforming the mesh changes represented geometry. In shown=thing the source explicitly replaces C with identity.",
+  "legacy_C_matrix": [
+    [
+      -0.06897408927075017,
+      -0.029509628323572647,
+      -0.9971819076003511,
+      -2.4922980346175905e-12
+    ],
+    [
+      -0.04528495258705062,
+      0.9986246823508046,
+      -0.026420008874765748,
+      1.673284670544728e-10
+    ],
+    [
+      0.9965901103655699,
+      0.04333503935568445,
+      -0.07021557010793344,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "legacy_C_rotation_deg": 94.03021257965207,
+  "legacy_C_translation_m": [
+    -2.4922980346175905e-12,
+    1.673284670544728e-10,
+    0.0
+  ],
+  "native_current_object_matrix": [
+    [
+      0.9997768001977301,
+      0.014891214115948424,
+      0.01498671173210576,
+      -0.09640824794769287
+    ],
+    [
+      0.014985049628134236,
+      0.00022319539330012406,
+      -0.9998876929292904,
+      -0.053965013474226
+    ],
+    [
+      -0.014892886692331074,
+      0.9998890948130046,
+      -6.41819930535803e-12,
+      0.01873830147087574
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "native_donor_reset_object_matrix": [
+    [
+      -0.05469743349375128,
+      -0.013982858071285853,
+      -0.9984050633131599,
+      -0.09640824794769287
+    ],
+    [
+      -0.9975218737931574,
+      -0.04354948734055536,
+      0.05525896720499579,
+      -0.053965013474226
+    ],
+    [
+      -0.04425270696109618,
+      0.9989534132443479,
+      -0.01156616159675583,
+      0.018738301638222765
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "current_crossbar_axis_world": [
+    0.01498671173210576,
+    -0.9998876929292904,
+    -6.41819930535803e-12
+  ],
+  "source_crossbar_axis_world": [
+    -0.9984050633131599,
+    0.05525896720499579,
+    -0.01156616159675583
+  ],
+  "pose_only_C_same_index_mesh_vertex_displacement_max_m": 0.18209143743714312,
+  "pose_only_C_same_index_mesh_vertex_displacement_mean_m": 0.13290061068504877,
+  "paired_C_and_inverse_mesh_world_vertex_max_error_m": 5.732467154385379e-17,
+  "saved_native_rows_no_C_object_rotation_matrix_max_error": 1.6857739069060012e-07,
+  "saved_native_rows_vs_legacy_C_rotation_error_deg_range": [
+    94.03020878575458,
+    94.030215934209
+  ],
+  "training_vs_current_mesh_surface_comparison": {
+    "method": "Exact point-to-triangle nearest distance at every unique mesh vertex in both directions, chunked standard trimesh routine. This is not a full continuous surface Hausdorff certificate.",
+    "native_unique_vertices": 390,
+    "current_vertices": 1554,
+    "native_vertices_to_current_triangles_max_m": 4.5364680191732995e-08,
+    "current_vertices_to_native_triangles_max_m": 2.2934818887083506e-05
+  },
+  "legitimate_body_frame_relabeling": "If O_new=O C, then v_new=C^\u22121 v and BPS must be recomputed from that transformed mesh. W remains the same world pose. O_new v_new=O v exactly. This is unnecessary here because the current mesh was independently reconstructed in the current body frame.",
+  "source_chain": {
+    "bind": "cosim.py1206-1213: C=(T_h2m O_current)^\u22121 O_source; shown==thing overrides it toI.",
+    "perception": "cosim.py2134-2138: sensed object becomes T_h2m O_current C.",
+    "reference": "skill_server.py653-661: track reference becomes T_h2m O_plan (minus env_origin), then relative to W; no C.",
+    "mesh": "operator/infer.py31-41 resolves object_geometry_binding descriptor visual_mesh_file; train.py mesh_bps consumes its body-frame vertices unchanged, except BPS center/radius feature normalization."
+  },
+  "live_value_limit": "No native simulation was executed in B; the exact live SHOWN/C_OBJ value must come from an allowed startup receipt. Saved hypothetical reference rows independently implement C=I.",
+  "physical_axes_same_mesh": {
+    "current": {
+      "shaft_axis_toward_end_world": [
+        -0.9997768001977301,
+        -0.014985049628134236,
+        0.014892886692331074
+      ],
+      "crossbar_axis_world": [
+        0.01498671173210576,
+        -0.9998876929292904,
+        -6.41819930535803e-12
+      ],
+      "body_plane_normal_world": [
+        0.014891214115948424,
+        0.00022319539330012406,
+        0.9998890948130046
+      ],
+      "shaft_elevation_deg": 0.8533310987520604,
+      "crossbar_elevation_deg": -3.677357322708118e-10,
+      "body_plane_normal_tilt_from_up_deg": 0.8533310987515079,
+      "gravity_in_object_axes": [
+        0.014892886692331074,
+        -0.9998890948130046,
+        6.41819930535803e-12
+      ]
+    },
+    "source": {
+      "shaft_axis_toward_end_world": [
+        0.05469743349375128,
+        0.9975218737931574,
+        0.04425270696109618
+      ],
+      "crossbar_axis_world": [
+        -0.9984050633131599,
+        0.05525896720499579,
+        -0.01156616159675583
+      ],
+      "body_plane_normal_world": [
+        -0.013982858071285853,
+        -0.04354948734055536,
+        0.9989534132443479
+      ],
+      "shaft_elevation_deg": 2.536321614656831,
+      "crossbar_elevation_deg": -0.662707020946619,
+      "body_plane_normal_tilt_from_up_deg": 2.6215801017293483,
+      "gravity_in_object_axes": [
+        0.04425270696109618,
+        -0.9989534132443479,
+        0.01156616159675583
+      ]
+    }
+  },
+  "gravity_in_object_direction_difference_deg": 1.8088899424906877,
+  "historical_same_geometry_binding_filtered": {
+    "file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/loader_binding.json",
+    "selected_values": {
+      "mesh_sha256": "45167ea9fa631d277abe5472ebf08fc38b0cbb56a427a4a7947ac8244145c869",
+      "startup_env.S0_SHOWN": "thing",
+      "startup_env.S0_SHOWN_ASSET": "scene_geometry/45167ea9fa631d277abe5472ebf08fc38b0cbb56a427a4a7947ac8244145c869",
+      "surface_bank.entry.mesh_sha256": "45167ea9fa631d277abe5472ebf08fc38b0cbb56a427a4a7947ac8244145c869",
+      "surface_bank.entry.sampling_mesh_sha256": "45167ea9fa631d277abe5472ebf08fc38b0cbb56a427a4a7947ac8244145c869",
+      "provenance.source_parts[0].source_sha256": "f112073617db1d29ae21b44ceda875d026c6686b1f36a010197deaf7478b105d",
+      "provenance.source_parts[1].source_sha256": "22d60a8efeb0af7cbee9712f76a4852cabfc564aefe3bef4f1e5822509b99776",
+      "provenance.source_parts[2].source_sha256": "164e171f0713dc607f43e7b8d0bc5eb8ee1c3debf090660c13087a85d0c524de"
+    },
+    "scope": "Historical integration configuration only; B itself has no live runtime."
+  }
+}

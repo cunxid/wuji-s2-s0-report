@@ -1,0 +1,633 @@
+{
+  "task_id": "t09",
+  "state": "closed_incomplete",
+  "local_only": true,
+  "operator_approved": true,
+  "t_shape_execution": true,
+  "report_directory": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/report",
+  "preservation_baseline": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/report/preservation_baseline.json",
+  "refresh_board": true,
+  "shape_history_url": "t09_cylinder_v9_20261217.html",
+  "restoration_history_url": "t09_t_shape_v10_restoration.html",
+  "source_pins": [
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/public_initial.json",
+      "sha256": "6c8799d576704adfcec9f4105273f41fe1a55f901b42a69ea5360fc02fc1e429"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/geometry.json",
+      "sha256": "0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/geometry_arrays.npz",
+      "sha256": "4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/images/head_rgb.jpg",
+      "sha256": "45b355706cd8696e7e4e32cfb1039ee76cbfe9423fe6f6ecbe2a2ce94a69ba6d"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+      "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+      "locator": "/stages"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/paired_references.json",
+      "sha256": "34ffa61932454656ee8584d9a2e9004a18357de3202b320dc58f26d5356d1691",
+      "locator": "/status; /exact_s0_rows"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/plan.json",
+      "sha256": "cfd9f473386e5efd6312aacaff901144a2d4631cc014b094484ac734c9e15fc4",
+      "locator": "/admission; /execution; /limits"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/program.py",
+      "sha256": "b3d09d1cbe8020e3c7e3536ae65af0dce6c13c7710d290d56cce8dea51d0c7ae",
+      "locator": "frozen one-call guard program"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/freeze.json",
+      "sha256": "f2ae7bc57e5f4b4258687a9e7cfa5d5f97c489897d0bd4309169cc6005cd5a76",
+      "locator": "final immutable source hashes"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public_result.json",
+      "sha256": "10c96d7a694d165177fbe798dc9d48f6314022205883b9fc38c5eaeb24d87d06"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/execution/runs/owner_t09_t_shape_once_20261217/20261217T033038Z-17bd8a2e/record.npz",
+      "sha256": "60ddd01de704c9a06f7a9b5410c8e651ae3426449965cbc39a9a9ece5cff4389",
+      "rows": 0
+    }
+  ],
+  "views": [
+    {
+      "id": "t_shape_once_intent",
+      "label": "完整意图链 · 48 个物体锚点（非可执行轨迹）",
+      "kind": "planned",
+      "attempt_id": "t09_t_shape_once_20261217",
+      "scope": "latest_saved_intent_only",
+      "url": "daily50_results/motion/viewer.html?data=t09_t_shape_once_intent.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json"
+      ],
+      "frames": 48,
+      "source_frame_count": 48,
+      "limitations": [
+        "11 个阶段、48 个原样保存的物体意图锚点；只用于逐点检查，不是可执行轨迹。",
+        "只有第 1 点的腕部与物体姿态来自 tick-zero 观测；其余 47 点的腕部不可用，不补造、不插值。",
+        "27 个转动目标只表达物体意图；没有配对腕部、入口关节或手指参考，编译的 S0 行数为 0。",
+        "所有阶段时间只是意图估计；不能据此推断普通技能、S0、接触、支撑或释放已经执行。",
+        "阀门、桶和台面保持公开初始姿态，不模拟开阀、流水或水位增长。"
+      ],
+      "inspection_kind": "explicit_keypoints"
+    },
+    {
+      "id": "t_shape_once_initial",
+      "label": "本次 T 形 v10 · tick-zero 初始观测",
+      "kind": "planned",
+      "attempt_id": "t09_t_shape_once_20261217",
+      "scope": "latest_public_geometry",
+      "url": "daily50_results/motion/viewer.html?data=t09_t_shape_once_initial.json.gz",
+      "source_paths": [
+        "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/geometry.json"
+      ],
+      "frames": 1,
+      "source_frame_count": 1,
+      "limitations": [
+        "T 形 v10 本次初始静态观测；不是实际运动记录。",
+        "唯一程序调用已关闭，0 ticks，不重试。"
+      ],
+      "inspection_kind": "object_only"
+    }
+  ],
+  "videos": [],
+  "task_patch": {
+    "status": "incomplete",
+    "status_label": "唯一调用已关闭 · 运行时错误 · 0 ticks",
+    "scene_version": 10,
+    "task_version": 10,
+    "latest_attempt": {
+      "id": "t09_t_shape_once_20261217",
+      "kind": "single_native_program_invocation_blocked_before_motion",
+      "summary": "T 形 v10 唯一程序调用已结束：完成两次只读观测／定位调用后，第 4 行因 NameError（next 不可用）停止，尚未调用 plan_grasp_scripted。0 ticks、0 次物理任务执行、0 个 S0 入口；任务未完成，不重试。",
+      "motion_ticks": 0,
+      "occurred_at": "2026-12-17T03:30:45.986179+00:00",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/execution/runs/owner_t09_t_shape_once_20261217/20261217T033038Z-17bd8a2e/record.npz",
+        "sha256": "60ddd01de704c9a06f7a9b5410c8e651ae3426449965cbc39a9a9ece5cff4389",
+        "rows": 0
+      },
+      "source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public_result.json",
+        "sha256": "10c96d7a694d165177fbe798dc9d48f6314022205883b9fc38c5eaeb24d87d06"
+      },
+      "plan_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+          "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+          "locator": "/stages"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/paired_references.json",
+          "sha256": "34ffa61932454656ee8584d9a2e9004a18357de3202b320dc58f26d5356d1691",
+          "locator": "/status; /exact_s0_rows"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/plan.json",
+          "sha256": "cfd9f473386e5efd6312aacaff901144a2d4631cc014b094484ac734c9e15fc4",
+          "locator": "/admission; /execution; /limits"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/program.py",
+          "sha256": "b3d09d1cbe8020e3c7e3536ae65af0dce6c13c7710d290d56cce8dea51d0c7ae",
+          "locator": "frozen one-call guard program"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/freeze.json",
+          "sha256": "f2ae7bc57e5f4b4258687a9e7cfa5d5f97c489897d0bd4309169cc6005cd5a76",
+          "locator": "final immutable source hashes"
+        }
+      ],
+      "task_version": 10,
+      "physical_success": false,
+      "automatic_success": null,
+      "automatic_status": "not_evaluated",
+      "first_failure_phase": "restricted_program_object_selection_before_grasp_planning",
+      "error_type": "NameError",
+      "error_message": "program execution failed: NameError: name 'next' is not defined",
+      "failure_line": 4,
+      "record_rows": 0,
+      "live_grasp_plan_calls": 0,
+      "motion_api_calls": 0,
+      "task_program_invocations": 1,
+      "physical_task_execution_count": 0,
+      "s0_prepared_intervals": 0,
+      "s0_entry_count": 0,
+      "source_video_status": "absent_zero_motion_rows",
+      "preflight_evidence_scope": "较早零 tick 抓取预检曾因法兰净空 1.266 mm 小于 5 mm 被拒绝；这是独立的预检证据，不是本次原生程序的首个失败。"
+    },
+    "best_result": null,
+    "best_comparison": null,
+    "execution_policy": {
+      "maximum_task_program_invocations": 1,
+      "retries_allowed": false,
+      "task_program_invocations": 1,
+      "physical_task_executions": 0,
+      "motion_api_calls": 0,
+      "live_grasp_plan_calls": 0,
+      "state": "closed_no_retry"
+    },
+    "thumbnail": {
+      "url": "thumbnails/t09_t_shape_once_initial.jpg",
+      "kind": "public_initial_observation",
+      "attempt_id": "t09_t_shape_once_20261217",
+      "sha256": "45b355706cd8696e7e4e32cfb1039ee76cbfe9423fe6f6ecbe2a2ce94a69ba6d",
+      "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/images/head_rgb.jpg",
+      "provenance": "simulator_ground_truth",
+      "scene_version": 10
+    },
+    "motion_sources": {
+      "latest_plan": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+          "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+          "locator": "/stages"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/paired_references.json",
+          "sha256": "34ffa61932454656ee8584d9a2e9004a18357de3202b320dc58f26d5356d1691",
+          "locator": "/status; /exact_s0_rows"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/plan.json",
+          "sha256": "cfd9f473386e5efd6312aacaff901144a2d4631cc014b094484ac734c9e15fc4",
+          "locator": "/admission; /execution; /limits"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/program.py",
+          "sha256": "b3d09d1cbe8020e3c7e3536ae65af0dce6c13c7710d290d56cce8dea51d0c7ae",
+          "locator": "frozen one-call guard program"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/freeze.json",
+          "sha256": "f2ae7bc57e5f4b4258687a9e7cfa5d5f97c489897d0bd4309169cc6005cd5a76",
+          "locator": "final immutable source hashes"
+        }
+      ],
+      "latest_record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/execution/runs/owner_t09_t_shape_once_20261217/20261217T033038Z-17bd8a2e/record.npz",
+        "sha256": "60ddd01de704c9a06f7a9b5410c8e651ae3426449965cbc39a9a9ece5cff4389",
+        "rows": 0
+      },
+      "best_record": null,
+      "public_geometry": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/geometry.json",
+          "sha256": "0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/geometry_arrays.npz",
+          "sha256": "4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5"
+        }
+      ]
+    },
+    "public_execution_facts": {
+      "completed_readonly_tools": [
+        "get_observation",
+        "locate_objects"
+      ],
+      "public_api_calls_count": 2,
+      "task_program_invocations": 1,
+      "physical_task_execution_count": 0,
+      "live_grasp_plan_calls": 0,
+      "motion_api_calls": 0,
+      "record_rows": 0,
+      "ticks": 0,
+      "s0_prepared_intervals": 0,
+      "s0_entry_count": 0,
+      "first_failure_phase": "restricted_program_object_selection_before_grasp_planning",
+      "error_type": "NameError",
+      "error_message": "program execution failed: NameError: name 'next' is not defined",
+      "failure_line": 4,
+      "source_video_status": "absent_zero_motion_rows",
+      "retry": false,
+      "resource_or_time_failure": false
+    }
+  },
+  "best_selection_reason": "当前 T 形 v10 只有这一次程序调用，因运行时错误停在运动之前，没有已完成物理阶段或成功最佳结果。T 形恢复时静态证据及旧圆柱 v9 的最佳部分进展和完整历史保持独立。",
+  "planning": {
+    "attempt_id": "t09_t_shape_once_20261217",
+    "owner_revision": "20261217",
+    "scope": "保存完整任务意图；本次冻结程序只计划调用一次抓取准入检查，但在其之前因 next 不可用停止。实际 plan_grasp_scripted 调用数 0，后续运动均未到达。",
+    "sources": [
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/paired_references.json",
+        "sha256": "34ffa61932454656ee8584d9a2e9004a18357de3202b320dc58f26d5356d1691",
+        "locator": "/status; /exact_s0_rows"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/plan.json",
+        "sha256": "cfd9f473386e5efd6312aacaff901144a2d4631cc014b094484ac734c9e15fc4",
+        "locator": "/admission; /execution; /limits"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/program.py",
+        "sha256": "b3d09d1cbe8020e3c7e3536ae65af0dce6c13c7710d290d56cce8dea51d0c7ae",
+        "locator": "frozen one-call guard program"
+      },
+      {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/freeze.json",
+        "sha256": "f2ae7bc57e5f4b4258687a9e7cfa5d5f97c489897d0bd4309169cc6005cd5a76",
+        "locator": "final immutable source hashes"
+      }
+    ],
+    "saved_skills": [
+      {
+        "step": 1,
+        "name": "grasp_scripted",
+        "api_names": [
+          "grasp_scripted"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "抓住 T 形横杆并抬升",
+        "instruction": "原任务意图是抓取横杆；本次程序在第 4 行运行时错误停止，尚未调用 plan_grasp_scripted，也没有调用抓取运动 API。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/0"
+      },
+      {
+        "step": 2,
+        "name": "hold + estimate_in_hand",
+        "api_names": [
+          "hold",
+          "estimate_in_hand"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "确认稳定持握",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/1"
+      },
+      {
+        "step": 3,
+        "name": "lift",
+        "api_names": [
+          "lift"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "抬高避让",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/2"
+      },
+      {
+        "step": 4,
+        "name": "move_to_pose",
+        "api_names": [
+          "move_to_pose"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "柄部朝下并搬到阀门上方",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/3"
+      },
+      {
+        "step": 5,
+        "name": "tool_contact_path",
+        "api_names": [
+          "tool_contact_path"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "工作端套住阀帽",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/4"
+      },
+      {
+        "step": 6,
+        "name": "execute_inhand_interval",
+        "api_names": [
+          "execute_inhand_interval"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "s0",
+        "title": "S0 转动三圈（未生成）",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/5"
+      },
+      {
+        "step": 7,
+        "name": "tool_contact_path",
+        "api_names": [
+          "tool_contact_path"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "抬起退出阀门",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/6"
+      },
+      {
+        "step": 8,
+        "name": "move_to_pose",
+        "api_names": [
+          "move_to_pose"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "恢复横放并返回台面",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/7"
+      },
+      {
+        "step": 9,
+        "name": "set_down(release=False)",
+        "api_names": [
+          "set_down"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "降低至台面支撑",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/8"
+      },
+      {
+        "step": 10,
+        "name": "release_in_place",
+        "api_names": [
+          "release_in_place"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "松手并退出",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/9"
+      },
+      {
+        "step": 11,
+        "name": "hold + get_observation",
+        "api_names": [
+          "hold",
+          "get_observation"
+        ],
+        "skill_labels": [],
+        "name_basis": "saved_intended_names_not_compiled",
+        "controller": "ordinary",
+        "title": "有界等待并观察水位",
+        "instruction": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "sha256": "8a74f9e40ff47a564b62c6a254df60ef904348de7f47ffa299264d2cb208547e",
+        "locator": "/stages/10"
+      }
+    ],
+    "steps": [
+      {
+        "title": "抓住 T 形横杆并抬升",
+        "controller": "ordinary",
+        "description": "原任务意图是抓取横杆；本次程序在第 4 行运行时错误停止，尚未调用 plan_grasp_scripted，也没有调用抓取运动 API。",
+        "details": [
+          "意图估计 0–8 秒，不是已生成轨迹的时间。",
+          "3 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Plan admission, then retained lift and whole-key support separation; refusal stops before motion."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/0"
+      },
+      {
+        "title": "确认稳定持握",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 8–9 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Retained object, support separation, stable measured object-to-palm transform and contact evidence; otherwise stop."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/1"
+      },
+      {
+        "title": "抬高避让",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 9–13 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Measured wrist lift and retained key with whole geometry clear of surrounding objects."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/2"
+      },
+      {
+        "title": "柄部朝下并搬到阀门上方",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 13–20 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Retained key; socket working axis aligned with vertical tap axis; complete geometry clear."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/3"
+      },
+      {
+        "title": "工作端套住阀帽",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 20–23 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Observed working-end engagement on cap part248 and retained grasp; contact/overload guard; arrival alone is insufficient."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/4"
+      },
+      {
+        "title": "S0 转动三圈（未生成）",
+        "controller": "s0",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 23–61 秒，不是已生成轨迹的时间。",
+          "27 个保存物体锚点；27 个腕部姿态为 null。",
+          "原始完成条件：Measured signed world/palm-relative turn, retained grasp and compatible ordinary exit; visible valve movement and water flow checked separately."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/5"
+      },
+      {
+        "title": "抬起退出阀门",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 61–64 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Working end clear of tap and key retained."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/6"
+      },
+      {
+        "title": "恢复横放并返回台面",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 64–71 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Key retained and complete geometry clear of tap/bucket/table."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/7"
+      },
+      {
+        "title": "降低至台面支撑",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 71–75 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Observed whole-key support and stationary placement; otherwise no unsupported release."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/8"
+      },
+      {
+        "title": "松手并退出",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 75–77 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Hand empty and key remains on support. Unknown wrist withdrawal tail stays null."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/9"
+      },
+      {
+        "title": "有界等待并观察水位",
+        "controller": "ordinary",
+        "description": "保存的后续任务意图；未编译为可执行轨迹，本次没有到达此阶段。",
+        "details": [
+          "意图估计 77–85 秒，不是已生成轨迹的时间。",
+          "2 个保存物体锚点；2 个腕部姿态为 null。",
+          "原始完成条件：Observe water arriving and bucket fill from fresh public perception; unseen fill stays unknown, no success inference from tool rotation alone."
+        ],
+        "availability": "意图保留；本次程序已关闭，动作未执行，不重试。",
+        "source_path": "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/planner/report_plan.json",
+        "locator": "/stages/10"
+      }
+    ],
+    "stop": {
+      "summary": "T 形 v10 唯一程序调用已结束：完成两次只读观测／定位调用后，第 4 行因 NameError（next 不可用）停止，尚未调用 plan_grasp_scripted。0 ticks、0 次物理任务执行、0 个 S0 入口；任务未完成，不重试。 较早零 tick 抓取预检曾因法兰净空 1.266 mm 小于 5 mm 被拒绝；这是独立的预检证据，不是本次原生程序的首个失败。",
+      "phase": "restricted_program_object_selection_before_grasp_planning"
+    },
+    "keypoint_status": "11 阶段、48 个原样保存的物体意图锚点可逐点检查。仅 tick-zero 有观测腕部，其余 47 个腕部为 null；不是配对可执行参考。",
+    "dense_status": "没有生成普通技能轨迹或 S0 配对加密参考：0 行。抓取预检拒绝使入口腕部与关节不可用，不补造后续轨迹。",
+    "limitations": [
+      "11 个阶段、48 个原样保存的物体意图锚点；只用于逐点检查，不是可执行轨迹。",
+      "只有第 1 点的腕部与物体姿态来自 tick-zero 观测；其余 47 点的腕部不可用，不补造、不插值。",
+      "27 个转动目标只表达物体意图；没有配对腕部、入口关节或手指参考，编译的 S0 行数为 0。",
+      "所有阶段时间只是意图估计；不能据此推断普通技能、S0、接触、支撑或释放已经执行。",
+      "阀门、桶和台面保持公开初始姿态，不模拟开阀、流水或水位增长。",
+      "较早零 tick 抓取预检曾因法兰净空 1.266 mm 小于 5 mm 被拒绝；这是独立的预检证据，不是本次原生程序的首个失败。"
+    ]
+  },
+  "motion_limitations": [
+    "11 个阶段、48 个原样保存的物体意图锚点；只用于逐点检查，不是可执行轨迹。",
+    "只有第 1 点的腕部与物体姿态来自 tick-zero 观测；其余 47 点的腕部不可用，不补造、不插值。",
+    "27 个转动目标只表达物体意图；没有配对腕部、入口关节或手指参考，编译的 S0 行数为 0。",
+    "所有阶段时间只是意图估计；不能据此推断普通技能、S0、接触、支撑或释放已经执行。",
+    "阀门、桶和台面保持公开初始姿态，不模拟开阀、流水或水位增长。",
+    "较早零 tick 抓取预检曾因法兰净空 1.266 mm 小于 5 mm 被拒绝；这是独立的预检证据，不是本次原生程序的首个失败。"
+  ],
+  "motion_unavailable": [
+    "本次记录文件存在，但含 0 行运动数据；没有当前实际轨迹，不用 tick-zero 静态画面冒充实际 3D。",
+    "没有 episode.mp4 原生视频；未生成视频替代物。",
+    "没有抓取、S0、开阀、注水、放下或释放的物理结果；不重试。"
+  ]
+}

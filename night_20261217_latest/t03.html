@@ -1,0 +1,354 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T03 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T03 · daily50_t03_paint_lid_shut</h1><p>First tap only the left and right sides of the paint-lid rim, viewed from the robot. Then, while keeping hold, roll the hammer 90 degrees in either direction around the length of its handle in your fingers, keeping the handle direction roughly unchanged. Finally tap the center of the lid until it sits flat.</p><section class="latest" id="latest"><h2>最新实际尝试：native_v1_wirefix · 2026-12-17T08:07:55.235752Z</h2><p>Latest attempt ID: <code>run-20261217T080755.235582Z-2bd82e67</code></p><p>规划 pass：development_v1 · 2026-12-17T08:02:52+00:00。状态：closed_no_new_task_success。</p><p>最近实际 run ID：<code>run-20261217T080755.235582Z-2bd82e67</code> · 2026-12-17T08:07:55.235752Z</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><details><summary>历史主人接受结果 · 单独保留</summary><p>T01–T03 的历史接受仍有效，不代表上面的最新尝试成功。<a href="../daily50_results/t03.html">历史 first / best / accepted 与原视频 →</a></p></details><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t03_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. acquire</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. rim 0 approach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>3. rim 0 tap</b><code>strike</code><span>Ordinary skill</span></article><article class="ordinary"><b>4. rim 1 approach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. rim 1 tap</b><code>strike</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. conditional entry</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. entry settle</b><code>hold</code><span>Ordinary skill</span></article><article class="s0"><b>8. shaft roll</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>9. center approach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>10. center tap</b><code>strike</code><span>Ordinary skill</span></article><article class="ordinary"><b>11. put down</b><code>set_down</code><span>Ordinary skill</span></article><article class="ordinary"><b>12. release</b><code>release_in_place</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;acquire&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.405,
+          -0.45,
+          0.94943
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 99,
+      &quot;size_m&quot;: [
+        0.044,
+        0.055,
+        0.029
+      ],
+      &quot;palm_yaw_deg&quot;: 0,
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;placement&quot;: &quot;opposition&quot;,
+      &quot;lift_m&quot;: 0.14
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282
+          ],
+          &quot;support_part_id&quot;: 184,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.06
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;rim_0_approach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.20351190812982267,
+          -0.31127687318022756,
+          1.2722437696673685
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.08715574274765825,
+          0.0,
+          0.9961946980917455,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;rim_0_tap&quot;,
+    &quot;operation&quot;: &quot;strike&quot;,
+    &quot;args&quot;: {
+      &quot;target_id&quot;: 103,
+      &quot;target_center&quot;: [
+        -0.23499999999309434,
+        -0.13800000000209262,
+        1.0129393017168538
+      ],
+      &quot;strikes&quot;: 1,
+      &quot;speed_m_s&quot;: 0.25,
+      &quot;tool_point_palm&quot;: [
+        0.06040912932498669,
+        0.17327687317813495,
+        0.16126450288700772
+      ],
+      &quot;direction&quot;: [
+        0.17364817766693041,
+        0.0,
+        -0.9848077530122079
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;rim_1_approach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.20351190812982267,
+          -0.4052768731802276,
+          1.2722437696673685
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.08715574274765825,
+          0.0,
+          0.9961946980917455,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;rim_1_tap&quot;,
+    &quot;operation&quot;: &quot;strike&quot;,
+    &quot;args&quot;: {
+      &quot;target_id&quot;: 103,
+      &quot;target_center&quot;: [
+        -0.23499999999309434,
+        -0.23200000000209264,
+        1.0129393017168538
+      ],
+      &quot;strikes&quot;: 1,
+      &quot;speed_m_s&quot;: 0.25,
+      &quot;tool_point_palm&quot;: [
+        0.06040912932498669,
+        0.17327687317813495,
+        0.16126450288700772
+      ],
+      &quot;direction&quot;: [
+        0.17364817766693041,
+        0.0,
+        -0.9848077530122079
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;conditional_entry&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.1739782749149784,
+        0.23076086729516632,
+        -0.22722055963880863,
+        -2.087220603056205,
+        -0.05379861798675285,
+        0.29103691859911507,
+        -0.3799117660927222
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_palm_pose&quot;: [
+        -0.42,
+        -0.45,
+        1.23,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      &quot;expected_object_pose&quot;: [
+        -0.31202389191985336,
+        -0.4681415219321796,
+        1.170878455664036,
+        0.5000008512618148,
+        -0.4999926646592459,
+        -0.4999979683245052,
+        -0.5000085156232589
+      ],
+      &quot;position_tolerance_m&quot;: 0.045,
+      &quot;rotation_tolerance_deg&quot;: 20,
+      &quot;expected_arm_joints&quot;: [
+        -0.1739782749149784,
+        0.23076086729516632,
+        -0.22722055963880863,
+        -2.087220603056205,
+        -0.05379861798675285,
+        0.29103691859911507,
+        -0.3799117660927222
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;entry_settle&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.4
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;shaft_roll&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t03_shaft_roll_90&quot;
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;center_approach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.32633333021642297,
+          -0.3494550103382513,
+          1.2129348288167514
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.7301381936802672,
+          -0.1365556594179682,
+          0.6677310738406254,
+          -0.04884652534096725
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;center_tap&quot;,
+    &quot;operation&quot;: &quot;strike&quot;,
+    &quot;args&quot;: {
+      &quot;target_id&quot;: 103,
+      &quot;target_center&quot;: [
+        -0.23499999999309434,
+        -0.18500000000209263,
+        1.0129393017168538
+      ],
+      &quot;strikes&quot;: 2,
+      &quot;speed_m_s&quot;: 0.25,
+      &quot;tool_point_palm&quot;: [
+        0.07351770363822963,
+        0.1765050655466564,
+        0.10453397870771935
+      ],
+      &quot;direction&quot;: [
+        0,
+        0,
+        -1
+      ]
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;put_down&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.4,
+          -0.43,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: false,
+      &quot;onto&quot;: {
+        &quot;position&quot;: [
+          -0.4,
+          -0.43,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;back_m&quot;: 0.04,
+      &quot;rise_m&quot;: 0.08,
+      &quot;look&quot;: true
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 12 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 441 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="../night_20261217/motion/viewer.html?data=t03_full_plan_planner.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t03_full_plan_planner.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t03_full_plan_planner.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t03_full_plan_planner.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t03_s0_exact_learned_v1_retimed.json.gz" target="_blank">打开 3D · Exact generated S0 wrist/object reference</a></p><iframe loading="lazy" title="Exact generated S0 wrist/object reference" src="../night_20261217/motion/viewer.html?data=t03_s0_exact_learned_v1_retimed.json.gz"></iframe><p>当前执行准备使用经过放慢的配对参考；原始模型输出另行保留。显示的行是保存参考，不是实际 S0 rollout。</p><p><a href="../night_20261217/motion/viewer.html?data=t03_s0_exact_learned_v1.json.gz">查看原始模型参考 →</a></p><p>S0 instruction: Keep the hammer retained. Hold the handle direction roughly unchanged and roll the hammer +90 degrees around its measured length axis in the fingers, with smooth entry and exit settling.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><h3>native_v1_wirefix</h3><p><code>run-20261217T080755.235582Z-2bd82e67</code> · 2026-12-17T08:07:55.235752Z</p><p>1122 条实际记录；S0 参考实际执行 未提供独立计数 行。未执行的规划行没有算作实际动作。</p><iframe loading="lazy" src="../night_20261217/motion/viewer.html?data=t03_night_native_v1_wirefix.json.gz" title="Latest actual recorded motion"></iframe></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><h3>native_v1_wirefix</h3><p><code>run-20261217T080755.235582Z-2bd82e67</code> · 2026-12-17T08:07:55.235752Z</p><video controls preload="metadata" src="../night_20261217/t03_native_v1_wirefix.mp4"></video><p>Public stop: frozen stage failed; no further motion: conditional_entry</p><p>实际抓取、保持或转动进展与完整任务成功分开。本轮没有新增完整任务成功。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t03.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t03.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

@@ -1,0 +1,1476 @@
+{
+  "schema": "public_native_aggregate.v1",
+  "created_utc": "2026-12-17T12:59:02.132085+00:00",
+  "summary": {
+    "tasks_with_recorded_native_motion": 25,
+    "unique_native_episodes_with_recorded_motion": 36,
+    "unique_closed_native_record_sessions": 38,
+    "zero_or_one_row_sessions": 2,
+    "diagnostic_motion_episodes": 7,
+    "non_diagnostic_motion_episodes": 29,
+    "closed_native_folders_without_record": 1,
+    "explicit_s0_acquired_true_episodes": 6,
+    "explicit_s0_acquired_true_tasks": [
+      "t17",
+      "t24",
+      "t46",
+      "t47",
+      "t50"
+    ],
+    "ordinary_retained_accepted_grasp_gate_episodes": 3,
+    "ordinary_retained_accepted_grasp_gate_tasks": [
+      "t02",
+      "t03",
+      "t14"
+    ],
+    "first_stop_phase_all_motion_episodes": {
+      "ordinary_grasp_gate": 11,
+      "s0_entry_gate": 3,
+      "ordinary_continuation": 2,
+      "s0_acquisition_reference": 13,
+      "s0_held_reference": 1,
+      "s0_entry_transition": 1,
+      "s0_post_acquisition_reference": 5
+    },
+    "first_stop_phase_first_motion_episode_per_task": {
+      "ordinary_grasp_gate": 9,
+      "ordinary_continuation": 1,
+      "s0_acquisition_reference": 11,
+      "s0_held_reference": 1,
+      "s0_entry_gate": 2,
+      "s0_post_acquisition_reference": 1
+    },
+    "explicit_acquisition_or_retained_grasp_gate_episodes": 9,
+    "explicit_acquisition_or_retained_grasp_gate_tasks": [
+      "t02",
+      "t03",
+      "t14",
+      "t17",
+      "t24",
+      "t46",
+      "t47",
+      "t50"
+    ]
+  },
+  "definitions": {
+    "native_motion": "Closed native folder with a session and at least two retained xpos pose rows; no inferred task outcome.",
+    "episodes": "Unique record source paths; diagnostic runs included in total and separately counted.",
+    "acquisition_yes": "Only explicit diagnostics.s0_interval.measured.acquired=true; ordinary accepted+retained grasp gates are reported separately.",
+    "first_stop_phase": "Earliest refused recorded stage or explicit path stop, refined by its public S0 guard. Per-task first uses earliest closed recorded-motion episode.",
+    "zero_motion": "Sessions with fewer than two retained rows, excluded from motion counts.",
+    "unknowns": "Unknown means saved public feedback did not establish a phase; never replaced by inferred success.",
+    "combined_acquisition_evidence": "Union of explicit S0 acquired=true and actual ordinary grasp gates with retained=true and accepted=true. Does not imply sustained retention, completion, or controller robustness."
+  },
+  "development_scope": "T16/T17/T24/T25 final_check_task_groups underwent within-task development and shared runtime fixes. They are development checks, not untouched held-out tests; no independent harness generalization rate is claimed. Epoch60 weights unchanged; no candidate model evaluated.",
+  "episodes": [
+    {
+      "task": "t01",
+      "attempt": "native_ordinary_opposition",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_ordinary_opposition/host/record.npz",
+        "sha256": "f997cfd8008ffeea95fd1fca0fb10908e09339811607f974a1764cb926abe2a3"
+      },
+      "rows": 359,
+      "closed_utc": "2026-12-17T07:42:44.049229+00:00",
+      "diagnostic": true,
+      "purpose": "ordinary_skill_development_v1",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "pickup",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: pickup",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_ordinary_opposition/closed.json",
+          "sha256": "6d328a5c5e29573eea9c9acf854ab99d30b9fa73b521538e5ff3168df7872de0"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_ordinary_opposition/public_stop.json",
+          "sha256": "6e00c0a7f363263b735caa5351a2338a44065dce9fd929c1d53081e9c13ba0de"
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "attempt": "native_v2b",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_v2b/host/record.npz",
+        "sha256": "7a1c6283c3f52ae991be08ba2cf52fd219b2697f4b686b81463db3b1300e0a7e"
+      },
+      "rows": 364,
+      "closed_utc": "2026-12-17T07:34:17.067727+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2b",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "pickup",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: pickup",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_v2b/closed.json",
+          "sha256": "513a2447a0aba48ee219f125907c50291deb97282cd24f933099b9cb6061afb3"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t01/native_v2b/public_stop.json",
+          "sha256": "9bc8bddbc1a83679f4c851d8072fefde43be8dffa7fcb8d783bc756db7e743da"
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t04/native_v3/host/record.npz",
+        "sha256": "a66f6fb6c6d7827deb42247f484648d92b4e2c40fd9170282e0d15b753de5d92"
+      },
+      "rows": 459,
+      "closed_utc": "2026-12-17T07:49:16.791445+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "grasp_handle",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: grasp_handle",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t04/native_v3/closed.json",
+          "sha256": "55c6c754c90c9f0094acba7f40a7ea22a50deb12aa8f2f98ca8b3f821b71e6f9"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t04/native_v3/public_stop.json",
+          "sha256": "a1593c504930c604a7d88b36634309ee4da7642dc7e3adc954b58b0ba0642f9f"
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "attempt": "native_ordinary_acquisition",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t09/native_ordinary_acquisition/host/record.npz",
+        "sha256": "35b79ada7aab93c6b958d70f2c580beb66b60e89ccbc139bd24aae3de319e2e4"
+      },
+      "rows": 352,
+      "closed_utc": "2026-12-17T07:56:10.714619+00:00",
+      "diagnostic": true,
+      "purpose": "ordinary_skill_development_v1",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "acquire_crossbar",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: acquire_crossbar",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t09/native_ordinary_acquisition/closed.json",
+          "sha256": "0e21f0ccb324d5c78975ecbcceb95f121c6b4da204a35a822e6925a3c82a7ab0"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t09/native_ordinary_acquisition/public_stop.json",
+          "sha256": "52aec576575980d66d4aa9caeac62d316130811b8fd6b4193769a7ebb4eb3cb1"
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "attempt": "native_v1",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v1/host/record.npz",
+        "sha256": "115b65406ea575f39c0d4e5c7e4d4a3201c8f45a5a8ed5a2b0b5f0903b9c140b"
+      },
+      "rows": 332,
+      "closed_utc": "2026-12-17T07:56:21.118307+00:00",
+      "diagnostic": false,
+      "purpose": "native_v1",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "pickup",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: pickup",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v1/closed.json",
+          "sha256": "8015582d82b081b530492a11e1f2863f3addfd678b11d5ffbed36fc2b58ccbe6"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v1/public_stop.json",
+          "sha256": "6e76f776d9ca9de25165156990f3143c4c5c3085d251332b181eb9ca52727a9e"
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "attempt": "native_v2b",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v2b/host/record.npz",
+        "sha256": "4b3cb9f053d1d19282c60148530bba314266f0982f31dae540c1bc8925d2269f"
+      },
+      "rows": 335,
+      "closed_utc": "2026-12-17T08:02:47.152897+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2b",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": true,
+      "ordinary_grasp_evidence": [
+        {
+          "stage": "pickup",
+          "source": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v2b/public_stop.json",
+            "sha256": "8462114cf8da760e9bdd6aafd06690215d68a227cc87cfc001177262434f55ee"
+          }
+        }
+      ],
+      "first_stop_phase": "s0_entry_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "quarter_roll",
+      "first_failed_operation": "execute_inhand_interval",
+      "classification_basis": "Explicit entered=false in public diagnostics.",
+      "public_error": "frozen stage failed; no further motion: quarter_roll",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v2b/closed.json",
+          "sha256": "1287e543342673971122d425fe318446fa1e3f0bfb504e25ebf7d5ab87c08cce"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v2b/public_stop.json",
+          "sha256": "8462114cf8da760e9bdd6aafd06690215d68a227cc87cfc001177262434f55ee"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t02/native_v2b/skill_results/quarter_roll.json",
+          "sha256": "d3790ac8685d27893c4b51c3669ae7694a58b7d0c5f598e0dcae33ed70380c9a"
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "attempt": "native_v1",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1/host/record.npz",
+        "sha256": "12766970d583afcf5d1d193db8974eb3d3cfa398f6ba11b53921fbeb538f75e8"
+      },
+      "rows": 0,
+      "closed_utc": "2026-12-17T08:06:54.635462+00:00",
+      "diagnostic": false,
+      "purpose": "native_v1",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "before_recorded_motion",
+      "first_stop_signal": null,
+      "first_failed_stage": null,
+      "first_failed_operation": null,
+      "classification_basis": "Fewer than two retained pose rows.",
+      "public_error": "prepare_s0.speed_limit_m_s: expected <= 0.5, got 0.6",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1/closed.json",
+          "sha256": "09337bdbcee497bc5acd6e1bf01c5d3eea1ef994b738d5233c9ca689849820b2"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1/public_stop.json",
+          "sha256": "ff837cfb8038b30d15f8e04b5e9d9d1a7be862dff45f32dae9e36c77863b1fba"
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "attempt": "native_v1_wirefix",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1_wirefix/host/record.npz",
+        "sha256": "cde77d0572b18df825dee9c7a15d2f3e6ed7fe0c00efb33463accaf3f346b0b0"
+      },
+      "rows": 1122,
+      "closed_utc": "2026-12-17T08:08:19.091786+00:00",
+      "diagnostic": false,
+      "purpose": "native_v1_wirefix",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": true,
+      "ordinary_grasp_evidence": [
+        {
+          "stage": "acquire",
+          "source": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1_wirefix/public_stop.json",
+            "sha256": "b27f83e9fb1a2b935d7172e4fc5f826021b9fe998100eb28fcf72ec4ebc7b6d9"
+          }
+        }
+      ],
+      "first_stop_phase": "ordinary_continuation",
+      "first_stop_signal": null,
+      "first_failed_stage": "conditional_entry",
+      "first_failed_operation": "move_to_joints",
+      "classification_basis": "First refused ordinary stage/path after recorded earlier stages.",
+      "public_error": "frozen stage failed; no further motion: conditional_entry",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1_wirefix/closed.json",
+          "sha256": "4d84fe5b1babd93e0ea04aca1e202679f9583c4b779cc04d706ccabbbc6aeb0b"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t03/native_v1_wirefix/public_stop.json",
+          "sha256": "b27f83e9fb1a2b935d7172e4fc5f826021b9fe998100eb28fcf72ec4ebc7b6d9"
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t05/native_v3/host/record.npz",
+        "sha256": "92b8723f8612f958f48b54157cc54fc0c9895c7d9b4d36672adb694248b82f79"
+      },
+      "rows": 360,
+      "closed_utc": "2026-12-17T08:18:13.912359+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "grasp_handle_and_lift",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: grasp_handle_and_lift",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t05/native_v3/closed.json",
+          "sha256": "28938c876f436e3cf3891326aa52f6d4187ba010f783dd9e40f0aea657f09dd4"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t05/native_v3/public_stop.json",
+          "sha256": "7f402594fb20c9a40590745a4bef5727dcc5ca894717978365d05f0aab65faa3"
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "attempt": "native_acquisition_diagnostic_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t06/native_acquisition_diagnostic_v3/host/record.npz",
+        "sha256": "7fda09ef27d2318aa031845fd55847bad8535c39ceb4891cc20366628898ed03"
+      },
+      "rows": 627,
+      "closed_utc": "2026-12-17T08:34:21.353689+00:00",
+      "diagnostic": true,
+      "purpose": "native_acquisition_diagnostic_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "acquisition_deadline_missed",
+      "first_failed_stage": "acquire_from_observed_cradle",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_from_observed_cradle",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t06/native_acquisition_diagnostic_v3/closed.json",
+          "sha256": "08f8b2e1ca9abad095c0b4d7bc64c534c3fd307c979724531c738d4cb67936bc"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t06/native_acquisition_diagnostic_v3/public_stop.json",
+          "sha256": "6d2acd08b455bdd94d846af5351f29e207ecf14e29b89db899fd9a62d867bef0"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t06/native_acquisition_diagnostic_v3/skill_results/acquire_from_observed_cradle.json",
+          "sha256": "2f520eadb8025d08b839e1be69a85df0169b670b17c045581c426ecb65e895b9"
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "attempt": "native_acquisition_diagnostic_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t07/native_acquisition_diagnostic_v3/host/record.npz",
+        "sha256": "1e298eac806cf2642415f68de2977849bd1498939cff4f0d8e716ccd8bd8e51e"
+      },
+      "rows": 262,
+      "closed_utc": "2026-12-17T08:35:24.204007+00:00",
+      "diagnostic": true,
+      "purpose": "Final acquisition-only development diagnostic after complete task reference refused static geometry; no subsequent task retry",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire_screwdriver",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_screwdriver",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t07/native_acquisition_diagnostic_v3/closed.json",
+          "sha256": "4223f6be235e01098d99911bfccd06ed8c034304053210d0a7e427c82d434941"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t07/native_acquisition_diagnostic_v3/public_stop.json",
+          "sha256": "92580d86058365e20719a355ddd978b03021121362b9da53aab2e7cd4ee8c7b4"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t07/native_acquisition_diagnostic_v3/skill_results/acquire_screwdriver.json",
+          "sha256": "a9317f4c1cd39a6dafc62ac89c2445780d3a03c78f9e8235d8918c0a3a100b5d"
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "attempt": "native_diagnostic_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t08/native_diagnostic_v3/host/record.npz",
+        "sha256": "f8281eafbaeff3f0a9ee2e5c875ddebf34eec9cd2d47070c63ada0af09a7df61"
+      },
+      "rows": 348,
+      "closed_utc": "2026-12-17T08:48:52.136141+00:00",
+      "diagnostic": true,
+      "purpose": "partial_three_clip_work_diagnostic; fulltask unsupported; no eastclip, lidlift, release or tasksuccess claim",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "acquire_screwdriver",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: acquire_screwdriver",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t08/native_diagnostic_v3/closed.json",
+          "sha256": "30cf277c324a5b9e3dc0583dbe5f1b83ac6fcb4802721edb33ae4fe19dc8a22b"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t08/native_diagnostic_v3/public_stop.json",
+          "sha256": "6cfb9b9aed4062bdabd20f63f889b600bc5eaca05b7da045d52d830d3f42f1cb"
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2/host/record.npz",
+        "sha256": "664200c42178c15347d52becfeacd8ddaf8d4e72f536960ab73fb2d530e189f2"
+      },
+      "rows": 0,
+      "closed_utc": "2026-12-17T08:45:11.469549+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "before_recorded_motion",
+      "first_stop_signal": null,
+      "first_failed_stage": null,
+      "first_failed_operation": null,
+      "classification_basis": "Fewer than two retained pose rows.",
+      "public_error": "unsupported: the interval mode must match this session's pinned S0 profile",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2/closed.json",
+          "sha256": "46595eb23cf42405f241c2ea459bad75b133857e03fd835ecad096f156b2ec49"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2/public_stop.json",
+          "sha256": "979dcd9603b75a3587d0c90cc5b89f67ec21f5a6518493bbc8235c658afe1693"
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "attempt": "native_v2b",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2b/host/record.npz",
+        "sha256": "b806346687145482d92a6cf2a9b450b3ba0380ad80bb347c3437816120533199"
+      },
+      "rows": 416,
+      "closed_utc": "2026-12-17T08:47:08.633076+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2b",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "grasp_lift_neck",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: grasp_lift_neck",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2b/closed.json",
+          "sha256": "9cf08ed4def4727258126362c973edf3cb5ae48ff211705cd2f748fdfd38947b"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t10/native_v2b/public_stop.json",
+          "sha256": "724234edc13f8b47252db70cd97f1ea3f4429445f6b3c020e8acb01046425493"
+        }
+      ]
+    },
+    {
+      "task": "t12",
+      "attempt": "native_development_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_development_v2/host/record.npz",
+        "sha256": "1c1b7f0010767c3b9851fef50ce51d578c0a030a3409c96ae436c5c62ea308e4"
+      },
+      "rows": 385,
+      "closed_utc": "2026-12-17T09:05:18.021487+00:00",
+      "diagnostic": false,
+      "purpose": "native_development_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "grasp_bulb",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: grasp_bulb",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_development_v2/closed.json",
+          "sha256": "7bf98d69cb54ea7829accd611a526fd30c9078d440a421aaaf975f1c30df0281"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_development_v2/public_stop.json",
+          "sha256": "710b8be8ad01e6225e997ee6e3949c793177cd1322e88e24dfb51b533af81c42"
+        }
+      ]
+    },
+    {
+      "task": "t12",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_v2/host/record.npz",
+        "sha256": "b987669d13131bc2855d1cc27df706b3c162a45ce47c4ad765323178d7a2cd19"
+      },
+      "rows": 344,
+      "closed_utc": "2026-12-17T08:55:53.398491+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "pick_and_lift",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: pick_and_lift",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_v2/closed.json",
+          "sha256": "578a872c2747da4415fd72eb598853fb3391b7231531efa0e7826d8991f96610"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t12/native_v2/public_stop.json",
+          "sha256": "bedc3d61cb22ada813cffac620d6c71ccf2ee0fe3fb5415c12b230fddb79bc98"
+        }
+      ]
+    },
+    {
+      "task": "t14",
+      "attempt": "native_development_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/native_development_v2/host/record.npz",
+        "sha256": "b555fc990db841a00e30c9c40e5db250d960a317cc6ab941bcf8480809ef4fd2"
+      },
+      "rows": 493,
+      "closed_utc": "2026-12-17T09:14:56.254900+00:00",
+      "diagnostic": false,
+      "purpose": "native_development_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": true,
+      "ordinary_grasp_evidence": [
+        {
+          "stage": "grasp_supported_bulb",
+          "source": {
+            "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/native_development_v2/public_stop.json",
+            "sha256": "5c5bbe6ed2526725320c93f61da5de25680dddb253b3e515a685e922b84761fc"
+          }
+        }
+      ],
+      "first_stop_phase": "s0_held_reference",
+      "first_stop_signal": "external_contract",
+      "first_failed_stage": "unscrew_three_turns_and_release",
+      "first_failed_operation": "execute_inhand_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: unscrew_three_turns_and_release",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/native_development_v2/closed.json",
+          "sha256": "3aeac88017d06aa268188d840c18e8d30359eb73ddfe0d01e2425a565dd432cf"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/native_development_v2/public_stop.json",
+          "sha256": "5c5bbe6ed2526725320c93f61da5de25680dddb253b3e515a685e922b84761fc"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t14/native_development_v2/skill_results/unscrew_three_turns_and_release.json",
+          "sha256": "3a91ce400f56f59d4bd171d0efb6d7ea43872031a10313221ad37ce9d51d2c5f"
+        }
+      ]
+    },
+    {
+      "task": "t21",
+      "attempt": "native_partial_diagnostic_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t21/native_partial_diagnostic_v3/host/record.npz",
+        "sha256": "cb9f6b5a43dfd97a55eb92c2eb13b92426db17b08591430639b9d7e65f295eb8"
+      },
+      "rows": 434,
+      "closed_utc": "2026-12-17T09:48:28.972321+00:00",
+      "diagnostic": true,
+      "purpose": "partial_task_phase_diagnostic",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "acquisition_deadline_missed",
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t21/native_partial_diagnostic_v3/closed.json",
+          "sha256": "b2ca07151c75801ae9625785f1887ed7de8cce576974705d1e61cc0def2cf068"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t21/native_partial_diagnostic_v3/public_stop.json",
+          "sha256": "eda9394f94b0c087c6163936760cb1cd3f0fbe7dde6fbfa4cf67c2b6e3bf5b26"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t21/native_partial_diagnostic_v3/skill_results/acquire_turn.json",
+          "sha256": "6caab68ceec7ac58fc6030aed3be8cb9c54aaf8947ffbbf7010d43c04ebce28a"
+        }
+      ]
+    },
+    {
+      "task": "t23",
+      "attempt": "native_acquisition_diagnostic_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t23/native_acquisition_diagnostic_v2/host/record.npz",
+        "sha256": "29a41b9f7cac17102b01c0e4ff13629c3213a82f8e4dc4846e0f33452197655b"
+      },
+      "rows": 233,
+      "closed_utc": "2026-12-17T09:50:34.337674+00:00",
+      "diagnostic": true,
+      "purpose": "native_acquisition_diagnostic_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t23/native_acquisition_diagnostic_v2/closed.json",
+          "sha256": "a98c125730e3fbe04df275d544f8527a99b51b7662ebf1700186f636eb51a4b4"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t23/native_acquisition_diagnostic_v2/public_stop.json",
+          "sha256": "a244e8d81280fca569a6a53a0d581711a48ee3429a93f9c3a88942d145ec93c5"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t23/native_acquisition_diagnostic_v2/skill_results/acquire.json",
+          "sha256": "c108c3f079b7fa7be58b1eb7a7214fa87f31ae61775efb52afe6d3e277efd85d"
+        }
+      ]
+    },
+    {
+      "task": "t35",
+      "attempt": "native_development_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t35/native_development_v2/host/record.npz",
+        "sha256": "77f5cf902f078d09ea29e0ecb80317e62be3c3e5847751d6e8db36ef68aba526"
+      },
+      "rows": 400,
+      "closed_utc": "2026-12-17T10:45:44.761523+00:00",
+      "diagnostic": false,
+      "purpose": "native_development_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "acquisition_deadline_missed",
+      "first_failed_stage": "pickup_expose_press",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: pickup_expose_press",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t35/native_development_v2/closed.json",
+          "sha256": "d576d19bc450b57a02fdb68c32f93fd617e08380427877ecbfef567b27784c22"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t35/native_development_v2/public_stop.json",
+          "sha256": "0b71e5ba6e264279a2074d1a113befba4c1c653f56ddb11d9196b878e209cd66"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t35/native_development_v2/skill_results/pickup_expose_press.json",
+          "sha256": "c7561ddf1451e14939bd7f126cf793694f85e8b588eba3c1a3762530a86bb983"
+        }
+      ]
+    },
+    {
+      "task": "t39",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t39/native_v3/host/record.npz",
+        "sha256": "a3df1d76fdb4825620eaff518580c7c09f7e3fde0ca67601a52752fe66e6e58a"
+      },
+      "rows": 302,
+      "closed_utc": "2026-12-17T11:26:14.890870+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_grasp_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "acquire",
+      "first_failed_operation": "grasp_scripted",
+      "classification_basis": "First refused ordinary grasp result or measured gate; tool ok alone is not success.",
+      "public_error": "frozen stage failed; no further motion: acquire",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t39/native_v3/closed.json",
+          "sha256": "c48d7b14d87a291a7c26a68fdc22a1cb44ea58736134c11f7dbc0535b337e9cd"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t39/native_v3/public_stop.json",
+          "sha256": "f7c45c9f4619f1da0b867dfdd81749bbd4357cc7cf150333322c0387968e4aa3"
+        }
+      ]
+    },
+    {
+      "task": "t42",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v3/host/record.npz",
+        "sha256": "ebe98e53e3335ac5271602849474a0901ad64dc9716172cd0e5d51f2304d4638"
+      },
+      "rows": 92,
+      "closed_utc": "2026-12-17T11:42:37.838004+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_entry_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit entered=false in public diagnostics.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v3/closed.json",
+          "sha256": "15da4697fcb6c8580a1510296ac25d3501298ef7709dc616d4c9d73d47364e22"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v3/public_stop.json",
+          "sha256": "966e02fcc332ef85d7b100dbba30882c88b08fd607384f46e87b4c2723649c3a"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v3/skill_results/acquire_turn.json",
+          "sha256": "51a819776cbdd69b28a383c7f5da7ea321eb8be45e51f8bb4a2cda25e0a0c4b3"
+        }
+      ]
+    },
+    {
+      "task": "t42",
+      "attempt": "native_v4",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v4/host/record.npz",
+        "sha256": "48f10560c451bb42ceffcb6f6558ad6b890caea682af8a886efa237aef0f5971"
+      },
+      "rows": 157,
+      "closed_utc": "2026-12-17T11:46:52.514609+00:00",
+      "diagnostic": false,
+      "purpose": "native_v4",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_entry_transition",
+      "first_stop_signal": "empty_entry_changed",
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v4/closed.json",
+          "sha256": "926da9f24623a94a97751b86d1c776abf7dad07d16378cc184144e5736a18568"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v4/public_stop.json",
+          "sha256": "b1edd76dbbdf6cb4607fd6f797dc75b905dfb7d7f1468a4d11164252f06de4b1"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t42/native_v4/skill_results/acquire_turn.json",
+          "sha256": "ab73f73b7c4205130a34624bf3c49f3d2cf1db202a0ed746a0376eeafc4f66fa"
+        }
+      ]
+    },
+    {
+      "task": "t45",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v2/host/record.npz",
+        "sha256": "1641ac9e8afdd2240568be35ab1bd3a8077fa364d92b29f104f96e914aee7983"
+      },
+      "rows": 138,
+      "closed_utc": "2026-12-17T12:00:07.381592+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "target_contact_before_frozen_phase",
+      "first_failed_stage": "acquire",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Public host actual_reference_measurements terminal external-contract violation; separate reply error is not treated as the physical stop.",
+      "public_error": "frozen stage failed; no further motion: acquire",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v2/closed.json",
+          "sha256": "b46836dd8c23e0aa3bc915b9e397e034bc5654ddbd5905c0fbc153f1feb35059"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v2/public_stop.json",
+          "sha256": "8a5c2dc98f41c7ed26bfc5361eb08d04308de6464eb68a85a63f2420cc192d5f"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v2/skill_results/acquire.json",
+          "sha256": "69aa2cd36a61bf9771066c7757e0283843226cda088233f9bc10c4ea5140c486"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v2/host/s0-t45_acquire-measurements.json",
+          "sha256": "97d635af641d648c554af36a4ec2a9e6f8dc43c0b67f84a9bfd42d8b73c6d6a7"
+        }
+      ]
+    },
+    {
+      "task": "t45",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v3/host/record.npz",
+        "sha256": "39a72931a2b3637234ca8b58485f3b211efa7b2d8fa7b3d4f40a4b0b972a0c67"
+      },
+      "rows": 359,
+      "closed_utc": "2026-12-17T12:05:12.198600+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v3/closed.json",
+          "sha256": "50a7d8695f00c0f1f2b789b6cc4b8b15e28a165b1508b5e7d29a8cc730d904c5"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v3/public_stop.json",
+          "sha256": "22c17e5051fbf5ad19bb49508ed43011803b6c20d8cddb8b99b891b326238d50"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t45/native_v3/skill_results/acquire.json",
+          "sha256": "8d4937c8f583ec8e43b72a6ca8cf2c8100f79f29f9946eabf45d59ee8532d6e0"
+        }
+      ]
+    },
+    {
+      "task": "t46",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v2/host/record.npz",
+        "sha256": "8ee2b6695f0923e2a155dfab067fc82f2f2cbb348aff4ebac73dccb2921fa140"
+      },
+      "rows": 171,
+      "closed_utc": "2026-12-17T12:03:31.394857+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "pickup",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: pickup",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v2/closed.json",
+          "sha256": "c4901cb73be67c35881da6c42feb4296195fbfc010e2a4c2935e1ee9a99042d8"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v2/public_stop.json",
+          "sha256": "878f7529b5fe839a619f3367e97860aab5f032d70c6bd74ff4091e6d216b1369"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v2/skill_results/pickup.json",
+          "sha256": "f7ccb509373dd182e9495506b6eddab582a2239e9ad89d242dd605da88a90811"
+        }
+      ]
+    },
+    {
+      "task": "t46",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v3/host/record.npz",
+        "sha256": "0dd5881234a1d4b9ba5ae3ee7fb95266b07b69acae89d4d916893139a3da387f"
+      },
+      "rows": 434,
+      "closed_utc": "2026-12-17T12:07:04.721699+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v3/skill_results/pickup.json",
+          "sha256": "e254d8dd96b701b4d6cc23fe2911e986d2cbe74c0e6a060f1bd927ddc5220bd9"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "ordinary_continuation",
+      "first_stop_signal": null,
+      "first_failed_stage": "upright_socket_entry",
+      "first_failed_operation": "move_to_joints",
+      "classification_basis": "First refused ordinary stage/path after recorded earlier stages.",
+      "public_error": "fixed joint-target path refused: upright_socket_entry",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v3/closed.json",
+          "sha256": "d3e33565ed16b276cdbda063d8a29f83fb28597e4ac06904988e315bb02c839f"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t46/native_v3/public_stop.json",
+          "sha256": "41645b43dabbc3bfd4a221ce44a5d3823d0d4cf62997de8d242defb1d29ef58c"
+        }
+      ]
+    },
+    {
+      "task": "t47",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v2/host/record.npz",
+        "sha256": "1b85676024fcc2667e465f1d8fc7624d507f4ed550e095746c12a33fab69574b"
+      },
+      "rows": 83,
+      "closed_utc": "2026-12-17T12:14:25.187351+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_entry_gate",
+      "first_stop_signal": null,
+      "first_failed_stage": "acquire_roll",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit entered=false in public diagnostics.",
+      "public_error": "frozen stage failed; no further motion: acquire_roll",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v2/closed.json",
+          "sha256": "297a43259b3254a3e6943b814bdd4e592b1fbc640e87c370a7c7007eced4f258"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v2/public_stop.json",
+          "sha256": "5acd23975f3d105c80ed8533ac021b2b747e482b92b060c34fdff28c175992f7"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v2/skill_results/acquire_roll.json",
+          "sha256": "91a6972953f0a114c3776731c03977bd6ac9dcff514349560ee5a11f8a19a8e8"
+        }
+      ]
+    },
+    {
+      "task": "t47",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v3/host/record.npz",
+        "sha256": "9632641c48e104fb34af3e736cffc0d90487058b97c24821e6eecf9be746068d"
+      },
+      "rows": 492,
+      "closed_utc": "2026-12-17T12:16:05.507099+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v3/skill_results/acquire_roll.json",
+          "sha256": "317874a6bf8e399a5210f9cef092b9682469bcdeffc37a092d855f11b15d8b07"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_post_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire_roll",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_roll",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v3/closed.json",
+          "sha256": "1fd4db550b07aa3a6ba736c0018cb75fcd835494807488b88d6e70eeeff34198"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v3/public_stop.json",
+          "sha256": "f9eff29035a941a16c7fe79beace54f09da51c01cf71c9351213d3ad5da32f93"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v3/skill_results/acquire_roll.json",
+          "sha256": "317874a6bf8e399a5210f9cef092b9682469bcdeffc37a092d855f11b15d8b07"
+        }
+      ]
+    },
+    {
+      "task": "t47",
+      "attempt": "native_v4",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v4/host/record.npz",
+        "sha256": "d18dea4cfbf3aa6dbc2cddfe1acb77ef054f35965adfddd215957be0a5df198e"
+      },
+      "rows": 465,
+      "closed_utc": "2026-12-17T12:20:44.054570+00:00",
+      "diagnostic": false,
+      "purpose": "native_v4",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v4/skill_results/acquire_roll.json",
+          "sha256": "dce676093ea5e4b7c4edb540952456e2a5811bc075ab9014bcf99582278ca3d0"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_post_acquisition_reference",
+      "first_stop_signal": "retention_lost_after_acquisition",
+      "first_failed_stage": "acquire_roll",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_roll",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v4/closed.json",
+          "sha256": "ea0f1600da95f28b5434f4fcab83d1db10639de149ac71332cd85022a13d3d61"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v4/public_stop.json",
+          "sha256": "cad02e85c81a92c5a0ad0f58aca68d5c6c43400bcfcc9ffa9ba3b8a7ba31e2a8"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t47/native_v4/skill_results/acquire_roll.json",
+          "sha256": "dce676093ea5e4b7c4edb540952456e2a5811bc075ab9014bcf99582278ca3d0"
+        }
+      ]
+    },
+    {
+      "task": "t50",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v2/host/record.npz",
+        "sha256": "317c52a7719e72543c8c2eabee628d5b6125e255b5e3a1a7c96bbae00f917127"
+      },
+      "rows": 187,
+      "closed_utc": "2026-12-17T12:33:50.647397+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "pickup_and_marks_up_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: pickup_and_marks_up_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v2/closed.json",
+          "sha256": "c3657897e2dcb9f40b98bf4cb268ee1503dbae326a151a92f327c69e6a5e54a8"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v2/public_stop.json",
+          "sha256": "5127808a1db7426b4affae4d2a4d1d4feba1f06e3c800444a0efd316221bd994"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v2/skill_results/pickup_and_marks_up_turn.json",
+          "sha256": "78930a1f8c6e1d741ebb249099dc598bfb21c7cff1d77d1d7fd785425c3ba299"
+        }
+      ]
+    },
+    {
+      "task": "t50",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v3/host/record.npz",
+        "sha256": "cae2feb7b4b796f0f729346cbbb1fe4fb692462faef8d7a96912f6d90f9e5a64"
+      },
+      "rows": 672,
+      "closed_utc": "2026-12-17T12:36:59.263161+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v3/skill_results/pickup_and_marks_up_turn.json",
+          "sha256": "9bea504c484e8cebe279eaf2c78209fe5c9f3c08d0edcb4119522a7fc1b8cfc4"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_post_acquisition_reference",
+      "first_stop_signal": "max_travel",
+      "first_failed_stage": "pickup_and_marks_up_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: pickup_and_marks_up_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v3/closed.json",
+          "sha256": "67a9f335f9a6d957c2f6d27266e79a744aa170396b57ca5651bbc6a9f5e2c10a"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v3/public_stop.json",
+          "sha256": "e05752cf3ed5d1fe1522aa759bb936d13a0d2dd77f7f3ec99ad8a22ff66e8e22"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t50/native_v3/skill_results/pickup_and_marks_up_turn.json",
+          "sha256": "9bea504c484e8cebe279eaf2c78209fe5c9f3c08d0edcb4119522a7fc1b8cfc4"
+        }
+      ]
+    },
+    {
+      "task": "t16",
+      "attempt": "native_v4",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t16/native_v4/host/record.npz",
+        "sha256": "d183344fc967d73c747d8bc03e927dd70e316b2c1483743115339bffdea2dcf6"
+      },
+      "rows": 345,
+      "closed_utc": "2026-12-17T12:48:49.836726+00:00",
+      "diagnostic": false,
+      "purpose": "native_v4",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "acquisition_deadline_missed",
+      "first_failed_stage": "acquire_and_roll",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_and_roll",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t16/native_v4/closed.json",
+          "sha256": "f4ff22e63e8b117de75996affa3c04573366e98b9fa3aa36f8eab1ba13148cd9"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t16/native_v4/public_stop.json",
+          "sha256": "49d9e8e3edb94e51af052567ca34fd2722c81802020167ec161bee3569fb3138"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t16/native_v4/skill_results/acquire_and_roll.json",
+          "sha256": "494974169ccb3a1e16f6ae991a0d1fd2aa12f0a081aa392a9c5e3551f6410711"
+        }
+      ]
+    },
+    {
+      "task": "t17",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v2/host/record.npz",
+        "sha256": "41b05b686443f0d10e7fddf64a3bf5c459e29e6ab4072a7f0a9123d75726d9f4"
+      },
+      "rows": 171,
+      "closed_utc": "2026-12-17T12:43:23.745847+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v2/closed.json",
+          "sha256": "cea948e9cf9cc2056905635ba127f07a2172dce334f199e0de62bdcb39cb3e2e"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v2/public_stop.json",
+          "sha256": "3234b6bfd22474e43a3638670aae3192152f9e3f9473eaae02333bd7baabbb62"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v2/skill_results/acquire_turn.json",
+          "sha256": "17d46c797efd81bbea5d118437c46cacffa0b0429ef62c6f182d7b903f4d794b"
+        }
+      ]
+    },
+    {
+      "task": "t17",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v3/host/record.npz",
+        "sha256": "9955afaf4a6cf83e6d6784a23a4ef90a396af2b935a934aafb51c4dbeeb77c9f"
+      },
+      "rows": 534,
+      "closed_utc": "2026-12-17T12:48:06.900294+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v3/skill_results/acquire_turn.json",
+          "sha256": "62242482f9e6aaf700ed879a3505c6b086870b4f85441e2bdf2d100f74b2e50c"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_post_acquisition_reference",
+      "first_stop_signal": "max_travel",
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v3/closed.json",
+          "sha256": "03f0c55547595a9b96c48062b9fd380e972bca669e94e8e872367aec06c10c35"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v3/public_stop.json",
+          "sha256": "8c59369de8b5b105fae97b0934c2e80a0bd336ff3e118fbc7a694894ee0b9ccf"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v3/skill_results/acquire_turn.json",
+          "sha256": "62242482f9e6aaf700ed879a3505c6b086870b4f85441e2bdf2d100f74b2e50c"
+        }
+      ]
+    },
+    {
+      "task": "t17",
+      "attempt": "native_v4",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v4/host/record.npz",
+        "sha256": "427926762eec6d9e59be231662dc7c59d8c8e33eac8b89e4a257d56d1f5b95eb"
+      },
+      "rows": 249,
+      "closed_utc": "2026-12-17T12:52:23.009283+00:00",
+      "diagnostic": false,
+      "purpose": "native_v4",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire_turn",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_turn",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v4/closed.json",
+          "sha256": "2e06e3d37b3b2868940449d615c287a09fc182462ab704fade57270fd69311f2"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v4/public_stop.json",
+          "sha256": "ffc9c0a6fbb55da82bd3d61853fd69a160b78998f53d5494da5a636ed9522a7c"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t17/native_v4/skill_results/acquire_turn.json",
+          "sha256": "ba0ee8e913f132443134dafb36a164cf9aaf9acf767f4a0c32a8652c285c93c7"
+        }
+      ]
+    },
+    {
+      "task": "t24",
+      "attempt": "native_v3",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/native_v3/host/record.npz",
+        "sha256": "9231dd457d04df3c2cdb89b5b24339f148ddb82e80b5b99d871a9ebde455926a"
+      },
+      "rows": 417,
+      "closed_utc": "2026-12-17T12:57:10.198444+00:00",
+      "diagnostic": false,
+      "purpose": "native_v3",
+      "s0_acquired_true": true,
+      "s0_acquired_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/native_v3/skill_results/acquire_tip.json",
+          "sha256": "a20078acd550da12fcb136f8b4809f32d0a1828d766a6b28b310410ee9c9b30c"
+        }
+      ],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_post_acquisition_reference",
+      "first_stop_signal": "max_travel",
+      "first_failed_stage": "acquire_tip",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_tip",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/native_v3/closed.json",
+          "sha256": "1f33083629278714749a1f039f5a80c434a702e112055a2986331b6c4eca75fd"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/native_v3/public_stop.json",
+          "sha256": "c6edd2d39a2a3d7b5cec6a0604a507df3623847850ca77040643f70682a1ba45"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/native_v3/skill_results/acquire_tip.json",
+          "sha256": "a20078acd550da12fcb136f8b4809f32d0a1828d766a6b28b310410ee9c9b30c"
+        }
+      ]
+    },
+    {
+      "task": "t25",
+      "attempt": "native_v2",
+      "record": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t25/native_v2/host/record.npz",
+        "sha256": "7fc372c9ca0d67c07a7ca7609a3c9b99ab75422155766ecfe869deeaa667c724"
+      },
+      "rows": 121,
+      "closed_utc": "2026-12-17T12:56:29.882332+00:00",
+      "diagnostic": false,
+      "purpose": "native_v2",
+      "s0_acquired_true": false,
+      "s0_acquired_sources": [],
+      "ordinary_retained_grasp_gate_yes": false,
+      "ordinary_grasp_evidence": [],
+      "first_stop_phase": "s0_acquisition_reference",
+      "first_stop_signal": "invalid_or_forbidden_contact",
+      "first_failed_stage": "acquire_invert",
+      "first_failed_operation": "execute_acquisition_interval",
+      "classification_basis": "Explicit guard_stop phase and measured acquired flag.",
+      "public_error": "frozen stage failed; no further motion: acquire_invert",
+      "classification_sources": [
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t25/native_v2/closed.json",
+          "sha256": "e809e9bb0b64b585cca7f2f7ac63fd5124f41e7bc3784f19aa3d344d59c47d1f"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t25/native_v2/public_stop.json",
+          "sha256": "6e4e5dfe4b90414065bbce10e922428f0e9d1a913e13b8a5d58fc3607af8c11e"
+        },
+        {
+          "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t25/native_v2/skill_results/acquire_invert.json",
+          "sha256": "bc9fdf6694f299d6d80b5c9846ac19b3860d28b992b9d6c1947297c344e6b4aa"
+        }
+      ]
+    }
+  ],
+  "closed_without_record": [
+    {
+      "task": "t23",
+      "attempt": "native_acquisition_diagnostic",
+      "closed_source": {
+        "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t23/native_acquisition_diagnostic/closed.json",
+        "sha256": "90c133fb52759087b35ab125d72e824b3d9a69e8de25821c5da782a44a1d1529"
+      }
+    }
+  ],
+  "private_channels_read": false,
+  "physics_runs": 0,
+  "task_success_rate_computed": false,
+  "snapshot_utc": "2026-12-17T13:02:40.390827+00:00",
+  "all_task_budgets_closed": true,
+  "task_count": 50,
+  "campaign_source": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/campaign.json",
+    "sha256": "1a524dc908278f2f148507bb12df0a954e4b50495a8a3beb6a128ce28d3fe136"
+  },
+  "prior_aggregate_source": {
+    "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/report/aggregate_public_1258.json",
+    "sha256": "dfbdd5aeb43499b2f160fbae2d4a1cee152d479380446e7328e2367db29a484d"
+  },
+  "all_episode_source_hashes_reverified": true,
+  "source_pins_reverified": 140,
+  "final_closeout_sources": [
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t24/operator/closeout/receipt.json",
+      "sha256": "8bb9258c24b7723883591ea4f38db387a2a74b7a8aa6320231a5b49af791c969"
+    },
+    {
+      "path": "s2/outputs/harness_round/s0skill/tracknet/runner/night_20261217_0724/t25/operator/closeout/receipt.json",
+      "sha256": "972d3bb74c075fea83f967a93bf86c0b2ee14eafa5cc8b3b64024812e3fbc314"
+    }
+  ],
+  "operator_documentation_limit": {
+    "task": "t25",
+    "native_cleanup_within_pass": true,
+    "documentation_after_pass_deadline": true,
+    "documentation_overrun_s": 143.925183,
+    "reason": "Root sent a message to an idle agent; explicit activation arrived after the pass deadline. This is operator documentation lag, not additional native execution."
+  }
+}

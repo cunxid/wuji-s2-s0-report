@@ -1,0 +1,132 @@
+{
+  "decision": "Retain epoch60 baseline. Neither bounded candidate fixes terminal rest; B substantially worsens angular drift. No deployment change.",
+  "native_episodes_for_candidates": 0,
+  "reserved_final_task_groups": [
+    [
+      "t16",
+      "t17"
+    ],
+    [
+      "t24",
+      "t25"
+    ]
+  ],
+  "results": {
+    "A": {
+      "checkpoint": "s2/outputs/harness_round/s0skill/tracknet/gap/bps_wrist_transformer_20261217/hold_candidate_20261217/model.pt",
+      "sha256": "b78c8c05f800519d2f4d10701114bdf30468fe30878e9a461f4c79c192a23329",
+      "training_seconds": 34.49961544806138,
+      "peak_gpu_gib": 1.109375,
+      "summary": {
+        "model60": {
+          "paths": 30,
+          "predicted_wrist_stationary_count": 0,
+          "median_terminal_peak_wrist_speed_m_s": 0.047442327610270674,
+          "median_terminal_peak_wrist_angular_speed_rad_s": 0.4475812523613783
+        },
+        "hold5": {
+          "paths": 30,
+          "predicted_wrist_stationary_count": 0,
+          "median_terminal_peak_wrist_speed_m_s": 0.0476873494703737,
+          "median_terminal_peak_wrist_angular_speed_rad_s": 0.4304080409225901
+        }
+      },
+      "case_changes": {
+        "terminal_peak_wrist_speed_m_s": {
+          "improved": 18,
+          "worsened": 12,
+          "median_ratio": 0.9904334268084882,
+          "worst_ratio": 1.1003444634450987
+        },
+        "terminal_peak_wrist_angular_speed_rad_s": {
+          "improved": 21,
+          "worsened": 9,
+          "median_ratio": 0.9782133547145089,
+          "worst_ratio": 1.0497674473514136
+        },
+        "max_wrist_speed_m_s": {
+          "improved": 12,
+          "worsened": 18,
+          "median_ratio": 1.0188419964054023,
+          "worst_ratio": 1.333578914195189
+        },
+        "max_wrist_angular_speed_rad_s": {
+          "improved": 8,
+          "worsened": 22,
+          "median_ratio": 1.0531165664944369,
+          "worst_ratio": 1.3822506212647714
+        }
+      },
+      "training_fit": {
+        "model60": {
+          "stationary": 0,
+          "count": 20,
+          "median_last25_mean_error_m": 0.007116842786971731
+        },
+        "hold5": {
+          "stationary": 0,
+          "count": 20,
+          "median_last25_mean_error_m": 0.005532546642118149
+        }
+      }
+    },
+    "B": {
+      "checkpoint": "s2/outputs/harness_round/s0skill/tracknet/gap/bps_wrist_transformer_20261217/hold_candidate_20261217/velocity_candidate/model.pt",
+      "sha256": "4b49286b1d1a1d6025f893bd4af8323dbc06e72e011d0e10de2a40d63c204eed",
+      "training_seconds": 35.52959297504276,
+      "peak_gpu_gib": 1.11328125,
+      "summary": {
+        "model60": {
+          "paths": 30,
+          "predicted_wrist_stationary_count": 0,
+          "median_terminal_peak_wrist_speed_m_s": 0.047442327610270674,
+          "median_terminal_peak_wrist_angular_speed_rad_s": 0.4475812523613783
+        },
+        "hold5": {
+          "paths": 30,
+          "predicted_wrist_stationary_count": 0,
+          "median_terminal_peak_wrist_speed_m_s": 0.045222716698036486,
+          "median_terminal_peak_wrist_angular_speed_rad_s": 0.622965607424095
+        }
+      },
+      "case_changes": {
+        "terminal_peak_wrist_speed_m_s": {
+          "improved": 14,
+          "worsened": 16,
+          "median_ratio": 1.0828583241536336,
+          "worst_ratio": 2.1679972950530653
+        },
+        "terminal_peak_wrist_angular_speed_rad_s": {
+          "improved": 8,
+          "worsened": 22,
+          "median_ratio": 1.2244007886447437,
+          "worst_ratio": 3.620366822425134
+        },
+        "max_wrist_speed_m_s": {
+          "improved": 22,
+          "worsened": 8,
+          "median_ratio": 0.9172941545493292,
+          "worst_ratio": 1.265197890489961
+        },
+        "max_wrist_angular_speed_rad_s": {
+          "improved": 17,
+          "worsened": 13,
+          "median_ratio": 0.8624028821066421,
+          "worst_ratio": 1.8769308474460427
+        }
+      },
+      "training_fit": {
+        "model60": {
+          "stationary": 0,
+          "count": 20,
+          "median_last25_mean_error_m": 0.007116842786971731
+        },
+        "hold5": {
+          "stationary": 20,
+          "count": 20,
+          "median_last25_mean_error_m": 0.006088379257993898
+        }
+      }
+    }
+  }
+}

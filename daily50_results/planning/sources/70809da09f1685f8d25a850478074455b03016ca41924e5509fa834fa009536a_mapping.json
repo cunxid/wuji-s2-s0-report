@@ -1,0 +1,212 @@
+{
+  "schema": "s0_dataset_informed_acquisition_reference.v1",
+  "status": "awaiting_native_static_validation",
+  "diagnostic_only": true,
+  "task_id": "daily50_t09_valve_key",
+  "object_id": 93,
+  "source_npz": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/trajectories/teleopall_TscrewD35L200_local_mocap/TscrewD35L200_local_mocap/TscrewD35L200_20261020_212014_100s.npz",
+  "source_npz_sha256": "16acf358ec2526a4024fe72156d0c97f74bdbc2284df368c0acd8b35953f2099",
+  "recipe_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/planner/source.recipe.json",
+  "recipe_sha256": "45706d64d57fb9cdf47d7177d4b6a11bc36ea9c672187ecb01071dcb02fc3c69",
+  "geometry_binding_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/loader_binding.json",
+  "geometry_binding_sha256": "34412fec13897b87cbf2ebb0de2b3d138ccf67dc8b891b599893f8464f5cd896",
+  "geometry_binding_scope": "Object geometry only; operator separately binds alternate source recipe.",
+  "public_initial_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_once/public/initial/public_initial.json",
+  "public_initial_sha256": "6c8799d576704adfcec9f4105273f41fe1a55f901b42a69ea5360fc02fc1e429",
+  "source_total_rows": 4989,
+  "source_interval_inclusive": [
+    0,
+    438
+  ],
+  "source_frame_index_base": 0,
+  "source_has_interaction_all_true": true,
+  "source_has_demonstrated_open_hand_pickup": true,
+  "source_contains_demonstrated_open_hand_pickup": true,
+  "source_phase_evidence": {
+    "approach_and_closure_rows": [
+      0,
+      275
+    ],
+    "lift_rows": [
+      276,
+      350
+    ],
+    "earliest_stable_window_rows": [
+      373,
+      398
+    ],
+    "following_context_rows": [
+      399,
+      438
+    ],
+    "stable_position_range_m": 0.013556203804910183,
+    "stable_orientation_from_window_start_max_deg": 13.013803679137819
+  },
+  "reference_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/planner/reference.npz",
+  "reference_sha256": "fa2ed492c05058a613715510912ff3779dfa56c9176d8f82beeed25be2ebd24f",
+  "reference_dt_s": 0.02,
+  "reference_fps": 50,
+  "reference_rows": 591,
+  "executable_end_row_exclusive": 591,
+  "requested_execution_rows": [
+    0,
+    590
+  ],
+  "requested_execution_duration_s": 11.8,
+  "source_future_context_rows": 40,
+  "source_future_context_executed": true,
+  "native_terminal_lookahead_padding_rows": 64,
+  "segments": [
+    {
+      "name": "generated_entry",
+      "first_row": 0,
+      "end_row_exclusive": 101,
+      "kind": "free",
+      "allow_finger_target_contact": true,
+      "attach_object": false,
+      "depart_support": false
+    },
+    {
+      "name": "source_timed_approach",
+      "first_row": 101,
+      "end_row_exclusive": 301,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": false,
+      "depart_support": false
+    },
+    {
+      "name": "source_timed_acquire",
+      "first_row": 301,
+      "end_row_exclusive": 377,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": false,
+      "depart_support": false
+    },
+    {
+      "name": "retargeted_lift",
+      "first_row": 377,
+      "end_row_exclusive": 452,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": true
+    },
+    {
+      "name": "source_timed_hold",
+      "first_row": 452,
+      "end_row_exclusive": 500,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": false
+    },
+    {
+      "name": "source_future_context",
+      "first_row": 500,
+      "end_row_exclusive": 540,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": false
+    },
+    {
+      "name": "terminal_hold",
+      "first_row": 540,
+      "end_row_exclusive": 591,
+      "kind": "dwell",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": false
+    }
+  ],
+  "coordinate_contract": {
+    "position_unit": "metre",
+    "quaternion_order": "wxyz",
+    "wrist_frame": "WH120_floating_wrist_root",
+    "palm_frame": "public_Tianji_palm",
+    "palm_offset_in_wrist_m": [
+      0.00025026079845953794,
+      0.003000002571398403,
+      0.028499901359316116
+    ],
+    "source_to_body_pose": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "authority": "Public data/README.md plus neutral operator schema; no implementation inspection."
+  },
+  "retarget": {
+    "wrist_orientation": "Constant measured initial public palm orientation.",
+    "approach": "Source0 object-position-in-wrist vector places pregrasp; monotonically interpolate to source250-derived grasp over source0..250.",
+    "grasp": "Source250 object-position-in-wrist vector at current object origin, then explicit world-z wrist offset +5mm.",
+    "object": "Current pose through source275; exactly100mm vertical lift over276..350 and hold. No source object XY or orientation replay.",
+    "lift": "Wrist and object translate vertically together, preserving generated relative pose.",
+    "fingers": "Exact source reference_qpos[clip_frames], every source row0..438 at50Hz.",
+    "source_relative_pose_changed": true,
+    "initial_scene_pose_changed": false,
+    "pregrasp_wrist_pose": [
+      -0.47612520608955994,
+      -0.4122664967104776,
+      1.1583080819657356,
+      0.6876058754950823,
+      0.1649186465644235,
+      0.6876058754950822,
+      -0.16491864656442357
+    ],
+    "grasp_wrist_pose": [
+      -0.4593362076240437,
+      -0.3706813006069075,
+      0.9851927182505675,
+      0.6876058754950823,
+      0.1649186465644235,
+      0.6876058754950822,
+      -0.16491864656442357
+    ]
+  },
+  "generated_approach_policy": "FREE may detour entry preserving actual initial state, fixed pregrasp, static object and donor0J; actual checked rows must be separately frozen.",
+  "actual_initial_scene_unchanged": true,
+  "ideal_grasp_reset": false,
+  "physical_attachment": false,
+  "attach_object_flag_scope": "Planner collision-accounting relation only; never a physics weld.",
+  "F": null,
+  "C": null,
+  "I": null,
+  "pickup_completion_condition": {
+    "all_required": [
+      "Measured target retained by hand after departure from table",
+      "Measured object lowest point at least50mm above initial for final0.5s",
+      "Final0.5s position range<=20mm and orientation-from-window-start range<=15deg",
+      "No object loss, ideal reset, physical attachment or scene restart"
+    ],
+    "certifies_valve_or_fill": false
+  },
+  "limitations": [
+    "Dataset-informed S0 acquisition diagnostic; not zero-shot or general qualification.",
+    "Source supplies actual approach/acquisition/lift context; wrist/object references are explicitly retargeted.",
+    "Source interaction flags are annotations, not measured current contact.",
+    "Following40 source rows execute; native adds64 constant terminal lookahead rows.",
+    "Full-arm/hand/support admission and physical pickup pending; no valve/fill certification."
+  ],
+  "source_rigid_alignment_for_provenance": {
+    "rotation_wxyz": [
+      0.708964163407976,
+      -0.012440662674724483,
+      -0.010287635922264948,
+      0.7050597204936425
+    ],
+    "translation_m": [
+      -0.40542129604163024,
+      -0.27370406623337734,
+      0.886711246510568
+    ],
+    "applied_to_final_reference": false,
+    "reason": "Exact source poses were statically unreachable; explicit wrist/object retarget replaces exact replay."
+  }
+}

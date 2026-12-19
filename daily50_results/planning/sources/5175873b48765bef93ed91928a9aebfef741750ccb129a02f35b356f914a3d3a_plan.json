@@ -1,0 +1,194 @@
+{
+  "schema": "current_wrist_model_acquire_lift_hold.v1",
+  "label": "t09_wrist_model60",
+  "task_id": "daily50_t09_valve_key",
+  "candidate_count": 1,
+  "maximum_native_episodes": 1,
+  "target_task_rehearsal": false,
+  "scope": "Owner-requested current wrist predictor acquisition/lift/hold diagnostic; full valve opening, bucket filling and release are unattempted.",
+  "controller": "owner_authorized_selected_s0_acquisition_diagnostic",
+  "skill_id": "selected_s0_acquisition",
+  "start_utc": "2026-12-17T06:54:17Z",
+  "deadline_utc": "2026-12-17T07:24:17Z",
+  "perception_source": "simulator_ground_truth",
+  "public_inputs": {
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/initial/public_initial.json": "294bdf6f51a2f5d4121c3eae7806378d1e87376390e559ba992d2ba0792ced37",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/initial/robot_initial.json": "64584d84f16c50679d23d650883867ca956b517e11418c361008fff2fa31724a",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/initial/geometry.json": "0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/initial/geometry_arrays.npz": "4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5",
+    "s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/object_geometry_binding.json": "5d4c3d8eac21d7e32b3fc99d3663e7b292080b047b48a18eeb0021dedf6246c4"
+  },
+  "object_id": 93,
+  "mesh_sha256": "45167ea9fa631d277abe5472ebf08fc38b0cbb56a427a4a7947ac8244145c869",
+  "object_initial_pose_w": [
+    -0.3300016420871134,
+    -0.44000003914321817,
+    0.9075083633345342,
+    0.7071067804060097,
+    0.7070278645164644,
+    0.010564033344186157,
+    3.317586352797122e-05
+  ],
+  "support": {
+    "public_geom_id": 185,
+    "top_z_m": 0.89
+  },
+  "input": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/model_input.npz",
+    "sha256": "b2435774730257fab66320cb2c5169a7da4316bc9360136d56cf83f597fa9928",
+    "pose_layout": "xyz_wxyz",
+    "frame": "world",
+    "fps": 50,
+    "rows": 351,
+    "duration_s": 7.0
+  },
+  "initial_wrist": {
+    "pose_w": [
+      -0.20881517460034296,
+      -0.5701533461581013,
+      1.3402502607984597,
+      0.6876058754950823,
+      0.1649186465644235,
+      0.6876058754950822,
+      -0.16491864656442357
+    ],
+    "source": "sealed robot_initial.json palm_poses.right at tick 0 with calibrated palm-to-floating-wrist conversion",
+    "open_hand": true,
+    "frame_binding": "WH120 floating wrist root",
+    "observed_palm_pose_w": [
+      -0.18205506321724246,
+      -0.5804071665038651,
+      1.34,
+      0.6876058754950823,
+      0.1649186465644235,
+      0.6876058754950822,
+      -0.16491864656442357
+    ],
+    "wrist_to_palm_translation_in_wrist_m": [
+      0.00025026079845953794,
+      0.003000002571398403,
+      0.028499901359316116
+    ],
+    "calibration_contract": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public/planner_interface.json",
+    "calibration_contract_sha256": "7cc274199215a84a8e7c28526ff696f097a80153032a36972916e794cc6f879c"
+  },
+  "wrist_predictor": {
+    "checkpoint": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/gap/bps_wrist_transformer_20261217/all_data60_20261217/model.pt",
+    "sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+    "initial_wrist_fixed": true,
+    "future_wrist_source": "raw_run.predict_output_only",
+    "future_wrist_hand_edits_allowed": false,
+    "retiming_or_smoothing_allowed": false,
+    "candidate_reselection_allowed": false,
+    "raw_output": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/raw_prediction.npz",
+      "sha256": "48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502"
+    },
+    "paired_reference": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/raw_paired_reference.npz",
+      "sha256": "412972e1bd972f6a62538d0b88d9e304cce5bc3773fa35ad63dc05300e299e7a"
+    },
+    "inference_receipt": {
+      "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/inference_receipt.json",
+      "sha256": "d1b63050a7d33c526185909a84e5dd79aa4c9efbe55524df3f87503bc4f1a846"
+    },
+    "future_wrist_rows_preserved": 351
+  },
+  "phases": [
+    {
+      "name": "acquire_on_support",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "object_goal": "keep exact observed pose while predictor generates wrist acquisition"
+    },
+    {
+      "name": "vertical_lift",
+      "start_s": 3.0,
+      "end_s": 5.0,
+      "object_goal": "translate +0.080 m in world z with minimum-jerk timing; fixed x/y/orientation"
+    },
+    {
+      "name": "hold",
+      "start_s": 5.0,
+      "end_s": 7.0,
+      "object_goal": "hold final lifted pose without translation or rotation"
+    }
+  ],
+  "grasp_construction": {
+    "current_geometry": "200 mm crossbar, 35 mm diameter, with perpendicular narrow stem; exact compound body-local mesh supplied to model",
+    "future_wrist_grasp_placement": "model_generated_only",
+    "manual_grasp_pose": null
+  },
+  "experience": {
+    "manifest": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/atlas/experience/72189e74ff9431f65ecbe1b98dfce1fac7ef1597022d44bdb381d7cac9669f6d/manifest.json",
+    "skill_id": "selected_s0_acquisition",
+    "status": "scoped_query_complete_no_applicable_lessons",
+    "query_id": "skill_cc9f91f61a58951a7feb",
+    "receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/experience_query.json",
+    "receipt_sha256": "9771621b982d994c50341fe61271b921935974102d6d652b0061367aa7bf1014",
+    "matched_lessons": 0,
+    "trajectory_replay": false
+  },
+  "F": {
+    "value": null,
+    "scope": "unknown_for_actual_open_hand_acquisition"
+  },
+  "offline_admission": {
+    "status": "rejected_before_motion",
+    "reason": "first-step arm velocity limit exceeded by unchanged raw prediction",
+    "segment_index": 0,
+    "row": 1,
+    "joint": "joint7_right",
+    "required_speed_rad_s": 5.430951878517087,
+    "allowed_speed_rad_s": 2.827433388230814,
+    "speed_ratio": 1.9208063048004647,
+    "raw_native_reference_gate_passed": true,
+    "static_plan_result": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/static_plan_result.json",
+    "first_step_ik": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/first_step_ik.json"
+  },
+  "measurement_scope": {
+    "acquisition": "observed hand-object contact plus retained object during lift",
+    "lift": "actual object support separation and z gain",
+    "hold": "actual object stays clear of support through terminal two seconds; report pose error and object-in-wrist drift",
+    "full_task_success": false
+  },
+  "mapping_path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/mapping.json",
+  "static_posture": "measured initial open-hand joint posture only; no predicted finger trajectory or inferred grasp enclosure",
+  "freeze_status": "frozen_static_stop_no_motion",
+  "planner_provenance": {
+    "judged_side_read": false,
+    "prior_task_plans_or_results_read": false,
+    "implementation_bodies_read": false,
+    "native_scene_run": false,
+    "required_brief_exposure": "Required s2/PROCEDURE.md includes general historical advisory prose; no historical links or records were followed and no such advice was used for this current-model candidate."
+  },
+  "prospective_prediction_review": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/prediction_review.json",
+    "sha256": "3acf251c3b8d04abe4faecd5141ece52a259dc1461cbaebd9876a528a7db4bba"
+  },
+  "status": "STATIC_STOP",
+  "prospective_acquisition": {
+    "status": "unestablished",
+    "minimum_palm_to_key_surface_during_acquisition_m": 0.39279213523111023,
+    "minimum_palm_to_key_surface_entire_reference_m": 0.31110754896616416,
+    "meaning": "no nearby grasp pose generated; no physical acquisition label inferred",
+    "review": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/review/raw_prediction_review.json",
+    "measured_open_hand_clearance_lower_bound_m": {
+      "acquisition": 0.20575411889584555,
+      "entire_reference": 0.12406953263089948,
+      "scope": "Conservative distance lower bound for rigidly transformed measured initial hand posture. No future S0 finger behavior or physical contact is inferred.",
+      "receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/measured_hand_reach_bound.json"
+    }
+  },
+  "execution": {
+    "native_launch_permitted": false,
+    "native_episodes": 0,
+    "physical_ticks": 0,
+    "S0_stage": "not_entered",
+    "S0_physical_outcome": "UNKNOWN",
+    "task_effect": "not_attempted",
+    "retry_or_reselection": false,
+    "retiming_or_wrist_correction": false
+  },
+  "diagnostic_outcome": "Current model generation trial completed: raw reference is unexecutable on current arm and acquisition is unestablished."
+}

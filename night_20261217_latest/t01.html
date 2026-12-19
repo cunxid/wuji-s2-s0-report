@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T01 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><section class="history-note" id="independent-t01"><h2>独立 MuJoCo 尝试（不用 harness/S0）</h2><p><a href="../t01_direct_physics_20261217/index.html">T01 独立比较：计划、实际 3D、原生视频和限制 →</a></p><p>单独实验，不计入本页最新 harness run，也不覆盖历史主人接受结果。独立实验已于 2026-12-17 16:55 UTC 结束：7 次物理执行，最好短暂抓起约 8.1 cm 后滑落，未完成任务；最新 attempt07 未抓起。</p></section><h1>T01 · t01_hammer_nail</h1><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle&#x27;s long axis to turn its striking face between the two nail directions.</p><section class="latest" id="latest"><h2>最新实际尝试：native_ordinary_opposition · 2026-12-17T07:42:39.448381Z</h2><p>Latest attempt ID: <code>run-20261217T074239.448217Z-5a4ada1f</code></p><p>规划 pass：ordinary_skill_development_v1 · 2026-12-17T07:41:51.859942+00:00。状态：closed_no_new_task_success。</p><p>最近实际 run ID：<code>run-20261217T074239.448217Z-5a4ada1f</code> · 2026-12-17T07:42:39.448381Z</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><details><summary>历史主人接受结果 · 单独保留</summary><p>T01–T03 的历史接受仍有效，不代表上面的最新尝试成功。<a href="../daily50_results/t01.html">历史 first / best / accepted 与原视频 →</a></p></details><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 最新实际尝试使用的冻结链</h2><img class="scene" src="../night_20261217/t01_scene.jpg" alt="Public initial scene"><p>下面只列这次实际尝试的冻结阶段。完整任务意图和较早规划在历史页保留。</p><div class="chain"><article class="ordinary"><b>1. pickup</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. hold observe</b><code>hold</code><span>Ordinary skill</span></article><article class="ordinary"><b>3. set down release</b><code>set_down</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;pickup&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.421,
+          -0.47,
+          0.902
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 82,
+      &quot;approach&quot;: [
+        -0.258819,
+        0,
+        -0.965926
+      ],
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;squeeze&quot;: 1.0,
+      &quot;close_ticks&quot;: 60,
+      &quot;lift_m&quot;: 0.12,
+      &quot;size_m&quot;: [
+        0.03,
+        0.055,
+        0.024
+      ],
+      &quot;palm_yaw_deg&quot;: -3.766,
+      &quot;placement&quot;: &quot;opposition&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;min_object_z&quot;: 0.96,
+      &quot;max_object_palm_distance_m&quot;: 0.2,
+      &quot;expected_object_in_palm&quot;: [
+        0.05599558887591671,
+        0.020474348862396297,
+        0.07300365042226242,
+        0.08602518094186672,
+        -0.09817041908182665,
+        0.7010566341979918,
+        0.7010576529132255
+      ],
+      &quot;position_tolerance_m&quot;: 0.035,
+      &quot;rotation_tolerance_deg&quot;: 20
+    }
+  },
+  {
+    &quot;id&quot;: &quot;hold_observe&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 1.0,
+      &quot;arm&quot;: &quot;right&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;set_down_release&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.42682572282379716,
+          -0.39688711163928236,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: true,
+      &quot;approach_height_m&quot;: 0.05
+    },
+    &quot;gate&quot;: {}
+  }
+]</pre></details></section><section id="step2"><h2>2 · 与最新冻结链对应的计划 3D</h2><p>这是普通抓取诊断，没有 S0 参考，也没有保存完整计划轨迹。仅显示冻结的阶段和目标；不补造抓取或抬升运动。真实动作 3D 在 Step 3。</p><details><summary>本次冻结的普通目标</summary><pre>[
+  {
+    &quot;id&quot;: &quot;pickup&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.421,
+          -0.47,
+          0.902
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 82,
+      &quot;approach&quot;: [
+        -0.258819,
+        0,
+        -0.965926
+      ],
+      &quot;preshape&quot;: &quot;open&quot;,
+      &quot;closure&quot;: &quot;close&quot;,
+      &quot;squeeze&quot;: 1.0,
+      &quot;close_ticks&quot;: 60,
+      &quot;lift_m&quot;: 0.12,
+      &quot;size_m&quot;: [
+        0.03,
+        0.055,
+        0.024
+      ],
+      &quot;palm_yaw_deg&quot;: -3.766,
+      &quot;placement&quot;: &quot;opposition&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;min_object_z&quot;: 0.96,
+      &quot;max_object_palm_distance_m&quot;: 0.2,
+      &quot;expected_object_in_palm&quot;: [
+        0.05599558887591671,
+        0.020474348862396297,
+        0.07300365042226242,
+        0.08602518094186672,
+        -0.09817041908182665,
+        0.7010566341979918,
+        0.7010576529132255
+      ],
+      &quot;position_tolerance_m&quot;: 0.035,
+      &quot;rotation_tolerance_deg&quot;: 20
+    }
+  },
+  {
+    &quot;id&quot;: &quot;hold_observe&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 1.0,
+      &quot;arm&quot;: &quot;right&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;set_down_release&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.42682572282379716,
+          -0.39688711163928236,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: true,
+      &quot;approach_height_m&quot;: 0.05
+    },
+    &quot;gate&quot;: {}
+  }
+]</pre></details><p><a href="history/t01.html#step2">单独查看此前完整任务提案与全部参考 →</a></p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><h3>native_ordinary_opposition</h3><p><code>run-20261217T074239.448217Z-5a4ada1f</code> · 2026-12-17T07:42:39.448381Z</p><p>359 条实际记录；S0 参考实际执行 未提供独立计数 行。未执行的规划行没有算作实际动作。</p><iframe loading="lazy" src="../night_20261217/motion/viewer.html?data=t01_night_native_ordinary_opposition.json.gz" title="Latest actual recorded motion"></iframe></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><h3>native_ordinary_opposition</h3><p><code>run-20261217T074239.448217Z-5a4ada1f</code> · 2026-12-17T07:42:39.448381Z</p><video controls preload="metadata" src="../night_20261217/t01_native_ordinary_opposition.mp4"></video><p>Public stop: frozen stage failed; no further motion: pickup</p><p>实际抓取、保持或转动进展与完整任务成功分开。本轮没有新增完整任务成功。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t01.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t01.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

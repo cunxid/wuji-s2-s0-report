@@ -1,0 +1,157 @@
+{
+  "kind": "bounded_offline_source_relative_pose_diagnosis",
+  "audience": "operator_provenance_and_report; planner advice is separate and contains no source IDs or coordinates",
+  "created_utc": "2026-12-17T05:11:22.323059+00:00",
+  "scope": "selected_s0_acquisition",
+  "method": "For both synchronized poses, T_object_in_wrist = inverse(T_world_wrist) * T_world_object. Pose arrays are xyz plus wxyz, metres. Rotation discrepancy is the geodesic SO(3) angle, independent of quaternion sign. No simulator or policy was launched for this comparison.",
+  "source": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v9001/local_mocap/trajectories/teleopall_TscrewD35L200_local_mocap/TscrewD35L200_local_mocap/TscrewD35L200_20261020_212014_100s.npz",
+    "sha256": "16acf358ec2526a4024fe72156d0c97f74bdbc2284df368c0acd8b35953f2099",
+    "rows_inclusive": [
+      0,
+      438
+    ]
+  },
+  "proposal": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/planner/reference.npz",
+    "sha256": "fa2ed492c05058a613715510912ff3779dfa56c9176d8f82beeed25be2ebd24f"
+  },
+  "issued_reference": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/planner/issued_reference.npz",
+    "sha256": "1fdf5d517b1c1664618671dde1f22785c2961e9bba71623dd771f6c4d5cca834"
+  },
+  "comparisons": [
+    {
+      "source_frame": 250,
+      "proposal_row": 351,
+      "issued_row": 331,
+      "source_object_in_wrist_xyz_wxyz": [
+        0.07268435491603334,
+        -0.0031117126799204546,
+        0.14670662765904458,
+        0.6629456480924418,
+        -0.4725137718579914,
+        0.4014716407116852,
+        0.4195882800842916
+      ],
+      "proposal_object_in_wrist_xyz_wxyz": [
+        0.07768435491603334,
+        -0.0031117126799204576,
+        0.14670662765904458,
+        0.6100712753868501,
+        0.3677764025791049,
+        -0.3623393355952933,
+        0.6010522128186501
+      ],
+      "issued_object_in_wrist_xyz_wxyz": [
+        0.0773589368450491,
+        -0.0029280863342320954,
+        0.14702591492623793,
+        0.6091958753620667,
+        0.36633308016517135,
+        -0.3638078682104389,
+        0.6019337960662449
+      ],
+      "proposal_vs_source": {
+        "translation_delta_wrist_m": [
+          0.0050000000000000044,
+          -3.0357660829594124e-18,
+          0.0
+        ],
+        "translation_delta_norm_m": 0.0050000000000000044,
+        "relative_rotation_difference_deg": 140.56410163844083
+      },
+      "issued_vs_source": {
+        "translation_delta_wrist_m": [
+          0.004674581929015764,
+          0.00018362634568835912,
+          0.0003192872671933522
+        ],
+        "translation_delta_norm_m": 0.004689070185538216,
+        "relative_rotation_difference_deg": 140.57846841438752
+      },
+      "proposal_J_exact": true,
+      "issued_J_exact": true
+    },
+    {
+      "source_frame": 275,
+      "proposal_row": 376,
+      "issued_row": 356,
+      "source_object_in_wrist_xyz_wxyz": [
+        0.07277685480211948,
+        -0.002695250146687798,
+        0.13644102256634152,
+        -0.6727317805862224,
+        0.49185363871709836,
+        -0.3457613019361093,
+        -0.43123203910828284
+      ],
+      "proposal_object_in_wrist_xyz_wxyz": [
+        0.07768435491603334,
+        -0.0031117126799204576,
+        0.14670662765904458,
+        0.6100712753868501,
+        0.3677764025791049,
+        -0.3623393355952933,
+        0.6010522128186501
+      ],
+      "issued_object_in_wrist_xyz_wxyz": [
+        0.0773589368450491,
+        -0.0029280863342320954,
+        0.14702591492623793,
+        0.6091958753620667,
+        0.36633308016517135,
+        -0.3638078682104389,
+        0.6019337960662449
+      ],
+      "proposal_vs_source": {
+        "translation_delta_wrist_m": [
+          0.00490750011391386,
+          -0.00041646253323265967,
+          0.01026560509270305
+        ],
+        "translation_delta_norm_m": 0.011385940730962107,
+        "relative_rotation_difference_deg": 137.37773815182368
+      },
+      "issued_vs_source": {
+        "translation_delta_wrist_m": [
+          0.004582082042929619,
+          -0.00023283618754429752,
+          0.010584892359896403
+        ],
+        "translation_delta_norm_m": 0.011536448101948947,
+        "relative_rotation_difference_deg": 137.37855007020855
+      },
+      "proposal_J_exact": true,
+      "issued_J_exact": true
+    }
+  ],
+  "actual_measurement_receipt": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/public/measurements.json",
+    "sha256": "b6110f7be4096d46a3106e1ccd0a99d90df43e65c1520f66f2e01692cdd2cd33"
+  },
+  "actual_evidence": {
+    "record_rows": 571,
+    "duration_s": 11.42,
+    "policy_drove_rows": 571,
+    "object_hand_contact_ticks": 75,
+    "first_hand_object_contact_tick": 293,
+    "last_hand_object_contact_tick": 367,
+    "maximum_object_support_separation_m": 7.770619555191871e-05,
+    "peak_object_origin_lift_m": 0.0015180110931396484,
+    "final_1s_hand_object_contact_fraction": 0.0,
+    "final_object_support_separation_m": -1.5899018601661652e-06,
+    "palm_tracking_max_error_mm": 9.05783748626709
+  },
+  "native_video": {
+    "path": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/execution/runs/owner_t09_s0_dataset_acquisition_20261217/20261217T050830Z-c42ec1af/episode.mp4",
+    "sha256": "8f6d913ce4e79afcfcf434917c1683caeca59c784cd213534a2ca0895bcf2533",
+    "verification_receipt": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/public/video_verification.json",
+    "verification_sha256": "695395a3b4287d3275ce74d26daf3a941d74686408d618bed3fa282ed68ae4c9"
+  },
+  "assessment": "The single run did not acquire or retain the object above its support. Source finger targets were retained, but the executable retarget substantially changed object orientation relative to the wrist/fingers. It therefore did not preserve the demonstrated grasp relationship.",
+  "causal_limit": "This measured reference mismatch is a plausible acquisition-failure explanation, not an isolated causal proof. It does not establish generic S0 incapability, source pickup failure, or finger-output tracking quality. Static geometry admission did not validate grasp closure/retention.",
+  "no_new_candidate_or_rollout": true,
+  "F": null,
+  "full_valve_fill_task_certified": false
+}

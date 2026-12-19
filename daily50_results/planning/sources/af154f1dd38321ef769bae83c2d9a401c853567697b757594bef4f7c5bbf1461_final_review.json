@@ -1,0 +1,63 @@
+{
+  "schema": "t09_wrist_model60_independent_static_review.v1",
+  "verdict": "STATIC_STOP",
+  "verdict_valid": true,
+  "scope": "Independent input/model/raw/serialization review; no physical outcome certificate",
+  "checkpoint_sha256": "4e620fa4ff2571a94333804210a4b7a8ed95d0d4a81e0667db7cafb0367f6c07",
+  "refuted_by": [
+    {
+      "check": "arm_velocity_at_first_moving_row",
+      "row": 1,
+      "time_s": 0.02,
+      "joint": "joint7_right",
+      "required_rad_s": 5.430951878517087,
+      "allowed_rad_s": 2.827433388230814,
+      "ratio": 1.9208063048004647
+    }
+  ],
+  "checks": {
+    "observed_initial_wrist_not_dataset_held": true,
+    "raw_object_path_unchanged": true,
+    "raw_future_wrists_unmodified": true,
+    "native_continuity_pitch_gate_passes": true,
+    "whole_arm_static_gate_passes": false,
+    "issued_reference_exists": false,
+    "native_episode_exists": false,
+    "hypothetical_float32_roundtrip": {
+      "wrist_position_m": 1.6555172819920915e-08,
+      "object_position_m": 4.863200314985504e-08,
+      "wrist_rotation_deg": 4.635738963308169e-06,
+      "object_rotation_deg": 6.829783888875823e-06
+    },
+    "terminal_lookahead64_exact": true,
+    "measured_posture_hand_sphere_radius_m": 0.18703801633526468,
+    "measured_posture_min_hand_object_separation_m": 0.12406953263089948,
+    "measured_posture_acquisition_min_hand_object_separation_m": 0.20575411889584555
+  },
+  "physical_ticks": 0,
+  "physical_success": null,
+  "S0_outcome_label": null,
+  "F": null,
+  "judged_side_read": false,
+  "native_calls_by_reviewer": 0,
+  "limits": [
+    "Sealed current-scene tick-zero observation was reused; no new native initial measurement was made because the candidate failed offline.",
+    "The float32 artifact is a hypothetical serialization check, not an issued or delivered reference.",
+    "Measured-posture hand separation does not predict future S0 finger motion.",
+    "The first-step refusal prevents a completed arm trajectory; later IK/collision behavior remains unverified.",
+    "No physical acquisition, lift, hold, valve opening, bucket filling or release was attempted."
+  ],
+  "evidence_sha256": {
+    "review/input_review.json": "6246a6b99b873dffa65b833e3545adfe7923396dd889e2b2645670f4747efaa4",
+    "review/model_identity_review.json": "23dfdf725e05f751c00b594247605ba03c0bb2c8050870c84da3f21b5d58f2d9",
+    "review/raw_prediction_review.json": "27f1437d9ce4d83d09843e5cda7c942e239dd7c2a2de827073c2f146464a0e35",
+    "public/static_plan_result.json": "32ee25c884d9ef310dd8fd336a2e56aec984fa2a6930a75bb0e7d8142bceac2e",
+    "public/first_step_ik.json": "bf6ded347ab37b1c3533f39b811e93fa8f822fc0d5bb9d60619e05cace511d4f",
+    "public/first_step_ik.npz": "d1ab55e8257b6dce976457fc332bbe2a135caece9488d711b7519d397b2630d2",
+    "public/hypothetical_raw_native_float32.json": "73b4c4a77cd2bfde7c3f01898748c6257f6efcd4d9e868aec85f94f2b03a840a",
+    "public/hypothetical_raw_native_float32.npz": "25ebdb1beaa613c84a3cd92f02ce96fb1b7d505e31f57e045741c9b5ad965180",
+    "public/measured_hand_reach_bound.json": "edaafe673b3ac4e19ee57daec1b25ae81a1265f879ee950b29bb850d46b6e75e",
+    "public/raw_prediction.npz": "48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502",
+    "planner/model_input.npz": "b2435774730257fab66320cb2c5169a7da4316bc9360136d56cf83f597fa9928"
+  }
+}

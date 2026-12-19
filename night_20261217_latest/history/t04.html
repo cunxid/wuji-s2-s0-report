@@ -1,0 +1,356 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t04 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><p class="history-note">历史页面：保留原始结果和更新时间。<a href="../index.html">查看当前逐任务最新尝试 →</a></p><nav><a href="../../night_20261217/index.html">今晚进度</a><a href="../../index.html">50任务总板／历史</a></nav><h1>T04 · t04_pull_nail</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Pull the short nail out with the hammer claw. Turn the hammer in your fingers to get the claw under the low head, rock it on the board and set the hammer down.</p><nav><a href="../../night_20261217/#step1">Step 1</a><a href="../../night_20261217/#step2">Step 2</a><a href="../../night_20261217/#step3">Step 3</a><a href="../../night_20261217/#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_no_new_task_success · 17.9 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>Only actual motion; no successful tool acquisition or task effect.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../../night_20261217/t04_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. grasp handle</b><code>grasp_scripted</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. entry hold</b><code>hold</code><span>Ordinary skill</span></article><article class="s0"><b>3. turn claw in fingers</b><code>execute_inhand_interval</code><span>S0</span></article><article class="ordinary"><b>4. carry above nail</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. engage rock pull</b><code>tool_contact_path</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. carry to original support</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. lower to support</b><code>set_down</code><span>Ordinary skill</span></article><article class="ordinary"><b>8. release supported hammer</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>9. settle final</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;grasp_handle&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.2681704077379123,
+          -0.2275038514290501,
+          0.9544281718584592
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.5495260598915156,
+          -0.4449880986774107,
+          -0.5495227934348481,
+          -0.44500719211169004
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;held_object_id&quot;: 84,
+      &quot;size_m&quot;: [
+        0.03,
+        0.03,
+        0.029
+      ],
+      &quot;palm_yaw_deg&quot;: -30,
+      &quot;palm_gap_m&quot;: 0.04,
+      &quot;approach&quot;: [
+        0,
+        0.258819,
+        -0.965926
+      ],
+      &quot;lift_m&quot;: 0.14,
+      &quot;close_ticks&quot;: 55,
+      &quot;squeeze&quot;: 1.0
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;min_object_z&quot;: 1.05
+    }
+  },
+  {
+    &quot;id&quot;: &quot;entry_hold&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.4
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_palm_pose&quot;: [
+        -0.3399975101156492,
+        -0.2024517144050294,
+        1.160685379333702,
+        0.6533122577430753,
+        0.2706539386719574,
+        0.7010098856050124,
+        -0.09227502179923502
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 18
+    }
+  },
+  {
+    &quot;id&quot;: &quot;turn_claw_in_fingers&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t04_claw_roll_v1&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;carry_above_nail&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.564141039490598,
+          -0.1331813645353631,
+          1.0935574918212443
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.9060069839038826,
+          0.04726064173794961,
+          -0.256529747468232,
+          0.3333320649499418
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;engage_rock_pull&quot;,
+    &quot;operation&quot;: &quot;tool_contact_path&quot;,
+    &quot;args&quot;: {
+      &quot;path&quot;: [
+        {
+          &quot;position&quot;: [
+            -0.5592234776336501,
+            -0.1515339552348554,
+            1.0485574918212444
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9060069839038826,
+            0.04726064173794961,
+            -0.256529747468232,
+            0.3333320649499418
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.5571529252728299,
+            -0.15926136184516793,
+            1.0485574918212444
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9060069839038826,
+            0.04726064173794961,
+            -0.256529747468232,
+            0.3333320649499418
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.5550823729120098,
+            -0.1669887684554805,
+            1.0485574918212444
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9060069839038826,
+            0.04726064173794961,
+            -0.256529747468232,
+            0.3333320649499418
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.5561152624571974,
+            -0.16313397219423342,
+            1.0469067638110692
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9062310362692824,
+            0.061020998930879464,
+            -0.24677900746830478,
+            0.33781928314520276
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.557132940787711,
+            -0.15933594495899472,
+            1.0451139684210855
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9061790418821775,
+            0.07476276853641142,
+            -0.23695309619210073,
+            0.3422035983142889
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.557132940787711,
+            -0.15933594495899472,
+            1.0531139684210855
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9061790418821775,
+            0.07476276853641142,
+            -0.23695309619210073,
+            0.3422035983142889
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.557132940787711,
+            -0.15933594495899472,
+            1.0701139684210854
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9061790418821775,
+            0.07476276853641142,
+            -0.23695309619210073,
+            0.3422035983142889
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.557132940787711,
+            -0.15933594495899472,
+            1.0901139684210854
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            -0.9061790418821775,
+            0.07476276853641142,
+            -0.23695309619210073,
+            0.3422035983142889
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        }
+      ],
+      &quot;surface_id&quot;: 85,
+      &quot;speed_m_s&quot;: 0.02,
+      &quot;guard_threshold&quot;: 0.3
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;support_clearance&quot;: [
+        {
+          &quot;moving_part_ids&quot;: [
+            279,
+            280,
+            281
+          ],
+          &quot;support_part_id&quot;: 266,
+          &quot;direction_world&quot;: [
+            0,
+            0,
+            1
+          ],
+          &quot;min_clearance_m&quot;: 0.002
+        }
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;carry_to_original_support&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.24875347155859912,
+          -0.1907693839207539,
+          1.163656826166966
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.33324295028993206,
+          -0.12626712238809829,
+          0.8442303958478107,
+          -0.400350831911887
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;lower_to_support&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.2976904225641534,
+          -0.2548116157684513,
+          0.94
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;onto&quot;: {
+        &quot;position&quot;: [
+          -0.2976904225641534,
+          -0.2548116157684513,
+          0.94
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;approach_height_m&quot;: 0.08,
+      &quot;release&quot;: false,
+      &quot;press_m&quot;: 0.003,
+      &quot;guard_threshold&quot;: 0.3,
+      &quot;aim&quot;: &quot;object&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_supported_hammer&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 50,
+      &quot;back_m&quot;: 0.0,
+      &quot;rise_m&quot;: 0.1,
+      &quot;look&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;settle_final&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.5
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 9 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 787 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="../../night_20261217/motion/viewer.html?data=t04_full_plan_planner.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../../night_20261217/motion/viewer.html?data=t04_full_plan_planner.json.gz&mode=keypoints"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t04_full_plan_planner.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../../night_20261217/motion/viewer.html?data=t04_full_plan_planner.json.gz"></iframe><p><a href="../../night_20261217/motion/viewer.html?data=t04_s0_exact_learned_v2.json.gz" target="_blank">打开 3D · Exact generated S0 wrist/object reference</a></p><iframe loading="lazy" title="Exact generated S0 wrist/object reference" src="../../night_20261217/motion/viewer.html?data=t04_s0_exact_learned_v2.json.gz"></iframe><p>当前执行准备使用经过放慢的配对参考；原始模型输出另行保留。显示的行是保存参考，不是实际 S0 rollout。</p><p><a href="../../night_20261217/motion/viewer.html?data=t04_s0_exact_learned_v1.json.gz">查看原始模型参考 →</a></p><p>S0 instruction: Maintain the handle grasp while rotating the hammer minus 90 degrees about its local shaft +Z in the fingers, so the two claw prongs change from vertical stacking to lateral separation and point downward. Coordinate the small clearance translation, then stabilize the grip for ordinary insertion and rocking.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><h3>native_v3 · 任务开发尝试</h3><p>459 retained record rows · policy 标记 0 行（包含入口过渡）；实际参考执行 未提供独立计数 行。测量结果与 Step 2 规划分开保存。</p><p><a href="../../night_20261217/motion/viewer.html?data=t04_night_native_v3.json.gz" target="_blank">打开 3D · Actual recorded execution · native_v3</a></p><iframe loading="lazy" title="Actual recorded execution · native_v3" src="../../night_20261217/motion/viewer.html?data=t04_night_native_v3.json.gz"></iframe></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><h3>native_v3</h3><video controls preload="metadata" src="../../night_20261217/t04_native_v3.mp4"></video><p><b>停止原因：</b>frozen stage failed; no further motion: grasp_handle</p><p>policy 标记行数：0（包含入口过渡）。未到达的 S0 段没有成功／失败标签。</p><details><summary>Public stage measurements</summary><pre>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;RuntimeError&quot;,
+    &quot;message&quot;: &quot;frozen stage failed; no further motion: grasp_handle&quot;
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;grasp_handle&quot;,
+      &quot;operation&quot;: &quot;grasp_scripted&quot;,
+      &quot;ok&quot;: false,
+      &quot;gate&quot;: {
+        &quot;tick&quot;: 459,
+        &quot;object_pose&quot;: [
+          -0.35297671228898764,
+          -0.29169737658682393,
+          0.9213324689159703,
+          0.5471423978591777,
+          -0.4952933410617555,
+          -0.29472486891271144,
+          -0.6070065521962505
+        ],
+        &quot;palm_pose&quot;: [
+          -0.3399975100856058,
+          -0.20245171712032617,
+          1.1606853784857978,
+          0.6533122573577624,
+          0.27065393984043207,
+          0.7010098850456464,
+          -0.0922750253494733
+        ],
+        &quot;retained&quot;: false,
+        &quot;accepted&quot;: false
+      }
+    }
+  ]
+}</pre></details><p>本轮状态：closed_no_new_task_success。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../../daily50_results/t04.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

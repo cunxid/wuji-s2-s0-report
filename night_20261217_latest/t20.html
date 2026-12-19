@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T20 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T20 · t20</h1><p>Fit the plug into the drain beneath the drying shelf so water collects in the basin. Turn it cap-up in your fingers as you reach beneath the shelf.</p><section class="latest" id="latest"><h2>最新规划尝试 · 执行前停止：development_v1 · 2026-12-17T09:28:45.609171+00:00</h2><p>Latest attempt ID: <code>t20/development_v1</code></p><p>规划 pass：development_v1 · 2026-12-17T09:28:45.609171+00:00。状态：closed_blocked_before_motion。</p><p>最近实际 run ID：无（本轮执行前停止）。</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t20_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. empty preapproach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. acquisition entry joints</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. acquire turn reach</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>4. align drain under shelf</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. seat plug</b><code>tool_contact_path</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. release supported plug</b><code>release_in_place</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. observe basin</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;empty_preapproach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.46,
+          -0.425,
+          1.075
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;open&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.46,
+        -0.425,
+        1.075,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquisition_entry_joints&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.5659926700537031,
+        -0.04883048264238401,
+        -0.38026983981822793,
+        -1.907117611193217,
+        0.01947293584206701,
+        0.38160531460832564,
+        -0.953050854248164
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.46,
+        -0.425,
+        1.075,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.5659926700537031,
+        -0.04883048264238401,
+        -0.38026983981822793,
+        -1.907117611193217,
+        0.01947293584206701,
+        0.38160531460832564,
+        -0.953050854248164
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 10,
+      &quot;joint_tolerance_rad&quot;: 0.15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquire_turn_reach&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t20_plug_acquire_capup_v1&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.4,
+        -0.245,
+        0.965,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;expected_palm_pose&quot;: [
+        -0.4724429050216903,
+        -0.3663774213473736,
+        1.094548617333621,
+        0.5153295381955003,
+        0.15198889965089696,
+        0.8240803167414484,
+        0.1795173334400774
+      ],
+      &quot;expected_object_in_palm&quot;: [
+        0.12520548048192498,
+        0.05406651294311975,
+        0.13477276056174795,
+        0.5153295381955003,
+        -0.15198889965089696,
+        -0.8240803167414484,
+        -0.1795173334400774
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;align_drain_under_shelf&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.4724429050216903,
+          -0.29137742134737366,
+          1.0945486173336212
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.5153295381955003,
+          0.15198889965089696,
+          0.8240803167414484,
+          0.1795173334400774
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.4,
+        -0.17,
+        0.965,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;expected_palm_pose&quot;: [
+        -0.4724429050216903,
+        -0.29137742134737366,
+        1.0945486173336212,
+        0.5153295381955003,
+        0.15198889965089696,
+        0.8240803167414484,
+        0.1795173334400774
+      ],
+      &quot;position_tolerance_m&quot;: 0.012,
+      &quot;rotation_tolerance_deg&quot;: 12
+    }
+  },
+  {
+    &quot;id&quot;: &quot;seat_plug&quot;,
+    &quot;operation&quot;: &quot;tool_contact_path&quot;,
+    &quot;args&quot;: {
+      &quot;path&quot;: [
+        {
+          &quot;position&quot;: [
+            -0.4724429050216903,
+            -0.29137742134737366,
+            1.0945486173336212
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.5153295381955003,
+            0.15198889965089696,
+            0.8240803167414484,
+            0.1795173334400774
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        },
+        {
+          &quot;position&quot;: [
+            -0.4724429050216903,
+            -0.29137742134737366,
+            1.0709486173336211
+          ],
+          &quot;quaternion_wxyz&quot;: [
+            0.5153295381955003,
+            0.15198889965089696,
+            0.8240803167414484,
+            0.1795173334400774
+          ],
+          &quot;frame&quot;: &quot;world&quot;
+        }
+      ],
+      &quot;surface_id&quot;: 83,
+      &quot;speed_m_s&quot;: 0.025,
+      &quot;guard_threshold&quot;: 0.3
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.4,
+        -0.17,
+        0.9414,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.012,
+      &quot;rotation_tolerance_deg&quot;: 12
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_supported_plug&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;args&quot;: {
+      &quot;open_ticks&quot;: 30,
+      &quot;back_m&quot;: 0.04,
+      &quot;rise_m&quot;: 0.06,
+      &quot;look&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 89,
+      &quot;expected_object_pose&quot;: [
+        -0.4,
+        -0.17,
+        0.9414,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;observe_basin&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.5
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 89,
+      &quot;expected_object_pose&quot;: [
+        -0.4,
+        -0.17,
+        0.9414,
+        1,
+        0,
+        0,
+        0
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：planner · 7 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 375 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="../night_20261217/motion/viewer.html?data=t20_full_plan_chain_v1.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t20_full_plan_chain_v1.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t20_full_plan_chain_v1.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t20_full_plan_chain_v1.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../night_20261217/motion/viewer.html?data=t20_partial_planner_plug_pickup_turn_raw_a7121ad14678.json.gz" target="_blank">打开 3D · plug_pickup_turn_raw · exact interval rows</a></p><iframe loading="lazy" title="plug_pickup_turn_raw · exact interval rows" src="../night_20261217/motion/viewer.html?data=t20_partial_planner_plug_pickup_turn_raw_a7121ad14678.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t20_partial_planner_plug_pickup_turn_retimed_36a1b4aaf2f0.json.gz" target="_blank">打开 3D · plug_pickup_turn_retimed · exact interval rows</a></p><iframe loading="lazy" title="plug_pickup_turn_retimed · exact interval rows" src="../night_20261217/motion/viewer.html?data=t20_partial_planner_plug_pickup_turn_retimed_36a1b4aaf2f0.json.gz"></iframe></details><p>S0 instruction: Acquire the side-lying sink plug from its dish with the initially empty open hand, lift and retain it, then turn it cap-up between the fingers while reaching over the near basin rim toward the drying shelf; settle upright just outside the shelf before ordinary drain insertion.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><p>该次任务开发没有 native run ID、实际动作轨迹或原生视频。计划和静态检查不是执行。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t20.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t20.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

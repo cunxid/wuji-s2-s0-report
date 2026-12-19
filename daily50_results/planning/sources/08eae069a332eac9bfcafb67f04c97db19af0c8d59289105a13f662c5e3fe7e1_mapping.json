@@ -1,0 +1,116 @@
+{
+  "schema": "dataset_grasp_preserved_mapping.v1",
+  "source_has_demonstrated_open_hand_pickup": false,
+  "reference_sha256": "9af614d10c14478a29b77a04b6f181b471695de31a3fcb42c2c3cfcdc8a560f3",
+  "source_npz": "/home/jimmy/workspace/wuji-rl-gmt/data/forge_releases/v25/local_mocap/trajectories/teleopall_TscrewD35L200_local_mocap/TscrewD35L200_local_mocap/TscrewD35L200_20261020_210229_87s.npz",
+  "source_npz_sha256": "82b09bc5428146bb1da8ca3d3190ce391f355f266fb17b5585870d6e185f23e4",
+  "object_id": 93,
+  "source_interval_inclusive": [
+    4122,
+    4122
+  ],
+  "native_terminal_lookahead_padding_rows": 64,
+  "segments": [
+    {
+      "name": "generated_current_open_to_pregrasp",
+      "first_row": 0,
+      "end_row_exclusive": 100,
+      "kind": "free",
+      "allow_finger_target_contact": true,
+      "attach_object": false,
+      "depart_support": false,
+      "preserve_source_grasp": false
+    },
+    {
+      "name": "generated_approach_to_demonstrated_grasp",
+      "first_row": 100,
+      "end_row_exclusive": 180,
+      "kind": "free",
+      "allow_finger_target_contact": true,
+      "attach_object": false,
+      "depart_support": false,
+      "preserve_source_grasp": false
+    },
+    {
+      "name": "source_relative_grasp_dwell",
+      "first_row": 180,
+      "end_row_exclusive": 230,
+      "kind": "dwell",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": false,
+      "preserve_source_grasp": true
+    },
+    {
+      "name": "paired_lift",
+      "first_row": 230,
+      "end_row_exclusive": 380,
+      "kind": "follow",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": true,
+      "preserve_source_grasp": true
+    },
+    {
+      "name": "paired_hold",
+      "first_row": 380,
+      "end_row_exclusive": 480,
+      "kind": "dwell",
+      "allow_finger_target_contact": true,
+      "attach_object": true,
+      "depart_support": false,
+      "preserve_source_grasp": true
+    }
+  ],
+  "source_time_construction": "Repeated source placement frame4122 after generated approach; not forward demonstration acquisition.",
+  "source_anchor_frame": 4122,
+  "source_anchor_pose": [
+    -0.04614017903804779,
+    -0.06408734619617462,
+    0.02535950019955635,
+    0.6840261816978455,
+    0.7293561100959778,
+    -0.011281180195510387,
+    -0.004543675575405359
+  ],
+  "observed_object_pose": [
+    -0.3300016420871134,
+    -0.44000003914321817,
+    0.9075083633345342,
+    0.7071067804060097,
+    0.7070278645164644,
+    0.010564033344186157,
+    3.317586352797122e-05
+  ],
+  "scene_from_source": [
+    -0.28695534644452697,
+    -0.376017664318736,
+    0.8769718203446465,
+    0.9992352872683972,
+    -0.03205945397944041,
+    0.011966371766545135,
+    0.018916607384225227
+  ],
+  "source_to_body_pose": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "source_relative_pose_max_translation_error_m": 1.8116911244251317e-16,
+  "source_relative_pose_max_rotation_error_deg": 8.563905568892112e-15,
+  "generated_entry_exempt_rows": [
+    0,
+    180
+  ],
+  "protected_rows": [
+    180,
+    480
+  ],
+  "finger_source_policy": "All J/K/H exactly indexed by clip_frames for buffer provenance and static geometry. Object-mode actor masks J/K; actual closure is policy-determined. Actual scene begins open; no hand/object initialization.",
+  "dt_s": 0.02,
+  "F": null
+}

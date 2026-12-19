@@ -1,0 +1,333 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T01 · 独立 MuJoCo 尝试</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182c3c;font:16px/1.6 system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:28px}a{color:#106579}nav{display:flex;gap:20px;flex-wrap:wrap}section{background:white;border:1px solid #d8e1e8;padding:24px;border-radius:12px;margin:22px 0}h1{line-height:1.25}h2{margin-top:0}.muted{color:#566b7e;font-size:14px}.badge{display:inline-block;background:#fff0d4;color:#775317;border-radius:18px;padding:5px 13px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{flex:0 0 215px;background:#edf4f7;border-radius:8px;padding:14px}.chain code{display:block;font-size:12px;overflow-wrap:anywhere}.chain p{font-size:13px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}iframe{width:100%;height:700px;border:1px solid #dae3e9;border-radius:8px}video{width:100%;background:#111}.scene{width:100%;max-height:520px;object-fit:contain}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.notice{border-left:4px solid #d69d2e;padding:12px 18px;background:#fff8e9}@media(max-width:950px){.twocol{grid-template-columns:1fr}main{padding:16px}}
+</style><main><nav><a href="../index.html">检查总板</a><a href="../night_20261217/t01.html">T01 harness 记录</a><a href="#latest">本次最新独立尝试</a></nav>
+<h1>T01 · 独立 MuJoCo 尝试</h1><p>按你的要求，从任务说明和原始场景重新编写直接关节控制。没有调用 harness、普通技能库、经验、S0、wrist 模型或已有动作计划。</p>
+<p class="notice">这是独立控制实验，不计入 harness 成功率，也不覆盖 T01 过去由你确认的成功。场景与机器人没有更换；物体只通过物理接触运动。页面的 3D 展示组件被复用，求解代码没有复用。</p>
+<p class="muted">页面数据更新时间：2026-12-17T16:55:47.997522+00:00 · 以下每次尝试保留自己的原始时间。</p>
+<p class="notice">本批次已结束：7 次真实物理执行，1 次规划中止。未完成敲钉任务。<a href="artifacts/closeout.json">时间预算、停止状态与下一步记录</a></p>
+<section><h2>全部尝试 · 最新在前</h2><div class="scroll"><table><tr><th>尝试</th><th>本次开始（UTC）</th><th>仿真时长</th><th>抬起证据</th><th>钉子接触</th></tr>
+<tr><td><a href="#attempt07">attempt07</a></td><td>2026-12-17T16:53:21.227827+00:00</td><td>37.904 s</td><td>未观察到持握抬起</td><td>0</td></tr>
+<tr><td><a href="#attempt06">attempt06</a></td><td>2026-12-17T16:52:06.039240+00:00</td><td>38.502 s</td><td>有接触+抬高采样，需检查</td><td>0</td></tr>
+<tr><td><a href="#attempt05">attempt05</a></td><td>2026-12-17T16:51:09.319692+00:00</td><td>37.904 s</td><td>有接触+抬高采样，需检查</td><td>0</td></tr>
+<tr><td><a href="#attempt04b">attempt04b</a></td><td>2026-12-17T16:49:15.762054+00:00</td><td>37.904 s</td><td>有接触+抬高采样，需检查</td><td>0</td></tr>
+<tr><td><a href="#attempt04">attempt04</a></td><td>2026-12-17T16:47:49.960427+00:00</td><td>未执行</td><td>规划中止 · 没有完整轨迹</td><td>未测量</td></tr>
+<tr><td><a href="#attempt03">attempt03</a></td><td>2026-12-17T16:46:17.288625+00:00</td><td>37.904 s</td><td>未观察到持握抬起</td><td>0</td></tr>
+<tr><td><a href="#attempt02">attempt02</a></td><td>2026-12-17T16:44:38.166666+00:00</td><td>31.902 s</td><td>未观察到持握抬起</td><td>0</td></tr>
+<tr><td><a href="#attempt01">attempt01</a></td><td>2026-12-17T16:42:25.963255+00:00</td><td>31.902 s</td><td>未观察到持握抬起</td><td>0</td></tr>
+</table></div></section>
+<p class="notice">目前最长的部分抬起记录：<a href="#attempt05">attempt05</a>，连续 1.008 s 高于初始位置 30 mm 且至少两 link 接触。这不是完整任务成功或稳定抓握认证；后续滑落及接触负载见视频与独立复核。<a href="artifacts/attempt05/attempt.mp4">直接播放这次视频</a></p>
+<div id="latest"></div>
+<section id="attempt07"><h2>attempt07 · 最新完成的物理执行</h2><span class="badge">未抓起锤子 · 未完成任务</span><p class="muted">首次记录动作：2026-12-17T16:53:27.310253+00:00；结束：2026-12-17T16:53:36.099050+00:00。仿真进程耗时 14.87 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt07/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–5.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Pre-shape opposing thumb and move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>5.00–9.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Pre-shaped opposing thumb and open fingers descend with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>9.00–12.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Close index, middle and ring fingers against a flexed opposing thumb20mm nearer the wrist; original thumb position servos receive a bounded geometry-derived 2 N squeeze bias.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>12.00–16.00 s<br>整段命令 FK 相对目标的最大偏差：0.06 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>16.00–20.00 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>20.00–20.45 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>20.45–21.30 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>21.30–21.75 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>21.75–22.60 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>22.60–23.80 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>23.80–26.80 s<br>整段命令 FK 相对目标的最大偏差：0.08 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>26.80–27.25 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>27.25–28.10 s<br>整段命令 FK 相对目标的最大偏差：0.06 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>28.10–28.55 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>28.55–29.40 s<br>整段命令 FK 相对目标的最大偏差：0.06 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>29.40–32.40 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>32.40–34.40 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>34.40–35.90 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>35.90–37.90 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt07 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt07_planned.json.gz&amp;v=c1b3b7562519"></iframe><p><a href="motion/viewer.html?data=t01_attempt07_planned.json.gz&amp;v=c1b3b7562519" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt07 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt07_executed.json.gz&amp;v=2088a5da7366"></iframe><p><a href="motion/viewer.html?data=t01_attempt07_executed.json.gz&amp;v=2088a5da7366" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt07/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt07/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt07/initial.png"><source src="artifacts/attempt07/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt07/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>7.288 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>2</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>0</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>0.000 s</td></tr>
+<tr><th>抬起阶段：有负载、法向相向且高于初始 30 mm 的采样数</th><td>0</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.343 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt07/result.json">原始结果</a> · <a href="artifacts/attempt07/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt07.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+<details id="attempt06"><summary><b>attempt06 · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt06_result"><h2>attempt06 · 保留的早期尝试</h2><span class="badge">观察到部分接触与抬高；完整任务未确认</span><p class="muted">首次记录动作：2026-12-17T16:52:13.507415+00:00；结束：2026-12-17T16:52:20.481559+00:00。仿真进程耗时 14.44 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt06/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–5.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Pre-shape opposing thumb and move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>5.00–9.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Pre-shaped opposing thumb and open fingers descend with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>9.00–12.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Close four fingers against opposing thumb; original thumb position servos receive a bounded geometry-derived 2 N squeeze bias.</p></article>
+<article><b>5</b><code>lift_to_hook_height</code><p>12.00–12.80 s<br>整段命令 FK 相对目标的最大偏差：0.03 mm</p><p>Lift35mm using opposed pinch to clear space for fingertip support.</p></article>
+<article><b>6</b><code>hook_fingers_under_handle</code><p>12.80–13.60 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>FK-solved fingertips move below the handle to support its weight after clearing the table.</p></article>
+<article><b>7</b><code>lift_and_retain</code><p>13.60–16.60 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Raise hand18cm while keeping fingertip support and opposed thumb.</p></article>
+<article><b>8</b><code>orient_face_for_top_nail</code><p>16.60–20.60 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>9</b><code>top_nail_downstroke_1</code><p>20.60–21.05 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_1</code><p>21.05–21.90 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>11</b><code>top_nail_downstroke_2</code><p>21.90–22.35 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>12</b><code>top_nail_retract_2</code><p>22.35–23.20 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>13</b><code>finger_roll_begin</code><p>23.20–24.40 s<br>整段命令 FK 相对目标的最大偏差：0.01 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>14</b><code>finger_roll_and_regrasp</code><p>24.40–27.40 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>15</b><code>side_nail_forward_stroke_1</code><p>27.40–27.85 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_1</code><p>27.85–28.70 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>17</b><code>side_nail_forward_stroke_2</code><p>28.70–29.15 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>18</b><code>side_nail_retract_2</code><p>29.15–30.00 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>19</b><code>return_above_original_handle</code><p>30.00–33.00 s<br>整段命令 FK 相对目标的最大偏差：40.54 mm</p><p></p></article>
+<article><b>20</b><code>lower_tool</code><p>33.00–35.00 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>21</b><code>release</code><p>35.00–36.50 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>22</b><code>retreat</code><p>36.50–38.50 s<br>整段命令 FK 相对目标的最大偏差：116.64 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt06 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt06_planned.json.gz&amp;v=5670be70199e"></iframe><p><a href="motion/viewer.html?data=t01_attempt06_planned.json.gz&amp;v=5670be70199e" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt06 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt06_executed.json.gz&amp;v=20fe1e5bd012"></iframe><p><a href="motion/viewer.html?data=t01_attempt06_executed.json.gz&amp;v=20fe1e5bd012" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt06/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt06/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt06/initial.png"><source src="artifacts/attempt06/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt06/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>67.287 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>5</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>93</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>0.744 s</td></tr>
+<tr><th>抬起阶段：有负载、法向相向且高于初始 30 mm 的采样数</th><td>86</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.322 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt06/result.json">原始结果</a> · <a href="artifacts/attempt06/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt06.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<details id="attempt05"><summary><b>attempt05 · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt05_result"><h2>attempt05 · 保留的早期尝试</h2><span class="badge">观察到部分接触与抬高；完整任务未确认</span><p class="muted">首次记录动作：2026-12-17T16:51:16.859307+00:00；结束：2026-12-17T16:51:23.716270+00:00。仿真进程耗时 14.40 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt05/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–5.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Pre-shape opposing thumb and move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>5.00–9.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Pre-shaped opposing thumb and open fingers descend with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>9.00–12.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Close four fingers against opposing thumb; original thumb position servos receive a bounded geometry-derived 2 N squeeze bias.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>12.00–16.00 s<br>整段命令 FK 相对目标的最大偏差：0.08 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>16.00–20.00 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>20.00–20.45 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>20.45–21.30 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>21.30–21.75 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>21.75–22.60 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>22.60–23.80 s<br>整段命令 FK 相对目标的最大偏差：0.01 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>23.80–26.80 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>26.80–27.25 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>27.25–28.10 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>28.10–28.55 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>28.55–29.40 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>29.40–32.40 s<br>整段命令 FK 相对目标的最大偏差：40.54 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>32.40–34.40 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>34.40–35.90 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>35.90–37.90 s<br>整段命令 FK 相对目标的最大偏差：116.64 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt05 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt05_planned.json.gz&amp;v=e82bca035954"></iframe><p><a href="motion/viewer.html?data=t01_attempt05_planned.json.gz&amp;v=e82bca035954" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt05 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt05_executed.json.gz&amp;v=b875e9e787a0"></iframe><p><a href="motion/viewer.html?data=t01_attempt05_executed.json.gz&amp;v=b875e9e787a0" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt05/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt05/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt05/initial.png"><source src="artifacts/attempt05/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt05/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>80.980 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>5</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>126</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>1.008 s</td></tr>
+<tr><th>抬起阶段：有负载、法向相向且高于初始 30 mm 的采样数</th><td>126</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.322 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt05/result.json">原始结果</a> · <a href="artifacts/attempt05/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt05.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<details id="attempt04b"><summary><b>attempt04b · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt04b_result"><h2>attempt04b · 保留的早期尝试</h2><span class="badge">观察到部分接触与抬高；完整任务未确认</span><p class="muted">首次记录动作：2026-12-17T16:49:22.743848+00:00；结束：2026-12-17T16:49:29.734999+00:00。仿真进程耗时 13.97 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt04b/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–5.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Pre-shape opposing thumb and move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>5.00–9.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Pre-shaped opposing thumb and open fingers descend with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>9.00–12.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Close index and middle fingers against the pre-shaped thumb; ring and pinky stay open.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>12.00–16.00 s<br>整段命令 FK 相对目标的最大偏差：0.08 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>16.00–20.00 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>20.00–20.45 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>20.45–21.30 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>21.30–21.75 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>21.75–22.60 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>22.60–23.80 s<br>整段命令 FK 相对目标的最大偏差：0.01 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>23.80–26.80 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>26.80–27.25 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>27.25–28.10 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>28.10–28.55 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>28.55–29.40 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>29.40–32.40 s<br>整段命令 FK 相对目标的最大偏差：40.54 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>32.40–34.40 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>34.40–35.90 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>35.90–37.90 s<br>整段命令 FK 相对目标的最大偏差：116.64 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt04b 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt04b_planned.json.gz&amp;v=177d99487cd3"></iframe><p><a href="motion/viewer.html?data=t01_attempt04b_planned.json.gz&amp;v=177d99487cd3" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt04b 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt04b_executed.json.gz&amp;v=6ef38e921781"></iframe><p><a href="motion/viewer.html?data=t01_attempt04b_executed.json.gz&amp;v=6ef38e921781" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt04b/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt04b/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt04b/initial.png"><source src="artifacts/attempt04b/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt04b/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>74.149 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>4</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>98</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>0.784 s</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.322 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt04b/result.json">原始结果</a> · <a href="artifacts/attempt04b/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt04b.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<details id="attempt03"><summary><b>attempt03 · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt03_result"><h2>attempt03 · 保留的早期尝试</h2><span class="badge">未抓起锤子 · 未完成任务</span><p class="muted">首次记录动作：2026-12-17T16:46:24.438979+00:00；结束：2026-12-17T16:46:31.424678+00:00。仿真进程耗时 14.14 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt03/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–5.00 s<br>整段命令 FK 相对目标的最大偏差：0.00 mm</p><p>Move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>5.00–9.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Open hand descends with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>9.00–12.00 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p>Command original finger position servos to curl.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>12.00–16.00 s<br>整段命令 FK 相对目标的最大偏差：0.08 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>16.00–20.00 s<br>整段命令 FK 相对目标的最大偏差：0.05 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>20.00–20.45 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>20.45–21.30 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>21.30–21.75 s<br>整段命令 FK 相对目标的最大偏差：0.07 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>21.75–22.60 s<br>整段命令 FK 相对目标的最大偏差：0.04 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>22.60–23.80 s<br>整段命令 FK 相对目标的最大偏差：0.01 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>23.80–26.80 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>26.80–27.25 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>27.25–28.10 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>28.10–28.55 s<br>整段命令 FK 相对目标的最大偏差：40.23 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>28.55–29.40 s<br>整段命令 FK 相对目标的最大偏差：40.57 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>29.40–32.40 s<br>整段命令 FK 相对目标的最大偏差：40.54 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>32.40–34.40 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>34.40–35.90 s<br>整段命令 FK 相对目标的最大偏差：116.74 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>35.90–37.90 s<br>整段命令 FK 相对目标的最大偏差：116.64 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt03 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt03_planned.json.gz&amp;v=5893abc5e2d5"></iframe><p><a href="motion/viewer.html?data=t01_attempt03_planned.json.gz&amp;v=5893abc5e2d5" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt03 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt03_executed.json.gz&amp;v=b16420e76b3c"></iframe><p><a href="motion/viewer.html?data=t01_attempt03_executed.json.gz&amp;v=b16420e76b3c" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt03/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt03/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt03/initial.png"><source src="artifacts/attempt03/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt03/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>18.910 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>2</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>0</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>0.000 s</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.322 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt03/result.json">原始结果</a> · <a href="artifacts/attempt03/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt03.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<details id="attempt02"><summary><b>attempt02 · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt02_result"><h2>attempt02 · 保留的早期尝试</h2><span class="badge">未抓起锤子 · 未完成任务</span><p class="muted">首次记录动作：2026-12-17T16:44:41.140015+00:00；结束：2026-12-17T16:44:47.325300+00:00。仿真进程耗时 9.16 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt02/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>阶段终点 IK 残差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–4.00 s<br>阶段终点 IK 残差：0.00 mm</p><p>Move palm down above original handle site, fingers across handle axis.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>4.00–6.50 s<br>阶段终点 IK 残差：0.00 mm</p><p>Open hand descends with fingertips above table; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>6.50–8.50 s<br>阶段终点 IK 残差：0.00 mm</p><p>Command original finger position servos to curl.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>8.50–11.00 s<br>阶段终点 IK 残差：0.00 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>11.00–14.00 s<br>阶段终点 IK 残差：0.00 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>14.00–14.45 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>14.45–15.30 s<br>阶段终点 IK 残差：0.01 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>15.30–15.75 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>15.75–16.60 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>16.60–17.80 s<br>阶段终点 IK 残差：0.00 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>17.80–20.80 s<br>阶段终点 IK 残差：0.00 mm</p><p>Return striking face toward upright nail; relative roll is not assumed; quaternion traces are recorded.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>20.80–21.25 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>21.25–22.10 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>22.10–22.55 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>22.55–23.40 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>23.40–26.40 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>26.40–28.40 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>28.40–29.90 s<br>阶段终点 IK 残差：0.00 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>29.90–31.90 s<br>阶段终点 IK 残差：0.01 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt02 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt02_planned.json.gz&amp;v=23fef384523f"></iframe><p><a href="motion/viewer.html?data=t01_attempt02_planned.json.gz&amp;v=23fef384523f" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt02 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt02_executed.json.gz&amp;v=d1f1ff795c63"></iframe><p><a href="motion/viewer.html?data=t01_attempt02_executed.json.gz&amp;v=d1f1ff795c63" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt02/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt02/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt02/initial.png"><source src="artifacts/attempt02/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt02/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>63.431 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>4</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>0</td></tr>
+<tr><th>上述接触与抬高条件的最长连续采样时长</th><td>0.000 s</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.349 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt02/result.json">原始结果</a> · <a href="artifacts/attempt02/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt02.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<details id="attempt01"><summary><b>attempt01 · 历史尝试（展开查看完整计划、3D 与视频）</b></summary>
+<section id="attempt01_result"><h2>attempt01 · 保留的早期尝试</h2><span class="badge">未抓起锤子 · 未完成任务</span><p class="muted">首次记录动作：2026-12-17T16:42:28.283096+00:00；结束：2026-12-17T16:42:33.965369+00:00。仿真进程耗时 8.00 s，不含先前规划工作。</p></section>
+<section><h2>1 · 任务与原始场景</h2><p>拿起锤子，敲平木块顶部和竖直木块侧面的两颗钉子；保持抓握，绕锤柄长轴在手内滚转，让锤面朝向另一颗钉子。</p><details><summary>实际提供给独立代理的任务说明</summary><p>Drive both nails flush: the nail on top of the flat wood offcut and the side nail in the upright offcut. Keep holding the handle and roll the hammer in your fingers about the handle long axis to turn its striking face between the two nail directions.</p></details><img class="scene" src="artifacts/attempt01/initial.png" alt="本次原始场景与近景，无理想抓握初始化"></section>
+<section><h2>2 · 完整计划：从接近到撤回</h2><p>以下是独立控制器实际保存的全部阶段。每阶段名称表示计划命令；不表示抓取、掌内转动或敲钉已经成功。</p><div class="chain">
+<article><b>1</b><code>settle_and_hold_original_start</code><p>0.00–1.00 s<br>阶段终点 IK 残差：0.00 mm</p><p>Hold both arms with gravity compensated PD; let hammer settle physically.</p></article>
+<article><b>2</b><code>approach_above_handle</code><p>1.00–4.00 s<br>阶段终点 IK 残差：132.10 mm</p><p>Move open hand above original handle site.</p></article>
+<article><b>3</b><code>descend_to_handle</code><p>4.00–6.50 s<br>阶段终点 IK 残差：67.82 mm</p><p>Fingers descend around the handle; no object state changes.</p></article>
+<article><b>4</b><code>close_fingers</code><p>6.50–8.50 s<br>阶段终点 IK 残差：67.82 mm</p><p>Command original finger position servos to curl.</p></article>
+<article><b>5</b><code>lift_and_retain</code><p>8.50–11.00 s<br>阶段终点 IK 残差：167.27 mm</p><p>Raise hand 18 cm while maintaining finger command.</p></article>
+<article><b>6</b><code>orient_face_for_top_nail</code><p>11.00–14.00 s<br>阶段终点 IK 残差：112.46 mm</p><p>Rotate hand and transport predicted face above flat-board nail.</p></article>
+<article><b>7</b><code>top_nail_downstroke_1</code><p>14.00–14.45 s<br>阶段终点 IK 残差：153.27 mm</p><p></p></article>
+<article><b>8</b><code>top_nail_retract_1</code><p>14.45–15.30 s<br>阶段终点 IK 残差：210.54 mm</p><p></p></article>
+<article><b>9</b><code>top_nail_downstroke_2</code><p>15.30–15.75 s<br>阶段终点 IK 残差：148.50 mm</p><p></p></article>
+<article><b>10</b><code>top_nail_retract_2</code><p>15.75–16.60 s<br>阶段终点 IK 残差：210.54 mm</p><p></p></article>
+<article><b>11</b><code>finger_roll_begin</code><p>16.60–17.80 s<br>阶段终点 IK 残差：167.13 mm</p><p>Relax thumb/index while other fingers retain; attempt axial reorientation during hand rotation.</p></article>
+<article><b>12</b><code>finger_roll_and_regrasp</code><p>17.80–20.80 s<br>阶段终点 IK 残差：187.70 mm</p><p>Return striking face toward upright nail; relative roll is measured, not assumed.</p></article>
+<article><b>13</b><code>side_nail_forward_stroke_1</code><p>20.80–21.25 s<br>阶段终点 IK 残差：0.06 mm</p><p></p></article>
+<article><b>14</b><code>side_nail_retract_1</code><p>21.25–22.10 s<br>阶段终点 IK 残差：129.94 mm</p><p></p></article>
+<article><b>15</b><code>side_nail_forward_stroke_2</code><p>22.10–22.55 s<br>阶段终点 IK 残差：0.06 mm</p><p></p></article>
+<article><b>16</b><code>side_nail_retract_2</code><p>22.55–23.40 s<br>阶段终点 IK 残差：129.94 mm</p><p></p></article>
+<article><b>17</b><code>return_above_original_handle</code><p>23.40–26.40 s<br>阶段终点 IK 残差：150.84 mm</p><p></p></article>
+<article><b>18</b><code>lower_tool</code><p>26.40–28.40 s<br>阶段终点 IK 残差：70.99 mm</p><p></p></article>
+<article><b>19</b><code>release</code><p>28.40–29.90 s<br>阶段终点 IK 残差：70.99 mm</p><p></p></article>
+<article><b>20</b><code>retreat</code><p>29.90–31.90 s<br>阶段终点 IK 残差：135.69 mm</p><p></p></article>
+</div><div class="twocol">
+<div><h3>计划关节命令 · FK 示意</h3><iframe loading="lazy" title="attempt01 计划关节命令 · FK 示意" src="motion/viewer.html?data=t01_attempt01_planned.json.gz&amp;v=327e436a4975"></iframe><p><a href="motion/viewer.html?data=t01_attempt01_planned.json.gz&amp;v=327e436a4975" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+<div><h3>实际 qpos · 原始物理轨迹</h3><iframe loading="lazy" title="attempt01 实际 qpos · 原始物理轨迹" src="motion/viewer.html?data=t01_attempt01_executed.json.gz&amp;v=b5f14d060534"></iframe><p><a href="motion/viewer.html?data=t01_attempt01_executed.json.gz&amp;v=b5f14d060534" target="_blank" rel="noopener">单独打开 3D</a></p></div>
+</div><p class="muted">计划图只显示保存的关节命令；锤子保留初始姿态，没有补造物体搬运。实际图由真实记录 qpos 重建完整时间范围，原始数据另存。</p><p><a href="artifacts/attempt01/plan.json">完整原始计划 JSON</a> · <a href="artifacts/attempt01/trace.npz">原始记录 NPZ</a></p></section>
+<section><h2>3 · 实际执行视频</h2><video controls preload="metadata" poster="artifacts/attempt01/initial.png"><source src="artifacts/attempt01/attempt.mp4" type="video/mp4"></video><p>左侧场景视角，右侧近景。视频来自原始 MuJoCo 执行，没有物体附着、瞬移或外力代替抓取。</p><a href="artifacts/attempt01/attempt.mp4">下载原始 MP4</a></section>
+<section><h2>4 · 实测结果与限制</h2><table>
+<tr><th>锤子最大高度增加</th><td>0.002 mm</td></tr>
+<tr><th>同时接触锤子的右手/右臂 link 数最大值</th><td>0</td></tr>
+<tr><th>抬起阶段：至少两 link 接触且高于初始 30 mm 的记录采样</th><td>0</td></tr>
+<tr><th>锤子与顶部 / 侧面钉子接触数最大值</th><td>0 / 0</td></tr>
+<tr><th>最大手臂关节跟踪误差</th><td>0.323 rad</td></tr>
+<tr><th>计划命令是否运行到末尾</th><td>True（不是任务成功）</td></tr>
+</table><p class="notice">没有调用环境机制 hook 或官方评分器。记录中的钉子微小位移不能当作敲钉成功；在未保持抓握时，物体相对手掌的角度变化也不能当作掌内滚转成功。</p><ul>
+<li>Raw MuJoCo only: scene-declared environmental hooks were not executed; nail task effects may be incomplete.</li>
+<li>No harness, rule or official success evaluation.</li>
+<li>Initial broad scene read exposed custom text; disclosed; controller and observations do not use its values.</li>
+<li>Finger roll phase is a commanded attempt; retained in-hand roll is not assumed.</li>
+</ul><p><a href="artifacts/attempt01/result.json">原始结果</a> · <a href="artifacts/attempt01/metadata.json">来源、模型配置与 110 个场景资产哈希</a> · <a href="controller/attempt01.py">本次控制器源码</a></p><p class="muted">初次检查场景时曾读到内嵌 custom 配置文本，已记录披露；后续未使用这些值规划，未读或执行其机制实现。因此本实验可称独立控制基线，不能称严格信息隔离实验。</p></section>
+</details>
+<section id="attempt04"><h2>attempt04 · 规划中止记录</h2><p>开始 2026-12-17T16:47:49.960427+00:00，结束 2026-12-17T16:49:15.548241+00:00。没有执行物理动作、没有生成完整轨迹或视频。</p><p>Per-waypoint multistart fallback repeated on difficult late-phase poses; own process interrupted via SIGINT before any live simulation step. Source preserved; bounded local IK retained for attempt04b.</p><a href="artifacts/attempt04/metadata.json">原始中止记录</a> · <a href="controller/attempt04.py">当次源码</a></section>
+<section><h2>独立复核</h2><p><a href="review.json">查看新控制代码、真实记录和视频的独立核对</a>。复核不等于任务通过。</p></section>
+<footer><p>只在 localhost 展示。未提交或推送。浏览器连接不可用；链接、视频解码和 3D 数据按文件与 HTTP 检查。</p></footer></main></html>

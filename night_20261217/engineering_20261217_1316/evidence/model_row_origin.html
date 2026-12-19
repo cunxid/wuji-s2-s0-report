@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model-reference row-origin audit</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}code{overflow-wrap:anywhere}h2{margin-top:1.5em}th{background:#edf3f7}.notice{border-left:5px solid #237a5b;padding:12px 18px;background:#e5f4ee}td{vertical-align:top}a{overflow-wrap:anywhere}</style></head><body><main><nav><a href="../../../index.html">Main dashboard</a><a href="../../index.html">Frozen task snapshot · 13:03 UTC</a><a href="../index.html">Final engineering addendum</a></nav><h1>Model-reference row-origin audit</h1>
+<p>The campaign contains 36 motion episodes in 25 task scenes. 29 episodes in 20 scenes selected a model-assisted plan, but only 9 episodes in 8 scenes executed model-derived future wrist rows.</p>
+<p>5 episodes in 4 scenes selected authored references; 2 episodes used ordinary-only plans. The 3 zero-motion launch folders are retained separately. These categories concern selected reference lineage, not whether a model was tried and rejected offline.</p>
+<p>Episode categories are disjoint; scene categories can overlap because one task can have both ordinary-only and model-assisted attempts. These are row-origin counts, not causal attribution or successful-model-run counts.</p>
+<p>All source hashes and row extents are checked in <code>analysis.json</code> and <code>sources.json</code>. No physical task-success count is inferred.</p>
+<h2>Hybrid acquisition: authored prefix versus learned held suffix</h2>
+<p>The join belongs to both segments and preserves the supplied initial wrist. The exclusive model count starts on the next row; retimed interpolated rows count as model-derived, not raw generator knots.</p>
+<table>
+<thead>
+<tr>
+<th>Episode</th>
+<th style="text-align: right;">Authored/shared join</th>
+<th style="text-align: right;">Executed rows</th>
+<th style="text-align: right;">Exclusive model rows</th>
+<th>Native boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t17/native_v2</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
+<td>invalid_or_forbidden_contact</td>
+</tr>
+<tr>
+<td>t17/native_v3</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">430</td>
+<td style="text-align: right;">163</td>
+<td>max_travel</td>
+</tr>
+<tr>
+<td>t17/native_v4</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">0</td>
+<td>invalid_or_forbidden_contact</td>
+</tr>
+<tr>
+<td>t35/native_development_v2</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">0</td>
+<td>acquisition_deadline_missed</td>
+</tr>
+<tr>
+<td>t45/native_v2</td>
+<td style="text-align: right;">440</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>entry_not_established</td>
+</tr>
+<tr>
+<td>t45/native_v3</td>
+<td style="text-align: right;">440</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">0</td>
+<td>invalid_or_forbidden_contact</td>
+</tr>
+<tr>
+<td>t46/native_v2</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
+<td>invalid_or_forbidden_contact</td>
+</tr>
+<tr>
+<td>t46/native_v3</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">51</td>
+<td>executed</td>
+</tr>
+<tr>
+<td>t47/native_v2</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>entry_refused</td>
+</tr>
+<tr>
+<td>t47/native_v3</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">153</td>
+<td>invalid_or_forbidden_contact</td>
+</tr>
+<tr>
+<td>t47/native_v4</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">126</td>
+<td>retention_lost_after_acquisition</td>
+</tr>
+</tbody>
+</table>
+<p>T17 v3 executes 163 exclusive suffix rows; T46 v3 executes all 51; T47 v3/v4 execute 153/126. T35 stops exactly at shared join row286 and executes no exclusively model-generated suffix row. T17 v2/v4, T45 v3 and T46 v2 stop in the authored prefix. T45 v2 and T47 v2 never establish S0 entry. These prefix/entry outcomes are not executed wrist-model failures.</p>
+<p>T46's measured acquisition occurred at row160, before its first exclusive model row269. Its successful interval exit supports retained/settled handoff, while the reported small-angle turn tolerance (+9.49° commanded, −2.57° measured) does not establish a nontrivial in-hand turn or whole-task completion.</p>
+<h2>All episodes that executed model-derived future rows</h2>
+<table>
+<thead>
+<tr>
+<th>Episode</th>
+<th>Reference route</th>
+<th style="text-align: right;">Executed rows</th>
+<th style="text-align: right;">Exclusive model rows</th>
+<th>Acquired / retained / turn gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t06/native_acquisition_diagnostic_v3</td>
+<td>learned wrist reference</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">540</td>
+<td>false / false / unknown</td>
+</tr>
+<tr>
+<td>t07/native_acquisition_diagnostic_v3</td>
+<td>learned wrist reference</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">85</td>
+<td>false / false / unknown</td>
+</tr>
+<tr>
+<td>t14/native_development_v2</td>
+<td>learned wrist reference</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">220</td>
+<td>unknown / true / false</td>
+</tr>
+<tr>
+<td>t17/native_v3</td>
+<td>learned suffix</td>
+<td style="text-align: right;">430</td>
+<td style="text-align: right;">163</td>
+<td>true / true / unknown</td>
+</tr>
+<tr>
+<td>t21/native_partial_diagnostic_v3</td>
+<td>learned wrist reference</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">254</td>
+<td>false / false / unknown</td>
+</tr>
+<tr>
+<td>t23/native_acquisition_diagnostic_v2</td>
+<td>learned wrist reference</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">86</td>
+<td>false / false / unknown</td>
+</tr>
+<tr>
+<td>t46/native_v3</td>
+<td>learned suffix</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">51</td>
+<td>true / true / true</td>
+</tr>
+<tr>
+<td>t47/native_v3</td>
+<td>learned suffix</td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">153</td>
+<td>true / false / unknown</td>
+</tr>
+<tr>
+<td>t47/native_v4</td>
+<td>learned suffix</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">126</td>
+<td>true / false / unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier T06, T07, T14, T21 and T23 references contain model-generated wrists from the start, unlike the later hybrid prefixes. Their executed rows therefore test model-conditioned references, while causal blame remains unresolved between reference construction, contact/geometry and S0 control. T42 v4 entered only history/transition context and stopped before reference row0.</p>
+<p>Measured model-domain behavior is limited: the four whole-reference acquisition episodes (T06/T07/T21/T23) did not acquire before their guards/deadlines. Four hybrid acquisition episodes reached learned suffix rows; their interval reports say acquired=true, with retained=true in two. T46 is the only one with native phase <code>executed</code>, within its narrow small-angle gate. The earlier held T14 interval retained the object but reported a false turn gate and an external-contract stop. None of these facts establishes a whole-task or causal model success.</p>
+<p>T16, T24, T25 and T50 selected authored paths. T24's current-model-informed endpoint remains authored dense execution; T25's inherited <code>model60</code> label is overridden by explicit <code>model_output=false</code>. Their outcomes are not learned-wrist trajectory wins. Object poses and fingers may also be authored even when wrist rows are learned.</p>
+<p>The full frozen future remains visible during initialization and handoff, so stopping before a suffix does not imply zero future-context influence. Prefix failures are insufficient either to blame or to exonerate the wrist model causally. This audit measures reference rows executed, not that influence; it does not infer a numeric lookahead boundary. It changes no native outcome, task budget, training label or memory pointer.</p>
+<p>Reproduce from the repository root with:</p>
+<pre><code class="language-bash">PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 .pixi/envs/default/bin/python -B -m s2.outputs.harness_round.s0skill.tracknet.runner.night_20261217_0724.operator_analysis.model_attribution_final.analyze
+</code></pre></main></body></html>

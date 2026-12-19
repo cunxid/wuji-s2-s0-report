@@ -1,132 +1,173 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>t09 · Valve key · Daily50</title><meta name="daily50-report-version" content="72303fbe94c5"><link rel="stylesheet" href="assets/report.css?v=72303fbe94c5">
-<script src="assets/task.js?v=72303fbe94c5" defer></script></head><body><a class="skip" href="#main">跳到内容</a>
-<header class="topbar"><a class="brand" href="index.html?v=72303fbe94c5">WUJI <span>/ DAILY50</span></a>
-<nav aria-label="报告导航"><a href="index.html?v=72303fbe94c5">任务列表</a><a href="../harness_design_20261216/index.html">Harness 与本轮记录</a><a href="../daily50_trials.html">历史试验</a></nav></header>
-<main id="main"><a class="back-link" href="index.html?v=72303fbe94c5">← 返回任务列表</a><section class="task-hero"><div><p class="eyebrow">T09 / DAILY50</p><h1>Valve key</h1><p class="lead">本轮尚未完成。计划、实际动作和停止阶段分别展示。</p><span class="badge pending">尚未完成</span></div><img src="thumbnails/t09.jpg" alt="Valve key记录缩略图" width="640" height="360"></section>
+<title>t09 · Valve key · Daily50</title><meta name="daily50-report-version" content="b13ce71eb72f"><link rel="stylesheet" href="assets/report.css?v=b13ce71eb72f">
+<script src="assets/task.js?v=b13ce71eb72f" defer></script></head><body><a class="skip" href="#main">跳到内容</a>
+<header class="topbar"><a class="brand" href="index.html?v=b13ce71eb72f">WUJI <span>/ DAILY50</span></a>
+<nav aria-label="报告导航"><a href="index.html?v=b13ce71eb72f">任务列表</a><a href="../harness_design_20261216/index.html">Harness 与本轮记录</a><a href="../daily50_trials.html">历史试验</a></nav></header>
+<main id="main"><a class="back-link" href="index.html?v=b13ce71eb72f">← 返回任务列表</a><section class="task-hero"><div><p class="eyebrow">T09 / DAILY50</p><h1>Valve key</h1><p class="lead">60-epoch 当前腕部模型 · 原始推理静态停止：60-epoch 当前腕部模型生成 351 行／7 秒原始配对参考。首个移动行的 joint7_right 需要 5.431 rad/s，超过 2.827 rad/s（1.921 倍），静态检查停止；未下发参考，未启动 S0，0 个物理回合。新尝试与旧版历史分开保留。</p><span class="badge pending">尚未完成</span></div><img src="thumbnails/t09_grasp_frame_preserved_actual_final.jpg" alt="Valve key记录缩略图" width="640" height="360"></section>
 <nav class="section-nav" aria-label="四个流水线阶段"><a href="#step1">1 · Keypoint + skill</a><a href="#step2">2 · Densify</a><a href="#step3">3 · 实际执行</a><a href="#step4">4 · 最终视频</a><a href="#evidence">来源记录</a></nav>
-<section class="panel" id="latest"><p class="eyebrow">LATEST DEVELOPMENT</p><h2>最新尝试：执行前停止 · 无实际动作</h2><p>Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.</p><p class="muted">本次没有实际执行录像。已有的成功或较早录像在下方另列。</p><dl class="record-meta"><div><dt>记录</dt><dd>t09_alignment_height_repair_20261216</dd></div><div><dt>时间</dt><dd>12/16 04:30 EST</dd></div></dl></section>
+<section class="panel" id="deep-frame-audit"><p class="eyebrow">LATEST GEOMETRY AUDIT · NO S0</p><h2>获取区间完整手部几何 · 保守间隙至少30.48 mm</h2><p>深入几何审计：15.8 cm 是 palm 原点到工具表面的距离，不能证明抓握。在获取区间 0–3 秒的全部 151 个保存参考行，固定各行预测腕部与工具位姿时，覆盖任意手指角度的保守碰撞几何界均为正，最小 30.48 mm（帧 150）；这些参考位姿下手指无法接触工具。后续帧的界不足以判断接触。本次检查未发现遗漏的第二次固定坐标变换；这条预测仍没有给出合格的抓取腕姿。不判断 S0 偏离参考后是否可能接触，也未检查保存行之间的运动。未下发、未执行，新增 S0 回合为 0。</p><p>两种静态 3D：当前修正预测腕位姿＋实测初始开手 q；同一 T 工具的源参考帧 150＋源 q。源工具以完整 SE(3) 对齐到当前工具，源手采用同一刚体变换，只便于比较，不构成规划或执行。源帧时间不对应当前技能阶段；两图均不是 S0、接触或抓取成功证据。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。</p><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="deep-frame-audit 记录选择"><button data-view="motion/viewer.html?data=t09_wrist_model60_deep_current_frame150.json.gz&amp;v=05bb0d9ce461" data-title="当前帧150 · 修正预测腕部＋实测开手 q" data-note="当前参考 3.00 秒；模型不预测手指，实测初始开手 q 仅用于几何示意。 两种静态 3D：当前修正预测腕位姿＋实测初始开手 q；同一 T 工具的源参考帧 150＋源 q。源工具以完整 SE(3) 对齐到当前工具，源手采用同一刚体变换，只便于比较，不构成规划或执行。源帧时间不对应当前技能阶段；两图均不是 S0、接触或抓取成功证据。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。" aria-pressed="true" class="selected">当前帧150 · 修正预测腕部＋实测开手 q</button><button data-view="motion/viewer.html?data=t09_wrist_model60_deep_source_frame150.json.gz&amp;v=05bb0d9ce461" data-title="源帧150 · 源手部 q · 工具刚体对齐" data-note="源记录帧150的腕部、手指 q 和工具；整体刚体对齐仅用于静态比较，非当前技能阶段。 两种静态 3D：当前修正预测腕位姿＋实测初始开手 q；同一 T 工具的源参考帧 150＋源 q。源工具以完整 SE(3) 对齐到当前工具，源手采用同一刚体变换，只便于比较，不构成规划或执行。源帧时间不对应当前技能阶段；两图均不是 S0、接触或抓取成功证据。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。" aria-pressed="false" class="">源帧150 · 源手部 q · 工具刚体对齐</button></div>
+<p class="viewer-note muted">当前参考 3.00 秒；模型不预测手指，实测初始开手 q 仅用于几何示意。 两种静态 3D：当前修正预测腕位姿＋实测初始开手 q；同一 T 工具的源参考帧 150＋源 q。源工具以完整 SE(3) 对齐到当前工具，源手采用同一刚体变换，只便于比较，不构成规划或执行。源帧时间不对应当前技能阶段；两图均不是 S0、接触或抓取成功证据。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。</p><iframe class="pipeline-view" id="deep-frame-audit-viewer" title="当前帧150 · 修正预测腕部＋实测开手 q" src="motion/viewer.html?data=t09_wrist_model60_deep_current_frame150.json.gz&amp;v=05bb0d9ce461" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_wrist_model60_deep_current_frame150.json.gz&amp;v=05bb0d9ce461" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div><p>已核对同一 T 工具源记录的 4329 帧、每帧 21 个 link。约 94° 的差异来自同一工具在桌面的实际朝向，当前物体几何契约使用 C=I；仅追加旧 C 而不反向变换网格，会使顶点移动至多 182 mm。本次检查未发现遗漏的第二次固定坐标变换，不代表对全部坐标问题作出保证。</p><p><a href="planning/sources/64fbeedff4e308145a48946651d013ebed28cb62aca650432aeb0188d70ca71b_audit.json">完整手部与保守可达界</a> · <a href="planning/sources/a19ac0678b82a396392958926356a3503fc29f4903cd4778de96994315166cc5_bound_self_check.json">全部151行与包围界自检</a> · <a href="planning/sources/eba48fe87fcaa1cd9dbf7b415973530ac13de0470fd8b2d0c482d895b63b421c_cobj.json">工具局部坐标核对</a> · <a href="planning/sources/c233551af0f3aa0333e737c4a759fee9154a70844e5bd5ba9be6cf413faf19db_source_roundtrip_and_reference_distances.json">源记录往返与距离核对</a></p></section><section class="panel" id="coordinate-frame-audit"><h2>坐标审计更正 · 原始结论受输入高度影响</h2><p>坐标审计更正：此前推理遗漏模型输入前的高度／坐标系归一化，原始 STATIC_STOP 保留，但不能据其远离工具的预测判断模型抓取能力。将物体与初始腕部一起转换到现有原生绑定坐标系后推理，再映回当前场景，在同一获取区间 0–3 秒，预测 palm 原点到工具碰撞表面的最小距离由 39.3 cm 变为 15.8 cm；全段由 31.1 cm 变为 6.8 cm。这些是预测点到表面的距离，不是手部间隙、接触或抓取证据。修正后仍只是预测：未通过新的完整机械检查，未下发、未执行，无新物理结论。</p><p><a href="planning/sources/3fa1a032ef85a8d58969471537d237089a9cf1b4f6fcf7b1beb7389c30cd6910_coordinate_diagnostic.json">坐标对照与来源</a> · <a href="planning/sources/1a53ce9af25ce8f71bf7de8f626a25958875c2db270c168c481c60868e629b17_audit.json">同区间表面距离审计</a> · <a href="planning/sources/78af2ecfd2850b96528116ed8bb5e8a111ca20613c61efc803ffdd1066037d14_native_frame_prediction.npz">修正坐标后的原始预测 NPZ</a></p></section><section class="panel" id="latest"><p class="eyebrow">LATEST DEVELOPMENT</p><h2>原始预测记录：执行前停止 · 无实际动作</h2><p>60-epoch 当前腕部模型生成 351 行／7 秒原始配对参考。首个移动行的 joint7_right 需要 5.431 rad/s，超过 2.827 rad/s（1.921 倍），静态检查停止；未下发参考，未启动 S0，0 个物理回合。</p><p class="muted">本次没有实际执行录像。已有的成功或较早录像在下方另列。</p><dl class="record-meta"><div><dt>记录</dt><dd>t09_wrist_model60_20261217</dd></div><div><dt>时间</dt><dd>12/17 01:59 EST</dd></div></dl></section>
 <section class="panel pipeline-stage" id="step1"><span id="motion"></span><p class="eyebrow">STEP 1 / PLAN</p><h2>Step 1 — Keypoint plan + skill · 3D</h2>
-<div class="planning-stop"><strong>执行前检查停止</strong><p>最新对齐高度修订在参考第 278 行达到关节 6 限位；没有实际动作。</p></div><h3>计划调用的 skill</h3><p class="muted">从左到右阅读；左右滚动查看完整 skill chain。</p><ol class="skill-chain" role="list" tabindex="0" aria-label="按计划顺序从左到右的 skill chain"><li><div class="skill-step-heading"><span class="skill-number">01</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">抓起阀门钥匙并稳定</h4><code>grasp_scripted → hold</code><p>抓起圆柱形钥匙，抬离桌面并短暂停稳。</p><small><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">保存的 skill 来源</a> · /stages/0; /stages/1</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">02</span><span class="skill-controller">S0</span></div><h4 class="skill-title">边移动边转成竖直</h4><code>inhand_reorient</code><p>让钥匙相对手掌倾转 90°，同时从上方绕行到阀门上方。</p><small><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">保存的 skill 来源</a> · /stages/2</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">03</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">将钥匙压到阀门上</h4><code>tool_contact_path</code><p>沿声明的接触路径下降，使钥匙底部贴住阀门圆盘。</p><small><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">保存的 skill 来源</a> · /stages/3</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">04</span><span class="skill-controller">S0</span></div><h4 class="skill-title">保持接触转动三圈</h4><code>inhand_reorient</code><p>保持钥匙竖直和抓握，绕世界 +Z 相对手掌累计转动三圈以开阀。</p><small><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">保存的 skill 来源</a> · /stages/4</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">05</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">等待加水并松手</h4><code>hold → release_in_place</code><p>最多进行四次固定等待，观察水位；达到观察条件后在支持位置释放钥匙。</p><small><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">保存的 skill 来源</a> · /stages/5; /stages/6</small></li></ol><h3>物体与手腕关键点</h3><p class="stage-status">可检查保存参考的数值采样；未把采样点称作原始规划关键点。</p>
-<div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step1 记录选择"><button data-view="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5&amp;mode=keypoints" data-title="Saved planned reference · align_vertical" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="true" class="selected">Saved planned reference · align_vertical</button><button data-view="motion/viewer.html?data=t09_planned2.json.gz&amp;v=72303fbe94c5&amp;mode=keypoints" data-title="Saved planned reference · open_valve" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Saved planned reference · open_valve</button></div>
-<p class="viewer-note muted">保存的加密参考采样；显示抽样点不冒充原始规划关键点。</p><iframe class="pipeline-view" id="step1-viewer" title="Saved planned reference · align_vertical" src="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5&amp;mode=keypoints" loading="eager" allowfullscreen></iframe>
-<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5&amp;mode=keypoints" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div>
-<details class="intent-details" id="planning"><summary>展开完整动作顺序与原始计划（5 个动作）</summary>
-<p>展示保存的完整基础动作顺序；最新修订仅降低后段对齐路径，仍在准备阶段拒绝，修订轨迹另看最新 3D。</p><p class="muted">下面按原计划的动作顺序展示；步骤编号不表示动作已经执行。</p>
-<ol class="plan-steps" role="list"><li class="plan-step" id="action-1"><div class="step-heading"><span class="step-number">动作 1</span><span class="step-controller">普通技能</span></div>
-<h3>抓起阀门钥匙并稳定</h3><p>抓起圆柱形钥匙，抬离桌面并短暂停稳。</p><ul class="step-details"><li>计划抬升 180 mm；保持 0.4 s。</li></ul>
-<p class="step-availability">已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。</p><p class="step-source"><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">原始计划</a> · /stages/0; /stages/1</p></li><li class="plan-step" id="action-2"><div class="step-heading"><span class="step-number">动作 2</span><span class="step-controller">S0</span></div>
-<h3>边移动边转成竖直</h3><p>让钥匙相对手掌倾转 90°，同时从上方绕行到阀门上方。</p><ul class="step-details"><li>基础参考 6.8 s；目标中心 [-0.30,-0.24,1.265] m。</li></ul>
-<p class="step-availability">已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。</p><p class="step-source"><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">原始计划</a> · /stages/2</p></li><li class="plan-step" id="action-3"><div class="step-heading"><span class="step-number">动作 3</span><span class="step-controller">普通技能</span></div>
-<h3>将钥匙压到阀门上</h3><p>沿声明的接触路径下降，使钥匙底部贴住阀门圆盘。</p><ul class="step-details"><li>基础下降 41 mm；速度 0.02 m/s。</li></ul>
-<p class="step-availability">已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。</p><p class="step-source"><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">原始计划</a> · /stages/3</p></li><li class="plan-step" id="action-4"><div class="step-heading"><span class="step-number">动作 4</span><span class="step-controller">S0</span></div>
-<h3>保持接触转动三圈</h3><p>保持钥匙竖直和抓握，绕世界 +Z 相对手掌累计转动三圈以开阀。</p><ul class="step-details"><li>1080°；37.2 s；平均 30°/s。</li></ul>
-<p class="step-availability">已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。</p><p class="step-source"><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">原始计划</a> · /stages/4</p></li><li class="plan-step" id="action-5"><div class="step-heading"><span class="step-number">动作 5</span><span class="step-controller">普通技能</span></div>
-<h3>等待加水并松手</h3><p>最多进行四次固定等待，观察水位；达到观察条件后在支持位置释放钥匙。</p><ul class="step-details"><li>最多 4×5 s 等待。</li></ul>
-<p class="step-availability">已保存本轮方案和参考；这里只解释计划，实际执行进度以停止记录为准。</p><p class="step-source"><a href="planning/sources/d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694_plan.json">原始计划</a> · /stages/5; /stages/6</p></li></ol><p class="muted"><a href="planning/steps.json">全部任务的动作意图与来源</a></p></details></section>
-<section class="panel pipeline-stage" id="step2"><p class="eyebrow">STEP 2 / PLANNED TRAJECTORY</p><h2>Step 2 — Densify · 物体与手腕轨迹 3D</h2>
-<p class="stage-status">已找回可查看的配对加密参考；仅为条件性计划，是否执行见 Step 3。</p><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step2 记录选择"><button data-view="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5" data-title="Saved planned reference · align_vertical" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="true" class="selected">Saved planned reference · align_vertical</button><button data-view="motion/viewer.html?data=t09_planned2.json.gz&amp;v=72303fbe94c5" data-title="Saved planned reference · open_valve" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Saved planned reference · open_valve</button></div>
-<p class="viewer-note muted">保存的加密参考采样；显示抽样点不冒充原始规划关键点。</p><iframe class="pipeline-view" id="step2-viewer" title="Saved planned reference · align_vertical" src="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5" loading="lazy" allowfullscreen></iframe>
-<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_planned1.json.gz&amp;v=72303fbe94c5" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></section>
+<div class="planning-stop"><strong>模型推理与静态检查结果 · 未执行</strong><p>60-epoch 当前腕部模型生成 351 行／7 秒原始配对参考。首个移动行的 joint7_right 需要 5.431 rad/s，超过 2.827 rad/s（1.921 倍），静态检查停止；未下发参考，未启动 S0，0 个物理回合。</p></div><h3>计划调用的 skill</h3><p class="muted">从左到右阅读；左右滚动查看完整 skill chain。</p><ol class="skill-chain" role="list" tabindex="0" aria-label="按计划顺序从左到右的 skill chain"><li><div class="skill-step-heading"><span class="skill-number">01</span><span class="skill-controller">规划</span></div><h4 class="skill-title">实测初始状态 → 模型推理</h4><code>run.predict</code><p>当前60-epoch模型；输入当前初始 wrist、T形几何与完整物体路径，生成未来 wrist。</p><small><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">保存的 skill 来源</a> · /wrist_predictor</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">02</span><span class="skill-controller">S0</span></div><h4 class="skill-title">获取意图 · 0–3 秒</h4><code>selected_s0_acquisition (not executed)</code><p>物体保持测得支撑姿态；腕部为原始模型预测。获取仅为目标，未发生物理接触。</p><small><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">保存的 skill 来源</a> · /phases/0</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">03</span><span class="skill-controller">S0</span></div><h4 class="skill-title">抬升意图 · 3–5 秒</h4><code>selected_s0_acquisition (not executed)</code><p>物体目标以 minimum-jerk 沿世界 +Z 抬升 80 mm，x/y/方向不变；腕部未修改。</p><small><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">保存的 skill 来源</a> · /phases/1</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">04</span><span class="skill-controller">S0</span></div><h4 class="skill-title">保持意图 · 5–7 秒</h4><code>selected_s0_acquisition (not executed)</code><p>物体目标保持最终位姿；原始腕部预测继续。全部阶段因静态拒绝而未执行。</p><small><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">保存的 skill 来源</a> · /phases/2</small></li></ol><h3>物体与手腕关键点</h3><p class="stage-status">6 个报告采样锚点逐行取自原始预测（含第1行速度拒绝位置）；不是人工生成的未来腕部目标。</p>
+<div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step1 记录选择"><button data-view="motion/viewer.html?data=t09_wrist_model60_keypoints.json.gz&amp;v=b13ce71eb72f&amp;mode=keypoints" data-title="模型原始采样锚点 · 6 点 · 非执行" data-note="保存的稀疏关键点；保留源时间和行号。" aria-pressed="true" class="selected">模型原始采样锚点 · 6 点 · 非执行</button></div>
+<p class="viewer-note muted">保存的稀疏关键点；保留源时间和行号。</p><iframe class="pipeline-view" id="step1-viewer" title="模型原始采样锚点 · 6 点 · 非执行" src="motion/viewer.html?data=t09_wrist_model60_keypoints.json.gz&amp;v=b13ce71eb72f&amp;mode=keypoints" loading="eager" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_wrist_model60_keypoints.json.gz&amp;v=b13ce71eb72f&amp;mode=keypoints" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div>
+<details class="intent-details" id="planning"><summary>展开完整动作顺序与原始计划（4 个动作）</summary>
+<p>当前模型原始推理与获取／抬升／保持目标；全任务未尝试。</p><p class="muted">下面按原计划的动作顺序展示；步骤编号不表示动作已经执行。这是模型预测与规划物体目标，不是实际运动；没有执行录像或物理成功／失败标签。 · 初始腕部来自同一场景封存的 tick-zero 开手观测，经 28.658 mm palm-to-wrist 校准；没有用数据集持物姿态初始化。 · 未来腕部全为 checkpoint 4e620fa4… 的原始输出；物体路径逐行保持输入，未平滑、重定时、手工校正或重选。 · 橙色轴是模型浮动 wrist root，不是 public palm；模型没有预测手指，不绘制假设闭指。 · 获取时预测 palm 离工具表面至少 392.79 mm；全段最小 311.11 mm。固定测得开手姿态的保守手部间隙至少 124.07 mm，不能外推未来 S0 手指动作。 · 假设原生 float32 序列化的最大世界坐标误差为腕部 16.6 nm、物体 48.6 nm；该文件没有下发，也不是实际控制证据。 · 开阀、注水、释放均未尝试；F 为空。此前实际记录和原始录像另列为历史。</p>
+<ol class="plan-steps" role="list"><li class="plan-step" id="action-1"><div class="step-heading"><span class="step-number">动作 1</span><span class="step-controller">离线规划</span></div>
+<h3>实测初始状态 → 模型推理</h3><p>当前60-epoch模型；输入当前初始 wrist、T形几何与完整物体路径，生成未来 wrist。</p>
+<p class="step-availability">STATIC_STOP；未下发、未执行。</p><p class="step-source"><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">原始计划</a> · /wrist_predictor</p></li><li class="plan-step" id="action-2"><div class="step-heading"><span class="step-number">动作 2</span><span class="step-controller">S0</span></div>
+<h3>获取意图 · 0–3 秒</h3><p>物体保持测得支撑姿态；腕部为原始模型预测。获取仅为目标，未发生物理接触。</p>
+<p class="step-availability">STATIC_STOP；未下发、未执行。</p><p class="step-source"><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">原始计划</a> · /phases/0</p></li><li class="plan-step" id="action-3"><div class="step-heading"><span class="step-number">动作 3</span><span class="step-controller">S0</span></div>
+<h3>抬升意图 · 3–5 秒</h3><p>物体目标以 minimum-jerk 沿世界 +Z 抬升 80 mm，x/y/方向不变；腕部未修改。</p>
+<p class="step-availability">STATIC_STOP；未下发、未执行。</p><p class="step-source"><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">原始计划</a> · /phases/1</p></li><li class="plan-step" id="action-4"><div class="step-heading"><span class="step-number">动作 4</span><span class="step-controller">S0</span></div>
+<h3>保持意图 · 5–7 秒</h3><p>物体目标保持最终位姿；原始腕部预测继续。全部阶段因静态拒绝而未执行。</p>
+<p class="step-availability">STATIC_STOP；未下发、未执行。</p><p class="step-source"><a href="planning/sources/5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a_plan.json">原始计划</a> · /phases/2</p></li></ol><p class="muted"><a href="planning/steps.json">全部任务的动作意图与来源</a></p></details></section>
+<section class="panel pipeline-stage" id="step2"><p class="eyebrow">STEP 2 / MODEL PREDICTION</p><h2>Step 2 — 原始预测与坐标修正对照 · 全部351行</h2><p>坐标审计更正：此前推理遗漏模型输入前的高度／坐标系归一化，原始 STATIC_STOP 保留，但不能据其远离工具的预测判断模型抓取能力。将物体与初始腕部一起转换到现有原生绑定坐标系后推理，再映回当前场景，在同一获取区间 0–3 秒，预测 palm 原点到工具碰撞表面的最小距离由 39.3 cm 变为 15.8 cm；全段由 31.1 cm 变为 6.8 cm。这些是预测点到表面的距离，不是手部间隙、接触或抓取证据。修正后仍只是预测：未通过新的完整机械检查，未下发、未执行，无新物理结论。</p><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step2 记录选择"><button data-view="motion/viewer.html?data=t09_wrist_model60_reference.json.gz&amp;v=d40c3b91b525" data-title="全部 351 行／7 秒 · 原始腕部预测 + 物体目标" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="true" class="selected">全部 351 行／7 秒 · 原始腕部预测 + 物体目标</button><button data-view="motion/viewer.html?data=t09_wrist_model60_native_frame_audit.json.gz&amp;v=d40c3b91b525" data-title="坐标修正后的351行预测 · 仅审计，未执行" data-note="坐标审计更正：此前推理遗漏模型输入前的高度／坐标系归一化，原始 STATIC_STOP 保留，但不能据其远离工具的预测判断模型抓取能力。将物体与初始腕部一起转换到现有原生绑定坐标系后推理，再映回当前场景，在同一获取区间 0–3 秒，预测 palm 原点到工具碰撞表面的最小距离由 39.3 cm 变为 15.8 cm；全段由 31.1 cm 变为 6.8 cm。这些是预测点到表面的距离，不是手部间隙、接触或抓取证据。修正后仍只是预测：未通过新的完整机械检查，未下发、未执行，无新物理结论。" aria-pressed="false" class="">坐标修正后的351行预测 · 仅审计，未执行</button></div>
+<p class="viewer-note muted">保存的加密参考采样；显示抽样点不冒充原始规划关键点。</p><iframe class="pipeline-view" id="step2-viewer" title="全部 351 行／7 秒 · 原始腕部预测 + 物体目标" src="motion/viewer.html?data=t09_wrist_model60_reference.json.gz&amp;v=d40c3b91b525" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_wrist_model60_reference.json.gz&amp;v=d40c3b91b525" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></section>
 <section class="panel pipeline-stage" id="step3"><p class="eyebrow">STEP 3 / ACTUAL EXECUTION</p><h2>Step 3 — 实际执行 · 普通技能 / S0 · 3D</h2>
 <p>最新尝试没有进入实际动作。下面若有记录，属于已标明的历史成功或较早执行，与当前规划分开保留。</p><div class="empty-media">没有实际执行记录；未发生的 S0 动作没有回放。</div>
-<details><summary>记录范围与限制</summary><p>Latest attempt has no recorded task motion; no execution path was invented. · Planned 3D is available only when a retained generated reference or explicit saved keypoints exist; source programs alone are not trajectories.</p></details></section>
-<section class="panel pipeline-stage" id="step4"><span id="videos"></span><p class="eyebrow">STEP 4 / VIDEO</p><h2>Step 4 — 任务场景 · 最终视频</h2><div class="empty-media">本轮在执行前停止，没有实际执行视频。场景缩略图仅供识别任务。</div></section>
-<section class="panel evidence" id="evidence"><h2>来源与记录</h2><p><a href="../harness_design_20261216/t09_repair_result.json">最新公开结果</a> · <a href="../harness_design_20261216/t09.html">本轮首试、保留结果与关闭记录</a> · <a href="manifest.json">完整媒体清单</a> · <a href="planning/pipeline.json">四阶段与 skill 来源</a></p><details><summary>查看本项来源、选择依据与限制</summary><pre>{
+<details><summary>记录范围与限制</summary><p>这是模型预测与规划物体目标，不是实际运动；没有执行录像或物理成功／失败标签。 · 初始腕部来自同一场景封存的 tick-zero 开手观测，经 28.658 mm palm-to-wrist 校准；没有用数据集持物姿态初始化。 · 未来腕部全为 checkpoint 4e620fa4… 的原始输出；物体路径逐行保持输入，未平滑、重定时、手工校正或重选。 · 橙色轴是模型浮动 wrist root，不是 public palm；模型没有预测手指，不绘制假设闭指。 · 获取时预测 palm 离工具表面至少 392.79 mm；全段最小 311.11 mm。固定测得开手姿态的保守手部间隙至少 124.07 mm，不能外推未来 S0 手指动作。 · 假设原生 float32 序列化的最大世界坐标误差为腕部 16.6 nm、物体 48.6 nm；该文件没有下发，也不是实际控制证据。 · 开阀、注水、释放均未尝试；F 为空。此前实际记录和原始录像另列为历史。 · 当前没有实际3D或原生录像；历史证据保持原样。</p></details></section>
+<section class="panel pipeline-stage" id="step4"><span id="videos"></span><p class="eyebrow">STEP 4 / VIDEO</p><h2>Step 4 — 任务场景 · 最终视频</h2><div class="empty-media">本次没有执行，也没有原生视频。下面仅为历史实际录像，未制作替代执行动画。</div><details class="video-history"><summary>历史录像（5次，均为此前实际尝试；不代表本次模型执行）</summary><div class="video-list"><article class="video-item"><h3>较早开发 · 原始录像</h3><p class="attempt-id">t09_fresh_hybrid_repair1_20261217</p>
+<video controls playsinline preload="metadata" aria-label="较早开发 · 原始录像"><source src="owner_revisions/t09_0b67e28447fe_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 175 帧，25 fps，7.0 秒；349 行实际记录为 6.98 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。</p><p><a href="owner_revisions/t09_0b67e28447fe_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>cf82d10007e689a25205bd381673534306f401bb6d0a0a30ccca9bab04ec9f26</code></details></article><article class="video-item"><h3>较早开发 · 原始录像</h3><p class="attempt-id">t09_fresh_hybrid_repair2_20261217</p>
+<video controls playsinline preload="metadata" aria-label="较早开发 · 原始录像"><source src="owner_revisions/t09_17b8410631e0_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 176 帧，25 fps，7.04 秒；351 行实际记录为 7.02 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。</p><p><a href="owner_revisions/t09_17b8410631e0_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>4320ba8d539b049ea17c40821291e03db38fe442e73b41e9339f66ee4812e2b0</code></details></article><article class="video-item"><h3>较早开发 · 原始录像</h3><p class="attempt-id">t09_t_shape_native_contract_repair_20261217</p>
+<video controls playsinline preload="metadata" aria-label="较早开发 · 原始录像"><source src="owner_revisions/t09_8a6a7d770f56_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>原始完整 185 帧，25 fps，7.4 秒；370 行真实记录，7.4 秒。未裁切、补帧或改速。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p><a href="owner_revisions/t09_8a6a7d770f56_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>c9aff773a0123d07661a7d09efcb82a0b563320d2311eae571cdf3f7309532eb</code></details></article><article class="video-item"><h3>较早开发 · 原始录像</h3><p class="attempt-id">t09_s0_acquisition_20261217</p>
+<video controls playsinline preload="metadata" aria-label="较早开发 · 原始录像"><source src="owner_revisions/t09_da3cade762ed_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>原始完整 286 帧，25 fps，11.44 秒；571 行真实记录，11.42 秒。未裁切、补帧或改速。一次 S0 抓取诊断已完整执行：571 行、11.42 秒，全部由 S0 控制。工具始终接触桌面，最大实际离桌间隙仅0.078 mm，末段手已空；获取和保持失败，开阀注水未尝试。参考构造存在抓握关系错配：手指目标逐行沿用原数据，钥匙相对腕部的朝向却偏离原抓握约137–141°。这是一项可能解释失败的已测参考偏差，尚非隔离因果证明，不能据此断言 S0 不会抓取。</p><p><a href="owner_revisions/t09_da3cade762ed_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>8f6d913ce4e79afcfcf434917c1683caeca59c784cd213534a2ca0895bcf2533</code></details></article><article class="video-item"><h3>本轮保留结果 · 原始录像</h3><p class="attempt-id">t09_grasp_frame_preserved_20261217</p>
+<video controls playsinline preload="metadata" poster="thumbnails/t09_grasp_frame_preserved_actual_final.jpg" aria-label="本轮保留结果 · 原始录像"><source src="owner_revisions/t09_8437b9710d6c_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>原始完整 206 帧，25 fps，8.24 秒；412 行真实记录，8.24 秒。未裁切、补帧或改速。本次唯一物理回合完整执行 412 行、8.24 秒，全部由 S0 控制。手与 T 钥匙零接触，工具全程由桌面支撑，测得抬升 0 mm；获取和保持失败，开阀注水未尝试。保护段源相对抓握经 raw、issued 与 native 核验，native 偏差不超过 0.493 mm / 0.004402°。J/K 仅为参考与静态几何，object-mode actor 不读取；失败原因尚未隔离。此前一次构造器停止为 0 ticks，修复绑定元数据后才开始唯一物理回合。</p><p><a href="owner_revisions/t09_8437b9710d6c_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>16ee4220e52bc522c81f67b8e7e50004ae9908ee0d04cb6548c8cd66d8cc41c1</code></details></article></div></details></section>
+<section class="panel" id="retained-best"><h2>保留最佳与历史实际记录</h2><p>本次只有模型预测和静态拒绝，不参与物理结果优劣比较。保留此前最佳／并列未成功记录：t09_grasp_frame_preserved_20261217。</p><p><a href="t09_grasp_frame_preserved_20261217.html">此前完整报告 · 计划、412行实际3D与原始视频</a> · <a href="planning/sources/48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502_raw_prediction.npz">本次原始模型输出 NPZ</a> · <a href="planning/sources/bc6a7cd9b608c34cedcaab55b80b829304d27d0c9baf04a3be92132079d0b4c2_prediction_pairs.json">本次全部配对数据 JSON</a></p><details><summary>历史实际3D（不是当前模型执行）</summary><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="history-actual 记录选择"><button data-view="motion/viewer.html?data=t09_grasp_frame_preserved_actual.json.gz&amp;v=b13ce71eb72f" data-title="历史 · 本次 S0 抓取诊断 · 全部真实记录" data-note="较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。" aria-pressed="true" class="selected">历史 · 本次 S0 抓取诊断 · 全部真实记录</button><button data-view="motion/viewer.html?data=t09_t_shape_s0_acquisition_actual.json.gz&amp;v=b13ce71eb72f" data-title="历史 · 此前 T 形 v10 · S0 获取失败 · 本次 S0 抓取诊断 · 全部真实记录" data-note="较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。" aria-pressed="false" class="">历史 · 此前 T 形 v10 · S0 获取失败 · 本次 S0 抓取诊断 · 全部真实记录</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_actual.json.gz&amp;v=b13ce71eb72f" data-title="历史 · 此前 T 形 v10 · 普通抓取失败 · 本次 T 形 v10 · 全部真实记录" data-note="较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。" aria-pressed="false" class="">历史 · 此前 T 形 v10 · 普通抓取失败 · 本次 T 形 v10 · 全部真实记录</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair2_actual.json.gz&amp;v=b13ce71eb72f" data-title="历史圆柱 v9 · 修复 2 实际 · 351 行 / 7.02 秒 · 短暂抬升后滑落" data-note="较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。" aria-pressed="false" class="">历史圆柱 v9 · 修复 2 实际 · 351 行 / 7.02 秒 · 短暂抬升后滑落</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair1_actual.json.gz&amp;v=b13ce71eb72f" data-title="历史圆柱 v9 · 修复 1 实际 · 349 行 / 6.98 秒 · 短暂抬升后滑落" data-note="较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。" aria-pressed="false" class="">历史圆柱 v9 · 修复 1 实际 · 349 行 / 6.98 秒 · 短暂抬升后滑落</button></div>
+<p class="viewer-note muted">较早保存材料，与最新静态尝试分开。实际记录的保留帧；不是计划参考。</p><iframe class="pipeline-view" id="history-actual-viewer" title="历史 · 本次 S0 抓取诊断 · 全部真实记录" src="motion/viewer.html?data=t09_grasp_frame_preserved_actual.json.gz&amp;v=b13ce71eb72f" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_grasp_frame_preserved_actual.json.gz&amp;v=b13ce71eb72f" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></details></section><section class="panel evidence" id="evidence"><h2>来源与记录</h2><p><a href="owner_revisions/t09_wrist_model60_public_review.json">最新公开结果</a> · <a href="../harness_design_20261216/t09.html">本轮首试、保留结果与关闭记录</a> · <a href="manifest.json">完整媒体清单</a> · <a href="planning/pipeline.json">四阶段与 skill 来源</a></p><details><summary>查看本项来源、选择依据与限制</summary><pre>{
   &quot;id&quot;: &quot;t09&quot;,
   &quot;slug&quot;: &quot;t09_valve_key&quot;,
   &quot;title&quot;: &quot;Valve key&quot;,
   &quot;status&quot;: &quot;incomplete&quot;,
-  &quot;status_label&quot;: &quot;尚未完成&quot;,
+  &quot;status_label&quot;: &quot;深入几何审计 · 获取参考无接触 · 未执行&quot;,
   &quot;acceptance&quot;: null,
   &quot;latest_attempt&quot;: {
-    &quot;id&quot;: &quot;t09_alignment_height_repair_20261216&quot;,
-    &quot;kind&quot;: &quot;frozen_chain_pre_motion_refusal&quot;,
-    &quot;summary&quot;: &quot;Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.&quot;,
+    &quot;id&quot;: &quot;t09_wrist_model60_20261217&quot;,
+    &quot;kind&quot;: &quot;raw_wrist_model_static_stop&quot;,
+    &quot;summary&quot;: &quot;深入几何审计：15.8 cm 是 palm 原点到工具表面的距离，不能证明抓握。在获取区间 0–3 秒的全部 151 个保存参考行，固定各行预测腕部与工具位姿时，覆盖任意手指角度的保守碰撞几何界均为正，最小 30.48 mm（帧 150）；这些参考位姿下手指无法接触工具。后续帧的界不足以判断接触。本次检查未发现遗漏的第二次固定坐标变换；这条预测仍没有给出合格的抓取腕姿。不判断 S0 偏离参考后是否可能接触，也未检查保存行之间的运动。未下发、未执行，新增 S0 回合为 0。&quot;,
     &quot;motion_ticks&quot;: 0,
-    &quot;occurred_at&quot;: &quot;2026-12-16T09:30:20.705508+00:00&quot;,
-    &quot;selection_basis&quot;: &quot;Explicit retained public receipt; ranked by execution timestamp/run ID.&quot;,
+    &quot;physical_task_execution_count&quot;: 0,
+    &quot;s0_entry_count&quot;: 0,
+    &quot;physical_success&quot;: null,
+    &quot;automatic_success&quot;: null,
+    &quot;automatic_status&quot;: &quot;not_run&quot;,
+    &quot;F&quot;: null,
+    &quot;occurred_at&quot;: &quot;2026-12-17T06:59:47.027117+00:00&quot;,
+    &quot;first_failure_phase&quot;: &quot;arm_static_velocity_row1&quot;,
     &quot;source&quot;: {
-      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_alignment_height_repair_20261216/public_result.json&quot;,
-      &quot;sha256&quot;: &quot;36c0afac524f510f21bacb4b1ee8bfe71736b30f4679e5853f428fb814d5d68b&quot;,
-      &quot;url&quot;: &quot;../harness_design_20261216/t09_repair_result.json&quot;
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/review/final_review.json&quot;,
+      &quot;sha256&quot;: &quot;af154f1dd38321ef769bae83c2d9a401c853567697b757594bef4f7c5bbf1461&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_wrist_model60_public_review.json&quot;
     },
-    &quot;record&quot;: null,
     &quot;plan_sources&quot;: [
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/program.py&quot;,
-        &quot;sha256&quot;: &quot;518f97d643957c315ab24c63e0fa5598c757b57f8082be3503d846e1b27e0a4f&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;closeout_reference_unexecuted_unless_separately_frozen&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json&quot;,
+        &quot;sha256&quot;: &quot;5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/plan.json&quot;,
-        &quot;sha256&quot;: &quot;28b1363ec1c10876f8d1431442e1c5c09f5ec544ba5f153af78db71c1c8fd299&quot;,
-        &quot;kind&quot;: &quot;planning_request&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;d95de3602848b361898fb01897bacbdc90065917aa4068b82da39af31248628b&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/paired_references.json&quot;,
-        &quot;sha256&quot;: &quot;d0c41b2d741e657ebac09acd21387405729989aea66bad5ebe100ecd05fd699d&quot;,
-        &quot;kind&quot;: &quot;reference&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/predictor_interface.json&quot;,
+        &quot;sha256&quot;: &quot;b3ec40d29440ddce1128762a0fa3fd45ded133cd589a371a2ae454855be38bf1&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/program.py&quot;,
-        &quot;sha256&quot;: &quot;8d315d65eb168bc99a23124e41dd3beac9cb9203280bd84a4f67d22dd84a5bc0&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;closeout_reference_unexecuted_unless_separately_frozen&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/inference_receipt.json&quot;,
+        &quot;sha256&quot;: &quot;d1b63050a7d33c526185909a84e5dd79aa4c9efbe55524df3f87503bc4f1a846&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/static_plan_result.json&quot;,
+        &quot;sha256&quot;: &quot;32ee25c884d9ef310dd8fd336a2e56aec984fa2a6930a75bb0e7d8142bceac2e&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/first_step_ik.json&quot;,
+        &quot;sha256&quot;: &quot;bf6ded347ab37b1c3533f39b811e93fa8f822fc0d5bb9d60619e05cace511d4f&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/hypothetical_raw_native_float32.json&quot;,
+        &quot;sha256&quot;: &quot;73b4c4a77cd2bfde7c3f01898748c6257f6efcd4d9e868aec85f94f2b03a840a&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/review/final_review.json&quot;,
+        &quot;sha256&quot;: &quot;af154f1dd38321ef769bae83c2d9a401c853567697b757594bef4f7c5bbf1461&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/report/prediction_pairs.json&quot;,
+        &quot;sha256&quot;: &quot;bc6a7cd9b608c34cedcaab55b80b829304d27d0c9baf04a3be92132079d0b4c2&quot;
       }
-    ],
-    &quot;video&quot;: null
+    ]
   },
   &quot;best_result&quot;: {
-    &quot;id&quot;: &quot;t09_first_choice_hybrid_20261216&quot;,
-    &quot;kind&quot;: &quot;frozen_chain_pre_motion_refusal&quot;,
-    &quot;summary&quot;: &quot;Complete first chain stopped during reference preparation at alignment row277, joint6limit. No acquisition, S0 motion, valve motion or filling executed.&quot;,
-    &quot;motion_ticks&quot;: 0,
-    &quot;occurred_at&quot;: &quot;2026-12-16T09:27:00.506990+00:00&quot;,
-    &quot;selection_basis&quot;: &quot;First immutable pre-motion result; one separately labelled corridor/attitude repair may follow within originaldeadline.&quot;,
+    &quot;id&quot;: &quot;t09_grasp_frame_preserved_20261217&quot;,
+    &quot;kind&quot;: &quot;single_s0_acquisition_diagnostic&quot;,
+    &quot;summary&quot;: &quot;本次唯一物理回合完整执行 412 行、8.24 秒，全部由 S0 控制。手与 T 钥匙零接触，工具全程由桌面支撑，测得抬升 0 mm；获取和保持失败，开阀注水未尝试。保护段源相对抓握经 raw、issued 与 native 核验，native 偏差不超过 0.493 mm / 0.004402°。J/K 仅为参考与静态几何，object-mode actor 不读取；失败原因尚未隔离。此前一次构造器停止为 0 ticks，修复绑定元数据后才开始唯一物理回合。&quot;,
+    &quot;motion_ticks&quot;: 412,
     &quot;source&quot;: {
-      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_choice_hybrid_20261216/public_result.json&quot;,
-      &quot;sha256&quot;: &quot;e58222aaf68b1e45d572bcf3c7cc08cd7a93c430c995e0e31c5b22d9e5fdb86b&quot;,
-      &quot;url&quot;: &quot;../harness_design_20261216/t09_first_result.json&quot;
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;12ae0c92385f721e11d3a4abceb5f026966a6de0f1c8c3749965485185f24582&quot;
     },
-    &quot;record&quot;: null,
+    &quot;physical_success&quot;: null,
+    &quot;automatic_success&quot;: null,
+    &quot;F&quot;: null,
     &quot;plan_sources&quot;: [
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/program.py&quot;,
-        &quot;sha256&quot;: &quot;8d315d65eb168bc99a23124e41dd3beac9cb9203280bd84a4f67d22dd84a5bc0&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/report/issued_report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;96f44e503b16f425f1d1d5be59ae4292517dd75cd24f1a83237215ee8fd51d42&quot;,
+        &quot;locator&quot;: &quot;/stages; /keypoints&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/build_program.py&quot;,
-        &quot;sha256&quot;: &quot;c697b3f1d2a51de97a9b7244fba151a08f76ba6d2dad26ceecdb1a9b22c2ea7d&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/plan.json&quot;,
+        &quot;sha256&quot;: &quot;6a10250c9993ee76a95f32b1db9008dfdaed46e632bb9e3a371f72dead86ac70&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json&quot;,
-        &quot;sha256&quot;: &quot;d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694&quot;,
-        &quot;kind&quot;: &quot;planning_request&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/mapping.json&quot;,
+        &quot;sha256&quot;: &quot;08eae069a332eac9bfcafb67f04c97db19af0c8d59289105a13f662c5e3fe7e1&quot;,
+        &quot;locator&quot;: &quot;/scene_from_source; /protected_rows; /segments&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/paired_references.json&quot;,
-        &quot;sha256&quot;: &quot;2364691696a2fe272e3e572a6b369c0a58b0d284e45cf57325392edcda5498e1&quot;,
-        &quot;kind&quot;: &quot;reference&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;7b3c9a9c39b687e3c118ff6967eaf6280f89bd294beed9c01a663660b7217a66&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/static_grasp_requests.json&quot;,
-        &quot;sha256&quot;: &quot;787339c9b0a8809347e024e236936b1d9009790ce9e1a90fe4d02044afdc13f3&quot;,
-        &quot;kind&quot;: &quot;planning_request&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/report/issued_reference_selection.json&quot;,
+        &quot;sha256&quot;: &quot;5050586814a2c8353fc796e61c14f4c42c4f49d72232cce6ce7ab47ad455e1e4&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/planner/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;7b3c9a9c39b687e3c118ff6967eaf6280f89bd294beed9c01a663660b7217a66&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/report/frozen_reference_public.json&quot;,
+        &quot;sha256&quot;: &quot;0e58f8afee6f6cc7d68c7df40c7f173bb12ac7260b31521980914715ce9b09bf&quot;,
+        &quot;locator&quot;: &quot;/finger_reference; /palm_pose_w; /wrist_pose_w; /object_pose_w; /link_pos_w&quot;
       }
     ],
-    &quot;video&quot;: null
+    &quot;record_rows&quot;: 412,
+    &quot;record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/execution/runs/owner_t09_grasp_frame_preserved_20261217/20261217T054717Z-5ee32566/record.npz&quot;,
+      &quot;sha256&quot;: &quot;c0fbff49f9ec9b0e4eda6fae41a13fdf9f4c25193834287259a0aa3d0d9e3931&quot;
+    },
+    &quot;occurred_at&quot;: &quot;2026-12-17T05:48:13.350590+00:00&quot;,
+    &quot;automatic_status&quot;: &quot;not_requested&quot;,
+    &quot;first_failure_phase&quot;: &quot;generated acquisition; no object contact before paired lift&quot;,
+    &quot;error_type&quot;: null,
+    &quot;error_message&quot;: null,
+    &quot;s0_entry_count&quot;: 1,
+    &quot;physical_task_execution_count&quot;: 1,
+    &quot;diagnostic_success&quot;: false,
+    &quot;diagnostic_success_scope&quot;: &quot;S0 acquisition and retained hold only&quot;,
+    &quot;physical_success_scope&quot;: &quot;full valve/fill task unattempted; null is preserved from the public receipt&quot;
   },
   &quot;round_best_result&quot;: {
     &quot;id&quot;: &quot;t09_first_choice_hybrid_20261216&quot;,
@@ -175,57 +216,405 @@
     ],
     &quot;video&quot;: null
   },
-  &quot;videos&quot;: [],
+  &quot;videos&quot;: [
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;cf82d10007e689a25205bd381673534306f401bb6d0a0a30ccca9bab04ec9f26&quot;,
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;roles&quot;: [
+        &quot;earlier&quot;
+      ],
+      &quot;label&quot;: &quot;历史圆柱 v9 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;provenance_note&quot;: &quot;历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 175 帧，25 fps，7.0 秒；349 行实际记录为 6.98 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_0b67e28447fe_actual.mp4&quot;,
+      &quot;scene_version&quot;: 9,
+      &quot;object_shape&quot;: &quot;cylinder&quot;
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair2/execution/runs/owner_t09_valve_key_grasp_geometry_repair2_20261217/20261217T025538Z-ebf7db8c/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;4320ba8d539b049ea17c40821291e03db38fe442e73b41e9339f66ee4812e2b0&quot;,
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair2_20261217&quot;,
+      &quot;roles&quot;: [
+        &quot;earlier&quot;
+      ],
+      &quot;label&quot;: &quot;历史圆柱 v9 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;provenance_note&quot;: &quot;历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 176 帧，25 fps，7.04 秒；351 行实际记录为 7.02 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair2/execution/runs/owner_t09_valve_key_grasp_geometry_repair2_20261217/20261217T025538Z-ebf7db8c/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_17b8410631e0_actual.mp4&quot;,
+      &quot;scene_version&quot;: 9,
+      &quot;object_shape&quot;: &quot;cylinder&quot;
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;c9aff773a0123d07661a7d09efcb82a0b563320d2311eae571cdf3f7309532eb&quot;,
+      &quot;attempt_id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+      &quot;label&quot;: &quot;本次 T 形 v10 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;scene_version&quot;: 10,
+      &quot;object_shape&quot;: &quot;T-shaped&quot;,
+      &quot;provenance_note&quot;: &quot;原始完整 185 帧，25 fps，7.4 秒；370 行真实记录，7.4 秒。未裁切、补帧或改速。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_8a6a7d770f56_actual.mp4&quot;,
+      &quot;roles&quot;: [
+        &quot;earlier&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/execution/runs/owner_t09_s0_dataset_acquisition_20261217/20261217T050830Z-c42ec1af/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;8f6d913ce4e79afcfcf434917c1683caeca59c784cd213534a2ca0895bcf2533&quot;,
+      &quot;attempt_id&quot;: &quot;t09_s0_acquisition_20261217&quot;,
+      &quot;label&quot;: &quot;本次 S0 抓取诊断 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;scene_version&quot;: 10,
+      &quot;object_shape&quot;: &quot;T-shaped&quot;,
+      &quot;provenance_note&quot;: &quot;原始完整 286 帧，25 fps，11.44 秒；571 行真实记录，11.42 秒。未裁切、补帧或改速。一次 S0 抓取诊断已完整执行：571 行、11.42 秒，全部由 S0 控制。工具始终接触桌面，最大实际离桌间隙仅0.078 mm，末段手已空；获取和保持失败，开阀注水未尝试。参考构造存在抓握关系错配：手指目标逐行沿用原数据，钥匙相对腕部的朝向却偏离原抓握约137–141°。这是一项可能解释失败的已测参考偏差，尚非隔离因果证明，不能据此断言 S0 不会抓取。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_s0_acquisition/execution/runs/owner_t09_s0_dataset_acquisition_20261217/20261217T050830Z-c42ec1af/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_da3cade762ed_actual.mp4&quot;,
+      &quot;roles&quot;: [
+        &quot;earlier&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/execution/runs/owner_t09_grasp_frame_preserved_20261217/20261217T054717Z-5ee32566/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;16ee4220e52bc522c81f67b8e7e50004ae9908ee0d04cb6548c8cd66d8cc41c1&quot;,
+      &quot;attempt_id&quot;: &quot;t09_grasp_frame_preserved_20261217&quot;,
+      &quot;label&quot;: &quot;本次 S0 抓取诊断 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;scene_version&quot;: 10,
+      &quot;object_shape&quot;: &quot;T-shaped&quot;,
+      &quot;provenance_note&quot;: &quot;原始完整 206 帧，25 fps，8.24 秒；412 行真实记录，8.24 秒。未裁切、补帧或改速。本次唯一物理回合完整执行 412 行、8.24 秒，全部由 S0 控制。手与 T 钥匙零接触，工具全程由桌面支撑，测得抬升 0 mm；获取和保持失败，开阀注水未尝试。保护段源相对抓握经 raw、issued 与 native 核验，native 偏差不超过 0.493 mm / 0.004402°。J/K 仅为参考与静态几何，object-mode actor 不读取；失败原因尚未隔离。此前一次构造器停止为 0 ticks，修复绑定元数据后才开始唯一物理回合。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/execution/runs/owner_t09_grasp_frame_preserved_20261217/20261217T054717Z-5ee32566/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_8437b9710d6c_actual.mp4&quot;,
+      &quot;roles&quot;: [
+        &quot;best&quot;
+      ]
+    }
+  ],
   &quot;thumbnail&quot;: {
-    &quot;url&quot;: &quot;thumbnails/t09.jpg&quot;,
-    &quot;sha256&quot;: &quot;966451b7ea6afed3336e904259c2ec2f4013026dbda03aa1f4d30eea15e48d02&quot;,
-    &quot;source_path&quot;: &quot;s2/reports/dashboard/daily50/t09_valve_key_hero.jpg&quot;,
-    &quot;source_sha256&quot;: &quot;983e03262c0d0b6279f8c7c30688dacd98343b7b58c2a29dc40181933084082f&quot;,
-    &quot;kind&quot;: &quot;scene_image&quot;,
-    &quot;attempt_id&quot;: null,
-    &quot;frame_seconds&quot;: null,
-    &quot;scope&quot;: &quot;Existing scene reference illustration; not verified current initial state and not execution.&quot;,
-    &quot;provenance_kind&quot;: &quot;scene_reference_image&quot;,
-    &quot;provenance_note&quot;: &quot;Existing scene reference illustration; not verified current initial state and not execution.&quot;
+    &quot;url&quot;: &quot;thumbnails/t09_grasp_frame_preserved_actual_final.jpg&quot;,
+    &quot;kind&quot;: &quot;native_video_frame&quot;,
+    &quot;attempt_id&quot;: &quot;t09_grasp_frame_preserved_20261217&quot;,
+    &quot;sha256&quot;: &quot;905a65cc3a05f6048dd955ac45285a5edf8f013934f7d4fe1c21adedddddf01a&quot;,
+    &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/report/native_final_thumbnail.jpg&quot;,
+    &quot;source_video&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/execution/runs/owner_t09_grasp_frame_preserved_20261217/20261217T054717Z-5ee32566/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;16ee4220e52bc522c81f67b8e7e50004ae9908ee0d04cb6548c8cd66d8cc41c1&quot;
+    },
+    &quot;source_frame&quot;: 205,
+    &quot;source_time_s&quot;: 8.2,
+    &quot;scene_version&quot;: 10,
+    &quot;provenance_note&quot;: &quot;本次原始完整录像的最后一帧（206 帧中的第206帧）；视频保持未裁切。&quot;
   },
   &quot;motion_sources&quot;: {
     &quot;latest_plan&quot;: [
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/program.py&quot;,
-        &quot;sha256&quot;: &quot;518f97d643957c315ab24c63e0fa5598c757b57f8082be3503d846e1b27e0a4f&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;closeout_reference_unexecuted_unless_separately_frozen&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/plan.json&quot;,
+        &quot;sha256&quot;: &quot;5175873b48765bef93ed91928a9aebfef741750ccb129a02f35b356f914a3d3a&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/plan.json&quot;,
-        &quot;sha256&quot;: &quot;28b1363ec1c10876f8d1431442e1c5c09f5ec544ba5f153af78db71c1c8fd299&quot;,
-        &quot;kind&quot;: &quot;planning_request&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/planner/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;d95de3602848b361898fb01897bacbdc90065917aa4068b82da39af31248628b&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/repair1/paired_references.json&quot;,
-        &quot;sha256&quot;: &quot;d0c41b2d741e657ebac09acd21387405729989aea66bad5ebe100ecd05fd699d&quot;,
-        &quot;kind&quot;: &quot;reference&quot;,
-        &quot;binding&quot;: &quot;frozen_launch&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/predictor_interface.json&quot;,
+        &quot;sha256&quot;: &quot;b3ec40d29440ddce1128762a0fa3fd45ded133cd589a371a2ae454855be38bf1&quot;
       },
       {
-        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/program.py&quot;,
-        &quot;sha256&quot;: &quot;8d315d65eb168bc99a23124e41dd3beac9cb9203280bd84a4f67d22dd84a5bc0&quot;,
-        &quot;kind&quot;: &quot;program&quot;,
-        &quot;binding&quot;: &quot;closeout_reference_unexecuted_unless_separately_frozen&quot;
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/inference_receipt.json&quot;,
+        &quot;sha256&quot;: &quot;d1b63050a7d33c526185909a84e5dd79aa4c9efbe55524df3f87503bc4f1a846&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/static_plan_result.json&quot;,
+        &quot;sha256&quot;: &quot;32ee25c884d9ef310dd8fd336a2e56aec984fa2a6930a75bb0e7d8142bceac2e&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/first_step_ik.json&quot;,
+        &quot;sha256&quot;: &quot;bf6ded347ab37b1c3533f39b811e93fa8f822fc0d5bb9d60619e05cace511d4f&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/hypothetical_raw_native_float32.json&quot;,
+        &quot;sha256&quot;: &quot;73b4c4a77cd2bfde7c3f01898748c6257f6efcd4d9e868aec85f94f2b03a840a&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/review/final_review.json&quot;,
+        &quot;sha256&quot;: &quot;af154f1dd38321ef769bae83c2d9a401c853567697b757594bef4f7c5bbf1461&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/report/prediction_pairs.json&quot;,
+        &quot;sha256&quot;: &quot;bc6a7cd9b608c34cedcaab55b80b829304d27d0c9baf04a3be92132079d0b4c2&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/raw_prediction.npz&quot;,
+        &quot;sha256&quot;: &quot;48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502&quot;
       }
     ],
-    &quot;latest_record&quot;: null,
-    &quot;latest_physical_record&quot;: null,
-    &quot;accepted_record&quot;: null,
-    &quot;best_record&quot;: null,
-    &quot;scene_geometry&quot;: {
-      &quot;path&quot;: &quot;s2/outputs/harness_round/geometry_integration_20261216/t09_initial/geometry.json&quot;,
-      &quot;sha256&quot;: &quot;c1502226d306a0e5f20fbbf87315b0941b8c7e03cbc3ad7433367eaa6bffe1ec&quot;
+    &quot;public_geometry&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/initial/geometry.json&quot;,
+        &quot;sha256&quot;: &quot;0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/initial/geometry_arrays.npz&quot;,
+        &quot;sha256&quot;: &quot;4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5&quot;
+      }
+    ],
+    &quot;best_record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_grasp_frame_preserved/execution/runs/owner_t09_grasp_frame_preserved_20261217/20261217T054717Z-5ee32566/record.npz&quot;,
+      &quot;sha256&quot;: &quot;c0fbff49f9ec9b0e4eda6fae41a13fdf9f4c25193834287259a0aa3d0d9e3931&quot;
     }
   },
   &quot;details_url&quot;: &quot;../harness_design_20261216/t09.html&quot;,
   &quot;limitations&quot;: [
-    &quot;Latest development had no physical motion; no latest execution video or trajectory is claimed.&quot;
-  ]
-}</pre></details></section><nav class="pager" aria-label="相邻任务"><a href="t08.html?v=72303fbe94c5#step1">← 上一项</a><a href="index.html?v=72303fbe94c5">全部 50 项</a><a href="t10.html?v=72303fbe94c5#step1">下一项 →</a></nav></main><footer>公开记录与保存视频 · 主人接受、最新开发和自动判定分别保留。<a href="manifest.json">数据与来源</a></footer></body></html>
+    &quot;这是模型预测与规划物体目标，不是实际运动；没有执行录像或物理成功／失败标签。&quot;,
+    &quot;初始腕部来自同一场景封存的 tick-zero 开手观测，经 28.658 mm palm-to-wrist 校准；没有用数据集持物姿态初始化。&quot;,
+    &quot;未来腕部全为 checkpoint 4e620fa4… 的原始输出；物体路径逐行保持输入，未平滑、重定时、手工校正或重选。&quot;,
+    &quot;橙色轴是模型浮动 wrist root，不是 public palm；模型没有预测手指，不绘制假设闭指。&quot;,
+    &quot;获取时预测 palm 离工具表面至少 392.79 mm；全段最小 311.11 mm。固定测得开手姿态的保守手部间隙至少 124.07 mm，不能外推未来 S0 手指动作。&quot;,
+    &quot;假设原生 float32 序列化的最大世界坐标误差为腕部 16.6 nm、物体 48.6 nm；该文件没有下发，也不是实际控制证据。&quot;,
+    &quot;开阀、注水、释放均未尝试；F 为空。此前实际记录和原始录像另列为历史。&quot;
+  ],
+  &quot;first_result&quot;: null,
+  &quot;owner_revision&quot;: {
+    &quot;version&quot;: &quot;20261217&quot;,
+    &quot;label&quot;: &quot;60-epoch 当前腕部模型 · 原始推理静态停止&quot;,
+    &quot;summary&quot;: &quot;深入几何审计：15.8 cm 是 palm 原点到工具表面的距离，不能证明抓握。在获取区间 0–3 秒的全部 151 个保存参考行，固定各行预测腕部与工具位姿时，覆盖任意手指角度的保守碰撞几何界均为正，最小 30.48 mm（帧 150）；这些参考位姿下手指无法接触工具。后续帧的界不足以判断接触。本次检查未发现遗漏的第二次固定坐标变换；这条预测仍没有给出合格的抓取腕姿。不判断 S0 偏离参考后是否可能接触，也未检查保存行之间的运动。未下发、未执行，新增 S0 回合为 0。&quot;,
+    &quot;local_only&quot;: true,
+    &quot;history_url&quot;: &quot;owner_revisions/history/t09_8437b9710d6c/snapshot.json&quot;,
+    &quot;descriptor_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/report/descriptor.json&quot;,
+    &quot;descriptor_sha256&quot;: &quot;15dc1f499b131faac09693968bdd295c437c0699200dced7212f85adcb5f6bd8&quot;
+  },
+  &quot;owner_revision_history&quot;: [
+    {
+      &quot;attempt_id&quot;: &quot;t09_alignment_height_repair_20261216&quot;,
+      &quot;summary&quot;: &quot;Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_af96f1a84dce/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;958f5d46fe6bc492088818f4a9eeea22baf7baa3ed5d9c28791e207653cb582b&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_20261217&quot;,
+      &quot;summary&quot;: &quot;首个冻结计划在准备阶段被物体保守包络与阀门固定部件的碰撞检查拒绝，实际 0 ticks；未发生抓取或 S0 动作，也没有执行视频。同一任务预算内的一个修复尝试正在进行。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_c93a69357bde/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;a34a9bd7e3f584888b009eefc3fa2251cfaaaeb89a3db74fa49c3064f4445a9d&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;summary&quot;: &quot;修复 1 已运行 349 ticks / 6.98 秒：钥匙短暂抬升约 58.1 毫米后滑落，普通抓取验证 grasp_slip；未进入 S0，尚未完成任务。后续修复仍在原预算内准备。&quot;,
+      &quot;motion_ticks&quot;: 349,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_0b67e28447fe/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;07445c5d6465c6c88608e59fece64cbd724028b1024f1bb2f65fe97174e7023b&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair2_20261217&quot;,
+      &quot;summary&quot;: &quot;已关闭，未完成：最新修复 2 实际运行 351 ticks / 7.02 秒；钥匙短暂抬升约 63.83 毫米后滑落，普通抓取验证 grasp_slip。持握未完成，S0 入口 0 次，未转阀或加水；完整后续计划保留，实际尾段不存在。&quot;,
+      &quot;motion_ticks&quot;: 351,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_17b8410631e0/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;2b0a88536d3debbc44e0c48c325bcb0dcbf826cfac930b91408f40f644257e3d&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_key_v10_restored_20261217&quot;,
+      &quot;summary&quot;: &quot;已恢复原始 T 形阀门钥匙，当前版本 v10；当前没有生成新的抓取方案或 S0 参考，也没有执行任务。圆柱 v9 的失败尝试、计划和完整视频独立保留为历史。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_49427987ce54/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;0a838b5a6d8ace1edac62447ec0a82e133c72509505905c35d4aa53ebb86e77f&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_shape_once_20261217&quot;,
+      &quot;summary&quot;: &quot;T 形 v10 唯一程序调用已结束：完成两次只读观测／定位调用后，第 4 行因 NameError（next 不可用）停止，尚未调用 plan_grasp_scripted。0 ticks、0 次物理任务执行、0 个 S0 入口；任务未完成，不重试。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_6c1d133be797/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;b3f5c9290ff7ac00ae9f349911308cdde0f791b34f8a0fb49b31770364a06bad&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_shape_execute_20261217&quot;,
+      &quot;summary&quot;: &quot;此前完整冻结链的原生调用停于首个 S0 prepare 检查，0 ticks、0 次物理执行。返回 ApiError/adapter_failed；静态诊断显示腕部俯仰余量不足，原错误序列化掩盖原因。原计划完整保留；当前继续同一预算内的静态接口修复，没有依据物理结果重试。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_35ec9c16f1e8/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;01da86c1119977ecef17d4abb9802dbd6a04b110bf4c32baa2df84d2a4620b1a&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+      &quot;summary&quot;: &quot;T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+      &quot;motion_ticks&quot;: 370,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_8a6a7d770f56/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;2903fc048be70c152dd13958d43f79833f82e4f9efcb88814416317e6ecb90ee&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_s0_acquisition_20261217&quot;,
+      &quot;summary&quot;: &quot;一次 S0 抓取诊断已完整执行：571 行、11.42 秒，全部由 S0 控制。工具始终接触桌面，最大实际离桌间隙仅0.078 mm，末段手已空；获取和保持失败，开阀注水未尝试。参考构造存在抓握关系错配：手指目标逐行沿用原数据，钥匙相对腕部的朝向却偏离原抓握约137–141°。这是一项可能解释失败的已测参考偏差，尚非隔离因果证明，不能据此断言 S0 不会抓取。&quot;,
+      &quot;motion_ticks&quot;: 571,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_da3cade762ed/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;0189c1b524c7c04a611f346d79f5536f7c8ddba83c857457cbfde400487b878f&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_grasp_frame_preserved_20261217&quot;,
+      &quot;summary&quot;: &quot;本次唯一物理回合完整执行 412 行、8.24 秒，全部由 S0 控制。手与 T 钥匙零接触，工具全程由桌面支撑，测得抬升 0 mm；获取和保持失败，开阀注水未尝试。保护段源相对抓握经 raw、issued 与 native 核验，native 偏差不超过 0.493 mm / 0.004402°。J/K 仅为参考与静态几何，object-mode actor 不读取；失败原因尚未隔离。此前一次构造器停止为 0 ticks，修复绑定元数据后才开始唯一物理回合。&quot;,
+      &quot;motion_ticks&quot;: 412,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_8437b9710d6c/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;3325d6c319cc6cb6d97419b3daff4d2124a7cb0f6461b29ebfec9cf51c95b2b2&quot;
+    }
+  ],
+  &quot;report_state&quot;: &quot;closed_static_stop&quot;,
+  &quot;best_comparison&quot;: null,
+  &quot;task_version&quot;: 10,
+  &quot;scene_version&quot;: 10,
+  &quot;historical_best_result&quot;: {
+    &quot;id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+    &quot;kind&quot;: &quot;native_ordinary_grasp_failure&quot;,
+    &quot;summary&quot;: &quot;当前最佳部分进展：实际执行 349 ticks，钥匙短暂抬升约 58.1 毫米后滑落；普通抓取未完成，S0 未进入，整任务未成功。&quot;,
+    &quot;motion_ticks&quot;: 349,
+    &quot;occurred_at&quot;: &quot;2026-12-17T02:50:47.565413+00:00&quot;,
+    &quot;record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/record.npz&quot;,
+      &quot;sha256&quot;: &quot;fa7e18914ee907371ef1bd7288357823d21542a385fcab8458d53835aa560156&quot;
+    },
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;77c657a30639d33436044fcd02bfc560a5525175069956fde5f4e4345e0a59b5&quot;
+    },
+    &quot;plan_sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;ffbaf3464328145776358a5539233ef2d3f3d163579a9bdc360b022044e317f6&quot;,
+        &quot;locator&quot;: &quot;/stages; /intervals; /ordinary_poses_kind&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/program.py&quot;,
+        &quot;sha256&quot;: &quot;adb50a39b2c976bd298ab408e909310e905e4ee21921a99e47def136fb821623&quot;,
+        &quot;locator&quot;: &quot;public saved skill call chain&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/plan.json&quot;,
+        &quot;sha256&quot;: &quot;e4b3e7ed04fb630c5dd4e98bb4a318f9a0b9a2d8f13b40c8e7b88aa93a15aaee&quot;,
+        &quot;locator&quot;: &quot;/artifacts; /expected_entry; /feedback&quot;
+      }
+    ],
+    &quot;physical_success&quot;: false,
+    &quot;s0_entered&quot;: false
+  },
+  &quot;historical_best_comparison&quot;: {
+    &quot;status&quot;: &quot;tied_unsuccessful_ordinary_pickup&quot;,
+    &quot;tied_attempt_ids&quot;: [
+      &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;t09_fresh_hybrid_repair2_20261217&quot;
+    ],
+    &quot;best_successful_attempt&quot;: null,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/public_comparison.json&quot;,
+      &quot;sha256&quot;: &quot;646acdf740d27dc05cf80bf9cd3ff1b3cecee7709208e4393821e1b5f1a8c3d6&quot;
+    }
+  },
+  &quot;shape_revision&quot;: {
+    &quot;current&quot;: {
+      &quot;version&quot;: 10,
+      &quot;shape&quot;: &quot;T&quot;,
+      &quot;asset&quot;: &quot;d50_TscrewD35L200&quot;,
+      &quot;source&quot;: {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_restore_t_shape/public_restoration.json&quot;,
+        &quot;sha256&quot;: &quot;4180404e9e9ee95b92db46273bc4a6da4025fcde964669f2295efac2b42ad6a5&quot;
+      }
+    },
+    &quot;previous&quot;: {
+      &quot;version&quot;: 9,
+      &quot;shape&quot;: &quot;cylinder&quot;,
+      &quot;report_url&quot;: &quot;t09_cylinder_v9_20261217.html&quot;
+    }
+  },
+  &quot;execution_policy&quot;: {
+    &quot;candidate_count&quot;: 1,
+    &quot;native_episode_count&quot;: 0,
+    &quot;retiming&quot;: false,
+    &quot;retry&quot;: false
+  },
+  &quot;public_execution_facts&quot;: {
+    &quot;attempt_id&quot;: &quot;t09_wrist_model60_20261217&quot;,
+    &quot;native_episode_count&quot;: 0,
+    &quot;physical_ticks&quot;: 0,
+    &quot;issued&quot;: false,
+    &quot;delivered&quot;: false
+  },
+  &quot;coordinate_frame_audit&quot;: {
+    &quot;summary&quot;: &quot;坐标审计更正：此前推理遗漏模型输入前的高度／坐标系归一化，原始 STATIC_STOP 保留，但不能据其远离工具的预测判断模型抓取能力。将物体与初始腕部一起转换到现有原生绑定坐标系后推理，再映回当前场景，在同一获取区间 0–3 秒，预测 palm 原点到工具碰撞表面的最小距离由 39.3 cm 变为 15.8 cm；全段由 31.1 cm 变为 6.8 cm。这些是预测点到表面的距离，不是手部间隙、接触或抓取证据。修正后仍只是预测：未通过新的完整机械检查，未下发、未执行，无新物理结论。&quot;,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit/coordinate_diagnostic.json&quot;,
+      &quot;sha256&quot;: &quot;3fa1a032ef85a8d58969471537d237089a9cf1b4f6fcf7b1beb7389c30cd6910&quot;
+    },
+    &quot;corrected_prediction&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit/native_frame_prediction.npz&quot;,
+      &quot;sha256&quot;: &quot;78af2ecfd2850b96528116ed8bb5e8a111ca20613c61efc803ffdd1066037d14&quot;
+    },
+    &quot;native_episodes&quot;: 0,
+    &quot;original_static_stop_preserved&quot;: true,
+    &quot;surface_distance_source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit/native/audit.json&quot;,
+      &quot;sha256&quot;: &quot;1a53ce9af25ce8f71bf7de8f626a25958875c2db270c168c481c60868e629b17&quot;
+    }
+  },
+  &quot;deep_frame_audit&quot;: {
+    &quot;summary&quot;: &quot;深入几何审计：15.8 cm 是 palm 原点到工具表面的距离，不能证明抓握。在获取区间 0–3 秒的全部 151 个保存参考行，固定各行预测腕部与工具位姿时，覆盖任意手指角度的保守碰撞几何界均为正，最小 30.48 mm（帧 150）；这些参考位姿下手指无法接触工具。后续帧的界不足以判断接触。本次检查未发现遗漏的第二次固定坐标变换；这条预测仍没有给出合格的抓取腕姿。不判断 S0 偏离参考后是否可能接触，也未检查保存行之间的运动。未下发、未执行，新增 S0 回合为 0。&quot;,
+    &quot;frame_contract_note&quot;: &quot;已核对同一 T 工具源记录的 4329 帧、每帧 21 个 link。约 94° 的差异来自同一工具在桌面的实际朝向，当前物体几何契约使用 C=I；仅追加旧 C 而不反向变换网格，会使顶点移动至多 182 mm。本次检查未发现遗漏的第二次固定坐标变换，不代表对全部坐标问题作出保证。&quot;,
+    &quot;comparison_note&quot;: &quot;两种静态 3D：当前修正预测腕位姿＋实测初始开手 q；同一 T 工具的源参考帧 150＋源 q。源工具以完整 SE(3) 对齐到当前工具，源手采用同一刚体变换，只便于比较，不构成规划或执行。源帧时间不对应当前技能阶段；两图均不是 S0、接触或抓取成功证据。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。 源帧 150 并非已知接触状态，源 interaction 标记不能证明这一帧接触。&quot;,
+    &quot;sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit_deep/native/audit.json&quot;,
+        &quot;sha256&quot;: &quot;64fbeedff4e308145a48946651d013ebed28cb62aca650432aeb0188d70ca71b&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit_deep/native/cobj.json&quot;,
+        &quot;sha256&quot;: &quot;eba48fe87fcaa1cd9dbf7b415973530ac13de0470fd8b2d0c482d895b63b421c&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit_deep/train/source_roundtrip_and_reference_distances.json&quot;,
+        &quot;sha256&quot;: &quot;c233551af0f3aa0333e737c4a759fee9154a70844e5bd5ba9be6cf413faf19db&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit_deep/native/bound_self_check.json&quot;,
+        &quot;sha256&quot;: &quot;a19ac0678b82a396392958926356a3503fc29f4903cd4778de96994315166cc5&quot;
+      }
+    ],
+    &quot;source_fk_checked_frames&quot;: 4329,
+    &quot;source_fk_checked_links_per_frame&quot;: 21,
+    &quot;frame150_all_finger_angles_gap_lower_bound_m&quot;: 0.03048342313018887,
+    &quot;later_rows_inconclusive&quot;: true,
+    &quot;source_view_alignment_only&quot;: [
+      [
+        -0.07210776174688169,
+        -0.9969673578034101,
+        -0.029267015056936303,
+        -0.38992649723664075
+      ],
+      [
+        0.9973341518148624,
+        -0.07240118552192923,
+        0.009091642247090062,
+        -0.3478067993376736
+      ],
+      [
+        -0.011183037135985483,
+        -0.02853341566492134,
+        0.9995302816177751,
+        0.8861142154432894
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    &quot;aligned_tool_vertex_max_difference_m&quot;: 1.4271658069897171e-08,
+    &quot;native_episodes&quot;: 0,
+    &quot;original_static_stop_preserved&quot;: true,
+    &quot;all151_acquisition_reference_rows_positive&quot;: true,
+    &quot;bound_self_check&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/frame_audit_deep/native/bound_self_check.json&quot;,
+      &quot;sha256&quot;: &quot;a19ac0678b82a396392958926356a3503fc29f4903cd4778de96994315166cc5&quot;
+    },
+    &quot;controller_deviation_not_tested&quot;: true,
+    &quot;inter_tick_motion_not_tested&quot;: true
+  }
+}</pre></details></section><nav class="pager" aria-label="相邻任务"><a href="t08.html?v=b13ce71eb72f#step1">← 上一项</a><a href="index.html?v=b13ce71eb72f">全部 50 项</a><a href="t10.html?v=b13ce71eb72f#step1">下一项 →</a></nav></main><footer>公开记录与保存视频 · 主人接受、最新开发和自动判定分别保留。<a href="manifest.json">数据与来源</a></footer></body></html>

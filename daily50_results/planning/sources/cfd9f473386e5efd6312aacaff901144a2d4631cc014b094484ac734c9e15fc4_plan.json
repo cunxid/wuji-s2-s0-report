@@ -1,0 +1,956 @@
+{
+  "schema": "s2_conditional_hybrid_plan_v1",
+  "task_id": "daily50_t09_valve_key",
+  "instruction": "Fully open the tap with the T-shaped valve key, about three full turns, and fill the bucket. Release the key when finished.",
+  "status": "acquisition_preflight_refused; later chain ungenerated",
+  "selected_chain_count": 1,
+  "route": "hybrid",
+  "native_rehearsals": 0,
+  "native_attempts_authorized": 1,
+  "retries": 0,
+  "short_behavior_instruction": "Grasp the crossbar, lift and align the shaft downward, seat the working end on the valve, turn counterclockwise three full turns while retaining the key, then withdraw, set down and release. Wait briefly and observe bucket fill.",
+  "geometry": {
+    "source": "sealed simulator_ground_truth tick0",
+    "key_id": 93,
+    "tap_id": 83,
+    "bucket_id": 88,
+    "crossbar_center_world": [
+      -0.3300016420871134,
+      -0.44000003914321817,
+      0.9075083633345342
+    ],
+    "shaft_axis_own": [
+      1,
+      0,
+      0
+    ],
+    "working_end_own": [
+      -0.123,
+      0,
+      0
+    ],
+    "valve_cap_part_id": 248,
+    "valve_axis_world": [
+      0,
+      0,
+      1
+    ],
+    "valve_top_z": 1.19,
+    "work_object_pose": [
+      -0.3,
+      -0.24,
+      1.313,
+      0.5,
+      0.5,
+      -0.5,
+      0.5
+    ],
+    "opening_degrees": 1080,
+    "sign_basis": "counterclockwise from above, inferred from visible tap marking and ordinary opening convention; no hidden joint/rule data"
+  },
+  "acquisition": {
+    "kind": "grasp",
+    "target_pose": {
+      "position": [
+        -0.3300016420871134,
+        -0.44000003914321817,
+        0.9075083633345342
+      ],
+      "quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "held_object_id": 93,
+    "args": {
+      "approach": [
+        0,
+        0,
+        -1
+      ],
+      "preshape": "cup",
+      "closure": "close",
+      "squeeze": 1.0,
+      "close_ticks": 60,
+      "lift_m": 0.15,
+      "size_m": [
+        0.035,
+        0.2,
+        0.035
+      ],
+      "palm_yaw_deg": 0.0,
+      "palm_gap_m": 0.035,
+      "finger_offset_m": 0.085
+    }
+  },
+  "stages": [
+    {
+      "id": "acquire",
+      "name": "Acquire T-key crossbar and lift",
+      "tool": "grasp_scripted",
+      "controller": "ordinary",
+      "start_s": 0,
+      "end_s": 8,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 0,
+          "wrist_pose": [
+            -0.18205506321724246,
+            -0.5804071665038651,
+            1.34,
+            0.6876058754950823,
+            0.1649186465644235,
+            0.6876058754950822,
+            -0.16491864656442357
+          ],
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "observed tick-zero poses"
+        },
+        {
+          "t": 7,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 8,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.0575083633345341,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Plan admission, then retained lift and whole-key support separation; refusal stops before motion.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "stable_grasp",
+      "name": "Confirm retained stable grasp",
+      "tool": "hold + estimate_in_hand",
+      "controller": "ordinary",
+      "start_s": 8,
+      "end_s": 9,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 8,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.0575083633345341,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 9,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.0575083633345341,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Retained object, support separation, stable measured object-to-palm transform and contact evidence; otherwise stop.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "clearance",
+      "name": "Raise whole key clear of tap",
+      "tool": "lift",
+      "controller": "ordinary",
+      "start_s": 9,
+      "end_s": 13,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 9,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.0575083633345341,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 13,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.3075083633345344,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Measured wrist lift and retained key with whole geometry clear of surrounding objects.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "align",
+      "name": "Align shaft downward and carry over tap",
+      "tool": "move_to_pose",
+      "controller": "ordinary",
+      "start_s": 13,
+      "end_s": 20,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 13,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.3075083633345344,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 20,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.383,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Retained key; socket working axis aligned with vertical tap axis; complete geometry clear.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "seat",
+      "name": "Seat socket on valve cap",
+      "tool": "tool_contact_path",
+      "controller": "ordinary",
+      "start_s": 20,
+      "end_s": 23,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 20,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.383,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 23,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Observed working-end engagement on cap part248 and retained grasp; contact/overload guard; arrival alone is insufficient.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "open",
+      "name": "Turn key counterclockwise three full turns",
+      "tool": "execute_inhand_interval",
+      "controller": "s0",
+      "start_s": 23,
+      "end_s": 61,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 23,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 24,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 25.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.27059805007309845,
+            0.6532814824381883,
+            -0.27059805007309845,
+            0.6532814824381883
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 27.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            5.551115123125783e-17,
+            0.7071067811865475,
+            -5.551115123125783e-17,
+            0.7071067811865475
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 28.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.27059805007309845,
+            0.6532814824381883,
+            0.27059805007309845,
+            0.6532814824381883
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 30.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.49999999999999994,
+            0.5,
+            0.49999999999999994,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 31.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.6532814824381883,
+            0.2705980500730985,
+            0.6532814824381883,
+            0.2705980500730985
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 33.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.7071067811865475,
+            5.551115123125783e-17,
+            0.7071067811865475,
+            5.551115123125783e-17
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 34.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.6532814824381883,
+            -0.27059805007309845,
+            0.6532814824381883,
+            -0.27059805007309845
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 36.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.5000000000000001,
+            -0.49999999999999994,
+            0.5000000000000001,
+            -0.49999999999999994
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 37.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.27059805007309856,
+            -0.6532814824381883,
+            0.27059805007309856,
+            -0.6532814824381883
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 39.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -1.1102230246251565e-16,
+            -0.7071067811865476,
+            1.1102230246251565e-16,
+            -0.7071067811865476
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 40.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.2705980500730987,
+            -0.6532814824381882,
+            -0.2705980500730987,
+            -0.6532814824381882
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 42.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.4999999999999999,
+            -0.5000000000000001,
+            -0.4999999999999999,
+            -0.5000000000000001
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 43.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.6532814824381883,
+            -0.27059805007309834,
+            -0.6532814824381883,
+            -0.27059805007309834
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 45.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.7071067811865475,
+            -1.6653345369377348e-16,
+            -0.7071067811865475,
+            -1.6653345369377348e-16
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 46.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.6532814824381882,
+            0.2705980500730987,
+            -0.6532814824381882,
+            0.2705980500730987
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 48.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.5000000000000001,
+            0.4999999999999999,
+            -0.5000000000000001,
+            0.4999999999999999
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 49.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            0.2705980500730984,
+            0.6532814824381883,
+            -0.2705980500730984,
+            0.6532814824381883
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 51.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            1.6653345369377348e-16,
+            0.7071067811865475,
+            -1.6653345369377348e-16,
+            0.7071067811865475
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 52.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.2705980500730986,
+            0.6532814824381883,
+            0.2705980500730986,
+            0.6532814824381883
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 54.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.49999999999999983,
+            0.5000000000000001,
+            0.49999999999999983,
+            0.5000000000000001
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 55.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.6532814824381883,
+            0.27059805007309845,
+            0.6532814824381883,
+            0.27059805007309845
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 57.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.7071067811865475,
+            -3.885780586188048e-16,
+            0.7071067811865475,
+            -3.885780586188048e-16
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 58.5,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.6532814824381885,
+            -0.27059805007309795,
+            0.6532814824381885,
+            -0.27059805007309795
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 60.0,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.5000000000000002,
+            -0.49999999999999983,
+            0.5000000000000002,
+            -0.49999999999999983
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 61,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.5000000000000002,
+            -0.49999999999999983,
+            0.5000000000000002,
+            -0.49999999999999983
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Measured signed world/palm-relative turn, retained grasp and compatible ordinary exit; visible valve movement and water flow checked separately.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "withdraw",
+      "name": "Withdraw socket vertically",
+      "tool": "tool_contact_path",
+      "controller": "ordinary",
+      "start_s": 61,
+      "end_s": 64,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 61,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.313,
+            -0.5000000000000002,
+            -0.49999999999999983,
+            0.5000000000000002,
+            -0.49999999999999983
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 64,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.383,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Working end clear of tap and key retained.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "return",
+      "name": "Restore horizontal key and carry to original support",
+      "tool": "move_to_pose",
+      "controller": "ordinary",
+      "start_s": 64,
+      "end_s": 71,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 64,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3,
+            -0.24,
+            1.383,
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 71,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.3075083633345344,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Key retained and complete geometry clear of tap/bucket/table.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "set_down",
+      "name": "Lower key onto original table region",
+      "tool": "set_down(release=False)",
+      "controller": "ordinary",
+      "start_s": 71,
+      "end_s": 75,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 71,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            1.3075083633345344,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 75,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Observed whole-key support and stationary placement; otherwise no unsupported release.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "release",
+      "name": "Release supported key and withdraw",
+      "tool": "release_in_place",
+      "controller": "ordinary",
+      "start_s": 75,
+      "end_s": 77,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 75,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 77,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Hand empty and key remains on support. Unknown wrist withdrawal tail stays null.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    },
+    {
+      "id": "fill",
+      "name": "Bounded wait and inspect bucket",
+      "tool": "hold + get_observation",
+      "controller": "ordinary",
+      "start_s": 77,
+      "end_s": 85,
+      "timing": "illustrative estimate only; no ordinary or S0 trajectory compiled",
+      "keypoints": [
+        {
+          "t": 77,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        },
+        {
+          "t": 85,
+          "wrist_pose": null,
+          "object_pose": [
+            -0.3300016420871134,
+            -0.44000003914321817,
+            0.9075083633345342,
+            0.7071067804060097,
+            0.7070278645164644,
+            0.010564033344186157,
+            3.317586352797122e-05
+          ],
+          "status": "conditional object target; wrist unavailable"
+        }
+      ],
+      "completion_check": "Observe water arriving and bucket fill from fresh public perception; unseen fill stays unknown, no success inference from tool rotation alone.",
+      "execution_status": "unavailable_after_acquisition_refusal"
+    }
+  ],
+  "s0": {
+    "selected_skill": "inhand_reorient",
+    "interval_id": "t09_t_shape_turn_once",
+    "mode": "object",
+    "instruction": "Keep the socket seated on the vertical valve axis. Maintain grasp and rotate the key counterclockwise by 1080 degrees relative to a stationary wrist, then settle without undoing the turn.",
+    "nominal_duration_s": 38,
+    "expected_entry": "conditional; unobserved and unavailable after refused acquisition",
+    "expected_arm_joints": null,
+    "paired_reference": null,
+    "dense_reference": null,
+    "prepared": false,
+    "wrist_keypoints_status": "unavailable: public refused grasp PlanResult has no terminal wrist pose",
+    "surface_part_ids": [
+      248
+    ],
+    "F": null,
+    "F_scope": "s0_interval_unknown",
+    "experience_query": "public/experience_query.json",
+    "matching_admitted_examples": 0
+  },
+  "admission": {
+    "C": 0,
+    "I": null,
+    "F": null,
+    "scope": "selected acquisition; flange clearance refusal",
+    "clearance_m": 0.001266,
+    "required_clearance_m": 0.005,
+    "reason": "grasp/approach flange versus target object93",
+    "later_C_I": "not evaluated; cannot inherit acquisition or tool tracking admission"
+  },
+  "execution": {
+    "program": "program.py",
+    "behavior": "One frozen public acquisition planning call; stop on refusal. If unexpectedly admitted, stop because future paired references were not prepared before motion.",
+    "motions_enabled": false,
+    "no_reset": true,
+    "no_retry": true,
+    "no_reselection": true
+  },
+  "limits": [
+    "No admitted terminal wrist/arm state exists. No S0 trajectory was compiled or prepared.",
+    "Future object targets and stage times express task intent only; they are not executable references.",
+    "No physical success, retained grasp, valve turn, water flow, fill or release was observed."
+  ]
+}

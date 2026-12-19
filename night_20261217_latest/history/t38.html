@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t38 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><p class="history-note">历史页面：保留原始结果和更新时间。<a href="../index.html">查看当前逐任务最新尝试 →</a></p><nav><a href="../../night_20261217/index.html">今晚进度</a><a href="../../index.html">50任务总板／历史</a></nav><h1>T38 · t38</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Pick up the face-down remote, expose its power button, point its infrared end at the TV and press the button. Put it back down when the TV is on.</p><nav><a href="../../night_20261217/#step1">Step 1</a><a href="../../night_20261217/#step2">Step 2</a><a href="../../night_20261217/#step3">Step 3</a><a href="../../night_20261217/#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_complete_chain_blocked · 16.1 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>Exact/oriented geometry repaired inflated closure-fit checks, but full-object and tail-region grasps still refuse rigid-hand clearance (0 and0.569mm). Distinct end pinch reaches contact enclosure but fails IK28.4mm/81.4deg at joint3/7 limits. Button/IR features are now grounded from current texture+UV. No actual acquisition or task effect.</p><p>No successful physical best result is established.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../../night_20261217/t38_scene.jpg" alt="Current public initial scene"><h3>保存的完整意图 · 尚未绑定为可执行链</h3><div class="chain"><article class="ordinary"><b>1. acquire remote</b><code>grasp_scripted</code><p>[&quot;retained78&quot;, &quot;at least60mm lift&quot;, &quot;positive support separation above184&quot;]</p><p>refused_current_static_checks</p></article><article class="s0"><b>2. expose power symbol</b><code>execute_inhand_interval</code><p>Retain the remote and turn its visually observed negative-Y button face upward into access, lifting clear of the support during the turn.</p><p>blocked_no_legal_entry</p></article><article class="ordinary"><b>3. aim ir window</b><code>move_to_pose</code><p>[&quot;retained78&quot;, &quot;IR window ray directed at visible TV face&quot;]</p><p>conditional_terminal_object_to_palm_relation_unavailable</p></article><article class="s0"><b>4. press power symbol</b><code>execute_inhand_interval</code><p>Keep the remote aimed at the TV with supporting fingers while a free finger presses and withdraws from the observed power-symbol point.</p><p>blocked_no_legal_entry_or_compilable_finger_contact</p></article><article class="ordinary"><b>5. confirm tv on</b><code>public_visual_effect_review</code><p>Operator reviews unchanged native video/current images for visible TV-on screen or indicator behavior; unknown or absent evidence stops dependent replacement.</p><p>conditional_on_real_execution</p></article><article class="ordinary"><b>6. replace remote</b><code>set_down</code><p>[&quot;remote supported at original clear tabletop location&quot;]</p><p>conditional_on_TV_on_retention_and_terminal_relation</p></article><article class="ordinary"><b>7. release and withdraw</b><code>release_in_place</code><p>[&quot;hand empty&quot;, &quot;remote stays at intended supported location&quot;]</p><p>conditional_on_observed_support</p></article></div><p>完整意图尚未绑定为可执行链。未生成的后续运动不显示为轨迹；下方仅保留已保存参考和拒绝结果。</p><details><summary>Saved complete unbound intent and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;acquire_remote&quot;,
+    &quot;operation&quot;: &quot;grasp_scripted&quot;,
+    &quot;controller&quot;: &quot;ordinary&quot;,
+    &quot;status&quot;: &quot;refused_current_static_checks&quot;,
+    &quot;required_observed_gate&quot;: [
+      &quot;retained78&quot;,
+      &quot;at least60mm lift&quot;,
+      &quot;positive support separation above184&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;expose_power_symbol&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;controller&quot;: &quot;s0&quot;,
+    &quot;mode&quot;: &quot;full&quot;,
+    &quot;entry_kind&quot;: &quot;held&quot;,
+    &quot;instruction&quot;: &quot;Retain the remote and turn its visually observed negative-Y button face upward into access, lifting clear of the support during the turn.&quot;,
+    &quot;status&quot;: &quot;blocked_no_legal_entry&quot;,
+    &quot;desired_button_normal_world&quot;: [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;aim_ir_window&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;controller&quot;: &quot;ordinary&quot;,
+    &quot;status&quot;: &quot;conditional_terminal_object_to_palm_relation_unavailable&quot;,
+    &quot;desired_object_pose_w&quot;: [
+      -0.33,
+      -0.28,
+      1.08,
+      -0.6245624660532734,
+      0.7485546643277646,
+      -0.17098350095789155,
+      0.1426614275506319
+    ],
+    &quot;working_point_object&quot;: [
+      0.0,
+      0.0,
+      0.1
+    ],
+    &quot;desired_ray_axis_object&quot;: [
+      0,
+      0,
+      1
+    ],
+    &quot;public_tv_face_target_world&quot;: [
+      0.002639956884724599,
+      0.41014755727513247,
+      0.9405
+    ],
+    &quot;target_basis&quot;: &quot;Observed front lower TV-face part228, used as a visual aim point only.&quot;,
+    &quot;required_observed_gate&quot;: [
+      &quot;retained78&quot;,
+      &quot;IR window ray directed at visible TV face&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;press_power_symbol&quot;,
+    &quot;operation&quot;: &quot;execute_inhand_interval&quot;,
+    &quot;controller&quot;: &quot;s0&quot;,
+    &quot;mode&quot;: &quot;full&quot;,
+    &quot;entry_kind&quot;: &quot;held&quot;,
+    &quot;instruction&quot;: &quot;Keep the remote aimed at the TV with supporting fingers while a free finger presses and withdraws from the observed power-symbol point.&quot;,
+    &quot;working_point_object&quot;: [
+      -0.014092666666666663,
+      -0.004955608333333335,
+      0.08276542493793769
+    ],
+    &quot;approach_direction_object&quot;: [
+      0,
+      1,
+      0
+    ],
+    &quot;status&quot;: &quot;blocked_no_legal_entry_or_compilable_finger_contact&quot;,
+    &quot;physical_effect&quot;: &quot;unvalidated; explicit finger reference tracking would not prove pressing effect&quot;
+  },
+  {
+    &quot;id&quot;: &quot;confirm_tv_on&quot;,
+    &quot;operation&quot;: &quot;public_visual_effect_review&quot;,
+    &quot;object_id&quot;: 73,
+    &quot;status&quot;: &quot;conditional_on_real_execution&quot;,
+    &quot;observation&quot;: &quot;Operator reviews unchanged native video/current images for visible TV-on screen or indicator behavior; unknown or absent evidence stops dependent replacement.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;replace_remote&quot;,
+    &quot;operation&quot;: &quot;set_down&quot;,
+    &quot;controller&quot;: &quot;ordinary&quot;,
+    &quot;support_id&quot;: 71,
+    &quot;support_part_ids&quot;: [
+      184
+    ],
+    &quot;desired_object_center_world&quot;: [
+      -0.3300004001953752,
+      -0.2800002427477752,
+      0.895993103796982
+    ],
+    &quot;status&quot;: &quot;conditional_on_TV_on_retention_and_terminal_relation&quot;,
+    &quot;required_observed_gate&quot;: [
+      &quot;remote supported at original clear tabletop location&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;release_and_withdraw&quot;,
+    &quot;operation&quot;: &quot;release_in_place&quot;,
+    &quot;controller&quot;: &quot;ordinary&quot;,
+    &quot;status&quot;: &quot;conditional_on_observed_support&quot;,
+    &quot;required_observed_gate&quot;: [
+      &quot;hand empty&quot;,
+      &quot;remote stays at intended supported location&quot;
+    ]
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>完整任务链尚未绑定。以下是已经生成的区间参考，保留被静态检查拒绝的结果；不代表完整计划或实际执行。</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><p>本轮在执行前停止，没有实际动作记录。</p></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><p>执行前停止，因此没有原生执行视频；上方保留完整计划。</p><p>本轮状态：closed_complete_chain_blocked。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../../daily50_results/t38.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>

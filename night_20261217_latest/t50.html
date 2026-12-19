@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T50 · latest attempt</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}.latest{border:3px solid #237a5b;background:#e5f4ee}.latest code{overflow-wrap:anywhere}.chain article{flex:0 0 210px}h2{margin-top:0}.small{font-size:13px}.history-note{border-left:4px solid #a26c13;padding:12px;background:#fff1d8}iframe{min-height:600px}</style></head><body><main><nav><a href="index.html">全部 50 个最新尝试</a><a href="history/index.html">13:03 历史快照</a><a href="../night_20261217/engineering_20261217_1316/index.html">最终工程与经验收据</a></nav><h1>T50 · t50</h1><p>Roll the ball and knock down the pins. First turn the ball in your fingers to bring the finger holes up under your fingertips, then send it down the ramp.</p><section class="latest" id="latest"><h2>最新实际尝试：native_v3 · 2026-12-17T12:36:39.958849Z</h2><p>Latest attempt ID: <code>run-20261217T123639.958680Z-ff18df16</code></p><p>规划 pass：development_v3 · 2026-12-17T12:34:25.004708+00:00。状态：closed_incomplete_partial_physical_evidence。</p><p>最近实际 run ID：<code>run-20261217T123639.958680Z-ff18df16</code> · 2026-12-17T12:36:39.958849Z</p><p>时间来自原始 run / pass 记录；本次网页审核时间不会替代尝试时间。</p></section><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="../night_20261217/t50_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. exact pregrasp</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>2. pickup and marks up turn</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>3. hold exit</b><code>hold</code><span>Ordinary skill</span></article><article class="ordinary"><b>4. carry above ramp</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. send down ramp</b><code>place_release</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. observe pin effect</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;exact_pregrasp&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        0.14746413275189063,
+        0.36570954553518115,
+        -1.0031049776499115,
+        -1.9633776331477544,
+        -0.8687265906823317,
+        -0.38343362691191574,
+        -0.8266943963026209
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.5522462120245875,
+        -0.4042462120245875,
+        1.090841596815875,
+        0.6532814824381882,
+        -0.27059805007309845,
+        0.6532814824381882,
+        0.27059805007309845
+      ],
+      &quot;position_tolerance_m&quot;: 0.015,
+      &quot;rotation_tolerance_deg&quot;: 8
+    }
+  },
+  {
+    &quot;id&quot;: &quot;pickup_and_marks_up_turn&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;v3_authored_contact_phase&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.45799999999999996,
+        -0.35000000000000003,
+        1.0608415968158749,
+        -1.0,
+        -3.877955749520712e-11,
+        2.2340786567949506e-16,
+        1.2927686664799882e-15
+      ],
+      &quot;position_tolerance_m&quot;: 0.03,
+      &quot;rotation_tolerance_deg&quot;: 25
+    }
+  },
+  {
+    &quot;id&quot;: &quot;hold_exit&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.4
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;carry_above_ramp&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.3942462120245875,
+          -0.5542462120245875,
+          1.23
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.6532814824381883,
+          -0.2705980500730985,
+          0.6532814824381883,
+          0.2705980500730985
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.32,
+        -0.48,
+        1.16,
+        -1.0,
+        -3.877955749520712e-11,
+        2.2340786567949506e-16,
+        1.2927686664799882e-15
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 20
+    }
+  },
+  {
+    &quot;id&quot;: &quot;send_down_ramp&quot;,
+    &quot;operation&quot;: &quot;place_release&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.32,
+          -0.51,
+          0.9985
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: &quot;flexion_then_splay&quot;,
+      &quot;drop_clear_m&quot;: 0.012,
+      &quot;tilt_deg&quot;: 0,
+      &quot;retreat_m&quot;: 0.08
+    }
+  },
+  {
+    &quot;id&quot;: &quot;observe_pin_effect&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 3.0
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：operator · 6 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 641 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>已保存 operator freeze 记录；执行结果见下方。</p><p><a href="../night_20261217/motion/viewer.html?data=t50_full_plan_frozen_v3.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="../night_20261217/motion/viewer.html?data=t50_full_plan_frozen_v3.json.gz&mode=keypoints"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_full_plan_frozen_v3.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="../night_20261217/motion/viewer.html?data=t50_full_plan_frozen_v3.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_reference_280a5f951efd.json.gz" target="_blank">打开 3D · reference · exact interval rows</a></p><iframe loading="lazy" title="reference · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_reference_280a5f951efd.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_reference_retimed_1488233033a1.json.gz" target="_blank">打开 3D · reference_retimed · exact interval rows</a></p><iframe loading="lazy" title="reference_retimed · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_reference_retimed_1488233033a1.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_learned_3525e5b2a9da.json.gz" target="_blank">打开 3D · learned · exact interval rows</a></p><iframe loading="lazy" title="learned · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_learned_3525e5b2a9da.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_learned_retimed_1d3ac3cddcc2.json.gz" target="_blank">打开 3D · learned_retimed · exact interval rows</a></p><iframe loading="lazy" title="learned_retimed · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_learned_retimed_1d3ac3cddcc2.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_authored_85c4cc11fd18.json.gz" target="_blank">打开 3D · authored · exact interval rows</a></p><iframe loading="lazy" title="authored · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v2_authored_85c4cc11fd18.json.gz"></iframe><p><a href="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v3_authored_85c4cc11fd18.json.gz" target="_blank">打开 3D · authored · exact interval rows</a></p><iframe loading="lazy" title="authored · exact interval rows" src="../night_20261217/motion/viewer.html?data=t50_partial_planner_development_v3_authored_85c4cc11fd18.json.gz"></iframe></details><p>S0 instruction: Acquire the ball from its observed cradle with retained finger contact, lift, and turn it a half-turn relative to the palm so its painted finger-hole marks face upward under the fingertips; retain for ordinary ramp transfer.</p><p>v3_authored_contact_phase: explicit paired keypoints; this reference is authored, not learned model output.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 最新实际动作 3D</h2><h3>native_v3</h3><p><code>run-20261217T123639.958680Z-ff18df16</code> · 2026-12-17T12:36:39.958849Z</p><p>672 条实际记录；S0 参考实际执行 558 行。未执行的规划行没有算作实际动作。</p><p>Observed acquisition: True; retained at interval stop: True. This does not establish whole-task success.</p><iframe loading="lazy" src="../night_20261217/motion/viewer.html?data=t50_night_native_v3.json.gz" title="Latest actual recorded motion"></iframe></section><section id="step4"><h2>4 · 最新原生视频与停止情况</h2><h3>native_v3</h3><p><code>run-20261217T123639.958680Z-ff18df16</code> · 2026-12-17T12:36:39.958849Z</p><video controls preload="metadata" src="../night_20261217/t50_native_v3.mp4"></video><p>Public stop: frozen stage failed; no further motion: pickup_and_marks_up_turn</p><p>实际抓取、保持或转动进展与完整任务成功分开。本轮没有新增完整任务成功。</p></section><section><h2>保留的 first / best / 历史结果</h2><p><a href="history/t50.html">13:03 完整记录：本轮所有更早实际视频、first / best 和规划 →</a> · <a href="../daily50_results/t50.html">更早的 first / best / accepted →</a></p></section><p class="muted">Latest metadata audited 2026-12-17T16:42:42+00:00；原始任务尝试时间如上。没有新执行；历史 13:03 快照时间保持不变。</p><p class="muted">原 campaign 硬性时限：每任务最多 20 分钟，每 pass 少于 8 分钟。T25 最终文档因操作者 dispatch 延迟超时 143.925 秒；native 执行与清理在 pass 时限内。</p></main></body></html>

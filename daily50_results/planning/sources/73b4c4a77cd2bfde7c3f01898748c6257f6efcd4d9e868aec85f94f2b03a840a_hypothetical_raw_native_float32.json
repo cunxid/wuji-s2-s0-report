@@ -1,0 +1,283 @@
+{
+  "kind": "hypothetical_raw_model_native_serialization_after_refusal",
+  "native_run": false,
+  "physical_ticks": 0,
+  "actual_methods": [
+    "Server._palm_to_wrist",
+    "Server._row_specs",
+    "Server._write_rows",
+    "Server._check_reference",
+    "current_V25_trajectory_reader.read_trajectory",
+    "Server._ensure_lookahead"
+  ],
+  "array_file": "/home/jimmy/workspace/wuji-rl-gmt/s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_wrist_model60/public/hypothetical_raw_native_float32.npz",
+  "array_sha256": "25ebdb1beaa613c84a3cd92f02ce96fb1b7d505e31f57e045741c9b5ad965180",
+  "arrays": {
+    "W": {
+      "shape": [
+        351,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "O": {
+      "shape": [
+        351,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "J": {
+      "shape": [
+        351,
+        20
+      ],
+      "dtype": "float32"
+    },
+    "K": {
+      "shape": [
+        351,
+        21,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "H": {
+      "shape": [
+        351
+      ],
+      "dtype": "bool"
+    },
+    "wrist_joint_positions": {
+      "shape": [
+        351,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "wrist_joint_velocities": {
+      "shape": [
+        351,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_W": {
+      "shape": [
+        64,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_O": {
+      "shape": [
+        64,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_J": {
+      "shape": [
+        64,
+        20
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_K": {
+      "shape": [
+        64,
+        21,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_H": {
+      "shape": [
+        64
+      ],
+      "dtype": "bool"
+    },
+    "terminal_lookahead_wrist_joint_positions": {
+      "shape": [
+        64,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "terminal_lookahead_wrist_joint_velocities": {
+      "shape": [
+        64,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "clip_frames": {
+      "shape": [
+        351
+      ],
+      "dtype": "int32"
+    },
+    "palm_world": {
+      "shape": [
+        351,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "object_world": {
+      "shape": [
+        351,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "T_h2m_p": {
+      "shape": [
+        3
+      ],
+      "dtype": "float64"
+    },
+    "T_h2m_q": {
+      "shape": [
+        4
+      ],
+      "dtype": "float64"
+    },
+    "D_PALM": {
+      "shape": [
+        3
+      ],
+      "dtype": "float64"
+    },
+    "env_origin": {
+      "shape": [
+        3
+      ],
+      "dtype": "float64"
+    },
+    "execution_buffer_rows": {
+      "shape": [
+        351
+      ],
+      "dtype": "int64"
+    },
+    "terminal_lookahead_buffer_rows": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64"
+    },
+    "bound_row0_W": {
+      "shape": [
+        1,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "bound_row0_O": {
+      "shape": [
+        1,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "bound_row0_J": {
+      "shape": [
+        1,
+        20
+      ],
+      "dtype": "float32"
+    },
+    "bound_row0_K": {
+      "shape": [
+        1,
+        21,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "bound_row0_H": {
+      "shape": [
+        1
+      ],
+      "dtype": "bool"
+    },
+    "bound_row0_wrist_joint_positions": {
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "bound_row0_wrist_joint_velocities": {
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "float32"
+    }
+  },
+  "source_npz_sha256": "82b09bc5428146bb1da8ca3d3190ce391f355f266fb17b5585870d6e185f23e4",
+  "native_server_sha256": "dad3aa1827e6a3ef72c0c4b7235147d8cfd2f22ea2a299942bda991b8626c5c6",
+  "native_cosim_pose_algebra_sha256": "c6e2b1f9be49df61a5f5341dfed6adb0403cb14190383a006374010d24392af9",
+  "runtime_reader_sha256": "e97f188dc7c880cb2b61677dcdf79d239e7fd0407375367704fc10a3170eb8f8",
+  "script_sha256": "53d03e365e55eef8d087fc28faa9000c1d90e61db77d6b4eba64628046e2e4e2",
+  "T_h2m_direction": "harness world -> policy world; translation in metres, quaternion WXYZ; policy W excludes env_origin",
+  "T_h2m_binding": "expected first bind anchor=current initial object origin, psi=0, measured current D; actual bind dump checked after execution",
+  "O_semantics": "object in floating-wrist coordinates, pose xyz+WXYZ",
+  "K_semantics": "21 link positions in floating-wrist coordinates",
+  "J_semantics": "20 ordered right finger joints in radians",
+  "H_semantics": "source interaction annotation, not physical contact",
+  "first_write_at_cursor": true,
+  "execution_write_cursor_offset_rows": 1,
+  "terminal_lookahead_rows": 64,
+  "native_gate": {
+    "ok": true,
+    "max_step_m": 0.008318540129520501,
+    "min_pitch_margin_deg": 52.02946551699796
+  },
+  "J_K_H_exact_current_runtime_source": true,
+  "bind_initial_row": 0,
+  "first_execution_buffer_row": 1,
+  "last_execution_buffer_row": 351,
+  "terminal_lookahead_actual_readback": true,
+  "terminal_lookahead_buffer_rows": [
+    352,
+    415
+  ],
+  "terminal_lookahead_equal_last_reference": true,
+  "terminal_lookahead_wrist_velocity_zero": true,
+  "cursor_advanced_without_physics": true,
+  "startup_context": {
+    "first_actor_current_reference_buffer_row": 0,
+    "first_actor_future_reference_rows": "1,4,16,40 from issued rows",
+    "reference_cursor_advance": "after first physical tick",
+    "bound_W_is_measured_initial_wrist": true,
+    "bound_O_is_measured_initial_object": true,
+    "bound_J_K_H_remain_source0_and_J_K_masked_in_object_mode": true,
+    "bound_object_position_error_to_measured_m": 2.0939221516668254e-08,
+    "bound_object_rotation_error_to_measured_deg": 1.7075472925031877e-06,
+    "issued_row1_object_is_measured_initial_object": true,
+    "native_delivery_dump_untouched_by_static_export": true
+  },
+  "issued": false,
+  "delivered": false,
+  "policy_loaded": false,
+  "raw_prediction_sha256": "48e5c8363b5e03eac036c95eb5e454becce00df5feccdc99c205c295ceedc502",
+  "binding_source_role": "geometry/clip runtime initialization only; not predictor input or physical state",
+  "source_grasp_invariant_applied": false,
+  "J_K_role": "donor arrays masked by current object mode; not model output or finger targets",
+  "H_role": "source annotation, not observed contact",
+  "hand_posture_used_for_ik": "measured initial hand, independent of donor J/K",
+  "world_roundtrip": {
+    "max_wrist_position_error_m": 1.6555172819920915e-08,
+    "max_object_position_error_m": 4.863200315018036e-08,
+    "max_wrist_rotation_error_deg": 4.635738970915638e-06,
+    "max_object_rotation_error_deg": 6.82978389188335e-06,
+    "position_tolerance_m": 1e-06,
+    "rotation_tolerance_deg": 0.001,
+    "ok": true
+  },
+  "executed_episode_count": 0,
+  "issued_reference_available": false
+}

@@ -1,0 +1,509 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>t09 · Valve key · Daily50</title><meta name="daily50-report-version" content="5fe34b0b4d15"><link rel="stylesheet" href="assets/report.css?v=5fe34b0b4d15">
+<script src="assets/task.js?v=5fe34b0b4d15" defer></script></head><body><a class="skip" href="#main">跳到内容</a>
+<header class="topbar"><a class="brand" href="index.html?v=5fe34b0b4d15">WUJI <span>/ DAILY50</span></a>
+<nav aria-label="报告导航"><a href="index.html?v=5fe34b0b4d15">任务列表</a><a href="../harness_design_20261216/index.html">Harness 与本轮记录</a><a href="../daily50_trials.html">历史试验</a></nav></header>
+<main id="main"><a class="back-link" href="index.html?v=5fe34b0b4d15">← 返回任务列表</a><section class="task-hero"><div><p class="eyebrow">T09 / DAILY50</p><h1>Valve key</h1><p class="lead">T 形钥匙 v10 · 完整动作链与单次物理执行：T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。。新尝试与旧版历史分开保留。</p><span class="badge pending">单次物理执行已结束 · 尚未完成</span></div><img src="thumbnails/t09_t_shape_execute_initial.jpg" alt="Valve key记录缩略图" width="640" height="360"></section>
+<nav class="section-nav" aria-label="四个流水线阶段"><a href="#step1">1 · Keypoint + skill</a><a href="#step2">2 · 完整计划轨迹</a><a href="#step3">3 · 实际执行</a><a href="#step4">4 · 最终视频</a><a href="#evidence">来源记录</a></nav>
+<section class="panel" id="latest"><p class="eyebrow">LATEST DEVELOPMENT</p><h2>最新尝试：实际执行 370 ticks</h2><p>T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="muted">实际动作不等同于任务完成；停止原因与原始录像见下方。</p><dl class="record-meta"><div><dt>记录</dt><dd>t09_t_shape_native_contract_repair_20261217</dd></div><div><dt>时间</dt><dd>12/16 23:06 EST</dd></div></dl></section>
+<section class="panel" id="retained-best"><p class="eyebrow">LATEST / BEST / HISTORY</p><h2>最新结果与保留最佳分别记录</h2><p>本次是当前 T 形 v10 唯一实际发生物理运动的记录，保留为最新及最佳可用物理记录；它仍是抓取失败，未完成任何 S0 或任务效果。此前 T 形零动作调用、原始冻结版本以及圆柱 v9 的两段失败记录和原最佳历史均独立保存，不跨形状混排成功。</p><p>保留最佳：t09_t_shape_native_contract_repair_20261217</p><p>T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p><a href="owner_revisions/history/t09_af96f1a84dce/snapshot.json">完整保留此前尝试、首试和原始参考</a></p><details><summary>逐次保留的历史（7）</summary><ol><li><a href="owner_revisions/history/t09_35ec9c16f1e8/snapshot.json">t09_t_shape_execute_20261217</a> · 0 ticks — 此前完整冻结链的原生调用停于首个 S0 prepare 检查，0 ticks、0 次物理执行。返回 ApiError/adapter_failed；静态诊断显示腕部俯仰余量不足，原错误序列化掩盖原因。原计划完整保留；当前继续同一预算内的静态接口修复，没有依据物理结果重试。</li><li><a href="owner_revisions/history/t09_6c1d133be797/snapshot.json">t09_t_shape_once_20261217</a> · 0 ticks — T 形 v10 唯一程序调用已结束：完成两次只读观测／定位调用后，第 4 行因 NameError（next 不可用）停止，尚未调用 plan_grasp_scripted。0 ticks、0 次物理任务执行、0 个 S0 入口；任务未完成，不重试。</li><li><a href="owner_revisions/history/t09_49427987ce54/snapshot.json">t09_t_key_v10_restored_20261217</a> · 0 ticks — 已恢复原始 T 形阀门钥匙，当前版本 v10；当前没有生成新的抓取方案或 S0 参考，也没有执行任务。圆柱 v9 的失败尝试、计划和完整视频独立保留为历史。</li><li><a href="owner_revisions/history/t09_17b8410631e0/snapshot.json">t09_fresh_hybrid_repair2_20261217</a> · 351 ticks — 已关闭，未完成：最新修复 2 实际运行 351 ticks / 7.02 秒；钥匙短暂抬升约 63.83 毫米后滑落，普通抓取验证 grasp_slip。持握未完成，S0 入口 0 次，未转阀或加水；完整后续计划保留，实际尾段不存在。</li><li><a href="owner_revisions/history/t09_0b67e28447fe/snapshot.json">t09_fresh_hybrid_repair1_20261217</a> · 349 ticks — 修复 1 已运行 349 ticks / 6.98 秒：钥匙短暂抬升约 58.1 毫米后滑落，普通抓取验证 grasp_slip；未进入 S0，尚未完成任务。后续修复仍在原预算内准备。</li><li><a href="owner_revisions/history/t09_c93a69357bde/snapshot.json">t09_fresh_hybrid_20261217</a> · 0 ticks — 首个冻结计划在准备阶段被物体保守包络与阀门固定部件的碰撞检查拒绝，实际 0 ticks；未发生抓取或 S0 动作，也没有执行视频。同一任务预算内的一个修复尝试正在进行。</li><li><a href="owner_revisions/history/t09_af96f1a84dce/snapshot.json">t09_alignment_height_repair_20261216</a> · 0 ticks — Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.</li></ol></details><p><a href="t09_cylinder_v9_20261217.html">打开完整历史圆柱 v9 报告 · 原技能链、计划、实际与视频</a></p><p><a href="t09_t_shape_v10_restoration.html">T 形 v10 恢复时静态记录 · 执行授权前</a></p><p><a href="t09_t_shape_guard_once_20261217.html">此前 T 形 v10 程序调用 · next 运行时错误 · 0 ticks，未物理执行</a></p><p><a href="t09_t_shape_native_contract_20261217.html">此前 T 形 v10 完整冻结链 · 原生接口检查停止，0 ticks · 原计划完整保留</a></p></section>
+<section class="panel pipeline-stage" id="step1"><span id="motion"></span><p class="eyebrow">STEP 1 / PLAN</p><h2>Step 1 — Keypoint plan + skill · 3D</h2>
+<div class="planning-stop"><strong>公开执行结果</strong><p>T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p></div><h3>计划调用的 skill</h3><p class="muted">从左到右阅读；左右滚动查看完整 skill chain。</p><ol class="skill-chain" role="list" tabindex="0" aria-label="按计划顺序从左到右的 skill chain"><li><div class="skill-step-heading"><span class="skill-number">01</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Grasp crossbar end and lift</h4><code>grasp_scripted</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/0</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">02</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Observe stable retained grasp</h4><code>hold</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/1</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">03</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Raise whole key above obstacles</h4><code>move_to_pose</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/2</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">04</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Align downward shaft and carry over tap</h4><code>move_to_pose</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/3</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">05</span><span class="skill-controller">S0</span></div><h4 class="skill-title">Level wrist while retaining key in free air</h4><code>execute_inhand_interval</code><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/4</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">06</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Seat working end on valve cap</h4><code>tool_contact_path</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/5</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">07</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Verify stable seated S0 entry</h4><code>hold</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/6</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">08</span><span class="skill-controller">S0</span></div><h4 class="skill-title">Open with three full counterclockwise key turns</h4><code>execute_inhand_interval</code><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/7</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">09</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Withdraw socket vertically</h4><code>tool_contact_path</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/8</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">10</span><span class="skill-controller">S0</span></div><h4 class="skill-title">Restore carry wrist while retaining key in free air</h4><code>execute_inhand_interval</code><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/9</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">11</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Restore pickup attitude and return</h4><code>move_to_pose</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/10</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">12</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Seat key on original tabletop region</h4><code>set_down</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/11</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">13</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Open and withdraw from supported key</h4><code>release_in_place</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/12</small><span class="skill-arrow" aria-hidden="true">→</span></li><li><div class="skill-step-heading"><span class="skill-number">14</span><span class="skill-controller">普通技能</span></div><h4 class="skill-title">Wait briefly and inspect bucket fill</h4><code>hold + get_observation</code><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><small><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">保存的 skill 来源</a> · /stages/13</small></li></ol><h3>物体与手腕关键点</h3><p class="stage-status">完整 14 阶段、74 个保存锚点；可逐点检查物体与手腕姿态。另列原始 S0 配对关键点。</p>
+<div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step1 记录选择"><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="完整技能链计划 · 普通阶段示意＋原始 S0 参考" data-note="完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。" aria-pressed="true" class="selected">完整技能链计划 · 普通阶段示意＋原始 S0 参考</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_level_s0keys.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Level wrist while retaining key in free air · 原始配对关键点" data-note="保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">Level wrist while retaining key in free air · 原始配对关键点</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_level_s0dense.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Level wrist while retaining key in free air · 原始 151 行 / 3 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Level wrist while retaining key in free air · 原始 151 行 / 3 秒</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_turn_s0keys.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Open with three full counterclockwise key turns · 原始配对关键点" data-note="保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">Open with three full counterclockwise key turns · 原始配对关键点</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_turn_s0dense.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Open with three full counterclockwise key turns · 原始 1901 行 / 38 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Open with three full counterclockwise key turns · 原始 1901 行 / 38 秒</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_unlevel_s0keys.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Restore carry wrist while retaining key in free air · 原始配对关键点" data-note="保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">Restore carry wrist while retaining key in free air · 原始配对关键点</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_unlevel_s0dense.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="Restore carry wrist while retaining key in free air · 原始 151 行 / 3 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Restore carry wrist while retaining key in free air · 原始 151 行 / 3 秒</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_initial.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" data-title="本次 T 形 v10 · 验证复用初始静态几何" data-note="当前 T 形 v10 的公开静态几何；这是初始观测，不是动作或执行结果。" aria-pressed="false" class="">本次 T 形 v10 · 验证复用初始静态几何</button></div>
+<p class="viewer-note muted">完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。</p><iframe class="pipeline-view" id="step1-viewer" title="完整技能链计划 · 普通阶段示意＋原始 S0 参考" src="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" loading="eager" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15&amp;mode=keypoints" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div>
+<details class="intent-details" id="planning"><summary>展开完整动作顺序与原始计划（14 个动作）</summary>
+<p>完整冻结的可运动技能链；普通目标与估计时序、原始 S0 参考、实际执行分开呈现。</p><p class="muted">下面按原计划的动作顺序展示；步骤编号不表示动作已经执行。完整 14 阶段计划；普通段仅按保存的条件性目标生成名义插值，时序为估计，不是实际运动。 · 3 个 S0 区间逐行保留共 2203 行原始配对参考；每段独立局部时间，整链偏移仅为普通阶段估计时序。 · 普通目标采用静态抓取预览的名义持握关系；抓取、接触、支撑、松手及水位变化没有在报告中模拟。 · 当前计划是否实际到达、控制是否成功，分别查看真实记录和原始完整视频。 · 3 行尾段没有数值腕部，不补造；物体仍为原样保存的名义目标。</p>
+<ol class="plan-steps" role="list"><li class="plan-step" id="action-1"><div class="step-heading"><span class="step-number">动作 1</span><span class="step-controller">普通技能</span></div>
+<h3>Grasp crossbar end and lift</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 0–7.4 秒。</li><li>原始完成检查：Require skill verification, retained key and at least100mm support separation.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/0</p></li><li class="plan-step" id="action-2"><div class="step-heading"><span class="step-number">动作 2</span><span class="step-controller">普通技能</span></div>
+<h3>Observe stable retained grasp</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 7.4–8 秒。</li><li>原始完成检查：Pose drift &lt;=8mm/5deg across.6s; retained public in-hand estimate.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/1</p></li><li class="plan-step" id="action-3"><div class="step-heading"><span class="step-number">动作 3</span><span class="step-controller">普通技能</span></div>
+<h3>Raise whole key above obstacles</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 8–11 秒。</li><li>原始完成检查：Measured wrist arrival and key retained within25mm/15deg of frozen expected pose.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/2</p></li><li class="plan-step" id="action-4"><div class="step-heading"><span class="step-number">动作 4</span><span class="step-controller">普通技能</span></div>
+<h3>Align downward shaft and carry over tap</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 11–16 秒。</li><li>原始完成检查：Checked free arm path; key retained, shaft attitude and full geometry clear.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/3</p></li><li class="plan-step" id="action-5"><div class="step-heading"><span class="step-number">动作 5</span><span class="step-controller">S0</span></div>
+<h3>Level wrist while retaining key in free air</h3><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><ul class="step-details"><li>估计全链时间 16–19 秒。</li><li>原始完成检查：Require retained upright key, actual entry/exit gates, reference tracking and stable world object pose; no runtime repair.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/4</p></li><li class="plan-step" id="action-6"><div class="step-heading"><span class="step-number">动作 6</span><span class="step-controller">普通技能</span></div>
+<h3>Seat working end on valve cap</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 19–21.2 秒。</li><li>原始完成检查：Only retained tool may contact valve cap under standard contact skill guard; hand/arm retain normal clearance.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/5</p></li><li class="plan-step" id="action-7"><div class="step-heading"><span class="step-number">动作 7</span><span class="step-controller">普通技能</span></div>
+<h3>Verify stable seated S0 entry</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 21.2–21.7 秒。</li><li>原始完成检查：Actual entry is conditional: retained key, shaft within12deg, working end within12mm, internal S0 entry state gates and tick reserve.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/6</p></li><li class="plan-step" id="action-8"><div class="step-heading"><span class="step-number">动作 8</span><span class="step-controller">S0</span></div>
+<h3>Open with three full counterclockwise key turns</h3><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><ul class="step-details"><li>估计全链时间 21.7–59.7 秒。</li><li>原始完成检查：Measured controller/turn/retention/exit verification; tool tracking does not establish valve movement or bucket fill.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/7</p></li><li class="plan-step" id="action-9"><div class="step-heading"><span class="step-number">动作 9</span><span class="step-controller">普通技能</span></div>
+<h3>Withdraw socket vertically</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 59.7–61.7 秒。</li><li>原始完成检查：Retained key and working end clear of valve.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/8</p></li><li class="plan-step" id="action-10"><div class="step-heading"><span class="step-number">动作 10</span><span class="step-controller">S0</span></div>
+<h3>Restore carry wrist while retaining key in free air</h3><p>执行保存的 S0 配对参考；入口检查与实际跟踪结果须以原生记录为准。</p><ul class="step-details"><li>估计全链时间 61.7–64.7 秒。</li><li>原始完成检查：Require retained upright key, actual entry/exit gates, reference tracking and stable world object pose; no runtime repair.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/9</p></li><li class="plan-step" id="action-11"><div class="step-heading"><span class="step-number">动作 11</span><span class="step-controller">普通技能</span></div>
+<h3>Restore pickup attitude and return</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 64.7–70.7 秒。</li><li>原始完成检查：Checked free path, key retained; object-to-palm relative state preserved.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/10</p></li><li class="plan-step" id="action-12"><div class="step-heading"><span class="step-number">动作 12</span><span class="step-controller">普通技能</span></div>
+<h3>Seat key on original tabletop region</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 70.7–74.7 秒。</li><li>原始完成检查：release=False; observed placement within35mm and support height within25mm; no unsupported release.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/11</p></li><li class="plan-step" id="action-13"><div class="step-heading"><span class="step-number">动作 13</span><span class="step-controller">普通技能</span></div>
+<h3>Open and withdraw from supported key</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 74.7–77 秒。</li><li>原始完成检查：Require release skill completion and object remains within30mm of placement; hand-empty verification.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/12</p></li><li class="plan-step" id="action-14"><div class="step-heading"><span class="step-number">动作 14</span><span class="step-controller">普通技能</span></div>
+<h3>Wait briefly and inspect bucket fill</h3><p>保存的条件性普通技能目标；只有前置动作和观测检查通过才继续。</p><ul class="step-details"><li>估计全链时间 77–85 秒。</li><li>原始完成检查：Fresh public view of water arrival and bucket fill; unobserved physical effect remains unknown.</li></ul>
+<p class="step-availability">这是冻结计划；实际到达范围见 Step 3 与原生录像。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p class="step-source"><a href="planning/sources/68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d_report_plan.json">原始计划</a> · /stages/13</p></li></ol><p class="muted"><a href="planning/steps.json">全部任务的动作意图与来源</a></p></details></section>
+<section class="panel pipeline-stage" id="step2"><p class="eyebrow">STEP 2 / PLANNED TRAJECTORY</p><h2>Step 2 — 完整计划轨迹 · 3D</h2>
+<p class="stage-status">完整链普通段为明确标注的名义插值；3 个 S0 区间逐行使用原始共 2203 行配对参考，可分别查看。所有计划均非实际记录。</p><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step2 记录选择"><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15" data-title="完整技能链计划 · 普通阶段示意＋原始 S0 参考" data-note="完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。" aria-pressed="true" class="selected">完整技能链计划 · 普通阶段示意＋原始 S0 参考</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_level_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="Level wrist while retaining key in free air · 原始 151 行 / 3 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Level wrist while retaining key in free air · 原始 151 行 / 3 秒</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_turn_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="Open with three full counterclockwise key turns · 原始 1901 行 / 38 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Open with three full counterclockwise key turns · 原始 1901 行 / 38 秒</button><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_unlevel_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="Restore carry wrist while retaining key in free air · 原始 151 行 / 3 秒" data-note="保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">Restore carry wrist while retaining key in free air · 原始 151 行 / 3 秒</button></div>
+<p class="viewer-note muted">完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。</p><iframe class="pipeline-view" id="step2-viewer" title="完整技能链计划 · 普通阶段示意＋原始 S0 参考" src="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_t_shape_native_repair_fullplan.json.gz&amp;v=5fe34b0b4d15" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></section>
+<section class="panel pipeline-stage" id="step3"><p class="eyebrow">STEP 3 / ACTUAL EXECUTION</p><h2>Step 3 — 实际执行 · 普通技能 / S0 · 3D</h2>
+<p>下面回放保存的实际物体与手腕状态；记录范围见各视图说明。</p><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="step3 记录选择"><button data-view="motion/viewer.html?data=t09_t_shape_native_repair_actual.json.gz&amp;v=5fe34b0b4d15" data-title="本次 T 形 v10 · 全部真实记录" data-note="实际记录的保留帧；不是计划参考。" aria-pressed="true" class="selected">本次 T 形 v10 · 全部真实记录</button></div>
+<p class="viewer-note muted">实际记录的保留帧；不是计划参考。</p><iframe class="pipeline-view" id="step3-viewer" title="本次 T 形 v10 · 全部真实记录" src="motion/viewer.html?data=t09_t_shape_native_repair_actual.json.gz&amp;v=5fe34b0b4d15" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_t_shape_native_repair_actual.json.gz&amp;v=5fe34b0b4d15" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div>
+<details><summary>记录范围与限制</summary><p>完整 14 阶段计划；普通段仅按保存的条件性目标生成名义插值，时序为估计，不是实际运动。 · 3 个 S0 区间逐行保留共 2203 行原始配对参考；每段独立局部时间，整链偏移仅为普通阶段估计时序。 · 普通目标采用静态抓取预览的名义持握关系；抓取、接触、支撑、松手及水位变化没有在报告中模拟。 · 当前计划是否实际到达、控制是否成功，分别查看真实记录和原始完整视频。 · 3 行尾段没有数值腕部，不补造；物体仍为原样保存的名义目标。 · 真实记录结束后的全部阶段均未补造。</p></details></section>
+<section class="panel pipeline-stage" id="step4"><p class="eyebrow">STEP 4 / VIDEO</p><h2>Step 4 — T 形 v10 · 本次物理执行 · 完整原生录像</h2><div class="video-list"><article class="video-item"><h3>最新尝试 · 原始录像</h3><p class="attempt-id">t09_t_shape_native_contract_repair_20261217</p>
+<video controls playsinline preload="metadata" poster="thumbnails/t09_t_shape_execute_initial.jpg" aria-label="最新尝试 · 原始录像"><source src="owner_revisions/t09_8a6a7d770f56_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>原始完整 185 帧，25 fps，7.4 秒；370 行真实记录，7.4 秒。未裁切、补帧或改速。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。</p><p><a href="owner_revisions/t09_8a6a7d770f56_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>c9aff773a0123d07661a7d09efcb82a0b563320d2311eae571cdf3f7309532eb</code></details></article></div></section>
+<section class="panel" id="cylinder-v9-history"><p class="eyebrow">HISTORY / CYLINDER V9</p><h2>历史圆柱 v9 · 计划、实际记录与完整视频</h2><p>这一区仅保留旧形状证据。两次抓取均短暂抬升后滑落，没有完成持握，也未进入 S0；不能用于证明 T 形 v10 的可行性或结果。</p><details><summary>展开历史计划与关键点</summary><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="history-plan 记录选择"><button data-view="motion/viewer.html?data=t09_fresh20261217_repair2_fullplan.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · 修复 2 · 完整 13 阶段计划 · 含松手、退腕与等待尾段" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。" aria-pressed="true" class="selected">历史圆柱 v9 · 修复 2 · 完整 13 阶段计划 · 含松手、退腕与等待尾段</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair2_s0keys.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair2_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair1_fullplan.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · 修复 1 · 完整 13 阶段计划 · 含松手、退腕与等待尾段" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。" aria-pressed="false" class="">历史圆柱 v9 · 修复 1 · 完整 13 阶段计划 · 含松手、退腕与等待尾段</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair1_s0keys.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair1_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒</button><button data-view="motion/viewer.html?data=t09_fresh20261217_fullplan.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · 完整 13 阶段计划 · 抓取 → 三圈 → 放下释放 → 观察水位（尾段腕部缺失）" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。" aria-pressed="false" class="">历史圆柱 v9 · 完整 13 阶段计划 · 抓取 → 三圈 → 放下释放 → 观察水位（尾段腕部缺失）</button><button data-view="motion/viewer.html?data=t09_fresh20261217_s0keys.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的稀疏关键点；保留源时间和行号。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始 15 个配对关键点 · 三圈</button><button data-view="motion/viewer.html?data=t09_fresh20261217_s0dense.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">历史圆柱 v9 · S0 原始密集参考 · 1261 行 / 25.2 秒</button><button data-view="motion/viewer.html?data=t09_planned1.json.gz&amp;v=5fe34b0b4d15" data-title="历史旧版 · Saved planned reference · align_vertical" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">历史旧版 · Saved planned reference · align_vertical</button><button data-view="motion/viewer.html?data=t09_planned2.json.gz&amp;v=5fe34b0b4d15" data-title="历史旧版 · Saved planned reference · open_valve" data-note="历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。保存的加密参考采样；显示抽样点不冒充原始规划关键点。" aria-pressed="false" class="">历史旧版 · Saved planned reference · open_valve</button></div>
+<p class="viewer-note muted">历史旧形状资料，不用于当前 T 形 v10。较早保存材料，与最新尝试分开。完整任务的运动学规划示意：按冻结程序展开普通技能，采用计划中的假定抓握和估计的普通动作时序；已保存的 S0 区间沿用原始配对参考。关键点模式展示整条技能链的计划锚点；这是规划示意，不是实际执行或物理成功证据。</p><iframe class="pipeline-view" id="history-plan-viewer" title="历史圆柱 v9 · 修复 2 · 完整 13 阶段计划 · 含松手、退腕与等待尾段" src="motion/viewer.html?data=t09_fresh20261217_repair2_fullplan.json.gz&amp;v=5fe34b0b4d15" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_fresh20261217_repair2_fullplan.json.gz&amp;v=5fe34b0b4d15" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></details><details><summary>展开历史实际 3D · 349 / 351 行完整记录</summary><div class="stage-viewer" data-viewer><div class="view-switch" role="group" aria-label="history-actual 记录选择"><button data-view="motion/viewer.html?data=t09_fresh20261217_repair2_actual.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · 修复 2 实际 · 351 行 / 7.02 秒 · 短暂抬升后滑落" data-note="历史旧形状资料，不用于当前 T 形 v10。较早完整实际记录，与当前计划分开保留。修复 2 的全部 351 行实际记录，原始行号保留；时间步长 0.02 秒，未插值、未补造尾段。 实际仅到普通抓取验证：钥匙短暂抬升约 63.83 毫米后滑落，验证结果手为空；持握未完成。 S0 入口 0 次、策略驱动 0 行。搬运、接触转阀、放下释放和加水观察均未执行。 场景原始视频完整保留 176 帧 / 25 fps / 7.04 秒；3D 记录 351 行 / 7.02 秒。 All original record rows are retained exactly; no frame sampling or interpolation. Geometry uses named bodies from the public source XML currently on disk; historical geometry identity is not independently certified. Saved video remains the full scene evidence; background furnishings are omitted. Some source geometry unavailable: tap_cup_floor_body: &#x27;tap_cup_floor_m&#x27;" aria-pressed="true" class="selected">历史圆柱 v9 · 修复 2 实际 · 351 行 / 7.02 秒 · 短暂抬升后滑落</button><button data-view="motion/viewer.html?data=t09_fresh20261217_repair1_actual.json.gz&amp;v=5fe34b0b4d15" data-title="历史圆柱 v9 · 修复 1 实际 · 349 行 / 6.98 秒 · 短暂抬升后滑落" data-note="历史旧形状资料，不用于当前 T 形 v10。较早完整实际记录，与当前计划分开保留。修复 1 的全部 349 行实际记录，原始行号保留；时间步长 0.02 秒，未插值、未补造尾段。 实际仅到普通抓取验证：钥匙短暂抬升约 58.1 毫米后滑落，手为空；持握未完成。 S0 入口 0 次、策略驱动 0 行。搬运、接触转阀、放下释放和加水观察均未执行。 场景原始视频完整保留 175 帧 / 25 fps / 7.0 秒；3D 记录 349 行 / 6.98 秒。 All original record rows are retained exactly; no frame sampling or interpolation. Geometry uses named bodies from the public source XML currently on disk; historical geometry identity is not independently certified. Saved video remains the full scene evidence; background furnishings are omitted. Some source geometry unavailable: tap_cup_floor_body: &#x27;tap_cup_floor_m&#x27;" aria-pressed="false" class="">历史圆柱 v9 · 修复 1 实际 · 349 行 / 6.98 秒 · 短暂抬升后滑落</button></div>
+<p class="viewer-note muted">历史旧形状资料，不用于当前 T 形 v10。较早完整实际记录，与当前计划分开保留。修复 2 的全部 351 行实际记录，原始行号保留；时间步长 0.02 秒，未插值、未补造尾段。 实际仅到普通抓取验证：钥匙短暂抬升约 63.83 毫米后滑落，验证结果手为空；持握未完成。 S0 入口 0 次、策略驱动 0 行。搬运、接触转阀、放下释放和加水观察均未执行。 场景原始视频完整保留 176 帧 / 25 fps / 7.04 秒；3D 记录 351 行 / 7.02 秒。 All original record rows are retained exactly; no frame sampling or interpolation. Geometry uses named bodies from the public source XML currently on disk; historical geometry identity is not independently certified. Saved video remains the full scene evidence; background furnishings are omitted. Some source geometry unavailable: tap_cup_floor_body: &#x27;tap_cup_floor_m&#x27;</p><iframe class="pipeline-view" id="history-actual-viewer" title="历史圆柱 v9 · 修复 2 实际 · 351 行 / 7.02 秒 · 短暂抬升后滑落" src="motion/viewer.html?data=t09_fresh20261217_repair2_actual.json.gz&amp;v=5fe34b0b4d15" loading="lazy" allowfullscreen></iframe>
+<p class="muted"><a class="viewer-open" href="motion/viewer.html?data=t09_fresh20261217_repair2_actual.json.gz&amp;v=5fe34b0b4d15" target="_blank" rel="noopener">全屏打开此 3D ↗</a></p></div></details><details><summary>展开两段历史圆柱 v9 原生完整录像</summary><div class="video-list"><article class="video-item"><h3>历史圆柱 v9 · 原始完整录像</h3><p class="attempt-id">t09_fresh_hybrid_repair1_20261217</p>
+<video controls playsinline preload="metadata" aria-label="历史圆柱 v9 · 原始完整录像"><source src="owner_revisions/t09_0b67e28447fe_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 175 帧，25 fps，7.0 秒；349 行实际记录为 6.98 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。</p><p><a href="owner_revisions/t09_0b67e28447fe_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>cf82d10007e689a25205bd381673534306f401bb6d0a0a30ccca9bab04ec9f26</code></details></article><article class="video-item"><h3>历史圆柱 v9 · 原始完整录像</h3><p class="attempt-id">t09_fresh_hybrid_repair2_20261217</p>
+<video controls playsinline preload="metadata" aria-label="历史圆柱 v9 · 原始完整录像"><source src="owner_revisions/t09_17b8410631e0_actual.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下载链接。</video>
+<p>历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 176 帧，25 fps，7.04 秒；351 行实际记录为 7.02 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。</p><p><a href="owner_revisions/t09_17b8410631e0_actual.mp4">打开 / 下载视频</a></p><details><summary>保存文件校验</summary><code>4320ba8d539b049ea17c40821291e03db38fe442e73b41e9339f66ee4812e2b0</code></details></article></div></details></section>
+<section class="panel evidence" id="evidence"><h2>来源与记录</h2><p><a href="owner_revisions/t09_8a6a7d770f56_public_result.json">最新公开结果</a> · <a href="../harness_design_20261216/t09.html">本轮首试、保留结果与关闭记录</a> · <a href="manifest.json">完整媒体清单</a> · <a href="planning/pipeline.json">四阶段与 skill 来源</a></p><details><summary>查看本项来源、选择依据与限制</summary><pre>{
+  &quot;id&quot;: &quot;t09&quot;,
+  &quot;slug&quot;: &quot;t09_valve_key&quot;,
+  &quot;title&quot;: &quot;Valve key&quot;,
+  &quot;status&quot;: &quot;incomplete&quot;,
+  &quot;status_label&quot;: &quot;已执行一次 · 抓取滑落 · 任务未完成&quot;,
+  &quot;acceptance&quot;: null,
+  &quot;latest_attempt&quot;: {
+    &quot;id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+    &quot;kind&quot;: &quot;single_physical_rollout&quot;,
+    &quot;summary&quot;: &quot;T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+    &quot;motion_ticks&quot;: 370,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;1c16e2770433d9ae08338326a5e226fbdc0f441a44f8ebfb16cb626a8fbf1d8b&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_8a6a7d770f56_public_result.json&quot;
+    },
+    &quot;record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/record.npz&quot;,
+      &quot;sha256&quot;: &quot;57e60fca7648f7868df5d9b7f0868121481c60ffeeda7a67b9521f1bb346fa1a&quot;
+    },
+    &quot;scene_version&quot;: 10,
+    &quot;physical_success&quot;: false,
+    &quot;automatic_success&quot;: null,
+    &quot;physical_task_execution_count&quot;: 1,
+    &quot;plan_sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages; /execution; /s0&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/program.py&quot;,
+        &quot;sha256&quot;: &quot;279703909e0012e45fd2a56ce17a206623bce9149d675bd9276969dc73c4823d&quot;,
+        &quot;locator&quot;: &quot;frozen public motion-capable call chain&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;ac3983e15b876747db7f837110cc9ce619c14cbe03505be98437b0a57976a242&quot;,
+        &quot;locator&quot;: &quot;/files&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/report/reference_map.json&quot;,
+        &quot;sha256&quot;: &quot;74876dd8e34ff990a99aece80309ac0a430761170508e9fe1219064e08dafe44&quot;,
+        &quot;locator&quot;: &quot;exact frozen S0 stage-to-file mapping&quot;
+      }
+    ],
+    &quot;frozen_launch&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/frozen_launch.json&quot;,
+      &quot;sha256&quot;: &quot;d3f150a0e0279cf0c1e3e3ca0bd8542263cf394622518420a5712935809e01fe&quot;
+    },
+    &quot;record_rows&quot;: 370,
+    &quot;occurred_at&quot;: &quot;2026-12-17T04:06:23.778048+00:00&quot;,
+    &quot;automatic_status&quot;: &quot;not_evaluated&quot;,
+    &quot;first_failure_phase&quot;: &quot;ordinary_acquisition_and_lift_verification&quot;,
+    &quot;error_type&quot;: &quot;ApiError&quot;,
+    &quot;error_message&quot;: &quot;the target left its place and the hand is seen empty: it is not held&quot;,
+    &quot;s0_entry_count&quot;: 0
+  },
+  &quot;best_result&quot;: {
+    &quot;id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+    &quot;kind&quot;: &quot;single_physical_rollout&quot;,
+    &quot;summary&quot;: &quot;T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+    &quot;motion_ticks&quot;: 370,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;1c16e2770433d9ae08338326a5e226fbdc0f441a44f8ebfb16cb626a8fbf1d8b&quot;
+    },
+    &quot;record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/record.npz&quot;,
+      &quot;sha256&quot;: &quot;57e60fca7648f7868df5d9b7f0868121481c60ffeeda7a67b9521f1bb346fa1a&quot;
+    },
+    &quot;scene_version&quot;: 10,
+    &quot;physical_success&quot;: false,
+    &quot;automatic_success&quot;: null,
+    &quot;physical_task_execution_count&quot;: 1,
+    &quot;plan_sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages; /execution; /s0&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/program.py&quot;,
+        &quot;sha256&quot;: &quot;279703909e0012e45fd2a56ce17a206623bce9149d675bd9276969dc73c4823d&quot;,
+        &quot;locator&quot;: &quot;frozen public motion-capable call chain&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;ac3983e15b876747db7f837110cc9ce619c14cbe03505be98437b0a57976a242&quot;,
+        &quot;locator&quot;: &quot;/files&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/report/reference_map.json&quot;,
+        &quot;sha256&quot;: &quot;74876dd8e34ff990a99aece80309ac0a430761170508e9fe1219064e08dafe44&quot;,
+        &quot;locator&quot;: &quot;exact frozen S0 stage-to-file mapping&quot;
+      }
+    ],
+    &quot;frozen_launch&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/frozen_launch.json&quot;,
+      &quot;sha256&quot;: &quot;d3f150a0e0279cf0c1e3e3ca0bd8542263cf394622518420a5712935809e01fe&quot;
+    },
+    &quot;record_rows&quot;: 370,
+    &quot;occurred_at&quot;: &quot;2026-12-17T04:06:23.778048+00:00&quot;,
+    &quot;automatic_status&quot;: &quot;not_evaluated&quot;,
+    &quot;first_failure_phase&quot;: &quot;ordinary_acquisition_and_lift_verification&quot;,
+    &quot;error_type&quot;: &quot;ApiError&quot;,
+    &quot;error_message&quot;: &quot;the target left its place and the hand is seen empty: it is not held&quot;,
+    &quot;s0_entry_count&quot;: 0
+  },
+  &quot;round_best_result&quot;: {
+    &quot;id&quot;: &quot;t09_first_choice_hybrid_20261216&quot;,
+    &quot;kind&quot;: &quot;frozen_chain_pre_motion_refusal&quot;,
+    &quot;summary&quot;: &quot;Complete first chain stopped during reference preparation at alignment row277, joint6limit. No acquisition, S0 motion, valve motion or filling executed.&quot;,
+    &quot;motion_ticks&quot;: 0,
+    &quot;occurred_at&quot;: &quot;2026-12-16T09:27:00.506990+00:00&quot;,
+    &quot;selection_basis&quot;: &quot;First immutable pre-motion result; one separately labelled corridor/attitude repair may follow within originaldeadline.&quot;,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_choice_hybrid_20261216/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;e58222aaf68b1e45d572bcf3c7cc08cd7a93c430c995e0e31c5b22d9e5fdb86b&quot;,
+      &quot;url&quot;: &quot;../harness_design_20261216/t09_first_result.json&quot;
+    },
+    &quot;record&quot;: null,
+    &quot;plan_sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/program.py&quot;,
+        &quot;sha256&quot;: &quot;8d315d65eb168bc99a23124e41dd3beac9cb9203280bd84a4f67d22dd84a5bc0&quot;,
+        &quot;kind&quot;: &quot;program&quot;,
+        &quot;binding&quot;: &quot;frozen_launch&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/build_program.py&quot;,
+        &quot;sha256&quot;: &quot;c697b3f1d2a51de97a9b7244fba151a08f76ba6d2dad26ceecdb1a9b22c2ea7d&quot;,
+        &quot;kind&quot;: &quot;program&quot;,
+        &quot;binding&quot;: &quot;frozen_launch&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/plan.json&quot;,
+        &quot;sha256&quot;: &quot;d9e475e39acdb2a1f4364e6a4dd3db1a5540663f1b77b12372b3474dfbc0a694&quot;,
+        &quot;kind&quot;: &quot;planning_request&quot;,
+        &quot;binding&quot;: &quot;frozen_launch&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/paired_references.json&quot;,
+        &quot;sha256&quot;: &quot;2364691696a2fe272e3e572a6b369c0a58b0d284e45cf57325392edcda5498e1&quot;,
+        &quot;kind&quot;: &quot;reference&quot;,
+        &quot;binding&quot;: &quot;frozen_launch&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/overnight_20261216/t09_first_development/static_grasp_requests.json&quot;,
+        &quot;sha256&quot;: &quot;787339c9b0a8809347e024e236936b1d9009790ce9e1a90fe4d02044afdc13f3&quot;,
+        &quot;kind&quot;: &quot;planning_request&quot;,
+        &quot;binding&quot;: &quot;frozen_launch&quot;
+      }
+    ],
+    &quot;video&quot;: null
+  },
+  &quot;videos&quot;: [
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;cf82d10007e689a25205bd381673534306f401bb6d0a0a30ccca9bab04ec9f26&quot;,
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;roles&quot;: [],
+      &quot;label&quot;: &quot;历史圆柱 v9 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;provenance_note&quot;: &quot;历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 175 帧，25 fps，7.0 秒；349 行实际记录为 6.98 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_0b67e28447fe_actual.mp4&quot;,
+      &quot;scene_version&quot;: 9,
+      &quot;object_shape&quot;: &quot;cylinder&quot;
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair2/execution/runs/owner_t09_valve_key_grasp_geometry_repair2_20261217/20261217T025538Z-ebf7db8c/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;4320ba8d539b049ea17c40821291e03db38fe442e73b41e9339f66ee4812e2b0&quot;,
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair2_20261217&quot;,
+      &quot;roles&quot;: [],
+      &quot;label&quot;: &quot;历史圆柱 v9 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;provenance_note&quot;: &quot;历史圆柱 v9 证据，不属于当前 T 形 v10。原始完整 176 帧，25 fps，7.04 秒；351 行实际记录为 7.02 秒。未裁切、补帧或改速。仅普通抓取：短暂抬升后滑落，后续阶段未执行。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair2/execution/runs/owner_t09_valve_key_grasp_geometry_repair2_20261217/20261217T025538Z-ebf7db8c/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_17b8410631e0_actual.mp4&quot;,
+      &quot;scene_version&quot;: 9,
+      &quot;object_shape&quot;: &quot;cylinder&quot;
+    },
+    {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/episode.mp4&quot;,
+      &quot;sha256&quot;: &quot;c9aff773a0123d07661a7d09efcb82a0b563320d2311eae571cdf3f7309532eb&quot;,
+      &quot;attempt_id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+      &quot;label&quot;: &quot;本次 T 形 v10 · 原始完整录像&quot;,
+      &quot;provenance_kind&quot;: &quot;native_capture&quot;,
+      &quot;scene_version&quot;: 10,
+      &quot;object_shape&quot;: &quot;T-shaped&quot;,
+      &quot;provenance_note&quot;: &quot;原始完整 185 帧，25 fps，7.4 秒；370 行真实记录，7.4 秒。未裁切、补帧或改速。T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+      &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/episode.mp4&quot;,
+      &quot;url&quot;: &quot;owner_revisions/t09_8a6a7d770f56_actual.mp4&quot;,
+      &quot;roles&quot;: [
+        &quot;latest&quot;,
+        &quot;best&quot;
+      ]
+    }
+  ],
+  &quot;thumbnail&quot;: {
+    &quot;url&quot;: &quot;thumbnails/t09_t_shape_execute_initial.jpg&quot;,
+    &quot;kind&quot;: &quot;verified_reused_public_initial_observation&quot;,
+    &quot;attempt_id&quot;: &quot;t09_t_shape_native_contract_repair_20261217&quot;,
+    &quot;sha256&quot;: &quot;45b355706cd8696e7e4e32cfb1039ee76cbfe9423fe6f6ecbe2a2ce94a69ba6d&quot;,
+    &quot;source_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/public/initial/images/head_rgb.jpg&quot;,
+    &quot;provenance&quot;: &quot;simulator_ground_truth&quot;,
+    &quot;scene_version&quot;: 10,
+    &quot;provenance_note&quot;: &quot;相同运行时与场景源哈希验证通过、期间零任务运动；复用同一 tick-zero 观测，不是本次执行画面。&quot;
+  },
+  &quot;motion_sources&quot;: {
+    &quot;latest_plan&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/plan.json&quot;,
+        &quot;sha256&quot;: &quot;68db312afd2f24c4c44ca23c3d97c2c99f1b414926de41104769fa4a2eb9966d&quot;,
+        &quot;locator&quot;: &quot;/stages; /execution; /s0&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/program.py&quot;,
+        &quot;sha256&quot;: &quot;279703909e0012e45fd2a56ce17a206623bce9149d675bd9276969dc73c4823d&quot;,
+        &quot;locator&quot;: &quot;frozen public motion-capable call chain&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/freeze.json&quot;,
+        &quot;sha256&quot;: &quot;ac3983e15b876747db7f837110cc9ce619c14cbe03505be98437b0a57976a242&quot;,
+        &quot;locator&quot;: &quot;/files&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/report/reference_map.json&quot;,
+        &quot;sha256&quot;: &quot;74876dd8e34ff990a99aece80309ac0a430761170508e9fe1219064e08dafe44&quot;,
+        &quot;locator&quot;: &quot;exact frozen S0 stage-to-file mapping&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/level_references.npz&quot;,
+        &quot;sha256&quot;: &quot;373a23aff52f8c69e82aeb7a3551ce92221dfc3393b64588701ab6167dd8c090&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/paired_references.npz&quot;,
+        &quot;sha256&quot;: &quot;44acd164bdb2daad067397e1dd561db1325cea44f778100e5da3866f9fc8c2db&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/planner_native_contract_repair/unlevel_references.npz&quot;,
+        &quot;sha256&quot;: &quot;d51813e00e7c65eacb35dc0cd5ac5232c74c74d76f1cb1662576a64c07131743&quot;
+      }
+    ],
+    &quot;latest_record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/record.npz&quot;,
+      &quot;sha256&quot;: &quot;57e60fca7648f7868df5d9b7f0868121481c60ffeeda7a67b9521f1bb346fa1a&quot;
+    },
+    &quot;best_record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/native_contract_repair/execution/runs/owner_t09_t_shape_native_contract_repair_20261217/20261217T040536Z-64e57ca0/record.npz&quot;,
+      &quot;sha256&quot;: &quot;57e60fca7648f7868df5d9b7f0868121481c60ffeeda7a67b9521f1bb346fa1a&quot;
+    },
+    &quot;public_geometry&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/public/initial/geometry.json&quot;,
+        &quot;sha256&quot;: &quot;0893acca65d09b4d056530062239cb5c184cf38d94e41b99006cb4575a257b9e&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/public/initial/geometry_arrays.npz&quot;,
+        &quot;sha256&quot;: &quot;4c5bad293ad65a8a1570f4b7e49af70db706b2333b699304550b485713f7bbf5&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/public/reuse_receipt.json&quot;,
+        &quot;sha256&quot;: &quot;6387692539fb70289578d4feaae7a21ddf451c8d12cb00bc4c95b02d2eee6827&quot;
+      }
+    ]
+  },
+  &quot;details_url&quot;: &quot;../harness_design_20261216/t09.html&quot;,
+  &quot;limitations&quot;: [
+    &quot;Latest development had no physical motion; no latest execution video or trajectory is claimed.&quot;
+  ],
+  &quot;first_result&quot;: null,
+  &quot;owner_revision&quot;: {
+    &quot;version&quot;: &quot;20261217&quot;,
+    &quot;label&quot;: &quot;T 形钥匙 v10 · 完整动作链与单次物理执行&quot;,
+    &quot;summary&quot;: &quot;T 形 v10 已执行一次物理任务：370 ticks（7.4 秒），在普通抓取验证时因 grasp_slip（未确认持握）停止。钥匙主体原点最高抬升约 16.1 mm，随后未保持在手中。三段 S0 准备通过，但实际入口 0；未到达开阀、注水、放下及释放，任务未完成，没有物理结果驱动的重试。&quot;,
+    &quot;local_only&quot;: true,
+    &quot;history_url&quot;: &quot;owner_revisions/history/t09_af96f1a84dce/snapshot.json&quot;,
+    &quot;descriptor_path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_t_shape_execute/report/descriptors/306e5f2ad884bf4f45f7f9f013cc0933cf67206c465143367e5fdf4440e4485e.json&quot;,
+    &quot;descriptor_sha256&quot;: &quot;306e5f2ad884bf4f45f7f9f013cc0933cf67206c465143367e5fdf4440e4485e&quot;
+  },
+  &quot;owner_revision_history&quot;: [
+    {
+      &quot;attempt_id&quot;: &quot;t09_alignment_height_repair_20261216&quot;,
+      &quot;summary&quot;: &quot;Lowering late alignment height18mm still reached joint6 limit at row278. No physical execution. This does not establish general task infeasibility.&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_af96f1a84dce/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;958f5d46fe6bc492088818f4a9eeea22baf7baa3ed5d9c28791e207653cb582b&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_20261217&quot;,
+      &quot;summary&quot;: &quot;首个冻结计划在准备阶段被物体保守包络与阀门固定部件的碰撞检查拒绝，实际 0 ticks；未发生抓取或 S0 动作，也没有执行视频。同一任务预算内的一个修复尝试正在进行。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_c93a69357bde/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;a34a9bd7e3f584888b009eefc3fa2251cfaaaeb89a3db74fa49c3064f4445a9d&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;summary&quot;: &quot;修复 1 已运行 349 ticks / 6.98 秒：钥匙短暂抬升约 58.1 毫米后滑落，普通抓取验证 grasp_slip；未进入 S0，尚未完成任务。后续修复仍在原预算内准备。&quot;,
+      &quot;motion_ticks&quot;: 349,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_0b67e28447fe/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;07445c5d6465c6c88608e59fece64cbd724028b1024f1bb2f65fe97174e7023b&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_fresh_hybrid_repair2_20261217&quot;,
+      &quot;summary&quot;: &quot;已关闭，未完成：最新修复 2 实际运行 351 ticks / 7.02 秒；钥匙短暂抬升约 63.83 毫米后滑落，普通抓取验证 grasp_slip。持握未完成，S0 入口 0 次，未转阀或加水；完整后续计划保留，实际尾段不存在。&quot;,
+      &quot;motion_ticks&quot;: 351,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_17b8410631e0/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;2b0a88536d3debbc44e0c48c325bcb0dcbf826cfac930b91408f40f644257e3d&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_key_v10_restored_20261217&quot;,
+      &quot;summary&quot;: &quot;已恢复原始 T 形阀门钥匙，当前版本 v10；当前没有生成新的抓取方案或 S0 参考，也没有执行任务。圆柱 v9 的失败尝试、计划和完整视频独立保留为历史。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_49427987ce54/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;0a838b5a6d8ace1edac62447ec0a82e133c72509505905c35d4aa53ebb86e77f&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_shape_once_20261217&quot;,
+      &quot;summary&quot;: &quot;T 形 v10 唯一程序调用已结束：完成两次只读观测／定位调用后，第 4 行因 NameError（next 不可用）停止，尚未调用 plan_grasp_scripted。0 ticks、0 次物理任务执行、0 个 S0 入口；任务未完成，不重试。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_6c1d133be797/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;b3f5c9290ff7ac00ae9f349911308cdde0f791b34f8a0fb49b31770364a06bad&quot;
+    },
+    {
+      &quot;attempt_id&quot;: &quot;t09_t_shape_execute_20261217&quot;,
+      &quot;summary&quot;: &quot;此前完整冻结链的原生调用停于首个 S0 prepare 检查，0 ticks、0 次物理执行。返回 ApiError/adapter_failed；静态诊断显示腕部俯仰余量不足，原错误序列化掩盖原因。原计划完整保留；当前继续同一预算内的静态接口修复，没有依据物理结果重试。&quot;,
+      &quot;motion_ticks&quot;: 0,
+      &quot;snapshot_url&quot;: &quot;owner_revisions/history/t09_35ec9c16f1e8/snapshot.json&quot;,
+      &quot;sha256&quot;: &quot;01da86c1119977ecef17d4abb9802dbd6a04b110bf4c32baa2df84d2a4620b1a&quot;
+    }
+  ],
+  &quot;report_state&quot;: &quot;closed_incomplete&quot;,
+  &quot;best_comparison&quot;: null,
+  &quot;task_version&quot;: 10,
+  &quot;scene_version&quot;: 10,
+  &quot;historical_best_result&quot;: {
+    &quot;id&quot;: &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+    &quot;kind&quot;: &quot;native_ordinary_grasp_failure&quot;,
+    &quot;summary&quot;: &quot;当前最佳部分进展：实际执行 349 ticks，钥匙短暂抬升约 58.1 毫米后滑落；普通抓取未完成，S0 未进入，整任务未成功。&quot;,
+    &quot;motion_ticks&quot;: 349,
+    &quot;occurred_at&quot;: &quot;2026-12-17T02:50:47.565413+00:00&quot;,
+    &quot;record&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/execution/runs/owner_t09_valve_key_contact_geometry_repair1_20261217/20261217T025000Z-923ea0e9/record.npz&quot;,
+      &quot;sha256&quot;: &quot;fa7e18914ee907371ef1bd7288357823d21542a385fcab8458d53835aa560156&quot;
+    },
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/public_result.json&quot;,
+      &quot;sha256&quot;: &quot;77c657a30639d33436044fcd02bfc560a5525175069956fde5f4e4345e0a59b5&quot;
+    },
+    &quot;plan_sources&quot;: [
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/report_plan.json&quot;,
+        &quot;sha256&quot;: &quot;ffbaf3464328145776358a5539233ef2d3f3d163579a9bdc360b022044e317f6&quot;,
+        &quot;locator&quot;: &quot;/stages; /intervals; /ordinary_poses_kind&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/program.py&quot;,
+        &quot;sha256&quot;: &quot;adb50a39b2c976bd298ab408e909310e905e4ee21921a99e47def136fb821623&quot;,
+        &quot;locator&quot;: &quot;public saved skill call chain&quot;
+      },
+      {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/repair1/planner/plan.json&quot;,
+        &quot;sha256&quot;: &quot;e4b3e7ed04fb630c5dd4e98bb4a318f9a0b9a2d8f13b40c8e7b88aa93a15aaee&quot;,
+        &quot;locator&quot;: &quot;/artifacts; /expected_entry; /feedback&quot;
+      }
+    ],
+    &quot;physical_success&quot;: false,
+    &quot;s0_entered&quot;: false
+  },
+  &quot;historical_best_comparison&quot;: {
+    &quot;status&quot;: &quot;tied_unsuccessful_ordinary_pickup&quot;,
+    &quot;tied_attempt_ids&quot;: [
+      &quot;t09_fresh_hybrid_repair1_20261217&quot;,
+      &quot;t09_fresh_hybrid_repair2_20261217&quot;
+    ],
+    &quot;best_successful_attempt&quot;: null,
+    &quot;source&quot;: {
+      &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_valve_key/public_comparison.json&quot;,
+      &quot;sha256&quot;: &quot;646acdf740d27dc05cf80bf9cd3ff1b3cecee7709208e4393821e1b5f1a8c3d6&quot;
+    }
+  },
+  &quot;shape_revision&quot;: {
+    &quot;current&quot;: {
+      &quot;version&quot;: 10,
+      &quot;shape&quot;: &quot;T&quot;,
+      &quot;asset&quot;: &quot;d50_TscrewD35L200&quot;,
+      &quot;source&quot;: {
+        &quot;path&quot;: &quot;s2/outputs/harness_round/s0skill/tracknet/runner/owner_revisions_20261217/t09_restore_t_shape/public_restoration.json&quot;,
+        &quot;sha256&quot;: &quot;4180404e9e9ee95b92db46273bc4a6da4025fcde964669f2295efac2b42ad6a5&quot;
+      }
+    },
+    &quot;previous&quot;: {
+      &quot;version&quot;: 9,
+      &quot;shape&quot;: &quot;cylinder&quot;,
+      &quot;report_url&quot;: &quot;t09_cylinder_v9_20261217.html&quot;
+    }
+  },
+  &quot;execution_policy&quot;: {
+    &quot;maximum_physical_rollouts&quot;: 1,
+    &quot;physical_rollouts_completed&quot;: 1,
+    &quot;outcome_driven_retries&quot;: false,
+    &quot;state&quot;: &quot;closed_after_one_physical_rollout&quot;,
+    &quot;physical_rollouts_started&quot;: 1,
+    &quot;task_program_invocations&quot;: 2
+  },
+  &quot;public_execution_facts&quot;: {
+    &quot;ticks&quot;: 370,
+    &quot;record_rows&quot;: 370,
+    &quot;duration_s&quot;: 7.4,
+    &quot;video_frames&quot;: 185,
+    &quot;video_fps&quot;: 25.0,
+    &quot;video_duration_s&quot;: 7.4,
+    &quot;first_failure_phase&quot;: &quot;ordinary_acquisition_and_lift_verification&quot;,
+    &quot;error_type&quot;: &quot;ApiError&quot;,
+    &quot;error_message&quot;: &quot;the target left its place and the hand is seen empty: it is not held&quot;,
+    &quot;ordinary_grasp_attempts&quot;: 1,
+    &quot;ordinary_acquisitions_completed&quot;: 0,
+    &quot;s0_prepared_intervals&quot;: 3,
+    &quot;s0_entry_count&quot;: 0,
+    &quot;contact_work_count&quot;: 0,
+    &quot;physical_success&quot;: false,
+    &quot;automatic_status&quot;: &quot;not_evaluated&quot;
+  }
+}</pre></details></section><nav class="pager" aria-label="相邻任务"><a href="t08.html?v=5fe34b0b4d15#step1">← 上一项</a><a href="index.html?v=5fe34b0b4d15">全部 50 项</a><a href="t10.html?v=5fe34b0b4d15#step1">下一项 →</a></nav></main><footer>公开记录与保存视频 · 主人接受、最新开发和自动判定分别保留。<a href="manifest.json">数据与来源</a></footer></body></html>

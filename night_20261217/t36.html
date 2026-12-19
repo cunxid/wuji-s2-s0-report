@@ -1,0 +1,385 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t36 overnight</title><style>body{margin:0;background:#f3f5f8;color:#172737;font:16px system-ui}main{max-width:1180px;margin:auto;padding:24px}a{color:#106377}h1{font-size:32px}h2{margin-top:0}section,.card{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:22px;margin:20px 0}.muted{color:#586a7c;font-size:14px}.chain{display:flex;overflow-x:auto;gap:12px;padding:12px 0}.chain article{min-width:180px;max-width:240px;background:#f2f6fa;padding:14px;border-radius:8px}.chain article.s0{background:#e3f6f1}.chain code{display:block;margin:8px 0;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card img,.scene{width:100%;border-radius:8px}.card img{aspect-ratio:16/9;object-fit:cover}iframe{width:100%;height:700px;border:1px solid #dbe2e9;border-radius:8px}video{width:100%;max-height:600px;background:#111}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4f4e8;color:#235c39;font-size:13px}.pending{background:#fff1d8;color:#765215}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap}details{margin-top:16px}</style><main><section class="latest" style="border:3px solid #237a5b;background:#e5f4ee"><h2>最新规划尝试 · 执行前停止：development_v3 · 2026-12-17T10:54:50.109907+00:00</h2><p><code>t36/development_v3</code></p><p><a href="../night_20261217_latest/t36.html#latest">打开此任务当前页面：最新计划、实际 3D 和视频 →</a></p><p>下面保留的是 13:03 历史快照；其较早视频顺序不是最新尝试排序。</p></section><nav><a href="index.html">今晚进度</a><a href="../index.html">50任务总板／历史</a></nav><h1>T36 · t36</h1><span class="badge pending">本轮开发 · 尚未确认成功</span><p>Pour water into the mug beneath the coffee shelf. Roll the flask in your fingers to guide its mouth under the shelf without spilling, then stand it back on the counter.</p><nav><a href="#step1">Step 1</a><a href="#step2">Step 2</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a></nav><section><h2>本轮已结束</h2><p>closed_complete_chain_blocked · 14.2 分钟</p><p><b>本轮没有新增任务成功。</b> 历史主人确认的成功保持不变。</p><p>S0 lower-band acquisition/roll reference admitted366rows with10.518mm minimum flange clearance. Complete12-stage task remains blocked: original pouring targets hit joint limits; one axial-symmetry continuation improves reach but upright return remains IK-unreachable14.0mm/13.0deg at joint7limit. No actual motion or physical task outcome.</p><p>No successful physical best result is established.</p></section><section id="step1"><h2>1 · 公开场景 + 从左到右的 skill chain</h2><img class="scene" src="t36_scene.jpg" alt="Current public initial scene"><div class="chain"><article class="ordinary"><b>1. empty preapproach</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>2. align frozen entry joints</b><code>move_to_joints</code><span>Ordinary skill</span></article><article class="s0"><b>3. acquire and roll</b><code>execute_acquisition_interval</code><span>S0</span></article><article class="ordinary"><b>4. guide mouth under shelf</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>5. aim over mug</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>6. tilt to pour</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>7. pour dwell</b><code>hold</code><span>Ordinary skill</span></article><article class="ordinary"><b>8. withdraw mouth from mug</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>9. withdraw to free space</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>10. stand upright above counter</b><code>move_to_pose</code><span>Ordinary skill</span></article><article class="ordinary"><b>11. release upright above counter</b><code>place_release</code><span>Ordinary skill</span></article><article class="ordinary"><b>12. verify upright landing</b><code>hold</code><span>Ordinary skill</span></article></div><details><summary>Saved ordered plan and parameters</summary><pre>[
+  {
+    &quot;id&quot;: &quot;empty_preapproach&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.36,
+          -0.47,
+          1.01
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;open&quot;
+      }
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.36,
+        -0.47,
+        1.01,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      &quot;position_tolerance_m&quot;: 0.02,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;align_frozen_entry_joints&quot;,
+    &quot;operation&quot;: &quot;move_to_joints&quot;,
+    &quot;args&quot;: {
+      &quot;joint_positions&quot;: [
+        -0.833342299260192,
+        -0.40313725067402684,
+        -0.010612787378423201,
+        -1.3103049236387532,
+        1.4163384224750653,
+        -0.8323172650826244,
+        -0.21299958724697607
+      ]
+    },
+    &quot;gate&quot;: {
+      &quot;expected_palm_pose&quot;: [
+        -0.36,
+        -0.47,
+        1.01,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      &quot;expected_arm_joints&quot;: [
+        -0.833342299260192,
+        -0.40313725067402684,
+        -0.010612787378423201,
+        -1.3103049236387532,
+        1.4163384224750653,
+        -0.8323172650826244,
+        -0.21299958724697607
+      ],
+      &quot;joint_tolerance_rad&quot;: 0.15,
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;acquire_and_roll&quot;,
+    &quot;operation&quot;: &quot;execute_acquisition_interval&quot;,
+    &quot;args&quot;: {
+      &quot;interval_id&quot;: &quot;t36_dev3_low_band_acquire_roll&quot;
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;require_s0_turn&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;guide_mouth_under_shelf&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.60478473601193,
+          -0.20249532321393754,
+          1.0113193848898567
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.07942617443726767,
+          0.733823572178259,
+          0.4992356550073679,
+          0.45382618754228454
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.5499999999439411,
+        -0.11449603135265232,
+        0.9940010332007642,
+        -0.1045071353202172,
+        0.6993408928845389,
+        -0.10452635812082638,
+        0.6993388410953696
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;aim_over_mug&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.5977847360119299,
+          -0.20249532321393754,
+          1.0113193848898567
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.07942617443726767,
+          0.733823572178259,
+          0.4992356550073679,
+          0.45382618754228454
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.5429999999439411,
+        -0.11449603135265232,
+        0.9940010332007642,
+        -0.1045071353202172,
+        0.6993408928845389,
+        -0.10452635812082638,
+        0.6993388410953696
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;tilt_to_pour&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.5916661160986711,
+          -0.2024953232139375,
+          1.0346167607394083
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.12263518818239699,
+          0.7705847103923127,
+          0.4904134653900145,
+          0.388142303405878
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.5407209834831941,
+        -0.11449603135265232,
+        1.008048244144428,
+        -0.09499938174002859,
+        0.7576310857782783,
+        -0.11323700077206983,
+        0.6357260707156703
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;pour_dwell&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 1.0
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;withdraw_mouth_from_mug&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.60478473601193,
+          -0.20249532321393754,
+          1.0113193848898567
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          -0.07942617443726767,
+          0.733823572178259,
+          0.4992356550073679,
+          0.45382618754228454
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.5499999999439411,
+        -0.11449603135265232,
+        0.9940010332007642,
+        -0.1045071353202172,
+        0.6993408928845389,
+        -0.10452635812082638,
+        0.6993388410953696
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;withdraw_to_free_space&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.32610380442837933,
+          -0.45800061178884455,
+          1.0776042498119454
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.052491902337841,
+          0.5913602798044689,
+          0.5027816191999559,
+          0.6282899514182966
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.26999965540932913,
+        -0.3700013199275593,
+        1.0899984853315126,
+        -0.12799955323416065,
+        0.494509218761826,
+        -0.07391627186686775,
+        0.856512190038605
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;stand_upright_above_counter&quot;,
+    &quot;operation&quot;: &quot;move_to_pose&quot;,
+    &quot;args&quot;: {
+      &quot;target_pose&quot;: {
+        &quot;position&quot;: [
+          -0.2873180070984216,
+          -0.45800061178884455,
+          1.0452137492635236
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          0.29685013051752,
+          0.19798804939059556,
+          0.40917570361411515,
+          0.83979519877297
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;hand&quot;: {
+        &quot;mode&quot;: &quot;hold&quot;
+      }
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    },
+    &quot;gate&quot;: {
+      &quot;require_retained&quot;: true,
+      &quot;expected_object_pose&quot;: [
+        -0.26999965540932913,
+        -0.3700013199275593,
+        1.0999984853315126,
+        -0.14780900070727562,
+        1.4508340352787878e-06,
+        -1.359257266418287e-05,
+        0.9890159246053897
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 15
+    }
+  },
+  {
+    &quot;id&quot;: &quot;release_upright_above_counter&quot;,
+    &quot;operation&quot;: &quot;place_release&quot;,
+    &quot;args&quot;: {
+      &quot;at&quot;: {
+        &quot;position&quot;: [
+          -0.26999965540932913,
+          -0.3700013199275593,
+          0.89
+        ],
+        &quot;quaternion_wxyz&quot;: [
+          1,
+          0,
+          0,
+          0
+        ],
+        &quot;frame&quot;: &quot;world&quot;
+      },
+      &quot;release&quot;: &quot;open&quot;,
+      &quot;drop_clear_m&quot;: 0.16,
+      &quot;tilt_deg&quot;: 0,
+      &quot;retreat_m&quot;: 0.06
+    },
+    &quot;pre_gate&quot;: {
+      &quot;require_retained&quot;: true
+    }
+  },
+  {
+    &quot;id&quot;: &quot;verify_upright_landing&quot;,
+    &quot;operation&quot;: &quot;hold&quot;,
+    &quot;args&quot;: {
+      &quot;duration_s&quot;: 0.8
+    },
+    &quot;gate&quot;: {
+      &quot;object_id&quot;: 79,
+      &quot;expected_object_pose&quot;: [
+        -0.26999965540932913,
+        -0.3700013199275593,
+        0.9399984853315125,
+        -0.14780900070727562,
+        1.4508340352787878e-06,
+        -1.359257266418287e-05,
+        0.9890159246053897
+      ],
+      &quot;position_tolerance_m&quot;: 0.025,
+      &quot;rotation_tolerance_deg&quot;: 10
+    }
+  }
+]</pre></details></section><section id="step2"><h2>2 · 完整计划 3D + 原始 wrist/object 参考</h2><p>当前保存计划：pass3_continuation · 12 个保存阶段。普通技能段是保存目标的运动学示意；S0 的 366 行参考精确保留。静态检查停止不会隐藏 planning。</p><p>这是一份规划提案，没有完整的 operator freeze 记录。</p><p><a href="motion/viewer.html?data=t36_full_plan_chain.json.gz&mode=keypoints" target="_blank">打开 3D · 完整计划 · 阶段锚点</a></p><iframe loading="lazy" title="完整计划 · 阶段锚点" src="motion/viewer.html?data=t36_full_plan_chain.json.gz&mode=keypoints"></iframe><p><a href="motion/viewer.html?data=t36_full_plan_chain.json.gz" target="_blank">打开 3D · 完整计划 · 运动学示意</a></p><iframe loading="lazy" title="完整计划 · 运动学示意" src="motion/viewer.html?data=t36_full_plan_chain.json.gz"></iframe><details><summary>保存的单段参考与历史拒绝记录</summary><p><a href="motion/viewer.html?data=t36_partial_planner_pass2_raw_reference_eae6a0e83479.json.gz" target="_blank">打开 3D · raw_reference · exact interval rows</a></p><iframe loading="lazy" title="raw_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass2_raw_reference_eae6a0e83479.json.gz"></iframe><p><a href="motion/viewer.html?data=t36_partial_planner_pass2_retimed_reference_c57d9e3e6b56.json.gz" target="_blank">打开 3D · retimed_reference · exact interval rows</a></p><iframe loading="lazy" title="retimed_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass2_retimed_reference_c57d9e3e6b56.json.gz"></iframe><p><a href="motion/viewer.html?data=t36_partial_planner_pass2_repair_raw_reference_c392a82376cf.json.gz" target="_blank">打开 3D · repair_raw_reference · exact interval rows</a></p><iframe loading="lazy" title="repair_raw_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass2_repair_raw_reference_c392a82376cf.json.gz"></iframe><p><a href="motion/viewer.html?data=t36_partial_planner_pass2_repair_retimed_reference_76411091107d.json.gz" target="_blank">打开 3D · repair_retimed_reference · exact interval rows</a></p><iframe loading="lazy" title="repair_retimed_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass2_repair_retimed_reference_76411091107d.json.gz"></iframe><p><a href="motion/viewer.html?data=t36_partial_planner_pass3_raw_reference_8f8edc70633f.json.gz" target="_blank">打开 3D · raw_reference · exact interval rows</a></p><iframe loading="lazy" title="raw_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass3_raw_reference_8f8edc70633f.json.gz"></iframe><p><a href="motion/viewer.html?data=t36_partial_planner_pass3_retimed_reference_de856b539c55.json.gz" target="_blank">打开 3D · retimed_reference · exact interval rows</a></p><iframe loading="lazy" title="retimed_reference · exact interval rows" src="motion/viewer.html?data=t36_partial_planner_pass3_retimed_reference_de856b539c55.json.gz"></iframe></details><p>S0 instruction: Acquire the upright flask around its lower cylindrical band with an empty side-approaching hand. Close, lift and retain it, then roll it30degrees around that band while moving the band upward and slightly back. Settle for ordinary pouring and stand-down.</p><p>Learned wrist generator, where used: epoch60; explicitly authored intervals are identified above. S0-interval F: unknown. Translation and rotation may vary together.</p></section><section id="step3"><h2>3 · 实际执行 3D</h2><p>本轮在执行前停止，没有实际动作记录。</p></section><section id="step4"><h2>4 · 原生执行视频 + 本轮结论</h2><p>执行前停止，因此没有原生执行视频；上方保留完整计划。</p><p>本轮状态：closed_complete_chain_blocked。硬性时限：每任务最多 20 分钟，每 pass 小于 8 分钟；实际耗时与超时说明见本轮收据。</p><p><a href="../daily50_results/t36.html">查看原有 first / best / accepted 结果及视频 →</a></p></section><p class="muted">Updated 2026-12-17T13:03:59+00:00 · Localhost only</p></main></html>
