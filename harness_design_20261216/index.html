@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S2 / S0 harness · 冻结执行与四步开发循环</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;color:#21354a;background:#f3f6fa}header{background:#142c43;color:#fff;padding:25px max(22px,calc((100vw - 1220px)/2));}header a{color:#bce0ff}header p{margin:4px 0}nav{position:sticky;top:0;z-index:3;display:flex;gap:16px;flex-wrap:wrap;padding:12px max(22px,calc((100vw - 1220px)/2));background:#fff;border-bottom:1px solid #ccd8e5;white-space:nowrap;font-size:14px}main{max-width:1220px;margin:22px auto;padding:28px 32px;background:white;border:1px solid #d8e0e9;border-radius:12px}h1{font-size:2rem;line-height:1.25}h2{margin:2.4em 0 .6em;padding-top:15px;border-top:2px solid #e3eaf2;font-size:1.48rem}h3{font-size:1.12rem;margin-top:1.7em}a{color:#205d99}a:focus-visible,summary:focus-visible{outline:3px solid #d68d12;outline-offset:4px}table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}td,th{vertical-align:top;text-align:left;padding:12px;border:1px solid #d9e2eb;min-width:150px}th{background:#edf3fa}tr:nth-child(even){background:#fafcfe}pre{background:#142c43;color:#e9f2fa;padding:18px;overflow:auto;border-radius:8px;line-height:1.5;font-size:13px}code{font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}details{margin:16px 0;padding:14px 18px;border:1px solid #c7d6e5;border-radius:9px;background:#f7faff}summary{cursor:pointer;font-weight:650}.notice{background:#fff4db;color:#705019;border-left:4px solid #c99021;padding:14px 20px;border-radius:4px}li{margin:.45em 0}footer{max-width:1220px;margin:18px auto 40px;padding:0 28px;color:#546a7c;font-size:14px}@media(max-width:700px){main{margin:12px 8px;padding:18px 14px}h1{font-size:1.5rem}nav{padding:12px 16px;gap:13px}td,th{padding:9px}header{padding:18px}}@media print{nav{position:static;white-space:normal;flex-wrap:wrap}main{max-width:none;border:0}.graph svg{min-width:0}details{break-inside:avoid}pre{white-space:pre-wrap}body{background:white}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S2 / S0 · 经验架构、上下文边界与跟踪结果</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;color:#21354a;background:#f3f6fa}header{background:#142c43;color:#fff;padding:25px max(22px,calc((100vw - 1220px)/2));}header a{color:#bce0ff}header p{margin:4px 0}nav{position:sticky;top:0;z-index:3;display:flex;gap:16px;flex-wrap:wrap;padding:12px max(22px,calc((100vw - 1220px)/2));background:#fff;border-bottom:1px solid #ccd8e5;white-space:nowrap;font-size:14px}main{max-width:1220px;margin:22px auto;padding:28px 32px;background:white;border:1px solid #d8e0e9;border-radius:12px}h1{font-size:2rem;line-height:1.25}h2{margin:2.4em 0 .6em;padding-top:15px;border-top:2px solid #e3eaf2;font-size:1.48rem}h3{font-size:1.12rem;margin-top:1.7em}a{color:#205d99}a:focus-visible,summary:focus-visible{outline:3px solid #d68d12;outline-offset:4px}table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}td,th{vertical-align:top;text-align:left;padding:12px;border:1px solid #d9e2eb;min-width:150px}th{background:#edf3fa}tr:nth-child(even){background:#fafcfe}pre{background:#142c43;color:#e9f2fa;padding:18px;overflow:auto;border-radius:8px;line-height:1.5;font-size:13px}code{font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}details{margin:16px 0;padding:14px 18px;border:1px solid #c7d6e5;border-radius:9px;background:#f7faff}summary{cursor:pointer;font-weight:650}.notice{background:#fff4db;color:#705019;border-left:4px solid #c99021;padding:14px 20px;border-radius:4px}li{margin:.45em 0}footer{max-width:1220px;margin:18px auto 40px;padding:0 28px;color:#546a7c;font-size:14px}@media(max-width:700px){main{margin:12px 8px;padding:18px 14px}h1{font-size:1.5rem}nav{padding:12px 16px;gap:13px}td,th{padding:9px}header{padding:18px}}@media print{nav{position:static;white-space:normal;flex-wrap:wrap}main{max-width:none;border:0}.graph svg{min-width:0}details{break-inside:avoid}pre{white-space:pre-wrap}body{background:white}}
 .flow-panel{padding:20px;background:#eff5fb;border:1px solid #cad9e9;border-radius:12px;margin:18px 0}
 .flow-kicker{margin:0 0 16px;font-weight:650;color:#36566f}.flow{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .flow-card{margin:0;padding:18px 15px;background:#fff;border:1px solid #ccdbea;border-radius:9px;min-width:0}.flow-card h3{font-size:1.02rem;margin:10px 0 12px;line-height:1.5}.flow-card p{font-size:14px;line-height:1.65;margin:8px 0;overflow-wrap:anywhere}
@@ -6,8 +6,97 @@
 .flow-ending{margin:16px 0 8px;font-size:14px;color:#35536c}.diagram-download{font-size:13px}.s0-flow{border:1px solid #d7c9e8;border-radius:12px;background:#faf7fd;padding:18px}.intent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intent-grid>div{padding:12px;background:#fff;border:1px solid #e3d9ee;border-radius:8px}.intent-grid p{font-size:14px;margin:8px 0}.compile-line{padding-top:16px;border-top:1px solid #d7c9e8;margin-bottom:0;font-size:14px;line-height:1.8}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.flow,.intent-grid{grid-template-columns:1fr}.flow-panel{padding:14px}nav{position:static}table{font-size:13px}}
-</style></head><body><aside id="daily50-current-results-link" style="margin:20px;padding:18px;border:1px solid #93bba2;border-radius:8px;background:#edf7f0;color:#234b33;font:15px/1.6 system-ui">当前任务总览：50 项缩略图与子页。t01、t02 已有主人确认成功；下面的本轮新增成功数量不覆盖历史接受记录。 <a href="../daily50_results/index.html?v=72303fbe94c5">打开最新结果 →</a></aside><header><p><strong>S2 / S0 · current design and implementation boundaries</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#overnight-20261216">当前结果</a><a href="#task-result-board">全部 50 项</a><a href="#task-budget-20261216">30 分钟预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main><p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>本轮 50 项已关闭，50/50 目标未达成。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。轮后仅修复公共接口说明：2 项 runtime 源文件、423 项软件检查，新增物理执行 0。新 30 分钟普通抓取开发批次待主人授权。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h1>S2 / S0 harness：先编排，冻结后执行</h1>
-<p><strong>2026-12-16 · 当前实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
+</style><link rel="stylesheet" href="experience_architecture_20261219.css">
+<script src="experience_architecture_20261219.js" defer></script>
+</head><body><aside id="daily50-current-results-link" style="margin:20px;padding:18px;border:1px solid #93bba2;border-radius:8px;background:#edf7f0;color:#234b33;font:15px/1.6 system-ui">当前任务总览：50 项缩略图与子页。t01、t02 已有主人确认成功；下面的本轮新增成功数量不覆盖历史接受记录。 <a href="../daily50_results/index.html?v=72303fbe94c5">打开最新结果 →</a></aside><header><p><strong>S2 / S0 · Experience architecture · Updated 2026-12-19</strong></p><p><a href="../index.html">Report home</a> · <a href="HARNESS_DESIGN.md">Download document</a> · <a href="interfaces.json">Exact interface snapshot</a> · <a href="../hammer_overlap_20261216/index.html">Hammer comparison evidence</a></p></header><nav aria-label="Document sections"><a href="#experience-architecture">经验架构</a><a href="#experience-context">上下文边界</a><a href="#experience-results">最新跟踪结果</a><a href="#overnight-20261216">12/16 任务快照</a><a href="#task-result-board">全部 50 项</a><a href="#task-budget-20261216">历史任务预算</a><a href="#scope">职责</a><a href="#execution">执行四步</a><a href="#development">开发四步</a><a href="#formats">技能 / 经验</a><a href="#interfaces">接口</a><a href="#paired">边移边转</a><a href="#finger">单指 steering</a><a href="#metrics">评测</a><a href="#next">实现状态</a><a href="#review">对照 / 吞吐量</a><a href="#sources">论文 / 来源</a></nav><main>
+
+<section class="experience-architecture" id="experience-architecture" aria-labelledby="experience-title">
+  <p class="exp-eyebrow">2026-12-19 · S2 experience architecture</p>
+  <h1 id="experience-title">经验怎样进入下一次轨迹预测</h1>
+  <p class="exp-lead">完整经验保存在磁盘；训练程序将实测成败变成模型权重。S2 使用当前几何生成新轨迹，通过评分 API 选优，再交给固定的 S0 执行。LLM 上下文只接收当前任务、简短指导和工具返回的结果。</p>
+  <div class="exp-badges"><span class="exp-badge">已按主人要求收尾</span><span class="exp-badge">新参考先冻结，后执行</span><span class="exp-badge is-pending">90% 尚未独立验证</span></div>
+
+  <h2 id="experience-context">三种存储位置，各自读取什么</h2>
+  <div class="exp-memory-grid">
+    <article class="exp-memory-card" data-exp-layer="context">
+      <span class="exp-location">01 · Language-model context</span>
+      <h3>S2 / 操作者上下文</h3><span class="exp-size">当前任务 + 少量结果</span>
+      <p>当前公开几何、技能契约、简短指导，以及候选评分、选择与拒绝原因。</p>
+      <p>操作者另按需查看报告和证据摘要；新 planner 不读取逐例历史。</p>
+    </article>
+    <article class="exp-memory-card" data-exp-layer="scorer">
+      <span class="exp-location">02 · Numerical process memory</span>
+      <h3>可复用评分 API</h3><span class="exp-size">3.84 MB · MLP 权重</span>
+      <p>数值代码加载不可变权重，按当前几何和新参考提取 746 个特征并计算分数。</p>
+      <p>模型字节留在数值进程中；API 返回排名与未知状态。</p>
+    </article>
+    <article class="exp-memory-card" data-exp-layer="archive">
+      <span class="exp-location">03 · Disk / offline learning</span>
+      <h3>证据与训练经验</h3><span class="exp-size">425 MB · 经验归档</span>
+      <p>22,952 条历史账本记录；其中 12,092 条是当前可用于训练的观测。</p>
+      <p>训练与审计程序按需读取；归档不会整体装入 LLM prompt。</p>
+    </article>
+  </div>
+  <div class="experience-controls" role="group" aria-label="查看各层输入和输出">
+    <button type="button" data-exp-select="context" aria-pressed="true" aria-controls="exp-detail-context">S2 读到什么？</button>
+    <button type="button" data-exp-select="scorer" aria-pressed="false" aria-controls="exp-detail-scorer">评分代码读到什么？</button>
+    <button type="button" data-exp-select="archive" aria-pressed="false" aria-controls="exp-detail-archive">训练程序读到什么？</button>
+  </div>
+  <div id="exp-detail-context" class="exp-context-detail" data-exp-panel="context" aria-live="polite">
+    <p><strong>S2：当前任务 → 新候选 → 工具结果。</strong> 当前几何与固定经验接口用于构造；评分结果指导选择。完整账本、训练矩阵和模型权重均不作为 prompt 文本加载。</p>
+    <p>本轮讨论中，操作者读取的是少量报告、字段与文件大小。这个操作层与新 planner 可见输入分开。</p>
+  </div>
+  <div id="exp-detail-scorer" class="exp-context-detail" data-exp-panel="scorer" aria-live="polite">
+    <p><strong>评分代码：当前几何 + 新参考 + 固定权重 → 分数 / unknown。</strong> 746 个 MLP 特征覆盖尺寸、物体与掌心相对位置/姿态、重力方向、速度、加速度以及完整运动阶段。候选 ID 不作为预测特征。</p>
+    <p>3.84 MB 指 7,592 条观测训练出的 MLP 成员。最佳锁定结果还组合了 temporal 模型；此处没有将 MLP 文件大小冒充整个组合的大小。排序分数尚不是已校准的成功概率，F 保持 null。</p>
+  </div>
+  <div id="exp-detail-archive" class="exp-context-detail" data-exp-panel="archive" aria-live="polite">
+    <p><strong>训练程序：合格观测 + 特征 / 标签 → 下一版模型。</strong> 12,092 条观测包含 8,740 次通过、3,352 次失败，合为 1,765 个轨迹内容 / 几何 / runtime 组。重复测量保持可追踪；静态拒绝与未知不会被伪造成实测失败。</p>
+    <p>425 MB 是封存经验包及证据，不是全部原始轨迹/视频和所有训练目录的总磁盘占用。主 JSONL 账本约 79 MB，已包含在这 425 MB 内。</p>
+  </div>
+
+  <h2 id="experience-loop">一次规划，以及下一版的学习循环</h2>
+  <div class="exp-diagram" role="group" aria-label="规划执行六步；实测结果经离线学习进入下一版">
+    <p class="exp-diagram-label">当前尝试 · 1 → 2 → 3 → 4 → 5 → 6</p>
+    <ol class="exp-route">
+      <li><h3>观察当前几何</h3><p>S2 接收当前目标、公开 mesh / pose 与技能契约，确定需要的运动。</p></li>
+      <li><h3>生成新候选</h3><p>构造 paired wrist / object 参考；开发中将候选池从 97 扩展到 291。</p></li>
+      <li><h3>调用经验评分</h3><p>数值代码提取运动特征，以固定模型计算分数；未知候选明确保留。</p></li>
+      <li><h3>选定并冻结</h3><p>冻结参考、模型、runtime、对象目标和评测口径，然后才开始动作。</p></li>
+      <li><h3>固定 S0 执行</h3><p>执行一次已选参考，保存实际轨迹；执行反馈不触发本次重新选轨迹。</p></li>
+      <li><h3>测量完整结果</h3><p>独立检查全部 750 个计分行，记录通过 / 失败、误差与首次失败阶段。</p></li>
+    </ol>
+    <p class="exp-feedback-label">↓ 实测证据进入离线开发；经验证的下一版回到步骤 3</p>
+    <div class="exp-feedback">
+      <div><strong>追加证据</strong>保留成功、失败、未知与接口缺陷，记录版本和 reference hash；原结果不覆盖。</div>
+      <div><strong>训练新版本</strong>训练代码读取合格样本，拟合二元 / 阶段模型；经验量增加不保证成绩提高。</div>
+      <div><strong>冻结并实测</strong>固定下一版策略与配对基线，再做前瞻执行；实际 tracking 改善才是主指标。</div>
+    </div>
+    <p class="exp-guard">开发反馈用于下一版。新 planner 通过权重与简短指导使用经验，不检索旧成功轨迹来拼接本次参考；S0 checkpoint 和成功阈值保持固定。</p>
+  </div>
+
+  <h2 id="experience-results">已证明什么，还有什么未证明</h2>
+  <div class="exp-metrics">
+    <div class="exp-metric"><span class="exp-location">冻结方法 · 独立测量</span><strong>87.33%</strong><p>131 / 150 条候选轨迹通过</p><p>组合：temporal v8 + MLP7592</p></div>
+    <div class="exp-metric"><span class="exp-location">同次配对基线</span><strong>66.00%</strong><p>99 / 150 条 constructor 轨迹通过</p><p>差值 +21.33 个百分点，增加 32 次成功</p></div>
+    <div class="exp-metric development"><span class="exp-location">291 候选 · 开发筛选</span><strong>90 / 100</strong><p>MLP7592；该组基线 66 / 100</p><p>后续锁定测试已封存，尚未执行</p></div>
+  </div>
+  <p class="exp-note">50 个已知案例、42 个资产，重复执行共享 seed42，不能视作 150 个独立未见任务。两套测量实现一致，不等同于独立实验复现。此处测量 tracking；取得物体、保持接触和家务完成另行评价。</p>
+  <div class="exp-table-wrap"><table class="exp-table">
+    <thead><tr><th scope="col">产物</th><th scope="col">规模 / 状态</th><th scope="col">下一次怎样使用</th></tr></thead>
+    <tbody>
+      <tr><td>封存证据包</td><td>22,952 条账本记录 · 424,767,893 bytes（约 425 MB）</td><td>审计与训练按需读取；完整记录保留在磁盘。</td></tr>
+      <tr><td>当前合格训练数据</td><td>12,092 条观测 · 8,740 通过 / 3,352 失败 · 1,765 组</td><td>746 个特征及 24 个阶段目标支持下一版拟合。</td></tr>
+      <tr><td>已实测的 MLP 成员</td><td>7,592 条观测训练 · 3,836,770 bytes（3.84 MB）</td><td>固定权重由评分代码加载；最佳锁定结果另组合 temporal 模型。</td></tr>
+      <tr><td>最新 12,092 观测模型</td><td>拟合与软件 / 数值检查已完成</td><td>物理改善尚未实测；不能继承 87.33% 或开发 90% 成绩。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="exp-note">通过条件：15 秒、751 个参考行中的全部 750 个非初始计分行，物体位置误差 ≤50 mm、姿态误差 ≤45°，且到达 reference end。主指标是 S2 选出的完整轨迹能否被 S0 跟踪；预测器准确率只作辅助。扩池开发中 84/100 → 90/100 的 +6 包含相同参考上的执行波动，不能全部归因于搜索或新增经验。</p>
+  <div class="exp-links"><a href="experience_architecture_20261219.json">下载本次架构、计数与证据来源</a><a href="TRACKING_CLOSEOUT_20261219.md">完整实验收尾</a><a href="../index.html">返回报告首页</a></div>
+</section>
+<div class="exp-history-boundary"><strong>以下保留 2026-12-16 的混合技能设计与任务批次快照。</strong> 其任务数量、30 分钟预算与实现状态属于当时记录；上方为 12/19 的 tracking 学习架构与最新测量，不将 tracking 结果计为 daily50 家务成功。</div>
+<p class="notice"><strong>先练技能，再用技能。</strong> 开发与目标任务执行分开；<strong>本轮 50 项已关闭，50/50 目标未达成。</strong> 每任务累计 30 分钟，到期保存、学习并转下一项。本轮已启动 50 / 50 个任务；实际动作涉及 14 个，确认通过 0，暂计通过 0；S0 已接纳 1 次入口、交接 17 ticks，参考执行 0 行。50 项关闭、0 项进行中、0 项排队；已关闭任务中 36 项在动作前停止。 t14 的 251 ticks 最佳进展包括 234 ordinary 与 17 交接 ticks；支撑状态抓持与入口通过，参考第 0 行前停止。首试 0 ticks 另存，未授予任务通过或参考结果标签。轮后仅修复公共接口说明：2 项 runtime 源文件、423 项软件检查，新增物理执行 0。新 30 分钟普通抓取开发批次待主人授权。关闭不等于通过；全部原始视频、首试 / 最佳与历史主人接受记录保持。</p><h2>S2 / S0 harness：12/16 混合执行设计快照</h2>
+<p><strong>2026-12-16 · 当时的实现与约定设计。</strong> 普通技能提前在开发阶段练好；新任务只执行一次。S2 先决定整件事的顺序，只为选中的 S0 片段生成参考轨迹。全部工具调用、参考和检查条件冻结后，才开始执行。本页记录设计、当前实现边界与今晚执行计划；实际运行进度单独记录。</p>
 <p>今晚计划：<a href="#overnight-20261216">2026-12-16 Overnight plan</a>。</p>
 <p>最新审查：<a href="#review">项目对照、模型现状、纸面推演与吞吐量</a>。近成功采用“暂计通过 · 待主人审核”；实际物理标签保持独立。</p>
 <h2 id="overnight-20261216">2026-12-16 · Overnight plan</h2>
@@ -1484,4 +1573,4 @@ in-hand motion:       R_PO(t) changes while the grasp is retained
 <td>Overnight implementation · SHA <code>1737cd469a42</code></td>
 </tr>
 </tbody>
-</table></main><footer>Local document checked. Exact interface and evidence hashes are checked against this build snapshot. Rendered-page visual inspection was not performed. The dated overnight section distinguishes planned work from recorded execution; no new predictor training is scheduled.</footer></body></html>
+</table></main><footer>Local document checked. Exact interface and evidence hashes are checked against this build snapshot. 2026-12-19 experience update: desktop/mobile rendering, keyboard layer controls, no-JavaScript content and new local evidence links checked. Historical interface snapshots retain their original scope. The dated overnight section distinguishes planned work from recorded execution; no new predictor training is scheduled.</footer></body></html>
